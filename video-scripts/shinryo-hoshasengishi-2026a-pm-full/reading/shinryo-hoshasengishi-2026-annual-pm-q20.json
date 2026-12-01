@@ -1,0 +1,233 @@
+{
+  "question_id": "shinryo-hoshasengishi-2026-annual-pm-q20",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06b_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06seitou.pdf",
+    "attribution": "出典：厚生労働省「第78回診療放射線技師国家試験」午後 問20（問題・正答）。解説は独自作成です。"
+  },
+  "original": {
+    "prompt": "177Lu－オキソドトレオチドによる核医学治療後の患者の退出基準で、体表面か\nら1 m の点における1 cm 線量当量率［μSv/h］で正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1"
+      },
+      {
+        "label_official": "2",
+        "text": "5"
+      },
+      {
+        "label_official": "3",
+        "text": "18"
+      },
+      {
+        "label_official": "4",
+        "text": "30"
+      },
+      {
+        "label_official": "5",
+        "text": "500"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "ルテチウム177の治療後、体表面から1メートルの線量当量率の退出基準で正しいのはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。核医学治療後の退出基準。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ルテチウム177、オキソドトレオチドによる核医学治療後の患者の退出基準で、体表面から1メートルの点における1センチメートル線量当量率マイクロシーベルト毎時で正しいのはどれか。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、1。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、5。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、18。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、30。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、500。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ルテチウム177の治療後、体表面から1メートルの線量当量率の退出基準で正しいのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。18。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "放射性医薬品を投与した患者の退出を判断する基準の一つに、患者の体表面から1メートルの点で測った1センチメートル線量当量率があります。厚生労働省の退出通知では、所定の実施条件に従うルテチウム177、オキソドトレオチド治療後の基準は18マイクロシーベルト毎時以下とされています。本問で該当する値は3の18です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "本問で該当する値は3の18です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "5",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "18",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "30",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "500",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "177Lu",
+      "meaning": "ラベルまたは略号",
+      "reading": "ルテチウム177"
+    },
+    {
+      "literal": "［μSv/h］",
+      "meaning": "数値・単位",
+      "reading": "マイクロシーベルト毎時"
+    },
+    {
+      "literal": "1 m",
+      "meaning": "数値・単位",
+      "reading": "1メートル"
+    },
+    {
+      "literal": "1 cm",
+      "meaning": "数値・単位",
+      "reading": "1センチメートル"
+    },
+    {
+      "literal": "-",
+      "meaning": "ラベルまたは略号",
+      "reading": "、"
+    },
+    {
+      "literal": "18 μSv/h",
+      "meaning": "数値・単位",
+      "reading": "18マイクロシーベルト毎時"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "解説の判断に用いる法令・制度等の参照資料",
+      "source": "https://www.mhlw.go.jp/content/10800000/001063188.pdf"
+    }
+  ]
+}

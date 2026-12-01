@@ -1,0 +1,259 @@
+{
+  "question_id": "shinryo-hoshasengishi-2026-annual-pm-q29",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06b_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06seitou.pdf",
+    "attribution": "出典：厚生労働省「第78回診療放射線技師国家試験」午後 問29（問題・正答）。解説は独自作成です。"
+  },
+  "original": {
+    "prompt": "SAD 一定のX 線1 門照射で得られた測定結果を表に示す。\n　このときSAD 一定の照射で照射野10 × 30 cm2、深さ5 cm の点に2 Gy を投与するためのMU 値に最も近いのはどれか。\n　ただし、モニタ線量計の校正は10 × 10 cm2 で行い、水吸収線量校正定数は5 × 10-2 Gy/nC とする。等価照射野はA/P 法によって求め、等価照射野に対する出力係数は最大線量深（dmax）で計算し、このときのTMR は0.95 とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "172"
+      },
+      {
+        "label_official": "2",
+        "text": "191"
+      },
+      {
+        "label_official": "3",
+        "text": "209"
+      },
+      {
+        "label_official": "4",
+        "text": "232"
+      },
+      {
+        "label_official": "5",
+        "text": "245"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "照射野10掛ける30、深さ5センチメートルで2グレイとなる値に最も近いのはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問29。照射条件とモニタ単位。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エスエーディー 一定のエックス線1門照射で得られた測定結果を表に示す。このときエスエーディー 一定の照射で照射野10 、掛ける、30平方センチメートル、深さ5センチメートルの点に2グレイを投与するためのエムユー 値に最も近いのはどれか。ただし、モニタ線量計の校正は10 、掛ける、10平方センチメートルで行い、水吸収線量校正定数は5掛ける10のマイナス2乗グレイ毎ナノクーロンとする。等価照射野はエー割るピー 法によって求め、等価照射野に対する出力係数は最大線量深、ディーマックスで計算し、このときのティーエムアールは0.95とする。",
+      "transform_codes": [
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "計測結果を読みます。最大線量深で、照射野10センチメートル掛ける10センチメートルの真の計測値は20.00、12掛ける12は21.00、15掛ける15は22.00、20掛ける20は23.00です。各計測値の単位は100モニタ単位当たりのナノクーロンです。",
+      "transform_codes": [
+        "figure",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、172。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、191。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、209。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、232。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、245。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "照射野10掛ける30、深さ5センチメートルで2グレイとなる値に最も近いのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。191。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "エー割るピー法で、面積300平方センチメートルを周長80センチメートルで割り、4倍すると等価正方形の一辺は15センチメートルです。15センチ角と10センチ角の計測値の比は22.00割る20.00で、1.10が出力係数です。校正照射野での1モニタ単位当たりの線量は、100モニタ単位当たりの計測値20.00ナノクーロンに、校正定数0.05グレイ毎ナノクーロンを掛けて100で割るので、0.01グレイになります。さらに出力係数1.10とティーエムアール0.95を掛けると、深さ5センチメートルで1モニタ単位当たり0.01045グレイになります。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "目標の2グレイを1モニタ単位当たり0.01045グレイで割ると、約191モニタ単位です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "172",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "191",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "209",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "232",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "245",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "最大線量深（dmax）",
+      "meaning": "ラベルまたは略号",
+      "reading": "最大線量深、ディーマックス"
+    },
+    {
+      "literal": "5 × 10-2",
+      "meaning": "ラベルまたは略号",
+      "reading": "5掛ける10のマイナス2乗"
+    },
+    {
+      "literal": "Gy/nC",
+      "meaning": "式または演算",
+      "reading": "グレイ毎ナノクーロン"
+    },
+    {
+      "literal": "cm2",
+      "meaning": "式または演算",
+      "reading": "平方センチメートル"
+    },
+    {
+      "literal": "A/P",
+      "meaning": "式または演算",
+      "reading": "エー割るピー"
+    },
+    {
+      "literal": "5 cm",
+      "meaning": "数値・単位",
+      "reading": "5センチメートル"
+    },
+    {
+      "literal": "2 Gy",
+      "meaning": "数値・単位",
+      "reading": "2グレイ"
+    },
+    {
+      "literal": "×",
+      "meaning": "式または演算",
+      "reading": "、掛ける、"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "",
+      "source_images": [
+        "/questions/shinryo-hoshasengishi/2026-annual-pm-q29.png"
+      ]
+    }
+  ]
+}

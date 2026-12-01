@@ -1,0 +1,263 @@
+{
+  "question_id": "shinryo-hoshasengishi-2026-annual-pm-q57",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06b_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06seitou.pdf",
+    "attribution": "出典：厚生労働省「第78回診療放射線技師国家試験」午後 問57（問題・正答）。解説は独自作成です。"
+  },
+  "original": {
+    "prompt": "内部被ばくが生じる検査はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "PET/CT"
+      },
+      {
+        "label_official": "2",
+        "text": "造影MRI"
+      },
+      {
+        "label_official": "3",
+        "text": "乳房X 線撮影"
+      },
+      {
+        "label_official": "4",
+        "text": "造影超音波検査"
+      },
+      {
+        "label_official": "5",
+        "text": "上部消化管造影検査"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "内部被ばくが生じる検査はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問57。検査と内部被ばく。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "内部被ばくが生じる検査はどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、ピーイーティー、シーティー。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、造影エムアールアイ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、乳房エックス線撮影。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、造影超音波検査。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、上部消化管造影検査。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "内部被ばくが生じる検査はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。ピーイーティー割るシーティー。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "ピーイーティーでは放射性医薬品を体内へ投与し、その放射性核種から放出される放射線による内部被ばくが生じる。ピーイーティー、シーティーではこの内部被ばくに加えてシーティーのエックス線による外部被ばくも生じる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、造影エムアールアイは磁場と高周波を用いる検査で、通常のエムアールアイ造影剤は放射性医薬品ではない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、乳房エックス線撮影では体外のエックス線管から照射するため外部被ばくであり、内部被ばくではない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、造影超音波検査は超音波と非放射性の造影剤を用い、電離放射線による内部被ばくを生じない。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、上部消化管造影ではエックス線による外部被ばくが生じるが、通常の造影剤は放射性物質ではない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "エムアールアイや超音波は電離放射線を用いず、通常の造影剤を投与しても放射性医薬品による内部被ばくにはならない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "PET/CT",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "造影MRI",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "乳房X 線撮影",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "造影超音波検査",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-4"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "上部消化管造影検査",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-5"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "/",
+      "meaning": "区切りまたは記号",
+      "reading": "、"
+    },
+    {
+      "literal": "PET",
+      "meaning": "ラベルまたは略号",
+      "reading": "ピーイーティー"
+    },
+    {
+      "literal": "CT",
+      "meaning": "ラベルまたは略号",
+      "reading": "シーティー"
+    },
+    {
+      "literal": "MRI",
+      "meaning": "ラベルまたは略号",
+      "reading": "エムアールアイ"
+    },
+    {
+      "literal": "X",
+      "meaning": "ラベルまたは略号",
+      "reading": "エックス"
+    }
+  ]
+}
