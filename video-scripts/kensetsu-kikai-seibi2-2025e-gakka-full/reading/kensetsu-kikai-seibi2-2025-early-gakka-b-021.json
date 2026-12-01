@@ -135,7 +135,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。ひし形の輪郭で、中央を水平な破線が横切る記号です。",
+      "say": "正解はイ。ひし形の中央に破線があるイが、油圧用フィルタの記号です。",
       "transform_codes": [
         "format",
         "label",
@@ -147,7 +147,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "フィルタは作動油に含まれる異物を除く部品です。中央にろ過部を表す破線のあるひし形が該当します。",
+      "say": "イは「ひし形を破線で横切る記号」でした。フィルタは、作動油という動力を伝える油から、ごみを取り除きます。ひし形の中央の破線は、油が通るろ過の部分を表します。",
       "transform_codes": [
         "format"
       ],
@@ -157,7 +157,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。ロは一方向に流れを通す逆止め弁の記号です。",
+      "say": "ロは「小さな丸と受けを組み合わせた記号」でした。一方向の流れだけを通す逆止め弁です。",
       "transform_codes": [
         "format"
       ],
@@ -167,7 +167,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。ハでは矢印が調整できることを示し、配管の流れを絞ります。",
+      "say": "ハは「しぼりの形に斜めの矢印がある記号」でした。油の通りをしぼる量を調整できることを示します。",
       "transform_codes": [
         "format"
       ],
@@ -177,7 +177,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。ニは回路の流量を測る機器の記号です。",
+      "say": "ニは「丸の内側に曲線が入る記号」でした。配管を通る油の量を測る流量計です。",
       "transform_codes": [
         "format"
       ],
@@ -187,7 +187,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ひし形の内側の破線までがフィルタの記号です。",
+      "say": "フィルタは、ひし形の中の破線がろ過を表すことを手がかりにします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -201,31 +201,31 @@
       "verdict": "correct",
       "judgement_span": "図のイ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "図のロ",
-      "error_span": "図のロ",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "図のハ",
-      "error_span": "図のハ",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "図のニ",
-      "error_span": "図のニ",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
   ],
@@ -278,6 +278,38 @@
     {
       "claim": "フィルタは作動油に含まれる異物を除く部品です。中央にろ過部を表す破線のあるひし形が該当します。",
       "source": "https://www.jisc.go.jp/app/jis/general/GnrJISSearch.html"
+    }
+  ],
+  "imageUrls": [
+    "/questions/kensetsu-kikai-seibi2/2025-early-b21-i.webp",
+    "/questions/kensetsu-kikai-seibi2/2025-early-b21-ro.webp",
+    "/questions/kensetsu-kikai-seibi2/2025-early-b21-ha.webp",
+    "/questions/kensetsu-kikai-seibi2/2025-early-b21-ni.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "油圧回路の記号と役割",
+      "rows": [
+        [
+          "イ",
+          "フィルタ。異物を除く"
+        ],
+        [
+          "ロ",
+          "逆止め弁。片方向へ通す"
+        ],
+        [
+          "ハ",
+          "調整できるしぼり"
+        ],
+        [
+          "ニ",
+          "流量を測る機器"
+        ]
+      ],
+      "caption": "ひし形の中央に破線があるのはフィルタ"
     }
   ]
 }

@@ -81,7 +81,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤り。",
+      "say": "正解はばつ。硬い材料にはドリル先端の角を小さくし、軟らかい材料には大きくする、という記述は誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -93,7 +93,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "一般に硬い材料には先端切刃角を大きめにして刃先の強度を確保し、軟らかい材料には小さめのものを使います。本問は大小の関係が逆です。",
+      "say": "記述は「硬い材料には小さい先端切刃角、軟らかい材料には大きい角」でした。先端切刃角は、ドリルの先の刃が作る角度です。硬い材料には、先端の角を大きめにして刃先の強さを確保します。軟らかい材料では小さめの角を使います。",
       "transform_codes": [
         "format"
       ],
@@ -103,7 +103,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "材料の硬さに応じて、切刃の先端角を選びます。",
+      "say": "一般に、硬い材料ほど刃先の角を大きめにして使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -115,7 +115,7 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "ドリルは、一般に、硬い材料に対しては先端切刃角の小さめのものを、軟らかい材料に対しては大きめのものを使用するのがよい。",
+      "judgement_span": "硬い材料に対しては先端切刃角の小さめ",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
@@ -123,9 +123,9 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "ドリルは、一般に、硬い材料に対しては先端切刃角の小さめのものを、軟らかい材料に対しては大きめのものを使用するのがよい。",
-      "error_span": "ドリルは、一般に、硬い材料に対しては先端切刃角の小さめのものを、軟らかい材料に対しては大きめのものを使用するのがよい。",
-      "reason_mode": "brief",
+      "judgement_span": "硬い材料に対しては先端切刃角の小さめ",
+      "error_span": "硬い材料に対しては先端切刃角の小さめ",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -139,6 +139,24 @@
       "literal": "×",
       "meaning": "公式の選択肢ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "ドリルの先端切刃角",
+      "rows": [
+        [
+          "硬い材料",
+          "角を大きめにして刃先の強さを確保"
+        ],
+        [
+          "軟らかい材料",
+          "角を小さめにする"
+        ]
+      ],
+      "caption": "一般的な使い分けを覚える"
     }
   ]
 }

@@ -81,7 +81,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤り。",
+      "say": "正解はばつ。ボール盤作業では必ず手袋を着ける、という記述は誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -93,7 +93,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "回転する刃物に手が巻き込まれるおそれのあるボール盤作業では、手袋を使用させてはなりません。労働安全衛生規則第111条によるもので、必ず着用が誤りです。",
+      "say": "記述は「ボール盤では必ず手袋を着用する」でした。ボール盤は、刃を回転させて穴を開けます。手袋の布が回転する刃に引っかかると、手ごと引き込まれます。巻き込まれるおそれのある作業では、規則は手袋の使用を禁じています。",
       "transform_codes": [
         "format"
       ],
@@ -103,7 +103,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "回転する刃物への巻き込まれを防ぐのが判断の軸です。",
+      "say": "回転する刃に手が巻き込まれるおそれがある作業では、手袋を使用しません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -115,7 +115,7 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "ボール盤作業では、必ず、手袋を着用しなければならない。",
+      "judgement_span": "必ず、手袋を着用",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
@@ -123,8 +123,8 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "ボール盤作業では、必ず、手袋を着用しなければならない。",
-      "error_span": "ボール盤作業では、必ず、手袋を着用しなければならない。",
+      "judgement_span": "必ず、手袋を着用",
+      "error_span": "必ず、手袋を着用",
       "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
@@ -153,7 +153,7 @@
   ],
   "evidence": [
     {
-      "claim": "回転する刃物に手が巻き込まれるおそれのあるボール盤作業では、手袋を使用させてはなりません。労働安全衛生規則第111条によるもので、「必ず着用」が誤りです。",
+      "claim": "労働安全衛生規則第111条の手袋の使用禁止",
       "source": "https://laws.e-gov.go.jp/law/347M50002000032"
     }
   ]

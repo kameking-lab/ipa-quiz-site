@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。かさ歯車、ベベルギヤ、です。",
+      "say": "正解はニ。かさ歯車が、回転軸を直角に変えるのに適しています。",
       "transform_codes": [
         "format",
         "label",
@@ -123,7 +123,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "かさ歯車は円すい状の歯車で、同一平面内で交わる軸の間の動力伝達に用います。直角に交わる軸にも使えます。",
+      "say": "ニは「かさ歯車」でした。かさ歯車は、円すいに近い面に歯が付いた歯車です。別々の向きから来た軸が交わる所で歯がかみ合い、回転を直角などの方向へ伝えられます。",
       "transform_codes": [
         "format"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。平歯車は通常、平行な軸の間で動力を伝える歯車で、交わる直角軸には使いません。",
+      "say": "イは「平歯車」でした。ふつうは歯を持つ円筒同士でかみ合い、平行な軸の間で回転を伝えます。",
       "transform_codes": [
         "format"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。はすば歯車は通常、平行軸間で用いる円筒歯車です。交わる直角軸にはかさ歯車を使います。",
+      "say": "ロは「はすば歯車」でした。歯が斜めに付き、この比較では平行な軸間で使う歯車です。",
       "transform_codes": [
         "format"
       ],
@@ -153,7 +153,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "やまば歯車は左右逆向きの歯すじを組み合わせた円筒歯車で、平行軸間に用います。",
+      "say": "軸が同じ平面の中で交わるときは、かさ歯車で回転の向きを変えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -166,7 +166,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "平歯車(スパーギヤ)",
-      "error_span": "平歯車(スパーギヤ)",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -174,7 +174,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "はすば歯車(ヘリカルギヤ)",
-      "error_span": "はすば歯車(ヘリカルギヤ)",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
@@ -182,16 +182,16 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "やまば歯車(ダブルヘリカルギヤ)",
-      "error_span": "やまば歯車(ダブルヘリカルギヤ)",
-      "reason_mode": "brief",
-      "covered_by": "summary"
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
     },
     {
       "choice_label": "ニ",
       "verdict": "correct",
       "judgement_span": "かさ歯車(ベベルギヤ)",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -225,6 +225,24 @@
       "literal": "ニ",
       "meaning": "公式の選択肢ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "歯車と軸の位置",
+      "rows": [
+        [
+          "かさ歯車",
+          "交わる軸の間で回転を伝える"
+        ],
+        [
+          "平歯車など",
+          "平行な軸の間で回転を伝える"
+        ]
+      ],
+      "caption": "軸の向きを先に確認"
     }
   ]
 }

@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。エアクリーナエレメントが目詰まりしている。",
+      "say": "正解はイ。エアクリーナエレメントの目詰まりが、黒煙の原因になります。",
       "transform_codes": [
         "format",
         "label",
@@ -123,7 +123,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "目詰まりによって吸入空気が不足すると、燃料が十分に燃焼せず、黒煙が増える原因になります。",
+      "say": "イは「エアクリーナエレメントが目詰まりする」でした。空気のごみを取る部分が詰まると、エンジンに入る空気が足りません。燃料を十分に燃やせず、すすが増えると黒煙になります。",
       "transform_codes": [
         "format"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。オイル量過多はオイルが燃える煙などに関係しますが、本問の黒煙多発の原因は吸気不足です。",
+      "say": "ロは「エンジンオイルが多すぎる」でした。オイルが燃える煙の原因にはなりますが、この黒煙の設問は、燃焼に使う空気不足を問うています。",
       "transform_codes": [
         "format"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。オルタネータは発電、充電を行う装置で、吸入空気不足による黒煙の原因には該当しません。",
+      "say": "ハは「オルタネータの発電が足りない」でした。オルタネータは発電して電池などに電気を送る機器です。",
       "transform_codes": [
         "format"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。水の混入は燃焼不良を起こしますが、本問で黒煙が多い原因として選ぶのはエアクリーナの目詰まりです。",
+      "say": "ニは「燃料に水が混じっている」でした。水が混じると燃え方は悪くなり得ますが、ここで黒煙に結び付く原因は吸気の目詰まりです。",
       "transform_codes": [
         "format"
       ],
@@ -163,7 +163,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ディーゼルエンジンの黒煙は、選択肢が示す条件を一つずつ確かめます。",
+      "say": "吸い込む空気が足りず燃料が十分に燃えないと、すすが増えて黒煙が出ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -177,14 +177,14 @@
       "verdict": "correct",
       "judgement_span": "エアクリーナエレメントが目詰まりしている。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "エンジンオイルの量が多すぎる。",
-      "error_span": "エンジンオイルの量が多すぎる。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
@@ -192,7 +192,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "オルタネータの発電が不十分である。",
-      "error_span": "オルタネータの発電が不十分である。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
@@ -200,7 +200,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "燃料に水が混入している。",
-      "error_span": "燃料に水が混入している。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
@@ -230,6 +230,28 @@
       "literal": "・",
       "meaning": "語や項目の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "steps",
+      "title": "目詰まりから黒煙が出るまで",
+      "rows": [
+        [
+          "エアクリーナ",
+          "目詰まりで空気が通りにくい"
+        ],
+        [
+          "エンジン",
+          "燃料が十分に燃えない"
+        ],
+        [
+          "排気",
+          "すすが増えて黒煙になる"
+        ]
+      ],
+      "caption": "燃やすための空気が足りなくなる"
     }
   ]
 }

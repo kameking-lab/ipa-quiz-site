@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。ブームやアームは動くので、センタジョイントに異常がないか調べたです。",
+      "say": "正解はニ。バケットだけが動かないときにセンタジョイントを調べる、というニが不適切です。",
       "transform_codes": [
         "format",
         "label",
@@ -123,7 +123,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "センタジョイントは主に上部旋回体と下部走行体の間の油路をつなぐものです。",
+      "say": "ニは「ブームやアームは動くので、センタジョイントを調べる」でした。センタジョイントは、回る上の部分と走る下の部分の間で油を通す部品です。バケットだけが動かないときは、バケットの信号や油の回路を先に調べます。",
       "transform_codes": [
         "format"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。バケット用の操作信号を出すパイロットバルブは点検対象です。ほかの作業装置が動いても、この系統だけに異常があり得ます。",
+      "say": "イは「パイロットバルブを調べる」でした。操作した合図を油の圧力で送る部品なので、合図が届いているかを確認できます。",
       "transform_codes": [
         "format"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。バケット回路への作動油を切り替えるコントロールバルブは点検対象です。",
+      "say": "ロは「コントロールバルブを調べる」でした。バケットへ油を送る向きを切り替える部品です。",
       "transform_codes": [
         "format"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。バケットを直接動かすシリンダの異常は、その動作不良の点検対象です。",
+      "say": "ハは「バケットシリンダを調べる」でした。油の圧力で伸び縮みしてバケットを動かす部品です。",
       "transform_codes": [
         "format"
       ],
@@ -163,7 +163,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "上部側のバケットだけが動かない場合の点検箇所として適切ではありません。",
+      "say": "バケットが動かないときは、操作の合図、油の切替え、油圧で動く部品の順に考えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "ブームやアームは動くので、パイロットバルブに異常がないか調べた。",
-      "error_span": "ブームやアームは動くので、パイロットバルブに異常がないか調べた。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -184,7 +184,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "ブームやアームは動くので、コントロールバルブに異常がないか調べた。",
-      "error_span": "ブームやアームは動くので、コントロールバルブに異常がないか調べた。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
@@ -192,15 +192,15 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "ブームやアームは動くので、バケットシリンダに異常がないか調べた。",
-      "error_span": "ブームやアームは動くので、バケットシリンダに異常がないか調べた。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "ニ",
       "verdict": "correct",
-      "judgement_span": "ブームやアームは動くので、センタジョイントに異常がないか調べた。",
-      "error_span": null,
+      "judgement_span": "センタジョイント",
+      "error_span": "センタジョイント",
       "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
@@ -225,6 +225,28 @@
       "literal": "ニ",
       "meaning": "公式の選択肢ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "steps",
+      "title": "バケットだけが動かないとき",
+      "rows": [
+        [
+          "操作信号",
+          "パイロットバルブ"
+        ],
+        [
+          "油の切替え",
+          "コントロールバルブ"
+        ],
+        [
+          "動作",
+          "バケットシリンダ"
+        ]
+      ],
+      "caption": "バケット専用の油圧系統をたどる"
     }
   ]
 }

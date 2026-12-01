@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。グレーダは、掘削、押し土作業のための専用機械である。",
+      "say": "正解はイ。グレーダを掘削と押し土の専用機械とするイが不適切です。",
       "transform_codes": [
         "format",
         "label",
@@ -123,7 +123,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "グレーダは主に路面などを所定の形に整える機械です。",
+      "say": "イは「グレーダは掘削や押し土の専用機械」でした。グレーダには地面を削ってならす板があります。主な用途は、路面を平らにしたり決めた勾配に整えたりすることです。",
       "transform_codes": [
         "format"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。ブレーカは打撃によってコンクリートなどを破砕する装置で、解体や舗装路面の破砕に使います。",
+      "say": "ロは「ブレーカでコンクリートや舗装を壊す」でした。ブレーカは、先を繰り返し打ち付けて材料を砕きます。",
       "transform_codes": [
         "format"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。油圧ショベルはブーム、アーム、バケットを動かし、掘削と積込みに使います。",
+      "say": "ハは「油圧ショベルで掘削や積込みをする」でした。腕と土をすくうバケットを油圧で動かします。",
       "transform_codes": [
         "format"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。トラクタショベルは走行装置によってクローラ式とホイール式に分けられます。",
+      "say": "ニは「トラクタショベルにクローラ式とホイール式がある」でした。地面に接する脚の仕組みが、帯か車輪かで分かれます。",
       "transform_codes": [
         "format"
       ],
@@ -163,7 +163,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "掘削、押し土の専用機械とする説明は適切ではありません。",
+      "say": "整地のグレーダ、破砕のブレーカ、掘削や積込みの油圧ショベルを区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -175,9 +175,9 @@
     {
       "choice_label": "イ",
       "verdict": "correct",
-      "judgement_span": "グレーダは、掘削、押し土作業のための専用機械である。",
-      "error_span": "グレーダは、掘削、押し土作業のための専用機械である。",
-      "reason_mode": "brief",
+      "judgement_span": "掘削、押し土作業のための専用機械",
+      "error_span": "掘削、押し土作業のための専用機械",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -230,6 +230,28 @@
       "literal": "・",
       "meaning": "語や項目の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "車両系建設機械の作業",
+      "rows": [
+        [
+          "グレーダ",
+          "路面などを整える"
+        ],
+        [
+          "ブレーカ",
+          "コンクリートなどを打撃で砕く"
+        ],
+        [
+          "油圧ショベル",
+          "掘る、積み込む"
+        ]
+      ],
+      "caption": "軸になる用途で見分ける"
     }
   ]
 }

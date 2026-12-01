@@ -130,7 +130,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。200ニュートンです。",
+      "say": "正解はロ。200ニュートンでつり合います。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -142,7 +142,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "一つの動滑車は左右二本のロープで支えられるので、一段ごとに必要な力が半分になります。1600ニュートンを2で三回割ると、800、400、200ニュートンとなります。",
+      "say": "ロは「200ニュートン」でした。条件は荷重が1600ニュートンで、動滑車が3段です。滑車やロープの重さと摩擦は考えません。動滑車1個は、両側の2本のロープで支えられます。下の滑車では1600を2で割って800です。その上は800を2で割って400です。最上段は400を2で割って200です。",
       "transform_codes": [
         "format"
       ],
@@ -152,7 +152,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "三段では荷重の8分の1の力でつり合います。",
+      "say": "この組合せでは、下から順に3回半分にすると、引く力が求まります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "100 N",
-      "error_span": "100 N",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -174,14 +174,14 @@
       "verdict": "correct",
       "judgement_span": "200 N",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "300 N",
-      "error_span": "300 N",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -189,7 +189,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "400 N",
-      "error_span": "400 N",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     }
@@ -237,6 +237,36 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "imageUrls": [
+    "/questions/kensetsu-kikai-seibi2/2025-early-b19.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "calc",
+      "title": "動滑車3段で必要な力",
+      "rows": [
+        [
+          "下段",
+          "1600 ÷ 2 ＝ 800 N"
+        ],
+        [
+          "中段",
+          "800 ÷ 2 ＝ 400 N"
+        ],
+        [
+          "上段",
+          "400 ÷ 2 ＝ 200 N"
+        ]
+      ],
+      "caption": "1段につき力を半分にする",
+      "pinned_numbers": [
+        "荷重1600 N",
+        "動滑車3段",
+        "各段を支えるロープ2本"
+      ]
     }
   ]
 }

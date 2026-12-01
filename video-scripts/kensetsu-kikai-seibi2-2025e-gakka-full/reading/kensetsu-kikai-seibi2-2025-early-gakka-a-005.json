@@ -81,7 +81,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤り。",
+      "say": "正解はばつ。磁気探傷が磁粉液の毛細管現象を利用する、という記述は誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -93,7 +93,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "磁気探傷では、磁化した材料のき裂部で生じる漏えい磁束に磁粉が集まることを利用します。毛細管現象を利用する浸透探傷とは区別します。",
+      "say": "記述は「磁気探傷は毛細管現象を利用する」でした。磁気探傷では、き裂の所で外へ漏れた磁気に磁粉が集まります。細い割れ目に液が自然に入り込む毛細管現象を利用するのは、浸透探傷です。",
       "transform_codes": [
         "format"
       ],
@@ -103,7 +103,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "磁粉による探傷と、浸透液を使う探傷では、き裂を見つける原理が異なります。",
+      "say": "磁気探傷は磁粉が集まること、浸透探傷は液が割れ目に入り込むことを利用します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -115,7 +115,7 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "磁気探傷によるき裂点検は、磁粉液の毛細管現象を利用したものである。",
+      "judgement_span": "磁粉液の毛細管現象",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
@@ -123,9 +123,9 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "磁気探傷によるき裂点検は、磁粉液の毛細管現象を利用したものである。",
-      "error_span": "磁気探傷によるき裂点検は、磁粉液の毛細管現象を利用したものである。",
-      "reason_mode": "brief",
+      "judgement_span": "磁粉液の毛細管現象",
+      "error_span": "磁粉液の毛細管現象",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -139,6 +139,24 @@
       "literal": "×",
       "meaning": "公式の選択肢ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "き裂を見つける2つの方法",
+      "rows": [
+        [
+          "磁気探傷",
+          "漏れた磁気に磁粉が集まる"
+        ],
+        [
+          "浸透探傷",
+          "毛細管現象で液が入り込む"
+        ]
+      ],
+      "caption": "欠陥の位置を何で示すかを見る"
     }
   ]
 }

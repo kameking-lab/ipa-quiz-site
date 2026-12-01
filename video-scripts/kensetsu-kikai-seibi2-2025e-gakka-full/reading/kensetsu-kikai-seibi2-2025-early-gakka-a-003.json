@@ -81,7 +81,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しい。",
+      "say": "正解はまる。プランジャ式の油圧ポンプは、一般にギヤポンプより高い圧力に向くという記述です。",
       "transform_codes": [
         "format",
         "label",
@@ -93,7 +93,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "プランジャ式は往復するピストンで作動油を押し出す構造で、一般にギヤポンプより高い圧力の用途に適しています。",
+      "say": "記述は「プランジャ式はギヤポンプに比べ高圧用に適する」でした。プランジャは筒の中を行き来して油を押し出す部品です。ギヤポンプは歯車の回転で油を送ります。高い圧力が必要な場合には、一般にプランジャ式が向きます。",
       "transform_codes": [
         "format"
       ],
@@ -103,7 +103,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ポンプの方式によって、適した圧力範囲が変わります。",
+      "say": "油を送る部品の仕組みが違い、高圧用ではプランジャ式が向きます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -115,16 +115,16 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "一般に、プランジャ式油圧ポンプは、ギヤポンプに比べ、高圧用に適している。",
+      "judgement_span": "ギヤポンプに比べ、高圧用に適している",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "一般に、プランジャ式油圧ポンプは、ギヤポンプに比べ、高圧用に適している。",
-      "error_span": "一般に、プランジャ式油圧ポンプは、ギヤポンプに比べ、高圧用に適している。",
+      "judgement_span": "ギヤポンプに比べ、高圧用に適している",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     }
@@ -139,6 +139,24 @@
       "literal": "×",
       "meaning": "公式の選択肢ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "油圧ポンプが油を送る仕組み",
+      "rows": [
+        [
+          "プランジャ式",
+          "筒の中を往復して油を押す"
+        ],
+        [
+          "ギヤポンプ",
+          "歯車の回転で油を送る"
+        ]
+      ],
+      "caption": "高圧用には一般にプランジャ式が向く"
     }
   ]
 }

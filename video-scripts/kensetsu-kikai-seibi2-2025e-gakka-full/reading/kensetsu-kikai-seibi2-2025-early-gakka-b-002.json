@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。空欄丸1は、サイドギヤ。空欄丸2は、クラッチ。空欄丸3は、タイヤです。",
+      "say": "正解はハ。サイドギヤ、クラッチ、タイヤの組合せです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -123,7 +123,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "サイドギヤとケースの間にクラッチを置き、その摩擦抵抗によって左右タイヤの過大な回転差を抑えます。",
+      "say": "ハは「サイドギヤとケースの間にクラッチを入れ、左右のタイヤの回転差を抑える」でした。差動装置は、曲がるときに左右の車輪が異なる速さで回れるようにします。差が大きくなりすぎないよう、クラッチのこすれ合う力で制限する仕組みです。",
       "transform_codes": [
         "format"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。クラッチを丸1に置くのが誤りです。摩擦抵抗を生じさせるクラッチは、サイドギヤとケースの間に入れます。",
+      "say": "イは「最初の空欄にクラッチ」でした。クラッチは摩擦を作る部品なので、ケースとの間に入れる2番目の空欄です。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。丸1はタイヤではなくサイドギヤです。回転差を制限される左右のタイヤが丸3に入ります。",
+      "say": "ロは「ケースと組み合わせる部品をタイヤにする」でした。ケースの内部で対応する部品はサイドギヤで、回転差を抑える対象が左右のタイヤです。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。ケースの間にタイヤを入れる構造ではありません。丸2は摩擦抵抗を生むクラッチです。",
+      "say": "ニは「ケースとの間にタイヤを入れる」でした。そこに挟んで摩擦を起こす部品はクラッチです。",
       "transform_codes": [
         "label"
       ],
@@ -163,7 +163,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "差動制限装置の構造は、選択肢が示す条件を一つずつ確かめます。",
+      "say": "サイドギヤとケースの間のクラッチで、左右のタイヤの回転差を抑えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "①クラッチ　②サイドギヤ　③タイヤ",
-      "error_span": "①クラッチ　②サイドギヤ　③タイヤ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -184,7 +184,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "①タイヤ　②クラッチ　③サイドギヤ",
-      "error_span": "①タイヤ　②クラッチ　③サイドギヤ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
@@ -193,14 +193,14 @@
       "verdict": "correct",
       "judgement_span": "①サイドギヤ　②クラッチ　③タイヤ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "①クラッチ　②タイヤ　③サイドギヤ",
-      "error_span": "①クラッチ　②タイヤ　③サイドギヤ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
@@ -265,6 +265,28 @@
       "literal": "ニ",
       "meaning": "公式の選択肢ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "steps",
+      "title": "リミテッドスリップデフの働き",
+      "rows": [
+        [
+          "内側の部品",
+          "サイドギヤ"
+        ],
+        [
+          "ケースとの間",
+          "クラッチ"
+        ],
+        [
+          "回転差を抑える対象",
+          "左右のタイヤ"
+        ]
+      ],
+      "caption": "クラッチの摩擦で回転差を抑える"
     }
   ]
 }

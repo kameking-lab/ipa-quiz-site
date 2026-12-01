@@ -126,7 +126,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。騒音です。",
+      "say": "正解はハ。騒音を測る器具です。",
       "transform_codes": [
         "format",
         "label",
@@ -138,7 +138,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "図は騒音計です。音を受ける部分、レベルダイヤル、エー特性、シー特性の切替えを備えています。",
+      "say": "ハは「騒音」でした。器具の先には音を受ける部分があり、音の大きさを示す目盛りを備えています。エー特性とシー特性という切替えは、音の高さによって測るときの重みを変えるためです。",
       "transform_codes": [
         "format",
         "label"
@@ -149,7 +149,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。振動計ではありません。図のエー特性、シー特性は騒音を測る際の周波数補正を示しています。",
+      "say": "イは「振動」でした。揺れを測る器具とは違い、この切替えは音の高さの扱いを変えるものです。",
       "transform_codes": [
         "format",
         "label"
@@ -160,7 +160,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。照度を測る機器ではありません。エー特性、シー特性やレベルダイヤルから騒音計と判断します。",
+      "say": "ロは「照度」でした。照度は面に届く光の強さです。この器具の先は光の強さではなく音を受けます。",
       "transform_codes": [
         "format",
         "label"
@@ -171,7 +171,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。風速計ではありません。図は音のレベルを測る騒音計です。",
+      "say": "ニは「風速」でした。風の速さを測る目盛りではなく、ここにあるダイヤルは音のレベルを扱います。",
       "transform_codes": [
         "format"
       ],
@@ -181,7 +181,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "エー特性とシー特性は、音の周波数による重み付けの違いを表します。",
+      "say": "音を受ける部分と、音の周波数の重みを変える切替えが、騒音計の手がかりです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "振動",
-      "error_span": "振動",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -202,7 +202,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "照度",
-      "error_span": "照度",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
@@ -211,15 +211,15 @@
       "verdict": "correct",
       "judgement_span": "騒音",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "風速",
-      "error_span": "風速",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
   ],
@@ -267,5 +267,8 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "imageUrls": [
+    "/questions/kensetsu-kikai-seibi2/2025-early-b05.webp"
   ]
 }

@@ -130,7 +130,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。丸1は、ポンプホイール。丸2は、タービンホイール。丸3は、ステータホイールです。",
+      "say": "正解はニ。ポンプ、タービン、ステータの組合せです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -141,7 +141,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "入力軸で回る丸1がポンプ、作動油から力を受けて出力軸を回す丸2がタービン、流れを整える丸3がステータです。",
+      "say": "ニは「1はポンプ、2はタービン、3はステータ」でした。トルクコンバータは油の流れで回す力を伝えます。入力軸につながるポンプが油を送り、油を受けたタービンが出力軸を回します。戻る油の向きを整えるのがステータです。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。丸1はポンプホイールですが、丸2と丸3が逆です。丸2はタービン、丸3はステータです。",
+      "say": "イは「2がステータで3がタービン」でした。出力を回すタービンは2で、流れを整えるステータは3です。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。入力側につながる丸1はポンプホイールです。丸3をポンプとする対応が誤りです。",
+      "say": "ロは「1がステータで3がポンプ」でした。入力軸で回って油を送るものは1のポンプです。",
       "transform_codes": [
         "label"
       ],
@@ -171,7 +171,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。丸1と丸2が逆です。入力側の丸1がポンプ、出力側の丸2がタービンです。",
+      "say": "ハは「1をタービン、2をポンプ」でした。入力側で油を送る方がポンプで、油から力を受ける出力側がタービンです。",
       "transform_codes": [
         "label"
       ],
@@ -181,7 +181,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "入力側、出力側、油の流れを導く部品の三つに分けて覚えます。",
+      "say": "入力側で油を送るポンプ、出力側で油の力を受けるタービン、流れを整えるステータの順で考えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "①ポンプホイール　②ステータホイール　③タービンホイール",
-      "error_span": "①ポンプホイール　②ステータホイール　③タービンホイール",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -202,7 +202,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "①ステータホイール　②タービンホイール　③ポンプホイール",
-      "error_span": "①ステータホイール　②タービンホイール　③ポンプホイール",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
@@ -210,7 +210,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "①タービンホイール　②ポンプホイール　③ステータホイール",
-      "error_span": "①タービンホイール　②ポンプホイール　③ステータホイール",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
@@ -219,7 +219,7 @@
       "verdict": "correct",
       "judgement_span": "①ポンプホイール　②タービンホイール　③ステータホイール",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -266,6 +266,31 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "imageUrls": [
+    "/questions/kensetsu-kikai-seibi2/2025-early-b04.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "term_list",
+      "title": "トルクコンバータの内部",
+      "rows": [
+        [
+          "1 ポンプ",
+          "入力軸で回り、油を送る"
+        ],
+        [
+          "2 タービン",
+          "油の力で出力軸を回す"
+        ],
+        [
+          "3 ステータ",
+          "戻る油の流れを整える"
+        ]
+      ],
+      "caption": "油を送る・受ける・戻す役割を区別"
     }
   ]
 }

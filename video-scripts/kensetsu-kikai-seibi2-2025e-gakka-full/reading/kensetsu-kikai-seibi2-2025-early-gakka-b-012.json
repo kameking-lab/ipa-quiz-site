@@ -115,7 +115,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。液温20度に換算して、1点ニハチゼログラム毎立方センチメートルです。",
+      "say": "正解はロ。液温20度に換算して1点ニーハチゼログラム毎立方センチメートルです。",
       "transform_codes": [
         "format",
         "label",
@@ -128,7 +128,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "本問では液温20度に換算した密度1点ニハチゼログラム毎立方センチメートルを完全充電時の値として選びます。温度の換算条件も確認します。",
+      "say": "ロは「液温20度で1点ニーハチゼロ」でした。電解液の密度は、同じ体積で液体がどのくらい重いかを表します。温度で体積も変わるので、同じ20度に直して値を比べます。設問ではこの値が完全充電の基準です。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -139,7 +139,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。本問の完全充電時の基準は20度換算で1点ニハチゼログラム毎立方センチメートルです。1点ゼロハチゼログラム毎立方センチメートルは低過ぎます。",
+      "say": "イは「1点ゼロハチゼロ」でした。20度で比べると、設問の完全充電の値より小さい数字です。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -150,7 +150,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。20度換算で1点サンハチゼログラム毎立方センチメートルは、本問の完全充電時の基準値1点ニハチゼログラム毎立方センチメートルより高過ぎます。",
+      "say": "ハは「1点サンハチゼロ」でした。同じ20度で、設問の基準より大きい数字です。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -161,7 +161,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。20度換算で1点ヨンハチゼログラム毎立方センチメートルは、本問の完全充電時の基準値1点ニハチゼログラム毎立方センチメートルより高過ぎます。",
+      "say": "ニは「1点ヨンハチゼロ」でした。この値も完全充電の基準より大きくなります。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -172,7 +172,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "鉛蓄電池の電解液密度は、選択肢が示す条件を一つずつ確かめます。",
+      "say": "電解液の密度は温度をそろえ、設問では20度で1点ニーハチゼロを選びます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -185,7 +185,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "液温20℃に換算して、1.080 g/cm³",
-      "error_span": "液温20℃に換算して、1.080 g/cm³",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -194,14 +194,14 @@
       "verdict": "correct",
       "judgement_span": "液温20℃に換算して、1.280 g/cm³",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "液温20℃に換算して、1.380 g/cm³",
-      "error_span": "液温20℃に換算して、1.380 g/cm³",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
@@ -209,7 +209,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "液温20℃に換算して、1.480 g/cm³",
-      "error_span": "液温20℃に換算して、1.480 g/cm³",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
@@ -279,6 +279,24 @@
       "literal": "ニ",
       "meaning": "公式の選択肢ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "鉛蓄電池が完全充電のときの電解液",
+      "rows": [
+        [
+          "換算温度",
+          "20℃"
+        ],
+        [
+          "設問の密度",
+          "1.280 g/cm³"
+        ]
+      ],
+      "caption": "密度の比較は同じ液温に直す"
     }
   ]
 }

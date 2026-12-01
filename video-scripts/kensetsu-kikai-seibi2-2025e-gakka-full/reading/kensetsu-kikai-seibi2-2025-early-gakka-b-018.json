@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。グリース潤滑部は、グリース自身がシールの役割を果たすため、水やゴミ等の浸入を防止するのでその部分のシール構造を簡単にできるです。",
+      "say": "正解はニ。グリース自体が水やごみの侵入を抑えるという記述です。",
       "transform_codes": [
         "format",
         "label",
@@ -123,7 +123,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "グリースが潤滑部にとどまって水やごみの侵入を抑えるため、密封構造を簡単にできる利点があります。",
+      "say": "ニは「グリースがシールの役割を持つ」でした。グリースは半固体の潤滑剤で、塗った場所にとどまりやすいです。すき間にとどまると、水やごみが入り込むのを抑えます。",
       "transform_codes": [
         "format"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。カップグリースが耐熱性、耐水性ともに優れる、という説明は適切ではありません。特に耐熱性でマルチパーパスグリースより優れるとはいえません。",
+      "say": "イは「カップグリースの方が耐熱性と耐水性に優れる」でした。用途ごとの性質なので、特に耐熱性まで、万能型より優れるとはいえません。",
       "transform_codes": [
         "format"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。ちょう度の数値は大きいほど軟らかいことを表します。ちょう度番号と取り違えないようにします。",
+      "say": "ロは「ちょう度の数値が大きいほど硬い」でした。ちょう度は針状の器具が入り込む深さを測った値なので、大きいほど軟らかいことを表します。",
       "transform_codes": [
         "format"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。グリースは低速、高荷重の軸受にも使われます。一律に不向きとするのが誤りです。",
+      "say": "ハは「低速で重い荷重を受ける軸受に不向き」でした。グリースは、このような条件の軸受にも使われます。",
       "transform_codes": [
         "format"
       ],
@@ -163,7 +163,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "グリース潤滑は、選択肢が示す条件を一つずつ確かめます。",
+      "say": "グリースはとどまりやすい性質で、潤滑のほかに水やごみを防ぐ働きもします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,15 +176,15 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "カップグリースは、マルチパーパスグリースより耐熱性・耐水性に優れている。",
-      "error_span": "カップグリースは、マルチパーパスグリースより耐熱性・耐水性に優れている。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
-      "judgement_span": "グリースの硬さを示すちょう度は、数値が大きいほど硬いことを表す。",
-      "error_span": "グリースの硬さを示すちょう度は、数値が大きいほど硬いことを表す。",
+      "judgement_span": "数値が大きいほど硬い",
+      "error_span": "数値が大きいほど硬い",
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
@@ -192,7 +192,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "グリースは、低速回転・高荷重を受ける軸受には不向きである。",
-      "error_span": "グリースは、低速回転・高荷重を受ける軸受には不向きである。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
@@ -201,7 +201,7 @@
       "verdict": "correct",
       "judgement_span": "グリース潤滑部は、グリース自身がシールの役割を果たすため、水やゴミ等の浸入を防止するのでその部分のシール構造を簡単にできる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -230,6 +230,28 @@
       "literal": "ニ",
       "meaning": "公式の選択肢ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "グリースの性質",
+      "rows": [
+        [
+          "密封の働き",
+          "水やごみの侵入を抑える"
+        ],
+        [
+          "測定したちょう度",
+          "値が大きいほど軟らかい"
+        ],
+        [
+          "軸受",
+          "低速で荷重が大きい場合にも使われる"
+        ]
+      ],
+      "caption": "潤滑する場所にとどまりやすい"
     }
   ]
 }

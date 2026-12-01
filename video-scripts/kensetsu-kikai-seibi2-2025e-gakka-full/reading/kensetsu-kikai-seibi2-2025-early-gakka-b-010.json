@@ -134,7 +134,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。盛り上がったビードの両脇で、母材の表面から小さくくぼむ断面です。",
+      "say": "正解はニ。溶接の盛り上がりの縁に溝がある形がアンダカットです。",
       "transform_codes": [
         "format",
         "label",
@@ -146,7 +146,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "アンダカットは、ビードの端で母材がえぐれて溝が残る欠陥です。ニではビードの縁に、そのくぼみがあります。",
+      "say": "ニは「溶接金属の盛り上がりの端で、元の金属の面がへこんだ形」でした。盛り上がった筋をビードと呼びます。ビードの縁で、つなぐ前の材料がえぐれた溝をアンダカットと呼びます。",
       "transform_codes": [
         "format"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。イでは溶接金属が裏面に届いていません。",
+      "say": "イは「溶接金属が反対側の面まで届いていない形」でした。縁の溝よりも、深さの不足が見える形です。",
       "transform_codes": [
         "format"
       ],
@@ -166,7 +166,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。ロでは溶接金属が盛り上がり、母材の縁に溝はありません。",
+      "say": "ロは「溶接した金属が表に盛り上がっている形」でした。元の表面の縁にえぐれた溝はありません。",
       "transform_codes": [
         "format"
       ],
@@ -176,7 +176,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。ハの点は溶接金属の内部に開いた小さな孔です。",
+      "say": "ハは「溶接した金属の内側に小さな点がある形」でした。その点は、小さな穴です。",
       "transform_codes": [
         "format"
       ],
@@ -186,7 +186,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "母材表面のくぼみは、溶接金属の内部にできた孔と区別します。",
+      "say": "アンダカットかどうかは、盛り上がったビードの端の外側に、えぐれた溝があるかで判断します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -199,24 +199,24 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "図のイ",
-      "error_span": "図のイ",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "図のロ",
-      "error_span": "図のロ",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "図のハ",
-      "error_span": "図のハ",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -224,7 +224,7 @@
       "verdict": "correct",
       "judgement_span": "図のニ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -256,6 +256,38 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "imageUrls": [
+    "/questions/kensetsu-kikai-seibi2/2025-early-b10-i.webp",
+    "/questions/kensetsu-kikai-seibi2/2025-early-b10-ro.webp",
+    "/questions/kensetsu-kikai-seibi2/2025-early-b10-ha.webp",
+    "/questions/kensetsu-kikai-seibi2/2025-early-b10-ni.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "溶接部に現れる形",
+      "rows": [
+        [
+          "イ",
+          "裏面まで届いていない"
+        ],
+        [
+          "ロ",
+          "盛り上がりの縁に溝がない"
+        ],
+        [
+          "ハ",
+          "溶接金属の内部に穴"
+        ],
+        [
+          "ニ",
+          "ビードの縁で元の金属がへこむ"
+        ]
+      ],
+      "caption": "アンダカットはビードの縁がえぐれる"
     }
   ]
 }
