@@ -80,7 +80,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しいです。",
+      "say": "正解はまる。炭素の割合が高いのはエス四十五シーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -91,7 +91,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "エス四十五シーとエス三十シーは機械構造用炭素鋼の記号です。炭素量を表す数値に注目すると、四十五のエス四十五シーの方が三十のエス三十シーより高い炭素含有率です。",
+      "say": "エス四十五シーはエス三十シーより炭素が多い、という記述でした。この二つは機械の部品などに使う炭素鋼です。記号の数字は、鋼の質量に占める炭素の割合の目安に対応します。四十五の方が三十より大きいので、炭素の割合も高くなります。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -103,7 +103,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "機械構造用炭素鋼の記号の数字は、炭素含有率の目安になります。",
+      "say": "同じ系列の炭素鋼では、記号の数字を比べて炭素の割合を判断できます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -114,7 +114,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "機械構造用炭素鋼鋼材におけるS45Cは、S30Cよりも炭素含有率が高い。",
+      "judgement_span": "S45Cは、S30Cよりも炭素含有率が高い",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -124,7 +124,7 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "機械構造用炭素鋼鋼材におけるS45Cは、S30Cよりも炭素含有率が高い。",
+      "judgement_span": "S45Cは、S30Cよりも炭素含有率が高い",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
@@ -152,6 +152,23 @@
       "literal": "誤り（×）",
       "meaning": "真偽法の解答記号",
       "reading": "ばつ、誤り。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "炭素鋼の比較",
+      "rows": [
+        [
+          "S30C",
+          "数字が小さく炭素が少ない"
+        ],
+        [
+          "S45C",
+          "数字が大きく炭素が多い"
+        ]
+      ]
     }
   ]
 }

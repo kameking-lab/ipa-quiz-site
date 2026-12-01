@@ -132,7 +132,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。エル一は消灯し、エル二は点灯します。",
+      "say": "正解はハ。ボタンを押しているとエル一が消え、エル二が点きます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -143,7 +143,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ビーエスを押すと、リレーのコイル、アールに電流が流れます。閉じていたエル一側の接点が開くので消灯し、開いていたエル二側の接点が閉じるので点灯します。",
+      "say": "ハはエル一が消え、エル二が点く組合せでした。ボタンでコイルに電流が流れると、リレーが接点を切り換えます。エル一につながる閉じた接点は開き、電流が止まります。エル二につながる開いた接点は閉じ、電流が通ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "リレーで接点を切り替える回路では、通電が続く経路を一つずつ追います。",
+      "say": "リレーが作動すると、閉じていた接点は開き、開いていた接点は閉じます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -184,7 +184,7 @@
     {
       "choice_label": "ハ",
       "verdict": "correct",
-      "judgement_span": "L1は消灯するがL2は点灯する。",
+      "judgement_span": "L1は消灯するがL2は点灯する",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -240,6 +240,23 @@
       "literal": "BS",
       "meaning": "変数・規格・分類または図中の文字",
       "reading": "ビーエス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-3",
+      "kind": "table",
+      "title": "押しボタンを押したとき",
+      "rows": [
+        [
+          "L1の接点",
+          "閉から開へ。消灯"
+        ],
+        [
+          "L2の接点",
+          "開から閉へ。点灯"
+        ]
+      ]
     }
   ]
 }

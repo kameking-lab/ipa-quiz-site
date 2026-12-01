@@ -81,7 +81,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。断面のハッチングは細い実線で描きます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -92,7 +92,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "機械製図で切断面を示すハッチングは、細い実線を一定の間隔で並べます。破線は通常、見えない輪郭などに使います。",
+      "say": "切り口には細い破線を並べる、という記述でした。ハッチングは、どこを切って中を見せているかを示す平行な線です。機械製図では、細い途切れない線を間隔をそろえて引きます。途切れる破線は、隠れた輪郭などに使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -102,7 +102,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "断面の切り口を示すハッチングは、一定間隔の細い実線で表します。",
+      "say": "切った面の線と、見えない輪郭の線は違う種類を使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -113,7 +113,7 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "細い破線を規則的に並べた",
+      "judgement_span": "細い破線を規則的に並べたもの",
       "error_span": "細い破線を規則的に並べた",
       "reason_mode": "omitted_trivial",
       "covered_by": [
@@ -123,7 +123,7 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "細い破線を規則的に並べた",
+      "judgement_span": "細い破線を規則的に並べたもの",
       "error_span": "細い破線を規則的に並べた",
       "reason_mode": "detailed",
       "covered_by": [
@@ -166,6 +166,23 @@
       "literal": "誤り（×）",
       "meaning": "真偽法の解答記号",
       "reading": "ばつ、誤り。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-2",
+      "kind": "compare",
+      "title": "切り口と隠れた輪郭の線",
+      "rows": [
+        [
+          "ハッチング",
+          "細い実線を並べる"
+        ],
+        [
+          "隠れた輪郭",
+          "破線"
+        ]
+      ]
     }
   ]
 }
