@@ -1,0 +1,226 @@
+{
+  "question_id": "jobpass-2024-second-gakka-II-q8",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_06second-2.pdf#page=5",
+    "answer_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_06second-ans.pdf"
+  },
+  "original": {
+    "prompt": "コンプライアンスに関する記述の正誤の組み合わせとして、適切なものを選択肢から選べ。\n① オンライン販売をしている会社が、収集した住所や氏名の利用目的に「購入商品や商品カタログの発送のため」と明示して、商品カタログを郵送した。\n② 男性社員からの育児休業取得の申し出に対し、休業期間中の業務の停滞が懸念されたので、そのことを理由に拒否した。\n③ 社員が会社の売上増に貢献するため、半年後に発売される予定の電子機器の商品情報を、広報部の社外発表前にＳＮＳで発信した。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "正 ／ 誤 ／ 誤"
+      },
+      {
+        "label_official": "イ",
+        "text": "正 ／ 正 ／ 誤"
+      },
+      {
+        "label_official": "ウ",
+        "text": "誤 ／ 誤 ／ 正"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "コンプライアンスに関する記述の正誤の組み合わせとして、適切なものを選択肢から一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。組織・業務基本。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "コンプライアンスに関する記述の正誤の組み合わせとして、適切なものを選択肢から選べ。項目1、オンライン販売をしている会社が、収集した住所や氏名の利用目的に購入商品や商品カタログの発送のためと明示して、商品カタログを郵送した。項目2、男性社員からの育児休業取得の申し出に対し、休業期間中の業務の停滞が懸念されたので、そのことを理由に拒否した。項目3、社員が会社の売上増に貢献するため、半年後に発売される予定の電子機器の商品情報を、広報部の社外発表前にエスエヌエスで発信した。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-ア",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。正、誤っている、誤っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-イ",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。正、正しい、誤っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-ウ",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。誤、誤っている、正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "コンプライアンスに関する記述の正誤の組み合わせとして、適切なものを選択肢から一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。正、誤っている、誤っているです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、正しい、誤っている、誤っている、という内容でした。項目1、は示した利用目的の範囲内の使用です。項目2、のように男性の育児休業の申出を業務停滞だけで拒むことや、項目3、の商品の未発表情報を無断で発信することは適切でない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-イ",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、正しい、正しい、誤っている、という内容でした。項目1、は適切だが、要件を満たす労働者が申し出た育児休業を、業務の停滞を理由に拒否することはできません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-ウ",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、誤っている、誤っている、正しい、という内容でした。項目1、は明示した利用目的に沿っている。項目3、の社外発表前の情報は、社員が売上のためであっても独自に外部へ発信してはならない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[ア]",
+      "say": "項目2、のように男性の育児休業の申出を業務停滞だけで拒むことや、項目3、の商品の未発表情報を無断で発信することは適切でない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "正 ／ 誤 ／ 誤",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "正 ／ 正 ／ 誤",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-イ"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "誤 ／ 誤 ／ 正",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-ウ"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "①",
+      "meaning": "番号付きの項目",
+      "reading": "項目1、"
+    },
+    {
+      "literal": "②",
+      "meaning": "番号付きの項目",
+      "reading": "項目2、"
+    },
+    {
+      "literal": "③",
+      "meaning": "番号付きの項目",
+      "reading": "項目3、"
+    },
+    {
+      "literal": "「",
+      "meaning": "引用の区切り",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "引用の区切り",
+      "reading": ""
+    },
+    {
+      "literal": "SNS",
+      "meaning": "英字または略語",
+      "reading": "エスエヌエス"
+    },
+    {
+      "literal": "/",
+      "meaning": "項目区切り",
+      "reading": "、"
+    }
+  ]
+}

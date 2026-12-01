@@ -1,0 +1,341 @@
+{
+  "question_id": "jobpass-2024-second-gakka-II-q32",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_06second-2.pdf#page=21",
+    "answer_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_06second-ans.pdf"
+  },
+  "original": {
+    "prompt": "＜資料１＞、＜資料２＞に関する記述について、空欄に入れるべき語句の組み合わせとして、適切なものを選択肢から選べ。\n\n2022 年から 2023 年にかけて、「惣菜」について、買上点数は 2 . 0 個から 2 . 5 個に、客単価（買上客１人あたりの売上高）は 800 円から ［①］円になっており、買上商品単価（買上商品１個あたりの単価）は ［②］いる。また、2023 年の買上客 1 人あたりの売上総利益が最も低い商品カテゴリーは ［③］で、120 円である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "1,000 ／ 増加して ／ 生鮮食品"
+      },
+      {
+        "label_official": "イ",
+        "text": "1,000 ／ 同一となって ／ 加工食品"
+      },
+      {
+        "label_official": "ウ",
+        "text": "800 ／ 増加して ／ 加工食品"
+      },
+      {
+        "label_official": "エ",
+        "text": "800 ／ 同一となって ／ 生鮮食品"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "ビジネス常識について、適切な組み合わせを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問32。ビジネス常識。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "資料1、資料2に関する記述について、空欄に入れるべき語句の組み合わせとして、適切なものを選択肢から選べ。2022年から2023年にかけて、惣菜について、買上点数は2.0個から2.5個に、客単価、買上客1人あたりの売上高、は800円から、項目1、円になっており、買上商品単価、買上商品1個あたりの単価、は、項目2、いる。また、2023年の買上客1人あたりの売上総利益が最も低い商品カテゴリーは、項目3、で、120円である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "食品スーパーの売上高、売上総利益、買上客数、点数、顧客満足度のグラフです。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-ア",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。1000、増加して、生鮮食品。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-イ",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。1000、同一となって、加工食品。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-ウ",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。800、増加して、加工食品。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-エ",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。800、同一となって、生鮮食品。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ビジネス常識について、適切な組み合わせを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。1000、同一となって、加工食品です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、1000、同一となって、加工食品、という内容でした。客単価は、客1人あたりの売上金額です。惣菜の客単価は60万円割る600人に等しい1000円で、一品当たりは前後とも400円です。2023年の加工食品は12万円割る1000人に等しい120円で、一人当たり利益が最少です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-ア",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、1000、増加して、生鮮食品、という内容でした。2023年の惣菜の客単価1000円は合っている。一品当たりは800割る2.0に等しい1000割る2.5で変わらず、一人当たり利益の最少は加工食品です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-ウ",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、800、増加して、加工食品、という内容でした。加工食品が最低である点は合うが、惣菜の新しい客単価は1000円です。買上点数も増えたため一品の単価は400円のままです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-エ",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、800、同一となって、生鮮食品、という内容でした。一品当たりの惣菜単価は変わらないが、客単価は800円から1000円に増える。一人当たり利益が最低なのは生鮮食品ではなく加工食品です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "2023年の加工食品は12万円割る1000人に等しい120円で、一人当たり利益が最少です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "1,000 ／ 増加して ／ 生鮮食品",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-ア"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "1,000 ／ 同一となって ／ 加工食品",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "800 ／ 増加して ／ 加工食品",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-ウ"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "800 ／ 同一となって ／ 生鮮食品",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-エ"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "①",
+      "meaning": "番号付きの項目",
+      "reading": "項目1、"
+    },
+    {
+      "literal": "②",
+      "meaning": "番号付きの項目",
+      "reading": "項目2、"
+    },
+    {
+      "literal": "③",
+      "meaning": "番号付きの項目",
+      "reading": "項目3、"
+    },
+    {
+      "literal": "「",
+      "meaning": "引用の区切り",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "引用の区切り",
+      "reading": ""
+    },
+    {
+      "literal": "(",
+      "meaning": "補足や式の範囲",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "補足や式の範囲",
+      "reading": "、"
+    },
+    {
+      "literal": "[",
+      "meaning": "範囲の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "]",
+      "meaning": "範囲の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "・",
+      "meaning": "語や項目の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "/",
+      "meaning": "項目区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "÷",
+      "meaning": "除算",
+      "reading": "割る"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "に等しい"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "食品スーパーの売上高、売上総利益、買上客数・点数、顧客満足度のグラフです。"
+    }
+  ],
+  "imageUrls": [
+    "/questions/jobpass/2024-second-grade2/p20.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-answer",
+        "reason-ア",
+        "reason-ウ",
+        "reason-エ"
+      ],
+      "kind": "term_list",
+      "title": "ビジネス常識",
+      "rows": [
+        [
+          "客単価",
+          "客1人あたりの売上金額"
+        ]
+      ]
+    }
+  ]
+}

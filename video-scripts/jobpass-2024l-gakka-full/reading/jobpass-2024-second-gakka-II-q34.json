@@ -1,0 +1,281 @@
+{
+  "question_id": "jobpass-2024-second-gakka-II-q34",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_06second-2.pdf#page=23",
+    "answer_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_06second-ans.pdf"
+  },
+  "original": {
+    "prompt": "＜資料２＞、＜資料３＞に関わる記述について、［ ］で示す部分の語句のうち適切なものを選択肢から選べ。\n\n2022 年と 2023 年を比べると、すべての商品カテゴリーで、その売り場の「商品の価格」 の顧客満足度の増減と買上客数の増減の傾向は［一致している］。また、すべての商品カテゴリーで、その売り場の「［品揃え］」の顧客満足度の増減と買上点数の増減との傾向は一致している。加工食品について見ると、加工食品売り場の「商品の価格」の満足度が高まって、 買上商品単価は［上昇］した。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "一致している"
+      },
+      {
+        "label_official": "イ",
+        "text": "品揃え"
+      },
+      {
+        "label_official": "ウ",
+        "text": "上昇"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "資料2、資料3に関わる記述について、で示す部分の語句のうち適切なものを選択肢から一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問34。ビジネス常識。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "資料2、資料3に関わる記述について、で示す部分の語句のうち適切なものを選択肢から選べ。2022年と2023年を比べると、すべての商品カテゴリーで、その売り場の商品の価格の顧客満足度の増減と買上客数の増減の傾向は、一致している。また、すべての商品カテゴリーで、その売り場の、品揃え、の顧客満足度の増減と買上点数の増減との傾向は一致している。加工食品について見ると、加工食品売り場の商品の価格の満足度が高まって、買上商品単価は、上昇、した。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "食品スーパーの売上高、売上総利益、買上客数、点数、顧客満足度のグラフです。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-ア",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。一致している。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-イ",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。品揃え。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-ウ",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。上昇。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "資料2、資料3に関わる記述について、で示す部分の語句のうち適切なものを選択肢から一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。品揃えです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、品揃え、という内容でした。資料3の品揃えの変化は、資料2の買上点数の変化と対応する。生鮮は低下、加工は同等、惣菜は上昇です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-ア",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、一致している、という内容でした。惣菜では価格の満足度が同等で、買上客数が500人から600人に増えた変化が一致しない。全カテゴリーで一致するとした記述は適切でない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-ウ",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、上昇、という内容でした。加工食品は2022年が70万円割る700人割る4点に等しい250円で、2023年は80万円割る1000人割る4点に等しい200円です。一品当たり単価は上がらず下がっている。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "生鮮は低下、加工は同等、惣菜は上昇です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "一致している",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-ア"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "品揃え",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "上昇",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-ウ"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "「",
+      "meaning": "引用の区切り",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "引用の区切り",
+      "reading": ""
+    },
+    {
+      "literal": "[",
+      "meaning": "範囲の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "]",
+      "meaning": "範囲の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "・",
+      "meaning": "語や項目の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "÷",
+      "meaning": "除算",
+      "reading": "割る"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "に等しい"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "食品スーパーの売上高、売上総利益、買上客数・点数、顧客満足度のグラフです。"
+    }
+  ],
+  "imageUrls": [
+    "/questions/jobpass/2024-second-grade2/p20.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-answer",
+        "reason-ア",
+        "reason-ウ"
+      ],
+      "kind": "compare",
+      "title": "ビジネス常識",
+      "rows": [
+        [
+          "イ 品揃え",
+          "資料3の「品揃え」の変化は、資料2の買上点数の変化と対応する。生鮮は低下"
+        ],
+        [
+          "ア 一致している",
+          "惣菜では価格の満足度が同等で"
+        ],
+        [
+          "ウ 上昇",
+          "加工食品は2022年が70万円÷700人÷4点=250円で"
+        ]
+      ]
+    }
+  ]
+}

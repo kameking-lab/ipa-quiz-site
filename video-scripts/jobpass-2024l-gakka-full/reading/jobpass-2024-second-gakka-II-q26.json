@@ -1,0 +1,189 @@
+{
+  "question_id": "jobpass-2024-second-gakka-II-q26",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_06second-2.pdf#page=16",
+    "answer_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_06second-ans.pdf"
+  },
+  "original": {
+    "prompt": "山倉がお客さまへ提案すべき内容として、最も適切なものを選択肢から選べ。\n\n常連客は日本に暮らす外国人の友人に和菓子を贈りたいが、和菓子の素材や製法を説明する自信がない。店は定番の和菓子をウェブサイトで多言語により紹介している。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "近隣に海外からの旅行客にも人気の高い洋菓子店があるので、お客さまの外国人の友人にも気に入ってもらえると考えて、そちらの洋菓子店の利用をすすめる。"
+      },
+      {
+        "label_official": "イ",
+        "text": "和菓子の魅力を知ってもらうには、当店で先月最も売上が大きかったメニューが適していると考えて勧める。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "定番のお菓子については、当社のホームページで多言語にて紹介していることを伝え、素材や製法のこだわりを伝えやすい定番のお菓子をすすめる。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "山倉がお客さまへ提案すべき内容として、最も適切なものを選択肢から一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問26。コミュニケーション手法。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "山倉がお客さまへ提案すべき内容として、最も適切なものを選択肢から選べ。常連客は日本に暮らす外国人の友人に和菓子を贈りたいが、和菓子の素材や製法を説明する自信がない。店は定番の和菓子をウェブサイトで多言語により紹介している。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-ア",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。近隣に海外からの旅行客にも人気の高い洋菓子店があるので、お客さまの外国人の友人にも気に入ってもらえると考えて、そちらの洋菓子店の利用をすすめる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-イ",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。和菓子の魅力を知ってもらうには、当店で先月最も売上が大きかったメニューが適していると考えて勧める。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-ウ",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。定番のお菓子については、当社のホームページで多言語にて紹介していることを伝え、素材や製法のこだわりを伝えやすい定番のお菓子をすすめる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "山倉がお客さまへ提案すべき内容として、最も適切なものを選択肢から一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。定番のお菓子については、当社のホームページで多言語にて紹介していることを伝え、素材や製法のこだわりを伝えやすい定番のお菓子をすすめる、という選択肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、定番のお菓子については、当社のホームページで多言語にて紹介していることを伝え、という内容でした。日本文化に関心のある相手に向けて特徴を説明しやすい定番を勧め、多言語の紹介ページも案内する。贈り手が伝えたい内容を補える提案です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-ア",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、近隣に海外からの旅行客にも人気の高い洋菓子店があるので、お客さまの外国人の友人にも気に入ってもらえると考えて、という内容でした。相談の目的は友人に和菓子の魅力を伝えることです。別の洋菓子店を案内しても、その希望には応えられない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-イ",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、和菓子の魅力を知ってもらうには、当店で先月最も売上が大きかったメニューが適していると考えて勧める、という内容でした。売上順位は商品を選ぶ材料になり得るが、相手が困っている素材や製法の説明を助ける提案になっていない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "贈り手が伝えたい内容を補える提案です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "近隣に海外からの旅行客にも人気の高い洋菓子店があるので、お客さまの外国人の友人にも気に入ってもらえると考えて、そちらの洋菓子店の利用をすすめる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-ア"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "和菓子の魅力を知ってもらうには、当店で先月最も売上が大きかったメニューが適していると考えて勧める。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-イ"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "定番のお菓子については、当社のホームページで多言語にて紹介していることを伝え、素材や製法のこだわりを伝えやすい定番のお菓子をすすめる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    }
+  ]
+}

@@ -1,0 +1,321 @@
+{
+  "question_id": "jobpass-2024-second-gakka-II-q16",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_06second-2.pdf#page=10",
+    "answer_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_06second-ans.pdf"
+  },
+  "original": {
+    "prompt": "次の貸借対照表の空欄①～④に入れるべき語句・数値の組み合わせとして、適切なものを選択肢から選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "固定資産 ／ 200 ／ 40 ／ 資本金"
+      },
+      {
+        "label_official": "イ",
+        "text": "長期借入金 ／ 180 ／ 40 ／ 買掛金"
+      },
+      {
+        "label_official": "ウ",
+        "text": "固定資産 ／ 200 ／ 60 ／ 資本金"
+      },
+      {
+        "label_official": "エ",
+        "text": "利益 ／ 180 ／ 60 ／ 支払手形"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "組織、業務基本について、適切な組み合わせを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。組織・業務基本。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の貸借対照表の空欄項目1、から項目4、に入れるべき語句、数値の組み合わせとして、適切なものを選択肢から選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "単位は百万円です。資産は流動資産100、空欄1に100、資産合計が空欄2です。負債は流動負債が空欄3、固定負債90。純資産の部は空欄4に50。負債及び純資産合計は資産合計と同じ空欄2です。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-ア",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。固定資産、200、40、資本金。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-イ",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。長期借入金、180、40、買掛金。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-ウ",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。固定資産、200、60、資本金。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-エ",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。利益、180、60、支払手形。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "組織、業務基本について、適切な組み合わせを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。固定資産、200、60、資本金です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、固定資産、200、60、資本金、という内容でした。条件は、流動資産100百万円、固定資産100百万円、固定負債90百万円、資本金50百万円です。すぐに現金に換えにくい資産は固定資産です。この表では流動資産と固定資産を足して200百万円です。資産の合計は負債と純資産を足した額に等しくなります。200から固定負債90と資本金50を引くと、流動負債は60百万円です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-ア",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、固定資産、200、40、資本金、という内容でした。資産合計200百万円と資本金は合うが、流動負債は200引く90引く50に等しい60百万円です。40百万円では貸借が一致しない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-イ",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、長期借入金、180、40、買掛金、という内容でした。長期借入金は負債に分類される。固定資産と流動資産は各100百万円なので、資産合計は180ではなく200百万円です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-エ",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、利益、180、60、支払手形、という内容でした。支払手形は負債に属するので、純資産の50百万円の欄に置けない。資産の二項目を足した合計は200百万円です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "200から固定負債90と資本金50を引くと、流動負債は60百万円です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "固定資産 ／ 200 ／ 40 ／ 資本金",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-ア"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "長期借入金 ／ 180 ／ 40 ／ 買掛金",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-イ"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "固定資産 ／ 200 ／ 60 ／ 資本金",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "利益 ／ 180 ／ 60 ／ 支払手形",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-エ"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "①",
+      "meaning": "番号付きの項目",
+      "reading": "項目1、"
+    },
+    {
+      "literal": "④",
+      "meaning": "番号付きの項目",
+      "reading": "項目4、"
+    },
+    {
+      "literal": "~",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "・",
+      "meaning": "語や項目の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "/",
+      "meaning": "項目区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "−",
+      "meaning": "減算",
+      "reading": " 引く "
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "に等しい"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "単位は百万円です。資産は流動資産100、空欄1に100、資産合計が空欄2です。負債は流動負債が空欄3、固定負債90。純資産の部は空欄4に50。負債及び純資産合計は資産合計と同じ空欄2です。"
+    }
+  ],
+  "imageUrls": [
+    "/questions/jobpass/2024-second-grade2/p10.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "calc",
+      "title": "組織・業務基本の計算",
+      "pinned_numbers": [
+        "流動資産 100百万円",
+        "固定資産 100百万円",
+        "固定負債 90百万円",
+        "資本金 50百万円"
+      ],
+      "rows": [
+        [
+          "条件",
+          "流動資産 100百万円、固定資産 100百万円、固定負債 90百万円"
+        ],
+        [
+          "式 1",
+          "100 + 100 = 200百万円"
+        ],
+        [
+          "式 2",
+          "200 − 90 − 50 = 60百万円"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}
