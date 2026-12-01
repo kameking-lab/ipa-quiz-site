@@ -135,7 +135,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。75度です。",
+      "say": "正解はロ。脚立の脚と水平面が作る角度は、75度以下です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "労働安全衛生規則第528条は、脚と水平面との角度を75度以下と定めています。空欄には、その上限の75が入ります。",
+      "say": "ロの75度は、労働安全衛生規則で定める角度の上限です。水平な床と、斜めに開いた脚の間の角度を測ります。脚をほとんど垂直に立てると角度が大きくなり、80度では上限を超えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +156,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "空欄には、その上限の75が入ります。",
+      "say": "脚立の角度は、左右の脚の間ではなく、片方の脚と水平な面の間で測ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -168,7 +168,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "80",
-      "error_span": "80",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -184,7 +184,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "70",
-      "error_span": "70",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -192,15 +192,33 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "60",
-      "error_span": "60",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     }
   ],
   "evidence": [
     {
-      "claim": "労働安全衛生規則第528条の脚立の角度。",
+      "claim": "労働安全衛生規則第528条の脚立の角度",
       "source": "https://laws.e-gov.go.jp/law/347M50002000032"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "脚立の角度の測り方",
+      "rows": [
+        [
+          "角度を作る2つの線",
+          "脚立の脚と水平面"
+        ],
+        [
+          "規則で定める上限",
+          "75°以下"
+        ]
+      ],
+      "caption": "左右の脚どうしの角度と区別"
     }
   ]
 }

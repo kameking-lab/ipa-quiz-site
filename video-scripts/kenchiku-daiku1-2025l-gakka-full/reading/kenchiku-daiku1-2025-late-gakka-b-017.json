@@ -112,7 +112,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。敷桁の継手位置は、柱上で追掛け大栓継ぎとするという選択肢です。",
+      "say": "正解はイ。敷桁の追掛け大栓継ぎの位置を、柱の真上としたところです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "敷桁の追掛け大栓継ぎを柱上に設けるという位置の指定が誤りです。継手の名称と位置の両方を確認します。",
+      "say": "イは、横に続く敷桁を、かみ合わせて栓で留める継手の話です。問題は継手の形だけでなく、柱に対してどこに作るかです。追掛け大栓継ぎを用いても、柱の真上を継手位置とする説明は適切ではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -133,7 +133,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。陸ばりを敷桁へ渡りあご掛けとし、継手を添え板当てボルト締めとする記述は適切です。",
+      "say": "ロの陸ばりは、屋根の下で水平に渡る梁です。敷桁と組む部分には渡りあご掛けを使い、梁をつなぐ部分には板を添えてボルトを締めます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。たる木の継手を母屋上で乱継ぎとし、くぎ打ちする記述は適切です。",
+      "say": "ハでは、斜面に沿うたる木を母屋の上でつなぎます。乱継ぎは、複数の継ぎ目が同じ場所にそろわないようにする方法です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -155,7 +155,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。棟木と真束の仕口を輪なぎほぞとする記述は適切です。",
+      "say": "ニでは、屋根の頂上を通る棟木と、その下に立つ真束を輪なぎほぞで組み合わせます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -166,7 +166,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "継手の名称と位置の両方を確認します。",
+      "say": "加工方法の名前が合っていても、継ぎ目の位置が合うかを確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -177,8 +177,8 @@
     {
       "choice_label": "イ",
       "verdict": "correct",
-      "judgement_span": "敷桁の継手位置は、柱上で追掛け大栓継ぎとする。",
-      "error_span": "敷桁の継手位置は、柱上で追掛け大栓継ぎとする。",
+      "judgement_span": "柱上で",
+      "error_span": "柱上で",
       "reason_mode": "brief",
       "covered_by": "s09"
     },
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "陸ばりは、敷桁へ渡りあご掛けとし、継手は添え板当てボルト締めとする。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -195,7 +195,7 @@
       "verdict": "incorrect",
       "judgement_span": "たる木の継手位置は、母屋上で乱継ぎとし、くぎ打ちとする。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -203,8 +203,34 @@
       "verdict": "incorrect",
       "judgement_span": "棟木と真束の仕口は、輪なぎほぞとする。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "屋根の骨組みをつなぐ場所",
+      "rows": [
+        [
+          "敷桁",
+          "継手を柱の真上とする説明は誤り"
+        ],
+        [
+          "陸ばりと敷桁",
+          "渡りあご掛け"
+        ],
+        [
+          "たる木の継手",
+          "母屋の上で継ぎ目をずらす"
+        ],
+        [
+          "棟木と真束",
+          "輪なぎほぞ"
+        ]
+      ],
+      "caption": "継手と仕口の位置を確かめる"
     }
   ]
 }

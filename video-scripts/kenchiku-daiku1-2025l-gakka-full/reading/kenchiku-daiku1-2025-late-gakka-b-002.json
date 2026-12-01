@@ -117,7 +117,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。目違い継ぎと桁です。",
+      "say": "正解はニ。目違い継ぎを桁に用いるという組み合わせです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "目違い継ぎは、継ぎ目のずれを抑えるためにかみ合わせる継手です。この組合せで桁に用いる代表的な継手には、追掛け大栓継ぎや腰掛けかま継ぎがあります。",
+      "say": "ニは、屋根などを支える横長の桁に目違い継ぎを用いるとしています。目違い継ぎは、継ぎ目がずれないように材をかみ合わせます。ここで問う桁の代表的な継手は、組んだ材を大きな栓で抜けないようにする追掛け大栓継ぎなどです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -138,7 +138,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。和小屋のはりに台持ち継ぎを用いる組合せは適切です。",
+      "say": "イの台持ち継ぎは、和小屋の梁を長さ方向につなぐのに使う組み合わせです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。たる木とそぎ継ぎの組合せは適切です。",
+      "say": "ロのそぎ継ぎは、斜めに削った端を重ねる継手です。屋根の傾きに沿うたる木にも用います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。母屋と腰掛けあり継ぎの組合せは適切です。",
+      "say": "ハの腰掛けあり継ぎは、段に載せて、先の広い形でかみ合わせる継手です。屋根の途中でたる木を受ける母屋に使う組み合わせです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "この組合せで桁に用いる代表的な継手には、追掛け大栓継ぎや腰掛けかま継ぎがあります。",
+      "say": "継手を判定するには、つなぐ材の位置と、継ぎ目にかかる力に注目します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -184,7 +184,7 @@
       "verdict": "incorrect",
       "judgement_span": "台持ち継ぎ　和小屋のはり",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "そぎ継ぎ　たる木",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -200,7 +200,7 @@
       "verdict": "incorrect",
       "judgement_span": "腰掛けあり継ぎ　母屋",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -210,6 +210,37 @@
       "error_span": "目違い継ぎ　桁",
       "reason_mode": "brief",
       "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "継手と使う場所",
+      "rows": [
+        [
+          "桁",
+          "追掛け大栓継ぎなど"
+        ],
+        [
+          "和小屋の梁",
+          "台持ち継ぎ"
+        ],
+        [
+          "たる木",
+          "そぎ継ぎ"
+        ],
+        [
+          "母屋",
+          "腰掛けあり継ぎ"
+        ]
+      ],
+      "caption": "部材ごとに納め方を判断"
     }
   ]
 }

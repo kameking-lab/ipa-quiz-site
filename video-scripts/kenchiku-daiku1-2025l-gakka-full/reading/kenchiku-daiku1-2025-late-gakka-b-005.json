@@ -136,7 +136,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。両端がゼロで中央が最も下に出る三角形です。",
+      "say": "正解はロ。両端がゼロで、中央がいちばん大きくなる三角形です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -147,7 +147,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "両端で0、中央の集中荷重点で最大となる三角形の曲げモーメント図が正解です。左右対称の荷重条件に対応します。",
+      "say": "ロの三角形は、梁を曲げようとする作用の強さを位置ごとに表します。梁は両端で支えられ、中央だけで下向きの力を受けます。端では曲げの作用がゼロです。端から中央に進むほど支点からの距離が増え、曲げが直線的に強まります。反対側も同じです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -157,7 +157,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。曲げモーメントは、はりの全区間で一定にはなりません。",
+      "say": "イは荷重のある位置から離れても曲げの強さが一定になる形です。この梁では、支点からどれだけ離れたかで強さが変わります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。中央の曲げモーメントはゼロではありません。",
+      "say": "ハでは中央の値がゼロです。中央に力がかかるこの梁では、中央が最大になります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。無荷重区間でせん断力が一定になるため、曲げモーメントは階段状ではなく直線状に変化します。",
+      "say": "ニのような階段状にもなりません。荷重のない各区間では、曲げの大きさが一定の割合で変わります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -190,7 +190,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "左右対称の荷重条件に対応します。",
+      "say": "曲げモーメント図は、支点の値と、力を受ける場所までの変化を順に見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -202,8 +202,8 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "図イ",
-      "error_span": "図イ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -218,16 +218,16 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "図ハ",
-      "error_span": "図ハ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "図ニ",
-      "error_span": "図ニ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -236,6 +236,31 @@
       "id": "fig-1",
       "kind": "diagram",
       "audio_mode": "overview"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/kenchiku-daiku1/2025-late-b05.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "steps",
+      "title": "単純梁の曲げモーメント",
+      "rows": [
+        [
+          "左の支点",
+          "曲げモーメントは0"
+        ],
+        [
+          "中央の集中荷重点",
+          "最大になる"
+        ],
+        [
+          "右の支点",
+          "再び0まで下がる"
+        ]
+      ],
+      "caption": "支点から中央へ直線で変化"
     }
   ]
 }

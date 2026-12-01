@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。ぎんなん面です。",
+      "say": "正解はイ。段と外に出る丸みを組み合わせた、ぎんなん面です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -143,7 +143,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "図は、角に段と丸みを組み合わせたぎんなん面です。曲線だけでなく、その付け根の段の形も確認します。",
+      "say": "イのぎんなん面は、木材の角を取った断面に、ふくらんだ曲線と、その両端の段が見えます。面の名前は、断面に段があるかと、丸みがどちらへ向くかで判断します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。しゃくり面は段を付けた形で、この断面のように段と丸みを組み合わせた名称とは異なります。",
+      "say": "ロのしゃくり面は、角に段を作った形です。設問のような曲線と段の組み合わせではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。丸面は角に丸みを付けた面です。この図は丸みの両端に段があります。",
+      "say": "ハの丸面は、角を丸く削ったものです。設問の断面は、丸みの両端に段も付いています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。さじ面は内へくぼむ曲線が特徴です。この図の曲線は外に出ています。",
+      "say": "ニのさじ面は、さじのように内へくぼむ曲線です。設問では外へふくらんでいます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "曲線だけでなく、その付け根の段の形も確認します。",
+      "say": "面を見分けるには、曲線の向きと、曲線の両端の段に注目します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -206,24 +206,24 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "しゃくり面",
-      "error_span": "しゃくり面",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "丸面",
-      "error_span": "丸面",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "さじ面",
-      "error_span": "さじ面",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -232,6 +232,40 @@
       "id": "fig-1",
       "kind": "diagram",
       "audio_mode": "overview"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/kenchiku-daiku1/2025-late-b18.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "木材の角を加工した面",
+      "rows": [
+        [
+          "ぎんなん面",
+          "外向きの丸みと両端の段"
+        ],
+        [
+          "しゃくり面",
+          "段がある"
+        ],
+        [
+          "丸面",
+          "角を丸くする"
+        ],
+        [
+          "さじ面",
+          "内側へくぼむ曲線"
+        ]
+      ],
+      "caption": "丸みが外に出るか、内にくぼむか"
     }
   ]
 }

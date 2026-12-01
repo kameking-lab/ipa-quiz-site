@@ -112,7 +112,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。契約書の作成です。",
+      "say": "正解はロ。契約書の作成は、施工の方法を決める作業に直接は含まれません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "契約書の作成は契約に関する手続です。この設問では、施工方法や工程を具体化するために直接必要な作業とは区別します。",
+      "say": "ロは、工事を依頼する人と請け負う人が、取り決めを書類にすることです。施工計画で直接決めるのは、現場で何をどう作り、どの順番で進めるかです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -133,7 +133,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。周辺状況の調査は、搬入や作業方法などを計画するうえで直接必要です。",
+      "say": "イの現場の周りの調査は、車が入れる道や資材を置ける場所を確かめるために必要です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。工程表の作成は、作業の順序や日程を定める施工計画に直接必要です。",
+      "say": "ハの工程表の作成は、各仕事の順番と日程を決める作業です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -155,7 +155,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。設計図書の確認は、施工する内容や条件を把握するために直接必要です。",
+      "say": "ニの設計図書の確認は、何をどこに作るのか、どの材料を使うのかを確認する作業です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -166,7 +166,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "この設問では、施工方法や工程を具体化するために直接必要な作業とは区別します。",
+      "say": "契約手続と、現場の条件・方法・日程を具体化する施工計画を区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -178,8 +178,8 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "工事現場の周囲の状況調査",
-      "error_span": "工事現場の周囲の状況調査",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -194,17 +194,44 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "工程表の作成",
-      "error_span": "工程表の作成",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "設計図書の確認",
-      "error_span": "設計図書の確認",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "施工計画の判断材料",
+      "rows": [
+        [
+          "周囲の調査",
+          "搬入路・作業場所"
+        ],
+        [
+          "工程表",
+          "仕事の順序・日程"
+        ],
+        [
+          "設計図書",
+          "工事の内容・材料"
+        ]
+      ],
+      "caption": "契約書の作成は契約手続"
     }
   ]
 }

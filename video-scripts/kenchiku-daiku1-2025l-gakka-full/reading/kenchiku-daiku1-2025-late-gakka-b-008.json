@@ -112,7 +112,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。隅木側面で、たる木下端線と出中の交点であるという選択肢です。",
+      "say": "正解はハ。たる木の下端線と、出中の交点です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "入隅木の峠は、隅木側面におけるたる木下端線と出中の交点です。断面が十分大きいという設問条件の下で判断します。",
+      "say": "ハは、入隅木の側面で2本の基準の線が交わる位置を示します。入隅木は、屋根面が内側に折れ合う所に通る材です。隅木の断面がたる木より十分大きいので、隅木自身の下端ではなく、受けるたる木の下端の延長を基準にします。その線と出中が交わる所が峠です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -133,7 +133,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。出中は正答と共通ですが、基準とする線が隅木下端線になっています。",
+      "say": "イは出中を使うところは合っています。ただし、基準の線を隅木自身の下端としています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。隅木下端線と入中を組み合わせており、正答のたる木下端線と出中とは異なります。",
+      "say": "ロは隅木の下端と入中を組み合わせています。基準の線と、交わらせる位置の両方が違います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -155,7 +155,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。たる木下端線は正しいものの、交点の基準が出中ではなく入中になっています。",
+      "say": "ニのたる木の下端線は合っています。交点は入中ではなく出中です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -166,7 +166,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "断面が十分大きいという設問条件の下で判断します。",
+      "say": "断面の大きさの条件を確認してから、どの材の下端線をどの基準点と交わらせるかを判断します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -178,16 +178,16 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "隅木側面で、隅木下端線と出中の交点である。",
-      "error_span": "隅木側面で、隅木下端線と出中の交点である。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "隅木側面で、隅木下端線と入中の交点である。",
-      "error_span": "隅木側面で、隅木下端線と入中の交点である。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -202,9 +202,31 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "隅木側面で、たる木下端線と入中の交点である。",
-      "error_span": "隅木側面で、たる木下端線と入中の交点である。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "入隅木の峠を決める条件",
+      "rows": [
+        [
+          "断面の条件",
+          "隅木がたる木より十分大きい"
+        ],
+        [
+          "下端線",
+          "たる木の下端線"
+        ],
+        [
+          "交わらせる位置",
+          "出中"
+        ]
+      ],
+      "caption": "隅木の下端線や入中と取り違えない"
     }
   ]
 }

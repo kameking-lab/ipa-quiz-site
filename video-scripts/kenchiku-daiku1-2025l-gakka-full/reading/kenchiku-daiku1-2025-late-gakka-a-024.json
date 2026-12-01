@@ -90,7 +90,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。この記述は正しいです。",
+      "say": "正解はまる。設問の木造住宅では、原則として地面から床の上まで45センチメートル以上です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -101,7 +101,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "建築基準法施行令第22条は、最下階の居室の床が木造の場合、原則として地面から床上面まで45センチメートル以上としています。床下をコンクリート等で覆う場合などの例外があるため、設問の原則としてという条件も確認します。",
+      "say": "設問は、建築基準法関係法令で定める原則の高さを聞いています。最下階の居室の床が木造の場合、床のすぐ下の地面から、床の上面までを測ります。床下をコンクリートなどで覆う場合には例外があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -111,7 +111,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "床下をコンクリート等で覆う場合などの例外があるため、設問の原則としてという条件も確認します。",
+      "say": "45センチメートルを測る両端は、地面と床の上面です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -131,7 +131,7 @@
       "choice_label": "×",
       "verdict": "incorrect",
       "judgement_span": "誤り（×）",
-      "error_span": "誤り（×）",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
     }
@@ -150,8 +150,30 @@
   ],
   "evidence": [
     {
-      "claim": "建築基準法施行令第22条の居室の床の高さ。",
+      "claim": "建築基準法施行令第22条の居室の床の高さ",
       "source": "https://laws.e-gov.go.jp/law/325CO0000000338"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "table",
+      "title": "最下階の木造床の高さ",
+      "rows": [
+        [
+          "対象",
+          "最下階の居室で床が木造"
+        ],
+        [
+          "測る位置",
+          "直下の地面 → 床の上面"
+        ],
+        [
+          "原則の下限",
+          "45 cm以上"
+        ]
+      ],
+      "caption": "床下をコンクリート等で覆う場合などは例外"
     }
   ]
 }

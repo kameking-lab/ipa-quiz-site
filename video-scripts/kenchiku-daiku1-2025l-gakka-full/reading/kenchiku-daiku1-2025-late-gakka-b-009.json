@@ -113,7 +113,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。中勾の返し勾配です。",
+      "say": "正解はロ。中勾の返し勾配を使います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "棒隅木に取り合う広小舞の向留めでは、中勾の返し勾配を使います。加工箇所とさしがねの勾配を対応させます。",
+      "say": "ロの中勾の返しは、屋根の縁を覆う広小舞を、角に向かう棒隅木の所で合わせる角度です。向留めは、角で出会う材の先を切り、切り口を合わせる加工です。さしがねで直角の2辺に取る長さを、中勾の返しに合わせます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。広小舞の向留めに用いるのは中勾の返し勾配です。隅中勾と取り違えないようにします。",
+      "say": "イの隅中勾の返しは、中勾に似た名前ですが、問われた広小舞の向留めに用いる組み合わせとは違います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。長玄の返し勾配は、この設問の広小舞の向留めに対応する正答ではありません。",
+      "say": "ハは長玄の返しです。長玄に関係する別の斜めの関係を、ここで使う中勾と取り違えています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。平勾配の返し勾配ではなく、中勾の返し勾配を選びます。",
+      "say": "ニは平勾配の返しです。平の屋根面の傾きを、そのまま角で合わせる勾配として扱うことはできません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -167,7 +167,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "加工箇所とさしがねの勾配を対応させます。",
+      "say": "加工する場所が広小舞の向留めなら、中勾と、その返しを対応させます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -179,8 +179,8 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "隅中勾の返し勾配",
-      "error_span": "隅中勾の返し勾配",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -195,17 +195,39 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "長玄の返し勾配",
-      "error_span": "長玄の返し勾配",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "平勾配の返し勾配",
-      "error_span": "平勾配の返し勾配",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "steps",
+      "title": "広小舞の向留めを判断する",
+      "rows": [
+        [
+          "加工する材",
+          "屋根の縁の広小舞"
+        ],
+        [
+          "場所",
+          "棒隅木に取り合う角"
+        ],
+        [
+          "さしがね",
+          "中勾の返し勾配"
+        ]
+      ],
+      "caption": "加工する場所から勾配を選ぶ"
     }
   ]
 }

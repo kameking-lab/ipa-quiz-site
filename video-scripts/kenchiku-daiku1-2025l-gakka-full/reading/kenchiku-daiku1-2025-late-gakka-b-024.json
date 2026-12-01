@@ -117,7 +117,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。引張り力を負担する筋かいは、厚さ1点3センチメートル以上で幅10センチメートル以上の木材を使用したものとしなければならないという選択肢です。",
+      "say": "正解はハ。引っ張りを受ける木の筋かいを、厚さ1点3センチメートル以上とした記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "引張力を負担する木製筋かいは、厚さ1点5センチメートル以上・幅9センチメートル以上が規定の寸法です。厚さ1点3センチメートルでは規定を満たさず、この肢が誤りです。",
+      "say": "ハの筋かいは、柱と梁の間に斜めに入れて、建物が横に傾くのを防ぐ部材です。引っ張られる木の筋かいの下限は、厚さ1点5センチメートル、幅9センチメートルです。幅が10センチメートルあっても、厚さが1点3センチメートルなら、厚さの条件を満たしません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -138,7 +138,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。端部を金物で緊結するという記述は、この試験の適切な肢です。筋かいの端部と柱・横架材の取合いを確認します。",
+      "say": "イでは筋かいの端を、柱と横材の接合部に近い所で金物により留めています。筋かいから骨組みに力を伝えるためです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。圧縮力を負担する木製筋かいの厚さ3センチメートル以上・幅9センチメートル以上という寸法は、施行令第45条に対応します。",
+      "say": "ロの押し縮められる木の筋かいは、厚さ3センチメートル以上、幅9センチメートル以上です。引っ張る場合と厚さが違います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。筋かいの欠込みを原則禁止し、たすき掛けで必要な補強を行う場合を例外とする記述は適切です。",
+      "say": "ニの欠込みは、部材を一部削ることです。原則できませんが、たすき掛けのために必要な補強を行う場合は例外です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "厚さ1点3センチメートルでは規定を満たさず、この肢が誤りです。",
+      "say": "木の筋かいの寸法は、引張りと圧縮で厚さを分け、幅と両方の条件を確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -184,7 +184,7 @@
       "verdict": "incorrect",
       "judgement_span": "筋かいは、その端部を、柱とはりその他の横架材との仕口に接近してボルト、かすがい、くぎ、その他の金物で緊結しなければならない。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -192,14 +192,14 @@
       "verdict": "incorrect",
       "judgement_span": "圧縮力を負担する筋かいは、厚さ3cm以上で幅9cm以上の木材を使用したものとしなければならない。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "ハ",
       "verdict": "correct",
-      "judgement_span": "引張り力を負担する筋かいは、厚さ1.3cm以上で幅10cm以上の木材を使用したものとしなければならない。",
-      "error_span": "引張り力を負担する筋かいは、厚さ1.3cm以上で幅10cm以上の木材を使用したものとしなければならない。",
+      "judgement_span": "厚さ1.3cm以上",
+      "error_span": "厚さ1.3cm以上",
       "reason_mode": "brief",
       "covered_by": "s09"
     },
@@ -208,14 +208,40 @@
       "verdict": "incorrect",
       "judgement_span": "筋かいをたすき掛けにするために必要な補強を行う場合を除き、筋かいに欠込みをしてはならない。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     }
   ],
   "evidence": [
     {
-      "claim": "建築基準法施行令第45条の筋かい。",
+      "claim": "建築基準法施行令第45条の筋かいの寸法、緊結、欠込み",
       "source": "https://laws.e-gov.go.jp/law/325CO0000000338"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "木製筋かいの寸法と加工",
+      "rows": [
+        [
+          "引張りを負担",
+          "厚さ1.5 cm以上・幅9 cm以上"
+        ],
+        [
+          "圧縮を負担",
+          "厚さ3 cm以上・幅9 cm以上"
+        ],
+        [
+          "欠込み",
+          "原則禁止。たすき掛けに必要な補強を行う場合は例外"
+        ]
+      ],
+      "caption": "厚さと幅の両方を満たす必要がある"
     }
   ]
 }

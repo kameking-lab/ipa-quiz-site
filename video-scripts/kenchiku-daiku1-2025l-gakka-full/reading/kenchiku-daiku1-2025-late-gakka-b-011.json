@@ -113,7 +113,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。半勾配です。",
+      "say": "正解はハ。桁の側面に掛かる部分の勾配は、半勾配です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "棒隅木の桁側面落掛かりに対応するのは半勾配です。隅木全体の傾きと、桁側面に現れる加工の勾配を区別します。",
+      "say": "ハの半勾配は、棒隅木が桁の横の面に掛かる部分の傾きです。桁は上に載る材を支える横長の木です。隅木全体が屋根の角へ上る傾きと、横の面で受ける加工の傾きは同じではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。桁側面落掛かりの勾配として問われているのは隅勾配ではありません。",
+      "say": "イの隅勾配は、屋根の角へ斜めに続く方向の傾きを見ます。桁の側面での傾きとは区別します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。平勾配をそのまま使うのではなく、半勾配を選びます。",
+      "say": "ロの平勾配は、屋根の面をまっすぐ上る方向の傾きです。そのまま側面に写す勾配ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。長玄勾配は、設問の桁側面落掛かりの勾配に対応しません。",
+      "say": "ニの長玄勾配は別の加工に関わる勾配です。ここで指定された桁側面の落掛かりは半勾配です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -167,7 +167,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "隅木全体の傾きと、桁側面に現れる加工の勾配を区別します。",
+      "say": "隅木について聞かれたら、材の全体の傾きか、接する面に現れる傾きかを判断します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -179,16 +179,16 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "隅勾配",
-      "error_span": "隅勾配",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "平勾配",
-      "error_span": "平勾配",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -203,9 +203,31 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "長玄勾配",
-      "error_span": "長玄勾配",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "隅木と桁で見る勾配",
+      "rows": [
+        [
+          "桁の側面の落掛かり",
+          "半勾配"
+        ],
+        [
+          "屋根の平の流れ",
+          "平勾配"
+        ],
+        [
+          "隅へ向かう流れ",
+          "隅勾配"
+        ]
+      ],
+      "caption": "問われた面を先に確かめる"
     }
   ]
 }

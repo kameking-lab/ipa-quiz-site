@@ -116,7 +116,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。水杭、次に、水盛り、次に、水貫です。",
+      "say": "正解はイ。水杭、水盛り、水貫の順です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -127,7 +127,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "まず水杭を立て、水盛りで高さの基準を移し、その基準に合わせて水貫を取り付けます。作業の基準を作る順序が適切です。",
+      "say": "イは、最初に杭を立て、そのあとで高さを写し、板を取り付ける順番です。水杭は、基準を作るために立てる杭です。水盛りは、その杭へ水平の高さを写すことです。水貫は印に合わせて杭に留める横の板です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -137,7 +137,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。水杭を立てる前に水貫を先行させており、順序が逆です。",
+      "say": "ロは水貫を水杭より先に置きます。水貫を取り付けるには、先にその板を受ける杭が必要です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。水貫の前に水盛りを行い、高さの基準を決める必要があります。",
+      "say": "ハは杭の次に水貫を取り付けます。板の高さをそろえるには、先に水盛りで高さの印を付けます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。水杭が最後になっており、水杭から始める適切な順序ではありません。",
+      "say": "ニは水杭を最後にしています。高さを写す相手がいないまま、水盛りを先に行うことはできません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "作業の基準を作る順序が適切です。",
+      "say": "先に足場となる杭を立て、高さを決めてから、その高さに板を取り付けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -190,24 +190,24 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "水貫 → 水杭 → 水盛り",
-      "error_span": "水貫 → 水杭 → 水盛り",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "水杭 → 水貫 → 水盛り",
-      "error_span": "水杭 → 水貫 → 水盛り",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "水盛り → 水貫 → 水杭",
-      "error_span": "水盛り → 水貫 → 水杭",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     }
   ],
@@ -216,6 +216,28 @@
       "literal": "→",
       "meaning": "並び順",
       "reading": "次に"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "steps",
+      "title": "水盛りと遣方の順序",
+      "rows": [
+        [
+          "水杭",
+          "杭を立てる"
+        ],
+        [
+          "水盛り",
+          "杭に水平の高さを写す"
+        ],
+        [
+          "水貫",
+          "印に合わせて横の板を留める"
+        ]
+      ],
+      "caption": "高さを決めてから板を取り付ける"
     }
   ]
 }
