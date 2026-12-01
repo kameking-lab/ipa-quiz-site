@@ -119,7 +119,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[e]",
-      "say": "正解はイー。僧帽弁閉鎖不全症です。",
+      "say": "正解はイー。心尖部で心臓が縮む間ずっと高い音が聞こえるなら、僧帽弁閉鎖不全症を考えます。",
       "transform_codes": [
         "label"
       ],
@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "収縮中に左室から左房へ逆流し、心尖部で高調な全収縮期雑音を生じる。",
+      "say": "イーは僧帽弁がしっかり閉じない状態です。左心室が縮む間、血の一部が左心房へ逆流します。その間ずっと、心臓の先端に近い心尖部で高い雑音が聞こえます。",
       "transform_codes": [
         "format"
       ],
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーについて、胸骨左縁での聴取が鑑別の手がかりとなります。",
+      "say": "エーの心室中隔欠損は、左右の心室を隔てる壁に穴がある病気です。雑音は胸の真ん中の骨の左側で強く聞こえることが多いです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -149,7 +149,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーについて、通常は駆出性で、心尖部の全収縮期雑音とパターンが異なる。",
+      "say": "ビーの大動脈弁狭窄では、血を送り出す出口が狭くなります。送り出す途中で強くなる雑音で、心尖部で収縮中ずっと聞こえる音とは違います。",
       "transform_codes": [
         "format"
       ],
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シーについて、肺動脈弁領域の駆出性雑音を生じる。",
+      "say": "シーの肺動脈弁狭窄も、出口が狭くなる病気です。肺動脈の弁に近い領域で、血を送り出すときの雑音が聞こえます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -169,7 +169,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディーについて、全収縮期雑音でも、通常の最強点は胸骨左縁下部。",
+      "say": "ディーの三尖弁閉鎖不全でも、収縮中を通して音が聞こえます。ただし通常は、胸骨の左側の下寄りが最も強い場所です。",
       "transform_codes": [
         "format"
       ],
@@ -179,7 +179,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "収縮中に左室から左房へ逆流し、心尖部で高調な全収縮期雑音を生じる。",
+      "say": "心雑音は、心臓が動くどの時間に、胸のどの位置で強く聞こえるかで見分けます。",
       "transform_codes": []
     }
   ],
@@ -188,7 +188,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "心室中隔欠損症",
-      "error_span": "心室中隔欠損症",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -196,7 +196,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "大動脈弁狭窄症",
-      "error_span": "大動脈弁狭窄症",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -204,7 +204,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "肺動脈弁狭窄症",
-      "error_span": "肺動脈弁狭窄症",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -212,7 +212,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "三尖弁閉鎖不全症",
-      "error_span": "三尖弁閉鎖不全症",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     },
@@ -223,6 +223,33 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "収縮期の雑音を聴く場所",
+      "rows": [
+        [
+          "僧帽弁閉鎖不全",
+          "心尖部。収縮中を通して聞こえる"
+        ],
+        [
+          "三尖弁閉鎖不全",
+          "胸骨左縁下部。収縮中を通して聞こえる"
+        ],
+        [
+          "弁の狭窄",
+          "血液を送り出すときの雑音"
+        ]
+      ]
     }
   ]
 }

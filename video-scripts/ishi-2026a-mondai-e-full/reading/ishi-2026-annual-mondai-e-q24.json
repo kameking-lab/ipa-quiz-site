@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[e]",
-      "say": "正解はイー。対象者は理由を説明することなく研究参加の同意を撤回できる、という選択肢です。",
+      "say": "正解はイー。参加の同意は、理由を説明せずに撤回できます。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "参加は任意であり、同意した後も理由を説明せず撤回できる。",
+      "say": "イーは、研究に参加するという同意を理由なしで取り消せるという記述です。参加が本人の自由なら、途中でやめたいと思ったときも理由を述べる必要はありません。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーについて、資金源は倫理上の透明性に関わる情報。",
+      "say": "エーは資金源を秘密にするとしています。誰が資金を出したかは、結果に影響する利害がないか見るため、明らかにします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーについて、侵襲がない場合も審査の必要性は研究の類型、手順に従う。",
+      "say": "ビーは体を傷つけるような処置がなければ審査が要らないとしています。体への負担がない場合も、研究の種類や手順に従って審査の必要性を判断します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シーについて、未成年者にも理解力に合わせた説明を検討する。",
+      "say": "シーは13歳未満に目的を伝えないとしています。子どもにも、理解できる言葉で説明することを考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -174,7 +174,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディーについて、対象者の負担とリスクを評価し、保護を優先する。",
+      "say": "ディーは研究目的を参加者のリスクより優先するとしています。研究では、参加者の権利や安全を守り、負担を評価します。",
       "transform_codes": [
         "format"
       ],
@@ -184,7 +184,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "参加は任意であり、同意した後も理由を説明せず撤回できる。",
+      "say": "研究への参加は本人の自由で、その自由は一度同意した後も守られます。",
       "transform_codes": []
     }
   ],
@@ -192,32 +192,32 @@
     {
       "choice_label": "a",
       "verdict": "incorrect",
-      "judgement_span": "研究の資金源は秘匿する。",
-      "error_span": "研究の資金源は秘匿する。",
+      "judgement_span": "資金源は秘匿",
+      "error_span": "資金源は秘匿",
       "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "b",
       "verdict": "incorrect",
-      "judgement_span": "侵襲を伴わない研究の倫理審査は不要である。",
-      "error_span": "侵襲を伴わない研究の倫理審査は不要である。",
+      "judgement_span": "倫理審査は不要",
+      "error_span": "倫理審査は不要",
       "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "c",
       "verdict": "incorrect",
-      "judgement_span": "13 歳未満の子どもには研究の目的を伝えない。",
-      "error_span": "13 歳未満の子どもには研究の目的を伝えない。",
+      "judgement_span": "研究の目的を伝えない",
+      "error_span": "研究の目的を伝えない",
       "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "d",
       "verdict": "incorrect",
-      "judgement_span": "研究目的の重要性は対象者のリスクより優先される。",
-      "error_span": "研究目的の重要性は対象者のリスクより優先される。",
+      "judgement_span": "対象者のリスクより優先",
+      "error_span": "対象者のリスクより優先",
       "reason_mode": "brief",
       "covered_by": "s14"
     },
@@ -234,6 +234,37 @@
     {
       "claim": "正答の解説で参照する原データの出典",
       "source": "https://www.mhlw.go.jp/web/t_doc?dataId=00012250&dataType=0&pageNo=1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "医学研究で参加者を守る",
+      "rows": [
+        [
+          "参加",
+          "本人が自由に決める"
+        ],
+        [
+          "撤回",
+          "理由の説明は不要"
+        ],
+        [
+          "説明",
+          "子どもにも理解力に合わせる"
+        ],
+        [
+          "研究の評価",
+          "負担や利害を確認"
+        ]
+      ]
     }
   ]
 }

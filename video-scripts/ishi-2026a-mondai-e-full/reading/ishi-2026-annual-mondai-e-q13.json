@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[e]",
-      "say": "正解はイー。ご自分の病状についてどのように理解されているのか、わかる範囲で教えてくださいです。",
+      "say": "正解はイー。まず、病状をどのように理解しているかを本人に話してもらいます。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "まず患者がどのように病状を受け止めているかを、本人の言葉で確認する。",
+      "say": "イーは病状をどう理解しているか、分かる範囲で尋ねます。心不全は心臓が血を送り出す働きが十分でなくなる状態です。本人の言葉を聞くと、どの説明を補うべきか分かります。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーについて、説明した回数を責めても理解のずれを確認できない。",
+      "say": "エーは何度も説明したはずだという返答です。説明した回数を伝えても、本人がどう理解していたかは分かりません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーについて、専門用語を重ねると患者が理解しづらい。",
+      "say": "ビーは心臓が血を送り出す割合などを専門用語で伝えています。理解のずれが明らかなときは、まず本人が分かる言葉で話せるようにします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シーについて、本人の理解を確認したうえで必要な支援を相談する。",
+      "say": "シーは家族を連れてくるよう求めています。家族に協力を頼むことはできますが、初めに本人の考えを聞きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -174,7 +174,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディーについて、病気の進行を断定的に伝える応答では、本人の認識を聴けない。",
+      "say": "ディーは病気の進行は仕方ないと伝えています。患者が驚いた理由や、現在の理解を確かめる返答になっていません。",
       "transform_codes": [
         "format"
       ],
@@ -184,7 +184,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "まず患者がどのように病状を受け止めているかを、本人の言葉で確認する。",
+      "say": "説明を繰り返す前に、患者が今までの説明をどう受け止めていたかを確かめます。",
       "transform_codes": []
     }
   ],
@@ -192,8 +192,8 @@
     {
       "choice_label": "a",
       "verdict": "incorrect",
-      "judgement_span": "「これまでに何度も説明してきたはずです」",
-      "error_span": "「これまでに何度も説明してきたはずです」",
+      "judgement_span": "何度も説明してきたはず",
+      "error_span": "何度も説明してきたはず",
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -208,16 +208,16 @@
     {
       "choice_label": "c",
       "verdict": "incorrect",
-      "judgement_span": "「ご家族に説明しますから、連れてきてください」",
-      "error_span": "「ご家族に説明しますから、連れてきてください」",
+      "judgement_span": "ご家族に説明します",
+      "error_span": "ご家族に説明します",
       "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "d",
       "verdict": "incorrect",
-      "judgement_span": "「一生懸命に治療しているのですが、病気の進行は仕方ありません。心臓が悪いのです」",
-      "error_span": "「一生懸命に治療しているのですが、病気の進行は仕方ありません。心臓が悪いのです」",
+      "judgement_span": "病気の進行は仕方ありません",
+      "error_span": "病気の進行は仕方ありません",
       "reason_mode": "brief",
       "covered_by": "s14"
     },
@@ -240,6 +240,33 @@
       "literal": "」",
       "meaning": "括弧内の語も続けて読む",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "steps",
+      "title": "理解のずれがあるとき",
+      "rows": [
+        [
+          "聴く",
+          "病状をどう理解しているか本人に尋ねる"
+        ],
+        [
+          "確かめる",
+          "どの説明が伝わっていないかを見る"
+        ],
+        [
+          "補う",
+          "本人に分かる言葉で説明"
+        ]
+      ]
     }
   ]
 }

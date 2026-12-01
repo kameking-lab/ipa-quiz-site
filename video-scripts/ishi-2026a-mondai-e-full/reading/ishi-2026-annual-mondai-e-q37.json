@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[b]",
-      "say": "正解はビー。脂質異常症です。",
+      "say": "正解はビー。英語のディスリピデミアは、脂質異常症です。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "エルディーエルコレステロール183ミリグラム毎デシリットルという脂質異常が主な所見。",
+      "say": "ビーの脂質異常症が当てはまります。エルディーエルコレステロールは、血の中でコレステロールを運ぶ成分です。この値が183ミリグラム毎デシリットルと高いです。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -145,7 +145,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーについて、身長と体重から算出したビーエムアイは約22.5。",
+      "say": "エーのオビーシティは肥満です。条件の体重65キログラムと身長1.70メートルを使うと、ビーエムアイは65を1.70の2乗で割り、約22.5です。肥満に当たりません。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シーについて、血圧上が128、下が74ミリメートル水銀柱から高血圧を選ぶ根拠がない。",
+      "say": "シーのハイパーテンションは高血圧です。血圧が上128、下74なので、この問題からは高血圧とは判断しません。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -167,7 +167,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディーについて、空腹時血糖102ミリグラム毎デシリットル、ヘモグロビン、エーワンシー5.5パーセントは糖尿病に診断を絞る所見ではない。",
+      "say": "ディーのダイアビーティーズ メライタスは糖尿病です。空腹時血糖102、ヘモグロビンエーワンシー5.5パーセントの値から、糖尿病には該当しません。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -179,7 +179,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イーについて、腹囲81センチメートルで、この症例の主な異常はエルディーエルコレステロールです。",
+      "say": "イーのメタボリックシンドロームでは、腹囲などの条件も確認します。この症例は腹囲81センチメートルで、主な異常はエルディーエルコレステロールの高さです。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -191,7 +191,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "エルディーエルコレステロール183ミリグラム毎デシリットルという脂質異常が主な所見。",
+      "say": "脂質異常症は、血液中のコレステロールなどの値を見て判断します。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -204,7 +204,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "Obesity",
-      "error_span": "Obesity",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -220,7 +220,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "Hypertension",
-      "error_span": "Hypertension",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -228,7 +228,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "Diabetes mellitus",
-      "error_span": "Diabetes mellitus",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s13"
     },
@@ -236,7 +236,7 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "Metabolic syndrome",
-      "error_span": "Metabolic syndrome",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     }
@@ -281,6 +281,42 @@
       "literal": "81 cm",
       "meaning": "数値と単位",
       "reading": "81センチメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "calc",
+      "title": "検査値の主な異常を読む",
+      "rows": [
+        [
+          "脂質",
+          "LDLコレステロール183 mg/dL"
+        ],
+        [
+          "体格",
+          "BMI ＝ 65 ÷ 1.70² ≈ 22.5"
+        ],
+        [
+          "血圧",
+          "128/74 mmHg"
+        ],
+        [
+          "血糖",
+          "空腹時102 mg/dL・HbA1c 5.5%"
+        ]
+      ],
+      "pinned_numbers": [
+        "身長 170 cm",
+        "体重 65 kg",
+        "LDLコレステロール 183 mg/dL"
+      ]
     }
   ]
 }

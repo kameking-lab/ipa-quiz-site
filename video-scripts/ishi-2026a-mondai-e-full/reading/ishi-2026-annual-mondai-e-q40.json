@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[c]",
-      "say": "正解はシー。身体障害者手帳の申請です。",
+      "say": "正解はシー。脚を切断した後の生活や仕事の支援につなげるため、身体障害者手帳を申請します。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "下肢切断に伴う機能障害を対象とする手帳を申請し、退院後の支援につなげる。",
+      "say": "シーの身体障害者手帳は、一定の体の障害がある人が支援を受ける手続きに使います。この人は左ひざより下を切断し、義足で生活するための訓練を続けています。",
       "transform_codes": [
         "format"
       ],
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーについて、失業しておらず復職を予定している。",
+      "say": "エーの失業等給付は、離職した人の生活や再就職などを支える給付です。この人は職場へ戻る予定です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーについて、必要なのは切断後の生活、就労の支援であり、この症例ではまず手帳を検討する。",
+      "say": "ビーの要介護認定は、介護保険のサービスの必要性を判断する手続きです。この例でまず考えるのは切断による身体障害への支援です。",
       "transform_codes": [
         "format"
       ],
@@ -161,7 +161,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディーについて、意思決定能力の低下は示されていない。",
+      "say": "ディーの成年後見制度は、契約などを決める力が十分でない人を支える仕組みです。意思を決めることに問題があるとは示されていません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -171,7 +171,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イーについて、休日の交通事故で、勤務や通勤との関係が示されていない。",
+      "say": "イーの労働災害休業給付は、仕事や通勤が原因となったけがなどを対象とします。この事故は休日に起こり、仕事との関係が示されていません。",
       "transform_codes": [
         "format"
       ],
@@ -181,7 +181,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "下肢切断に伴う機能障害を対象とする手帳を申請し、退院後の支援につなげる。",
+      "say": "退院後の支援を選ぶときは、仕事を続ける予定と、どんな体の障害が残るかを確認します。",
       "transform_codes": []
     }
   ],
@@ -190,7 +190,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "失業等給付の申請",
-      "error_span": "失業等給付の申請",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -198,7 +198,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "要介護認定の申請",
-      "error_span": "要介護認定の申請",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s12"
     },
@@ -214,7 +214,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "成年後見制度の利用手続",
-      "error_span": "成年後見制度の利用手続",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -222,7 +222,7 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "労働災害休業給付の申請",
-      "error_span": "労働災害休業給付の申請",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     }
@@ -232,6 +232,33 @@
       "literal": "10 cm",
       "meaning": "数値と単位",
       "reading": "10センチメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "退院後に利用する制度",
+      "rows": [
+        [
+          "身体障害者手帳",
+          "身体の障害に応じた支援"
+        ],
+        [
+          "失業等給付",
+          "離職後の支援など"
+        ],
+        [
+          "労災保険",
+          "仕事や通勤に伴うけがなど"
+        ]
+      ]
     }
   ]
 }

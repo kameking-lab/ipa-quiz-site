@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[d]",
-      "say": "正解はディー。細胞外液です。",
+      "say": "正解はディー。嘔吐と下痢で失われた水分を補うため、まず細胞外液を投与します。",
       "transform_codes": [
         "label"
       ],
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "嘔吐、下痢による体液喪失が大きく、低血圧と末梢循環不全に細胞外液で対応する。",
+      "say": "ディーの細胞外液は、水分と電解質を補うための点滴です。何度も吐いて下痢が続き、血圧が低く、脈が速くなっています。血管の中を流れる液が足りないと考え、まず補います。",
       "transform_codes": [
         "format"
       ],
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーについて、発熱よりもショックを示す循環所見への対応が優先。",
+      "say": "エーの解熱薬は熱を下げます。ここでは、熱よりも血圧が低く血流が不足していることへの対応を急ぎます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -162,7 +162,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーについて、下痢を止めることより、失われた血管内容量の補充が先。",
+      "say": "ビーの止痢薬は下痢を抑える薬です。先に、すでに失われている水分や塩分を補います。",
       "transform_codes": [
         "format"
       ],
@@ -172,7 +172,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シーについて、体液喪失が明らかなため、まず循環血液量を補う。",
+      "say": "シーの昇圧薬は血圧を上げる薬です。この症例は水分の喪失が大きいので、まず足りない液を補います。",
       "transform_codes": [
         "format"
       ],
@@ -182,7 +182,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イーについて、抗ウイルス薬より支持療法と循環の回復を優先する。",
+      "say": "イーの抗ウイルス薬では、失われた体液は補えません。急いで対応する必要があるのは血流の不足です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,7 +192,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "嘔吐、下痢による体液喪失が大きく、低血圧と末梢循環不全に細胞外液で対応する。",
+      "say": "嘔吐や下痢の人で血圧が低いときは、失われた水分で血流が不足していないかを見ます。",
       "transform_codes": [
         "format"
       ]
@@ -203,7 +203,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "解熱薬",
-      "error_span": "解熱薬",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -211,7 +211,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "止痢薬",
-      "error_span": "止痢薬",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -219,7 +219,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "昇圧薬",
-      "error_span": "昇圧薬",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     },
@@ -235,7 +235,7 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "抗ウイルス薬",
-      "error_span": "抗ウイルス薬",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s15"
     }
@@ -471,6 +471,33 @@
     {
       "claim": "正答の解説で参照する原データの出典",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01e_01.pdf#page=32"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "steps",
+      "title": "嘔吐・下痢が続いて血圧が低い",
+      "rows": [
+        [
+          "手がかり",
+          "低血圧・頻脈・口の乾き"
+        ],
+        [
+          "考えること",
+          "体液が失われた"
+        ],
+        [
+          "優先",
+          "細胞外液を補う"
+        ]
+      ]
     }
   ]
 }

@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[b]",
-      "say": "正解はビー。採血時には滅菌手袋を使用する、という選択肢です。",
+      "say": "正解はビー。採血時には滅菌手袋を使います。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "皮膚常在菌などの混入を避けるため、採取時は滅菌手袋を用いる。",
+      "say": "ビーは採血時に滅菌手袋を使うという記述です。血液培養は、血の中に菌がいるかを調べる検査です。手や皮膚に付いていた別の菌が混じると、結果が分かりにくくなります。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーについて、消毒薬の乾燥を待ってから穿刺する。",
+      "say": "エーは消毒薬が乾く前に採血するとしています。消毒後は薬が十分に作用し、皮膚が乾くのを待ちます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シーについて、複数組は異なる部位から採り、汚染の判別に役立てる。",
+      "say": "シーは同じ場所から複数回取る、という記述です。別の場所から複数組取ると、結果に出た菌が片方にだけ混じったのかを判断しやすくなります。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディーについて、汚染を避ける観点から鼠径部を採取の第一選択としない。",
+      "say": "ディーは脚の付け根から取ることを勧めています。そこは混入が起こりやすく、本問で採取の第一選択にはしません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -174,7 +174,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イーについて、ボトルの順番は採取器具によって異なる。この記述では器具の条件が示されていない。",
+      "say": "イーは空気を使う側のボトルを先にするとしています。ボトルの順番は採取器具で異なるため、器具の指定なしには決まりません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -184,7 +184,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "皮膚常在菌などの混入を避けるため、採取時は滅菌手袋を用いる。",
+      "say": "血液培養では、採った血液に皮膚などの菌が混じらないようにします。",
       "transform_codes": []
     }
   ],
@@ -192,8 +192,8 @@
     {
       "choice_label": "a",
       "verdict": "incorrect",
-      "judgement_span": "皮膚の消毒薬が乾かないうちに採血を行う。",
-      "error_span": "皮膚の消毒薬が乾かないうちに採血を行う。",
+      "judgement_span": "乾かないうちに",
+      "error_span": "乾かないうちに",
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -208,26 +208,53 @@
     {
       "choice_label": "c",
       "verdict": "incorrect",
-      "judgement_span": "同部位から複数回採取する。",
-      "error_span": "同部位から複数回採取する。",
+      "judgement_span": "同部位",
+      "error_span": "同部位",
       "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "d",
       "verdict": "incorrect",
-      "judgement_span": "鼠径部からの採取が推奨される。",
-      "error_span": "鼠径部からの採取が推奨される。",
+      "judgement_span": "鼠径部からの採取が推奨",
+      "error_span": "鼠径部からの採取が推奨",
       "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "e",
       "verdict": "incorrect",
-      "judgement_span": "好気性ボトル、嫌気性ボトルの順に血液を注入する。",
-      "error_span": "好気性ボトル、嫌気性ボトルの順に血液を注入する。",
+      "judgement_span": "好気性ボトル、嫌気性ボトルの順",
+      "error_span": "好気性ボトル、嫌気性ボトルの順",
       "reason_mode": "detailed",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "血液培養の検体を取り扱う",
+      "rows": [
+        [
+          "採取時",
+          "滅菌手袋。消毒後は乾燥を待つ"
+        ],
+        [
+          "複数組",
+          "採取部位を分けて混入を判別しやすくする"
+        ],
+        [
+          "ボトルの順番",
+          "採取器具によって異なる"
+        ]
+      ]
     }
   ]
 }

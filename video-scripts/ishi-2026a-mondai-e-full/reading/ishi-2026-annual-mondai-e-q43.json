@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[a]",
-      "say": "正解はエー。座位です。",
+      "say": "正解はエー。上体を起こした座位で診察します。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "上体を起こし、呼吸がしやすい体勢で診察する。",
+      "say": "エーの座位は上体を起こして座る姿勢です。患者は息が速く、呼吸が苦しい状態です。上体を起こして息がしやすい姿勢のまま診察します。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーについて、平らに寝かせると呼吸困難が悪化することがある。",
+      "say": "ビーの仰臥位は、あお向けに平らに寝る姿勢です。心不全などが疑われる息苦しさでは、横になると症状が強くなることがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シーについて、側臥位より上体を起こした体位を優先する。",
+      "say": "シーの右側臥位は、右を下にして横になる姿勢です。この場面では片側を下にするより上体を起こします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -174,7 +174,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディーについて、左側を下にすることが症状軽減の要点ではない。",
+      "say": "ディーの左側臥位は、左を下にして横になります。症例では、左を下にすることが症状を和らげるポイントではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -184,7 +184,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イーについて、頭を低くすると、呼吸が苦しい患者に負担をかける。",
+      "say": "イーのトレンデレンブルグ位は、頭が脚より低い姿勢です。頭を下げると、息が苦しい患者の負担が増えることがあります。",
       "transform_codes": [
         "format"
       ],
@@ -194,7 +194,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "上体を起こし、呼吸がしやすい体勢で診察する。",
+      "say": "息が苦しい人の診察では、無理に寝かせず、呼吸しやすい姿勢を取ってもらいます。",
       "transform_codes": []
     }
   ],
@@ -211,7 +211,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "仰臥位",
-      "error_span": "仰臥位",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -219,7 +219,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "右側臥位",
-      "error_span": "右側臥位",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -227,7 +227,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "左側臥位",
-      "error_span": "左側臥位",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     },
@@ -235,7 +235,7 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "Trendelenburg 位",
-      "error_span": "Trendelenburg 位",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s15"
     }
@@ -321,6 +321,29 @@
     {
       "claim": "正答の解説で参照する原データの出典",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01e_01.pdf#page=28"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "息が苦しい患者の診察姿勢",
+      "rows": [
+        [
+          "座位",
+          "上体を起こして息をしやすくする"
+        ],
+        [
+          "平らに寝かせる姿勢",
+          "症状が悪くなることがある"
+        ]
+      ]
     }
   ]
 }

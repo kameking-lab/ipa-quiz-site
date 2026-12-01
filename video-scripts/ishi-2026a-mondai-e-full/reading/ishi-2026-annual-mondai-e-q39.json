@@ -125,7 +125,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[a]",
-      "say": "正解はエー。医療安全管理部門に報告しましょうです。",
+      "say": "正解はエー。抗菌薬の投与が途切れたことを、医療安全管理部門に報告します。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "投薬の途切れを院内の安全活動に共有し、再発防止に役立てる。",
+      "say": "エーは院内の医療安全管理部門に報告するという返答です。薬の指示の入力がなかったため、約12時間投与が途切れました。院内で経緯を共有し、同じことを防ぐ方法を考えます。",
       "transform_codes": [
         "format"
       ],
@@ -145,7 +145,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーについて、まず院内の医療安全管理部門へ報告する事例。",
+      "say": "ビーは院外の委員会への報告を先に勧めています。この症例では、まず院内の医療安全管理部門へ報告します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シーについて、観察された影響がないことだけで、説明を控える判断にはならない。",
+      "say": "シーは患者に影響が見られないので説明しないとしています。影響がすぐ見えなかったことだけで、説明を控える理由にはなりません。",
       "transform_codes": [
         "format"
       ],
@@ -165,7 +165,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディーについて、治療の中断時間や対応経過は診療録に記録する。",
+      "say": "ディーは対応が早かったので診療録に書かないとしています。投薬が途切れた時間や、気づいた後に何をしたかを残します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -175,7 +175,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イーについて、担当医だけの問題とせず、発生経緯をチームとして共有する。",
+      "say": "イーは担当医個人だけの問題だとしています。医療の安全を高めるため、指導医を含むチームで起きた経緯を共有します。",
       "transform_codes": [
         "format"
       ],
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "投薬の途切れを院内の安全活動に共有し、再発防止に役立てる。",
+      "say": "すぐに患者の状態が悪くならなかった場合でも、医療安全のために投薬の中断を共有します。",
       "transform_codes": []
     }
   ],
@@ -209,24 +209,24 @@
     {
       "choice_label": "c",
       "verdict": "incorrect",
-      "judgement_span": "「患者への影響はなかったので患者への説明は控えましょう」",
-      "error_span": "「患者への影響はなかったので患者への説明は控えましょう」",
+      "judgement_span": "患者への説明は控え",
+      "error_span": "患者への説明は控え",
       "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "d",
       "verdict": "incorrect",
-      "judgement_span": "「速やかに対応したので診療録に記載する必要はありません」",
-      "error_span": "「速やかに対応したので診療録に記載する必要はありません」",
+      "judgement_span": "診療録に記載する必要はありません",
+      "error_span": "診療録に記載する必要はありません",
       "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "e",
       "verdict": "incorrect",
-      "judgement_span": "「あなたの問題なので私はインシデントレポートを書けません」",
-      "error_span": "「あなたの問題なので私はインシデントレポートを書けません」",
+      "judgement_span": "あなたの問題",
+      "error_span": "あなたの問題",
       "reason_mode": "brief",
       "covered_by": "s14"
     }
@@ -256,6 +256,33 @@
       "literal": "」",
       "meaning": "括弧内の語も続けて読む",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "steps",
+      "title": "投薬が途切れたとき",
+      "rows": [
+        [
+          "共有",
+          "院内の医療安全管理部門に報告"
+        ],
+        [
+          "記録",
+          "中断時間と対応を診療録に記す"
+        ],
+        [
+          "改善",
+          "チームで再発防止を考える"
+        ]
+      ]
     }
   ]
 }

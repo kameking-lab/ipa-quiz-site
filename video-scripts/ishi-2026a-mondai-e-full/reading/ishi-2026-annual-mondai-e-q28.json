@@ -122,7 +122,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[d]",
-      "say": "正解はディー。ナトリウムです。",
+      "say": "正解はディー。最初に制限するのはナトリウムです。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "血尿、浮腫と血圧高値を伴い、ナトリウム制限で水分貯留を抑える。",
+      "say": "ディーのナトリウムは、食塩に含まれる成分です。この子は血尿とむくみがあり、短期間に体重が2キロ増えています。体に塩分が残ると水もたまりやすくなるので、まずナトリウムを制限します。",
       "transform_codes": [
         "format"
       ],
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーについて、出題文はリン制限を優先する所見に乏しい。",
+      "say": "エーのリンは血液検査でこの年齢の基準範囲です。最初に制限する手がかりがありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーについて、最初に制限する根拠となる高カリウム血症が示されていない。",
+      "say": "ビーのカリウムは、血液で4.2と高くありません。ここで優先するのはむくみと血圧の管理です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -162,7 +162,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シーについて、カルシウム制限で浮腫や血圧高値に対応するものではない。",
+      "say": "シーのカルシウムは検査で基準内です。これを制限して水分のたまりに対応する状況ではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -172,7 +172,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イーについて、マグネシウムよりナトリウムと体液量の管理が先になる。",
+      "say": "イーのマグネシウムも基準内です。体に水分がたまっている所見からは、ナトリウムの制限が優先されます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,7 +182,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "血尿、浮腫と血圧高値を伴い、ナトリウム制限で水分貯留を抑える。",
+      "say": "血尿にむくみと体重増加、血圧高値が重なったら、塩分と水分のたまり方を見ます。",
       "transform_codes": []
     }
   ],
@@ -191,7 +191,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "リ ン",
-      "error_span": "リ ン",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -199,7 +199,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "カリウム",
-      "error_span": "カリウム",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -207,7 +207,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "カルシウム",
-      "error_span": "カルシウム",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -223,7 +223,7 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "マグネシウム",
-      "error_span": "マグネシウム",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     }
@@ -443,6 +443,33 @@
       "literal": ":",
       "meaning": "列や項目の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "むくみのある子どもの手がかり",
+      "rows": [
+        [
+          "所見",
+          "血尿・むくみ・体重が2 kg増加"
+        ],
+        [
+          "考えること",
+          "体に塩分と水分がたまる"
+        ],
+        [
+          "最初に制限",
+          "ナトリウム"
+        ]
+      ]
     }
   ]
 }

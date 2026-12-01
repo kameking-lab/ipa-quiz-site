@@ -125,7 +125,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[e]",
-      "say": "正解はイー。直腸です。",
+      "say": "正解はイー。重い熱中症を疑うこの場合は、直腸で深部体温を測ります。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "熱中症を疑う意識障害では深部温が重要で、選択肢の中では直腸温が適する。",
+      "say": "イーの直腸は、大腸の終わりに近い部分です。暑い場所で運動中に倒れ、意識が低下しているので、体の内側がどれほど熱いかを知る必要があります。この選択肢では直腸温が適します。",
       "transform_codes": [
         "format"
       ],
@@ -145,7 +145,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーについて、皮膚の温度は外気や末梢の循環の影響を受ける。",
+      "say": "エーの前額部は額です。皮膚の温度は、外の気温や風にも影響を受けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーについて、体温の推定に使う部位だが、重症の労作性熱中症での深部温評価には直腸を選ぶ。",
+      "say": "ビーの鼓膜は耳の奥です。温度の目安にはできますが、このような運動後の重い熱中症では、測定部位として直腸を優先します。",
       "transform_codes": [
         "format"
       ],
@@ -165,7 +165,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シーについて、意識障害があるため測定が難しく、直腸温を優先する。",
+      "say": "シーの舌下は舌の下です。意識が低下した人に、口の中の温度計を正しく保ってもらうのは難しいです。",
       "transform_codes": [
         "format"
       ],
@@ -175,7 +175,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディーについて、腋窩は深部体温を直接反映しにくい。",
+      "say": "ディーの腋窩はわきの下です。体の表面に近く、緊急に体の内側の温度を知るには適しません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "熱中症を疑う意識障害では深部温が重要で、選択肢の中では直腸温が適する。",
+      "say": "熱中症が重いと考えるときは、体の表面より内側の温度を重視します。",
       "transform_codes": []
     }
   ],
@@ -194,7 +194,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "前額部",
-      "error_span": "前額部",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -202,7 +202,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "鼓 膜",
-      "error_span": "鼓 膜",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s12"
     },
@@ -210,7 +210,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "舌 下",
-      "error_span": "舌 下",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -218,7 +218,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "腋 窩",
-      "error_span": "腋 窩",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     },
@@ -281,6 +281,29 @@
       "literal": ")",
       "meaning": "括弧内の語も続けて読む",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "重い熱中症を疑うときの測定",
+      "rows": [
+        [
+          "直腸温",
+          "体の内側の温度を評価"
+        ],
+        [
+          "皮膚に近い測定",
+          "外気などに影響されやすい"
+        ]
+      ]
     }
   ]
 }

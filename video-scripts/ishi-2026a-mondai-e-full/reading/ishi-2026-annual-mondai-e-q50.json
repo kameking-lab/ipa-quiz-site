@@ -139,7 +139,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[b]",
-      "say": "正解はビー。とにかく私の指示に従ってくださいです。",
+      "say": "誤っているのはビー。怖いという本人に、医師の指示に従うよう一方的に求める返答です。",
       "transform_codes": [
         "label"
       ],
@@ -149,7 +149,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "患者の不安や意思を確認せず、従うよう求める応答は不適切。",
+      "say": "ビーは、とにかく指示に従うよう求めています。検査が怖いと話した本人に対しては、命令するより、心配な点を聞き、検査を選ぶために必要な説明をします。",
       "transform_codes": [
         "format"
       ],
@@ -159,7 +159,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーについて、不安に共感し、何を心配しているか聴くきっかけになる。",
+      "say": "エーは、不安な気持ちは分かると伝えます。不安を聞く対話のきっかけになります。",
       "transform_codes": [
         "format"
       ],
@@ -169,7 +169,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シーについて、検査を勧める根拠を分かりやすく説明する。",
+      "say": "シーは検査の目的を説明します。直腸に触れた硬い部分や出血の原因を調べるためだと伝えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -179,7 +179,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディーについて、怖さの理由を聴けば、それに応じた説明や対処を相談できる。",
+      "say": "ディーは怖い理由を教えてほしいと尋ねます。痛みなど心配なことが分かれば、それに合わせた説明ができます。",
       "transform_codes": [
         "format"
       ],
@@ -189,7 +189,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イーについて、不安や苦痛への対応の選択肢を説明し、検討できる。",
+      "say": "イーは鎮静薬で眠気を促し、緊張を和らげ、検査の苦痛を減らす選択肢を伝えます。本人が検査方法を考えるための情報です。",
       "transform_codes": [
         "format"
       ],
@@ -199,7 +199,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "患者の不安や意思を確認せず、従うよう求める応答は不適切。",
+      "say": "検査が怖いときは、不安を受け止めて、理由と検査を勧める目的を確かめます。",
       "transform_codes": []
     }
   ],
@@ -215,8 +215,8 @@
     {
       "choice_label": "b",
       "verdict": "correct",
-      "judgement_span": "「とにかく私の指示に従ってください」",
-      "error_span": null,
+      "judgement_span": "とにかく私の指示に従ってください",
+      "error_span": "とにかく私の指示に従ってください",
       "reason_mode": "detailed",
       "covered_by": "s11"
     },
@@ -296,6 +296,33 @@
     {
       "claim": "正答の解説で参照する原データの出典",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01e_01.pdf#page=34"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "steps",
+      "title": "内視鏡検査への不安を聞く",
+      "rows": [
+        [
+          "共感",
+          "不安を受け止める"
+        ],
+        [
+          "確認",
+          "どんなことが怖いか尋ねる"
+        ],
+        [
+          "説明",
+          "検査の目的と苦痛への対応を伝える"
+        ]
+      ]
     }
   ]
 }

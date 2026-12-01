@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "reveal",
       "source_ref": "choices[b]",
-      "say": "正解はビー。尿閉です。",
+      "say": "正解はビー。尿は作られていますが、膀胱から出せない尿閉です。",
       "transform_codes": [
         "label"
       ],
@@ -169,7 +169,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "排尿困難が増悪し下腹部が膨隆している。",
+      "say": "ビーの尿閉は、尿が膀胱にたまっているのに出せない状態です。この人は以前から尿が出にくく、急に少しずつしか出なくなり、下腹部が膨らみました。超音波でも膀胱が広がっていることが手がかりです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -179,7 +179,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーについて、下腹部の膨隆と排尿困難を脱水だけでは説明できない。",
+      "say": "エーの脱水では、体の水分が足りず、作られる尿が減ります。この人には口や皮膚の乾きがなく、下腹部が張っています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -189,7 +189,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シーについて、呼吸困難や体液過剰を示す全身所見より、下腹部の膨隆を重視する。",
+      "say": "シーの心不全では、心臓の働きが落ちて息苦しさや全身のむくみが出ることがあります。ここで中心なのは排尿の困難と下腹部の膨らみです。",
       "transform_codes": [
         "format"
       ],
@@ -199,7 +199,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディーについて、腸雑音に異常がなく、主症状は排尿困難。",
+      "say": "ディーの腸閉塞は、便やガスが腸を通れない状態です。腸の音に異常がなく、症状は排尿に関係しています。",
       "transform_codes": [
         "format"
       ],
@@ -209,7 +209,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イーについて、腎機能検査だけを見るより、尿が膀胱にたまっている所見で判断する。",
+      "say": "イーの急性腎障害では腎臓の働きが急に低下します。この例では腎機能の値より、膀胱に尿がたまって排出できないことが判断の中心です。",
       "transform_codes": [
         "format"
       ],
@@ -219,7 +219,7 @@
       "id": "s19",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "膀胱に尿が貯留して排出できていない状態。",
+      "say": "尿が少ないときは、作られる尿が少ないのか、作られても外へ出ないのかを確認します。",
       "transform_codes": []
     }
   ],
@@ -228,7 +228,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "脱 水",
-      "error_span": "脱 水",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s15"
     },
@@ -244,7 +244,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "心不全",
-      "error_span": "心不全",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s16"
     },
@@ -252,7 +252,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "腸閉塞",
-      "error_span": "腸閉塞",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s17"
     },
@@ -260,7 +260,7 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "急性腎障害",
-      "error_span": "急性腎障害",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s18"
     }
@@ -564,5 +564,36 @@
       "claim": "正答の解説で参照する原データの出典",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01e_02.pdf#page=11"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18"
+      ],
+      "kind": "steps",
+      "title": "尿の量が減ったとき",
+      "rows": [
+        [
+          "症状",
+          "尿が少しずつしか出ず、下腹部が張る"
+        ],
+        [
+          "確認",
+          "膀胱に尿がたまって広がる"
+        ],
+        [
+          "判断",
+          "尿閉"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/ishi/2026-e-annex-p10.png",
+    "https://www.kakomon-ai.jp/questions/ishi/2026-e-annex-p11.png"
   ]
 }

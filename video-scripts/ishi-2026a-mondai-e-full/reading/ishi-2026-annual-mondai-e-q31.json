@@ -126,7 +126,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[d]",
-      "say": "正解はディー。お母さんの意思、ディーエヌエーアールを尊重しましょうです。",
+      "say": "正解はディー。心肺蘇生は行わないという、お母さんの意思を尊重しましょうと説明します。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "事前に確かめた患者本人の意思を、経緯を知らない家族にも説明する。",
+      "say": "ディーは、お母さんの意思を尊重するという返答です。ディーエヌエーアールは、心臓や呼吸が止まったときに心肺蘇生を行わない方針です。本人が同意し、記録しているので、その経緯を息子さんにも説明します。",
       "transform_codes": [
         "format"
       ],
@@ -146,7 +146,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーについて、本人の在宅での方針と意思を共有することが先。",
+      "say": "エーは救急車で運ぶという返答です。すぐに搬送を決める前に、本人の意思と在宅で決めた方針を共有します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +156,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーについて、心肺蘇生を行わないという事前の意思と合わない。",
+      "say": "ビーは胸骨圧迫を始めると言っています。胸を繰り返し押す処置は心肺蘇生に当たり、記録された本人の意思と合いません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,7 +166,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シーについて、呼吸停止時に蘇生として行う人工呼吸も事前の方針と合わない。",
+      "say": "シーの人工呼吸を蘇生として始める返答も、前もって確認した方針と合いません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -176,7 +176,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イーについて、除細動を試すことより本人の意思と医療チームの方針を共有する。",
+      "say": "イーは電気ショックを試すと言っています。ここでも、処置を始めるより、蘇生に関する本人の意思を家族へ説明します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,7 +186,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "事前に確かめた患者本人の意思を、経緯を知らない家族にも説明する。",
+      "say": "本人と医療側が前もって合意した方針を、経緯を知らない家族にも丁寧に伝えます。",
       "transform_codes": []
     }
   ],
@@ -195,7 +195,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "「救急搬送します」",
-      "error_span": "「救急搬送します」",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -203,7 +203,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "「胸骨圧迫をはじめます」",
-      "error_span": "「胸骨圧迫をはじめます」",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -211,7 +211,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "「人工呼吸をはじめます」",
-      "error_span": "「人工呼吸をはじめます」",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -227,7 +227,7 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "「電気ショック（電気的除細動）を試してみます」",
-      "error_span": "「電気ショック（電気的除細動）を試してみます」",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     }
@@ -262,6 +262,33 @@
       "literal": "」",
       "meaning": "括弧内の語も続けて読む",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "steps",
+      "title": "家族に在宅の方針を共有する",
+      "rows": [
+        [
+          "確認",
+          "本人が蘇生を行わない方針に同意"
+        ],
+        [
+          "記録",
+          "本人・同居家族との話し合いを診療録へ"
+        ],
+        [
+          "説明",
+          "本人の意思と決定の経緯を家族へ"
+        ]
+      ]
     }
   ]
 }

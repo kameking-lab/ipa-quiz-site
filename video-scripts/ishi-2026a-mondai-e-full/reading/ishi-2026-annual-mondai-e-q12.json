@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[e]",
-      "say": "正解はイー。服薬管理です。",
+      "say": "正解はイー。薬を決まったとおり飲めるようにする服薬管理です。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "薬を把握し、決められた通りに飲む管理は生活を維持するための手段的エーディーエル。",
+      "say": "イーの服薬管理では、薬の種類と時間を確かめ、自分で飲み続けられるかを見ます。手段的日常動作は、このように計画や道具が必要な、生活を支える行動です。",
       "transform_codes": [
         "format",
         "label"
@@ -145,7 +145,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーについて、衣服を着替える動作は基本的エーディーエル。",
+      "say": "エーの更衣は服を着替えることです。ここで扱うのは身の回りの基本動作です。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーについて、身なりを整える動作は基本的エーディーエル。",
+      "say": "ビーの整容は、顔を洗ったり髪を整えたりすることです。自分の身なりを保つ基本動作です。",
       "transform_codes": [
         "label"
       ],
@@ -165,7 +165,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シーについて、入浴自体は基本的エーディーエル。",
+      "say": "シーの入浴は、体を洗うなどの基本動作です。薬を適切な時間に管理する行動とは区分が違います。",
       "transform_codes": [
         "label"
       ],
@@ -175,7 +175,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディーについて、歩行や移動は基本的エーディーエル。",
+      "say": "ディーの歩行は歩いて移動する基本動作です。買物の計画や服薬管理のような行動は手段的日常動作に入ります。",
       "transform_codes": [
         "label"
       ],
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "薬を把握し、決められた通りに飲む管理は生活を維持するための手段的エーディーエル。",
+      "say": "生活を自分で営むための少し複雑な動作と、身の回りの基本動作を分けます。",
       "transform_codes": [
         "format",
         "label"
@@ -197,7 +197,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "更 衣",
-      "error_span": "更 衣",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -205,7 +205,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "整 容",
-      "error_span": "整 容",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -213,7 +213,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "入 浴",
-      "error_span": "入 浴",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -221,7 +221,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "歩 行",
-      "error_span": "歩 行",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     },
@@ -254,6 +254,29 @@
       "literal": "ADL",
       "meaning": "文字、略号または型番",
       "reading": "エーディーエル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "日常生活の動作を区別する",
+      "rows": [
+        [
+          "手段的日常動作",
+          "服薬管理・買物など"
+        ],
+        [
+          "基本的日常動作",
+          "着替え・整容・入浴・歩行など"
+        ]
+      ]
     }
   ]
 }

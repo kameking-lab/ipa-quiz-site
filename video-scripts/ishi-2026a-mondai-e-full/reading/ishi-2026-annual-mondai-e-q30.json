@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[d]",
-      "say": "正解はディー。気管チューブの位置を調整する、という選択肢です。",
+      "say": "正解はディー。気管チューブの位置を調整します。",
       "transform_codes": [
         "label"
       ],
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "チューブが深く入った直後の片側換気低下なので、適正な位置へ戻す。",
+      "say": "ディーは気管チューブの位置を調整する対応です。管の固定が緩み、2センチメートル深く入り、左の息の音が弱くなりました。管が片方の気管支に入り、もう片方の肺へ空気が届きにくくなったと考えます。",
       "transform_codes": [
         "format"
       ],
@@ -162,7 +162,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーについて、胃管の位置に変化がなく、左呼吸音減弱の原因として考えにくい。",
+      "say": "エーは胃管を抜くという対応です。胃までの管には位置の変化がなく、胃液も取れています。左肺に空気が入りにくくなった原因とは考えにくいです。",
       "transform_codes": [
         "format"
       ],
@@ -172,7 +172,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーについて、主な問題は血圧低下より換気の左右差。",
+      "say": "ビーのショック体位は循環の低下を考える場合の対応です。症例の直接の問題は、空気が左右の肺に同じように届いていないことです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,7 +182,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シーについて、固定位置の変化による片肺換気は薬剤で解消できない。",
+      "say": "シーのアドレナリンを静脈に入れても、ずれた気管チューブの位置は直りません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,7 +192,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イーについて、チューブの深さと画像を照合して位置を確認するのが先になる。",
+      "say": "イーは左胸に管を入れる処置です。先に、空気を送る気管チューブが深くなったことと、左で呼吸音が減ったことを照合します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -202,7 +202,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "チューブが深く入った直後の片側換気低下なので、適正な位置へ戻す。",
+      "say": "人工呼吸中に左右の息の音が急に違ってきたら、空気を送る管がずれていないかを確認します。",
       "transform_codes": []
     }
   ],
@@ -211,7 +211,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "胃管を抜去する。",
-      "error_span": "胃管を抜去する。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -219,7 +219,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "ショック体位にする。",
-      "error_span": "ショック体位にする。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     },
@@ -227,7 +227,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "アドレナリンを静注する。",
-      "error_span": "アドレナリンを静注する。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s15"
     },
@@ -243,7 +243,7 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "胸腔ドレーンを左側に挿入する。",
-      "error_span": "胸腔ドレーンを左側に挿入する。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s16"
     }
@@ -265,5 +265,35 @@
       "claim": "今朝、SpO2が突然低下したため、研修医に報告があった。体温37.0 ℃。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01e_01.pdf#page=18"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "steps",
+      "title": "人工呼吸中に片側の音が弱い",
+      "rows": [
+        [
+          "変化",
+          "気管チューブが2 cm深くなった"
+        ],
+        [
+          "所見",
+          "左の呼吸音が弱く、胸の動きに左右差"
+        ],
+        [
+          "対応",
+          "気管チューブの位置を調整"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/ishi/2026-e-annex-p7.png"
   ]
 }

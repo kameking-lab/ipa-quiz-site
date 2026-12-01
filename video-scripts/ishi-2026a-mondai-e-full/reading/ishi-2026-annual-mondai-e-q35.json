@@ -125,7 +125,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[e]",
-      "say": "正解はイー。なぜそう思うのか、もう少し詳しくお聞かせいただけますか、という選択肢です。",
+      "say": "正解はイー。サプリメントだけで治療したいと思う理由を、本人に詳しく聞きます。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "治療を拒む理由や不安を聴き、次に利益、不利益を一緒に検討する。",
+      "say": "イーは、なぜそう思うのか詳しく話してもらう返答です。治療そのものが怖いのか、効果や副作用に不安があるのかは、それだけでは分かりません。聞くことで、本人が必要とする情報を整理できます。",
       "transform_codes": [
         "format"
       ],
@@ -145,7 +145,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーについて、頭ごなしに否定すると患者が懸念を話しにくくなる。",
+      "say": "エーは、サプリメントで治るはずがないと決めつける返答です。何を心配しているかを話しにくくします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーについて、まず患者がその選択に傾いた理由を聴く。",
+      "say": "ビーはすぐ友人を呼ぶよう求めています。まず本人が何を考えているかを聞く場面です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,7 +165,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シーについて、希望を尊重することと、効果が確認できない代替療法を勧めることは別。",
+      "say": "シーは本人が希望するので、そのままサプリメントを勧めています。希望を聞くことと、効果が確認されていない治療を勧めることは別です。",
       "transform_codes": [
         "format"
       ],
@@ -175,7 +175,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディーについて、患者と対話を継続し、治療の選択を支える。",
+      "say": "ディーは、治療を拒むなら病院でできることはないという返答です。説明を続け、本人が納得して選ぶための支援ができます。",
       "transform_codes": [
         "format"
       ],
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "治療を拒む理由や不安を聴き、次に利益、不利益を一緒に検討する。",
+      "say": "患者が勧められた治療を選ばないときは、まず理由や心配ごとを聞いてから説明します。",
       "transform_codes": [
         "format"
       ]
@@ -195,32 +195,32 @@
     {
       "choice_label": "a",
       "verdict": "incorrect",
-      "judgement_span": "「サプリメントで治るわけはありません」",
-      "error_span": "「サプリメントで治るわけはありません」",
+      "judgement_span": "治るわけはありません",
+      "error_span": "治るわけはありません",
       "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "b",
       "verdict": "incorrect",
-      "judgement_span": "「あなたの友人をすぐにここへ呼んでください」",
-      "error_span": "「あなたの友人をすぐにここへ呼んでください」",
+      "judgement_span": "友人をすぐにここへ呼んで",
+      "error_span": "友人をすぐにここへ呼んで",
       "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "c",
       "verdict": "incorrect",
-      "judgement_span": "「あなたの希望ですので、サプリメントの服用をお勧めします」",
-      "error_span": "「あなたの希望ですので、サプリメントの服用をお勧めします」",
+      "judgement_span": "サプリメントの服用をお勧め",
+      "error_span": "サプリメントの服用をお勧め",
       "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "d",
       "verdict": "incorrect",
-      "judgement_span": "「治療を拒否されるなら、もう当院でできることはありません」",
-      "error_span": "「治療を拒否されるなら、もう当院でできることはありません」",
+      "judgement_span": "もう当院でできることはありません",
+      "error_span": "もう当院でできることはありません",
       "reason_mode": "brief",
       "covered_by": "s14"
     },
@@ -248,6 +248,33 @@
       "literal": "」",
       "meaning": "括弧内の語も続けて読む",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "steps",
+      "title": "治療を受けたくない理由を聞く",
+      "rows": [
+        [
+          "聴く",
+          "効果や副作用など、本人の心配を確かめる"
+        ],
+        [
+          "説明",
+          "何が分かっているか、本人の疑問に答える"
+        ],
+        [
+          "支える",
+          "その後の治療を一緒に考える"
+        ]
+      ]
     }
   ]
 }

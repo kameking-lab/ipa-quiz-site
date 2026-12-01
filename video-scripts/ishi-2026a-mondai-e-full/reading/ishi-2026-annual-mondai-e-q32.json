@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[d]",
-      "say": "正解はディー。理学療法士です。",
+      "say": "正解はディー。まず理学療法士に、起き上がりや歩行の回復について尋ねます。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "術後の基本動作や歩行訓練を担当する職種へ、移動能力の回復見込みを確認する。",
+      "say": "ディーの理学療法士は、起き上がる、立つ、歩くといった基本動作の訓練を担当します。この人は手術後に座るときの介助と歩行器が必要なので、移動の回復の見込みを尋ねます。",
       "transform_codes": [
         "format"
       ],
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーについて、栄養状態の評価は大切だが、ここでは歩行などの回復見込みを聞く。",
+      "say": "エーの管理栄養士は栄養や食事を評価します。いま最初に知りたいのは、歩行や体を起こす動きの回復です。",
       "transform_codes": [
         "format"
       ],
@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーについて、嚥下やコミュニケーションの評価が主となります。",
+      "say": "ビーの言語聴覚士は、話すことや飲み込むことなどを評価します。この人には会話や食事の問題が示されていません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -161,7 +161,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シーについて、生活動作への助言も役立つが、この時点では下肢術後の運動機能担当者にまず確認する。",
+      "say": "シーの作業療法士は、着替えなど生活に必要な活動の訓練も担当します。本問で初めに確認したいのは下肢の術後の基本動作と歩行です。",
       "transform_codes": [
         "format"
       ],
@@ -171,7 +171,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イーについて、退院先の制度、社会資源の調整には役立つが、機能回復の見込みは担当療法士に確認する。",
+      "say": "イーの医療ソーシャルワーカーは、制度や退院先の調整に関わります。回復の見込みは、まず運動の訓練を担当する人に聞きます。",
       "transform_codes": [
         "format"
       ],
@@ -181,7 +181,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "術後の基本動作や歩行訓練を担当する職種へ、移動能力の回復見込みを確認する。",
+      "say": "退院先の相談では、まず患者が何に困っていて、どの職種がその回復を見ているかを考えます。",
       "transform_codes": []
     }
   ],
@@ -190,7 +190,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "管理栄養士",
-      "error_span": "管理栄養士",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -198,7 +198,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "言語聴覚士",
-      "error_span": "言語聴覚士",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -206,7 +206,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "作業療法士",
-      "error_span": "作業療法士",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s13"
     },
@@ -222,7 +222,7 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "医療ソーシャルワーカー",
-      "error_span": "医療ソーシャルワーカー",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     }
@@ -237,6 +237,33 @@
       "literal": "ADL",
       "meaning": "文字、略号または型番",
       "reading": "エーディーエル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "退院に向けて集める情報",
+      "rows": [
+        [
+          "理学療法士",
+          "起き上がり・歩行の回復"
+        ],
+        [
+          "作業療法士",
+          "着替えなど生活動作の訓練"
+        ],
+        [
+          "医療ソーシャルワーカー",
+          "制度や退院先の調整"
+        ]
+      ]
     }
   ]
 }

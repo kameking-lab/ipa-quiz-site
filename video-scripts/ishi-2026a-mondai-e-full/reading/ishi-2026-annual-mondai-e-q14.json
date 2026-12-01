@@ -131,7 +131,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[c]",
-      "say": "正解はシー。51パーセントです。",
+      "say": "正解はシー。抗核抗体が陽性だった人がエスエルイーである確率は、約51パーセントです。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "検査を受ける人を10000人と仮定します。病気のある3000人のうち99パーセント、2970人が真陽性です。病気のない7000人のうち、特異度60パーセントの裏返しである40パーセント、2800人は偽陽性になります。",
+      "say": "シーは51パーセントです。検査前の確率は30パーセント、感度は99パーセント、特異度は60パーセントです。1万人で考えると、病気がある3000人のうち、陽性は2970人です。病気がない7000人のうち、陽性は40パーセントの2800人です。陽性の合計5770人で、病気のある2970人を割ると、約51パーセントになります。",
       "transform_codes": [
         "format"
       ],
@@ -151,7 +151,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "陽性者5770人に占める真陽性者2970人の割合なので、検査後確率は約51パーセントです。",
+      "say": "陽性の人の中には、病気がある人と、病気がなくても陽性になった人がいます。",
       "transform_codes": [
         "format"
       ]
@@ -162,7 +162,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "7 %",
-      "error_span": "7 %",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -170,7 +170,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "15 %",
-      "error_span": "15 %",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -186,7 +186,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "96 %",
-      "error_span": "96 %",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -194,7 +194,7 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "99 %",
-      "error_span": "99 %",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     }
@@ -249,6 +249,39 @@
       "literal": "96 %",
       "meaning": "数値と単位",
       "reading": "96パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10"
+      ],
+      "kind": "calc",
+      "title": "陽性の人が病気である確率",
+      "rows": [
+        [
+          "病気がある人で陽性",
+          "3,000 × 99% ＝ 2,970人"
+        ],
+        [
+          "病気がない人で陽性",
+          "7,000 × 40% ＝ 2,800人"
+        ],
+        [
+          "陽性者全体",
+          "2,970 ＋ 2,800 ＝ 5,770人"
+        ],
+        [
+          "求める確率",
+          "2,970 ÷ 5,770 ≈ 51%"
+        ]
+      ],
+      "pinned_numbers": [
+        "検査前確率 30%",
+        "感度 99%",
+        "特異度 60%",
+        "想定 10,000人"
+      ]
     }
   ]
 }

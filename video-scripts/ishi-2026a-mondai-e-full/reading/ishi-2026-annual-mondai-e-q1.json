@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[a]",
-      "say": "正解はエー。筋肉内です。",
+      "say": "正解はエー。アナフィラキシーでのアドレナリンは筋肉内に投与します。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "筋肉内投与が初期対応の選択肢。",
+      "say": "エーの筋肉内は、筋肉の中に薬を入れる経路です。アナフィラキシーは全身に急に起こる強いアレルギー反応です。筋肉から薬を吸収できるため、この初期対応に使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーについて、心腔内は通常のアナフィラキシー初期対応の経路ではない。",
+      "say": "ビーの心腔内は心臓の部屋の中です。この初期対応で選ぶ経路ではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シーについて、動脈内は投与経路として選ばない。",
+      "say": "シーの動脈内は動脈へ直接入れる経路です。アナフィラキシーの初期治療には筋肉内を選びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -161,7 +161,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディーについて、皮下は筋肉内より速やかな吸収を期待しにくい。",
+      "say": "ディーの皮下は皮膚のすぐ下です。筋肉内と比べ、速やかな吸収を期待しにくい経路です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -171,7 +171,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イーについて、皮内は初期治療で使う投与部位ではない。",
+      "say": "イーの皮内は皮膚の浅い層です。全身へ速やかに効かせる目的で選ぶ経路ではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -181,7 +181,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "速やかな全身への吸収を意図する。",
+      "say": "急速に進む全身のアレルギー反応では、薬を速やかに吸収できる経路を選びます。",
       "transform_codes": []
     }
   ],
@@ -198,7 +198,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "心腔内",
-      "error_span": "心腔内",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -206,7 +206,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "動脈内",
-      "error_span": "動脈内",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -214,7 +214,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "皮 下",
-      "error_span": "皮 下",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -222,9 +222,32 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "皮 内",
-      "error_span": "皮 内",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "注射する場所と吸収",
+      "rows": [
+        [
+          "筋肉内",
+          "アナフィラキシーの初期治療で選ぶ"
+        ],
+        [
+          "皮下",
+          "筋肉内に比べて吸収が遅い"
+        ]
+      ]
     }
   ]
 }

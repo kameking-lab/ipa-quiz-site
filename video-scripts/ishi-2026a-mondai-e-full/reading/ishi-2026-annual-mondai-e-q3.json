@@ -122,7 +122,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[b]",
-      "say": "正解はビー。腹痛です。",
+      "say": "正解はビー。過敏性腸症候群の診断に必要な症状は腹痛です。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "反復する腹痛と排便や便通の変化との関係を評価する。",
+      "say": "ビーの腹痛は、おなかの痛みです。過敏性腸症候群では痛みを繰り返し、排便との関係や、便の回数や形の変化が手がかりになります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーについて、下痢を伴わない便秘型もある。",
+      "say": "エーの下痢は便がゆるい状態です。下痢を伴わない便秘型もあるため、全員に必要な症状ではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シーについて、便秘を伴わない下痢型もある。",
+      "say": "シーの便秘は便が出にくい状態です。便秘を伴わない下痢型もあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -162,7 +162,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディーについて、食欲の変化はこの診断の中心ではない。",
+      "say": "ディーの食欲不振は食べる意欲が落ちることです。診断に共通して必要なのは腹痛です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -172,7 +172,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イーについて、腹部膨満は伴い得るが、腹痛に代わる必須所見ではない。",
+      "say": "イーの腹部膨満は、おなかが張ることです。伴う場合もありますが、張りだけで腹痛の条件を満たすことにはなりません。",
       "transform_codes": [
         "format"
       ],
@@ -182,7 +182,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "反復する腹痛と排便や便通の変化との関係を評価する。",
+      "say": "過敏性腸症候群では、繰り返す腹痛が排便や便の変化とどう関係するかを見ます。",
       "transform_codes": []
     }
   ],
@@ -191,7 +191,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "下 痢",
-      "error_span": "下 痢",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -207,7 +207,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "便 秘",
-      "error_span": "便 秘",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -215,7 +215,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "食欲不振",
-      "error_span": "食欲不振",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -223,9 +223,36 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "腹部膨満",
-      "error_span": "腹部膨満",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "過敏性腸症候群の診断",
+      "rows": [
+        [
+          "必須の症状",
+          "繰り返す腹痛"
+        ],
+        [
+          "一緒に確認すること",
+          "排便との関係、便の回数や形"
+        ],
+        [
+          "便のタイプ",
+          "下痢型や便秘型など"
+        ]
+      ]
     }
   ]
 }

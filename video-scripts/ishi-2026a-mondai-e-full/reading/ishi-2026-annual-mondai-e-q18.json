@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[d]",
-      "say": "正解はディー。硬化糸球体数です。",
+      "say": "正解はディー。年齢を重ねると、硬くなった糸球体の数が増えます。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "糸球体の硬化が進むため、硬化した糸球体の数は増える。",
+      "say": "ディーの硬化糸球体数は、硬く変化した糸球体の数です。糸球体は血から水や老廃物をふるい分ける部分で、加齢とともに硬化したものが増えます。",
       "transform_codes": [
         "format"
       ],
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーについて、腎容積の増加は通常の加齢変化ではない。",
+      "say": "エーの腎容積は腎臓の大きさです。一般的な加齢の変化は、大きくなる方向ではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーについて、尿を濃縮する能力は加齢に伴い低下する。",
+      "say": "ビーの尿濃縮力は、尿の水を減らして濃くする力です。年齢を重ねると低くなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シーについて、腎血漿流量は増加せず低下する方向にある。",
+      "say": "シーの腎血漿流量は、腎臓を通る血液の液体部分の量です。加齢とともに減る方向です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イーについて、有効に濾過する糸球体が減り、濾過量も低下する。",
+      "say": "イーの糸球体濾過量は、一定時間に糸球体がふるい分ける量です。働く糸球体が減ると低下します。",
       "transform_codes": [
         "format"
       ],
@@ -180,7 +180,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "糸球体の硬化が進むため、硬化した糸球体の数は増える。",
+      "say": "腎臓では、硬化した糸球体が増える一方、水や老廃物を調整する機能は低下する方向にあります。",
       "transform_codes": []
     }
   ],
@@ -189,7 +189,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "腎容積",
-      "error_span": "腎容積",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -197,7 +197,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "尿濃縮力",
-      "error_span": "尿濃縮力",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -205,7 +205,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "腎血漿流量",
-      "error_span": "腎血漿流量",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -221,7 +221,7 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "糸球体濾過量〈GFR〉",
-      "error_span": "糸球体濾過量〈GFR〉",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     }
@@ -241,6 +241,29 @@
       "literal": "〉",
       "meaning": "括弧内の語も続けて読む",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "加齢で変わる腎臓",
+      "rows": [
+        [
+          "増える",
+          "硬化した糸球体の数"
+        ],
+        [
+          "低下する方向",
+          "尿の濃縮力・腎血漿流量・糸球体濾過量"
+        ]
+      ]
     }
   ]
 }
