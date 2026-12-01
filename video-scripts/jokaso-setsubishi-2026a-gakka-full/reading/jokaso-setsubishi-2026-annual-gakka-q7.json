@@ -136,7 +136,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。両端がゼロで、中央が下に突き出た三角形です。",
+      "say": "正解は2番。両端が0で、荷重を受ける中央が最大になる三角形です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "両端で曲げモーメント0、中央の集中荷重位置で最大となり、荷重点の左右では直線で変化する三角形の図になる。",
+      "say": "2番は、両端が0で中央を頂点とする三角形です。曲げモーメントは、梁を曲げる作用の強さです。両端の支えでは梁が回れるので0です。支えの力に距離を掛けると、中央まで直線的に増え、反対側では直線的に減ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、集中荷重だけが作用する梁の曲げモーメント図は区間ごとの直線となります。放物線状の図は合わない。",
+      "say": "1番は曲線の図です。梁の長さ全体に荷重が分布する場合に曲線が出ます。ここでは荷重が中央の1点だけです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -167,7 +167,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、階段状の図は、この支持、荷重条件におけるせん断力の分布に対応し、曲げモーメントは荷重点でも連続する。",
+      "say": "3番は中央で段が変わる図です。この段は梁をずらす向きの力、せん断力の図には合いますが、曲げの図は中央で連続します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,7 +178,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、両端がピン、ローラー支持なので端部の曲げモーメントは0となります。符号が端から端へ変わる直線の図ではありません。",
+      "say": "4番は片端から片端へ符号が変わる直線です。どちらの端でも支えは曲げを受け持たないので、値は両端とも0です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -189,7 +189,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "両端支持で中央に集中荷重を受ける梁の曲げモーメントは、荷重点で折れる三角形になります。",
+      "say": "両端の値と、荷重がかかる点を先に決めます。中央の一点に荷重があるので、2本の直線でつながります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -201,7 +201,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "⑴",
-      "error_span": "⑴",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-12"
     },
@@ -217,7 +217,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "⑶",
-      "error_span": "⑶",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-13"
     },
@@ -225,8 +225,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "⑷",
-      "error_span": "⑷",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     }
   ],
@@ -247,6 +247,28 @@
       "literal": "・",
       "meaning": "記述の区切りまたは記号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "steps",
+      "title": "中央に荷重がある梁の曲げ",
+      "rows": [
+        [
+          "左の支点",
+          "0"
+        ],
+        [
+          "中央の荷重点",
+          "最大"
+        ],
+        [
+          "右の支点",
+          "0"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

@@ -127,7 +127,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ビーオーディーは20ミリグラム毎リットル、ティーエヌは20ミリグラム毎リットルです。",
+      "say": "正解は3番。放流水では、ビーオーディーと全窒素の濃度が、どちらも1リットルあたり20ミリグラムです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "流入量と放流量が同じなので、濃度に残存率を掛けます。ビーオーディーは200に残りの10パーセントを掛けて20。ティーエヌは50に残りの40パーセントを掛けて20です。単位はどちらもミリグラム毎リットルです。",
+      "say": "流入は、ビーオーディーが1リットルあたり200ミリグラム、全窒素が50ミリグラムです。除去率は順に90パーセントと60パーセントです。入る水量と出る水量は同じなので、濃度に残る割合を直接掛けます。200の10パーセントも、50の40パーセントも、20です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -148,7 +148,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、流量が等しいのでビーオーディーは200かける0点10イコール20ミリグラム毎リットル、ティーエヌは50かける0点40イコール20ミリグラム毎リットルとなり、両方の16が違います。",
+      "say": "16と16です。濃度から1日あたりの量を出すには水量を掛けますが、求める単位は1リットルあたりです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ティーエヌの20ミリグラム毎リットルは正しいが、ビーオーディーの残存率は10パーセントなので16ミリグラム毎リットルではなく20ミリグラム毎リットルになる。",
+      "say": "16と20です。全窒素は合いますが、ビーオーディーは200の10パーセントで20です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ビーオーディー20ミリグラム毎リットルは正しいが、ティーエヌ除去率60パーセントから残存率40パーセントとなるため、24ミリグラム毎リットルではなく20ミリグラム毎リットルになる。",
+      "say": "20と24です。ビーオーディーは合いますが、全窒素は50の40パーセントで20です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -181,7 +181,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "流入量と放流量が等しいときは、除去された割合を百パーセントから引いて濃度に掛けます。",
+      "say": "除去率を100パーセントから引くと、出ていく割合になります。水量が同じときは、その割合を濃度に掛けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,15 +193,15 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "16 ─ 16",
-      "error_span": "16 ─ 16",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "16 ─ 20",
-      "error_span": "16 ─ 20",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-12"
     },
@@ -217,8 +217,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "20 ─ 24",
-      "error_span": "20 ─ 24",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     }
   ],
@@ -262,6 +262,38 @@
       "literal": "×",
       "meaning": "演算・比較または範囲",
       "reading": "かける"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "calc",
+      "title": "放流水に残る濃度",
+      "rows": [
+        [
+          "BOD",
+          "200 × (1 − 0.90) = 20 mg/L"
+        ],
+        [
+          "全窒素",
+          "50 × (1 − 0.60) = 20 mg/L"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "流入BOD・除去率",
+          "200 mg/L、90%"
+        ],
+        [
+          "流入T-N・除去率",
+          "50 mg/L、60%"
+        ],
+        [
+          "流入・放流水量",
+          "各0.8 m³/日"
+        ]
+      ]
     }
   ]
 }

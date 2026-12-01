@@ -136,7 +136,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。1日です。",
+      "say": "正解は1番。工事全体の遅れは1日です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "節点一から二、三、五、六、七を通って八に至る経路が最長です。実作業はシーが七日、ディーが六日、ジーが四日、アイが六日で、変更前は二十三日です。変更後もこの経路が最長で、シーの一日増加で全体は二十四日になります。",
+      "say": "遅れは1日です。エーとビーは各2日、シーは1日増えます。工期は、開始から終了まで一番長くかかる経路で決まります。変更前の最長経路は、シー7日、ディー6日、ジー4日、アイ6日で23日です。変更後も同じ経路が最長で、シーの1日を足して24日です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、エーとビーの2日増加をそれぞれそのまま全体の遅れとはしない。後続作業の開始は先行経路の最遅完了時刻で決まる。",
+      "say": "2日です。エーとビーはそれぞれ2日増えますが、その経路で全体の終了時刻が決まるかを確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、並行する作業の遅れを足し合わせない。節点3は変更前7日、変更後8日となり、支配する経路の増加は1日です。",
+      "say": "3日です。複数の枝を通る遅れをまとめて足すと、同時に進む期間を二重に数えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -178,7 +178,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、エー、ビー、シーの増加を単純合計するのではなく、各節点の最早時刻を取り直すと最終節点は23日から24日となります。",
+      "say": "4日です。エーとビーの増加を足しても、並行する経路の所要日数にはなりません。終了節点で比較すると23日から24日です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -189,7 +189,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "並行経路があるときは遅れを足し合わせず、変更前後の最長経路の日数を比べます。",
+      "say": "並行して進む作業の遅れは、まとめて足しません。変更前と変更後で、最後の節点に着く時刻を比べます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -209,7 +209,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "2",
-      "error_span": "2",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-12"
     },
@@ -217,7 +217,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "3",
-      "error_span": "3",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-13"
     },
@@ -225,7 +225,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "4",
-      "error_span": "4",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-14"
     }
@@ -267,6 +267,42 @@
       "literal": "）",
       "meaning": "書式または区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "ネットワーク工程の全体の遅れ",
+      "rows": [
+        [
+          "変更前の最長",
+          "7 + 6 + 4 + 6 = 23日"
+        ],
+        [
+          "変更後の最長",
+          "8 + 6 + 4 + 6 = 24日"
+        ],
+        [
+          "工期の遅れ",
+          "24 − 23 = 1日"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "A の増加",
+          "2日"
+        ],
+        [
+          "B の増加",
+          "2日"
+        ],
+        [
+          "C の増加",
+          "1日"
+        ]
+      ]
     }
   ]
 }

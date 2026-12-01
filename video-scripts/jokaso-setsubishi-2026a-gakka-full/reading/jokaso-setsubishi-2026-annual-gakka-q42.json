@@ -140,7 +140,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。流量調整装置の移送水量を1キューに調整した、という選択肢です。",
+      "say": "正解は2番。嫌気ろ床から次へ送る量は、1キューではなく4キューです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -151,7 +151,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "流量調整装置には新規流入1キューと戻りの循環3キューが通るため、移送水量は4キューを考慮する。1キューでは不足する。",
+      "say": "流量調整装置を1キューに合わせる、という記述です。新しく入る汚水は1キューで、循環比が3なので、処理水槽から3キュー戻ります。嫌気ろ床を出る水には、この2つが入ります。足して4キューに合わせます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -162,7 +162,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、循環比3は計画流入量1キューに対する循環水量3キューを意味し、その量に調整する。",
+      "say": "戻りの循環水量を3キューに調整します。循環比3は、流入量1キューの3倍を戻すという意味です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、好気処理と担体の流動を確保するため、ばっ気、撹拌が槽内で正常に行われるか確認する。",
+      "say": "担体流動生物ろ過槽で、ばっ気とかくはんを確認します。空気で担体を動かし、微生物へ酸素を渡すためです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -184,7 +184,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、生物濾過部の閉塞防止に必要な自動逆洗について、タイマの時刻、時間や動作条件を確認する。",
+      "say": "自動逆洗のタイマー設定を確認します。たまった汚れを、決めた時刻と時間で洗い流せるようにします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,7 +194,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "流量調整装置を通る水量には、新たに入る汚水と戻ってくる循環水の両方が含まれます。",
+      "say": "水が戻る場所より下流の装置では、新しい水に加え、循環で戻る水も数えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -214,7 +214,7 @@
       "choice_label": "2",
       "verdict": "correct",
       "judgement_span": "流量調整装置の移送水量を1Qに調整した。",
-      "error_span": "流量調整装置の移送水量を1Qに調整した。",
+      "error_span": "1Q",
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
@@ -262,6 +262,34 @@
       "literal": "改行",
       "meaning": "本文と記述の区切り",
       "reading": "。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "流量調整装置を流れる量",
+      "rows": [
+        [
+          "循環する水",
+          "3 × 1Q = 3Q"
+        ],
+        [
+          "嫌気ろ床から流出",
+          "1Q + 3Q = 4Q"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "新しく入る汚水",
+          "1Q"
+        ],
+        [
+          "循環比",
+          "3"
+        ]
+      ]
     }
   ]
 }

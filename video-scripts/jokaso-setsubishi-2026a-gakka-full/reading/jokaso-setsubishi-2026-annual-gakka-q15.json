@@ -113,7 +113,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。二次処理における汚泥生成率を低下させる、という選択肢です。",
+      "say": "正解は2番。汚泥生成率を直接下げるという説明が不適当です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "流量調整の目的は水量、負荷の平準化であり、二次処理での汚泥生成率を直接低下させる機能ではありません。",
+      "say": "二次処理で生じる汚泥の割合を下げる、という説明です。二次処理では微生物が汚れを分解します。流量調整槽はその手前で、水の量や汚れの濃さのばらつきをならします。微生物がどれだけ増えるかを直接抑える装置ではありません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、流入量の時間変動を槽内に貯留して吸収し、後段へほぼ一定量を送る機能をもつ。",
+      "say": "生物反応槽へ送る量の時間変動を調整します。短時間に水が多く入ってきても、いったんためて送る量をならせます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、流量の急増を抑えると沈殿槽の水面積負荷等が安定し、汚泥の流出を防ぎやすくなる。",
+      "say": "沈殿槽の分離を安定させます。水が急に増えなければ、沈んだ汚泥を水の流れが運び出しにくくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、異なる時刻の汚水を混合、貯留することで水質を平均化し、生物反応槽への急な負荷変動を緩和する。",
+      "say": "移送水の水質を平均化します。汚れの濃い水と薄い水を槽で混ぜると、後ろの槽へ送る水の濃さがそろいます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -166,7 +166,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "流量調整の目的は水量、負荷の平準化であり、二次処理での汚泥生成率を直接低下させる機能ではありません。",
+      "say": "一時的にため、混ぜて少しずつ送るのが流量調整槽です。後ろの装置が急な変化を受けにくくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "choice_label": "2",
       "verdict": "correct",
       "judgement_span": "二次処理における汚泥生成率を低下させる。",
-      "error_span": "二次処理における汚泥生成率を低下させる。",
+      "error_span": "汚泥生成率を低下",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
@@ -213,6 +213,28 @@
       "literal": "・",
       "meaning": "記述の区切りまたは記号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "steps",
+      "title": "流量調整槽の働き",
+      "rows": [
+        [
+          "ためる",
+          "急に増えた流入を受け止める"
+        ],
+        [
+          "混ぜる",
+          "汚れの濃さをならす"
+        ],
+        [
+          "少しずつ送る",
+          "後段の処理が安定"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

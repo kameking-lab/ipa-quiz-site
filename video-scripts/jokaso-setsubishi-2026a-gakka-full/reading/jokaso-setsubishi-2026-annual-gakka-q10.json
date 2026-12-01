@@ -121,7 +121,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ビーオーディー容積負荷。単位は、キログラム毎日です。",
+      "say": "正解は2番。ビーオーディー容積負荷は、1立方メートル、1日あたりで表します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -132,7 +132,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ビーオーディー容積負荷は単位槽容量、単位時間当たりの負荷なので、キログラム毎立方メートル毎日とします。キログラム毎日では槽容量の要素がない。",
+      "say": "ビーオーディー容積負荷をキログラム毎日で表す、という組み合わせです。ビーオーディーは、汚れを分解するのに微生物が使う酸素の量です。容積負荷は、処理槽1立方メートルが1日に受け持つ量です。槽の容積で割るので、単位にも立方メートルが要ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -143,7 +143,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、電力量は電力と時間の積で、キロワット時は1キロワットを1時間使用した電力量を表す。",
+      "say": "電力量はキロワット時です。たとえば1キロワットを1時間使うと、1キロワット時です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -154,7 +154,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、圧力のエスアイ単位はパスカルであり、1パスカルは1ニュートン割るエムの二乗に等しい。",
+      "say": "圧力はパスカルです。1平方メートルを垂直に1ニュートンで押す圧力が1パスカルです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、加速度は速度の時間変化であり、重力加速度の単位もメートル毎秒毎秒となります。",
+      "say": "重力加速度はメートル毎秒毎秒です。1秒ごとに速さがどれだけ増えるかを表す単位です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "ビーオーディー容積負荷の単位には、汚泥処理槽の容積と時間が入ります。",
+      "say": "1日あたりの負荷を槽の容積で割ると、槽の大きさが異なっても比べられます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -196,7 +196,7 @@
       "choice_label": "2",
       "verdict": "correct",
       "judgement_span": "BOD容積負荷 ─ kg/日",
-      "error_span": "BOD容積負荷 ─ kg/日",
+      "error_span": "kg/日",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
@@ -287,6 +287,23 @@
       "literal": "/",
       "meaning": "除算",
       "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "負荷の単位",
+      "rows": [
+        [
+          "1日あたりのBOD負荷",
+          "kg/日"
+        ],
+        [
+          "槽1 m³あたりのBOD容積負荷",
+          "kg/(m³・日)"
+        ]
+      ]
     }
   ]
 }

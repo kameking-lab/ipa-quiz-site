@@ -114,7 +114,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。ブイ添字エーは、ブイに、百からピーを引いた値を掛け、百からピー添字エーを引いた値で割ります、という選択肢です。",
+      "say": "正解は1番。濃縮前の体積に、濃縮前の固形分率を掛け、濃縮後の固形分率で割ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "汚泥の濃縮の前後で固形物の量は変わりません。濃縮前はブイに百からピーを引いた値を掛け、濃縮後はブイ添字エーに百からピー添字エーを引いた値を掛けると、同じ値になります。これをブイ添字エーについて解きます。",
+      "say": "ブイに、100引くピーを掛け、100引くピーエーで割る式です。濃縮前の体積はブイ立方メートル、水分はピー、濃縮後の水分はピーエーです。濃縮で抜くのは水なので、固形物の量は同じです。100から水分を引くと固形分率になります。前後の体積と固形分率を掛けた値を等しく置けば、この式が出ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
       "id": "summary-10",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "汚泥の濃縮後の体積は、水分の割合から求めた固形物の割合を使って計算します。",
+      "say": "水分の割合は濃縮で変わります。変わらない固形物の量を使って、濃縮後の体積を求めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "V_A = V × (100 − P_A)/(100 − P)",
-      "error_span": "V_A = V × (100 − P_A)/(100 − P)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-09"
     },
@@ -163,7 +163,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "V_A = V × P/P_A",
-      "error_span": "V_A = V × P/P_A",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-09"
     },
@@ -171,7 +171,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "V_A = V × P_A/P",
-      "error_span": "V_A = V × P_A/P",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-09"
     }
@@ -206,6 +206,42 @@
       "literal": "V",
       "meaning": "英字の記号または略号",
       "reading": "ブイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "calc",
+      "title": "濃縮後の汚泥の体積",
+      "rows": [
+        [
+          "濃縮前の固形分率",
+          "(100 − P)/100"
+        ],
+        [
+          "濃縮後の固形分率",
+          "(100 − Pₐ)/100"
+        ],
+        [
+          "前後の固形分は同量",
+          "Vₐ = V × (100 − P)/(100 − Pₐ)"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "濃縮前の体積",
+          "V m³"
+        ],
+        [
+          "濃縮前の水分",
+          "P %"
+        ],
+        [
+          "濃縮後の水分",
+          "Pₐ %"
+        ]
+      ]
     }
   ]
 }

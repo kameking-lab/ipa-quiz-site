@@ -113,7 +113,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。この約款に定める催告、請求、通知、報告、申出、承諾及び解除は、書面により行わなければならない、という選択肢です。",
+      "say": "正解は4番。催告や請求、通知などは、約款上、書面で行うのが原則です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "約款の催告、請求、通知等は書面によることが基本です。所定の電子的方法等については約款の条件に従う。",
+      "say": "催告、請求、通知、報告、申出、承諾、解除を書面で行う、という記述です。催告とは、契約で決めた行動を相手に求めることです。お互いが何を伝えたか記録に残せるよう、約款では書面を原則とします。電子的方法も、約款の条件に従います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、受注者の完成、引渡し義務は正しいが、発注者の支払いを単に工期内とするのは誤り。請負代金は引渡し後の支払請求等の規定に従う。",
+      "say": "工事を完成して引き渡し、代金を工期内に払う、という記述です。支払いは工期内と決め打ちせず、引渡し後の請求などの手続に従います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、用いる計量単位は、設計図書に特別の定めがある場合等を除き、計量法に定める単位による。",
+      "say": "単位は計量法に定められていない、という説明です。設計図書に特別の定めがある場合などを除き、計量法の単位を使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、契約履行に用いる言語は日本語を原則とします。受注者の公用語を自由に選べるとする規定ではありません。",
+      "say": "日本語か受注者の公用語を選べる、という説明です。この約款では、契約の履行に用いる言語は日本語が原則です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,7 +165,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "所定の電子的方法等については約款の条件に従う。",
+      "say": "契約で重要なやりとりは書面が原則です。代金、単位、言語には、それぞれ別の定めがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -177,15 +177,15 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "受注者は、契約書記載の工事を完成し、工事目的物を発注者に引き渡すものとし、発注者は、契約書記載の工期内にその請負代金を支払うものとする。",
-      "error_span": "受注者は、契約書記載の工事を完成し、工事目的物を発注者に引き渡すものとし、発注者は、契約書記載の工期内にその請負代金を支払うものとする。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "この約款に基づいた契約の履行に関して、発注者と受注者との間で用いる計量単位は、計量法に定められていない。",
-      "error_span": "この約款に基づいた契約の履行に関して、発注者と受注者との間で用いる計量単位は、計量法に定められていない。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-11"
     },
@@ -193,7 +193,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "この約款に基づいた契約の履行に関して、発注者と受注者との間で用いる言語は、日本語もしくは受注者の公用語とする。",
-      "error_span": "この約款に基づいた契約の履行に関して、発注者と受注者との間で用いる言語は、日本語もしくは受注者の公用語とする。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-12"
     },
@@ -217,6 +217,27 @@
     {
       "claim": "所定の電子的方法等については約款の条件に従う。",
       "source": "https://www1.mlit.go.jp/common/001067862.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "公共工事の契約での原則",
+      "rows": [
+        [
+          "通知・承諾など",
+          "書面"
+        ],
+        [
+          "計量単位",
+          "計量法で定める単位"
+        ],
+        [
+          "言語",
+          "日本語"
+        ]
+      ]
     }
   ]
 }

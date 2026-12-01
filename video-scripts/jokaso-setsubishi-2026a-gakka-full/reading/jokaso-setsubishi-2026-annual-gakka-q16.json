@@ -136,7 +136,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ア、エです。",
+      "say": "正解は2番。空気を使って汚泥を分解する構成があるのは、アとエです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "アはばっ気撹拌部、エは沈殿分離部とつながる常時循環、ばっ気を備え、汚泥の分解による減量を見込む組合せです。",
+      "say": "アとエの組み合わせです。アでは、ばっ気かくはん部に空気を入れて汚泥を混ぜます。エでは、沈殿分離部と、空気が送り込まれる部分の間で汚泥を循環させます。どちらも酸素が届き、微生物が汚泥を分解しやすくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -158,7 +158,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、アはばっ気撹拌による汚泥の分解、減量を見込めるが、イは沈殿分離を主体とし、減量用のばっ気がない。",
+      "say": "アとイです。アは空気で汚泥を混ぜますが、イは板で流れを整えて汚泥を沈める構成です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -169,7 +169,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、イは整流板による沈殿分離、ウは沈殿分離と濾材を主体とします。どちらも図の常時ばっ気による減量装置の組合せではありません。",
+      "say": "イとウです。イは沈殿分離、ウは沈殿分離とろ材が中心です。どちらも減量のために空気を送り続ける構成がありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -179,7 +179,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、エは減量を見込む構成だが、ウにはア、エのような常時ばっ気による汚泥分解の機構が描かれていない。",
+      "say": "ウとエです。エは汚泥を循環させて空気に触れさせます。ウは主に汚泥を沈め、ろ材を通す装置です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -190,7 +190,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "ばっ気で汚泥を撹拌し、循環させて分解を促す構成かどうかを確かめます。",
+      "say": "汚泥が沈むかどうかに加え、汚泥を分解するために空気を送り続ける構成があるかを確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -202,7 +202,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア、イ",
-      "error_span": "ア、イ",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-12"
     },
@@ -218,15 +218,15 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イ、ウ",
-      "error_span": "イ、ウ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ウ、エ",
-      "error_span": "ウ、エ",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-14"
     }
@@ -269,6 +269,27 @@
     {
       "claim": "ばっ気で汚泥を撹拌し、循環させて分解を促す構成かどうかを確かめます。",
       "source": "https://www.env.go.jp/hourei/11/000288.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "compare",
+      "title": "一次処理装置の汚泥減量",
+      "rows": [
+        [
+          "ア",
+          "ばっ気で汚泥を混ぜる"
+        ],
+        [
+          "エ",
+          "汚泥を循環させ、ばっ気する"
+        ],
+        [
+          "イ・ウ",
+          "沈殿やろ材で分離"
+        ]
+      ]
     }
   ]
 }

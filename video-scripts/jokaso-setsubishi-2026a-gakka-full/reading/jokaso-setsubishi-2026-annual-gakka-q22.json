@@ -127,7 +127,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。1点6立方メートル毎立方メートル毎時です。",
+      "say": "正解は1番。1時間に槽1立方メートルあたり1.6立方メートルの空気です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一日の空気供給量は、400に24を掛けて9600立方メートルです。これを24時間で割ると毎時400立方メートル。槽の容量250立方メートルで割ると、1点6立方メートル毎立方メートル毎時です。",
+      "say": "1.6です。汚水は1日400立方メートル、空気はその24倍です。1日に送る空気は、400掛ける24で9600立方メートルです。24時間で割って、毎時400立方メートルに直します。それを槽の有効容量250立方メートルで割ると、1.6です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -148,7 +148,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "ばっ気強度は一時間当たりの空気供給量を槽の有効容量で割ります。",
+      "say": "1日分の空気を1時間分に直してから、槽の容積で割ります。求めた単位が、1立方メートル、1時間あたりになっているか確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -168,7 +168,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "1.9",
-      "error_span": "1.9",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -176,7 +176,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "3.2",
-      "error_span": "3.2",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -184,7 +184,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "3.8",
-      "error_span": "3.8",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     }
@@ -214,6 +214,42 @@
       "literal": "m³/日",
       "meaning": "この問での記号または書面参照",
       "reading": "立方メートル毎日"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "calc",
+      "title": "接触ばっ気槽のばっ気強度",
+      "rows": [
+        [
+          "空気の日量",
+          "400 × 24 = 9,600 m³/日"
+        ],
+        [
+          "空気の時間量",
+          "9,600 ÷ 24 = 400 m³/時"
+        ],
+        [
+          "槽の容積あたり",
+          "400 ÷ 250 = 1.6 m³/(m³・時)"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "汚水量",
+          "400 m³/日"
+        ],
+        [
+          "空気量",
+          "汚水量の24倍"
+        ],
+        [
+          "有効容量",
+          "250 m³"
+        ]
+      ]
     }
   ]
 }

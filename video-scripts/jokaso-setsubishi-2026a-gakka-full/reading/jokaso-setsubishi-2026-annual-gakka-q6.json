@@ -113,7 +113,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。コンクリートの中性化は、鉄筋の腐食を抑制する、という選択肢です。",
+      "say": "正解は3番。中性化が鉄筋の腐食を抑えるとした点が不適当です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "中性化はアルカリ性を低下させ、鉄筋表面の保護皮膜が失われる原因となるため、腐食を促進する。",
+      "say": "コンクリートが中性化すると、鉄筋がさびにくくなるという説明です。新しいコンクリートは強いアルカリ性で、鉄筋を守ります。空気中の二酸化炭素で中性に近づくと、鉄筋を守る作用が弱まります。水や酸素があれば、鉄筋がさびやすくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、コンクリートと鉄筋の線膨張係数が近いことは、温度変化があっても一体で働きやすい理由の一つです。",
+      "say": "線膨張係数が鉄筋とほぼ同じです。線膨張係数は温度が上がるときに伸びる割合で、同程度なら温度の変化でも一緒に動けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、高温時は硬化や表面の乾燥が進みやすく、打重ねの間隔が長いとコールドジョイントを生じやすい。",
+      "say": "夏はコールドジョイントが生じやすくなります。先に打った部分が早く固まり、後から打つ部分と一体になりにくいためです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、水を増やせば一般にスランプは大きくなる一方、セメント量一定なら水セメント比が増して強度が下がります。",
+      "say": "水を増やすとスランプが大きくなり、強度が低下します。スランプは柔らかさの目安で、水が多いほど形が崩れやすくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -164,7 +164,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "中性化はアルカリ性を低下させ、鉄筋表面の保護皮膜が失われる原因となるため、腐食を促進する。",
+      "say": "中性化は、鉄筋を守るアルカリ性が失われる変化です。鉄筋の位置まで進むと、さびのリスクが上がります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,7 +192,7 @@
       "choice_label": "3",
       "verdict": "correct",
       "judgement_span": "コンクリートの中性化は、鉄筋の腐食を抑制する。",
-      "error_span": "コンクリートの中性化は、鉄筋の腐食を抑制する。",
+      "error_span": "腐食を抑制する",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
@@ -203,6 +203,28 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "steps",
+      "title": "コンクリートの中性化",
+      "rows": [
+        [
+          "最初",
+          "強いアルカリ性が鉄筋を保護"
+        ],
+        [
+          "二酸化炭素が入る",
+          "アルカリ性が低下"
+        ],
+        [
+          "鉄筋の位置まで進む",
+          "さびやすくなる"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

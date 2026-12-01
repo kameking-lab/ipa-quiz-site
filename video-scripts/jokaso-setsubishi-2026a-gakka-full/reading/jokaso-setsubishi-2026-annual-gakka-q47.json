@@ -113,7 +113,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。大腸菌数を、1ミリリットルにつき800コロニー形成単位以下とする、という選択肢です。",
+      "say": "正解は4番。現行基準は、大腸菌数が1ミリリットルにつき800コロニー形成単位以下です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "令和7年4月1日施行の改正後は、大腸菌数が1ミリリットルにつき800コロニー形成単位以下という基準です。",
+      "say": "大腸菌数が、1ミリリットルあたり800コロニー形成単位以下という組み合わせです。コロニー形成単位は、培養して菌の集まりを作る単位です。令和7年4月1日から、この設問の指標は、大腸菌群ではなく大腸菌そのものに変わりました。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、大腸菌群数3000個割るシーエムの三乗は改正前の基準であり、出題時点は大腸菌数を指標とする基準になっている。",
+      "say": "大腸菌群数が1立方センチメートルあたり3000個以下です。これは改正前の基準です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、800コロニー形成単位割るエムエルという数値に対応する指標は大腸菌数です。大腸菌群数と大腸菌数を区別する。",
+      "say": "大腸菌群数が1ミリリットルあたり800コロニー形成単位以下です。数値は合っていますが、指標は大腸菌数です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、指標を大腸菌数としても、旧基準の3000個割るシーエムの三乗を引き継ぐものではありません。",
+      "say": "大腸菌数が1立方センチメートルあたり3000個以下です。指標は合っていますが、3000個は旧基準の数です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "令和7年4月1日施行の改正後は、大腸菌数が1ミリリットルにつき800コロニー形成単位以下という基準です。",
+      "say": "改正前後では、何を数えるかと、許容する数が両方変わっています。指標、数値、単位を組にします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -181,7 +181,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "大腸菌群数を、1立方センチメートルにつき3,000個以下とする。",
-      "error_span": "大腸菌群数を、1立方センチメートルにつき3,000個以下とする。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-10"
     },
@@ -189,7 +189,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "大腸菌群数を、1ミリリットルにつき800コロニー形成単位以下とする。",
-      "error_span": "大腸菌群数を、1ミリリットルにつき800コロニー形成単位以下とする。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-11"
     },
@@ -197,7 +197,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "大腸菌数を、1立方センチメートルにつき3,000個以下とする。",
-      "error_span": "大腸菌数を、1立方センチメートルにつき3,000個以下とする。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-12"
     },
@@ -241,6 +241,23 @@
     {
       "claim": "令和7年4月1日施行の改正後は、大腸菌数が1mLにつき800コロニー形成単位以下という基準です。",
       "source": "https://www.mlit.go.jp/jutakukentiku/build/content/001881565.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "放流水の基準の変更",
+      "rows": [
+        [
+          "令和7年3月まで",
+          "大腸菌群数、3,000個/cm³以下"
+        ],
+        [
+          "令和7年4月から",
+          "大腸菌数、800 CFU/mL以下"
+        ]
+      ]
     }
   ]
 }
