@@ -1,0 +1,306 @@
+{
+  "question_id": "tohan-2026-annual-gakka-q110",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.hokeniryo.metro.tokyo.lg.jp/documents/d/hokeniryo/2026-10-05-085920-723",
+    "answer_url": "https://www.hokeniryo.metro.tokyo.lg.jp/documents/d/hokeniryo/2026-10-05-090008-312"
+  },
+  "original": {
+    "prompt": "次の表は、ある一般用医薬品の鎮暈薬（乗物酔い防止薬）に含まれている成分の一覧である。この鎮暈薬の添付文書等において、「相談すること」の項目中に「次の診断を受けた人」として記載されている基礎疾患等として、正しいものの組合せはどれか。\n\n| 成分 | １錠中 |\n| --- | --- |\n| ジフェンヒドラミンサリチル酸塩 | ４０ｍｇ |\n| ジプロフィリン | ２６ｍｇ |\n\nａ 甲状腺機能障害\n\nｂ てんかん\n\nｃ 肝臓病\n\nｄ 胃・十二指腸潰瘍",
+    "conditions": [
+      "成分と1錠に含まれる量。ジフェンヒドラミンサリチル酸塩は40mg。ジプロフィリンは26mg。",
+      "a。甲状腺機能障害",
+      "b。てんかん",
+      "c。肝臓病",
+      "d。胃・十二指腸潰瘍"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "（ａ、ｂ）"
+      },
+      {
+        "label_official": "2",
+        "text": "（ａ、ｃ）"
+      },
+      {
+        "label_official": "3",
+        "text": "（ｂ、ｃ）"
+      },
+      {
+        "label_official": "4",
+        "text": "（ｂ、ｄ）"
+      },
+      {
+        "label_official": "5",
+        "text": "（ｃ、ｄ）"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "figures": [
+    {
+      "id": "table-1",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "ask": {
+    "text": "この鎮暈薬で相談することとされる基礎疾患の正しい組合せはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "（ａ、ｂ）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "（ａ、ｃ）",
+      "error_span": "（ａ、ｃ）",
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "（ｂ、ｃ）",
+      "error_span": "（ｂ、ｃ）",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "（ｂ、ｄ）",
+      "error_span": "（ｂ、ｄ）",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "（ｃ、ｄ）",
+      "error_span": "（ｃ、ｄ）",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    }
+  ],
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問110。乗物酔い防止薬と基礎疾患。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある一般用医薬品の鎮暈薬、乗物酔い防止薬、に含まれている成分を読み上げます。この鎮暈薬の添付文書等において、相談すること、の項目中に、次の診断を受けた人、として記載されている基礎疾患等として、正しいものの組合せはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "成分と1錠に含まれる量。ジフェンヒドラミンサリチル酸塩は40ミリグラム。ジプロフィリンは26ミリグラム。",
+      "transform_codes": [
+        "format",
+        "label",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "エー。甲状腺機能障害。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "ビー。てんかん。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "シー。肝臓病。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "ディー。胃、十二指腸潰瘍。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーとビー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エーとシー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ビーとシー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ビーとディー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。シーとディー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この鎮暈薬で相談することとされる基礎疾患の正しい組合せはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。エーとビーです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "甲状腺機能障害とてんかんが、問題の配合成分について事前に相談が必要な基礎疾患です。添付文書では、配合成分ごとに該当する相談事項を確認します。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、ビーが設問の条件に該当し、シーは条件から外れる。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "添付文書では、配合成分ごとに該当する相談事項を確認します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mg",
+      "meaning": "数量の単位",
+      "reading": "ミリグラム"
+    },
+    {
+      "literal": "a",
+      "meaning": "原文の記号または英字",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "原文の記号または英字",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "原文の記号または英字",
+      "reading": "シー"
+    },
+    {
+      "literal": "d",
+      "meaning": "原文の記号または英字",
+      "reading": "ディー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "甲状腺機能障害とてんかんが、問題の配合成分について事前に相談が必要な基礎疾患です。添付文書では、配合成分ごとに該当する相談事項を確認します。",
+      "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000082537.html"
+    }
+  ]
+}
