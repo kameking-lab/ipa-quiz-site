@@ -121,7 +121,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。海底中継器への給電を定電圧方式とする記述です。",
+      "say": "正解は1番です。海底中継器は一定の電流で給電します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -132,7 +132,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "直列接続された海底中継器には定電流方式で給電する。定電圧、とした方式の名称が誤りです。",
+      "say": "1番は、陸揚局から一定の電圧を送るという内容です。海底の中継器は電気の通り道に直列につながっており、どの中継器にも同じ電流が通ります。その電流を一定にして給電します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -143,7 +143,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。ビーチマンホールで光ファイバと給電路を分け、給電ケーブルを陸揚局へ引き込む接続方法がある。",
+      "say": "2番は、陸に上げる手前で光ファイバと電力の線を分ける方法です。電力の線を陸の給電装置まで引き込みます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -154,7 +154,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。海底中継器は水圧に耐える筐体と内部回路等を備え、深海で長期間動作する信頼性が要求される。",
+      "say": "3番は、水深八千メートルの条件で二十五年以上の動作を求めるという内容です。水圧に耐える容器と長く動く回路が必要です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。励起用エルディーの冗長化により、一部に不具合が生じても増幅機能を維持できるようにする。",
+      "say": "4番は、増幅用の光を出すレーザを複数用意するという内容です。一部が故障しても増幅を続けられる構成です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -178,7 +178,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "直列につながる中継器への給電は、流す電流を一定に保ちます。",
+      "say": "直列につながる中継器へ一定の電流を送り、増幅器には長期間動くための備えを持たせます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
         "text": "中継光海底ケーブルシステムにおいて、給電装置と光海底ケーブルの給電路との接続には、ビーチマンホール内で光海底ケーブルを光ファイバと給電路に分離し、給電路としての給電ケーブルを陸揚局まで引き込み、給電装置に接続する方法がある。"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_2"
     },
     {
@@ -220,7 +220,7 @@
         "text": "中継光海底ケーブルシステムの光海底中継器は、耐圧筐体、回路ユニット及びケーブルカップリングで構成され、要求される仕様項目の一つとして、一般に、最大水深8,000mの海底で25年以上安定して動作することが挙げられる。"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_3"
     },
     {
@@ -231,7 +231,7 @@
         "text": "光海底中継器のEDF励起用LDは、光海底中継器として所要の信頼性を確保するため、一般に、光カプラなどを用いて冗長化されている。"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_4"
     }
   ],
@@ -255,6 +255,32 @@
       "literal": "LD",
       "meaning": "英字表記",
       "reading": "エルディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reason_2",
+        "reason_3",
+        "reason_4"
+      ],
+      "kind": "table",
+      "title": "海底中継器の設計",
+      "rows": [
+        [
+          "給電",
+          "直列の中継器に一定電流"
+        ],
+        [
+          "筐体",
+          "深海の水圧に耐える"
+        ],
+        [
+          "励起用レーザ",
+          "故障に備えて冗長化"
+        ]
+      ]
     }
   ]
 }

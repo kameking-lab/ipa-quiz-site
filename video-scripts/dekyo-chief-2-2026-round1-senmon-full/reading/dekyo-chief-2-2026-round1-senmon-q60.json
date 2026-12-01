@@ -230,7 +230,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[6]",
-      "say": "正解は6番。ビー、シーが正しい。",
+      "say": "正解は6番です。ビーとシーが正しいです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -241,7 +241,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[6]",
-      "say": "修正プログラムが未提供の脆弱性を狙うのはゼロデイ攻撃です。処理時間などを手掛かりにするタイミング攻撃とは異なるため、エーは誤りです。電磁波・消費電力・処理時間などの副次的情報から秘密を推定するのはサイドチャネル攻撃です。ビーは正しい。エスエムエスを使って偽サイトへ誘導し、認証情報等を盗む行為はスミッシングです。シーは正しい。",
+      "say": "6番はビーとシーを選びます。エーは、修正手段が提供される前に問題を狙う攻撃をタイミング攻撃としています。これはゼロデイ攻撃です。ビーのサイドチャネル攻撃は、処理時間など処理に付随する情報が漏れる問題です。シーのスミッシングは、ショートメッセージを使って利用者をだます手口です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -254,7 +254,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "攻撃の名前は、狙う時期、利用する副次情報、誘導に使う媒体に着目して区別します。",
+      "say": "修正前の弱点、処理に付随する情報の漏れ、ショートメッセージによる誘導を分けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -270,10 +270,7 @@
         "source_ref": "choices[1]",
         "text": "Aのみ正しい"
       },
-      "error_span": {
-        "source_ref": "choices[1]",
-        "text": "Aのみ正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -284,10 +281,7 @@
         "source_ref": "choices[2]",
         "text": "Bのみ正しい"
       },
-      "error_span": {
-        "source_ref": "choices[2]",
-        "text": "Bのみ正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -298,10 +292,7 @@
         "source_ref": "choices[3]",
         "text": "Cのみ正しい"
       },
-      "error_span": {
-        "source_ref": "choices[3]",
-        "text": "Cのみ正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -312,10 +303,7 @@
         "source_ref": "choices[4]",
         "text": "A、Bが正しい"
       },
-      "error_span": {
-        "source_ref": "choices[4]",
-        "text": "A、Bが正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -326,10 +314,7 @@
         "source_ref": "choices[5]",
         "text": "A、Cが正しい"
       },
-      "error_span": {
-        "source_ref": "choices[5]",
-        "text": "A、Cが正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -351,10 +336,7 @@
         "source_ref": "choices[7]",
         "text": "A、B、Cいずれも正しい"
       },
-      "error_span": {
-        "source_ref": "choices[7]",
-        "text": "A、B、Cいずれも正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -365,10 +347,7 @@
         "source_ref": "choices[8]",
         "text": "A、B、Cいずれも正しくない"
       },
-      "error_span": {
-        "source_ref": "choices[8]",
-        "text": "A、B、Cいずれも正しくない"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     }
@@ -408,6 +387,27 @@
       "literal": "ID",
       "meaning": "英字表記",
       "reading": "アイディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "term_list",
+      "title": "セキュリティ脅威の用語",
+      "rows": [
+        [
+          "ゼロデイ攻撃",
+          "修正手段の提供前に弱点が悪用される"
+        ],
+        [
+          "サイドチャネル攻撃",
+          "処理に付随する情報が漏れる"
+        ],
+        [
+          "スミッシング",
+          "ショートメッセージによるフィッシング"
+        ]
+      ]
     }
   ]
 }

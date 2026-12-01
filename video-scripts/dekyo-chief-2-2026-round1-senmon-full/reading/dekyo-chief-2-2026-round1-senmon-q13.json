@@ -121,7 +121,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。一括被覆型とは一括して融着接続を行うことはできないという記述です。",
+      "say": "正解は3番です。間欠接着型も条件が合えば一括で融着できます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -132,7 +132,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "間欠接着型テープ心線も、一括被覆型のテープ心線と一括融着接続が可能です。できない、とする制限が誤りです。",
+      "say": "3番は、間欠接着型と一括被覆型をまとめてつなぐことはできないという内容です。間欠接着型は、細い心線をところどころでつないだものです。並べ直せるので、対応する心線同士を一括で融着できます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -143,7 +143,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。ユーブイ心線は光ファイバを紫外線硬化型樹脂で保護したものであり、外径0.25ミリメートルの心線もある。",
+      "say": "1番は、紫外線で固まる樹脂で光ファイバを覆う心線です。外径が零点二五ミリメートルのものがあります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -156,7 +156,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。間欠接着型は柔軟に折り曲げて高密度収納し、接続時には並列形状へ戻せる。この特徴の説明は正しい。",
+      "say": "2番は、曲げて詰め、接続ではまた平らに並べるという内容です。間だけが接着されている構造を利用します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -167,7 +167,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。間欠接着部は手作業で分離できるため、専用工具を必要とせず単心に分けられる。",
+      "say": "4番は、手で単独の心線に分けられるという内容です。全体が固く一体化していないため、専用工具なしでも分けられます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,7 +178,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "間欠接着型の柔軟さは、収納時と一括接続時の両方に生かせます。",
+      "say": "収納するときは曲げ、接続するときは平らに並べるという使い分けができます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -195,7 +195,7 @@
         "text": "光ファイバを紫外線硬化型樹脂(UV樹脂)で保護したものはUV心線といわれ、外径が0.25mmのものがある。"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_1"
     },
     {
@@ -206,7 +206,7 @@
         "text": "間欠接着型光ファイバテープ心線は、並列形状から折り曲げてカッド状などに形を変えることにより、光ファイバケーブルを細径化及び高密度化することができる。\n\nまた、心線接続時には並列形状へ戻すことが可能である。"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_2"
     },
     {
@@ -231,7 +231,7 @@
         "text": "間欠接着型光ファイバテープ心線を単心に分離する際には、専用の工具を使用する必要はなく、手作業で分離可能である。"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_4"
     }
   ],
@@ -250,6 +250,28 @@
       "literal": "UV",
       "meaning": "英字表記",
       "reading": "ユーブイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reason_1",
+        "reason_2",
+        "reason_4"
+      ],
+      "kind": "steps",
+      "title": "間欠接着型の2つの形",
+      "rows": [
+        [
+          "収納",
+          "折り曲げて狭い場所に多く収める"
+        ],
+        [
+          "接続",
+          "並列に戻して一括融着できる"
+        ]
+      ]
     }
   ]
 }

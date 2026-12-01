@@ -311,7 +311,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[6]",
-      "say": "正解は6番。光受信感度です。",
+      "say": "正解は6番です。受信側が信号を読める最低の光パワーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -322,7 +322,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[6]",
-      "say": "パワーバジェットは送信側で出せる光パワーと、受信側が必要とする最小の光パワーとの差を基に見積もる。後者に対応する量は光受信感度です。",
+      "say": "6番は光受信感度です。光の強さは光ファイバを通る間に弱まります。送るときの強さと、受け取って信号を読める最低の強さとの差から、伝送の途中で弱まってもよい量を見積もります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -333,7 +333,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "パワーバジェットの出発点は、送信出力と受信側が必要とする入力です。",
+      "say": "送信側の出力と、受信側が読める下限の差が、損失の予算になります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -349,10 +349,7 @@
         "source_ref": "choices[1]",
         "text": "フレネル反射"
       },
-      "error_span": {
-        "source_ref": "choices[1]",
-        "text": "フレネル反射"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -363,10 +360,7 @@
         "source_ref": "choices[2]",
         "text": "ゲルマニウム"
       },
-      "error_span": {
-        "source_ref": "choices[2]",
-        "text": "ゲルマニウム"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -377,10 +371,7 @@
         "source_ref": "choices[3]",
         "text": "誘導ラマン散乱"
       },
-      "error_span": {
-        "source_ref": "choices[3]",
-        "text": "誘導ラマン散乱"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -391,10 +382,7 @@
         "source_ref": "choices[4]",
         "text": "リン"
       },
-      "error_span": {
-        "source_ref": "choices[4]",
-        "text": "リン"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -405,10 +393,7 @@
         "source_ref": "choices[5]",
         "text": "誘導ブリルアン散乱"
       },
-      "error_span": {
-        "source_ref": "choices[5]",
-        "text": "誘導ブリルアン散乱"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -430,10 +415,7 @@
         "source_ref": "choices[7]",
         "text": "ヨウ素"
       },
-      "error_span": {
-        "source_ref": "choices[7]",
-        "text": "ヨウ素"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -444,10 +426,7 @@
         "source_ref": "choices[8]",
         "text": "光スペクトル線幅"
       },
-      "error_span": {
-        "source_ref": "choices[8]",
-        "text": "光スペクトル線幅"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -458,10 +437,7 @@
         "source_ref": "choices[9]",
         "text": "光受信SN比"
       },
-      "error_span": {
-        "source_ref": "choices[9]",
-        "text": "光受信SN比"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -472,10 +448,7 @@
         "source_ref": "choices[10]",
         "text": "フッ素"
       },
-      "error_span": {
-        "source_ref": "choices[10]",
-        "text": "フッ素"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -486,10 +459,7 @@
         "source_ref": "choices[11]",
         "text": "自己位相変調"
       },
-      "error_span": {
-        "source_ref": "choices[11]",
-        "text": "自己位相変調"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -500,10 +470,7 @@
         "source_ref": "choices[12]",
         "text": "シンボルレート"
       },
-      "error_span": {
-        "source_ref": "choices[12]",
-        "text": "シンボルレート"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     }
@@ -538,6 +505,28 @@
       "literal": "SN",
       "meaning": "英字表記",
       "reading": "エスエヌ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "steps",
+      "title": "光パワーの余裕",
+      "rows": [
+        [
+          "出発",
+          "送信側の出力"
+        ],
+        [
+          "途中",
+          "線路で光が弱まる"
+        ],
+        [
+          "到着",
+          "光受信感度を下回らない"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

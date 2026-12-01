@@ -230,7 +230,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[7]",
-      "say": "正解は7番。エー、ビー、シーいずれも正しい。",
+      "say": "正解は7番です。エー、ビー、シーはすべて正しい記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -241,7 +241,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[7]",
-      "say": "ルース構造は光ファイバへの外圧や応力を伝えにくくし、偏波モード分散を抑える点で有利です。エーは正しい。銅チューブは給電路になるとともに、光ファイバに損失増加をもたらす水素の侵入を防ぐ。ビーは正しい。実効断面積を大きくすると光のパワー密度が低下し、非線形光学効果を抑えられる。シーは正しい。",
+      "say": "7番は三つとも正しい組合せです。エーは、ゆとりのある構造で外の力がファイバに伝わりにくいことです。ビーは、銅の管が電気を送り、水素の侵入も抑えることです。シーは、光を広い断面に通して密度を下げると、強い光によるゆがみが抑えられることです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -254,7 +254,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "海底ケーブルでは、外圧、給電、水素の浸入、光のパワー密度をそれぞれ考えます。",
+      "say": "外からの力、水素、光が狭い所に集まることは、それぞれ別の対策で抑えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -270,10 +270,7 @@
         "source_ref": "choices[1]",
         "text": "Aのみ正しい"
       },
-      "error_span": {
-        "source_ref": "choices[1]",
-        "text": "Aのみ正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -284,10 +281,7 @@
         "source_ref": "choices[2]",
         "text": "Bのみ正しい"
       },
-      "error_span": {
-        "source_ref": "choices[2]",
-        "text": "Bのみ正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -298,10 +292,7 @@
         "source_ref": "choices[3]",
         "text": "Cのみ正しい"
       },
-      "error_span": {
-        "source_ref": "choices[3]",
-        "text": "Cのみ正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -312,10 +303,7 @@
         "source_ref": "choices[4]",
         "text": "A、Bが正しい"
       },
-      "error_span": {
-        "source_ref": "choices[4]",
-        "text": "A、Bが正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -326,10 +314,7 @@
         "source_ref": "choices[5]",
         "text": "A、Cが正しい"
       },
-      "error_span": {
-        "source_ref": "choices[5]",
-        "text": "A、Cが正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -340,10 +325,7 @@
         "source_ref": "choices[6]",
         "text": "B、Cが正しい"
       },
-      "error_span": {
-        "source_ref": "choices[6]",
-        "text": "B、Cが正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -365,10 +347,7 @@
         "source_ref": "choices[8]",
         "text": "A、B、Cいずれも正しくない"
       },
-      "error_span": {
-        "source_ref": "choices[8]",
-        "text": "A、B、Cいずれも正しくない"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     }
@@ -393,6 +372,27 @@
       "literal": "B",
       "meaning": "英字表記",
       "reading": "ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "table",
+      "title": "海底光ファイバを守る構造",
+      "rows": [
+        [
+          "ルース構造",
+          "外からの力を伝えにくくする"
+        ],
+        [
+          "銅チューブ",
+          "給電と水素の侵入防止"
+        ],
+        [
+          "広い実効断面積",
+          "光の密度を下げる"
+        ]
+      ]
     }
   ]
 }

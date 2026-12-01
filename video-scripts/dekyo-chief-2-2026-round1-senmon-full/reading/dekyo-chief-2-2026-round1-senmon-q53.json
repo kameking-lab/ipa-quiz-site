@@ -119,7 +119,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。計画書を工事実施の90日前までに提出するという記述です。",
+      "say": "正解は3番です。計画書は、工事を行う日の一か月前までです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -130,7 +130,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "認定電気通信事業者等が提出する計画書の期限は、道路法上、工事を実施しようとする日の1月前までです。90日前とした部分が誤りです。",
+      "say": "3番は、認定電気通信事業者が電柱などの工事計画書を九十日前までに出す、という内容です。道路法が定めるこの計画書の期限は、工事を実施する日の一か月前までです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -141,7 +141,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。直轄国道の道路占用許可申請には、書面とオンラインによる方法がある。",
+      "say": "1番は、直轄国道の申請を書面かオンラインで行えるという内容です。申請の方法を述べています。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -152,7 +152,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。占用の目的・期間・場所・工事時期等を記載した申請書を道路管理者へ提出する。",
+      "say": "2番は、目的、期間、場所、工事時期などを道路管理者に伝えるという内容です。許可のための申請書に書きます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -163,7 +163,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。認定電気通信事業者等の計画に基づく占用で、所定の基準に適合するものについては道路管理者が許可を与える規定がある。",
+      "say": "4番は、計画に基づいて基準を満たす場合、道路管理者が許可を与えるという内容です。計画書を受け取ることと許可をすることは別の段階です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -174,7 +174,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "道路工事の計画書は、工事を実施しようとする日を基準に期限を数えます。",
+      "say": "一か月前という期限は、認定事業者が工事の計画書を提出するときの条件です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -191,7 +191,7 @@
         "text": "直轄国道に係る道路占用許可申請手続きについては、書面による申請と道路占用システムを利用したオンラインによる申請の方法がある。"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_1"
     },
     {
@@ -202,7 +202,7 @@
         "text": "道路占用許可を受けようとする者は、占用の目的、占用の期間、占用の場所、工事の時期などを記載した申請書を道路管理者に提出しなければならない。"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_2"
     },
     {
@@ -242,6 +242,32 @@
     {
       "claim": "認定電気通信事業者等が提出する計画書の期限は、道路法上、工事を実施しようとする日の1月前までです。90日前とした部分が誤りです。",
       "source": "https://laws.e-gov.go.jp/law/327AC1000000180"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reason_1",
+        "reason_2",
+        "reason_4"
+      ],
+      "kind": "timeline",
+      "title": "認定事業者の道路占用",
+      "rows": [
+        [
+          "計画書",
+          "工事日の1か月前まで"
+        ],
+        [
+          "申請",
+          "場所や工事の時期などを記載"
+        ],
+        [
+          "審査",
+          "基準を満たすか確認"
+        ]
+      ]
     }
   ]
 }

@@ -252,7 +252,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[7]",
-      "say": "正解は7番。エー、ビー、シーいずれも正しい。",
+      "say": "正解は7番です。エー、ビー、シーのすべてが正しいです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -263,7 +263,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[7]",
-      "say": "とう道は多数のケーブルを収容し、道路を掘り返さずにケーブル工事を行える。共同溝という設置形態もある。エーは正しい。シールド式は円形断面を基本とし、一次覆工が外荷重を支え、二次覆工は内面仕上げや防水等を担う。ビーは正しい。開削式は矩形断面が用いられ、排水や歩行等を考慮して縦断勾配を定める。シーは正しい。",
+      "say": "7番は三つとも正しい組合せです。エーのとう道は、道路の下などにケーブルを多数通し、道路を掘り返さず作業できる通路です。ビーのシールド式は円形が基本で、外の荷重は主に一次覆工が支えます。シーの開削式は地表から掘る方法で、箱形の断面や縦方向の排水を考えます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -276,7 +276,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "シールド式と開削式は、断面形状と構造上の役割が異なります。",
+      "say": "作る目的を確認し、円形に掘り進む方法と地表から掘る方法を分けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -292,10 +292,7 @@
         "source_ref": "choices[1]",
         "text": "Aのみ正しい"
       },
-      "error_span": {
-        "source_ref": "choices[1]",
-        "text": "Aのみ正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -306,10 +303,7 @@
         "source_ref": "choices[2]",
         "text": "Bのみ正しい"
       },
-      "error_span": {
-        "source_ref": "choices[2]",
-        "text": "Bのみ正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -320,10 +314,7 @@
         "source_ref": "choices[3]",
         "text": "Cのみ正しい"
       },
-      "error_span": {
-        "source_ref": "choices[3]",
-        "text": "Cのみ正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -334,10 +325,7 @@
         "source_ref": "choices[4]",
         "text": "A、Bが正しい"
       },
-      "error_span": {
-        "source_ref": "choices[4]",
-        "text": "A、Bが正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -348,10 +336,7 @@
         "source_ref": "choices[5]",
         "text": "A、Cが正しい"
       },
-      "error_span": {
-        "source_ref": "choices[5]",
-        "text": "A、Cが正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -362,10 +347,7 @@
         "source_ref": "choices[6]",
         "text": "B、Cが正しい"
       },
-      "error_span": {
-        "source_ref": "choices[6]",
-        "text": "B、Cが正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -387,10 +369,7 @@
         "source_ref": "choices[8]",
         "text": "A、B、Cいずれも正しくない"
       },
-      "error_span": {
-        "source_ref": "choices[8]",
-        "text": "A、B、Cいずれも正しくない"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     }
@@ -415,6 +394,27 @@
       "literal": "B",
       "meaning": "英字表記",
       "reading": "ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "table",
+      "title": "ケーブル用のとう道",
+      "rows": [
+        [
+          "用途",
+          "多数のケーブルを中に収める"
+        ],
+        [
+          "シールド式",
+          "円形断面・外荷重は主に一次覆工"
+        ],
+        [
+          "開削式",
+          "箱形断面・排水や歩行を考慮"
+        ]
+      ]
     }
   ]
 }

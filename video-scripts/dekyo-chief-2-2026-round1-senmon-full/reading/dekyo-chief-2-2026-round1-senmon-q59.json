@@ -135,7 +135,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。記憶媒体を通じた管理にデミングサイクルを当てた記述です。",
+      "say": "正解は1番です。取得から廃棄までをライフサイクルと呼びます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "記憶媒体は取得から使用・移送・廃棄までのライフサイクルを通じて管理する。ピーディーシーエーを指すデミングサイクルへ置き換えた用語が誤りです。",
+      "say": "1番は、記憶媒体の取得から廃棄までをデミングサイクルと呼んでいます。入手、使用、運搬、廃棄までの期間はライフサイクルです。デミングサイクルは仕事の改善を続けるための考え方です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -159,7 +159,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。机上の書類等と画面上の情報を放置しないため、クリアデスク・クリアスクリーンの規則を設けて実施する。",
+      "say": "2番は書類や記憶媒体、画面に情報を出したままにしない規則です。他の人の目に触れにくくします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。ケーブルも傍受・妨害・損傷から保護する対象であり、配線に対する保護が必要である。",
+      "say": "3番はケーブルを傍受や損傷などから守ることです。情報を通す物理的な経路も保護します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -181,7 +181,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。情報資産のある領域を守るため、物理的なセキュリティ境界を定めて用いる。",
+      "say": "4番は設備などのある場所に境界を設けることです。入れる人を管理します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -192,7 +192,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。装置を正しく保守することは、可用性・完全性・機密性を維持するための管理策である。",
+      "say": "5番は装置を適切に保守することです。必要なときに情報を利用でき、正しい内容を守れるようにします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -203,7 +203,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "記憶媒体の管理は、手に入れてから廃棄するまで続きます。",
+      "say": "媒体は入手から廃棄まで管理します。改善活動の名称とは区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -234,7 +234,7 @@
         "text": "書類及び取外し可能な記憶媒体に対するクリアデスクの規則、並びに情報処理設備に対するクリアスクリーンの規則を定め、適切に実施させなければならない。"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_2"
     },
     {
@@ -245,7 +245,7 @@
         "text": "電源ケーブル、データ伝送ケーブル又は情報サービスを支援するケーブルの配線は、傍受、妨害又は損傷から保護しなければならない。"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_3"
     },
     {
@@ -256,7 +256,7 @@
         "text": "情報及びその他の関連資産のある領域を保護するために、物理的セキュリティ境界を定め、かつ、用いなければならない。"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_4"
     },
     {
@@ -267,7 +267,7 @@
         "text": "装置は、情報の可用性、完全性及び機密性を維持することを確実にするために、正しく保守しなければならない。"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_5"
     }
   ],
@@ -291,6 +291,37 @@
       "literal": "PDCA",
       "meaning": "英字表記",
       "reading": "ピーディーシーエー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reason_2",
+        "reason_3",
+        "reason_4",
+        "reason_5"
+      ],
+      "kind": "timeline",
+      "title": "記憶媒体のライフサイクル",
+      "rows": [
+        [
+          "取得",
+          "管理対象として記録"
+        ],
+        [
+          "使用",
+          "取扱いの規則に従う"
+        ],
+        [
+          "移送",
+          "運ぶ間も保護する"
+        ],
+        [
+          "廃棄",
+          "保存データも適切に処理"
+        ]
+      ]
     }
   ]
 }

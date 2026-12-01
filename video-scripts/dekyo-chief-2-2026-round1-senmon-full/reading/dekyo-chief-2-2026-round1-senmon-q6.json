@@ -230,7 +230,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。エー、ビーが正しい。",
+      "say": "正解は4番です。エーとビーが正しい組合せです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -241,7 +241,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "再生処理で波形を作り直すためアナログ雑音は区間をまたいでそのまま累積しないが、判定時に生じた符号誤りは残る。エーは正しい。増幅器の自然放出光と信号光のビートは雑音を生み、エスエヌ比を悪化させる。ビーは正しい。エーエスイーは光増幅器で生じる増幅された自然放出光に由来する雑音です。受光素子での誘導放出、とするシーは誤りです。",
+      "say": "4番はエーとビーが正しい組合せです。エーは、再生中継で波形を作り直しても、途中で生じたビットの判定誤りは残るという説明です。ビーは、増幅器で自然に出た光が信号光と混じり、雑音が増えるという説明です。シーはその自然放出光を、受光素子での誘導放出のせいにしている点が誤りです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -254,7 +254,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "再生中継で波形を作り直しても、すでに生じた符号誤りは残ります。",
+      "say": "波形を整える処理と、ビットの判定を修正する処理は別です。増幅器が出す光も雑音の原因になります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -270,10 +270,7 @@
         "source_ref": "choices[1]",
         "text": "Aのみ正しい"
       },
-      "error_span": {
-        "source_ref": "choices[1]",
-        "text": "Aのみ正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -284,10 +281,7 @@
         "source_ref": "choices[2]",
         "text": "Bのみ正しい"
       },
-      "error_span": {
-        "source_ref": "choices[2]",
-        "text": "Bのみ正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -298,10 +292,7 @@
         "source_ref": "choices[3]",
         "text": "Cのみ正しい"
       },
-      "error_span": {
-        "source_ref": "choices[3]",
-        "text": "Cのみ正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -323,10 +314,7 @@
         "source_ref": "choices[5]",
         "text": "A、Cが正しい"
       },
-      "error_span": {
-        "source_ref": "choices[5]",
-        "text": "A、Cが正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -337,10 +325,7 @@
         "source_ref": "choices[6]",
         "text": "B、Cが正しい"
       },
-      "error_span": {
-        "source_ref": "choices[6]",
-        "text": "B、Cが正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -351,10 +336,7 @@
         "source_ref": "choices[7]",
         "text": "A、B、Cいずれも正しい"
       },
-      "error_span": {
-        "source_ref": "choices[7]",
-        "text": "A、B、Cいずれも正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -365,10 +347,7 @@
         "source_ref": "choices[8]",
         "text": "A、B、Cいずれも正しくない"
       },
-      "error_span": {
-        "source_ref": "choices[8]",
-        "text": "A、B、Cいずれも正しくない"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     }
@@ -408,6 +387,23 @@
       "literal": "ASE",
       "meaning": "英字表記",
       "reading": "エーエスイー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "table",
+      "title": "信号と雑音の発生箇所",
+      "rows": [
+        [
+          "再生中継",
+          "波形は作り直すが既存の判定誤りは残る"
+        ],
+        [
+          "光増幅器",
+          "自然放出光が信号光と混じり雑音になる"
+        ]
+      ]
     }
   ]
 }

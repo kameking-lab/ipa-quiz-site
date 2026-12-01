@@ -410,7 +410,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。底面積です。",
+      "say": "正解は3番です。力を、円すいの底面積で割ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -421,7 +421,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "コーン貫入抵抗は、測定した貫入力をコーンの底面積で除して求める。力を面積で除すことで地盤の抵抗を応力として比較できる。側面を含む表面積や体積ではない。",
+      "say": "3番は底面積です。コーンは円すい形の先端です。条件として、押し込むために測った力と、底の円の面積を使います。力を底面積で割れば、面積当たりの抵抗を比べられます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -432,7 +432,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "コーン先端の貫入力を底面積で割ると、面積当たりの抵抗になります。",
+      "say": "円すいの側面を合わせた面積ではなく、押す方向から見た底の面積を使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -448,10 +448,7 @@
         "source_ref": "choices[1]",
         "text": "Cd"
       },
-      "error_span": {
-        "source_ref": "choices[1]",
-        "text": "Cd"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -462,10 +459,7 @@
         "source_ref": "choices[2]",
         "text": "貫入ピストン"
       },
-      "error_span": {
-        "source_ref": "choices[2]",
-        "text": "貫入ピストン"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -487,10 +481,7 @@
         "source_ref": "choices[4]",
         "text": "F"
       },
-      "error_span": {
-        "source_ref": "choices[4]",
-        "text": "F"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -501,10 +492,7 @@
         "source_ref": "choices[5]",
         "text": "重量"
       },
-      "error_span": {
-        "source_ref": "choices[5]",
-        "text": "重量"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -515,10 +503,7 @@
         "source_ref": "choices[6]",
         "text": "レイモンドサンプラー"
       },
-      "error_span": {
-        "source_ref": "choices[6]",
-        "text": "レイモンドサンプラー"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -529,10 +514,7 @@
         "source_ref": "choices[7]",
         "text": "K"
       },
-      "error_span": {
-        "source_ref": "choices[7]",
-        "text": "K"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -543,10 +525,7 @@
         "source_ref": "choices[8]",
         "text": "体積"
       },
-      "error_span": {
-        "source_ref": "choices[8]",
-        "text": "体積"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -557,10 +536,7 @@
         "source_ref": "choices[9]",
         "text": "表面積"
       },
-      "error_span": {
-        "source_ref": "choices[9]",
-        "text": "表面積"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -571,10 +547,7 @@
         "source_ref": "choices[10]",
         "text": "N"
       },
-      "error_span": {
-        "source_ref": "choices[10]",
-        "text": "N"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -585,10 +558,7 @@
         "source_ref": "choices[11]",
         "text": "スクリューポイント"
       },
-      "error_span": {
-        "source_ref": "choices[11]",
-        "text": "スクリューポイント"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -599,10 +569,7 @@
         "source_ref": "choices[12]",
         "text": "スクリューアンカー"
       },
-      "error_span": {
-        "source_ref": "choices[12]",
-        "text": "スクリューアンカー"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     }
@@ -672,6 +639,34 @@
       "literal": "N",
       "meaning": "英字表記",
       "reading": "エヌ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "calc",
+      "title": "コーン貫入抵抗を求める",
+      "rows": [
+        [
+          "計算",
+          "貫入力 ÷ 底面積"
+        ],
+        [
+          "結果",
+          "面積当たりの抵抗"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "貫入力",
+          "N"
+        ],
+        [
+          "底面積",
+          "m²"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

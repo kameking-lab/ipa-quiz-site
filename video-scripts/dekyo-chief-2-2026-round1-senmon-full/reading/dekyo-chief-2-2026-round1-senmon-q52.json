@@ -230,7 +230,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[8]",
-      "say": "正解は8番。エー、ビー、シーいずれも正しくない。",
+      "say": "正解は8番です。エー、ビー、シーはどれも誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -241,7 +241,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[8]",
-      "say": "建設発生土は通常、廃棄物処理法上の廃棄物に当たらない。建設汚泥等と一緒に産業廃棄物へ含めたエーは誤りです。産業廃棄物処理業の許可権者を一律に環境大臣とすることはできない。都道府県知事等の許可制度と区別する。ビーは誤りです。紙のマニフェストは産業廃棄物の引渡しと同時に交付する。引渡し後7日以内としたシーは誤りです。",
+      "say": "8番は三つとも誤りです。エーは、普通の建設発生土を建設汚泥などと同じ産業廃棄物としている点が違います。ビーは、処理業の許可を一律に環境大臣としていますが、都道府県知事などが許可する制度です。シーは、紙の管理票を引渡し後七日以内としています。交付は引き渡すときです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -254,7 +254,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "産業廃棄物の委託では、廃棄物の区分、許可をした主体、管理票を渡す時期を確認します。",
+      "say": "土と汚泥を分け、処理を許可する人と、廃棄物の引渡し時の手続を確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -270,10 +270,7 @@
         "source_ref": "choices[1]",
         "text": "Aのみ正しい"
       },
-      "error_span": {
-        "source_ref": "choices[1]",
-        "text": "Aのみ正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -284,10 +281,7 @@
         "source_ref": "choices[2]",
         "text": "Bのみ正しい"
       },
-      "error_span": {
-        "source_ref": "choices[2]",
-        "text": "Bのみ正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -298,10 +292,7 @@
         "source_ref": "choices[3]",
         "text": "Cのみ正しい"
       },
-      "error_span": {
-        "source_ref": "choices[3]",
-        "text": "Cのみ正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -312,10 +303,7 @@
         "source_ref": "choices[4]",
         "text": "A、Bが正しい"
       },
-      "error_span": {
-        "source_ref": "choices[4]",
-        "text": "A、Bが正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -326,10 +314,7 @@
         "source_ref": "choices[5]",
         "text": "A、Cが正しい"
       },
-      "error_span": {
-        "source_ref": "choices[5]",
-        "text": "A、Cが正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -340,10 +325,7 @@
         "source_ref": "choices[6]",
         "text": "B、Cが正しい"
       },
-      "error_span": {
-        "source_ref": "choices[6]",
-        "text": "B、Cが正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -354,10 +336,7 @@
         "source_ref": "choices[7]",
         "text": "A、B、Cいずれも正しい"
       },
-      "error_span": {
-        "source_ref": "choices[7]",
-        "text": "A、B、Cいずれも正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -403,6 +382,27 @@
     {
       "claim": "建設発生土は通常、廃棄物処理法上の廃棄物に当たらない。建設汚泥等と一緒に産業廃棄物へ含めたAは誤りです。 産業廃棄物処理業の許可権者を一律に環境大臣とすることはできない。都道府県知事等の許可制度と区別する。Bは誤りです。 紙のマニフェストは産業廃棄物の引渡しと同時に交付する。引渡し後7日以内としたCは誤りです。",
       "source": "https://laws.e-gov.go.jp/law/345AC0000000137"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "table",
+      "title": "産業廃棄物の手続の確認点",
+      "rows": [
+        [
+          "普通の建設発生土",
+          "通常は廃棄物に含まれない"
+        ],
+        [
+          "処理業の許可",
+          "都道府県知事など"
+        ],
+        [
+          "紙の管理票",
+          "引渡しと同時に交付"
+        ]
+      ]
     }
   ]
 }

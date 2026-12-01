@@ -119,7 +119,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。不動態皮膜を持つ金属でも局部腐食が生じるという記述です。",
+      "say": "正解は2番です。腐食しにくい金属でも小さな穴ができる場合があります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -130,7 +130,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "不動態皮膜を持つ金属でも、皮膜が局所的に破れると孔食などが進む。高耐食性だから局部腐食を無視できるわけではない。",
+      "say": "2番は、不動態を持つ金属でも局部的な腐食に注意する、という内容です。不動態は表面を守る薄い膜です。その膜が一部分だけ破れると、そこに集中して腐食し、小さな穴が広がります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -141,7 +141,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。亜鉛は鉄よりイオン化傾向が高く、先に腐食することで鉄を保護する。亜鉛のイオン化傾向を低いとした説明が逆である。",
+      "say": "1番は、亜鉛が鉄よりイオンになりにくいという内容です。逆に亜鉛が先に変化することで鉄を守ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -152,7 +152,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。微生物腐食では硫化水素や硫酸などが関係する。硫酸塩還元菌等が生成する窒素を腐食の原因とする説明は誤りである。",
+      "say": "3番は、土の中の微生物が作る窒素で腐食するという内容です。問題となるのは硫黄を含む物質などで、窒素とした点が誤りです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -163,7 +163,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。塩化物イオンは不動態皮膜を損ない、孔食・隙間腐食を促す要因になる。発生が抑えられる、とする説明は逆である。",
+      "say": "4番は、塩化物が腐食を抑えるという内容です。塩化物は保護膜を傷め、小さな穴やすき間の腐食を促すことがあります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -174,7 +174,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "保護皮膜が一部だけ壊れると、腐食が局所に集中することがあります。",
+      "say": "金属全体が腐食しにくくても、保護膜が破れた場所には腐食が集中します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -190,10 +190,7 @@
         "source_ref": "choices[1]",
         "text": "金属は、一般に、イオン化傾向が高いものほど腐食しやすい。\n\n亜鉛は鉄と比較してイオン化傾向が低く腐食しにくいため、亜鉛めっきとして鋼材の防食に広く利用されている。"
       },
-      "error_span": {
-        "source_ref": "choices[1]",
-        "text": "金属は、一般に、イオン化傾向が高いものほど腐食しやすい。\n\n亜鉛は鉄と比較してイオン化傾向が低く腐食しにくいため、亜鉛めっきとして鋼材の防食に広く利用されている。"
-      },
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason_1"
     },
@@ -215,10 +212,7 @@
         "source_ref": "choices[3]",
         "text": "土壌中に生息する硫酸塩還元バクテリアや硫黄バクテリアが生成する窒素により、金属が腐食する場合がある。"
       },
-      "error_span": {
-        "source_ref": "choices[3]",
-        "text": "土壌中に生息する硫酸塩還元バクテリアや硫黄バクテリアが生成する窒素により、金属が腐食する場合がある。"
-      },
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason_3"
     },
@@ -229,10 +223,7 @@
         "source_ref": "choices[4]",
         "text": "土壌中に塩素イオンなどが多く含まれると導電率が高くなるため、土中の金属は安定した酸化物皮膜の形成が促進され、隙間腐食などの発生が抑えられる。"
       },
-      "error_span": {
-        "source_ref": "choices[4]",
-        "text": "土壌中に塩素イオンなどが多く含まれると導電率が高くなるため、土中の金属は安定した酸化物皮膜の形成が促進され、隙間腐食などの発生が抑えられる。"
-      },
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason_4"
     }
@@ -242,6 +233,32 @@
       "literal": "(キ)",
       "meaning": "空欄のラベル",
       "reading": "空欄キ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reason_1",
+        "reason_3",
+        "reason_4"
+      ],
+      "kind": "steps",
+      "title": "孔食が進む流れ",
+      "rows": [
+        [
+          "保護",
+          "表面の薄い膜が金属を守る"
+        ],
+        [
+          "破損",
+          "膜の一部が傷む"
+        ],
+        [
+          "腐食",
+          "傷んだ位置に小さな穴が広がる"
+        ]
+      ]
     }
   ]
 }

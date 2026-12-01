@@ -241,7 +241,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。エー、シーが正しい。",
+      "say": "正解は5番です。エーとシーが正しい組合せです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -252,7 +252,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "風圧は空気密度と風速の二乗に比例する。線路に横から風が当たる条件で大きな横荷重を受ける。エーは正しい。丙種風圧荷重は市街地などの条件に対応する。市街地以外、とするビーは誤りです。柱の耐力が不足すれば折損し、地盤の支持が不足すれば傾斜・転倒する。破壊する部位の違いを示すシーは正しい。",
+      "say": "5番はエーとシーを選びます。エーの風による力は、空気の密度と風速の二乗に比例します。ビーは、丙種風圧荷重を市街地以外の扱いとしている点が誤りです。シーでは、柱の強さが足りなければ柱が折れ、地面の支えが足りなければ傾いたり倒れたりすると説明しています。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -265,7 +265,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ケーブルにかかる風圧と、柱や地盤が持ちこたえる力を順に考えます。",
+      "say": "風が加える力と、それを柱と地盤がそれぞれ支えられるかを考えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -281,10 +281,7 @@
         "source_ref": "choices[1]",
         "text": "Aのみ正しい"
       },
-      "error_span": {
-        "source_ref": "choices[1]",
-        "text": "Aのみ正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -295,10 +292,7 @@
         "source_ref": "choices[2]",
         "text": "Bのみ正しい"
       },
-      "error_span": {
-        "source_ref": "choices[2]",
-        "text": "Bのみ正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -309,10 +303,7 @@
         "source_ref": "choices[3]",
         "text": "Cのみ正しい"
       },
-      "error_span": {
-        "source_ref": "choices[3]",
-        "text": "Cのみ正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -323,10 +314,7 @@
         "source_ref": "choices[4]",
         "text": "A、Bが正しい"
       },
-      "error_span": {
-        "source_ref": "choices[4]",
-        "text": "A、Bが正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -348,10 +336,7 @@
         "source_ref": "choices[6]",
         "text": "B、Cが正しい"
       },
-      "error_span": {
-        "source_ref": "choices[6]",
-        "text": "B、Cが正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -362,10 +347,7 @@
         "source_ref": "choices[7]",
         "text": "A、B、Cいずれも正しい"
       },
-      "error_span": {
-        "source_ref": "choices[7]",
-        "text": "A、B、Cいずれも正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -376,10 +358,7 @@
         "source_ref": "choices[8]",
         "text": "A、B、Cいずれも正しくない"
       },
-      "error_span": {
-        "source_ref": "choices[8]",
-        "text": "A、B、Cいずれも正しくない"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     }
@@ -404,6 +383,27 @@
       "literal": "B",
       "meaning": "英字表記",
       "reading": "ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "table",
+      "title": "風圧を受ける線路",
+      "rows": [
+        [
+          "風が強まる",
+          "荷重は風速の2乗に比例"
+        ],
+        [
+          "柱の耐力不足",
+          "柱が折れる"
+        ],
+        [
+          "地盤の支持不足",
+          "傾斜や転倒"
+        ]
+      ]
     }
   ]
 }

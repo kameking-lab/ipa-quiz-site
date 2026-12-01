@@ -241,7 +241,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。シーのみ正しい。",
+      "say": "正解は3番です。正しいのはシーだけです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -252,7 +252,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "静電誘導は電圧、電磁誘導は電流を誘導源として考える。エーは両者を逆にしている。遮蔽係数は遮蔽後と遮蔽前の誘導量の比であり、効果を高めるには小さくする。大きくする、としたビーは逆です。バリスタを用いるエスピーディーはサージ時に低インピーダンスとなり、サージ電流を大地側へ逃がす。シーは正しい。",
+      "say": "3番はシーだけを選びます。エーは静電誘導と電磁誘導の原因を入れ替えています。静電誘導は電圧、電磁誘導は変化する電流との関係で考えます。ビーの遮蔽係数は、対策後に残った誘導の割合なので小さいほうが有効です。シーの保護器は、急な高電圧が来ると電流を大地側へ逃がします。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -265,7 +265,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "誘導源と遮蔽の評価、それにサージの放流経路を分けて考えます。",
+      "say": "誘導の原因と、誘導を遮る効果の測り方、急な高電圧を逃がす処理を分けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -281,10 +281,7 @@
         "source_ref": "choices[1]",
         "text": "Aのみ正しい"
       },
-      "error_span": {
-        "source_ref": "choices[1]",
-        "text": "Aのみ正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -295,10 +292,7 @@
         "source_ref": "choices[2]",
         "text": "Bのみ正しい"
       },
-      "error_span": {
-        "source_ref": "choices[2]",
-        "text": "Bのみ正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -320,10 +314,7 @@
         "source_ref": "choices[4]",
         "text": "A、Bが正しい"
       },
-      "error_span": {
-        "source_ref": "choices[4]",
-        "text": "A、Bが正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -334,10 +325,7 @@
         "source_ref": "choices[5]",
         "text": "A、Cが正しい"
       },
-      "error_span": {
-        "source_ref": "choices[5]",
-        "text": "A、Cが正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -348,10 +336,7 @@
         "source_ref": "choices[6]",
         "text": "B、Cが正しい"
       },
-      "error_span": {
-        "source_ref": "choices[6]",
-        "text": "B、Cが正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -362,10 +347,7 @@
         "source_ref": "choices[7]",
         "text": "A、B、Cいずれも正しい"
       },
-      "error_span": {
-        "source_ref": "choices[7]",
-        "text": "A、B、Cいずれも正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -376,10 +358,7 @@
         "source_ref": "choices[8]",
         "text": "A、B、Cいずれも正しくない"
       },
-      "error_span": {
-        "source_ref": "choices[8]",
-        "text": "A、B、Cいずれも正しくない"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     }
@@ -409,6 +388,31 @@
       "literal": "SPD",
       "meaning": "英字表記",
       "reading": "エスピーディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "term_list",
+      "title": "誘導と保護",
+      "rows": [
+        [
+          "静電誘導",
+          "電圧の影響"
+        ],
+        [
+          "電磁誘導",
+          "変化する電流の影響"
+        ],
+        [
+          "遮蔽係数",
+          "対策後に残った誘導の割合"
+        ],
+        [
+          "SPD",
+          "急な過電圧から保護"
+        ]
+      ]
     }
   ]
 }

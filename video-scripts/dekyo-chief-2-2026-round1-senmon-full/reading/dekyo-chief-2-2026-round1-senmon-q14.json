@@ -121,7 +121,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ガラス転移現象で自己調心作用が生じるという記述です。",
+      "say": "正解は2番です。自己調心を起こすのは、溶けたガラスの表面張力です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -132,7 +132,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "溶融したガラスの表面張力による自己調心作用を利用する。ガラス転移現象を自己調心の原因とした部分が誤りです。",
+      "say": "2番は、溶融時のガラス転移を軸が合う理由にしています。融着で端が溶けたときに、表面を小さく保とうとする表面張力が働き、中心がそろう方向へ動きます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -143,7 +143,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。アーク放電で端面を溶融し、突き合わせて接続する方法が一般に用いられる。",
+      "say": "1番は、アーク放電で端を溶かすという内容です。放電の熱で端を溶かし、固まると一本につながります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -154,7 +154,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。コア調心では可動ブイ溝を微動させ、二方向から確認したコア中心軸を一致させる。",
+      "say": "3番は、コアの中心を合わせる調心です。ブイ溝を二方向に動かして、細い光の通り道をそろえます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -167,7 +167,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。融着部は機械的に弱いため、熱収縮スリーブなどで補強する。",
+      "say": "4番は、接続部に熱収縮スリーブをかぶせるという内容です。温めて縮む管で、つないだ部分を補強します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,7 +178,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "外径調心の自己調心作用では、溶融したガラスの表面張力が働きます。",
+      "say": "合わせる対象は外径またはコアです。溶けた部分を寄せる力は表面張力です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -195,7 +195,7 @@
         "text": "融着接続では、光ファイバ端面を溶融して接続する方法が用いられている。\n\n溶融の方法には、一般に、アーク放電が用いられている。"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_1"
     },
     {
@@ -220,7 +220,7 @@
         "text": "接続する光ファイバのコアどうしを突き合わせる軸合わせ方法はコア調心法といわれ、X軸とY軸の2方向に可動V溝を微動させる軸調心機構によってコアの中心軸が一致するように位置決めを行う。"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_3"
     },
     {
@@ -231,7 +231,7 @@
         "text": "光ファイバの接続部の補強には、一般に、融着接続部を熱収縮スリーブで覆う方法が用いられている。"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_4"
     }
   ],
@@ -255,6 +255,32 @@
       "literal": "Y",
       "meaning": "英字表記",
       "reading": "ワイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reason_1",
+        "reason_3",
+        "reason_4"
+      ],
+      "kind": "table",
+      "title": "光ファイバをつなぐ工程",
+      "rows": [
+        [
+          "調心",
+          "外径またはコアをそろえる"
+        ],
+        [
+          "融着",
+          "放電の熱で端を溶かしてつなぐ"
+        ],
+        [
+          "補強",
+          "熱収縮スリーブで守る"
+        ]
+      ]
     }
   ]
 }

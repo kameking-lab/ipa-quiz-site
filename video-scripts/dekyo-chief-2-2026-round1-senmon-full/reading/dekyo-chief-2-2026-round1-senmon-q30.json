@@ -229,7 +229,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。2ディービーエムです。",
+      "say": "正解は4番です。三台目の出力は二ディービーエムです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -240,7 +240,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "1区間の損失は80かける0.2で16デシベルです。1台目の入力は6から16を引いたマイナス10ディービーエム。利得は16デシベルなので出力は6です。2台目の入力もマイナス10ですが、利得は正常時の16から10下がって6なので、出力はマイナス4です。3台目の入力はさらに16下がってマイナス20、グラフの利得は22なので、出力は2ディービーエムです。",
+      "say": "4番の二を求めます。条件は送信が六ディービーエム。一区間は八十キロメートルで、一キロメートル当たり零点二デシベル失います。二台目の利得だけ、正常より十デシベル低くなります。一区間で十六失うので、一台目に入るのはマイナス十です。十六増幅して六に戻ります。二台目もマイナス十で受けますが、利得は六なので出力はマイナス四です。三台目への入力はマイナス二十。二十二を足して二です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -251,7 +251,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "中継ごとにケーブルの損失を引き、実際の入力に対応する利得を足します。",
+      "say": "区間で失う値を引いてから、グラフでその入力に対応する利得を読み、足します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -267,10 +267,7 @@
         "source_ref": "choices[1]",
         "text": "-4"
       },
-      "error_span": {
-        "source_ref": "choices[1]",
-        "text": "-4"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -281,10 +278,7 @@
         "source_ref": "choices[2]",
         "text": "-2"
       },
-      "error_span": {
-        "source_ref": "choices[2]",
-        "text": "-2"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -295,10 +289,7 @@
         "source_ref": "choices[3]",
         "text": "0"
       },
-      "error_span": {
-        "source_ref": "choices[3]",
-        "text": "0"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -320,10 +311,7 @@
         "source_ref": "choices[5]",
         "text": "4"
       },
-      "error_span": {
-        "source_ref": "choices[5]",
-        "text": "4"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     }
@@ -411,6 +399,46 @@
     {
       "claim": "1区間の損失は80かける0.2で16デシベルです。1台目の入力は6から16を引いたマイナス10ディービーエム。利得は16デシベルなので出力は6です。2台目の入力もマイナス10ですが、利得は正常時の16から10下がって6なので、出力はマイナス4です。3台目の入力はさらに16下がってマイナス20、グラフの利得は22なので、出力は2ディービーエムです。",
       "source": "https://www.dekyo.or.jp/shiken/assets/files/articles/2577/files25776a56c41204781.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "calc",
+      "title": "3台目までの損失と利得",
+      "rows": [
+        [
+          "1区間の損失",
+          "80 × 0.2 = 16 dB"
+        ],
+        [
+          "1台目",
+          "6 − 16 + 16 = 6 dBm"
+        ],
+        [
+          "2台目",
+          "6 − 16 + (16 − 10) = −4 dBm"
+        ],
+        [
+          "3台目",
+          "−4 − 16 + 22 = 2 dBm"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "6 dBm",
+          "送信出力"
+        ],
+        [
+          "80 km・0.2 dB/km",
+          "区間と損失"
+        ],
+        [
+          "−10 dB",
+          "2台目の利得の低下"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

@@ -120,7 +120,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。反射波の減衰量から埋設物の位置や深度を探査するという記述です。",
+      "say": "正解は2番です。深さを求めるには、反射が返るまでの時間を使います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -131,7 +131,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "深度は主として反射波が戻るまでの時間と地中の伝搬速度から求める。反射波の減衰量だけから位置・深度を探査するとした説明が誤りです。",
+      "say": "2番は、反射波が弱まった量から位置や深さを調べる、という内容です。深さの推定では、波の速さと、反射して戻るまでの時間を使います。時間は往復分なので、片道の深さには半分を使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -142,7 +142,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。地中レーダは電磁波を地中へ送り、内部からの反射を用いて埋設物を検知する。",
+      "say": "1番は、地中へ電波を送り反射を測る方法です。埋設物と周りの境目で波が戻ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -153,7 +153,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。周囲の土と電気的特性が異なれば反射が生じるので、レーダによる探査は金属管だけに限られない。",
+      "say": "3番は、金属でなくても探査できるという内容です。周りの土と電気的な性質が違えば反射します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。電磁誘導法は金属媒体に流す電流とそれが作る磁界を利用するため、電流を流せない空洞の探査には適さない。",
+      "say": "4番は、金属に電流を流してできる磁界を利用する方法です。電流が流れない空洞の調査には向きません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "反射を使った深度推定の手掛かりは、反射波が戻るまでの時間です。",
+      "say": "レーダは戻る波を、電磁誘導は金属に流れた電流が作る磁界を手がかりにします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -192,7 +192,7 @@
         "text": "地中レーダ技術は、50MHz ~4.5GHz 程度までの周波数帯の電波を地中に向けて発射し、地中内部からの反射波を計測することで埋設物などを検知することができるものである。"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_1"
     },
     {
@@ -217,7 +217,7 @@
         "text": "電磁波レーダ法は、埋設管の電気的特性が伝搬媒体である周辺の土と異なるものであれば、埋設管の材質が金属、非金属にかかわらず探査可能である。"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_3"
     },
     {
@@ -228,7 +228,7 @@
         "text": "電磁誘導法は、地中の金属媒体に誘導電流を流して金属媒体から発生する誘導磁界を地上から計測することにより埋設物の位置や深度を探査することができるが、地中の空洞探査には適していない。"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_4"
     }
   ],
@@ -247,6 +247,32 @@
       "literal": "GHz",
       "meaning": "ギガヘルツ",
       "reading": "ギガヘルツ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reason_1",
+        "reason_3",
+        "reason_4"
+      ],
+      "kind": "steps",
+      "title": "レーダで深さを求める",
+      "rows": [
+        [
+          "送信",
+          "地中に電磁波を送る"
+        ],
+        [
+          "受信",
+          "反射が戻るまでの時間を測る"
+        ],
+        [
+          "推定",
+          "波の速さから往復距離を求め、半分にする"
+        ]
+      ]
     }
   ]
 }

@@ -241,7 +241,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エーのみ正しい。",
+      "say": "正解は1番です。正しいのは移動電源車について述べたエーだけです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -252,7 +252,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "移動電源車には大容量の発電機を搭載するものがあり、ガスタービン式とディーゼル式がある。エーは正しい。本問の都道府県庁等に関係する停電対策は少なくとも72時間を考慮する。48時間としたビーは誤りです。災害時優先電話は、発信側の通信規制時にも重要な発信を確保する仕組みであり、着信を優先する電話とするシーは誤りです。",
+      "say": "1番はエーのみです。エーの移動電源車には、発電機を搭載したガスタービン式やディーゼル式があります。ビーは、対象となる自治体庁舎などの停電対策を四十八時間としていますが、少なくとも七十二時間を考慮します。シーの災害時優先電話は、着信ではなく重要な発信を確保する仕組みです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -265,7 +265,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "停電時の電源確保と、通信制限時の優先発信は、それぞれ別の対策です。",
+      "say": "停電に備える時間と、電話で優先する方向を分けて確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -292,10 +292,7 @@
         "source_ref": "choices[2]",
         "text": "Bのみ正しい"
       },
-      "error_span": {
-        "source_ref": "choices[2]",
-        "text": "Bのみ正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -306,10 +303,7 @@
         "source_ref": "choices[3]",
         "text": "Cのみ正しい"
       },
-      "error_span": {
-        "source_ref": "choices[3]",
-        "text": "Cのみ正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -320,10 +314,7 @@
         "source_ref": "choices[4]",
         "text": "A、Bが正しい"
       },
-      "error_span": {
-        "source_ref": "choices[4]",
-        "text": "A、Bが正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -334,10 +325,7 @@
         "source_ref": "choices[5]",
         "text": "A、Cが正しい"
       },
-      "error_span": {
-        "source_ref": "choices[5]",
-        "text": "A、Cが正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -348,10 +336,7 @@
         "source_ref": "choices[6]",
         "text": "B、Cが正しい"
       },
-      "error_span": {
-        "source_ref": "choices[6]",
-        "text": "B、Cが正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -362,10 +347,7 @@
         "source_ref": "choices[7]",
         "text": "A、B、Cいずれも正しい"
       },
-      "error_span": {
-        "source_ref": "choices[7]",
-        "text": "A、B、Cいずれも正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -376,10 +358,7 @@
         "source_ref": "choices[8]",
         "text": "A、B、Cいずれも正しくない"
       },
-      "error_span": {
-        "source_ref": "choices[8]",
-        "text": "A、B、Cいずれも正しくない"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     }
@@ -419,6 +398,27 @@
     {
       "claim": "移動電源車には大容量の発電機を搭載するものがあり、ガスタービン式とディーゼル式がある。Aは正しい。 本問の都道府県庁等に関係する停電対策は少なくとも72時間を考慮する。48時間としたBは誤りです。 災害時優先電話は、発信側の通信規制時にも重要な発信を確保する仕組みであり、着信を優先する電話とするCは誤りです。",
       "source": "https://www.fdma.go.jp/bousaikeikaku/items/d998f001077a74ae22074faeee6b30bffa1893a6.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "table",
+      "title": "災害時の電源と通信",
+      "rows": [
+        [
+          "移動電源車",
+          "現地へ発電設備を運ぶ"
+        ],
+        [
+          "対象庁舎など",
+          "少なくとも72時間を考慮"
+        ],
+        [
+          "災害時優先電話",
+          "重要な発信を確保"
+        ]
+      ]
     }
   ]
 }

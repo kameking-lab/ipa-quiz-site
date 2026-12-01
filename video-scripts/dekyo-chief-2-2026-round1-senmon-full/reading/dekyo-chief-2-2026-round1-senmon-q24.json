@@ -243,7 +243,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。743ニュートンです。",
+      "say": "正解は5番です。ビー点側の張力は約七百四十三ニュートンです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -254,7 +254,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "エー点の直前の600ニュートンに、斜面に沿う重力と摩擦を加えます。ケーブルは1メートル当たり0.8キログラムで50メートルあります。これに重力加速度10をかけ、さらに、0.26と0.1かける0.97の和をかけます。加わる力は142.8ニュートンです。合計742.8ニュートンを四捨五入すると743ニュートンです。",
+      "say": "5番の七百四十三を求めます。条件は、初めの張力が六百ニュートン、長さ五十メートル、一メートル当たり零点八キログラム。重力加速度は十、摩擦係数は零点一、角度のサインは零点二六、コサインは零点九七です。まず重さの力は四百ニュートンです。斜面に沿う分と摩擦を足すと、四百掛ける零点三五七で百四十二点八です。六百に足すと七百四十二点八になります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -265,7 +265,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "上り区間の牽引張力には、ケーブルに沿う重力と摩擦の両方を加えます。",
+      "say": "元の張力に、斜面で重力に逆らう分と摩擦に逆らう分を足します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -281,10 +281,7 @@
         "source_ref": "choices[1]",
         "text": "608"
       },
-      "error_span": {
-        "source_ref": "choices[1]",
-        "text": "608"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -295,10 +292,7 @@
         "source_ref": "choices[2]",
         "text": "640"
       },
-      "error_span": {
-        "source_ref": "choices[2]",
-        "text": "640"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -309,10 +303,7 @@
         "source_ref": "choices[3]",
         "text": "649"
       },
-      "error_span": {
-        "source_ref": "choices[3]",
-        "text": "649"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -323,10 +314,7 @@
         "source_ref": "choices[4]",
         "text": "722"
       },
-      "error_span": {
-        "source_ref": "choices[4]",
-        "text": "722"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -445,6 +433,50 @@
     {
       "claim": "エー点の直前の600ニュートンに、斜面に沿う重力と摩擦を加えます。ケーブルは1メートル当たり0.8キログラムで50メートルあります。これに重力加速度10をかけ、さらに、0.26と0.1かける0.97の和をかけます。加わる力は142.8ニュートンです。合計742.8ニュートンを四捨五入すると743ニュートンです。",
       "source": "https://www.dekyo.or.jp/shiken/assets/files/articles/2577/files25776a56c41204781.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "calc",
+      "title": "坂を上るケーブルの張力",
+      "rows": [
+        [
+          "ケーブルの重力",
+          "0.8 × 50 × 10 = 400 N"
+        ],
+        [
+          "斜面方向と摩擦",
+          "400 × (0.26 + 0.1 × 0.97) = 142.8 N"
+        ],
+        [
+          "合計",
+          "600 + 142.8 = 742.8 N ≈ 743 N"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "600 N",
+          "初めの張力"
+        ],
+        [
+          "0.8 kg/m・50 m",
+          "ケーブル"
+        ],
+        [
+          "10 m/s²",
+          "重力加速度"
+        ],
+        [
+          "μ = 0.1",
+          "摩擦係数"
+        ],
+        [
+          "sin θ = 0.26・cos θ = 0.97",
+          "斜面の条件"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

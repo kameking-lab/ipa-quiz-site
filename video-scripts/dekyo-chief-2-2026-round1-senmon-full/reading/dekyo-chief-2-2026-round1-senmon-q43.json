@@ -135,7 +135,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ステップストレス試験の説明です。",
+      "say": "正解は3番です。一定の間隔で負荷の水準を上げる試験です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "印加するストレスを規定の間隔で段階的に上げ、故障又は所定の水準まで継続するのがステップストレス試験です。",
+      "say": "3番は、負荷を段階的に強くしていくステップストレス試験です。熱などを規定の間隔で強め、故障するか、あらかじめ決めた水準に達したら止めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。運用状態で行う試験をスクリーニング試験とは呼ばない。スクリーニングは不適合品や初期故障を起こしそうな品の検出・除去が目的である。",
+      "say": "1番は利用者の運用条件で行うという内容です。スクリーニングは不良品や初期故障しそうな品を見つけて除く試験です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。通常より高いストレス等で反応が現れるまでの期間を短縮するのは加速試験の説明である。耐久試験との取り違えである。",
+      "say": "2番は通常より負荷を上げて結果を早く出す方法です。それは加速試験の説明です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。不適合品等の検出・除去を目的とするのはスクリーニング試験であり、品質認定試験の定義ではない。",
+      "say": "4番は初期不良を除くという内容です。この目的は品質認定ではなくスクリーニングです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -190,7 +190,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。意図する使用時の環境・運用ストレスを課す試験と、通常を超えるストレスを使う加速試験を区別する。",
+      "say": "5番は使用時に予想する負荷を加えるという内容です。加速試験では、観察までの時間を縮めるため負荷を高めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -201,7 +201,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "決められた間隔で試験の負荷を段階的に上げるのが、この試験方法の特徴です。",
+      "say": "負荷を徐々に増すか、早く結果を出すため高くするか、初期不良を見つけるかで区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -217,10 +217,7 @@
         "source_ref": "choices[1]",
         "text": "スクリーニング試験とは、利用者の運用状態で実施する試験をいう。"
       },
-      "error_span": {
-        "source_ref": "choices[1]",
-        "text": "スクリーニング試験とは、利用者の運用状態で実施する試験をいう。"
-      },
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason_1"
     },
@@ -231,10 +228,7 @@
         "source_ref": "choices[2]",
         "text": "耐久試験とは、ストレスに対する反応が生じるのに必要な期間を短縮させるために、所定の動作条件下で生じるストレス水準、又はストレス印加率を超えて実施する試験をいう。"
       },
-      "error_span": {
-        "source_ref": "choices[2]",
-        "text": "耐久試験とは、ストレスに対する反応が生じるのに必要な期間を短縮させるために、所定の動作条件下で生じるストレス水準、又はストレス印加率を超えて実施する試験をいう。"
-      },
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason_2"
     },
@@ -256,11 +250,8 @@
         "source_ref": "choices[4]",
         "text": "品質認定試験とは、不適合アイテム又は初期故障を起こしそうなアイテムの検出及び除去を意図する試験をいう。"
       },
-      "error_span": {
-        "source_ref": "choices[4]",
-        "text": "品質認定試験とは、不適合アイテム又は初期故障を起こしそうなアイテムの検出及び除去を意図する試験をいう。"
-      },
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason_4"
     },
     {
@@ -270,11 +261,8 @@
         "source_ref": "choices[5]",
         "text": "加速試験とは、意図する使用で予期される環境及び運用上のストレスを課す試験をいう。"
       },
-      "error_span": {
-        "source_ref": "choices[5]",
-        "text": "加速試験とは、意図する使用で予期される環境及び運用上のストレスを課す試験をいう。"
-      },
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason_5"
     }
   ],
@@ -288,6 +276,33 @@
       "literal": "(キ)",
       "meaning": "空欄のラベル",
       "reading": "空欄キ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reason_1",
+        "reason_2",
+        "reason_4",
+        "reason_5"
+      ],
+      "kind": "term_list",
+      "title": "試験の負荷と目的",
+      "rows": [
+        [
+          "ステップストレス",
+          "定めた間隔で段階的に上げる"
+        ],
+        [
+          "加速",
+          "負荷を強めて結果を早く得る"
+        ],
+        [
+          "スクリーニング",
+          "初期不良などを見つけて除く"
+        ]
+      ]
     }
   ]
 }

@@ -135,7 +135,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。グラフ式工程表で作業間の関係や全工期への影響が分かりやすいという記述です。",
+      "say": "正解は2番です。出来高のグラフだけで全体工期を左右する作業は判断しにくくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "グラフ式工程表は計画と実施の進捗比較に使えるが、作業間の依存関係や全体工期への影響を把握しやすいわけではない。この末尾の説明が誤りです。",
+      "say": "2番は、出来高で進み具合を比べ、全体の期限を左右する作業も分かるという内容です。計画との比較はできますが、作業の前後関係が見えないと、遅れがどこまで伝わるかは分かりません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。バーチャートは作業ごとの期間を棒で示すため、予定期間を視覚的に把握できる。",
+      "say": "1番は作業期間を棒で表す図です。開始から終了までを見て予定をつかめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。本問のガントチャートは各作業の達成率を示すもので、進捗は分かるが作業相互の関係は分かりにくい。",
+      "say": "3番は達成率を示す図です。作業の進み具合は分かりますが、全体への影響は見づらくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。実施曲線が許容範囲より上なら予定より進み、下なら遅れていると判断する。",
+      "say": "4番は実施の曲線が許容範囲を外れた場合です。上なら進み過ぎ、下なら遅れと見ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -190,7 +190,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。依存関係を示すダミー作業は複数設定でき、同じ最長所要日数となるクリティカルパスも複数存在し得る。",
+      "say": "5番は仮の作業や最長の経路が複数あるという内容です。同じ時間がかかる経路は複数あり得ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -201,7 +201,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "進捗の比較と、作業相互の依存関係の把握では、適した工程表が異なります。",
+      "say": "進み具合を比べる図と、作業のつながりから全体工期を求める図を使い分けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -218,7 +218,7 @@
         "text": "縦軸に作業内容を置き、横軸に期間(時間)をとって、各作業内容の所要期間を視覚的に示した工程表は、一般に、バーチャートといわれる。"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_1"
     },
     {
@@ -243,7 +243,7 @@
         "text": "縦軸に作業内容を置き、横軸に各作業の達成率をとる工程表は、一般に、ガントチャートといわれ、各作業の進捗度合いはよく分かるが、どの作業が全体工期に影響を及ぼすかは把握しにくい。"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_3"
     },
     {
@@ -254,7 +254,7 @@
         "text": "バナナ曲線において、実施工程曲線が上方許容限界曲線を上回るときは、工程が進み過ぎており、実施工程曲線が下方許容限界曲線を下回るときは、工程が遅れていると判断できる。"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_4"
     },
     {
@@ -265,7 +265,7 @@
         "text": "アローダイアグラムにおいて、所要日数がゼロで作業相互間の関係を示すダミー作業は二つ以上あってもよく、クリティカルパスも二つ以上あってもよい。"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_5"
     }
   ],
@@ -274,6 +274,29 @@
       "literal": "(オ)",
       "meaning": "空欄のラベル",
       "reading": "空欄オ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reason_1",
+        "reason_3",
+        "reason_4",
+        "reason_5"
+      ],
+      "kind": "compare",
+      "title": "工程表で分かること",
+      "rows": [
+        [
+          "出来高のグラフ",
+          "計画と実績の進み具合"
+        ],
+        [
+          "ネットワーク工程表",
+          "作業同士の順序と工期への影響"
+        ]
+      ]
     }
   ]
 }

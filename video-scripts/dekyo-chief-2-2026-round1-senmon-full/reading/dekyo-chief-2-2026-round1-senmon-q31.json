@@ -410,7 +410,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[10]",
-      "say": "正解は10番。エヌです。",
+      "say": "正解は10番です。標準貫入試験で測るエヌ値です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -421,7 +421,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[10]",
-      "say": "標準貫入試験でサンプラーを所定の30センチメートルだけ貫入させる打撃回数がエヌ値です。測定した回数を地盤の硬さなどの推定に使う。",
+      "say": "10番はエヌです。標準貫入試験では、筒を地面に一定の長さだけ打ち込みます。判定に使う三十センチメートルに進むまでに何回打ったかが、エヌ値です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -434,7 +434,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "標準貫入試験で測る打撃回数は、地盤の硬さなどを推定する指標です。",
+      "say": "決めた長さを打ち込むのに必要な回数が多ければ、それだけ地盤は抵抗したと考えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -450,10 +450,7 @@
         "source_ref": "choices[1]",
         "text": "Cd"
       },
-      "error_span": {
-        "source_ref": "choices[1]",
-        "text": "Cd"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -464,10 +461,7 @@
         "source_ref": "choices[2]",
         "text": "貫入ピストン"
       },
-      "error_span": {
-        "source_ref": "choices[2]",
-        "text": "貫入ピストン"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -478,10 +472,7 @@
         "source_ref": "choices[3]",
         "text": "底面積"
       },
-      "error_span": {
-        "source_ref": "choices[3]",
-        "text": "底面積"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -492,10 +483,7 @@
         "source_ref": "choices[4]",
         "text": "F"
       },
-      "error_span": {
-        "source_ref": "choices[4]",
-        "text": "F"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -506,10 +494,7 @@
         "source_ref": "choices[5]",
         "text": "重量"
       },
-      "error_span": {
-        "source_ref": "choices[5]",
-        "text": "重量"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -520,10 +505,7 @@
         "source_ref": "choices[6]",
         "text": "レイモンドサンプラー"
       },
-      "error_span": {
-        "source_ref": "choices[6]",
-        "text": "レイモンドサンプラー"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -534,10 +516,7 @@
         "source_ref": "choices[7]",
         "text": "K"
       },
-      "error_span": {
-        "source_ref": "choices[7]",
-        "text": "K"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -548,10 +527,7 @@
         "source_ref": "choices[8]",
         "text": "体積"
       },
-      "error_span": {
-        "source_ref": "choices[8]",
-        "text": "体積"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -562,10 +538,7 @@
         "source_ref": "choices[9]",
         "text": "表面積"
       },
-      "error_span": {
-        "source_ref": "choices[9]",
-        "text": "表面積"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -587,10 +560,7 @@
         "source_ref": "choices[11]",
         "text": "スクリューポイント"
       },
-      "error_span": {
-        "source_ref": "choices[11]",
-        "text": "スクリューポイント"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -601,10 +571,7 @@
         "source_ref": "choices[12]",
         "text": "スクリューアンカー"
       },
-      "error_span": {
-        "source_ref": "choices[12]",
-        "text": "スクリューアンカー"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     }
@@ -674,6 +641,23 @@
       "literal": "N",
       "meaning": "英字表記",
       "reading": "エヌ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "table",
+      "title": "標準貫入試験のN値",
+      "rows": [
+        [
+          "打ち込む長さ",
+          "本打ち30 cm"
+        ],
+        [
+          "測る量",
+          "必要な打撃回数"
+        ]
+      ]
     }
   ]
 }

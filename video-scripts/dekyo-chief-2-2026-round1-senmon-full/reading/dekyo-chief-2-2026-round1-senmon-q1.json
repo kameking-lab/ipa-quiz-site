@@ -362,7 +362,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[9]",
-      "say": "正解は9番。消光比です。",
+      "say": "正解は9番です。入る語は、消光比です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -373,7 +373,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[9]",
-      "say": "消光比は信号のオン時とオフ時の光出力の比を表す。オフ時の出力が残るほど分母が大きくなり、オン・オフの差が小さくなるため、消光比が低下する。空欄には光の強弱の差を表す、消光比、が入る。",
+      "say": "9番は消光比です。点灯しているときの光の強さを、消したつもりのときの光の強さで割った値です。消したときの光が残れば、割る側が大きくなるので、比は小さくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -384,7 +384,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。照度は照らされた面が受ける光の程度を表し、照度比は本問のエルディー信号の消光比とは区別する。",
+      "say": "3番の照度比は、面が光で照らされる程度の比です。ここは、光源を点けたときと消したときの出力を比べています。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -397,7 +397,7 @@
       "id": "reason_6",
       "role": "reason",
       "source_ref": "choices[6]",
-      "say": "6番について。偏光比は偏光状態に関わる比であり、直接変調信号のオン時とオフ時の光出力比とは異なる。",
+      "say": "6番の偏光比は、光の振動の向きに着目する比です。光を点けたり消したりした場合の強さの比とは意味が違います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -408,7 +408,7 @@
       "id": "reason_8",
       "role": "reason",
       "source_ref": "choices[8]",
-      "say": "8番について。ストレール比は光学系の結像性能を評価する指標で、エルディーのオン・オフの光出力比とは異なる。",
+      "say": "8番のストレール比は、レンズなどが理想にどれだけ近い像を作れるかの指標です。光源のオンとオフの比較では使いません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -421,7 +421,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "直接変調では、オフ時の光が残るとオン時とオフ時の光出力の比が小さくなります。",
+      "say": "光が完全に消えないと、オンとオフの差が付きにくくなり、消光比は下がります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -437,10 +437,7 @@
         "source_ref": "choices[1]",
         "text": "渦電流"
       },
-      "error_span": {
-        "source_ref": "choices[1]",
-        "text": "渦電流"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -451,10 +448,7 @@
         "source_ref": "choices[2]",
         "text": "ポッケルス"
       },
-      "error_span": {
-        "source_ref": "choices[2]",
-        "text": "ポッケルス"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -465,11 +459,8 @@
         "source_ref": "choices[3]",
         "text": "照度比"
       },
-      "error_span": {
-        "source_ref": "choices[3]",
-        "text": "照度比"
-      },
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason_3"
     },
     {
@@ -479,10 +470,7 @@
         "source_ref": "choices[4]",
         "text": "順バイアス電圧"
       },
-      "error_span": {
-        "source_ref": "choices[4]",
-        "text": "順バイアス電圧"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -493,10 +481,7 @@
         "source_ref": "choices[5]",
         "text": "パターン"
       },
-      "error_span": {
-        "source_ref": "choices[5]",
-        "text": "パターン"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -507,11 +492,8 @@
         "source_ref": "choices[6]",
         "text": "偏光比"
       },
-      "error_span": {
-        "source_ref": "choices[6]",
-        "text": "偏光比"
-      },
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason_6"
     },
     {
@@ -521,10 +503,7 @@
         "source_ref": "choices[7]",
         "text": "アイドラ"
       },
-      "error_span": {
-        "source_ref": "choices[7]",
-        "text": "アイドラ"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -535,11 +514,8 @@
         "source_ref": "choices[8]",
         "text": "ストレール比"
       },
-      "error_span": {
-        "source_ref": "choices[8]",
-        "text": "ストレール比"
-      },
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason_8"
     },
     {
@@ -560,10 +536,7 @@
         "source_ref": "choices[10]",
         "text": "開放電圧"
       },
-      "error_span": {
-        "source_ref": "choices[10]",
-        "text": "開放電圧"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -574,10 +547,7 @@
         "source_ref": "choices[11]",
         "text": "トムソン"
       },
-      "error_span": {
-        "source_ref": "choices[11]",
-        "text": "トムソン"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -588,10 +558,7 @@
         "source_ref": "choices[12]",
         "text": "チェレンコフ"
       },
-      "error_span": {
-        "source_ref": "choices[12]",
-        "text": "チェレンコフ"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -602,10 +569,7 @@
         "source_ref": "choices[13]",
         "text": "エバネッセント"
       },
-      "error_span": {
-        "source_ref": "choices[13]",
-        "text": "エバネッセント"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -616,10 +580,7 @@
         "source_ref": "choices[14]",
         "text": "逆バイアス電圧"
       },
-      "error_span": {
-        "source_ref": "choices[14]",
-        "text": "逆バイアス電圧"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -630,10 +591,7 @@
         "source_ref": "choices[15]",
         "text": "コットン－ムートン"
       },
-      "error_span": {
-        "source_ref": "choices[15]",
-        "text": "コットン－ムートン"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -644,10 +602,7 @@
         "source_ref": "choices[16]",
         "text": "ローカルレーザ"
       },
-      "error_span": {
-        "source_ref": "choices[16]",
-        "text": "ローカルレーザ"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     }
@@ -707,6 +662,36 @@
       "literal": "コットン－ムートン",
       "meaning": "コットン・ムートン",
       "reading": "コットン・ムートン"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reason_3",
+        "reason_6",
+        "reason_8"
+      ],
+      "kind": "compare",
+      "title": "比べている光の量",
+      "rows": [
+        [
+          "消光比",
+          "オンとオフの出力"
+        ],
+        [
+          "照度比",
+          "面が照らされる程度"
+        ],
+        [
+          "偏光比",
+          "光の振動方向に着目"
+        ],
+        [
+          "ストレール比",
+          "像の性能"
+        ]
+      ]
     }
   ]
 }

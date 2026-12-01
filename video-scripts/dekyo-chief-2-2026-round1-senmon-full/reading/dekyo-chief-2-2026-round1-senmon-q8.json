@@ -230,7 +230,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エーのみ正しい。",
+      "say": "正解は1番です。正しいのはエーだけです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -241,7 +241,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "誘導、他心線からの漏話、接触部分の抵抗変動はいずれも雑音の原因になり得る。エーは正しい。減衰ひずみは減衰量が周波数によって異なるために生じる。変化しない、とするビーは誤りです。非直線ひずみは信号間の比例関係が崩れることで高調波や相互変調などを生む。ジッタ・ワンダというタイミング変動の説明へ結び付けたシーは誤りです。",
+      "say": "1番はエーだけを選びます。エーの、誘導、他の線から信号が移る漏話、接点の抵抗変化は、どれも雑音の原因です。ビーでは、減衰ひずみが起きるには、周波数ごとに信号の弱まり方が異なる必要があります。シーのジッタやワンダは信号の時刻のずれで、非直線ひずみが高調波などを生む説明とは別です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -254,7 +254,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "振幅や波形のひずみと、信号のタイミングの変動を区別します。",
+      "say": "不要な信号が加わる雑音、周波数ごとの弱まり方の差、信号の時刻のずれを分けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -281,10 +281,7 @@
         "source_ref": "choices[2]",
         "text": "Bのみ正しい"
       },
-      "error_span": {
-        "source_ref": "choices[2]",
-        "text": "Bのみ正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -295,10 +292,7 @@
         "source_ref": "choices[3]",
         "text": "Cのみ正しい"
       },
-      "error_span": {
-        "source_ref": "choices[3]",
-        "text": "Cのみ正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -309,10 +303,7 @@
         "source_ref": "choices[4]",
         "text": "A、Bが正しい"
       },
-      "error_span": {
-        "source_ref": "choices[4]",
-        "text": "A、Bが正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -323,10 +314,7 @@
         "source_ref": "choices[5]",
         "text": "A、Cが正しい"
       },
-      "error_span": {
-        "source_ref": "choices[5]",
-        "text": "A、Cが正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -337,10 +325,7 @@
         "source_ref": "choices[6]",
         "text": "B、Cが正しい"
       },
-      "error_span": {
-        "source_ref": "choices[6]",
-        "text": "B、Cが正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -351,10 +336,7 @@
         "source_ref": "choices[7]",
         "text": "A、B、Cいずれも正しい"
       },
-      "error_span": {
-        "source_ref": "choices[7]",
-        "text": "A、B、Cいずれも正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -365,10 +347,7 @@
         "source_ref": "choices[8]",
         "text": "A、B、Cいずれも正しくない"
       },
-      "error_span": {
-        "source_ref": "choices[8]",
-        "text": "A、B、Cいずれも正しくない"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     }
@@ -393,6 +372,27 @@
       "literal": "B",
       "meaning": "英字表記",
       "reading": "ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "table",
+      "title": "伝送で起きる変化",
+      "rows": [
+        [
+          "雑音",
+          "不要な信号が加わる"
+        ],
+        [
+          "減衰ひずみ",
+          "周波数ごとに弱まり方が異なる"
+        ],
+        [
+          "ジッタ・ワンダ",
+          "信号が現れる時刻が揺れる"
+        ]
+      ]
     }
   ]
 }
