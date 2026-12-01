@@ -1,0 +1,208 @@
+{
+  "question_id": "shohi-sodan-2025-annual-gakka-q1404",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kokusen.go.jp/shikaku/pdf/25shiken_mondai.pdf#page=21",
+    "answer_url": "https://www.kokusen.go.jp/shikaku/pdf/25shiken_mondai.pdf#page=34",
+    "law_reference_date": "2025-05-01"
+  },
+  "original": {
+    "prompt": "問題①～⑤のそれぞれの文章（ア～ウ）について、各問題文の指示に従い正答を１つ選んで、その記号を解答用紙の解答欄にマークしなさい。\n\n景品表示法に関するア～ウの文章のうち、誤っているものを選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "景品表示法に違反する事業者に対しては、消費者庁長官だけでなく都道府県知事も不当表示行為の差止めなどの措置を命ずることができる。"
+      },
+      {
+        "label_official": "イ",
+        "text": "景品表示法で規制される広告は、事業者が、SNS 等で影響力を持つ第三者に依頼するものも含まれる。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "景品表示法上は、アフィリエイト広告について、広告主がその表示内容の決定に関与している場合、広告主が行った表示とされるが、アフィリエイターに表示内容の決定を委ねている場合は広告主が行った表示とはいえない。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "景品表示法について、誤っているものを一つ選びなさい。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15の4。広告表示と景品表示法。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "問題番号1から番号5のそれぞれの文章、アからウ、について、各問題文の指示に従い正答を1つ選んで、その記号と答えなさい。景品表示法に関するアからウの文章のうち、誤っているものを選びなさい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。景品表示法に違反する事業者に対しては、消費者庁長官だけでなく都道府県知事も不当表示行為の差止めなどの措置を命ずることができる。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。景品表示法で規制される広告は、事業者が、エスエヌエス等で影響力を持つ第三者に依頼するものも含まれる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。景品表示法上は、アフィリエイト広告について、広告主がその表示内容の決定に関与している場合、広告主が行った表示とされるが、アフィリエイターに表示内容の決定を委ねている場合は広告主が行った表示とはいえない。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "景品表示法について、誤っているものを一つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。景品表示法上は、アフィリエイト広告について、広告主がその表示内容の決定に関与している場合、広告主が行った表示とされるが、アフィリエイターに表示内容の決定を委ねている場合は広告主が行った表示とはいえない。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "アフィリエイターに内容決定を委ねた場合でも、広告主が行った表示と認められる場合がある。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。一定の措置命令権限は都道府県知事にも認められている。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。事業者がエスエヌエスの第三者へ依頼し表示内容に関与した広告も規制対象となり得る。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "委ねれば必ず対象外ではありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "景品表示法に違反する事業者に対しては、消費者庁長官だけでなく都道府県知事も不当表示行為の差止めなどの措置を命ずることができる。",
+      "error_span": "景品表示法に違反する事業者に対しては、消費者庁長官だけでなく都道府県知事も不当表示行為の差止めなどの措置を命ずることができる。",
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "景品表示法で規制される広告は、事業者が、SNS 等で影響力を持つ第三者に依頼するものも含まれる。",
+      "error_span": "景品表示法で規制される広告は、事業者が、SNS 等で影響力を持つ第三者に依頼するものも含まれる。",
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "景品表示法上は、アフィリエイト広告について、広告主がその表示内容の決定に関与している場合、広告主が行った表示とされるが、アフィリエイターに表示内容の決定を委ねている場合は広告主が行った表示とはいえない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "①",
+      "meaning": "丸囲み番号",
+      "reading": "番号1"
+    },
+    {
+      "literal": "⑤",
+      "meaning": "丸囲み番号",
+      "reading": "番号5"
+    },
+    {
+      "literal": "~",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "SNS",
+      "meaning": "アルファベットの読み",
+      "reading": "エスエヌエス"
+    }
+  ]
+}
