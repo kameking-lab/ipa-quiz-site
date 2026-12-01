@@ -124,7 +124,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。ピーイーティー割るシーティー。",
+      "say": "答えは1番のPETとCTを組み合わせる検査です。",
       "transform_codes": [
         "format",
         "label"
@@ -135,7 +135,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ピーイーティーでは放射性医薬品を体内へ投与し、その放射性核種から放出される放射線による内部被ばくが生じる。ピーイーティー、シーティーではこの内部被ばくに加えてシーティーのエックス線による外部被ばくも生じる。",
+      "say": "1番のPETでは放射線を出す薬を体に入れます。放射線が体の内側から出るので、内部被ばくが起きます。組み合わせたCTでは体の外からX線を当てます。",
       "transform_codes": [
         "format",
         "label"
@@ -146,7 +146,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、造影エムアールアイは磁場と高周波を用いる検査で、通常のエムアールアイ造影剤は放射性医薬品ではない。",
+      "say": "2番の造影MRIは磁場と電波を使い、通常の造影剤は放射線を出しません。",
       "transform_codes": [
         "label"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、乳房エックス線撮影では体外のエックス線管から照射するため外部被ばくであり、内部被ばくではない。",
+      "say": "3番の乳房撮影は体の外からX線を当てます。",
       "transform_codes": [
         "label"
       ],
@@ -166,7 +166,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、造影超音波検査は超音波と非放射性の造影剤を用い、電離放射線による内部被ばくを生じない。",
+      "say": "4番の造影超音波では音の波を使い、造影剤も放射線を出しません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -174,7 +174,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、上部消化管造影ではエックス線による外部被ばくが生じるが、通常の造影剤は放射性物質ではない。",
+      "say": "5番の上部消化管造影では、撮るためのX線は外から当たり、飲む造影剤は放射線源ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -184,7 +184,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "エムアールアイや超音波は電離放射線を用いず、通常の造影剤を投与しても放射性医薬品による内部被ばくにはならない。",
+      "say": "被ばくを分けるときは、放射線が体の中から出るか、外から当たるかを確認します。",
       "transform_codes": [
         "label"
       ],
@@ -205,7 +205,7 @@
       "verdict": "incorrect",
       "judgement_span": "造影MRI",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -213,7 +213,7 @@
       "verdict": "incorrect",
       "judgement_span": "乳房X 線撮影",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -221,7 +221,7 @@
       "verdict": "incorrect",
       "judgement_span": "造影超音波検査",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
@@ -229,7 +229,7 @@
       "verdict": "incorrect",
       "judgement_span": "上部消化管造影検査",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -258,6 +258,25 @@
       "literal": "X",
       "meaning": "ラベルまたは略号",
       "reading": "エックス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "放射線は体の内と外のどちらからか",
+      "rows": [
+        [
+          "PET",
+          "体に入れた薬から放射線が出る"
+        ],
+        [
+          "CT",
+          "外の装置からX線を当てる"
+        ]
+      ],
+      "progressive": true,
+      "caption": "同じPET/CTの中でも方法が違う"
     }
   ]
 }

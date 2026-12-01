@@ -128,7 +128,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。患者の病歴情報は要配慮個人情報に含まれる。3番。画像に付帯して記録される患者の氏名は個人情報に含まれる。",
+      "say": "答えは2番の病歴が要配慮個人情報に入ることと、3番の画像に付いた氏名が個人情報に入ることです。",
       "transform_codes": [
         "label"
       ],
@@ -138,7 +138,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "個人情報保護法では、本人に対する不当な差別や偏見が生じないよう特に配慮が必要な情報として、病歴を、要配慮個人情報、に含めています。また、画像、ディーアイシーオーエムのヘッダーなど、に付けて記録される患者氏名も、特定の個人を識別できる情報なので個人情報です。正解は2と3です。",
+      "say": "2番の病歴は、不当な扱いにつながらないよう特に配慮する情報です。3番の氏名は、画像に電子的に付いていても、誰のものか分かるので個人情報です。",
       "transform_codes": [
         "label"
       ],
@@ -148,7 +148,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、氏名は個人を識別できる情報なので個人情報ですが、法令で定められた、個人識別符号、そのものではありません。個人識別符号には、身体的特徴を電子計算機用に変換した符号や、旅券番号・個人番号などの法定の符号があります。",
+      "say": "1番の氏名は個人情報ですが、法律で定めるマイナンバーなどのような個人識別符号には当たりません。",
       "transform_codes": [
         "format"
       ],
@@ -158,7 +158,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、患者本人の診療、病状説明を含む、のために診療情報を使うのは、本来の目的での1次利用です。",
+      "say": "4番の病状説明は本人の診療のために使うので1次利用です。",
       "transform_codes": [
         "format"
       ],
@@ -168,7 +168,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、この設問の医療情報の利用目的の分類では、患者本人の診療以外の目的である職員教育は2次利用です。ガイダンスが院内研修を、通常の業務で想定される利用目的、に含めることと、診療情報の1次・2次利用という分類は別の観点です。",
+      "say": "5番の職員教育は本人の診療とは別の目的なので、この分類では2次利用です。",
       "transform_codes": [
         "format"
       ],
@@ -178,7 +178,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "正解は2と3です。",
+      "say": "何の情報かで扱いを確かめ、何のために使うかで1次利用と2次利用を分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -187,15 +187,15 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "患者の氏名は個人識別符号に含まれる。",
-      "error_span": "患者の氏名は個人識別符号に含まれる",
+      "judgement_span": "氏名は個人識別符号",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "患者の病歴情報は要配慮個人情報に含まれる。",
+      "judgement_span": "病歴情報は要配慮個人情報",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -203,7 +203,7 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "画像に付帯して記録される患者の氏名は個人情報に含まれる。",
+      "judgement_span": "画像に付帯して記録される患者の氏名",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -211,16 +211,16 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "患者に対して病状説明のために診療情報を用いるのは2 次利用である。",
-      "error_span": "患者に対して病状説明のために診療情報を用いるのは2 次利用である",
-      "reason_mode": "brief",
+      "judgement_span": "病状説明",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "取得した診療情報を病院職員の教育に用いるのは1 次利用に該当する。",
-      "error_span": "取得した診療情報を病院職員の教育に用いるのは1 次利用に該当する",
+      "judgement_span": "病院職員の教育",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
@@ -236,6 +236,33 @@
     {
       "claim": "解説の判断に用いる法令・制度等の参照資料",
       "source": "https://www.ppc.go.jp/personalinfo/legal/iryoukaigo_guidance/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "患者情報の種類と利用目的",
+      "rows": [
+        [
+          "病歴",
+          "要配慮個人情報"
+        ],
+        [
+          "画像に付いた氏名",
+          "個人情報"
+        ],
+        [
+          "本人への病状説明",
+          "1次利用"
+        ],
+        [
+          "職員教育",
+          "2次利用"
+        ]
+      ],
+      "progressive": true,
+      "caption": "同じ診療情報でも扱いを確認"
     }
   ]
 }

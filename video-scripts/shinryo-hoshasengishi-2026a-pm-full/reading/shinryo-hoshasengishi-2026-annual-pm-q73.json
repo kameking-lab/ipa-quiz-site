@@ -124,7 +124,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。発生強度はターゲットの原子番号に比例する。",
+      "say": "答えは5番です。同じ条件なら、制動X線は標的の原子番号が大きいほど強くなります。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "同じ管電圧・管電流などの条件では、制動エックス線の発生強度はターゲットの原子番号ゼットに比例する。最短波長は管電圧ブイに反比例し、エックス線強度は管電流にほぼ比例する。",
+      "say": "5番の制動X線は、高速の電子が標的の原子核の近くで曲がったり減速したりすると出ます。原子番号が大きいほど作用を受けやすくなります。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、最短波長はラムダmin、イコール、エイチシー割るイーブイであり、管電圧が高いほど短くなる。管電圧に比例ではなく反比例する。",
+      "say": "1番は最短波長が電圧に比例としています。高い電圧で電子のエネルギーが上がると、最短波長は短くなります。",
       "transform_codes": [
         "format",
         "formula"
@@ -155,7 +155,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、管電流を増やすと入射電子数と発生エックス線量は増えるが、電子エネルギーからエックス線への変換効率が管電流に比例するわけではない。",
+      "say": "2番の管電流で変わる主な量は、入る電子の数です。変換効率は管電圧や材料に依存します。",
       "transform_codes": [
         "label"
       ],
@@ -165,7 +165,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、管電流を増やすと入射電子数が増えるためエックス線強度はほぼ比例して増える。2乗に比例するという関係ではない。",
+      "say": "3番のX線の強さは電子の数に応じ、管電流にほぼ比例します。",
       "transform_codes": [
         "label"
       ],
@@ -175,7 +175,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、診断用エックス線管のエックス線発生効率は通常1パーセント程度以下で、残りの大部分は熱になる。約10パーセントは高すぎる。",
+      "say": "4番の10パーセントは高すぎます。診断用では電子のエネルギーの大部分が熱になります。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -186,7 +186,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "エネルギー変換効率は概ねゼットブイに比例し、診断用エックス線管では電子のエネルギーの大部分が熱となる。",
+      "say": "標的の材料、電子の速さを変える電圧、電子の数を変える電流の効果を分けます。",
       "transform_codes": [
         "label"
       ],
@@ -197,39 +197,39 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "最短波長は管電圧に比例する。",
-      "error_span": "最短波長は管電圧に比例する",
+      "judgement_span": "最短波長は管電圧に比例",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "発生効率は管電流に比例する。",
-      "error_span": "発生効率は管電流に比例する",
+      "judgement_span": "発生効率は管電流に比例",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "X 線強度は管電流の2 乗に比例する。",
-      "error_span": "X 線強度は管電流の2 乗に比例する",
+      "judgement_span": "管電流の2 乗",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "X 線管装置の発生効率は約10％である。",
-      "error_span": "X 線管装置の発生効率は約10％である",
+      "judgement_span": "約10％",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "発生強度はターゲットの原子番号に比例する。",
+      "judgement_span": "ターゲットの原子番号に比例",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -280,6 +280,29 @@
       "literal": "ZV",
       "meaning": "ラベルまたは略号",
       "reading": "ゼットブイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "制動X線を変える3つの条件",
+      "rows": [
+        [
+          "標的の原子番号が大きい",
+          "発生強度が増す"
+        ],
+        [
+          "電圧が高い",
+          "最短波長が短くなる"
+        ],
+        [
+          "電流が大きい",
+          "発生強度はほぼ比例して増す"
+        ]
+      ],
+      "progressive": true,
+      "caption": "ほかの条件をそろえて比較"
     }
   ]
 }

@@ -124,7 +124,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。多列化した検出器からのデータ処理をする。",
+      "say": "答えは2番です。体の長さの方向に並んだ複数の検出器のデータを処理します。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "マルチスライスシーティーは体軸方向に多列化した検出器からデータを収集・処理し、複数スライスを得る。検出器列の増加でコーン角が大きくなるとコーンビーム形状への対応が必要となる。",
+      "say": "2番のマルチスライスCTは、検出器が足から頭へ向かう方向にも何列もあるので、同時に複数の断面の情報を取れます。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ヘリカルデータの代表的な線形補間は180度や360度補間であり、90度線形補間法、は本問の正しい説明ではない。",
+      "say": "1番のらせん撮影では代表的には180度や360度のデータを補って使います。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、コーン角が大きくなると照射範囲も広がり、散乱線の影響が増えやすい。散乱線が減少するという関係ではない。",
+      "say": "3番のコーン角が広がると、散乱線の影響は増えやすくなります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -162,7 +162,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ゼット軸方向の補間・フィルタリングはスライス感度分布を変え、実効スライス厚に影響する。",
+      "say": "4番の頭から足への補間は、実際に写る断面の厚さに影響します。",
       "transform_codes": [
         "label"
       ],
@@ -172,7 +172,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、Feldkamp法はコーンビームシーティーの再構成法である。検出器の感度ずれなどによるリングアーチファクトの専用補正法ではない。",
+      "say": "5番のフェルドカンプ法は広がるX線から断面を作る方法です。輪の偽像には、検出器の感度差などを別に補正します。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ゼット軸補間や再構成処理は実効スライス厚に影響する。",
+      "say": "多列で測ったデータを組み合わせて複数の断面を作り、処理方法が断面の厚さにも影響します。",
       "transform_codes": [
         "label"
       ],
@@ -193,15 +193,15 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "画像再構成法に90 度線形補間法がある。",
-      "error_span": "画像再構成法に90 度線形補間法がある",
+      "judgement_span": "90 度線形補間法",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "多列化した検出器からのデータ処理をする。",
+      "judgement_span": "多列化した検出器",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -209,24 +209,24 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "コーン角が大きくなるほど散乱線が減少する。",
-      "error_span": "コーン角が大きくなるほど散乱線が減少する",
+      "judgement_span": "散乱線が減少",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "体軸方向のZ 軸補間は実効スライス厚に影響しない。",
-      "error_span": "体軸方向のZ 軸補間は実効スライス厚に影響しない",
-      "reason_mode": "brief",
+      "judgement_span": "実効スライス厚に影響しない",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "リングアーチファクトはFeldkamp〈フェルドカンプ〉法で補正できる。",
-      "error_span": "リングアーチファクトはFeldkamp〈フェルドカンプ〉法で補正できる",
+      "judgement_span": "Feldkamp",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
@@ -246,6 +246,25 @@
       "literal": "Z",
       "meaning": "ラベルまたは略号",
       "reading": "ゼット"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "steps",
+      "title": "複数の列でCTの断面を作る",
+      "rows": [
+        [
+          "多列で同時に測る",
+          "複数の断面の情報が得られる"
+        ],
+        [
+          "情報を補い合わせる",
+          "処理方法は実際の断面の厚さに影響"
+        ]
+      ],
+      "progressive": true,
+      "caption": "頭と足を結ぶ方向に検出器を並べる"
     }
   ]
 }

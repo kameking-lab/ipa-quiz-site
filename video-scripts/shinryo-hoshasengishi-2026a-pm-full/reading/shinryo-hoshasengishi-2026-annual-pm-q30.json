@@ -125,7 +125,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。深さスケーリング係数を利用して水中と等価な深さに電離箱を設置する。",
+      "say": "答えは4番です。固体の中で、水の中と同じ効果になる深さに測定器を置きます。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "固体ファントムで測定する場合は、まず深さスケーリング係数シーの添字ピーエルを用いて、水中の深さディーの添字ダブリュー に等価な固体ファントム中の深さ、ディーの添字ピーエル 、イコール、ディーの添字ダブリュー 割るシーの添字ピーエル、を求め、その位置に電離箱を設置します。次に、得られた指示値エムの添字ピーエルにフルエンススケーリング係数エイチの添字ピーエルを乗じて、水中の等価深さでの指示値エムの添字ダブリュー に変換します、エムの添字ダブリュー 、イコール、エムの添字ピーエル 、掛ける、エイチの添字ピーエル。したがって、正しいのは4です。",
+      "say": "4番の固体ファントムは、体や水の代わりに使う測定用の材料です。放射線が弱まる様子が水と違うため、深さの換算係数で測定器の位置を調整します。",
       "transform_codes": [
         "format",
         "formula"
@@ -146,7 +146,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、誤りです。深さスケーリング係数は、水と固体ファントムの深さ、減弱特性、の比として定義される無次元量で、単位はありません。",
+      "say": "1番の深さの係数は、長さを長さと比べるため単位がありません。",
       "transform_codes": [
         "format"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、誤りです。フルエンススケーリング係数は、水中と固体ファントム中の電離箱指示値、フルエンス、の比として定義される無次元量で、単位はありません。",
+      "say": "2番のフルエンスの係数も、2つの値の比なので単位がありません。",
       "transform_codes": [
         "format"
       ],
@@ -166,7 +166,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、誤りです。光子線用の深さスケーリング係数は材質に加えて線質によっても変化し得ます。線質による差が小さい材質でも、エネルギーに依存しないと一律には断定できません。",
+      "say": "3番の深さの係数は、材料や光子線の種類で変わり得ます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -174,7 +174,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、誤りです。水中の等価な深さでの指示値に変換するには、電離箱指示値にフルエンススケーリング係数を除するのではなく乗じます、エムの添字ダブリュー 、イコール、エムの添字ピーエル 、掛ける、エイチの添字ピーエル。",
+      "say": "5番では測定値を係数で割っていますが、水の等価な深さの指示値には掛けて換算します。",
       "transform_codes": [
         "formula"
       ],
@@ -184,7 +184,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "したがって、正しいのは4です。",
+      "say": "まず位置を深さの係数でそろえ、次に読み値をフルエンスの係数で水の値へ換算します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -193,31 +193,31 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "深さスケーリング係数の単位は［cm－1］である。",
-      "error_span": "深さスケーリング係数の単位は［cm－1］である",
+      "judgement_span": "cm－1",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "フルエンススケーリング係数の単位は［cm－2］である。",
-      "error_span": "フルエンススケーリング係数の単位は［cm－2］である",
+      "judgement_span": "cm－2",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "深さスケーリング係数は入射光子線のエネルギーに依存しない。",
-      "error_span": "深さスケーリング係数は入射光子線のエネルギーに依存しない",
+      "judgement_span": "エネルギーに依存しない",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "深さスケーリング係数を利用して水中と等価な深さに電離箱を設置する。",
+      "judgement_span": "水中と等価な深さ",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -225,8 +225,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "等価な深さの水中での指示値に変換するために、電離箱指示値をフルエンス\nスケーリング係数で除する。",
-      "error_span": "等価な深さの水中での指示値に変換するために、電離箱指示値をフルエンス",
+      "judgement_span": "スケーリング係数で除する",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
@@ -277,6 +277,25 @@
     {
       "claim": "解説の判断に用いる法令・制度等の参照資料",
       "source": "https://www.jstage.jst.go.jp/article/jastro/19/2/19_2_99/_pdf/-char/en"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "steps",
+      "title": "固体ファントムの値を水に換算する",
+      "rows": [
+        [
+          "深さの係数",
+          "測定器を水と等価な深さへ置く"
+        ],
+        [
+          "フルエンスの係数",
+          "指示値に掛け、水の値へ換算"
+        ]
+      ],
+      "progressive": true,
+      "caption": "深さと指示値を別に調整"
     }
   ]
 }

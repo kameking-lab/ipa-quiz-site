@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。translate rotate 方式。",
+      "say": "答えは4番の直進と回転を組み合わせる方式です。2種類のエネルギーを分ける方式の名前ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "dual energy シーティーは異なるエネルギー特性のデータを得て物質分解などを行う。ビーム分割、二層検出器、高速管電圧切替、二つのエックス線管を用いるdual sourceなどが収集方式として使われる。",
+      "say": "4番のトランスレート・ローテートは、初期のCTで、装置が直線と回転の動きを繰り返すことを表します。デュアルエナジーCTはエネルギーが異なる2組のデータを得ます。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、正しい方式。異なるフィルタでビームを分け、エネルギー特性の異なるデータを取得する。",
+      "say": "1番のビーム分割ではフィルタで線を分けます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -151,7 +151,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、正しい方式。二層の検出器でエネルギーの低い成分と高い成分を分け、二つの情報を取得する。",
+      "say": "2番の2層検出器では上下の層で違うエネルギーを受けます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -159,7 +159,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、正しい方式。管電圧を高速に切り替えて、低管電圧・高管電圧の投影データを取得する。",
+      "say": "3番の高速管電圧変調では電圧を切り替えます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -167,7 +167,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、正しい方式。二つのエックス線管・検出器系を異なる管電圧などで動作させ、二つのエネルギーデータを収集する。",
+      "say": "5番の2線源方式では、2組のX線管と検出器を使います。",
       "transform_codes": [
         "label"
       ],
@@ -177,7 +177,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "translate rotateは初期シーティーの走査幾何学の名称で、dual energyのエネルギー分離方式ではない。",
+      "say": "低いエネルギーと高いエネルギーのデータをどう分けて得るかを見ます。",
       "transform_codes": [
         "label"
       ],
@@ -213,14 +213,14 @@
       "choice_label": "4",
       "verdict": "correct",
       "judgement_span": "translate rotate 方式",
-      "error_span": "translate rotate 方式",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "dual source MDCT 収集方式",
+      "judgement_span": "dual source MDCT",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
@@ -241,6 +241,33 @@
       "literal": "X",
       "meaning": "ラベルまたは略号",
       "reading": "エックス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "CTで2種類のエネルギーを分ける方式",
+      "rows": [
+        [
+          "ビーム分割",
+          "フィルタで分ける"
+        ],
+        [
+          "2層検出器",
+          "検出器の層で分ける"
+        ],
+        [
+          "高速管電圧変調",
+          "管電圧を切り替える"
+        ],
+        [
+          "2線源方式",
+          "別々の管と検出器で得る"
+        ]
+      ],
+      "progressive": true,
+      "caption": "分ける部品や操作が異なる"
     }
   ]
 }

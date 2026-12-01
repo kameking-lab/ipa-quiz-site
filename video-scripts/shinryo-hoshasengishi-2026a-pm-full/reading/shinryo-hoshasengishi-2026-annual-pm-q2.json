@@ -124,7 +124,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。キューディー 型コイルはリニアコイルに比べて信号が2倍になる。",
+      "say": "答えは2番です。QD型は、リニアコイルに比べて信号の大きさが2倍になります。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "キューディー、直交位相検波、型コイルは、互いに直交する2つのコイルで回転磁場の両方の成分を受信して合成する。このため、リニアコイルに比べて信号は2倍になる。一方、雑音は相関がないため、平方根、2倍にとどまり、エスエヌ比は約、平方根、2倍に向上する。正解は2である。",
+      "say": "2番のQD型には、互いに直角の2方向の信号を受けるコイルがあります。1方向だけで受けるリニアコイルに比べ、2つの信号をそろえて加えられます。",
       "transform_codes": [
         "formula"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ソレノイドコイルは軸方向にビーいちを作るため、軸が静磁場と直交していなければならない。人体を軸方向に入れる水平磁場方式では軸が静磁場と平行になるため使えず、垂直磁場方式、オープン型など、で実用される。",
+      "say": "1番のソレノイド型はコイルの軸に沿う磁場を作り、主に垂直磁場方式で使われます。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、バードケージ型コイルは多数のエレメントで均一な回転磁場を作るため、サドル型コイルよりも画像の均一性が高い。",
+      "say": "3番のバードケージ型は多数の部材で波を作り、サドル型より均一な画像にしやすい構造です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -162,7 +162,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、エスエヌ比はコイルの形状、充填率、電気的損失や撮像対象などにも依存します。ソレノイド型とサドル型の比較を、条件を指定せず、2倍、とする記述は適切ではありません。",
+      "say": "4番の雑音に対する信号の比は形や体との距離などでも変わり、2倍とは決まりません。",
       "transform_codes": [
         "label"
       ],
@@ -172,7 +172,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、シングルループ型の表面コイルは近傍で感度が高く、深くなるほど感度が急に低下します。感度深さはコイル径や負荷などに依存するため、直径10センチメートルから一律に約20センチメートルの実用感度領域が得られるとはいえません。",
+      "say": "5番の表面コイルは近くで受けやすく、深い所では急に感度が落ちます。直径10センチだから深さ20センチと決まりません。",
       "transform_codes": [
         "number_unit"
       ],
@@ -182,7 +182,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "正解は2である。",
+      "say": "2方向の信号をそろえて加えると信号は2倍になります。雑音との比が2倍になるという意味ではありません。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -191,15 +191,15 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ソレノイド型コイルは水平磁場方式で実用される。",
-      "error_span": "ソレノイド型コイルは水平磁場方式で実用される",
+      "judgement_span": "水平磁場方式",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "QD 型コイルはリニアコイルに比べて信号が2 倍になる。",
+      "judgement_span": "信号が2 倍",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -207,24 +207,24 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "バードケージ型コイルはサドル型コイルに比べて画像の均一性は低い。",
-      "error_span": "バードケージ型コイルはサドル型コイルに比べて画像の均一性は低い",
+      "judgement_span": "均一性は低い",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ソレノイド型コイルはサドル型コイルに比べてSN 比が2 倍良好である。",
-      "error_span": "ソレノイド型コイルはサドル型コイルに比べてSN 比が2 倍良好である",
+      "judgement_span": "SN 比が2 倍",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "直径が10 cm のシングルループ型コイルであれば実用感度領域は約20 cm\nとなる。",
-      "error_span": "直径が10 cm のシングルループ型コイルであれば実用感度領域は約20 cm",
+      "judgement_span": "実用感度領域は約20 cm",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
@@ -279,6 +279,25 @@
       "literal": "B1",
       "meaning": "ラベルまたは略号",
       "reading": "ビーいち"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "コイルで受け取る信号の方向",
+      "rows": [
+        [
+          "リニア型",
+          "1方向で受信"
+        ],
+        [
+          "QD型",
+          "2方向で受信して信号をそろえて足す"
+        ]
+      ],
+      "progressive": true,
+      "caption": "QD型は互いに直角の成分を合成"
     }
   ]
 }

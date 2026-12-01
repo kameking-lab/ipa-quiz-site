@@ -124,7 +124,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。熱中性子と物質の相互作用は捕獲反応が支配的である。",
+      "say": "答えは4番です。熱中性子が物質の原子核に捕まる反応が重要です。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "熱中性子は低い運動エネルギーをもち、物質中では核による捕獲反応が重要となる。光電効果は光子と電子の相互作用である。241Amは通常、ビーイーとの組合せによる、アルファ,n、反応の中性子源に用いられ、自発核分裂を利用する代表的な中性子源は252Cfである。",
+      "say": "4番の熱中性子は、運動エネルギーが小さく、ゆっくり動く中性子です。原子核に取り込まれる捕獲が、重要な反応になります。",
       "transform_codes": [
         "formula",
         "label"
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、光電効果では光子が吸収され、光電子が放出される。中性子を放出する光核反応とは異なる。",
+      "say": "1番の光電効果では原子から電子が飛び出します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -153,7 +153,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、中性子の静止質量は電子の約1800倍であり、電子より小さいわけではない。",
+      "say": "2番の中性子は電子よりはるかに重くなります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -161,7 +161,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、241Am、マイナス、ビーイー源では241Amのアルファ線によるビーイーの、アルファ,n、反応を利用する。自発核分裂を利用する252Cf源とは機序が異なる。",
+      "say": "3番のアメリシウム241を使う中性子源では、同核種の自発核分裂を主に使うという説明は誤りです。",
       "transform_codes": [
         "formula",
         "label"
@@ -172,7 +172,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、核分裂の即発中性子は平均で約2メガ電子ボルト程度の高速中性子であり、約10キロ電子ボルトとは大きく異なる。",
+      "say": "5番の核分裂ですぐ出る中性子は平均約2メガ電子ボルトで、10キロ電子ボルトより高いです。",
       "transform_codes": [
         "number_unit"
       ],
@@ -182,7 +182,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "核分裂の即発中性子の平均エネルギーはMeV程度である。",
+      "say": "核分裂の直後の中性子と、運動エネルギーを失った熱中性子では、エネルギーと物質との反応が違います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -191,31 +191,31 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "光電効果に伴い発生する。",
-      "error_span": "光電効果に伴い発生する",
+      "judgement_span": "光電効果",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "静止質量は電子よりも小さい。",
-      "error_span": "静止質量は電子よりも小さい",
-      "reason_mode": "brief",
+      "judgement_span": "静止質量は電子よりも小さい",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "中性子源として241Am の自発核分裂を利用する。",
-      "error_span": "中性子源として241Am の自発核分裂を利用する",
+      "judgement_span": "241Am の自発核分裂",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "熱中性子と物質の相互作用は捕獲反応が支配的である。",
+      "judgement_span": "捕獲反応が支配的",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -223,9 +223,9 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "核分裂で発生する即発中性子の平均エネルギーは約10 keV である。",
-      "error_span": "核分裂で発生する即発中性子の平均エネルギーは約10 keV である",
-      "reason_mode": "brief",
+      "judgement_span": "約10 keV",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -260,5 +260,6 @@
       "meaning": "数値・単位",
       "reading": "10キロ電子ボルト"
     }
-  ]
+  ],
+  "visuals": []
 }

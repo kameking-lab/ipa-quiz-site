@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。電気雑音。",
+      "say": "答えは1番の電気雑音です。デジタル画像で信号を電子回路で読むときに加わります。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "デジタルシステムでは検出した信号を電子回路で読み取り、増幅・変換するため、電子回路に由来する電気雑音が影響する。",
+      "say": "1番の雑音は、検出器が作る小さな電気信号を読み増幅する回路で生じます。画像の細かな明るさに影響します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -141,7 +141,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、エーイーシーは受像量を適切にするための露出制御であり、フィルムを用いる撮影系でも利用される。",
+      "say": "2番の自動露出制御はフィルムの撮影でも使います。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、焦点の大きさや撮影幾何学による不鋭はアナログ・デジタルの両方で生じる。",
+      "say": "3番の幾何学的なぼけは、X線が出る点の大きさや物の距離で起きます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -159,7 +159,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、グリッド使用時に必要な露出増加を表す因子で、受像器がフィルムかデジタルかに限定されない。",
+      "say": "4番のグリッド露出係数は、散乱を取り除く板で信号が減る分の露出を表します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -167,7 +167,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、ビームハードニングは低エネルギー成分の選択的な吸収による線質変化であり、デジタルシステムだけの現象ではない。",
+      "say": "5番は低いエネルギーの線が先に吸収され、残るX線の性質が変わることです。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -175,7 +175,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "エーイーシーやグリッド、幾何学的不鋭、ビームハードニングはフィルムを用いるシステムにも関わるため、デジタル特有の因子として選ぶのは電気雑音である。",
+      "say": "電子回路で読んだときに加わる変化は、線が体を通る間の変化や撮る位置によるぼけとは別です。",
       "transform_codes": [
         "label"
       ],
@@ -196,7 +196,7 @@
       "verdict": "incorrect",
       "judgement_span": "AEC 制御",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -204,7 +204,7 @@
       "verdict": "incorrect",
       "judgement_span": "幾何学的不鋭",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -212,7 +212,7 @@
       "verdict": "incorrect",
       "judgement_span": "グリッド露出係数",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
@@ -235,5 +235,6 @@
       "meaning": "ラベルまたは略号",
       "reading": "エーイーシー"
     }
-  ]
+  ],
+  "visuals": []
 }

@@ -124,7 +124,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。診療用高エネルギー放射線発生装置、アールエーエルエス。",
+      "say": "答えは5番です。RALSは、密封した線源を離れた所から送り込む装置です。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "アールエーエルエスは遠隔操作で密封放射性線源を送り込む小線源治療装置であり、線源を加速器などで発生させる診療用高エネルギー放射線発生装置ではない。アールエーエルエスの密封線源は診療用放射線照射装置としての区分で扱う。",
+      "say": "5番のRALSには放射線を出す材料が密封されて入っています。装置はその線源を動かします。粒を加速するなどして高エネルギーの線を発生させる装置とは分類が異なります。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、正しい組合せ。エックス線シーティー装置はエックス線管からエックス線を発生させて撮影するエックス線装置に該当する。",
+      "say": "1番のX線CTはX線管から線を出すのでX線装置です。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、正しい組合せ。エスピーイーシーティーに用いる放射性医薬品は非密封の診療用放射性同位元素に該当する。",
+      "say": "2番のSPECTの薬は密封されていない診療用の放射性同位元素です。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、正しい組合せ。125Iシードは小さな密封小線源で、診療用放射線照射器具に該当する。",
+      "say": "3番のヨウ素125の小さな密封線源は診療用放射線照射器具です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -172,7 +172,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、正しい組合せ。陽子線照射装置は加速した粒子を治療に用いる診療用粒子線照射装置に該当する。",
+      "say": "4番の陽子線治療は加速した粒を使うので、診療用粒子線照射装置です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -180,7 +180,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "エックス線シーティー、エスピーイーシーティー用放射性医薬品、125Iシード、陽子線装置の組合せはそれぞれ適切である。",
+      "say": "密封された線源を移動させる装置と、放射線を装置の中で発生させるものを区別します。",
       "transform_codes": [
         "label"
       ],
@@ -191,7 +191,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "エックス線装置  X 線CT 装置",
+      "judgement_span": "X 線CT 装置",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -199,7 +199,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "診療用放射性同位元素  SPECT 用放射性医薬品",
+      "judgement_span": "SPECT 用放射性医薬品",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
@@ -207,7 +207,7 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "診療用放射線照射器具  125I シード",
+      "judgement_span": "125I シード",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -215,7 +215,7 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "診療用粒子線照射装置  陽子線照射装置",
+      "judgement_span": "陽子線照射装置",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
@@ -223,8 +223,8 @@
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "診療用高エネルギー放射線発生装置  RALS",
-      "error_span": "診療用高エネルギー放射線発生装置  RALS",
+      "judgement_span": "RALS",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
     }
@@ -249,6 +249,25 @@
       "literal": "RALS",
       "meaning": "ラベルまたは略号",
       "reading": "アールエーエルエス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "装置が使う放射線はどこから来るか",
+      "rows": [
+        [
+          "RALS",
+          "密封線源を遠隔で送り込む"
+        ],
+        [
+          "高エネルギー放射線発生装置",
+          "装置で放射線を発生させる"
+        ]
+      ],
+      "progressive": true,
+      "caption": "医療法の分類を判断する"
     }
   ]
 }

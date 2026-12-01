@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。テーパグリッドは吸収はくの高さが実中心線に近づくにつれて減少する。",
+      "say": "答えは4番です。テーパグリッドの薄い板は、中心から離れるほど低くなります。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "テーパグリッドは、吸収はくの高さが実中心線から遠ざかるにつれて対称的に減少する直線グリッドである。中心へ近づくにつれて減少するという選択肢4は逆である。",
+      "say": "4番のグリッドは、散乱したX線を吸収する薄い板を並べたものです。テーパ型では、中心を挟み、外へ向かう両側で板が低くなります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -141,7 +141,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、静止グリッドは照射中にエックス線ビームに対して相対的に動かさずに用いる。",
+      "say": "1番の静止グリッドは、撮影中は動かしません。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、集束グリッドでは吸収はくの面を延長すると、定めた集束距離で一つの直線に集まる。",
+      "say": "2番の集束グリッドは板を延長すると決まった距離で集まる向きに並べます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -159,7 +159,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、平行グリッドでは吸収はくの面が互いに平行で、入射面に垂直に並ぶ。",
+      "say": "3番の平行グリッドは板が互いに平行です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -167,7 +167,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、クロスグリッドは二つの直線グリッドのはくの方向をある角度で交差させ、一体にした構造である。",
+      "say": "5番のクロスグリッドは向きの違う2組の板を交差させます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -175,7 +175,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "集束グリッドははくの面の延長が集束距離で一つの直線に集まる構造をもち、平行グリッドとは異なる。",
+      "say": "グリッドの種類は板の並ぶ向きや高さで決まります。テーパ型の中央は高く、両側は低くなります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -184,41 +184,41 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "静止グリッドはX 線ビームに対して動かさずに使用する。",
+      "judgement_span": "動かさずに使用",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "集束グリッドは吸収はくの面の延長上のある距離で集まる。",
+      "judgement_span": "ある距離で集まる",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "平行グリッドは吸収はくの面が互いに平行で入射面に垂直である。",
+      "judgement_span": "互いに平行で入射面に垂直",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "テーパグリッドは吸収はくの高さが実中心線に近づくにつれて減少する。",
-      "error_span": "テーパグリッドは吸収はくの高さが実中心線に近づくにつれて減少する",
+      "judgement_span": "実中心線に近づくにつれて減少",
+      "error_span": "実中心線に近づくにつれて減少",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "クロスグリッドは二つの直線グリッドの吸収はくの方向がある角度をもって一体に形成されている。",
+      "judgement_span": "ある角度をもって",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -233,6 +233,33 @@
     {
       "claim": "解説の判断に用いる法令・制度等の参照資料",
       "source": "https://www.jira-net.or.jp/vm/lecture/pdf/01_data_c17.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "グリッドの薄い板の並び方",
+      "rows": [
+        [
+          "テーパ",
+          "中心から外へ向かって低い"
+        ],
+        [
+          "集束",
+          "板の延長が決まった距離で集まる"
+        ],
+        [
+          "平行",
+          "板が互いに平行"
+        ],
+        [
+          "クロス",
+          "向きが異なる2組が交差"
+        ]
+      ],
+      "progressive": true,
+      "caption": "テーパ型では高さに注目"
     }
   ]
 }

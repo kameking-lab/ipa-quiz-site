@@ -144,7 +144,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。外頸動脈。",
+      "say": "答えは1番の外頸動脈です。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "別冊番号7は総頸動脈の分岐より頭側の頸部動脈相シーティーである。矢印は内頸動脈より前方にある外頸動脈を示している。頸部には内頸動脈、外頸動脈、内頸静脈などが近接するため、位置関係と断面の高さを確認する。公式正答は外頸動脈である。",
+      "say": "1番の外頸動脈は、首の総頸動脈が分かれた先で、図では内頸動脈より前側に見えます。矢印はこの前側の血管です。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、総頸動脈は内頸動脈と外頸動脈に分かれる前の血管であり、提示断面の矢印は分岐後の外頸動脈である。",
+      "say": "2番の総頸動脈は、2つに分かれるより前の名前です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -172,7 +172,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、椎骨動脈は頸椎の横突孔内などを走行する。矢印は椎体近傍の横突孔ではなく、より前外側の頸動脈系を指す。",
+      "say": "3番の椎骨動脈は首の骨にある穴などを通ります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -180,7 +180,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、内頸動脈はこの断面では外頸動脈より後方に位置する別の動脈であり、矢印の前方の血管ではない。",
+      "say": "4番の内頸動脈は、この画像では矢印より後ろです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -188,7 +188,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、鎖骨下動脈は頸部下方で外側へ走行する血管であり、下顎・咽頭がみられるこの断面の矢印とは対応しない。",
+      "say": "5番の鎖骨下動脈は首の下で鎖骨の方へ向かいます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -196,7 +196,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "公式正答は外頸動脈である。",
+      "say": "まず総頸動脈が分かれた後と判断し、図で前にある枝を外頸動脈と見分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -231,7 +231,7 @@
       "verdict": "incorrect",
       "judgement_span": "内頸動脈",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
@@ -270,6 +270,29 @@
     {
       "claim": "解説の判断に用いる法令・制度等の参照資料",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06b_02.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "steps",
+      "title": "首の動脈を分岐から見分ける",
+      "rows": [
+        [
+          "分かれる前",
+          "総頸動脈"
+        ],
+        [
+          "この断面で前側の枝",
+          "矢印の外頸動脈"
+        ],
+        [
+          "この断面の後ろ側の枝",
+          "内頸動脈"
+        ]
+      ],
+      "progressive": true,
+      "caption": "動脈相のCTで血管を追う"
     }
   ]
 }

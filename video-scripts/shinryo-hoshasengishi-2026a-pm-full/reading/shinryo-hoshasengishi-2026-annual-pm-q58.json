@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。母親の妊娠前に父親が全身に高線量の被ばくをした。",
+      "say": "答えは4番です。妊娠前の父親の被ばくなら、親から子に伝わる影響を考えます。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "遺伝的影響とは親の生殖細胞に生じた変化が子へ伝わる影響をいう。妊娠前の父親の全身高線量被ばくでは、精子またはその前駆細胞への影響が子に伝わる可能性を考えるため、選択肢4が該当する。胎内被ばくや子自身の被ばくは、その個体への直接の影響と区別する。本問はマウスで疑われる状況を選ぶ問題であり、人での遺伝的影響が実証されたとするものではない。",
+      "say": "4番では、父親が妊娠前に被ばくしています。そのときに子を作る細胞の遺伝情報が変わり、子に渡った可能性を考えるのが遺伝的影響です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -141,7 +141,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、妊娠中の腹部照射で胎児が受ける影響は胎児への直接の影響であり、妊娠前の生殖細胞を介した遺伝的影響ではない。",
+      "say": "1番の妊娠初期の腹部CTで胎児に届く放射線は、胎児が直接受ける影響です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -149,7 +149,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、そのマウス自身が飼育環境の放射線を受けた場合は、当該個体への直接の被ばくをまず考える。親の生殖細胞を介する根拠ではない。",
+      "say": "2番の施設では、そのマウス自身が環境の放射線を受けます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -157,7 +157,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、妊娠後期の母親の被ばくは、妊娠前の生殖細胞に生じた変化の伝達を示す状況ではない。胎児への線量も照射部位などに依存する。",
+      "say": "3番は妊娠後期の母親への照射で、子ができる前の細胞の変化を示す条件ではありません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -165,7 +165,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、別のマウスに埋め込まれた密封小線源からの放射線を直接受ける状況は、当該個体の外部被ばくである。",
+      "say": "5番で別のマウスから放射線が届くなら、当のマウスが外から直接受けます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -173,7 +173,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "本問はマウスで疑われる状況を選ぶ問題であり、人での遺伝的影響が実証されたとするものではない。",
+      "say": "親の生殖細胞を通じて伝わる場合と、胎児や成長後の個体が直接被ばくする場合を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -182,7 +182,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "母親が妊娠初期に腹部CT を受けた。",
+      "judgement_span": "妊娠初期に腹部CT",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -190,7 +190,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "自然放射線レベルの高い施設で飼育されていた。",
+      "judgement_span": "自然放射線レベルの高い施設",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
@@ -198,7 +198,7 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "母親が妊娠後期に頭部に高線量の被ばくをした。",
+      "judgement_span": "妊娠後期に頭部",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -206,7 +206,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "母親の妊娠前に父親が全身に高線量の被ばくをした。",
+      "judgement_span": "妊娠前に父親",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -214,7 +214,7 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "密封小線源を埋め込まれたマウスと同じケージで飼育されていた。",
+      "judgement_span": "同じケージ",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
@@ -225,6 +225,25 @@
       "literal": "CT",
       "meaning": "ラベルまたは略号",
       "reading": "シーティー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "マウスの放射線影響を受ける経路",
+      "rows": [
+        [
+          "遺伝的影響",
+          "妊娠前の親の生殖細胞を介する"
+        ],
+        [
+          "直接の影響",
+          "胎児やその個体自身が受ける"
+        ]
+      ],
+      "progressive": true,
+      "caption": "いつ、誰が受けたかを確認"
     }
   ]
 }

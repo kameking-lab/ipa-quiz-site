@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。パノラマエックス線撮影装置は歯列弓に合わせた画像を取得できる。",
+      "say": "答えは4番です。パノラマ撮影では、歯が並ぶ弓の形に沿った画像を作れます。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "パノラマエックス線撮影はエックス線管と受像器を回転させ、歯列弓に沿った断層領域の画像を取得する。口内法撮影用装置は通常、固定陽極管と固定した照射野を規定する構造を用いる。",
+      "say": "4番でいう歯列弓は、上や下の歯が並ぶ曲がった列です。パノラマ装置ではX線を出す部分と受ける部分が動き、列に沿った範囲を1枚に写します。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、口内法撮影用装置は通常、照射筒などで規定した固定の照射野を用い、一般撮影装置のような可動絞りを標準構成とする説明ではない。",
+      "say": "1番の口内法は通常、固定された照射範囲を使います。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -151,7 +151,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、口内法撮影用装置のエックス線管は通常固定陽極であり、回転陽極ではない。",
+      "say": "2番の口内法のX線管では通常、電子を受ける陽極は固定式です。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、歯科用コーンビームシーティーには目的に応じてエフオーブイを選択できる装置がある。視野サイズを変更できないと一律にするのは誤りである。",
+      "say": "3番のコーンビームCTには、視野を切り替えられる機種があります。",
       "transform_codes": [
         "label"
       ],
@@ -171,7 +171,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、限局した歯科領域の撮影では一般に全身用シーティーより線量を抑えられる。実際の被ばく量はエフオーブイや撮影条件に依存し、常に多いとはいえない。",
+      "say": "5番は全身用CTより線量が多いとしていますが、狭い歯科領域の撮影では抑えられる場合が一般的です。",
       "transform_codes": [
         "label"
       ],
@@ -181,7 +181,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "歯科用コーンビームシーティーでは装置に応じて視野を選択でき、限局した撮影条件では全身用シーティーより低い線量で撮影できる。",
+      "say": "歯の並び全体を弓に沿って写すのがパノラマ撮影の特徴です。",
       "transform_codes": [
         "label"
       ],
@@ -192,31 +192,31 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "口内法撮影用X 線装置は可動絞り装置がついている。",
-      "error_span": "口内法撮影用X 線装置は可動絞り装置がついている",
+      "judgement_span": "可動絞り装置",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "口内法撮影用X 線装置のX 線管は回転陽極管である。",
-      "error_span": "口内法撮影用X 線装置のX 線管は回転陽極管である",
-      "reason_mode": "brief",
+      "judgement_span": "回転陽極管",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "歯科用コーンビームCT 装置は視野サイズの変更ができない。",
-      "error_span": "歯科用コーンビームCT 装置は視野サイズの変更ができない",
+      "judgement_span": "視野サイズの変更ができない",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "パノラマX 線撮影装置は歯列弓に合わせた画像を取得できる。",
+      "judgement_span": "歯列弓に合わせた画像",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -224,8 +224,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "歯科用コーンビームCT 装置は全身用CT 装置に比べ被ばく量が多い。",
-      "error_span": "歯科用コーンビームCT 装置は全身用CT 装置に比べ被ばく量が多い",
+      "judgement_span": "被ばく量が多い",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
@@ -245,6 +245,29 @@
       "literal": "FOV",
       "meaning": "ラベルまたは略号",
       "reading": "エフオーブイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "歯科で撮る範囲に合う装置",
+      "rows": [
+        [
+          "口内法",
+          "口に受像器を入れ、限られた範囲を撮る"
+        ],
+        [
+          "パノラマ",
+          "弓形に並ぶ歯をまとめて写す"
+        ],
+        [
+          "歯科用コーンビームCT",
+          "選んだ範囲を立体的に撮る"
+        ]
+      ],
+      "progressive": true,
+      "caption": "何を画像にするかを見る"
     }
   ]
 }

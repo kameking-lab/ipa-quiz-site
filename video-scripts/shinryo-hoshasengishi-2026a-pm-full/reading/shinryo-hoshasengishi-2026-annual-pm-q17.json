@@ -125,7 +125,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。99mTc、ピロリン酸は心アミロイドーシス診断に用いられる。",
+      "say": "答えは5番です。テクネチウム99mのピロリン酸は、心アミロイドーシスの診断に使います。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "99エムティーシー、ピロリン酸、ピーワイピーは、骨シンチグラフィ製剤であると同時に、心筋のアミロイド沈着部、特にトランスサイレチン型、イコール、エーティーティーアール型、にも集積します。そのため心アミロイドーシスの診断に使われます。したがって5が正しい選択肢です。",
+      "say": "5番の心アミロイドーシスでは、たんぱく質が心臓の筋にたまります。一部の型ではピロリン酸の薬が心筋に集まり、その信号が手がかりになります。",
       "transform_codes": [
         "formula",
         "label"
@@ -146,7 +146,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、99mTc、マイナス、エムアイビーアイは脂溶性の陽イオンです。受動拡散で心筋細胞内に入り、ミトコンドリアの膜電位によって保持されます。能動輸送で集積するのは201Tl、エヌエー、マイナス、ケーポンプ、です。",
+      "say": "1番のMIBIは膜を通って入り、細胞内の電圧の差で集まり、能動輸送が主とはいえません。",
       "transform_codes": [
         "formula",
         "label"
@@ -157,7 +157,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、123I、マイナス、ビーエムアイピーピーは側鎖にメチル基があるため、ベータ酸化を受けにくい脂肪酸製剤です。心筋内では主にトリグリセリドプールに取り込まれて留まります。",
+      "say": "2番のBMIPPは脂肪酸に似ていて、ベータ酸化による分解を受けにくく作られています。",
       "transform_codes": [
         "formula",
         "label"
@@ -168,7 +168,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ジピリダモールはアデノシンの再取り込みを阻害する薬です。冠動脈を拡張させて負荷をかける薬物負荷に使い、運動負荷のように心筋酸素消費量を大きく増やすことはありません。",
+      "say": "3番のジピリダモールは冠動脈を広げます。運動のように心筋の酸素消費を増やすのが主な作用ではありません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -176,7 +176,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、99mTc、テトロホスミンは心筋に取り込まれた後ほとんど洗い出されず、再分布はほとんど見られません。再分布現象が見られるのは201Tlです。",
+      "say": "4番のテトロホスミンは、一度心筋に集まった後に分布が変わりにくい薬です。",
       "transform_codes": [
         "label"
       ],
@@ -186,7 +186,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "したがって5が正しい選択肢です。",
+      "say": "薬が心臓のどこに、どのような理由で集まるかを見て検査の目的を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -195,39 +195,39 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "99mTc－MIBI の集積機序は能動輸送である。",
-      "error_span": "99mTc－MIBI の集積機序は能動輸送である",
+      "judgement_span": "能動輸送",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "123I－BMIPP は心筋内でほとんどβ 酸化される。",
-      "error_span": "123I－BMIPP は心筋内でほとんどβ 酸化される",
+      "judgement_span": "ほとんどβ 酸化",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ジピリダモールは心筋酸素消費量を増加させる。",
-      "error_span": "ジピリダモールは心筋酸素消費量を増加させる",
+      "judgement_span": "心筋酸素消費量を増加",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "99mTc－テトロホスミンは再分布現象が認められる。",
-      "error_span": "99mTc－テトロホスミンは再分布現象が認められる",
+      "judgement_span": "再分布現象が認められる",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "99mTc－ピロリン酸は心アミロイドーシス診断に用いられる。",
+      "judgement_span": "心アミロイドーシス診断",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -278,6 +278,29 @@
       "literal": "K",
       "meaning": "ラベルまたは略号",
       "reading": "ケー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "心臓核医学で薬の集まりから読むこと",
+      "rows": [
+        [
+          "ピロリン酸",
+          "一部の心アミロイドーシスで心筋に集まる"
+        ],
+        [
+          "BMIPP",
+          "心筋の脂肪酸利用の評価"
+        ],
+        [
+          "テトロホスミン",
+          "取り込まれた後は分布が変わりにくい"
+        ]
+      ],
+      "progressive": true,
+      "caption": "薬で分かる働きが違う"
     }
   ]
 }

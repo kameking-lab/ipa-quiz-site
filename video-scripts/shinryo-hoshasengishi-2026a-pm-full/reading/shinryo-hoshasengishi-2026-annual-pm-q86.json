@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。心陰影に重なる肺血管の描出が不良になる。",
+      "say": "答えは5番です。あおむけで撮ると、心臓の影と重なる肺の血管が見えにくくなります。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "仰臥位ポータブル撮影は通常エーピー方向で行われ、立位ピーエー撮影に比べ心陰影の拡大や肩甲骨の重なり、吸気不足などの影響を受けやすい。心陰影と重なる肺血管は十分な濃度・透過が得にくく、描出が不良になりやすい。",
+      "say": "5番のポータブル撮影では、通常、胸の前からX線を当てます。心臓の影が大きくなりやすく、息も十分に吸いにくいので、その影に重なる肺の血管を見分けにくくなります。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、仰臥位では胃内の空気が前方に移り、立位でみられる明瞭な胃泡を描出しにくい。",
+      "say": "1番の胃の空気は体勢で移動し、立った写真のように明瞭に出にくくなります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -151,7 +151,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、通常はエーピー方向で心臓と受像器の距離が増えるなどのため、立位ピーエーに比べ心陰影は拡大して見えやすい。",
+      "say": "2番の心臓の影は、心臓が受像器から離れるため、大きくなりやすいです。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ポータブル仰臥位では体位や投影角、鎖骨との重なりなどの影響があり、立位に比べ肺尖部が広く良好に描出されるという特徴ではない。",
+      "say": "3番の肺の上端には鎖骨などが重なり、広く写るとは限りません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -169,7 +169,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、仰臥位エーピーでは立位ピーエーのように肩甲骨を肺野外へ十分移しにくく、肺野への重なりが増えやすい。",
+      "say": "4番の肩甲骨は、立って撮るときほど外側へ動かしにくく、肺に重なりやすくなります。",
       "transform_codes": [
         "label"
       ],
@@ -179,7 +179,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "胃内の空気や肺血流の分布も体位によって変化する。",
+      "say": "あおむけの写真では、心臓の大きさや骨の重なり方が立位と変わることを踏まえて読みます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -188,39 +188,39 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "胃泡が明瞭になる。",
-      "error_span": "胃泡が明瞭になる",
-      "reason_mode": "brief",
+      "judgement_span": "胃泡が明瞭",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "心陰影が縮小する。",
-      "error_span": "心陰影が縮小する",
+      "judgement_span": "心陰影が縮小",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "肺尖部が広く描出される。",
-      "error_span": "肺尖部が広く描出される",
+      "judgement_span": "肺尖部が広く",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "肺野への肩甲骨の重なりが減少する。",
-      "error_span": "肺野への肩甲骨の重なりが減少する",
-      "reason_mode": "brief",
+      "judgement_span": "肩甲骨の重なりが減少",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "心陰影に重なる肺血管の描出が不良になる。",
+      "judgement_span": "心陰影に重なる肺血管の描出が不良",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -241,6 +241,29 @@
       "literal": "PA",
       "meaning": "ラベルまたは略号",
       "reading": "ピーエー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "あおむけの胸部写真で変わる点",
+      "rows": [
+        [
+          "心臓の影",
+          "大きく見えやすい"
+        ],
+        [
+          "肩甲骨",
+          "肺の範囲に重なりやすい"
+        ],
+        [
+          "心臓に重なる肺血管",
+          "見分けにくい"
+        ]
+      ],
+      "progressive": true,
+      "caption": "立位の胸部写真と比べる"
     }
   ]
 }

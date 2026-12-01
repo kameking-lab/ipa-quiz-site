@@ -124,7 +124,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。18。",
+      "say": "答えは3番の18マイクロシーベルト毎時です。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "放射性医薬品を投与した患者の退出を判断する基準の一つに、患者の体表面から1メートルの点で測った1センチメートル線量当量率があります。厚生労働省の退出通知では、所定の実施条件に従うルテチウム177、オキソドトレオチド治療後の基準は18マイクロシーベルト毎時以下とされています。本問で該当する値は3の18です。",
+      "say": "3番の18は、ルテチウム177の薬で治療を受けた人が退出できるかを判断するための値です。体の表面から1メートルで、1センチメートル線量当量率を測ります。1番の1や2番の5はこの数値より小さく、4番の30や5番の500はこの治療の基準より大きい値です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -145,7 +145,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "本問で該当する値は3の18です。",
+      "say": "治療に使った薬、体から測る距離、1時間あたりの線量の3つをそろえて覚えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -156,7 +156,7 @@
       "verdict": "incorrect",
       "judgement_span": "1",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -164,7 +164,7 @@
       "verdict": "incorrect",
       "judgement_span": "5",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -180,7 +180,7 @@
       "verdict": "incorrect",
       "judgement_span": "30",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -188,7 +188,7 @@
       "verdict": "incorrect",
       "judgement_span": "500",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     }
   ],
@@ -228,6 +228,29 @@
     {
       "claim": "解説の判断に用いる法令・制度等の参照資料",
       "source": "https://www.mhlw.go.jp/content/10800000/001063188.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "ルテチウム177治療後の退出基準",
+      "rows": [
+        [
+          "測定位置",
+          "体表から1 m"
+        ],
+        [
+          "測る量",
+          "1 cm線量当量率"
+        ],
+        [
+          "基準値",
+          "18 μSv/h以下"
+        ]
+      ],
+      "progressive": true,
+      "caption": "設問の薬剤の基準"
     }
   ]
 }

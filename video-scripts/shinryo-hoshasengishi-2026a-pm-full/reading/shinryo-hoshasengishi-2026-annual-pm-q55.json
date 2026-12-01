@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。ミソニダゾール。",
+      "say": "答えは5番のミソニダゾールです。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "ミソニダゾールは低酸素細胞に対する放射線増感作用をもつニトロイミダゾール系の物質である。酸素が少ない細胞における放射線損傷の固定を促す。",
+      "say": "5番のミソニダゾールは、酸素が少なく放射線の影響を受けにくい細胞を、放射線に反応しやすくする物質です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -141,7 +141,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、システインはエスエイチ基をもつアミノ酸で、ラジカルの捕捉などによる放射線防護作用が知られている。",
+      "say": "1番のシステインは、反応しやすい物質を捕まえて傷を減らす働きがあります。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、アミホスチンは活性チオール体に変換され、正常組織の保護に用いられる放射線防護薬である。",
+      "say": "2番のアミホスチンは、正常な組織を放射線から守るために使われます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -159,7 +159,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、グルタチオンは細胞内の抗酸化系に関わるチオール化合物であり、放射線による酸化的損傷の軽減に働く。",
+      "say": "3番のグルタチオンは、細胞内で酸化による傷を抑えます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -167,7 +167,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、システアミンはエスエイチ基をもつ放射線防護物質であり、増感剤とは区別する。",
+      "say": "4番のシステアミンも放射線の作用から守る側です。",
       "transform_codes": [
         "label"
       ],
@@ -177,7 +177,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ほかの選択肢はチオール系などの放射線防護作用をもつ物質であり、生体作用を強める物質として選ぶのはミソニダゾールである。",
+      "say": "放射線の作用を強めるものを増感剤といい、ここではミソニダゾールが当たります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -188,7 +188,7 @@
       "verdict": "incorrect",
       "judgement_span": "システイン",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -196,7 +196,7 @@
       "verdict": "incorrect",
       "judgement_span": "アミホスチン",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -212,7 +212,7 @@
       "verdict": "incorrect",
       "judgement_span": "システアミン",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
@@ -229,6 +229,25 @@
       "literal": "SH",
       "meaning": "ラベルまたは略号",
       "reading": "エスエイチ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "放射線の作用を強めるか弱めるか",
+      "rows": [
+        [
+          "増感",
+          "ミソニダゾール"
+        ],
+        [
+          "防護",
+          "アミホスチンやグルタチオンなど"
+        ]
+      ],
+      "progressive": true,
+      "caption": "物質が細胞に及ぼす働きを区別"
     }
   ]
 }

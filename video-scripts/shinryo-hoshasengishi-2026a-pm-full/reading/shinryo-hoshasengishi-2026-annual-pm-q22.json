@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。早期胃癌 ―― 重粒子線治療。",
+      "say": "答えは2番です。早期胃がんの一般的な治療は、内視鏡による切除や手術です。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "早期胃癌の標準治療は、内視鏡的切除、イーエムアールやイーエスディー、か外科手術です。重粒子線治療は早期胃癌の標準的な治療法ではありません。胃のような消化管は放射線への耐容性が低く、照射によって潰瘍や穿孔が起こるおそれがあります。また、胃は呼吸や内容物の量によって形や位置が変わるため、粒子線の鋭い線量分布を活かしにくいという問題もあります。そのため、消化管に接する病変や消化管そのものの病変は、粒子線治療の対象になりにくいとされています。",
+      "say": "2番の重粒子線治療は、粒子を当ててがんを傷つける方法です。早期胃がんでは通常、深さなどに応じて胃カメラで取る方法や手術を選びます。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、正しい組合せ。前立腺癌では、直腸や膀胱への線量を抑えながら高い線量を投与するために、強度変調回転放射線治療、ブイエムエーティー、が広く使われています。",
+      "say": "1番の前立腺がんでは、装置を回しながら照射の強さを調節して周りの臓器を守ります。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、正しい組合せ。手術が難しい早期、1期、の末梢型肺癌などに対しては、体幹部定位放射線治療、エスビーアールティー、が標準的な選択肢の一つです。",
+      "say": "3番の早期肺がんでは、手術が難しい場合などに、狭い範囲へ正確に放射線を集めます。",
       "transform_codes": [
         "label"
       ],
@@ -163,7 +163,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、正しい組合せ。局所進行した頭頸部癌などでは、シスプラチンなどの化学療法と放射線を同時に行う化学放射線療法が標準治療です。",
+      "say": "4番の頭頸部がんでは薬による治療と放射線を組み合わせることがあります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -171,7 +171,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、正しい組合せ。分化型甲状腺癌の術後に肺転移がある場合は、131Iを使った核医学治療、内用療法、の対象になります。",
+      "say": "5番の分化型甲状腺がんの肺転移には、放射性ヨウ素が取り込まれる場合に核医学治療を使います。",
       "transform_codes": [
         "format"
       ],
@@ -181,7 +181,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ほかの4つの組合せはどれも臨床で使われているため、誤っている組合せは2です。",
+      "say": "がんの種類や広がりに合わせ、内視鏡、手術、外からの照射、体内に入れる薬を選びます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -190,7 +190,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "前立腺癌 ―― 強度変調回転放射線治療",
+      "judgement_span": "強度変調回転放射線治療",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -198,15 +198,15 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "早期胃癌 ―― 重粒子線治療",
-      "error_span": "早期胃癌 ―― 重粒子線治療",
+      "judgement_span": "重粒子線治療",
+      "error_span": "重粒子線治療",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "早期肺癌 ―― 体幹部定位放射線治療",
+      "judgement_span": "体幹部定位放射線治療",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -214,7 +214,7 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "頭頸部癌 ―― 化学放射線療法",
+      "judgement_span": "化学放射線療法",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
@@ -222,7 +222,7 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "甲状腺癌術後肺転移 ―― 131I による核医学治療",
+      "judgement_span": "131I による核医学治療",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
@@ -253,6 +253,29 @@
       "literal": "SBRT",
       "meaning": "ラベルまたは略号",
       "reading": "エスビーアールティー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "治療法とがんの組み合わせ",
+      "rows": [
+        [
+          "早期胃がん",
+          "内視鏡での切除や手術"
+        ],
+        [
+          "早期肺がん",
+          "手術が難しい場合に体幹部定位照射"
+        ],
+        [
+          "甲状腺がんの一部の肺転移",
+          "ヨウ素131の核医学治療"
+        ]
+      ],
+      "progressive": true,
+      "caption": "早期胃がんの一般的な治療を確認"
     }
   ]
 }

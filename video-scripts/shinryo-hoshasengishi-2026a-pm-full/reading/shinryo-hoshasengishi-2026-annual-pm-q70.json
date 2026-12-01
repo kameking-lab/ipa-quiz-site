@@ -129,7 +129,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。気体シンチレータには希ガスが利用される。5番。NaI、ティーエル、シンチレータのエネルギー分解能は高純度ジーイー 半導体検出器より低い。",
+      "say": "答えは1番の気体で希ガスを使うことと、5番のヨウ化ナトリウムの結晶はゲルマニウムよりエネルギーの差を分けにくいことです。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "気体シンチレータにはエックスイーなどの希ガスが用いられる。NaI、ティーエル、などの無機シンチレータはガンマ線測定に広く用いられるが、エネルギー分解能は高純度ジーイー半導体検出器より劣る。有機シンチレータは一般に発光の減衰が速く、液体シンチレータは低エネルギーベータ線などの測定に適する。",
+      "say": "1番の気体の検出器は、放射線が当たると光を出すキセノンなどを使います。5番ではシンチレータが光を出す際に生じるばらつきなどにより、ゲルマニウムの半導体より、エネルギーの近い放射線を見分けにくくなります。",
       "transform_codes": [
         "formula",
         "label"
@@ -150,7 +150,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、液体シンチレータは試料を混合してベータ線などを高効率に測定する方法に適する。ガンマ線の測定に適した代表的なシンチレータはNaI、ティーエル、などである。",
+      "say": "2番の液体では、試料と混ぜられるためベータ線を測るのに適します。",
       "transform_codes": [
         "formula",
         "label"
@@ -161,7 +161,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、アントラセンは有機シンチレータで、低原子番号のためガンマ線の全吸収ピークを用いる精密なエネルギースペクトル測定には適さない。",
+      "say": "3番のアントラセンもこの有機材料の仲間で、ガンマ線をエネルギーごとに精密に調べる目的には向きません。",
       "transform_codes": [
         "formula"
       ],
@@ -171,7 +171,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、代表的な無機シンチレータであるNaI、ティーエル、の蛍光減衰は有機シンチレータより遅い。無機の方が短いと一般化する記述は誤りである。",
+      "say": "4番は無機材料の光が速く消えるとしています。代表的な無機結晶では有機材料より長く光が残ります。",
       "transform_codes": [
         "label"
       ],
@@ -181,7 +181,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "正しいのは1と5である。",
+      "say": "放射線で光る材料でも、放射線の種類やエネルギーの見分けやすさによって使い分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -190,7 +190,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "気体シンチレータには希ガスが利用される。",
+      "judgement_span": "希ガスが利用",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -198,31 +198,31 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "液体シンチレータはγ 線の測定に適している。",
-      "error_span": "液体シンチレータはγ 線の測定に適している",
+      "judgement_span": "γ 線の測定に適している",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "アントラセンはγ 線のエネルギースペクトル測定に適している。",
-      "error_span": "アントラセンはγ 線のエネルギースペクトル測定に適している",
+      "judgement_span": "γ 線のエネルギースペクトル",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "無機シンチレータの蛍光減衰時間は有機シンチレータより短い。",
-      "error_span": "無機シンチレータの蛍光減衰時間は有機シンチレータより短い",
+      "judgement_span": "蛍光減衰時間は有機シンチレータより短い",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "NaI（Tl）シンチレータのエネルギー分解能は高純度Ge 半導体検出器より低い。",
+      "judgement_span": "エネルギー分解能は高純度Ge 半導体検出器より低い",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -253,6 +253,29 @@
       "literal": "Xe",
       "meaning": "ラベルまたは略号",
       "reading": "エックスイー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "放射線に応じた検出器の特徴",
+      "rows": [
+        [
+          "気体のシンチレータ",
+          "キセノンなどの希ガス"
+        ],
+        [
+          "液体のシンチレータ",
+          "試料と混ぜてベータ線などを測る"
+        ],
+        [
+          "高純度ゲルマニウム",
+          "近いエネルギーを分けやすい"
+        ]
+      ],
+      "progressive": true,
+      "caption": "材料と読み取れるものを対応"
     }
   ]
 }

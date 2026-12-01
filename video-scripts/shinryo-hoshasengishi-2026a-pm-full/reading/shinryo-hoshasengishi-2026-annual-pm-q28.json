@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。エネルギーが低いほどビルドアップ領域の線量勾配が急峻になる。",
+      "say": "答えは4番です。電子線のエネルギーが低いほど、浅い所で線量が急に増えます。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "電子線では、エネルギーが低いほど表面線量、相対値、が低くなり、最大線量深も浅くなります。表面から最大線量深までの短い距離で線量が大きく立ち上がるため、ビルドアップ領域の線量勾配は急峻になります。逆に高エネルギーでは表面線量が高く、ビルドアップは緩やかです。したがって、正しいのは4です。",
+      "say": "4番のビルドアップは、表面から線量が最も多い深さまでの増え方です。エネルギーが低い電子線では短い距離で最大になるため、急な傾きになります。",
       "transform_codes": [
         "format"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、誤り、公式正答は4、です。側方散乱平衡が成り立つ十分な大きさの照射野では、電子線の最大線量深は照射野サイズにほとんど依存しません。一方、小照射野では縮小によって最大線量深が浅くなる場合があります。したがって、照射野を大きくすれば常に最大線量深が深くなるという一般則にはできません。",
+      "say": "1番は照射野を大きくすれば深くなるとしていますが、十分広ければ、最大線量の深さは大きさだけでほぼ変わりません。",
       "transform_codes": [
         "format"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、誤りです。放射損失、制動放射、の割合は電子のエネルギーにほぼ比例して増えます。エネルギーが低いほど衝突損失の割合が大きくなります。記述は逆です。",
+      "say": "2番の放射損失は、電子のエネルギーが高いほど増える傾向です。",
       "transform_codes": [
         "format"
       ],
@@ -163,7 +163,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、誤りです。電子線では、線量分布の調整にボーラスや鉛などの遮へい・カットアウトを使うのが一般的です。エックス線のようにウェッジフィルタで線量分布を変化させる方法は用いません。",
+      "say": "3番のくさび形フィルタは主に光子線で、電子線では表面に置く材料などを使います。",
       "transform_codes": [
         "label"
       ],
@@ -173,7 +173,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、誤りです。加速管から出た電子はほぼ単一エネルギーです。しかし、散乱箔・モニタ電離箱・空気などを通過する際にエネルギーを失って広がるため、照射口から出るスペクトルは幅をもった連続的な分布になり、線スペクトルではありません。",
+      "say": "5番は線のように1つのエネルギーとしています。途中でエネルギーが変わり、照射口では幅があります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -181,7 +181,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "したがって、正しいのは4です。",
+      "say": "エネルギーが低い電子線は浅い所で最大になり、そこまでの短い間に線量が大きく変わります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -190,31 +190,31 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "照射野が大きくなると最大線量深は深くなる。",
-      "error_span": "照射野が大きくなると最大線量深は深くなる",
+      "judgement_span": "照射野が大きくなると最大線量深は深く",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "エネルギーが低いほど放射損失の割合は増加する。",
-      "error_span": "エネルギーが低いほど放射損失の割合は増加する",
+      "judgement_span": "放射損失の割合は増加",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "線量分布を変化させる場合はウェッジフィルタを用いる。",
-      "error_span": "線量分布を変化させる場合はウェッジフィルタを用いる",
+      "judgement_span": "ウェッジフィルタ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "エネルギーが低いほどビルドアップ領域の線量勾配が急峻になる。",
+      "judgement_span": "線量勾配が急峻",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -222,8 +222,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ガントリ照射口から射出されたスペクトルは線スペクトルである。",
-      "error_span": "ガントリ照射口から射出されたスペクトルは線スペクトルである",
+      "judgement_span": "線スペクトル",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
@@ -239,6 +239,25 @@
     {
       "claim": "解説の判断に用いる法令・制度等の参照資料",
       "source": "https://www-pub.iaea.org/MTCD/Publications/PDF/Pub1196_web.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "steps",
+      "title": "電子線が表面から進んだときの線量",
+      "rows": [
+        [
+          "表面近く",
+          "厚さが増すにつれて線量が増える"
+        ],
+        [
+          "浅い深さで最大",
+          "表面から線量が急に上がる"
+        ]
+      ],
+      "progressive": true,
+      "caption": "エネルギーが低い場合"
     }
   ]
 }

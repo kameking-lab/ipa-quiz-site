@@ -124,7 +124,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エフティーピー ―――― ファイルの転送を行うためのプロトコル。",
+      "say": "答えは2番です。FTPはネットワークでファイルを転送するための通信の決まりです。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エフティーピー、File Transfer Protocolは、ネットワーク上のコンピュータ同士でファイルを送受信するためのプロトコルなので、組合せは正しいです。",
+      "say": "2番のFTPを使うと、離れたコンピュータへファイルを送り、受け取れます。プロトコルは、通信する双方が守る手順です。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ディーエヌエス、Domain Name Systemは、ドメイン名とアイピーアドレスを対応付けて検索、名前解決、する仕組みです。大量データを蓄積する仕組みではありません。",
+      "say": "1番のDNSは、サイトなどの名前から通信先の住所であるIPアドレスを調べます。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、エイチティーティーピーはWebページなどを転送するためのプロトコルです。内蔵時計を標準時刻に合わせるのはエヌティーピー、Network Time Protocol、です。",
+      "say": "3番のHTTPはウェブの情報をやり取りします。時計を合わせるのはNTPです。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、エスエムティーピーは電子メールを送信、サーバー間で転送、するためのプロトコルです。サーバーからメールを受信するのはピーオーピーさんやアイエムエーピーです。",
+      "say": "4番のSMTPはメールを送り出すときに使います。メールを読み出すのにはIMAPなどを使います。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、ティーシーピー割るアイピーはインターネットなどで使われる通信プロトコル群の総称です。ドメイン名からアイピーアドレスを検索するのはディーエヌエスです。",
+      "say": "5番のTCPとIPはインターネットの基本となる通信の決まりです。名前の照合はDNSの役割です。",
       "transform_codes": [
         "format",
         "label"
@@ -185,7 +185,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ほかの選択肢は、説明が別の用語のものと入れ替わっています、ドメイン名の解決はディーエヌエス、時刻同期はエヌティーピー、メール受信はピーオーピー、アイエムエーピー。",
+      "say": "通信で何をするかを区別すると、ファイル転送を表すFTPを選べます。",
       "transform_codes": [
         "format",
         "label"
@@ -197,15 +197,15 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "DNS ―――― 大量のデータを蓄積するための仕組み",
-      "error_span": "DNS ―――― 大量のデータを蓄積するための仕組み",
+      "judgement_span": "大量のデータを蓄積",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "FTP ―――― ファイルの転送を行うためのプロトコル",
+      "judgement_span": "ファイルの転送",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -213,24 +213,24 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "HTTP ―――― コンピュータの内蔵時計を標準時刻と同期するためのプロトコル",
-      "error_span": "HTTP ―――― コンピュータの内蔵時計を標準時刻と同期するためのプロトコル",
+      "judgement_span": "標準時刻と同期",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "SMTP ―――― 電子メールをサーバーから受信するためのプロトコル",
-      "error_span": "SMTP ―――― 電子メールをサーバーから受信するためのプロトコル",
+      "judgement_span": "電子メールをサーバーから受信",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "TCP/IP ―――― ドメイン名からIP アドレスを検索する仕組み",
-      "error_span": "TCP/IP ―――― ドメイン名からIP アドレスを検索する仕組み",
+      "judgement_span": "ドメイン名からIP アドレス",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
@@ -290,6 +290,33 @@
       "literal": "POP",
       "meaning": "ラベルまたは略号",
       "reading": "ピーオーピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "ネットワークの用語と仕事",
+      "rows": [
+        [
+          "FTP",
+          "ファイルを転送"
+        ],
+        [
+          "DNS",
+          "名前からIPアドレスを調べる"
+        ],
+        [
+          "HTTP",
+          "ウェブの情報をやり取り"
+        ],
+        [
+          "SMTP",
+          "メールを送る"
+        ]
+      ],
+      "progressive": true,
+      "caption": "通信の目的を対応させる"
     }
   ]
 }

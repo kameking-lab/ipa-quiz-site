@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ソーベルフィルタ。",
+      "say": "答えは2番のソーベルフィルタです。明るさが急に変わる縁を見つけます。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エッジは画素値が急に変わる部分です。この変化を強調するには、画素値の差分、微分、を求める処理が必要です。ソーベルフィルタは1次微分型の空間フィルタで、縦方向・横方向の濃度勾配を求め、対象物の輪郭を検出します。",
+      "say": "2番は隣り合う画素の明るさを引き比べます。物体と背景の境目では差が大きいので、縁が強く出ます。",
       "transform_codes": [
         "format"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、移動平均フィルタは、周りの画素値の平均を使う平滑化フィルタです。雑音は減りますが、エッジはぼけるため、エッジ検出には使いません。",
+      "say": "1番の移動平均は近くの値を平均し、雑音と一緒に境目もぼかします。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -151,7 +151,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ガウシアンフィルタは、ガウス分布の重みで周りの画素を平均する平滑化フィルタです。エッジ検出ではなく、雑音の低減に用います。",
+      "say": "3番のガウシアンも近い画素を重くした平均で、画像をなめらかにします。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -159,7 +159,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、メディアンフィルタは、周りの画素値の中央値を出力する非線形フィルタです。ごま塩状の雑音を除くのに使い、エッジを保ちやすい性質はありますが、エッジを検出するフィルタではありません。",
+      "say": "4番のメディアンは周りの値の真ん中を使い、点のような雑音を除きます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -167,7 +167,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、核医学画像処理では、バターワースフィルタを通常は低域通過の平滑化フィルタとして用い、雑音を抑えます。対象物のエッジを直接検出する代表的な空間微分フィルタはソーベルフィルタです。",
+      "say": "5番のバターワースは核医学画像では細かな雑音を抑える用途が一般的です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -175,7 +175,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ほかの選択肢は平滑化、低域通過、や雑音除去を目的とするフィルタで、エッジ検出用ではありません。",
+      "say": "縁を見つけるときは差を大きく出す処理を使い、雑音を抑えるときは平均などを使います。",
       "transform_codes": [
         "format"
       ],
@@ -187,7 +187,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "移動平均フィルタ",
-      "error_span": "移動平均フィルタ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -203,7 +203,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ガウシアンフィルタ",
-      "error_span": "ガウシアンフィルタ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
@@ -211,7 +211,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "メディアンフィルタ",
-      "error_span": "メディアンフィルタ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
@@ -219,9 +219,32 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "バターワースフィルタ",
-      "error_span": "バターワースフィルタ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "縁の検出と雑音の抑制",
+      "rows": [
+        [
+          "ソーベル",
+          "画素の差を大きく出す"
+        ],
+        [
+          "移動平均、ガウシアン",
+          "周りを平均してなめらかにする"
+        ],
+        [
+          "メディアン",
+          "周りの真ん中の値で点の雑音を除く"
+        ]
+      ],
+      "progressive": true,
+      "caption": "近くの画素をどう使うか"
     }
   ]
 }

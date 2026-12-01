@@ -144,7 +144,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。第3頸椎と第4頸椎の間。",
+      "say": "答えは3番です。首の骨の第3と第4の間です。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ティーに強調矢状断像では、脳脊髄液が高信号、脊髄が中間信号として描出されます。椎体は軸椎、シーに、の歯突起から順に数えます。すると、シーよん分の3の椎間板が後方に突出しており、その部位で脊髄前面のくも膜下腔が消え、脊髄が前方から強く圧迫されて変形しています。ほかの椎間レベルでは、脊髄の変形はこれより軽度です。正解は3、シー 4分の3、です。",
+      "say": "3番は首の第3と第4の骨の間の椎間板です。横からの図で、まず上の方にある第2の骨の突起を見つけ、下へ数えます。この段では椎間板が後ろへ出て、脊髄の前を囲む白い液のすき間が消え、脊髄が強くへこんでいます。1番と2番はそれより上、4番と5番は下です。脊髄の変形が最も強いのは3番の段です。",
       "transform_codes": [
         "formula",
         "label"
@@ -165,7 +165,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "正解は3、シー 4分の3、です。",
+      "say": "首の骨を上から正しく数え、白い液のすき間が消えて脊髄が最も押される段を選びます。",
       "transform_codes": [
         "formula",
         "label"
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "C 1/2",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "C 2/3",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -203,7 +203,7 @@
       "verdict": "incorrect",
       "judgement_span": "C 4/5",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -211,7 +211,7 @@
       "verdict": "incorrect",
       "judgement_span": "C 5/6",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     }
   ],
@@ -261,6 +261,29 @@
       "source_images": [
         "/questions/shinryo-hoshasengishi/2026-annual-pm-q9.png"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "steps",
+      "title": "脊髄が強く押される段を探す",
+      "rows": [
+        [
+          "数え始め",
+          "第2頸椎の突起を見つける"
+        ],
+        [
+          "周りの白い液",
+          "第3と第4の間で前のすき間が消える"
+        ],
+        [
+          "脊髄の形",
+          "その段で最もへこんでいる"
+        ]
+      ],
+      "progressive": true,
+      "caption": "椎体を数えてから形の変化を見る"
     }
   ]
 }

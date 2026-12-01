@@ -127,7 +127,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。空間分解能の向上。5番。コントラストの向上。",
+      "say": "答えは3番の空間分解能の向上と、5番のコントラストの向上です。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "乳房を圧迫して厚さを減らすと散乱エックス線が減り、位置情報を保たない散乱成分の重なりが小さくなる。これにより画像全体として細部を分離しやすくなり、コントラストも向上する。本問の公式正答は3と5である。ここでいう空間分解能の改善は検出器の画素ピッチ自体が変わる意味ではない。",
+      "say": "3番の空間分解能は近くの物を別々に見分ける力です。散乱したX線は本来と違う位置に届くため、減らすと細かい構造が見えやすくなります。5番のコントラストは明るさの差です。ばらばらに届く線が減るとその差がはっきりします。",
       "transform_codes": [
         "label"
       ],
@@ -147,7 +147,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、動きのボケの防止は主に圧迫によって乳房を固定する作用であり、散乱エックス線の減少による直接の効果ではない。",
+      "say": "1番の動きのぼけは、圧迫で体が固定されて減ります。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、誤りとして扱う。量子雑音などの雑音特性は受像量や検出系にも依存する。本問は散乱線の減少による効果として3と5を選び、雑音特性の向上とは区別する。",
+      "say": "2番の雑音の程度は検出器に入る量などでも決まり、ここで問う効果には選びません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -165,7 +165,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、幾何学的ボケの減少は乳房厚や被写体・受像器間距離の減少による効果であり、散乱線の減少そのものとは機序が異なる。",
+      "say": "4番の幾何学的なぼけは、撮る組織が板に近づくことで減ります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -173,7 +173,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "圧迫による固定や被写体と受像器の距離の減少は別の作用として区別する。",
+      "say": "乳房を圧迫した結果でも、動きを止めること、板へ近づけること、散乱を減らすことの効果を分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -183,7 +183,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "動きのボケ防止",
-      "error_span": "動きのボケ防止",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -191,7 +191,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "雑音特性の向上",
-      "error_span": "雑音特性の向上",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
@@ -207,7 +207,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "幾何学的ボケの減少",
-      "error_span": "幾何学的ボケの減少",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
@@ -225,6 +225,29 @@
       "literal": "X",
       "meaning": "ラベルまたは略号",
       "reading": "エックス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "圧迫で起こる変化と画質への効果",
+      "rows": [
+        [
+          "散乱線が減る",
+          "細かな物を分けやすく、濃淡も明確"
+        ],
+        [
+          "乳房が固定される",
+          "動きのぼけが減る"
+        ],
+        [
+          "組織が受像器に近づく",
+          "幾何学的なぼけが減る"
+        ]
+      ],
+      "progressive": true,
+      "caption": "散乱の効果と固定や位置の効果を区別"
     }
   ]
 }

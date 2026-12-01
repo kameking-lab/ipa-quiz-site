@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。テトロード管で制御する。",
+      "say": "答えは1番です。インバータ式では半導体で電気を高速に切り替えます。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "インバータ式エックス線装置は半導体のスイッチング素子で高周波電力を制御し、変圧・整流して管電圧を得る。テトロード管による制御ではない。",
+      "say": "1番のテトロード管は昔の高電圧制御で使われた真空管です。インバータ式は半導体のスイッチで電圧を調節します。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、高周波スイッチングと帰還制御により、自己整流方式に比べて管電圧を高い精度で制御できる。",
+      "say": "2番では高速の切替えにより、自己整流方式より電圧を正確に制御できます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -151,7 +151,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、電子的なスイッチングによって短時間照射も制御でき、自己整流方式より照射時間の精度を高められる。",
+      "say": "3番の照射時間も、電子的に素早く切れるため、精度が上がります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -159,7 +159,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、高周波で制御するインバータ方式は、三相12ピーク形に比べ管電圧の立上りを速くできる。",
+      "say": "4番の電圧が上がる時間は、三相12ピーク形より短くできます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -167,7 +167,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、高周波化により変圧器などを小型化できるため、三相12ピーク形より高電圧装置を小さくできる。",
+      "say": "5番は高い周波数を使うと変圧器などを小さくできるため適切です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -175,7 +175,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "高周波化は高電圧変圧器の小型化につながり、管電圧や照射時間を精度よく制御できる。",
+      "say": "半導体による高速の切替えは、電圧や時間の細かな制御と装置の小型化に役立ちます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -184,23 +184,23 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "テトロード管で制御する。",
-      "error_span": "テトロード管で制御する",
+      "judgement_span": "テトロード管",
+      "error_span": "テトロード管",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "管電圧は自己整流方式より高い精度で制御できる。",
+      "judgement_span": "管電圧は自己整流方式より高い精度",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "照射時間は自己整流方式より高い精度で制御できる。",
+      "judgement_span": "照射時間は自己整流方式より高い精度",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -208,17 +208,17 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "管電圧の立ち上がり時間は三相12 ピーク形X 線装置より短い。",
+      "judgement_span": "立ち上がり時間",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "三相12 ピーク形X 線装置よりX 線高電圧装置を小型化できる。",
+      "judgement_span": "X 線高電圧装置を小型化",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -227,6 +227,25 @@
       "literal": "X",
       "meaning": "ラベルまたは略号",
       "reading": "エックス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "steps",
+      "title": "インバータ式で高い電圧を作る",
+      "rows": [
+        [
+          "高速の切替え",
+          "管電圧と照射時間を調節しやすい"
+        ],
+        [
+          "高い周波数を使う",
+          "変圧器などを小さくできる"
+        ]
+      ],
+      "progressive": true,
+      "caption": "半導体で高速に切り替える"
     }
   ]
 }

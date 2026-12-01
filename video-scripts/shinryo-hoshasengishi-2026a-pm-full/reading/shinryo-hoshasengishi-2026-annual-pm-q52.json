@@ -127,7 +127,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。脳動脈瘤。5番。骨盤骨折による出血。",
+      "say": "答えは3番の脳動脈瘤と、5番の骨盤骨折による出血です。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "経カテーテル動脈塞栓術では、カテーテルを通じて塞栓物質を標的血管へ送り、出血源や異常血管の血流を遮断する。脳動脈瘤にはコイルなどによる瘤内塞栓、骨盤骨折による動脈性出血には止血目的の塞栓術が行われる。公式正答は3と5である。",
+      "say": "3番の脳動脈瘤は血管の壁がふくらんだ部分です。中へ血が流れ込まないようにする治療があります。5番では骨盤の折れた所の動脈から血が出ており、細い管を通して出血する血管をふさぎます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、胸水は胸腔に液体が貯留した状態であり、通常は原因治療や排液が対象となる。胸水自体を動脈塞栓術で治療するわけではない。",
+      "say": "1番の胸水は胸に液がたまる状態で、液を抜くことなどを考えます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -153,7 +153,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、脳梗塞の急性期血管内治療は血栓回収などによる再開通を目的とする。血流を遮断する塞栓術とは目的が逆である。",
+      "say": "2番の脳梗塞では詰まった血管の流れを回復させるのが目的です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -161,7 +161,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、転移性脳腫瘍では放射線治療、手術、薬物療法などを選択する。腫瘍の術前塞栓が行われる特殊な状況と、本問の標準的な対象とは区別する。",
+      "say": "4番の転移性脳腫瘍では、通常は手術や放射線などを検討します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -169,7 +169,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "公式正答は3と5である。",
+      "say": "塞栓術は、動脈の異常なふくらみや出血源へ血が流れるのを止める治療です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -214,6 +214,25 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "動脈塞栓術の2つの対象",
+      "rows": [
+        [
+          "脳動脈瘤",
+          "ふくらんだ所へ血が入り込むのを防ぐ"
+        ],
+        [
+          "骨盤骨折による出血",
+          "出血している血管をふさぐ"
+        ]
+      ],
+      "progressive": true,
+      "caption": "狙った場所への血流を止める"
     }
   ]
 }

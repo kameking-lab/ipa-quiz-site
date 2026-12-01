@@ -124,7 +124,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。外側上部がブラインドエリアになりやすい。",
+      "say": "答えは4番です。乳房の頭から足の方向へ撮るCC撮影では、外側の上部が写りにくくなります。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "シーシー撮影は乳房を頭尾方向に撮影する方法であり、外側上部の乳腺は受像器へ取り込みにくくブラインドエリアとなりやすい。エムエルオー撮影はこの領域の補完に重要である。圧迫・管電圧・エーイーシーは乳房厚や装置、患者の状態に応じて適切に設定する。",
+      "say": "4番のブラインドエリアとは、画像に入りにくい範囲です。CC方向では、脇に近い外側上部を板の上へ十分に乗せにくい場合があります。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、50ニュートン程度を標準的な圧迫力とする記述は適切でない。十分な組織の伸展・固定と厚さの減少が得られるよう、患者の状態にも配慮して適切に圧迫する。",
+      "say": "1番の50ニュートンは、標準の圧迫力を表す値としては適切ではありません。組織を広げて固定するために圧迫します。",
       "transform_codes": [
         "number_unit"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、乳房が厚いほど透過力が必要となり、通常は管電圧を上げる方向で設定する。圧迫乳房厚に反比例するという関係ではない。",
+      "say": "2番の乳房が厚いときは、一般に透過しやすい条件に調整します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -162,7 +162,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、乳房撮影ではエーイーシーを利用して適切な受像量となるよう露出を制御する。シーシー撮影で使用しないという記述は誤りである。",
+      "say": "3番の自動露出制御は、検出器に適切な量が届くように使います。",
       "transform_codes": [
         "label"
       ],
@@ -172,7 +172,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、大胸筋の走行に支持台の角度を合わせるのはエムエルオー撮影の位置決めであり、頭尾方向のシーシー撮影の説明ではない。",
+      "say": "5番の大胸筋に板を合わせるのは、斜めから撮るMLO方向の位置決めです。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "支持台の角度を大胸筋に合わせるのはエムエルオー撮影の位置決めである。",
+      "say": "撮る向きによって板に乗せにくい場所が違います。CC方向では外側上部に注意します。",
       "transform_codes": [
         "label"
       ],
@@ -193,31 +193,31 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "圧迫圧は50 N 程度とする。",
-      "error_span": "圧迫圧は50 N 程度とする",
+      "judgement_span": "50 N 程度",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "管電圧は圧迫乳房厚に反比例する。",
-      "error_span": "管電圧は圧迫乳房厚に反比例する",
+      "judgement_span": "圧迫乳房厚に反比例",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "自動露出制御〈AEC〉は使用しない。",
-      "error_span": "自動露出制御〈AEC〉は使用しない",
+      "judgement_span": "自動露出制御〈AEC〉は使用しない",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "外側上部がブラインドエリアになりやすい。",
+      "judgement_span": "外側上部がブラインドエリア",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -225,8 +225,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "乳房支持台の角度を被検者の大胸筋と平行に合わせる。",
-      "error_span": "乳房支持台の角度を被検者の大胸筋と平行に合わせる",
+      "judgement_span": "大胸筋と平行",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
@@ -256,6 +256,25 @@
       "literal": "50N",
       "meaning": "数値・単位",
       "reading": "50ニュートン"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "乳房撮影で方向によって変わる点",
+      "rows": [
+        [
+          "CC方向",
+          "頭から足へ撮り、外側上部が入りにくい"
+        ],
+        [
+          "MLO方向",
+          "斜めに撮り、大胸筋に板の角度を合わせる"
+        ]
+      ],
+      "progressive": true,
+      "caption": "画像に入る場所と板の向き"
     }
   ]
 }

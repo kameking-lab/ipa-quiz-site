@@ -125,7 +125,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。100。",
+      "say": "答えは4番の100マイクロアンペアです。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "シーエフ形装着部は心臓へ直接適用できる装着部で、漏れ電流に厳しい制限がある。本問は一つの患者接続部の値ではなく、複数の患者接続部をもつ機器の、合計患者漏れ電流、の単一故障状態を問う。その許容値は100マイクロアンペアである。",
+      "say": "4番の100は、心臓にもつなげられるCF形の複数の接続部について、患者に漏れる電流を合計し、故障が1つ起きたときに当てはめる許容値です。1番の5、2番の10、3番の50はいずれもこの合計の基準より小さく、5番の500は大きくなります。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -146,7 +146,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "測定対象と正常状態・単一故障状態の区別が重要となる。",
+      "say": "規格表では、CF形か、接続部を合計するか、故障が1つある状態かを順に確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -157,7 +157,7 @@
       "verdict": "incorrect",
       "judgement_span": "5",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -165,7 +165,7 @@
       "verdict": "incorrect",
       "judgement_span": "10",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -173,7 +173,7 @@
       "verdict": "incorrect",
       "judgement_span": "50",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -189,7 +189,7 @@
       "verdict": "incorrect",
       "judgement_span": "500",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     }
   ],
@@ -213,6 +213,29 @@
       "literal": "100μA",
       "meaning": "数値・単位",
       "reading": "100マイクロアンペア"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "CF形の患者漏れ電流の許容値",
+      "rows": [
+        [
+          "対象",
+          "複数の患者接続部の合計"
+        ],
+        [
+          "状態",
+          "単一故障状態"
+        ],
+        [
+          "許容値",
+          "100 μA"
+        ]
+      ],
+      "progressive": true,
+      "caption": "数字を読む前に対象と状態を確認"
     }
   ]
 }

@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。無担体の放射性核種の比放射能はその核種によって決まる。",
+      "say": "答えは4番です。放射性の原子だけなら、質量あたりの放射能は核種ごとに決まります。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "無担体、キャリアフリー、の放射性核種は、その核種の原子だけからなります。そのため比放射能は、壊変定数ラムダ、アボガドロ数エヌの添字エー、質量数、原子量、エムから、ラムダエヌの添字エー割るエム、イコール、ln2、掛ける、エヌの添字エー割る括弧ティー½、掛ける、エム括弧閉じ、として核種ごとに一意に決まります。正解は4です。",
+      "say": "4番の無担体は、安定した同位体などで薄めていない状態です。1グラムに入る原子の数と、1つずつどれほどの速さで壊れるかが核種で決まるため、比放射能も決まります。",
       "transform_codes": [
         "format",
         "formula"
@@ -144,7 +144,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、溶媒抽出法は、互いに混ざらない2液相間の分配、分配係数・分配比、の違いを利用する分離法です。溶解度積を利用するのは沈殿法、共沈法、です。",
+      "say": "1番の溶媒抽出は、混ざらない2つの液への溶け込みやすさの違いを使います。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、担体には、目的核種の安定同位体である同位体担体だけでなく、化学的性質の似た別元素の非同位体担体もあります。",
+      "say": "2番の担体には同位体のほか、似た化学的性質の別の元素も使えます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -162,7 +162,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、極微量の放射性核種は器壁への吸着やラジオコロイドの形成を起こしやすくなります。担体を加えて化学量を増やすと、これらを抑えることができます。",
+      "say": "3番の微小な粒は担体を加えるとできにくくなる場合があります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -170,7 +170,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、スカベンジャは、不要な放射性不純物を共沈・吸着させて除去するために加えるものです。目的核種の沈殿を防ぐ目的で加えるのは保持担体、ホールドバックキャリア、です。",
+      "say": "5番のスカベンジャは、不要な物質を集めて除くために加えます。",
       "transform_codes": [
         "format"
       ],
@@ -180,7 +180,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "正解は4です。",
+      "say": "質量あたりの原子の数と、それぞれの壊れやすさから、無担体の比放射能が決まります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -189,31 +189,31 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "溶媒抽出法は溶解度積を利用した分離法である。",
-      "error_span": "溶媒抽出法は溶解度積を利用した分離法である",
+      "judgement_span": "溶解度積",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "担体は対象とする放射性核種の同位体に限られる。",
-      "error_span": "担体は対象とする放射性核種の同位体に限られる",
+      "judgement_span": "同位体に限られる",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "担体を加えてもラジオコロイドの生成は防げない。",
-      "error_span": "担体を加えてもラジオコロイドの生成は防げない",
+      "judgement_span": "ラジオコロイドの生成は防げない",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "無担体の放射性核種の比放射能はその核種によって決まる。",
+      "judgement_span": "比放射能はその核種によって決まる",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -221,8 +221,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "目的の放射性核種の沈殿を防ぐためにスカベンジャを加える。",
-      "error_span": "目的の放射性核種の沈殿を防ぐためにスカベンジャを加える",
+      "judgement_span": "目的の放射性核種の沈殿を防ぐ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
@@ -272,6 +272,25 @@
       "literal": ")",
       "meaning": "式または演算",
       "reading": "括弧閉じ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "無担体の比放射能を決めるもの",
+      "rows": [
+        [
+          "原子の重さ",
+          "同じ質量に入る原子の個数が決まる"
+        ],
+        [
+          "壊変の速さ",
+          "原子が単位時間に壊れる割合が決まる"
+        ]
+      ],
+      "progressive": true,
+      "caption": "質量あたりの放射能"
     }
   ]
 }

@@ -131,7 +131,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。99mTcO4、マイナス、―――― 唾液腺機能。3番。99mTc、マイナス、エイチエスエー、マイナス、ディー ―――― 消化管出血。",
+      "say": "答えは1番の唾液腺機能と、3番の消化管出血の組み合わせです。",
       "transform_codes": [
         "formula",
         "label"
@@ -142,7 +142,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "99mTcO4、マイナス、過テクネチウム酸、は唾液腺の導管上皮に取り込まれて分泌されるため、唾液腺シンチグラフィで唾液腺機能の評価に使います。99mTc、マイナス、エイチエスエー、マイナス、ディーは血管内に長く留まる血液プール製剤で、消化管出血部位の検出に使います。したがって1と3が正しい組合せです。",
+      "say": "1番の過テクネチウム酸は唾液腺に取り込まれ、唾液とともに出るので腺の働きを見られます。3番のHSA-Dは血液の中に残り、血が消化管に漏れるとその場所に信号が出ます。",
       "transform_codes": [
         "formula",
         "label"
@@ -153,7 +153,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、99mTc、マイナス、ジーエスエーは肝細胞表面のアシアロ糖蛋白受容体に結合し、肝受容体、肝予備能、を評価する製剤です。胆汁の流れを評価するのは99mTc、マイナス、ピーエムティーです。",
+      "say": "2番のGSAは肝細胞の表面の受容体の働きを見ます。",
       "transform_codes": [
         "formula",
         "label"
@@ -164,7 +164,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、99mTc、マイナス、ピーエムティーは肝細胞に取り込まれて胆汁中に排泄される肝胆道製剤で、胆汁の流れを評価します。肝受容体を評価するのは99mTc、マイナス、ジーエスエーです。",
+      "say": "4番のPMTは肝臓から胆汁へ出るため、胆汁の流れを調べます。",
       "transform_codes": [
         "formula",
         "label"
@@ -175,7 +175,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、99mTc、スズコロイドは肝臓・脾臓の網内系、Kupffer細胞、に貪食され、肝脾シンチグラフィやセンチネルリンパ節の検出に使います。異所性胃粘膜、Meckel憩室、の検出に使うのは99mTcO4、マイナス、です。",
+      "say": "5番のスズコロイドは主に肝臓やひ臓などに取り込まれます。異所性胃粘膜では過テクネチウム酸を使います。",
       "transform_codes": [
         "formula",
         "label"
@@ -186,7 +186,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "したがって1と3が正しい組合せです。",
+      "say": "薬が唾液や胆汁へ出るのか、血管にとどまるのかを考えると、検査の目的につながります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -195,7 +195,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "99mTcO4－ ―――― 唾液腺機能",
+      "judgement_span": "唾液腺機能",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -203,15 +203,15 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "99mTc－GSA ―――― 胆汁の流れ",
-      "error_span": "99mTc－GSA ―――― 胆汁の流れ",
+      "judgement_span": "胆汁の流れ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "99mTc－HSA－D ―――― 消化管出血",
+      "judgement_span": "消化管出血",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -219,16 +219,16 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "99mTc－PMT ―――― 肝受容体",
-      "error_span": "99mTc－PMT ―――― 肝受容体",
+      "judgement_span": "肝受容体",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "99mTc－スズコロイド ―――― 異所性胃粘膜",
-      "error_span": "99mTc－スズコロイド ―――― 異所性胃粘膜",
+      "judgement_span": "異所性胃粘膜",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
@@ -258,6 +258,33 @@
       "literal": "PMT",
       "meaning": "ラベルまたは略号",
       "reading": "ピーエムティー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "放射性医薬品が通る道と検査",
+      "rows": [
+        [
+          "過テクネチウム酸",
+          "唾液腺に入り、唾液へ出る"
+        ],
+        [
+          "HSA-D",
+          "血液と動き、消化管の出血を示す"
+        ],
+        [
+          "GSA",
+          "肝細胞の受容体に結び付く"
+        ],
+        [
+          "PMT",
+          "肝臓から胆汁へ出る"
+        ]
+      ],
+      "progressive": true,
+      "caption": "薬が集まる場所と、その後の動き"
     }
   ]
 }

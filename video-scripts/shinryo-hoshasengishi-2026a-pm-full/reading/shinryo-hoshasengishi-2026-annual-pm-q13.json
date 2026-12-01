@@ -125,7 +125,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。正常データベースが必要である。",
+      "say": "答えは5番です。脳の血流のZスコアを求めるには、正常データベースが必要です。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "脳血流エスピーイーシーティーのゼットスコアは、患者の画像を正常データベースと比較する統計画像解析で使います。例えばイーゼットアイエスで血流低下を評価する定義は、ゼットスコア、イコール、正常群平均値、マイナス、患者値、正常群標準偏差です。正常群の平均値と標準偏差を使うため、適切な正常データベースが必要です。したがって5が正しい選択肢です。",
+      "say": "5番の正常データベースには、正常な人の同じ場所の平均と、ばらつきの目安があります。患者の信号が平均からどのくらい離れているかを、そのばらつきで割って比べます。",
       "transform_codes": [
         "format",
         "formula"
@@ -146,7 +146,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、エスユーブイはピーイーティーで使う半定量指標です。脳血流エスピーイーシーティーのゼットスコアは、全脳や小脳などで正規化したエスピーイーシーティーのカウント値を正常データベースと比べて算出します。エスユーブイからは算出しません。",
+      "say": "1番のSUVは主にPETで使う集まり具合の指標です。",
       "transform_codes": [
         "label"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ゼットスコア1は正常群平均から標準偏差1つ分の偏りを表します。それだけで一律に有意な異常とは評価しません。有意とする閾値は解析の目的や設定によって定めます。",
+      "say": "2番のZスコア1は、ばらつき1つ分の差で、常に異常とはいえません。",
       "transform_codes": [
         "label"
       ],
@@ -166,7 +166,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、脳萎縮があると部分容積効果のためにカウントが見かけ上下がり、正常群との差が大きくなります。そのため、正常平均、マイナス、患者値、エスディーで定義する血流低下のゼットスコアは高くなる方向に働き、低くはなりません。",
+      "say": "3番の脳萎縮では信号が低く見え、正常より低い差を正とする方式ならZスコアは上がります。",
       "transform_codes": [
         "format",
         "formula"
@@ -177,7 +177,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、mL割る100グラム毎分は脳血流量、シービーエフ、を定量したときの単位です。ゼットスコアは標準偏差で割った値なので単位を持ちません。",
+      "say": "4番の単位は血流量の単位です。Zスコアには単位がありません。",
       "transform_codes": [
         "format",
         "label",
@@ -189,7 +189,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "符号の定義は解析法を確認して扱います。",
+      "say": "どのくらい正常から外れるかを、正常な人のデータのばらつきを基準にして示します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -198,39 +198,39 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "SUV から算出される。",
-      "error_span": "SUV から算出される",
+      "judgement_span": "SUV から算出",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "1 以上を有意と評価する。",
-      "error_span": "1 以上を有意と評価する",
+      "judgement_span": "1 以上を有意",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "脳萎縮があると低くなる。",
-      "error_span": "脳萎縮があると低くなる",
+      "judgement_span": "脳萎縮があると低く",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "単位はmL/100 g/min である。",
-      "error_span": "単位はmL/100 g/min である",
+      "judgement_span": "mL/100 g/min",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "正常データベースが必要である。",
+      "judgement_span": "正常データベース",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -302,6 +302,29 @@
     {
       "claim": "解説の判断に用いる法令・制度等の参照資料",
       "source": "https://karger.com/dee/article/10/2/63/95645/Utility-of-Easy-Z-Score-Imaging-System-Assisted"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "steps",
+      "title": "脳血流の正常との差を測る",
+      "rows": [
+        [
+          "正常な人のデータ",
+          "平均とばらつきを求める"
+        ],
+        [
+          "患者の値を比較",
+          "平均との差をばらつきで割る"
+        ],
+        [
+          "Zスコア",
+          "単位なし、符号の定義を確認"
+        ]
+      ],
+      "progressive": true,
+      "caption": "同じ脳の場所で比べる"
     }
   ]
 }

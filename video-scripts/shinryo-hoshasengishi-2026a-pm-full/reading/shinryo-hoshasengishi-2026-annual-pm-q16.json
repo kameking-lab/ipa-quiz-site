@@ -130,7 +130,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。123I、マイナス、エムアイビージー の心臓の集積はLewy、レビー、小体型認知症で低下する。4番。早期のAlzheimer、アルツハイマー、型認知症では前頭葉の血流は保たれる。",
+      "say": "答えは3番のレビー小体型で心臓へのMIBGの集まりが減ることと、4番の早期アルツハイマー型で前頭葉の血流が保たれることです。",
       "transform_codes": [
         "formula",
         "label"
@@ -141,7 +141,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "Lewy小体型認知症では心臓の交感神経が障害されるため、123I、マイナス、エムアイビージーの心筋集積、エイチ、エム比、が低下します。また早期のAlzheimer型認知症では、後部帯状回・楔前部や頭頂側頭葉の血流が低下しますが、前頭葉の血流は比較的保たれます。したがって3と4が正しい選択肢です。",
+      "say": "3番のレビー小体型では、心臓を調節する交感神経に障害が出ると、その神経に取り込まれる薬が集まりにくくなります。4番の早期アルツハイマー型では、脳の後ろ寄りなどで血流が先に減り、前頭葉は比較的保たれます。",
       "transform_codes": [
         "format",
         "formula",
@@ -153,7 +153,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、123I、マイナス、アイエムピーの成人投与量は通常111、から、222メガベクレル程度です。740メガベクレルは99mTc製剤、99mTc、マイナス、イーシーディーや99mTc、マイナス、エイチエムピーエーオー、の投与量の範囲です。",
+      "say": "1番の740メガベクレルは、ヨウ素123のIMPで通常用いる量とは異なります。",
       "transform_codes": [
         "formula",
         "label",
@@ -165,7 +165,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、123I、イオマゼニルは中枢性ベンゾジアゼピン受容体のイメージング製剤で、てんかんの焦点診断に使います。前頭側頭型認知症の診断には用いません。",
+      "say": "2番のイオマゼニルは主にてんかんで発作の起点を調べます。",
       "transform_codes": [
         "label"
       ],
@@ -175,7 +175,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、123I、イオフルパンの線条体集積が低下するのは、Lewy小体型認知症やParkinson病などの黒質線条体ドパミン神経障害です。Alzheimer型認知症では通常保たれており、鑑別に用います。",
+      "say": "5番のイオフルパンが線条体で減るのは、典型的にはレビー小体型などです。",
       "transform_codes": [
         "label"
       ],
@@ -185,7 +185,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "したがって3と4が正しい選択肢です。",
+      "say": "心臓の神経への集まりと、脳のどの部分から血流が落ちるかを区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -194,23 +194,23 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "123I－IMP の投与量は740 MBq である。",
-      "error_span": "123I－IMP の投与量は740 MBq である",
+      "judgement_span": "740 MBq",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "123I－イオマゼニルは前頭側頭型認知症の診断に用いられる。",
-      "error_span": "123I－イオマゼニルは前頭側頭型認知症の診断に用いられる",
+      "judgement_span": "前頭側頭型認知症の診断",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "123I－MIBG の心臓の集積はLewy〈レビー〉小体型認知症で低下する。",
+      "judgement_span": "心臓の集積はLewy",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -218,7 +218,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "早期のAlzheimer〈アルツハイマー〉型認知症では前頭葉の血流は保たれる。",
+      "judgement_span": "前頭葉の血流は保たれる",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -226,8 +226,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "123I－イオフルパンの線条体集積はAlzheimer〈アルツハイマー〉型認知症で低下する。",
-      "error_span": "123I－イオフルパンの線条体集積はAlzheimer〈アルツハイマー〉型認知症で低下する",
+      "judgement_span": "線条体集積はAlzheimer",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
@@ -287,6 +287,25 @@
       "literal": "〜",
       "meaning": "式または演算",
       "reading": "、から、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "認知症で画像に現れる手がかり",
+      "rows": [
+        [
+          "レビー小体型",
+          "心臓のMIBGの集まりが減る"
+        ],
+        [
+          "早期アルツハイマー型",
+          "前頭葉の血流は比較的保たれる"
+        ]
+      ],
+      "progressive": true,
+      "caption": "画像の種類と起きる場所を区別"
     }
   ]
 }

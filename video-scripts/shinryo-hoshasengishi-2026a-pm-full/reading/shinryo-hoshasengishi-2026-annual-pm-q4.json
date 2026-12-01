@@ -144,7 +144,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。1番は平面波として進む音場領域である。",
+      "say": "答えは1番です。探触子の近くでは、波がほぼ平行に進みます。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "図では、1番がプローブに近い領域、近距離音場、フレネルゾーン、2番がそれより遠い領域、遠距離音場、フラウンホーファーゾーン、を示している。3番は斜めの矢印で紙面の奥行き方向、スライス厚方向、4番はビームの進行方向、5番はビームに垂直で走査面内の方向を表す。",
+      "say": "1番の領域は探触子のすぐ先です。波の束の幅が急には広がらず、平面波に近い形で進むとして扱います。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、2番は遠距離音場で、フラウンホーファーゾーンと呼ばれる。ビームは拡散しながら進む。フレネルゾーンは1番である。",
+      "say": "2番の遠い場所では波が広がり、フラウンホーファー領域と呼びます。フレネル領域は近い方です。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、3番は紙面の奥行き方向、スライス厚方向、を示し、スライス方向分解能に対応する。",
+      "say": "3番の矢印は画像の面に直角で、断面の厚さ方向です。",
       "transform_codes": [
         "label"
       ],
@@ -184,7 +184,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、4番はビームの進行方向、深さ方向、なので、距離分解能に対応する。",
+      "say": "4番の矢印は音が進む深さ方向で、前後に近いものを分ける距離分解能に関係します。",
       "transform_codes": [
         "label"
       ],
@@ -194,7 +194,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、5番はビームに垂直で走査面内の方向、振動子の配列方向、なので、方位分解能に対応する。",
+      "say": "5番の矢印は画像面内の横方向で、方位分解能に関係します。",
       "transform_codes": [
         "label"
       ],
@@ -204,7 +204,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "近距離音場では、音波はほぼ平行なビーム、平面波、として進むため、1が正しい。",
+      "say": "近い領域と遠い領域を区別し、画像でどの方向に2つの点を分けられるかを考えます。",
       "transform_codes": [
         "format"
       ],
@@ -215,7 +215,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "①は平面波として進む音場領域である。",
+      "judgement_span": "平面波として進む",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -223,33 +223,33 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "②はフレネルゾーンと呼ばれる音場領域である。",
-      "error_span": "②はフレネルゾーンと呼ばれる音場領域である",
+      "judgement_span": "フレネルゾーン",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "③の音場方向は方位分解能を評価できる。",
-      "error_span": "③の音場方向は方位分解能を評価できる",
-      "reason_mode": "brief",
+      "judgement_span": "方位分解能",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "④の音場方向はスライス方向分解能を評価できる。",
-      "error_span": "④の音場方向はスライス方向分解能を評価できる",
-      "reason_mode": "brief",
+      "judgement_span": "スライス方向分解能",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "⑤の音場方向は距離分解能を評価できる。",
-      "error_span": "⑤の音場方向は距離分解能を評価できる",
-      "reason_mode": "brief",
+      "judgement_span": "距離分解能",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -289,6 +289,29 @@
       "source_images": [
         "/questions/shinryo-hoshasengishi/2026-annual-pm-q4.png"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "超音波の画像で点を分ける3方向",
+      "rows": [
+        [
+          "3、画像の面に直角",
+          "断面の厚さ方向"
+        ],
+        [
+          "4、音が進む向き",
+          "距離分解能"
+        ],
+        [
+          "5、画像の横方向",
+          "方位分解能"
+        ]
+      ],
+      "progressive": true,
+      "caption": "図の矢印の方向から判断"
     }
   ]
 }

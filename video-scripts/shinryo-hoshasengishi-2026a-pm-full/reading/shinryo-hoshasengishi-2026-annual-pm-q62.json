@@ -145,7 +145,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。0.43。",
+      "say": "答えは3番の約0.43メガ電子ボルトです。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "平均転移エネルギーは、もとの光子のエネルギーに、質量エネルギー転移係数を質量減弱係数で割った比を掛けて求めます。1メガ電子ボルトで、転移係数は約0.03、減弱係数は約0.07平方センチメートル毎グラムです。",
+      "say": "光子のエネルギーは1メガ電子ボルトです。図では水の減弱係数が約0.07、転移係数が約0.03平方センチメートル毎グラムです。まず、電子へ渡る部分を表す転移係数0.03を、元の光が減る程度を表す0.07で割ります。約0.43なので、これに元の1を掛け、3番になります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -163,7 +163,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "1メガ電子ボルトに0.03を0.07で割った比を掛けると、およそ0.43メガ電子ボルトです。",
+      "say": "図の2つの係数を同じエネルギーで読み、比を出して光子の元のエネルギーに掛けます。",
       "transform_codes": [
         "format"
       ],
@@ -242,6 +242,35 @@
       "gist_note": "",
       "source_images": [
         "/images/questions/shinryo-hoshasengishi/2026/annual/pm/q62-figure.png"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "反跳電子に渡る平均エネルギー",
+      "rows": [
+        [
+          "エネルギーが渡る割合",
+          "0.03 ÷ 0.07 ≈ 0.43"
+        ],
+        [
+          "平均エネルギー",
+          "1 × 0.43 ≈ 0.43 MeV"
+        ]
+      ],
+      "progressive": true,
+      "caption": "転移係数を減弱係数で割って割合を出す",
+      "pinned_numbers": [
+        [
+          "入射光子のエネルギー",
+          "1 MeV"
+        ],
+        [
+          "減弱係数と転移係数",
+          "約0.07と0.03 cm²/g"
+        ]
       ]
     }
   ]

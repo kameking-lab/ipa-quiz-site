@@ -144,7 +144,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。イ、閉鎖孔。",
+      "say": "答えは2番です。図のイは、骨盤の骨に囲まれた閉鎖孔です。",
       "transform_codes": [
         "format",
         "label"
@@ -155,7 +155,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "別冊番号6でイは恥骨・坐骨に囲まれた閉鎖孔を指す。アは腸骨翼、ウは正中の恥骨結合、エは大腿骨近位部の内側にある小転子を指しており、提示された名称と一致しない。オの線は左右の腸骨稜の最高点を結ぶJacoby線の位置ではない。",
+      "say": "2番のイは、恥骨と坐骨に囲まれた大きな穴を指します。その穴を閉鎖孔と呼びます。",
       "transform_codes": [
         "label"
       ],
@@ -165,7 +165,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、アの矢印は腸骨翼を指す。仙腸関節はもっと内側の仙骨と腸骨の間にある関節裂隙である。",
+      "say": "1番のアは左右に広がる腸骨の翼です。仙腸関節はそこより内側です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -173,7 +173,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ウは正中の恥骨結合を指す。坐骨は閉鎖孔の後下方などを構成し、矢印の正中部とは異なる。",
+      "say": "3番のウは骨盤の前の真ん中で左右が合う恥骨結合です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -181,7 +181,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、エは大腿骨の内側に突出する小転子を指す。大転子は大腿骨近位部の外側にある。",
+      "say": "4番のエは太ももの骨の付け根の内側で、小転子です。大転子は外側にあります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -189,7 +189,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、Jacoby線は左右の腸骨稜の最高点を結ぶ線である。図のオの破線はその最高点より尾側を通り、Jacoby線とは一致しない。",
+      "say": "5番のオは骨盤の左右の最も高い所を通っていません。ヤコビー線はその高さを結びます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -197,7 +197,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "正しい組合せは2である。",
+      "say": "骨盤の穴、左右の接合部、太ももの骨の内外の出っ張りを、位置から見分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -206,15 +206,15 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ア  仙腸関節",
-      "error_span": "ア  仙腸関節",
+      "judgement_span": "仙腸関節",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "イ  閉鎖孔",
+      "judgement_span": "閉鎖孔",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -222,24 +222,24 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ウ  坐　骨",
-      "error_span": "ウ  坐　骨",
+      "judgement_span": "坐　骨",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "エ  大転子",
-      "error_span": "エ  大転子",
+      "judgement_span": "大転子",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "オ  Jacoby〈ヤコビー〉線",
-      "error_span": "オ  Jacoby〈ヤコビー〉線",
+      "judgement_span": "Jacoby",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
@@ -271,6 +271,29 @@
     {
       "claim": "解説の判断に用いる法令・制度等の参照資料",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06b_02.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "骨盤写真の矢印の目印",
+      "rows": [
+        [
+          "イ",
+          "恥骨と坐骨に囲まれた閉鎖孔"
+        ],
+        [
+          "ウ",
+          "中央で左右が合う恥骨結合"
+        ],
+        [
+          "エ",
+          "太ももの骨の内側に出る小転子"
+        ]
+      ],
+      "progressive": true,
+      "caption": "骨の形と位置を対応させる"
     }
   ]
 }

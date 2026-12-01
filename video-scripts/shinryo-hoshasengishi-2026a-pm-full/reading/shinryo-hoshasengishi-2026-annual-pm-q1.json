@@ -144,7 +144,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。周波数エンコード傾斜磁場コイル。",
+      "say": "答えは5番の周波数エンコード傾斜磁場コイルです。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "図のスピンエコー法シーケンスは上から順に、アールエフ、90度・180度パルス、スライス選択傾斜磁場、位相エンコード傾斜磁場、階段状の複数ステップ、矢印1番の傾斜磁場、信号、エコー、の段である。矢印1番は位相エンコードと同じ時期に印加されるディフェーズ用の葉と、エコー収集中に一定の強さで印加される読み取り用の葉からなる。",
+      "say": "5番のコイルは場所によって磁場を少しずつ変え、信号の周波数から位置を読み分けます。図の矢印1はエコーを読み取るときにかける磁場を示しています。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -165,7 +165,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、受信コイルは最下段のエコー信号の検出に関係する機器であり、矢印1番の傾斜磁場パルスは発生させない。",
+      "say": "1番の受信コイルは最下段に出るエコーを拾います。",
       "transform_codes": [
         "label"
       ],
@@ -175,7 +175,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、送信コイルは最上段の90度・180度アールエフパルスの照射に関係する機器であり、1番の段とは別である。",
+      "say": "2番の送信コイルは最上段の90度と180度の電波を出します。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -186,7 +186,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、スライス選択傾斜磁場は、アールエフパルスと同時に印加される2段目、リフェーズ用の反転葉を含む、に当たる。",
+      "say": "3番のスライス選択は、電波と同時にかけて撮る断面を選びます。",
       "transform_codes": [
         "label"
       ],
@@ -196,7 +196,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、位相エンコード傾斜磁場は、ステップごとに強さを変える3段目の階段状の波形に当たる。",
+      "say": "4番の位相エンコードは、図の3段目で強さを変え、別の方向の位置を記録します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -204,7 +204,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "これは周波数エンコード、読み取り、傾斜磁場の特徴なので、最も関係する構成機器は周波数エンコード傾斜磁場コイルである。",
+      "say": "エコーを読み取る時期と重なるので、読み取り方向を決める周波数エンコードと分かります。",
       "transform_codes": [
         "format"
       ],
@@ -241,7 +241,7 @@
       "verdict": "incorrect",
       "judgement_span": "位相エンコード傾斜磁場コイル",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
@@ -289,6 +289,29 @@
       "source_images": [
         "/questions/shinryo-hoshasengishi/2026-annual-pm-q1.png"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "MRIの図の波形と機器",
+      "rows": [
+        [
+          "電波と同じ時期",
+          "スライス選択"
+        ],
+        [
+          "段ごとに強さを変える",
+          "位相エンコード"
+        ],
+        [
+          "エコーを読む時期",
+          "周波数エンコード"
+        ]
+      ],
+      "progressive": true,
+      "caption": "いつ、どのために磁場を変えるか"
     }
   ]
 }

@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。付加フィルタを使用する。",
+      "say": "答えは4番です。付加フィルタで、皮膚に吸収されやすい弱いX線を減らします。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "付加フィルタは画像形成への寄与が小さく皮膚で吸収されやすい低エネルギーエックス線を除去するため、入射皮膚線量の低減に有効である。公式正答は4である。管電圧を下げた場合はエックス線出力と透過率の両方が変わるため、線量指標や画質補償条件を定めずに、必ず線量が増える、と一般化することはできない。",
+      "say": "4番の付加フィルタは、患者に届く前に低いエネルギーのX線を吸収します。この成分は体を通り抜けにくく画像に役立ちにくいため、取り除くと皮膚の線量を抑えられます。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ほかの条件を一定にしてmAsを上げると照射するエックス線量が増え、患者の被ばくは増える。",
+      "say": "1番でmAsを上げると、出るX線は増えます。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、誤りとして扱う。低kV化は透過力を下げるもので、低エネルギー成分を除去する方法ではない。画質を保つための条件調整や評価する線量を含めて判断が必要であり、低kV化だけを被ばく低減の一般的手段とはしない。",
+      "say": "2番の管電圧を下げる操作は透過力を下げ、低いエネルギーだけを取り除く操作ではありません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -161,7 +161,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、グリッドは散乱線を除去して画質を改善するが一次線も吸収する。患者へ入る線量を減らす部材ではなく、通常は受像量を保つため照射量の増加を要する。",
+      "say": "3番のグリッドは患者を通った後の散乱線を取り除きます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -169,7 +169,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、ほかの条件を一定にして焦点から患者までの距離を短くすると、距離の逆二乗則によって入射線量は増える。",
+      "say": "5番で患者と焦点を近づけると、その位置でのX線は強くなります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -177,7 +177,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "低エネルギー成分を選択的に除く付加フィルタと区別して理解する。",
+      "say": "患者の前にフィルタを置き、画像に寄与しにくい成分を減らすのがポイントです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -186,15 +186,15 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "mAs 値を上げる。",
+      "judgement_span": "mAs 値を上げる",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "管電圧を低くする。",
+      "judgement_span": "管電圧を低く",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
@@ -202,7 +202,7 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "グリッドを使用する。",
+      "judgement_span": "グリッドを使用",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -210,7 +210,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "付加フィルタを使用する。",
+      "judgement_span": "付加フィルタを使用",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -218,7 +218,7 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "X 線管焦点から被検者までの距離を短くする。",
+      "judgement_span": "距離を短くする",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
@@ -229,6 +229,25 @@
       "literal": "X",
       "meaning": "ラベルまたは略号",
       "reading": "エックス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "X線を取り除く部品の位置",
+      "rows": [
+        [
+          "付加フィルタ",
+          "患者に入る前に低エネルギーを減らす"
+        ],
+        [
+          "グリッド",
+          "患者を通った後の散乱線を減らす"
+        ]
+      ],
+      "progressive": true,
+      "caption": "患者に入る前か、通った後か"
     }
   ]
 }

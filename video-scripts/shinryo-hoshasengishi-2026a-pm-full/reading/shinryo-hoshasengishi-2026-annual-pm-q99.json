@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。目的は最適化の推進である。",
+      "say": "答えは2番です。診断参考レベルの目的は、検査に合った線量になるように見直すことです。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "診断参考レベル、ディーアールエル、は医療被ばくの最適化を促すため、標準的な検査について施設の代表的な線量などと比較する目安である。個々の患者の線量限度ではなく、継続的に超える場合は撮影条件などを検討する。小児にも設定され、通常は線量分布の75パーセンタイルなどを用いる。",
+      "say": "2番の最適化は、診断に要る画質を保ちつつ、必要以上の放射線を当てないようにすることです。検査の代表的な線量と目安を比べ、撮り方を見直します。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ディーアールエルは最適化に用いる比較の目安であり、個々の患者に適用する法的な線量限度ではない。",
+      "say": "1番の線量限度とは違い、個々の患者に一律に適用する上限ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、Japan ディーアールエルエスには年齢や体重で層別した小児シーティーなどの診断参考レベルが設定されている。",
+      "say": "3番の小児にも、年齢や体重で分けた目安があります。",
       "transform_codes": [
         "label"
       ],
@@ -163,7 +163,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、放射線治療の処方総線量を設定する指標ではない。治療計画シーティーのディーアールエルがあっても、診断画像取得の線量を対象としている。",
+      "say": "4番の放射線治療の総線量を決める指標ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -173,7 +173,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、一般にディーアールエルの設定には75パーセンタイルなどが用いられる。50パーセンタイルは中央値であり、本問の説明とは異なる。",
+      "say": "5番の50パーセンタイルとは真ん中の値です。一般に目安を設定するときは75パーセンタイルなどを使います。",
       "transform_codes": [
         "label"
       ],
@@ -183,7 +183,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "放射線治療の処方総線量と区別する。",
+      "say": "診断参考レベルを手がかりに、自施設の代表的な検査線量と画質のバランスを見直します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -192,15 +192,15 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "線量限度の値である。",
-      "error_span": "線量限度の値である",
-      "reason_mode": "brief",
+      "judgement_span": "線量限度",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "目的は最適化の推進である。",
+      "judgement_span": "最適化の推進",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -208,24 +208,24 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "小児に対しては定められていない。",
-      "error_span": "小児に対しては定められていない",
-      "reason_mode": "brief",
+      "judgement_span": "小児に対しては定められていない",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "放射線治療の総線量が設定されている。",
-      "error_span": "放射線治療の総線量が設定されている",
+      "judgement_span": "放射線治療の総線量",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "線量調査結果の50 パーセンタイルで設定されている。",
-      "error_span": "線量調査結果の50 パーセンタイルで設定されている",
+      "judgement_span": "50 パーセンタイル",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
@@ -251,6 +251,29 @@
     {
       "claim": "解説の判断に用いる法令・制度等の参照資料",
       "source": "https://j-rime.qst.go.jp/report/JapanDRLs2025_ja.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "steps",
+      "title": "診断参考レベルを使う流れ",
+      "rows": [
+        [
+          "測る",
+          "検査の代表的な線量を調べる"
+        ],
+        [
+          "比べる",
+          "診断参考レベルと比較"
+        ],
+        [
+          "見直す",
+          "診断に必要な画質と線量を検討"
+        ]
+      ],
+      "progressive": true,
+      "caption": "検査の線量の最適化に使う"
     }
   ]
 }

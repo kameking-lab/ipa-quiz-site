@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。検査室の窓ガラスを割る。",
+      "say": "この試験の条件での答えは1番です。窓から室内の圧を逃がす対応が選ばれます。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "クエンチでは液体ヘリウムが急激に気化し、排気管が機能しないと検査室内に大量のヘリウムガスが充満する。その結果、室内の気圧が上がって内開きのドアが開かなくなり、酸素欠乏や低温による傷害の危険が生じる。",
+      "say": "1番で窓を破ると、室内にたまった気体の逃げ道ができます。MRIのクエンチでは液体ヘリウムが急に気体になり、排気が止まると酸素の割合が下がり、圧も上がって扉が開きにくくなります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -141,7 +141,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、外部に応援を要請することはあり得るが、到着を待つ間にも酸素欠乏が進む。圧力を逃がして換気する即時の対応が優先される。",
+      "say": "2番の消防への連絡は応援を得るためですが、連絡だけでは室内の圧はすぐに下がりません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -149,7 +149,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、すでにクエンチが起きて磁場は消失しつつあり、緊急停止、電源遮断、ボタンを押しても室内のヘリウムガスや加圧は解消しない。",
+      "say": "3番の緊急停止は装置に対する操作で、室内に出たヘリウムは取り除けません。",
       "transform_codes": [
         "format"
       ],
@@ -159,7 +159,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、空調を止めると換気がさらに悪くなり、酸素欠乏を助長する。",
+      "say": "4番で空調を切っても、室内の気体を外へ出せません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -167,7 +167,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、ハンカチや衣類は粒子を遮ることはあっても酸素を補うことはできず、ヘリウムによる酸素欠乏には効果がない。",
+      "say": "5番で口を布で覆っても、足りない酸素は補えません。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -175,7 +175,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "この状況では、検査室の窓ガラスを割って室内の圧力を逃がし、換気して酸素を確保するとともに、ドアを開けられるようにすることが最も直接的で適切な対応である。",
+      "say": "排気設備も扉も機能しないという設問では、圧を逃がして外の空気が入る経路を作ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -184,7 +184,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "検査室の窓ガラスを割る。",
+      "judgement_span": "窓ガラスを割る",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -192,32 +192,32 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "消防車の出動を要請する。",
-      "error_span": "消防車の出動を要請する",
+      "judgement_span": "消防車の出動",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "装置の緊急停止ボタンを押す。",
-      "error_span": "装置の緊急停止ボタンを押す",
+      "judgement_span": "緊急停止ボタン",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "検査室内の空調のスイッチを切る。",
-      "error_span": "検査室内の空調のスイッチを切る",
-      "reason_mode": "brief",
+      "judgement_span": "空調のスイッチを切る",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "患者にハンカチや衣類を口にあてて呼吸するように伝える。",
-      "error_span": "患者にハンカチや衣類を口にあてて呼吸するように伝える",
+      "judgement_span": "ハンカチや衣類",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
@@ -227,6 +227,29 @@
       "literal": "MRI",
       "meaning": "ラベルまたは略号",
       "reading": "エムアールアイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "steps",
+      "title": "排気できないクエンチで起きること",
+      "rows": [
+        [
+          "液体ヘリウムが気体になる",
+          "体積が急に増える"
+        ],
+        [
+          "室内にたまる",
+          "酸素の割合が下がり、圧が上がる"
+        ],
+        [
+          "圧の逃げ道を作る",
+          "部屋から気体を外へ出せる"
+        ]
+      ],
+      "progressive": true,
+      "caption": "緊急排気が動かず扉が開かない設問"
     }
   ]
 }

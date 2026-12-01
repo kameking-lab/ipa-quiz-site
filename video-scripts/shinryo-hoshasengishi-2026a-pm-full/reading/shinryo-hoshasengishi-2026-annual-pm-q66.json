@@ -127,7 +127,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。n 型半導体に添加する不純物はドナーである。4番。真性半導体は温度が高くなると抵抗率が低下する。",
+      "say": "答えは3番のn型にはドナーを入れることと、4番の真性半導体は高温で抵抗率が下がることです。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エスアイに5価の不純物を添加すると電子を供給するドナーとなり、n型半導体になる。真性半導体では電子と正孔は同数で、温度の上昇によりキャリア密度が増えるため抵抗率が低下する。",
+      "say": "3番のドナーは、動ける電子を渡す不純物です。電子が電気を運ぶn型を作ります。4番の真性半導体は、不純物で性質を変えていない物質です。温度が上がると電気を運ぶ電子と穴が増え、電流が流れやすくなります。",
       "transform_codes": [
         "label"
       ],
@@ -147,7 +147,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、エーエスは5価で、エスアイに添加すると電子を供給するためn型になる。p型にはビーなどの3価不純物を用いる。",
+      "say": "1番のヒ素は余る電子を与えるので、p型でなくn型を作ります。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、真性半導体では電子と正孔が対で生じるため両者の密度は等しい。正孔が主という記述はp型との混同である。",
+      "say": "2番の真性半導体では電子と正孔、つまり電子の穴が同じ数だけ生じます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -165,7 +165,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、不純物添加によりキャリア密度が増えるので、通常の比較では真性半導体より導電率が高くなる。",
+      "say": "5番は不純物を入れると流れにくいとしていますが、運び手が増えると流れやすくなります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -173,7 +173,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "正しいのは3と4である。",
+      "say": "電気を運ぶ粒が、ドナーで増えるのか、熱で増えるのかを考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -182,23 +182,23 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "Si にAs を添加するとp 型になる。",
-      "error_span": "Si にAs を添加するとp 型になる",
+      "judgement_span": "p 型になる",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "真性半導体のキャリアは正孔が主である。",
-      "error_span": "真性半導体のキャリアは正孔が主である",
+      "judgement_span": "正孔が主",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "n 型半導体に添加する不純物はドナーである。",
+      "judgement_span": "不純物はドナー",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -206,7 +206,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "真性半導体は温度が高くなると抵抗率が低下する。",
+      "judgement_span": "温度が高くなると抵抗率が低下",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -214,9 +214,9 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "不純物半導体は真性半導体と比較して導電率が低い。",
-      "error_span": "不純物半導体は真性半導体と比較して導電率が低い",
-      "reason_mode": "brief",
+      "judgement_span": "導電率が低い",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -235,6 +235,25 @@
       "literal": "B",
       "meaning": "ラベルまたは略号",
       "reading": "ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "半導体で電気を運ぶ粒を増やす方法",
+      "rows": [
+        [
+          "n型",
+          "ドナーが電子を渡す"
+        ],
+        [
+          "真性半導体を加熱",
+          "電子と正孔が対で増える"
+        ]
+      ],
+      "progressive": true,
+      "caption": "運び手が増えると電流が流れやすい"
     }
   ]
 }

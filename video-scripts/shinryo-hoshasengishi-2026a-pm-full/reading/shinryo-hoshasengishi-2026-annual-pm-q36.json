@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。患者のリストバンドのバーコードで確認した。",
+      "say": "答えは2番です。患者本人に付いたリストバンドのバーコードで確認します。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "本人確認は、患者自身に氏名を名乗ってもらうか、患者に装着されたリストバンドなど患者固有の情報で、2つ以上の識別子、氏名と生年月日、患者アイディーなど、を照らし合わせて行うのが原則です。リストバンドのバーコードは患者本人に付いており、患者アイディーとオーダ情報を機械的に照合できます。",
+      "say": "2番のバーコードは患者の記録と結び付けられています。本人の腕に付いたものを読み、検査の依頼と照らすと取り違えを減らせます。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、性別は該当する人が多く、識別する力が弱い情報です。同姓同名の患者を区別できないため、氏名と生年月日や患者アイディーなど、個人を特定できる識別子を組み合わせます。",
+      "say": "1番の氏名と性別では同姓同名の人を区別できないことがあります。生年月日なども照合します。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ベッドの名札は患者の移動やベッドの入れ替えで実際の患者と一致しないことがあり、確実ではありません。意識のない患者は、本人に付けたリストバンドなどで確認します。",
+      "say": "3番のベッドの名札は、患者が移動すると一致しない場合があります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -161,7 +161,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、診察券は持ち物にすぎず、取り違えや別人の診察券である可能性があります。小児では付き添い者に患者の氏名・生年月日を名乗ってもらい、リストバンドなどと照合します。",
+      "say": "4番の付き添いの人が持つ診察券だけでは、目の前の子どもと同じか分かりません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -169,7 +169,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、患者が呼び掛けに同意する方法では、別人でも返事をすることがあります。自分の氏名など、患者本人に識別情報を名乗ってもらいます。",
+      "say": "5番の読み上げに返事を求める方法では、他の人が返事をしても分かりません。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -177,7 +177,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "そのため、確実な本人確認の方法として正しいです。",
+      "say": "患者に付いている情報を使うか、本人などに名前や生年月日を言ってもらい、記録と照らします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -186,15 +186,15 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "患者氏名と性別の組み合わせで確認した。",
-      "error_span": "患者氏名と性別の組み合わせで確認した",
+      "judgement_span": "患者氏名と性別",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "患者のリストバンドのバーコードで確認した。",
+      "judgement_span": "リストバンドのバーコード",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -202,24 +202,24 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "患者の意識が無いためベッドの名札で確認した。",
-      "error_span": "患者の意識が無いためベッドの名札で確認した",
+      "judgement_span": "ベッドの名札",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "小児患者の付き添い者が提示した診察券で確認した。",
-      "error_span": "小児患者の付き添い者が提示した診察券で確認した",
+      "judgement_span": "付き添い者が提示した診察券",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "診療放射線技師が患者氏名を読み上げ、患者が「はい」と答えた。",
-      "error_span": "診療放射線技師が患者氏名を読み上げ、患者が「はい」と答えた",
+      "judgement_span": "患者氏名を読み上げ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
@@ -229,6 +229,25 @@
       "literal": "ID",
       "meaning": "ラベルまたは略号",
       "reading": "アイディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "本人を取り違えない確認方法",
+      "rows": [
+        [
+          "使える情報",
+          "本人に付いたリストバンド"
+        ],
+        [
+          "単独では不足",
+          "ベッドの名札や持参した診察券"
+        ]
+      ],
+      "progressive": true,
+      "caption": "患者本人と記録を直接結び付ける"
     }
   ]
 }

@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。核医学治療用の放射性医薬品を投与する。",
+      "say": "答えは3番です。核医学治療用の薬を投与することは、ここで問う技師の業務の範囲外です。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "正答は3です。診療放射線技師は、医師又は歯科医師の具体的な指示のもとで、必要な研修等の条件を満たし、核医学、検査、の静脈路確保、注入装置の接続と操作、投与後の抜針と止血、ガス状放射性医薬品の吸入補助を行えます。",
+      "say": "3番の治療用の薬の投与と、画像などを調べる核医学検査での補助を区別します。",
       "transform_codes": [
         "format"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、正しい行為です。医師等の指示のもとで行うガス状放射性医薬品の吸入補助は、診療放射線技師の核医学検査業務です。",
+      "say": "1番でガス状の薬を吸わせることは、医師などの指示のもとの検査業務です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -151,7 +151,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、正しい行為です。具体的な医師等の指示と必要な研修等の条件のもとで、核医学検査のための静脈路確保は技師が行える業務です。",
+      "say": "2番の検査のための静脈路の確保は、具体的な指示と必要な研修などの条件のもとで行えます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -159,7 +159,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、正しい行為です。検査用の放射性医薬品を注入するための装置の接続・操作は、具体的な医師等の指示のもとで技師が行えます。",
+      "say": "4番の検査用薬を入れる装置の接続も、指示に従って行います。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -167,7 +167,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、正しい行為です。検査用の放射性医薬品の投与後に行う抜針・止血も、具体的な医師等の指示のもとで技師が行える業務です。",
+      "say": "5番の検査後に針を抜き、血を止める行為も、同じく指示のもとで行えます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -175,7 +175,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "一方、核医学、治療、用の放射性医薬品の投与は、これらの検査業務の範囲には含まれません。",
+      "say": "同じ放射性医薬品でも、検査のための行為と、治療用の薬の投与を区別します。",
       "transform_codes": [
         "format"
       ],
@@ -186,7 +186,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ガス状の放射性医薬品を吸入させる。",
+      "judgement_span": "放射性医薬品を吸入",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -194,7 +194,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "核医学検査のために静脈路を確保する。",
+      "judgement_span": "静脈路を確保",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
@@ -202,15 +202,15 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "核医学治療用の放射性医薬品を投与する。",
-      "error_span": "核医学治療用の放射性医薬品を投与する",
+      "judgement_span": "核医学治療用の放射性医薬品を投与",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "放射性医薬品を注入するために装置を接続する。",
+      "judgement_span": "装置を接続",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
@@ -218,7 +218,7 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "放射性医薬品の投与が終了した後に抜針および止血を行う。",
+      "judgement_span": "抜針および止血",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
@@ -232,6 +232,25 @@
     {
       "claim": "解説の判断に用いる法令・制度等の参照資料",
       "source": "https://www.radiology.jp/content/files/RadTechTaskShiftShareGL_Ver03-2_20260521.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "技師が行える検査の補助の範囲",
+      "rows": [
+        [
+          "核医学検査",
+          "静脈路確保、装置の接続、抜針など"
+        ],
+        [
+          "核医学治療用の薬の投与",
+          "この業務範囲に含まれない"
+        ]
+      ],
+      "progressive": true,
+      "caption": "医師などの指示と所定の条件の下で行う"
     }
   ]
 }

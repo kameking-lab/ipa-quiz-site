@@ -144,7 +144,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。曲線オは炭素線。",
+      "say": "答えは5番です。図のオは炭素線です。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "図のアはビルドアップ後に緩やかに低下するエックス線、イは深さとともに低下する中性子線、ウは浅い深さで線量が急減する電子線に対応する。エとオは飛程終端でブラッグピークを示す荷電粒子線で、エが陽子線、オが炭素線である。オの炭素線では鋭いピークの先に核破砕粒子による小さな線量の尾が残る。",
+      "say": "5番のオは、深い所で鋭い山ができ、その先に小さな尾が残ります。炭素線は進み切る近くで線量が大きくなり、一部が砕けた粒がさらに先へ進みます。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、アはビルドアップを経て深部でも緩やかに低下するエックス線の曲線である。電子線は図のウのように有限の深さで急減する。",
+      "say": "1番のアは一度上がり、深くなってもゆっくり下がるX線です。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、イは深さとともに低下して明瞭なブラッグピークをもたない中性子線の曲線であり、陽子線ではない。",
+      "say": "2番のイは鋭い山を作らず下がる中性子線です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -182,7 +182,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ウは比較的浅い飛程の終端で急激に線量が落ちる電子線の曲線であり、エックス線ではない。",
+      "say": "3番のウは浅い所で急に落ちる電子線です。",
       "transform_codes": [
         "label"
       ],
@@ -192,7 +192,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、エは深部にブラッグピークをもつ陽子線の曲線である。中性子線はこのような飛程終端の鋭いピークを示さない。",
+      "say": "4番のエは深い所に鋭い山がある陽子線です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -200,7 +200,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "正しい組合せは5である。",
+      "say": "山がどの深さにあるかと、その後に尾が残るかを見て曲線を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -209,39 +209,39 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ア  電子線",
-      "error_span": "ア  電子線",
+      "judgement_span": "電子線",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "イ  陽子線",
-      "error_span": "イ  陽子線",
+      "judgement_span": "陽子線",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ウ  X　線",
-      "error_span": "ウ  X　線",
-      "reason_mode": "brief",
+      "judgement_span": "X　線",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "エ  中性子線",
-      "error_span": "エ  中性子線",
+      "judgement_span": "中性子線",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "オ  炭素線",
+      "judgement_span": "炭素線",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -263,6 +263,29 @@
       "source_images": [
         "/images/questions/shinryo-hoshasengishi/2026/annual/pm/q72-figure.png"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "深部の山とその後の形",
+      "rows": [
+        [
+          "陽子線のエ",
+          "深い所に鋭い山"
+        ],
+        [
+          "炭素線のオ",
+          "深い山の後にも低い尾が残る"
+        ],
+        [
+          "電子線のウ",
+          "浅い所で急に下がる"
+        ]
+      ],
+      "progressive": true,
+      "caption": "水に入った放射線を区別"
     }
   ]
 }

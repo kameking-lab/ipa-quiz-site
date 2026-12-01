@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。エス、期。",
+      "say": "答えは5番のS期です。細胞は分裂する前にDNAをコピーします。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "細胞周期はジーいち期、から、次に、エス期、から、次に、ジーに期、から、次に、エム期、分裂期、の順に進みます。ディーエヌエーが複製され、各染色体に2本の姉妹染色分体が形成されるのはエス期、ディーエヌエー合成期、です。ディーエヌエー量は倍になりますが、これは染色体数自体が倍になるという意味ではありません。ジーいち期はディーエヌエー合成の準備期、ジーに期は分裂の準備期です。",
+      "say": "5番のS期では、染色体の情報を持つDNAが倍になります。この後、2つの細胞に1組ずつ渡せるようになります。",
       "transform_codes": [
         "formula",
         "label"
@@ -144,7 +144,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ジーいち期はディーエヌエー合成の前の時期で、細胞が大きくなりエス期の準備をする。染色体の複製はまだ起こらない。",
+      "say": "1番のG1期はコピーを始める前の準備です。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ジーに期はエス期の後の分裂準備期で、複製はすでに終わっている。なお、前期・中期・後期という区分は通常エム期、分裂期、に用いられる。",
+      "say": "2番のG2前期はS期の後なので、コピーは済んでいます。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ジーに期にディーエヌエー複製は起こらない。中期は通常エム期の区分で、染色体が赤道面に並ぶ時期を指す。",
+      "say": "3番のG2中期でも複製は行われません。中期は通常、分裂期の区分です。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ジーに期にディーエヌエー複製は起こらない。後期は通常エム期の区分で、染色分体が両極に分かれる時期を指す。",
+      "say": "4番のG2後期も複製の時期ではありません。分裂の後期にはコピーした染色体が分かれます。",
       "transform_codes": [
         "label"
       ],
@@ -184,7 +184,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "エム期には複製後の染色体が娘細胞に分配されます。",
+      "say": "コピーするのはS期で、分けるのはその後の分裂期です。",
       "transform_codes": [
         "label"
       ],
@@ -278,6 +278,33 @@
     {
       "claim": "解説の判断に用いる法令・制度等の参照資料",
       "source": "https://www.genome.gov/genetics-glossary/Chromatid"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "timeline",
+      "title": "細胞がDNAをコピーして分かれるまで",
+      "rows": [
+        [
+          "G1期",
+          "分裂に向けた準備"
+        ],
+        [
+          "S期",
+          "DNAをコピーする"
+        ],
+        [
+          "G2期",
+          "分裂の準備を終える"
+        ],
+        [
+          "M期",
+          "染色体を分け、細胞が分裂"
+        ]
+      ],
+      "progressive": true,
+      "caption": "細胞周期の順序"
     }
   ]
 }

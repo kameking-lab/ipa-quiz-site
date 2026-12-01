@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。輝尽性蛍光体をエックス線検出器として用いる。",
+      "say": "答えは1番です。CRの板には、放射線の情報をためられる蛍光体が入っています。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "シーアールは輝尽性蛍光体を用いるイメージングプレートにエックス線画像情報を蓄積し、レーザ光による輝尽発光を読み取る方式である。残った画像情報は光で消去して再使用する。",
+      "say": "1番の輝尽性蛍光体は、受けたX線の情報をため、後からレーザーを当てると光ります。その光を読んで画像にします。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、フェーディングは蓄積された信号の自然減衰であり、信号低下を招く。画質を向上させる現象ではない。",
+      "say": "2番のフェーディングでは、時間がたつと情報が薄れます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -151,7 +151,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、撮影後にプレートを読み取り装置で走査するため、通常のシーアールは透視のようなリアルタイム観察には用いない。",
+      "say": "3番は撮りながら見られるという説明ですが、撮影後に板を読み取り機にかけます。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、残留情報の消去には強い光を用いる。加熱して読み取り・消去する熱蛍光線量計と区別する。",
+      "say": "4番の記録の消去には強い光を当て、加熱ではありません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -169,7 +169,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、励起光と発光は光学フィルタで分離する必要があるため、波長が十分異なる方が励起光の混入を抑えやすい。",
+      "say": "5番の読み取りでは、レーザーと出てきた光の色が離れている方が、光を分けやすくなります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -177,7 +177,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "照射から読み取りまでの時間が長くなるとフェーディングによって蓄積信号が減る。",
+      "say": "CRでは、板にためた情報をレーザーで読み、残った情報を光で消して使い直します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -186,7 +186,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "輝尽性蛍光体をX 線検出器として用いる。",
+      "judgement_span": "輝尽性蛍光体",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -194,32 +194,32 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "フェーディング現象によって画質が向上する。",
-      "error_span": "フェーディング現象によって画質が向上する",
+      "judgement_span": "フェーディング現象によって画質が向上",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "リアルタイムに画像を観察することができる。",
-      "error_span": "リアルタイムに画像を観察することができる",
+      "judgement_span": "リアルタイム",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "記録消去用加熱で繰り返し使用することができる。",
-      "error_span": "記録消去用加熱で繰り返し使用することができる",
+      "judgement_span": "記録消去用加熱",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "輝尽発光と輝尽励起光の波長は近い方が読み取り精度が高い。",
-      "error_span": "輝尽発光と輝尽励起光の波長は近い方が読み取り精度が高い",
+      "judgement_span": "波長は近い方",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
@@ -234,6 +234,29 @@
       "literal": "X",
       "meaning": "ラベルまたは略号",
       "reading": "エックス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "steps",
+      "title": "CRの板を使う流れ",
+      "rows": [
+        [
+          "撮影",
+          "蛍光体がX線の情報をためる"
+        ],
+        [
+          "読み取り",
+          "レーザーで出る光を測る"
+        ],
+        [
+          "再使用の準備",
+          "強い光で残った情報を消す"
+        ]
+      ],
+      "progressive": true,
+      "caption": "撮影と画像の読み取りが別"
     }
   ]
 }
