@@ -143,7 +143,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。運材索道における最大の支間の斜距離です。",
+      "say": "正解は二番。運材索道で最も長い支間の斜距離です。",
       "transform_codes": [
         "label",
         "format",
@@ -156,7 +156,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "運材索道の最大支間斜距離は、この見やすい箇所への表示事項として定められていません。機械集材装置では最大使用荷重、運材索道では最大使用荷重、搬器間隔、搬器ごとの最大積載荷重を表示します。運転者や荷掛け者が、許容荷重と搬器の配置条件を現場で確認できるようにするためです。支間距離は設計や作業主任者の選任要件などに関係しますが、それと表示義務は別です。",
+      "say": "二番は「最大の支間の斜距離を表示する」でした。支間は、支柱などの支点の間です。見やすい箇所に示すのは、運材索道では最大使用荷重、搬器の間隔、搬器ごとに積める最大の重さです。最も長い支間の斜距離は、法令の表示項目に含まれません。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -168,7 +168,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "計画や計算に必要な情報を全て現場掲示事項とみなさず、法令で表示対象とされる荷重、間隔を正確に押さえます。",
+      "say": "運転や荷掛けで表示を見て確かめるのは、荷重の限度や搬器の間隔です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -189,8 +189,8 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "運材索道における最大の支間の斜距離",
-      "error_span": "運材索道における最大の支間の斜距離",
+      "judgement_span": "最大の支間の斜距離",
+      "error_span": "最大の支間の斜距離",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -217,6 +217,28 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "運材索道で表示する事項",
+      "rows": [
+        [
+          "設備",
+          "最大使用荷重"
+        ],
+        [
+          "配置",
+          "搬器の間隔"
+        ],
+        [
+          "個々の搬器",
+          "最大積載荷重"
+        ]
+      ],
+      "caption": "支間の斜距離は表示項目に含まれない"
     }
   ]
 }

@@ -143,7 +143,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は一番。主索の安全係数を検定すること。",
+      "say": "正解は一番。主索の安全係数を検定することです。",
       "transform_codes": [
         "label",
         "format",
@@ -156,7 +156,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "主索の安全係数の検定は事業者が行うべき措置であり、作業主任者の列挙された法定職務そのものには含まれません。主任者の職務は、作業方法と労働者の配置を決めて直接指揮すること、材料、器具、工具を点検して不良品を除くこと、作業中に墜落制止用器具等と保護帽の使用状況を監視することです。そのため、二、から、五、は職務に一致します。",
+      "say": "一番は「作業主任者が主索の安全係数を検定する」でした。安全係数は、索が切れる力が、使うときの最大の張力の何倍かを示します。法令は、この検定を事業者の措置としています。主任者には、作業の指揮、工具の点検や保護具の使用状況の確認などを求めます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -168,7 +168,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "検定が不要という意味ではなく、組立てや主索張力が変わる変更時には、適用対象の装置で安全係数の検定と最大使用荷重での試運転が必要です。",
+      "say": "設備の安全係数を検定する事業者の措置と、現場の作業を指揮する主任者の職務を区別します。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -181,8 +181,8 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "主索の安全係数を検定すること。",
-      "error_span": "主索の安全係数を検定すること。",
+      "judgement_span": "主索の安全係数を検定",
+      "error_span": "主索の安全係数を検定",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -217,6 +217,24 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "安全を確認する役割",
+      "rows": [
+        [
+          "事業者",
+          "主索の安全係数を検定"
+        ],
+        [
+          "作業主任者",
+          "作業の指揮、工具の点検、保護具の使用確認"
+        ]
+      ],
+      "caption": "事業者と作業主任者の法定の役割を区別"
     }
   ]
 }

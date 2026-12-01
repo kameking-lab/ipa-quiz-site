@@ -142,7 +142,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。物体の質量は、その物体の重量に重力加速度を乗じて求められる。",
+      "say": "正解は三番。質量を求めるときに、重量に重力加速度を掛けるとした記述が不適切です。",
       "transform_codes": [
         "label",
         "format",
@@ -155,7 +155,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "重量は質量に重力加速度を掛けた値なので、質量は重量を重力加速度で割って求めます。設問の三番は掛けるとしているため誤りです。鋼製円柱は、直径から断面積を求め、長さを掛けて体積を出し、鋼の密度を掛けると約一点六トンです。",
+      "say": "三番は「物の重量に重力加速度を掛けると質量になる」でした。重量は、地球が物を下へ引く力です。物の質量に重力加速度を掛けると、その力になります。逆に質量へ戻すには、重量を重力加速度で割ります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -167,7 +167,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "質量にはキログラムやトン、力である重量にはニュートンを使います。",
+      "say": "重量と質量では単位も違い、重量から質量を求めるときは重力加速度で割ります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -196,8 +196,8 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "物体の質量は、その物体の重量に重力加速度を乗じて求められる。",
-      "error_span": "物体の質量は、その物体の重量に重力加速度を乗じて求められる。",
+      "judgement_span": "重量に重力加速度を乗じて",
+      "error_span": "重量に重力加速度を乗じて",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -258,6 +258,24 @@
       "literal": "㎝",
       "meaning": "記号、略語または単位の読み",
       "reading": "センチメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "重量と質量の関係",
+      "rows": [
+        [
+          "重量",
+          "質量 × 重力加速度"
+        ],
+        [
+          "質量",
+          "重量 ÷ 重力加速度"
+        ]
+      ],
+      "caption": "重量は重力による力"
     }
   ]
 }
