@@ -1,0 +1,149 @@
+{
+  "question_id": "hyoso1-2025-early-gakka-a-014",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B84-%E8%A1%A8%E8%A3%85%EF%BC%88%E8%A1%A8%E5%85%B7%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B84-%E8%A1%A8%E8%A3%85%EF%BC%88%E8%A1%A8%E5%85%B7%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "六曲屏風の上下の縁のうち、1番と6番以外の縁は、見込み幅を細く作る方がよい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "この記述は、正しいか、誤りか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。六曲屏風の縁。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "六曲屏風の上下の縁のうち、1番と6番以外の縁は、見込み幅を細く作る方がよい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。記述が正しい。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。記述が誤り。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は、正しいか、誤りか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。記述は正しい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[○]",
+      "say": "端の1番、6番と中間の面では、折り畳んだときの納まりが異なります。中間の上下縁を細くすることで納まりを整えます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "屏風の端の縁と、中間部の縁とで見込み幅を区別します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "六曲屏風の上下の縁のうち、1番と6番以外の縁は、見込み幅を細く作る方がよい。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "六曲屏風の上下の縁のうち、1番と6番以外の縁は、見込み幅を細く作る方がよい。",
+      "error_span": "六曲屏風の上下の縁のうち、1番と6番以外の縁は、見込み幅を細く作る方がよい。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "ばつ"
+    },
+    {
+      "literal": "・",
+      "meaning": "語や項目の区切り",
+      "reading": "、"
+    }
+  ]
+}

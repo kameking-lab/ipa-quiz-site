@@ -1,0 +1,230 @@
+{
+  "question_id": "hyoso1-2025-early-gakka-b-021",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B84-%E8%A1%A8%E8%A3%85%EF%BC%88%E8%A1%A8%E5%85%B7%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=7",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B84-%E8%A1%A8%E8%A3%85%EF%BC%88%E8%A1%A8%E5%85%B7%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "古い本紙を洗う方法として、適切でないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "本紙上のほこりを除去してから洗う。"
+      },
+      {
+        "label_official": "ロ",
+        "text": "色止めをしてから洗う。"
+      },
+      {
+        "label_official": "ハ",
+        "text": "本紙の上に、不織布をのせて洗う。"
+      },
+      {
+        "label_official": "ニ",
+        "text": "本紙をそのままで洗う。"
+      }
+    ],
+    "answer_official_label": "ニ"
+  },
+  "ask": {
+    "text": "古い本紙を洗う方法として、適切でないものはどれか。一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。古い本紙の洗い方。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "古い本紙を洗う方法として、適切でないものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。本紙上のほこりを除去してから洗う。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。色止めをしてから洗う。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。本紙の上に、不織布をのせて洗う。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。本紙をそのままで洗う。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "古い本紙を洗う方法として、適切でないものはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ニ]",
+      "say": "正解はニ。本紙をそのままで洗うです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "状態確認や必要な事前処理をせず、そのまま洗う方法は不適切です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。付着したほこりを除くのは適切な事前処理です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。色の流出を防ぐ色止めは適切な事前処理です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。本紙を保護しながら洗う方法として適切です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "古い本紙の洗い方は、選択肢が示す条件を一つずつ確かめます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "本紙上のほこりを除去してから洗う。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "色止めをしてから洗う。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "本紙の上に、不織布をのせて洗う。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "correct",
+      "judgement_span": "本紙をそのままで洗う。",
+      "error_span": "本紙をそのままで洗う。",
+      "reason_mode": "brief",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "イ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "イ"
+    },
+    {
+      "literal": "ロ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "ロ"
+    },
+    {
+      "literal": "ハ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "ハ"
+    },
+    {
+      "literal": "ニ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "ニ"
+    }
+  ]
+}
