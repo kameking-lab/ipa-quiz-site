@@ -1,0 +1,148 @@
+{
+  "question_id": "kinzoku-press2-2024-early-gakka-a-021",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-1-B20-%E9%87%91%E5%B1%9E%E3%83%97%E3%83%AC%E3%82%B9%E5%8A%A0%E5%B7%A5%EF%BC%88%E9%87%91%E5%B1%9E%E3%83%97%E3%83%AC%E3%82%B9%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-1-B20-%E9%87%91%E5%B1%9E%E3%83%97%E3%83%AC%E3%82%B9%E5%8A%A0%E5%B7%A5%EF%BC%88%E9%87%91%E5%B1%9E%E3%83%97%E3%83%AC%E3%82%B9%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "汎用の穴加工用に用いるドリルの先端角は、一般に、60°である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "この記述は正しいですか、誤りですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q21.t",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。ドリルの先端角。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q21.p",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "汎用の穴加工用に用いるドリルの先端角は、一般に、60度である。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.o1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる、正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q21.o2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ、誤り。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q21.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいですか、誤りですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.a",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。誤り。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q21.r1",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "ばつ。判定する記述は、汎用の穴加工用に用いるドリルの先端角は、一般に、60度である。 汎用の穴あけ用ドリルの先端角を60度とする記述が誤りです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q21.s",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "けがきやねじの角度など、他の工具で使う角度と混同しないようにします。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "汎用の穴加工用に用いるドリルの先端角は、一般に、60°である。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q21.r1"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "汎用の穴加工用に用いるドリルの先端角は、一般に、60°である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q21.r1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "°",
+      "meaning": "数値・単位・記号の読み",
+      "reading": "度"
+    },
+    {
+      "literal": "○",
+      "meaning": "数値・単位・記号の読み",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "数値・単位・記号の読み",
+      "reading": "ばつ"
+    }
+  ]
+}
