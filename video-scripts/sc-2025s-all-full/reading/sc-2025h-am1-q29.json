@@ -1,0 +1,190 @@
+{
+  "question_id": "sc-2025h-am1-q29",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "売上高が7,000万円のとき,200万円の損失,売上高が9,000万円のとき,600万円の利益と予想された。売上高が8,000万円のときの変動費は何万円か。ここで、売上高が変わっても変動費率は変わらないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "3,200"
+      },
+      {
+        "label_official": "イ",
+        "text": "4,000"
+      },
+      {
+        "label_official": "ウ",
+        "text": "4,800"
+      },
+      {
+        "label_official": "エ",
+        "text": "5,600"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "売上高が8,000万円のときの変動費は何万円ですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問29。売上高と変動費。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "売上高が7000万円のとき、200万円の損失、売上高が9000万円のとき、600万円の利益と予想された。売上高が8000万円のときの変動費は何万円か。ここで、売上高が変わっても変動費率は変わらないものとする。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。3200万円。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。4000万円。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。4800万円。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。5600万円。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "売上高が8,000万円のときの変動費は何万円ですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。4800万円です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "売上高は7000万円から9000万円へ2000万円増え、利益は200万円の赤字から600万円の黒字へ800万円増えます。固定費が一定なら、この800万円は増えた売上高から増えた変動費を引いた額です。増えた変動費は1200万円で、変動費率は2000万円に対して60パーセントです。8000万円にこの率を掛けると4800万円です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "10-summary",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "売上高と利益の増加額の差から変動費率を求めます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "3,200",
+      "error_span": "3,200",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "4,000",
+      "error_span": "4,000",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "4,800",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "5,600",
+      "error_span": "5,600",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "09-reason"
+    }
+  ]
+}

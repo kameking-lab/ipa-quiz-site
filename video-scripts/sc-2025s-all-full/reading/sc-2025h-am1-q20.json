@@ -1,0 +1,203 @@
+{
+  "question_id": "sc-2025h-am1-q20",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "あるサービスでは〔サービス可用性の SLA] に基づき、サービス可用性の目標値の遵守状況を月ごとに測定して評価している。ある月の実績値は 99.3%だった。この月にサービス可用性の目標値を達成するためには、サービス停止時間は、最低,何時間少なければよかったか。\n\n〔サービス可用性のSLA〕\n\n・サービス可用性の目標値:99.5%以上\n・サービス提供時間帯:7時~22時\n・サービス提供日数:20日/月",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "0.4"
+      },
+      {
+        "label_official": "イ",
+        "text": "0.6"
+      },
+      {
+        "label_official": "ウ",
+        "text": "1.3"
+      },
+      {
+        "label_official": "エ",
+        "text": "1.95"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "目標値の達成には、サービス停止時間が最低何時間少なければよかったですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。月間のサービス可用性。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "あるサービスでは、サービス可用性の SLA、 に基づき、サービス可用性の目標値の遵守状況を月ごとに測定して評価している。ある月の実績値は 99.3パーセントだった。この月にサービス可用性の目標値を達成するためには、サービス停止時間は、最低、何時間少なければよかったか。サービス可用性のSLA。サービス可用性の目標値、99.5パーセント以上。サービス提供時間帯、7時から22時。サービス提供日数、20日スラッシュ月。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。0.4時間。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。0.6時間。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。1.3時間。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。1.95時間。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "目標値の達成には、サービス停止時間が最低何時間少なければよかったですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。0.6時間です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "1日15時間で20日なので、提供時間は月300時間です。稼働率の実績99.3パーセントと目標99.5パーセントの差は0.2パーセントポイントです。300時間に0.002を掛けると、縮める必要がある停止時間は0.6時間になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "10-summary",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "可用性の差を、サービス提供時間に掛けて停止時間の差に直します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "0.4",
+      "error_span": "0.4",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "0.6",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "1.3",
+      "error_span": "1.3",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "1.95",
+      "error_span": "1.95",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "09-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "~",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "/",
+      "meaning": "字句内の斜線",
+      "reading": "スラッシュ"
+    }
+  ]
+}

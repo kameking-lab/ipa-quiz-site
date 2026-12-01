@@ -1,0 +1,207 @@
+{
+  "question_id": "sc-2025h-am2-q3",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "SHA-512/256の説明はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "入力データに SHA-256 に基づいたハッシュ関数を1回適用し,256ビットの値を出力した後,512ビットに拡張して出力する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "入力データに SHA-256 に基づいたハッシュ関数を512回繰り返し適用し,256ビットの値を出力する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "入力データに SHA-512 に基づいたハッシュ関数を1回適用し,512ビットの値を出力した後,256ビットに切り詰めて出力する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "入力データにSHA-512 に基づいたハッシュ関数を 256 回繰り返し適用し,512ビットの値を出力する。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "エスエイチエー、512スラッシュ256の説明はどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。ハッシュ関数の仕様。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エスエイチエー、512スラッシュ256の説明はどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。入力データに SHAハイフン256 に基づいたハッシュ関数を1回適用し、256ビットの値を出力した後、512ビットに拡張して出力する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。入力データに SHAハイフン256 に基づいたハッシュ関数を512回繰り返し適用し、256ビットの値を出力する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。入力データに SHAハイフン512 に基づいたハッシュ関数を1回適用し、512ビットの値を出力した後、256ビットに切り詰めて出力する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。入力データにSHAハイフン512 に基づいたハッシュ関数を 256 回繰り返し適用し、512ビットの値を出力する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エスエイチエー、512スラッシュ256の説明はどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。入力データに SHAハイフン512 に基づいたハッシュ関数を1回適用し、512ビットの値を出力した後、256ビットに切り詰めて出力するという選択肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "エスエイチエー、512スラッシュ256は、エスエイチエー512を基にするハッシュ関数です。専用の初期値を使って処理した上で、結果を256ビットに切り詰めます。512や256は計算を繰り返す回数ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "10-summary",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "スラッシュの後の256が、出力ビット数です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "入力データに SHA-256 に基づいたハッシュ関数を1回適用し,256ビットの値を出力した後,512ビットに拡張して出力する。",
+      "error_span": "入力データに SHA-256 に基づいたハッシュ関数を1回適用し,256ビットの値を出力した後,512ビットに拡張して出力する。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "入力データに SHA-256 に基づいたハッシュ関数を512回繰り返し適用し,256ビットの値を出力する。",
+      "error_span": "入力データに SHA-256 に基づいたハッシュ関数を512回繰り返し適用し,256ビットの値を出力する。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "入力データに SHA-512 に基づいたハッシュ関数を1回適用し,512ビットの値を出力した後,256ビットに切り詰めて出力する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "入力データにSHA-512 に基づいたハッシュ関数を 256 回繰り返し適用し,512ビットの値を出力する。",
+      "error_span": "入力データにSHA-512 に基づいたハッシュ関数を 256 回繰り返し適用し,512ビットの値を出力する。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "09-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "SHA-512/256",
+      "meaning": "ハッシュ関数の規格名",
+      "reading": "エスエイチエー、512スラッシュ256"
+    },
+    {
+      "literal": "-",
+      "meaning": "識別子内のつなぎ",
+      "reading": "ハイフン"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "SHA-512/256 は SHA-512 の処理手順と専用の初期ハッシュ値を使用し、先頭256ビットを出力する。",
+      "source": "https://doi.org/10.6028/NIST.FIPS.180-4"
+    }
+  ]
+}

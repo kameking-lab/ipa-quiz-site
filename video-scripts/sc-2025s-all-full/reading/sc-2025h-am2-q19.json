@@ -1,0 +1,213 @@
+{
+  "question_id": "sc-2025h-am2-q19",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "スパニングツリープロトコルの機能を説明したものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "MAC アドレスを見て、フレームを廃棄するか中継するかを決める。"
+      },
+      {
+        "label_official": "イ",
+        "text": "一定時間通信が行われていない MAC アドレスを、MACアドレステーブルから消去する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "経路が複数存在する場合、アプリケーションやアドレスごとに経路を振り分けて、負荷を分散する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "複数のブリッジ間で情報を交換し合い、ループ発生の検出や障害発生時の迂回ルート決定を行う。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "スパニングツリープロトコルの機能を説明したものはどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。スパニングツリープロトコル。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "スパニングツリープロトコルの機能を説明したものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。MAC アドレスを見て、フレームを廃棄するか中継するかを決める。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。一定時間通信が行われていない MAC アドレスを、MACアドレステーブルから消去する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。経路が複数存在する場合、アプリケーションやアドレスごとに経路を振り分けて、負荷を分散する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。複数のブリッジ間で情報を交換し合い、ループ発生の検出や障害発生時の迂回ルート決定を行う。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "スパニングツリープロトコルの機能を説明したものはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。複数のブリッジ間で情報を交換し合い、ループ発生の検出や障害発生時の迂回ルート決定を行うです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "スパニングツリープロトコル 、STP、 は、イーサネット環境で複数の経路が存在することによるループ構造の発生を防ぎ、安定したネットワーク運用を可能にするプロトコルです。複数のブリッジ間で情報を交換し、論理的なループフリーツリーを形成し、障害発生時には迂回ルートを自動で有効にします。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、MACアドレスを見てフレームを廃棄するか中継するかを決めるのは、ブリッジやスイッチのフィルタリング、フォワーディング、機能です。宛先MACアドレスがMACアドレステーブルで受信ポートと同じ側にあれば廃棄し、別ポートなら中継します。ループを防ぐSTPの機能ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、一定時間通信のないMACアドレスをMACアドレステーブルから消すのは、エージング機能です。端末の移動や撤去に合わせてテーブルを最新に保つためのもので、ブリッジ間で情報を交換してループを防ぐスパニングツリープロトコルとは別の機能です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、複数の経路にアプリケーションやアドレスごとに通信を振り分けて負荷を分散するのは、ロードバランサやリンクアグリゲーションなどの機能です。基本のSTPは、冗長経路の一部のポートをブロッキング状態にしてループのない単一の論理ツリーを作る仕組みです。アプリケーションやアドレスごとに経路を振り分ける機能は持ちません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "13-summary",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "複数のブリッジ間で情報を交換し、論理的なループフリーツリーを形成し、障害発生時には迂回ルートを自動で有効にします。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "MAC アドレスを見て、フレームを廃棄するか中継するかを決める。",
+      "error_span": "MAC アドレスを見て、フレームを廃棄するか中継するかを決める。",
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "一定時間通信が行われていない MAC アドレスを、MACアドレステーブルから消去する。",
+      "error_span": "一定時間通信が行われていない MAC アドレスを、MACアドレステーブルから消去する。",
+      "reason_mode": "detailed",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "経路が複数存在する場合、アプリケーションやアドレスごとに経路を振り分けて、負荷を分散する。",
+      "error_span": "経路が複数存在する場合、アプリケーションやアドレスごとに経路を振り分けて、負荷を分散する。",
+      "reason_mode": "detailed",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "複数のブリッジ間で情報を交換し合い、ループ発生の検出や障害発生時の迂回ルート決定を行う。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    }
+  ]
+}

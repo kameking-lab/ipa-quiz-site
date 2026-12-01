@@ -1,0 +1,226 @@
+{
+  "question_id": "sc-2025h-am2-q6",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "デジタル証明書に関する記述のうち、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "S/MIMEやTLSで利用するデジタル証明書の規格は、ITU-T X.400で標準化されている。"
+      },
+      {
+        "label_official": "イ",
+        "text": "TLS において、デジタル証明書は、通信データの暗号化のための鍵交換や通信相手の認証に利用されている。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "認証局が発行するデジタル証明書は、申請者の秘密鍵に対して認証局がデジタル署名したものである。"
+      },
+      {
+        "label_official": "エ",
+        "text": "ルート認証局は、下位の認証局の公開鍵にルート認証局の公開鍵でデジタル署名したデジタル証明書を発行する。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "デジタル証明書に関する記述のうち、適切なものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。デジタル証明書。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "デジタル証明書に関する記述のうち、適切なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。SスラッシュMIMEやTLSで利用するデジタル証明書の規格は、ITUハイフンT エックス.400で標準化されている。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。TLS において、デジタル証明書は、通信データの暗号化のための鍵交換や通信相手の認証に利用されている。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。認証局が発行するデジタル証明書は、申請者の秘密鍵に対して認証局がデジタル署名したものである。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ルート認証局は、下位の認証局の公開鍵にルート認証局の公開鍵でデジタル署名したデジタル証明書を発行する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "デジタル証明書に関する記述のうち、適切なものはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。TLS において、デジタル証明書は、通信データの暗号化のための鍵交換や通信相手の認証に利用されているです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "デジタル証明書は、TLSスラッシュSSL通信において、通信相手の身元を認証し、安全な鍵交換を行うために重要な役割を果たします。選択肢イは、TLSにおけるデジタル証明書の利用目的として、通信データの暗号化のための鍵交換や、通信相手の認証に利用されるという点を適切に説明しています。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、SスラッシュMIMEやTLSで使われるデジタル証明書の形式は、ITUハイフンT エックス.509で標準化されています。エックス.400は、電子メールなどのメッセージ通信システム、MHS、に関する規格であり、証明書の規格ではありません。エックス.400をエックス.509に直せば正しい記述になります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、デジタル証明書は、申請者の公開鍵と所有者の情報に、認証局が自身の秘密鍵でデジタル署名したものです。申請者の秘密鍵は申請者本人だけが保持し、認証局に渡したり証明書に含めたりすることはありません。「秘密鍵」を「公開鍵」に直せば正しくなります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、ルート認証局は、下位の認証局の公開鍵に対して、ルート認証局の秘密鍵でデジタル署名した証明書を発行します。公開鍵では署名を作成できず、公開鍵は署名の検証に使います。「ルート認証局の公開鍵」を「ルート認証局の秘密鍵」に直せば正しくなります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "13-summary",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "デジタル証明書は、TLSスラッシュSSL通信において、通信相手の身元を認証し、安全な鍵交換を行うために重要な役割を果たします。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "S/MIMEやTLSで利用するデジタル証明書の規格は、ITU-T X.400で標準化されている。",
+      "error_span": "S/MIMEやTLSで利用するデジタル証明書の規格は、ITU-T X.400で標準化されている。",
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "TLS において、デジタル証明書は、通信データの暗号化のための鍵交換や通信相手の認証に利用されている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "認証局が発行するデジタル証明書は、申請者の秘密鍵に対して認証局がデジタル署名したものである。",
+      "error_span": "認証局が発行するデジタル証明書は、申請者の秘密鍵に対して認証局がデジタル署名したものである。",
+      "reason_mode": "detailed",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "ルート認証局は、下位の認証局の公開鍵にルート認証局の公開鍵でデジタル署名したデジタル証明書を発行する。",
+      "error_span": "ルート認証局は、下位の認証局の公開鍵にルート認証局の公開鍵でデジタル署名したデジタル証明書を発行する。",
+      "reason_mode": "detailed",
+      "covered_by": "12-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "/",
+      "meaning": "字句内の斜線",
+      "reading": "スラッシュ"
+    },
+    {
+      "literal": "-",
+      "meaning": "識別子内のつなぎ",
+      "reading": "ハイフン"
+    }
+  ]
+}

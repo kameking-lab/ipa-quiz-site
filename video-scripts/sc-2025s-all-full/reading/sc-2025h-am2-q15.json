@@ -1,0 +1,213 @@
+{
+  "question_id": "sc-2025h-am2-q15",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "マルウェア感染の調査対象の PC に対して、電源を切る前に全ての証拠保全を行いたい。ARP キャッシュを取得した後に保全すべき情報のうち、最も優先して保全すべきものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "調査対象のPCで動的に追加されたルーティングテーブル"
+      },
+      {
+        "label_official": "イ",
+        "text": "調査対象のPCに増設されたHDDにある個人情報を格納したテキストファイル"
+      },
+      {
+        "label_official": "ウ",
+        "text": "調査対象のPCのVPN接続情報を記録している VPN サーバ内のログ"
+      },
+      {
+        "label_official": "エ",
+        "text": "調査対象のPCのシステムログファイル"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "アープキャッシュの後、最も優先して保全すべき情報はどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。電源切断前の証拠保全。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "マルウェア感染の調査対象の PC に対して、電源を切る前に全ての証拠保全を行いたい。ARP キャッシュを取得した後に保全すべき情報のうち、最も優先して保全すべきものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。調査対象のPCで動的に追加されたルーティングテーブル。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。調査対象のPCに増設されたHDDにある個人情報を格納したテキストファイル。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。調査対象のPCのVPN接続情報を記録している VPN サーバ内のログ。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。調査対象のPCのシステムログファイル。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "アープキャッシュの後、最も優先して保全すべき情報はどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。調査対象のPCで動的に追加されたルーティングテーブルです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "フォレンジック調査において、電源を切る前の証拠保全では揮発性の高い情報から優先して取得します。ARPキャッシュに続き、動的に変化するルーティングテーブルは、現在のネットワークの状態を示す重要な情報であり、電源を切ると失われる可能性があるため優先的に保全すべきです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、増設HDD上のテキストファイルは不揮発性の記憶媒体にあるため、電源を切っても失われません。揮発性の高いメモリ上の情報を保全した後に、ディスクイメージの取得などで保全すれば足ります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、VPNサーバ内のログは調査対象PCの外部にあるため、PCの電源を切っても失われません。揮発性の順序ではリモートのログは後の段階にあたり、PC上のメモリ情報より優先度は低くなります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、システムログファイルはディスクに書き込まれた不揮発性のデータで、電源断では失われません。メモリ上にあるルーティングテーブルなどの揮発性情報を保全した後で取得するのが適切です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "13-summary",
+      "role": "summary",
+      "source_ref": "choices[ア]",
+      "say": "ARPキャッシュに続き、動的に変化するルーティングテーブルは、現在のネットワークの状態を示す重要な情報であり、電源を切ると失われる可能性があるため優先的に保全すべきです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "調査対象のPCで動的に追加されたルーティングテーブル",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "調査対象のPCに増設されたHDDにある個人情報を格納したテキストファイル",
+      "error_span": "調査対象のPCに増設されたHDDにある個人情報を格納したテキストファイル",
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "調査対象のPCのVPN接続情報を記録している VPN サーバ内のログ",
+      "error_span": "調査対象のPCのVPN接続情報を記録している VPN サーバ内のログ",
+      "reason_mode": "detailed",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "調査対象のPCのシステムログファイル",
+      "error_span": "調査対象のPCのシステムログファイル",
+      "reason_mode": "detailed",
+      "covered_by": "12-reason"
+    }
+  ]
+}

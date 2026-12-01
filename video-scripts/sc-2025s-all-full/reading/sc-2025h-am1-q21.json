@@ -1,0 +1,214 @@
+{
+  "question_id": "sc-2025h-am1-q21",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "システム監査におけるウォークスルー法の説明として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "機密データの保管状況に関する資料及び文書類を入手し、内容を点検する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "システムの運用状況について、関係者に口頭で問い合わせ、回答を入手する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "データの生成から入力,処理,出力,利活用までのプロセス、及び組み込まれている一連のコントロールを確認する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "テストデータを監査対象プログラムで処理し、期待した結果が出力されるかどうかを確かめる。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "システム監査におけるウォークスルー法の説明として、適切なものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。システム監査の技法。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "システム監査におけるウォークスルー法の説明として、適切なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。機密データの保管状況に関する資料及び文書類を入手し、内容を点検する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。システムの運用状況について、関係者に口頭で問い合わせ、回答を入手する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。データの生成から入力、処理、出力、利活用までのプロセス、及び組み込まれている一連のコントロールを確認する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。テストデータを監査対象プログラムで処理し、期待した結果が出力されるかどうかを確かめる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "システム監査におけるウォークスルー法の説明として、適切なものはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。データの生成から入力、処理、出力、利活用までのプロセス、及び組み込まれている一連のコントロールを確認するという選択肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "システム監査におけるウォークスルー法は、監査対象となる業務プロセスやシステム処理の全体的な流れを、データの発生源から最終的な利用・破棄に至るまで順を追って確認する手法です。この過程で、各段階に組み込まれているコントロールの適切性や有効性を検証することを目的としている。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、機密データの保管状況に関する資料や文書を入手して内容を点検するのは、ドキュメントレビュー法、閲覧、です。データの流れを追ってコントロールを確認するウォークスルー法とは異なります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、運用状況について関係者に口頭で問い合わせ、回答を得るのは質問法、インタビュー法、です。回答だけでは証拠として弱いため、他の手続と組み合わせて裏付けを取るのが一般的です。ウォークスルー法には当たりません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、テストデータを監査対象プログラムで処理し、期待どおりの結果が出力されるかを確かめるのはテストデータ法です。プログラムの処理の正確性を検証するコンピュータ支援監査技法であり、ウォークスルー法ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "13-summary",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "この過程で、各段階に組み込まれているコントロールの適切性や有効性を検証することを目的としている。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "機密データの保管状況に関する資料及び文書類を入手し、内容を点検する。",
+      "error_span": "機密データの保管状況に関する資料及び文書類を入手し、内容を点検する。",
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "システムの運用状況について、関係者に口頭で問い合わせ、回答を入手する。",
+      "error_span": "システムの運用状況について、関係者に口頭で問い合わせ、回答を入手する。",
+      "reason_mode": "detailed",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "データの生成から入力,処理,出力,利活用までのプロセス、及び組み込まれている一連のコントロールを確認する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "テストデータを監査対象プログラムで処理し、期待した結果が出力されるかどうかを確かめる。",
+      "error_span": "テストデータを監査対象プログラムで処理し、期待した結果が出力されるかどうかを確かめる。",
+      "reason_mode": "detailed",
+      "covered_by": "12-reason"
+    }
+  ]
+}

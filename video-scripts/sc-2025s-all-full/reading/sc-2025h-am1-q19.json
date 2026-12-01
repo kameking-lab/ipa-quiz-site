@@ -1,0 +1,213 @@
+{
+  "question_id": "sc-2025h-am1-q19",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "プロジェクトの期間を短縮する方法のうち、クラッシングに該当するものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "作業の前後関係を組み直し、実施する順番を変える。"
+      },
+      {
+        "label_official": "イ",
+        "text": "作業を分析し、同時に実施できる部分を複数の作業に分割し、並行して実施する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "先行作業の一部の成果物が完成した時点で、後続作業を開始する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "プロジェクトの外部から要員を調達し、クリティカルパス上の作業に投入する。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "プロジェクトの期間を短縮する方法のうち、クラッシングに該当するものはどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。プロジェクトの期間短縮。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "プロジェクトの期間を短縮する方法のうち、クラッシングに該当するものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。作業の前後関係を組み直し、実施する順番を変える。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。作業を分析し、同時に実施できる部分を複数の作業に分割し、並行して実施する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。先行作業の一部の成果物が完成した時点で、後続作業を開始する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。プロジェクトの外部から要員を調達し、クリティカルパス上の作業に投入する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "プロジェクトの期間を短縮する方法のうち、クラッシングに該当するものはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。プロジェクトの外部から要員を調達し、クリティカルパス上の作業に投入するという選択肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "クラッシングとは、プロジェクトの期間を短縮するために、コストをかけてクリティカルパス上の作業に資源を追加投入する手法です。外部からの要員調達は、追加資源の投入に該当し、これによって作業期間を短縮することが期待できるため、クラッシングの具体例として最も適切です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、作業の前後関係を組み直して実施順序を変えるのは、スケジュールの論理、依存関係、を見直す手法です。追加コストをかけて資源を投入するわけではないため、コストと引き換えに作業期間を縮めるクラッシングには当たりません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、作業を分割し、同時にできる部分を並行して進めるのは、本来は順番に行う作業を重ねて期間を縮めるファストトラッキングの考え方です。要員などの資源を追加投入するクラッシングとは異なり、主なリスクは手戻りの増加です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、先行作業の成果物が一部できた時点で後続作業を始めるのは、作業を重ねて期間を縮めるファストトラッキングです。資源を追加して作業期間そのものを縮めるわけではないため、クラッシングではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "13-summary",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "外部からの要員調達は、追加資源の投入に該当し、これによって作業期間を短縮することが期待できるため、クラッシングの具体例として最も適切です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "作業の前後関係を組み直し、実施する順番を変える。",
+      "error_span": "作業の前後関係を組み直し、実施する順番を変える。",
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "作業を分析し、同時に実施できる部分を複数の作業に分割し、並行して実施する。",
+      "error_span": "作業を分析し、同時に実施できる部分を複数の作業に分割し、並行して実施する。",
+      "reason_mode": "detailed",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "先行作業の一部の成果物が完成した時点で、後続作業を開始する。",
+      "error_span": "先行作業の一部の成果物が完成した時点で、後続作業を開始する。",
+      "reason_mode": "detailed",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "プロジェクトの外部から要員を調達し、クリティカルパス上の作業に投入する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    }
+  ]
+}

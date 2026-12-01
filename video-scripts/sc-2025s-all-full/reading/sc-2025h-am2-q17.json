@@ -1,0 +1,215 @@
+{
+  "question_id": "sc-2025h-am2-q17",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "ISPが, OP25Bを導入する目的の一つはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "ISP 管理外のネットワークに対する ISP 管理下のネットワークからの ICMP パケットによる DDoS 攻撃を遮断する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "ISP 管理外のネットワークに向けて ISP 管理下のネットワークから送信されるスパムメールを制限する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ISP 管理下のネットワークに対する ISP 管理外のネットワークからの ICMP パケットによる DDoS 攻撃を遮断する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "ISP 管理下のネットワークに向けて ISP 管理外のネットワークから送信されるスパムメールを制限する。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "ISPが、 OP25Bを導入する目的の一つはどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。通信事業者のメール対策。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ISPが、 OP25Bを導入する目的の一つはどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。ISP 管理外のネットワークに対する ISP 管理下のネットワークからの ICMP パケットによる DDoS 攻撃を遮断する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ISP 管理外のネットワークに向けて ISP 管理下のネットワークから送信されるスパムメールを制限する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。ISP 管理下のネットワークに対する ISP 管理外のネットワークからの ICMP パケットによる DDoS 攻撃を遮断する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ISP 管理下のネットワークに向けて ISP 管理外のネットワークから送信されるスパムメールを制限する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ISPが、 OP25Bを導入する目的の一つはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。ISP 管理外のネットワークに向けて ISP 管理下のネットワークから送信されるスパムメールを制限するという選択肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "OP25B 、Outbound Port 25 Blocking、 は、ISPが自社のネットワークから外部へのTCPポート25番、SMTP、の通信をブロックする技術です。この目的は、マルウェアに感染したPCなどが大量のスパムメールを送信するのを防ぎ、ISPのネットワークがスパムの送信元となることを制限するためです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、OP25BはTCPの25番ポート、SMTP、宛ての通信を遮断する仕組みです。ポート番号を持たないICMPによるDDoS攻撃の遮断は目的ではありません。「ICMPによるDDoS攻撃」を「外部へ送信されるスパムメール」に直せば正しくなります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、OP25BのOはOutboundで、ISP管理下から外部へ出ていく25番ポート宛ての通信を対象とします。外部から流入するICMPによるDDoS攻撃は対象外です。「ISP管理下から外部へ送信されるスパムメールを制限する」と直せば正しくなります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、OP25Bは内部から外部へ送信されるSMTP通信を制御する仕組みで、外部から届くスパムメールは対象外です。流入するスパムには受信側でのフィルタリング等で対処します。送信の向きを「ISP管理下から管理外へ」と直せば正しくなります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "13-summary",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "この目的は、マルウェアに感染したPCなどが大量のスパムメールを送信するのを防ぎ、ISPのネットワークがスパムの送信元となることを制限するためです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "ISP 管理外のネットワークに対する ISP 管理下のネットワークからの ICMP パケットによる DDoS 攻撃を遮断する。",
+      "error_span": "ISP 管理外のネットワークに対する ISP 管理下のネットワークからの ICMP パケットによる DDoS 攻撃を遮断する。",
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "ISP 管理外のネットワークに向けて ISP 管理下のネットワークから送信されるスパムメールを制限する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "ISP 管理下のネットワークに対する ISP 管理外のネットワークからの ICMP パケットによる DDoS 攻撃を遮断する。",
+      "error_span": "ISP 管理下のネットワークに対する ISP 管理外のネットワークからの ICMP パケットによる DDoS 攻撃を遮断する。",
+      "reason_mode": "detailed",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "ISP 管理下のネットワークに向けて ISP 管理外のネットワークから送信されるスパムメールを制限する。",
+      "error_span": "ISP 管理下のネットワークに向けて ISP 管理外のネットワークから送信されるスパムメールを制限する。",
+      "reason_mode": "detailed",
+      "covered_by": "12-reason"
+    }
+  ]
+}

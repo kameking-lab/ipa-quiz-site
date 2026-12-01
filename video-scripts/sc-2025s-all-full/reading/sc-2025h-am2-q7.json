@@ -1,0 +1,213 @@
+{
+  "question_id": "sc-2025h-am2-q7",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "マルウェア Mirai の動作はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "IoT 機器などで動作する Web サーバプログラムの脆弱性を悪用して感染を広げ、Web ページを改ざんし、決められた日時に特定の IP アドレスに対して DDoS 攻撃を行う。"
+      },
+      {
+        "label_official": "イ",
+        "text": "Web サーバプログラムの脆弱性を悪用して企業のWebページに不正な JavaScript を挿入し、当該 Web ページを閲覧した利用者を不正なWebサイトへと誘導する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ファイル共有ソフトを使っている PC 内でマルウェアの実行ファイルを利用者が誤って実行すると、PC内の情報をインターネット上の Web サイトにアップロードして不特定多数の人に公開する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "ランダムな宛先 IP アドレスを使用して IoT 機器などに感染を広げるとともに、C&C サーバからの指令に従って標的に対してDDoS攻撃を行う。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "マルウェア Mirai の動作はどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。マルウェアMirai。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "マルウェア Mirai の動作はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。IoT 機器などで動作する Web サーバプログラムの脆弱性を悪用して感染を広げ、Web ページを改ざんし、決められた日時に特定の IP アドレスに対して DDoS 攻撃を行う。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。Web サーバプログラムの脆弱性を悪用して企業のWebページに不正な JavaScript を挿入し、当該 Web ページを閲覧した利用者を不正なWebサイトへと誘導する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。ファイル共有ソフトを使っている PC 内でマルウェアの実行ファイルを利用者が誤って実行すると、PC内の情報をインターネット上の Web サイトにアップロードして不特定多数の人に公開する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ランダムな宛先 IP アドレスを使用して IoT 機器などに感染を広げるとともに、シーアンドシーサーバからの指令に従って標的に対してDDoS攻撃を行う。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "マルウェア Mirai の動作はどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。ランダムな宛先 IP アドレスを使用して IoT 機器などに感染を広げるとともに、シーアンドシーサーバからの指令に従って標的に対してDDoS攻撃を行うです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "MiraiはIoT機器などを感染させてボットネットを構成し、指令を受けてDDoS攻撃に参加させるマルウェアです。宛先IPアドレスを探索して感染を広げ、シーアンドシーサーバの指令に従って標的へ通信を集中させるエが該当します。代表的なMiraiは、管理用サービスで弱い認証情報が使われている機器を狙いました。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、代表的なMiraiは、Webサーバプログラムの脆弱性を突くのではなく、TelnetなどでログインできるIoT機器を探し、初期設定のままの弱いID・パスワードで侵入して感染を広げます。Webページを改ざんすることもありません。DDoS攻撃は決められた日時に自動で始めるのではなく、シーアンドシーサーバからの指令を受けて行います。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、Webサーバの脆弱性を突いて企業のWebページに不正なJavaScriptを埋め込み、閲覧者を不正サイトへ誘導するのは、Webサイト改ざんによるドライブバイダウンロード攻撃などの説明です。MiraiはIoT機器に感染してボットネットを作り、DDoS攻撃に加わらせるものです。Webページの閲覧者を誘導することは行いません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、ファイル共有ソフトの利用者が実行ファイルを誤って実行し、PC内の情報がインターネット上に公開されるのは、ファイル共有ソフトを介して広がった暴露ウイルス、情報漏えいウイルス、の動作です。Miraiは利用者の操作を必要としません。IoT機器を自動で探索して感染し、情報の公開ではなくDDoS攻撃に使われます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "13-summary",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "アのWebページ改ざんを伴う動作、イの不正スクリプトによる閲覧者の誘導、ウのPC内情報の公開は、ここで問われているMiraiの動作ではありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "IoT 機器などで動作する Web サーバプログラムの脆弱性を悪用して感染を広げ、Web ページを改ざんし、決められた日時に特定の IP アドレスに対して DDoS 攻撃を行う。",
+      "error_span": "IoT 機器などで動作する Web サーバプログラムの脆弱性を悪用して感染を広げ、Web ページを改ざんし、決められた日時に特定の IP アドレスに対して DDoS 攻撃を行う。",
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "Web サーバプログラムの脆弱性を悪用して企業のWebページに不正な JavaScript を挿入し、当該 Web ページを閲覧した利用者を不正なWebサイトへと誘導する。",
+      "error_span": "Web サーバプログラムの脆弱性を悪用して企業のWebページに不正な JavaScript を挿入し、当該 Web ページを閲覧した利用者を不正なWebサイトへと誘導する。",
+      "reason_mode": "detailed",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "ファイル共有ソフトを使っている PC 内でマルウェアの実行ファイルを利用者が誤って実行すると、PC内の情報をインターネット上の Web サイトにアップロードして不特定多数の人に公開する。",
+      "error_span": "ファイル共有ソフトを使っている PC 内でマルウェアの実行ファイルを利用者が誤って実行すると、PC内の情報をインターネット上の Web サイトにアップロードして不特定多数の人に公開する。",
+      "reason_mode": "detailed",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "ランダムな宛先 IP アドレスを使用して IoT 機器などに感染を広げるとともに、C&C サーバからの指令に従って標的に対してDDoS攻撃を行う。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    }
+  ]
+}
