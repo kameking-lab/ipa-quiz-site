@@ -1,0 +1,353 @@
+{
+  "question_id": "kenchikushi2-2021-annual-II-q5",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2021-1st-gakka1_2.pdf#page=16",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2021-1st-gokakukijun.pdf",
+    "law_reference_date": "2021-01-01"
+  },
+  "original": {
+    "prompt": "建築設備に関する次の記述のうち、建築基準法上、誤っているものはどれか。",
+    "conditions": [
+      "法令は2021年1月1日現在の規定に基づきます。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "水洗便所には、採光及び換気のため直接外気に接する窓を設け、又はこれに代わる設備をしなければならない。"
+      },
+      {
+        "label_official": "2",
+        "text": "建築物に設ける排水のための配管設備の末端は、公共下水道、都市下水路その他の排水施設に排水上有効に連結しなければならない。"
+      },
+      {
+        "label_official": "3",
+        "text": "建築物(換気設備を設けるべき調理室等を除く。)に設ける自然換気設備の給気口は、居室の天井の高さの1/2 以下の高さの位置に設け、常時外気に開放された構造としなければならない。"
+      },
+      {
+        "label_official": "4",
+        "text": "住宅の浴室(常時開放された開口部はないものとする。)において、密閉式燃焼器具のみを設けた場合には、換気設備を設けなくてもよい。"
+      },
+      {
+        "label_official": "5",
+        "text": "地上2 階建て、延べ面積1,000 m²の建築物に設ける換気設備の風道は、不燃材料で造らなければならない。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "建築基準法について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q5.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。建築設備。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "法令は2021年1月1日現在の規定に基づきます。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築設備に関する次の記述のうち、建築基準法上、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。水洗便所には、採光及び換気のため直接外気に接する窓を設け、又はこれに代わる設備をしなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q5.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。建築物に設ける排水のための配管設備の末端は、公共下水道、都市下水路その他の排水施設に排水上有効に連結しなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q5.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。建築物、換気設備を設けるべき調理室等を除く。に設ける自然換気設備の給気口は、居室の天井の高さの2分の1 以下の高さの位置に設け、常時外気に開放された構造としなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q5.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。住宅の浴室、常時開放された開口部はないものとする。において、密閉式燃焼器具のみを設けた場合には、換気設備を設けなくてもよい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q5.08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。地上2 階建て、延べ面積1000 平方メートルの建築物に設ける換気設備の風道は、不燃材料で造らなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q5.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.10",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。地上2 階建て、延べ面積1000 平方メートルの建築物に設ける換気設備の風道は、不燃材料で造らなければならない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q5.11",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、地上2 階建て、延べ面積1000 平方メートルの建築物に設ける換気設備の風道は、不燃材料で造らなければならない、という内容でした。施行令第129条の2の4が風道に不燃材料を求めるのは、地上3階以上、地階に居室がある、延べ面積が3000 平方メートルを超える、のいずれかに当たる建築物です。地上2階、1000 平方メートルという条件だけでは該当しない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q5.12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、水洗便所には、採光及び換気のため直接外気に接する窓を設け、又はこれに代わる設備をしなければならない、という内容でした。水洗便所には直接外気に接する採光、換気用の窓か、これに代わる設備を設ける。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q5.13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、公共下水道、都市下水路その他の排水施設に排水上有効に連結しなければならない、という内容でした。排水管の末端は、排水施設に流れを確保できるよう有効に連結する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q5.14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、)に設ける自然換気設備の給気口は、居室の天井の高さの2分の1 以下の高さの位置に設け、という内容でした。自然換気設備は、給気口を天井高さの半分以下の位置に設け、常時外気に開放する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q5.15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、)において、密閉式燃焼器具のみを設けた場合には、換気設備を設けなくてもよい、という内容でした。密閉式燃焼器具は室内の空気を燃焼に使用しない。施行令上、設問条件では燃焼に伴う換気設備の対象外となる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q5.16",
+      "role": "summary",
+      "source_ref": "choices[5]",
+      "say": "地上2階、1000 平方メートルという条件だけでは該当しない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "水洗便所には、採光及び換気のため直接外気に接する窓を設け、又はこれに代わる設備をしなければならない",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q5.12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "公共下水道、都市下水路その他の排水施設に排水上有効に連結しなければならない",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q5.13"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": ")に設ける自然換気設備の給気口は、居室の天井の高さの1/2 以下の高さの位置に設け",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q5.14"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": ")において、密閉式燃焼器具のみを設けた場合には、換気設備を設けなくてもよい",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q5.15"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "地上2 階建て、延べ面積1,000 m²の建築物に設ける換気設備の風道は、不燃材料で造らなければならない",
+      "error_span": "地上2 階建て、延べ面積1,000 m²の建築物に設ける換気設備の風道は、不燃材料で造らなければならない",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q5.11"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1/2",
+      "meaning": "分数",
+      "reading": "2分の1"
+    },
+    {
+      "literal": "(換気設備を設けるべき調理室等を除く。)",
+      "meaning": "補足を区切って読む",
+      "reading": "換気設備を設けるべき調理室等を除く"
+    },
+    {
+      "literal": "(常時開放された開口部はないものとする。)",
+      "meaning": "補足を区切って読む",
+      "reading": "常時開放された開口部はないものとする"
+    },
+    {
+      "literal": "²",
+      "meaning": "指数",
+      "reading": "の2乗"
+    },
+    {
+      "literal": "mの2乗",
+      "meaning": "単位",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": ",",
+      "meaning": "桁区切り",
+      "reading": ""
+    },
+    {
+      "literal": "「",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "・",
+      "meaning": "書式",
+      "reading": ""
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "建築設備の根拠",
+      "source": "https://laws.e-gov.go.jp/law/325CO0000000338_20200907_502CO0000000268"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q5.11",
+      "kind": "compare",
+      "title": "建築設備",
+      "rows": [],
+      "error_span": "地上2 階建て、延べ面積1,000 m²の建築物に設ける換気設備の風道は、不燃材料で造らなければならない",
+      "caption": "施行令第129条の2の4が風道に不燃材料を求めるのは、地上3階以上"
+    }
+  ]
+}

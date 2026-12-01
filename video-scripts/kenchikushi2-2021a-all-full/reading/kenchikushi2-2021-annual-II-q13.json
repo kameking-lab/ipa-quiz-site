@@ -1,0 +1,352 @@
+{
+  "question_id": "kenchikushi2-2021-annual-II-q13",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2021-1st-gakka1_2.pdf#page=20",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2021-1st-gokakukijun.pdf",
+    "law_reference_date": "2021-01-01"
+  },
+  "original": {
+    "prompt": "2 階建て、延べ面積300 m²の次の建築物のうち、建築基準法上、新築してはならないものはどれか。ただし、特定行政庁の許可は受けないものとし、用途地域以外の地域、地区等は考慮しないものとする。",
+    "conditions": [
+      "法令は2021年1月1日現在の規定に基づきます。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "工業専用地域内の「銀行の支店」"
+      },
+      {
+        "label_official": "2",
+        "text": "田園住居地域内の「地域で生産された農産物を材料とする料理の提供を主たる目的とする飲食店」"
+      },
+      {
+        "label_official": "3",
+        "text": "第二種住居地域内の「ぱちんこ屋」"
+      },
+      {
+        "label_official": "4",
+        "text": "第二種低層住居専用地域内の「日用品の販売を主たる目的とする店舗」"
+      },
+      {
+        "label_official": "5",
+        "text": "第一種低層住居専用地域内の「老人福祉センター」"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "建築基準法について、条件に合うものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q13.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。用途制限。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "法令は2021年1月1日現在の規定に基づきます。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "2 階建て、延べ面積300 平方メートルの次の建築物のうち、建築基準法上、新築してはならないものはどれか。ただし、特定行政庁の許可は受けないものとし、用途地域以外の地域、地区等は考慮しないものとする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。工業専用地域内の、銀行の支店。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q13.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。田園住居地域内の、地域で生産された農産物を材料とする料理の提供を主たる目的とする飲食店。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q13.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。第二種住居地域内の、ぱちんこ屋。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q13.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。第二種低層住居専用地域内の、日用品の販売を主たる目的とする店舗。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q13.08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。第一種低層住居専用地域内の、老人福祉センター。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q13.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法について、条件に合うものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.10",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。第二種低層住居専用地域内の、日用品の販売を主たる目的とする店舗。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q13.11",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、第二種低層住居専用地域内の、日用品の販売を主たる目的とする店舗、という内容でした。第二種低層住居専用地域で許容される日用品販売店舗は、施行令第130条の5の2により、その用途の部分の床面積の合計が150 平方メートル以内で、3階以上に設けないものに限られる。設問の店舗は300 平方メートルで面積の条件を超える。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q13.12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、工業専用地域内の、銀行の支店、という内容でした。法別表第二では工業専用地域の銀行支店を禁止する用途に掲げていない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q13.13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、田園住居地域内の、地域で生産された農産物を材料とする料理の提供を主たる目的とする飲食店、という内容でした。地域の農産物を使う小規模な飲食店は、田園住居地域の許容用途に当たる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q13.14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、第二種住居地域内の、ぱちんこ屋、という内容でした。ぱちんこ屋は第二種住居地域で建築できる用途に含まれ、この規模は許容範囲内です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q13.15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、第一種低層住居専用地域内の、老人福祉センター、という内容でした。老人福祉センターは、施行令で定める規模内なら第一種低層住居専用地域で建築できます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q13.16",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "設問の店舗は300 平方メートルで面積の条件を超える。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "工業専用地域内の「銀行の支店」",
+      "error_span": "工業専用地域内の「銀行の支店」",
+      "reason_mode": "brief",
+      "covered_by": [
+        "q13.12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "田園住居地域内の「地域で生産された農産物を材料とする料理の提供を主たる目的とする飲食店」",
+      "error_span": "田園住居地域内の「地域で生産された農産物を材料とする料理の提供を主たる目的とする飲食店」",
+      "reason_mode": "brief",
+      "covered_by": [
+        "q13.13"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "第二種住居地域内の「ぱちんこ屋」",
+      "error_span": "第二種住居地域内の「ぱちんこ屋」",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q13.14"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "第二種低層住居専用地域内の「日用品の販売を主たる目的とする店舗」",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q13.11"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "第一種低層住居専用地域内の「老人福祉センター」",
+      "error_span": "第一種低層住居専用地域内の「老人福祉センター」",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q13.15"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "²",
+      "meaning": "指数",
+      "reading": "の2乗"
+    },
+    {
+      "literal": "mの2乗",
+      "meaning": "単位",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "「",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "」」",
+      "meaning": "書式",
+      "reading": ""
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "用途制限の根拠",
+      "source": "https://laws.e-gov.go.jp/law/325AC0000000201_20200907_502AC0000000043"
+    },
+    {
+      "claim": "用途制限の根拠",
+      "source": "https://laws.e-gov.go.jp/law/325CO0000000338_20200907_502CO0000000268"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q13.11",
+      "kind": "compare",
+      "title": "用途制限",
+      "rows": [
+        [
+          "記述のポイント",
+          "第二種低層住居専用地域内の「日用品の販売を主たる目的とする店舗」"
+        ],
+        [
+          "判断の根拠",
+          "第二種低層住居専用地域で許容される日用品販売店舗は、施行令第130条の5の2により"
+        ]
+      ]
+    },
+    {
+      "after_segment": "q13.12",
+      "kind": "compare",
+      "title": "用途制限",
+      "rows": [],
+      "error_span": "工業専用地域内の「銀行の支店」",
+      "caption": "法別表第二では工業専用地域の銀行支店を禁止する用途に掲げていない"
+    }
+  ]
+}
