@@ -1,0 +1,161 @@
+{
+  "question_id": "kikai-shiage1-2023-early-gakka-a-020",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B31-%E4%BB%95%E4%B8%8A%E3%81%92%EF%BC%88%E6%A9%9F%E6%A2%B0%E7%B5%84%E7%AB%8B%E4%BB%95%E4%B8%8A%E3%81%92%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B31-%E4%BB%95%E4%B8%8A%E3%81%92%EF%BC%88%E6%A9%9F%E6%A2%B0%E7%B5%84%E7%AB%8B%E4%BB%95%E4%B8%8A%E3%81%92%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf",
+    "law_reference_date": null
+  },
+  "original": {
+    "prompt": "労働安全衛生法関係法令によれば、機械間又は機械と他の設備との間に設ける通路の幅は、50 cmあればよいとされている。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "×",
+    "question_official_label": "A群 20"
+  },
+  "ask": {
+    "text": "機械間の通路幅について、この記述は正しいですか。まるかばつを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q20.title1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。機械間の通路幅。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q20.prompt1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "労働安全衛生法関係法令によれば、機械間又は機械と他の設備との間に設ける通路の幅は、50センチメートルあればよいとされている。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.choice1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q20.choice2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q20.ask1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "機械間の通路幅について、この記述は正しいですか。まるかばつを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q20.reveal1",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。記述は誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q20.reason1",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "機械間などの通路幅は50センチメートルあればよいという記述でした。対象は機械と機械の間、または機械と他の設備との間の通路です。労働安全衛生規則では、この通路の幅は80センチメートル以上です。50センチメートルでは足りません。",
+      "transform_codes": [],
+      "choice_label": "×"
+    },
+    {
+      "id": "q20.summary1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "機械間などの通路は、幅80センチメートル以上を確保します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "正しい",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q20.reason1"
+      ]
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "誤り",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q20.reason1"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "機械間などの通路は、幅80センチメートル以上を確保します。",
+      "source": "https://laws.e-gov.go.jp/law/347M50002000032#Mp-At_543"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "50 cm",
+      "meaning": "値と単位",
+      "reading": "50センチメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q20.reason1",
+        "q20.summary1"
+      ],
+      "kind": "compare",
+      "title": "機械間の通路幅",
+      "rows": [
+        [
+          "設問の幅",
+          "50 cm"
+        ],
+        [
+          "規則の最小幅",
+          "80 cm"
+        ]
+      ],
+      "progressive": false,
+      "caption": "規則の最小幅を確認"
+    }
+  ]
+}
