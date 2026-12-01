@@ -1,0 +1,216 @@
+{
+  "question_id": "lckohyo-LC20262119-q12",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.exam.or.jp/wp-content/uploads/2026/10/LC20262119.pdf#page=7",
+    "answer_url": "https://www.exam.or.jp/wp-content/uploads/2026/10/LC20262119.pdf#page=7"
+  },
+  "original": {
+    "prompt": "毎分20Ｌの呼吸を行う潜水者が、水深10ｍにおいて、空気圧力19ＭPa(ゲージ圧力)の空気ボンベを使用してスクーバ式潜水により70分間潜水業務を行う場合に最低限必要なボンベの内容積に最も近いものは次のうちどれか。ただし、空気ボンベの残圧が５ＭPa(ゲージ圧力)になったら浮上するものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "10 Ｌ"
+      },
+      {
+        "label_official": "2",
+        "text": "12 Ｌ"
+      },
+      {
+        "label_official": "3",
+        "text": "14 Ｌ"
+      },
+      {
+        "label_official": "4",
+        "text": "20 Ｌ"
+      },
+      {
+        "label_official": "5",
+        "text": "24 Ｌ"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "指定の残圧で浮上する条件で、必要なボンベ内容積に最も近いものはどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": null,
+      "say": "問12。ボンベの必要内容積。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "毎分20リットルの呼吸を行う潜水者が、水深10メートルにおいて、空気圧力19メガパスカル、ゲージ圧力の空気ボンベを使用してスクーバ式潜水により70分間潜水業務を行う場合に最低限必要なボンベの内容積に最も近いものは次のうちどれか。ただし、空気ボンベの残圧が5メガパスカル、ゲージ圧力になったら浮上するものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。10リットル。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。12リットル。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。14リットル。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。20リットル。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。24リットル。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "指定の残圧で浮上する条件で、必要なボンベ内容積に最も近いものはどれですか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。20リットルです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "水深10メートルの絶対圧は水面の約2倍です。大気圧に換算して、20リットル毎分に2と70分を掛け、2800リットルが必要です。使える圧力は19から残圧5を引いた14メガパスカルで、大気圧の140倍です。2800リットルを140で割り、必要な内容積は20リットルです。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "必要な呼吸量とボンベから出せる量は、同じ圧力を基準に比較します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "10 Ｌ",
+      "error_span": "10 Ｌ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "12 Ｌ",
+      "error_span": "12 Ｌ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "14 Ｌ",
+      "error_span": "14 Ｌ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "20 Ｌ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "24 Ｌ",
+      "error_span": "24 Ｌ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "L",
+      "meaning": "単位",
+      "reading": "リットル"
+    },
+    {
+      "literal": "m",
+      "meaning": "単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "MPa",
+      "meaning": "単位",
+      "reading": "メガパスカル"
+    }
+  ]
+}
