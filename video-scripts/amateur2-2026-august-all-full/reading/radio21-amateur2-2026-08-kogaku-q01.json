@@ -1,0 +1,308 @@
+{
+  "question_id": "radio21-amateur2-2026-08-kogaku-q01",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/1/ama-2-kogaku.pdf",
+    "answer_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/1/ama-2-kogaku-kaito.pdf",
+    "attribution": "出典：公益財団法人日本無線協会"
+  },
+  "original": {
+    "prompt": "次の記述は、物質の電気抵抗について述べたものである。□内に入れるべき字句の正しい組合せを下の番号から選べ。\n(1) ある長さと断面積を持ち、全体が同じ材質でできている物質の電気抵抗の値は、一定の温度において、断面積に［A］。\n(2) 長さが1〔m〕、断面積が1〔m²〕の物質の電気抵抗ρをその物質の抵抗率といい、その単位は［B］である。\n(3) 一般に、長さがl〔m〕、断面積がA〔m²〕の均一な物質の電気抵抗Rは、ρを用いて次の式で表される。R＝［C］〔Ω〕",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "A：比例する、B：〔Ω/m〕、C：ρl/A"
+      },
+      {
+        "label_official": "2",
+        "text": "A：比例する、B：〔Ω・m〕、C：A/(ρl)"
+      },
+      {
+        "label_official": "3",
+        "text": "A：反比例する、B：〔Ω/m〕、C：A/(ρl)"
+      },
+      {
+        "label_official": "4",
+        "text": "A：反比例する、B：〔Ω・m〕、C：ρl/A"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "物質の電気抵抗と抵抗率の空欄に入る、正しい組合せを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。物質の電気抵抗。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述は、物質の電気抵抗について述べたものである。空欄内に入れるべき字句の正しい組合せを下の番号から選べ。括弧1括弧閉じある長さと断面積を持ち、全体が同じ材質でできている物質の電気抵抗の値は、一定の温度において、断面積に、空欄エー。括弧2括弧閉じ長さが1メートル、断面積が1平方メートルの物質の電気抵抗ローをその物質の抵抗率といい、その単位は、空欄ビー、である。括弧3括弧閉じ一般に、長さがエルメートル、断面積が空欄エー平方メートルの均一な物質の電気抵抗アールは、ローを用いて次の式で表される。アール、イコール、空欄シー、オーム。",
+      "transform_codes": [
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、空欄エーは、比例する、空欄ビーは、オーム毎メートル、空欄シーは、断面積エーで、抵抗率ローと長さエルの積を割った値。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、空欄エーは、比例する、空欄ビーは、オームメートル、空欄シーは、断面積エーを、抵抗率ローと長さエルの積で割った値。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、空欄エーは、反比例する、空欄ビーは、オーム毎メートル、空欄シーは、断面積エーを、抵抗率ローと長さエルの積で割った値。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、空欄エーは、反比例する、空欄ビーは、オームメートル、空欄シーは、断面積エーで、抵抗率ローと長さエルの積を割った値。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "物質の電気抵抗と抵抗率の空欄に入る、正しい組合せを一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。空欄エーは、反比例する、空欄ビーは、オームメートル、空欄シーは、断面積エーで、抵抗率ローと長さエルの積を割った値。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "アール、イコール、断面積エーで、抵抗率ローと長さエルの積を割った値より、抵抗は断面積に反比例する。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、シーの式断面積エーで、抵抗率ローと長さエルの積を割った値は正しいが、抵抗は断面積に反比例し、抵抗率の単位は、オームメートル、なので、エーとビーが誤り。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、抵抗率の単位だけは正しい。抵抗は断面積に反比例し、式はアール、イコール、断面積エーで、抵抗率ローと長さエルの積を割った値なので、エーとシーが誤り。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、断面積との関係は正しいが、抵抗率の単位と式が誤り。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ロー、イコール、アールの添字エー、エルの次元はオームメートルとなり、三つとも整合する。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "A：比例する、B：〔Ω/m〕、C：ρl/A",
+      "error_span": "A：比例する、B：〔Ω/m〕、C：ρl/A",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "A：比例する、B：〔Ω・m〕、C：A/(ρl)",
+      "error_span": "A：比例する、B：〔Ω・m〕、C：A/(ρl)",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "A：反比例する、B：〔Ω/m〕、C：A/(ρl)",
+      "error_span": "A：反比例する、B：〔Ω/m〕、C：A/(ρl)",
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "A：反比例する、B：〔Ω・m〕、C：ρl/A",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-main"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "〔m〕",
+      "meaning": "数値・単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "〔m²〕",
+      "meaning": "数値・単位",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "〔Ω〕",
+      "meaning": "数値・単位",
+      "reading": "オーム"
+    },
+    {
+      "literal": "□",
+      "meaning": "ラベルまたは略号",
+      "reading": "空欄"
+    },
+    {
+      "literal": "ρ",
+      "meaning": "式または演算",
+      "reading": "ロー"
+    },
+    {
+      "literal": "=",
+      "meaning": "式または演算",
+      "reading": "、イコール、"
+    },
+    {
+      "literal": "(",
+      "meaning": "式または演算",
+      "reading": "括弧"
+    },
+    {
+      "literal": ")",
+      "meaning": "式または演算",
+      "reading": "括弧閉じ"
+    },
+    {
+      "literal": "［",
+      "meaning": "式または演算",
+      "reading": "、"
+    },
+    {
+      "literal": "］",
+      "meaning": "式または演算",
+      "reading": "、"
+    },
+    {
+      "literal": "ρl/A",
+      "meaning": "式または演算",
+      "reading": "断面積エーで、抵抗率ローと長さエルの積を割った値"
+    },
+    {
+      "literal": "Ω/m",
+      "meaning": "式または演算",
+      "reading": "オーム毎メートル"
+    },
+    {
+      "literal": "A/(ρl)",
+      "meaning": "式または演算",
+      "reading": "断面積エーを、抵抗率ローと長さエルの積で割った値"
+    },
+    {
+      "literal": "Ω・m",
+      "meaning": "ラベルまたは略号",
+      "reading": "オームメートル"
+    },
+    {
+      "literal": "C",
+      "meaning": "ラベルまたは略号",
+      "reading": "シー"
+    },
+    {
+      "literal": "A",
+      "meaning": "ラベルまたは略号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "ラベルまたは略号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "RA",
+      "meaning": "ラベルまたは略号",
+      "reading": "アールの添字エー"
+    },
+    {
+      "literal": "/",
+      "meaning": "区切りまたは記号",
+      "reading": "、"
+    }
+  ]
+}

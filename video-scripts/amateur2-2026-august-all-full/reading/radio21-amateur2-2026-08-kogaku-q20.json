@@ -1,0 +1,225 @@
+{
+  "question_id": "radio21-amateur2-2026-08-kogaku-q20",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/1/ama-2-kogaku.pdf",
+    "answer_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/1/ama-2-kogaku-kaito.pdf",
+    "attribution": "出典：公益財団法人日本無線協会"
+  },
+  "original": {
+    "prompt": "図に示す電源用整流回路の名称として、正しいものを下の番号から選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "三相全波倍電圧整流回路"
+      },
+      {
+        "label_official": "2",
+        "text": "単相半波整流回路"
+      },
+      {
+        "label_official": "3",
+        "text": "単相半波倍電圧整流回路"
+      },
+      {
+        "label_official": "4",
+        "text": "単相全波倍電圧整流回路"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "図に示す電源用整流回路の名称として、正しいものを下の番号から選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。電源用整流回路。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図に示す電源用整流回路の名称として、正しいものを下の番号から選べ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "変成器の二次側に二つのダイオードと二つのコンデンサがつながっています。二つのコンデンサは出力のプラスとマイナスの間に直列に並び、その中点は変成器の二次側の片端につながっています。",
+      "transform_codes": [
+        "figure",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、三相全波倍電圧整流回路。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、単相半波整流回路。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、単相半波倍電圧整流回路。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、単相全波倍電圧整流回路。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "図に示す電源用整流回路の名称として、正しいものを下の番号から選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。単相全波倍電圧整流回路。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "単相交流の正負それぞれの半周期で2個のダイオードが交互に導通して各コンデンサを充電し、直列合成電圧を出力する全波倍電圧整流回路である。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、図の入力は一つの変成器二次巻線から供給される単相回路であり、三相回路ではない。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、図には2個のダイオードと直列に積み重なる2個のコンデンサがあり、単純な半波整流回路ではなく倍電圧回路を構成している。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、各半周期で別々のダイオードが導通して2個のコンデンサを充電し、両端の電圧を加算して出力するため、全波倍電圧整流回路である。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "単相交流の正負それぞれの半周期で2個のダイオードが交互に導通して各コンデンサを充電し、直列合成電圧を出力する全波倍電圧整流回路である。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "三相全波倍電圧整流回路",
+      "error_span": "三相全波倍電圧整流回路",
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "単相半波整流回路",
+      "error_span": "単相半波整流回路",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "単相半波倍電圧整流回路",
+      "error_span": "単相半波倍電圧整流回路",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "単相全波倍電圧整流回路",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "",
+      "source_images": [
+        "/questions/amateur2/2026-08-kogaku-q20.png"
+      ]
+    }
+  ]
+}
