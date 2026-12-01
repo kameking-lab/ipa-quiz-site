@@ -1,0 +1,192 @@
+{
+  "question_id": "katei-hoiku-2022-first-gakka-q67",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.katei-ed.or.jp/custom_contents/cms_rwd/linkfile/R7kango1_mondai.pdf#page=8",
+    "answer_url": "https://www.katei-ed.or.jp/custom_contents/cms_rwd/linkfile/R7kango1_kaito.pdf#page=8"
+  },
+  "original": {
+    "prompt": "次の記述の正誤を答えなさい。\n出生後1年くらいまでの子供は，胎盤や母乳を通して得られた母親からの免疫物質によって守られている。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "○"
+      },
+      {
+        "label_official": "×",
+        "text": "×"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "記述は正しいですか、誤りですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q67.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問67。出生後1年くらいまでの子供。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q67.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述の正誤を答えなさい。出生後1年くらいまでの子供は、胎盤や母乳を通して得られた母親からの免疫物質によって守られている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q67.03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q67.04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q67.05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "記述は正しいですか、誤りですか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q67.06",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。記述は誤りです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q67.07",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "問題文は、出生後1年くらいまでの子供は、胎盤や母乳を通して得られた母親からの免疫物質によって守られている、と述べていました。母体から胎盤を通じて移る抗体は、生後数か月で減少していく。母乳から摂る免疫成分とは働き方や持続が異なる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q67.08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "母乳から摂る免疫成分とは働き方や持続が異なる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "○",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q67.07"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "×",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q67.07"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q67.07"
+      ],
+      "kind": "compare",
+      "title": "出生後1年くらいまでの子供",
+      "rows": [
+        [
+          "ばつ",
+          "母体から胎盤を通じて移る抗体は、生後数か月で減少していく"
+        ]
+      ],
+      "caption": "出生後1年くらいまでの子供の要点",
+      "progressive": false
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "×",
+      "meaning": "選択肢の記号",
+      "reading": "ばつ"
+    },
+    {
+      "literal": "○",
+      "meaning": "選択肢の記号",
+      "reading": "まる"
+    }
+  ]
+}

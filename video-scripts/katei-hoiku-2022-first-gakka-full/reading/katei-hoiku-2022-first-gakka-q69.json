@@ -1,0 +1,192 @@
+{
+  "question_id": "katei-hoiku-2022-first-gakka-q69",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.katei-ed.or.jp/custom_contents/cms_rwd/linkfile/R7kango1_mondai.pdf#page=8",
+    "answer_url": "https://www.katei-ed.or.jp/custom_contents/cms_rwd/linkfile/R7kango1_kaito.pdf#page=8"
+  },
+  "original": {
+    "prompt": "次の記述の正誤を答えなさい。\n誤飲をした場合，子供の状況をよく確認し，医薬品，洗剤，灯油など誤飲した物質によって初期の対応が異なるので，医療機関などに問い合わせて指示を仰ぐ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "○"
+      },
+      {
+        "label_official": "×",
+        "text": "×"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "記述は正しいですか、誤りですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q69.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問69。家庭看護。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q69.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述の正誤を答えなさい。誤飲をした場合、子供の状況をよく確認し、医薬品、洗剤、灯油など誤飲した物質によって初期の対応が異なるので、医療機関などに問い合わせて指示を仰ぐ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q69.03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q69.04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q69.05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "記述は正しいですか、誤りですか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q69.06",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。記述は正しいです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q69.07",
+      "role": "reason",
+      "source_ref": "choices[○]",
+      "say": "問題文は、誤飲をした場合、子供の状況をよく確認し、医薬品、洗剤、灯油など誤飲した物質によって初期の対応が異なるので、医療機関などに問い合わせて指示を仰ぐ、と述べていました。物質によって必要な対応が異なるため、製品名や量、症状などを伝えて医療機関などの指示を受ける。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q69.08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "物質によって必要な対応が異なるため、製品名や量、症状などを伝えて医療機関などの指示を受ける。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "○",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q69.07"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "×",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q69.07"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q69.07"
+      ],
+      "kind": "compare",
+      "title": "家庭看護",
+      "rows": [
+        [
+          "まる",
+          "物質によって必要な対応が異なるため、製品名や量"
+        ]
+      ],
+      "caption": "家庭看護の要点",
+      "progressive": false
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "×",
+      "meaning": "選択肢の記号",
+      "reading": "ばつ"
+    },
+    {
+      "literal": "○",
+      "meaning": "選択肢の記号",
+      "reading": "まる"
+    }
+  ]
+}
