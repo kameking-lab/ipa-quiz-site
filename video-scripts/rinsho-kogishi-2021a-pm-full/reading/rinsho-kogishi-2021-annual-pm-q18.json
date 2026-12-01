@@ -1,0 +1,316 @@
+{
+  "question_id": "rinsho-kogishi-2021-annual-pm-q18",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/35pm.pdf#page=7",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/35ans.pdf"
+  },
+  "original": {
+    "prompt": "慢性腎臓病(CKD)の重症度分類に用いられるのはどれか。\n\na. 血圧\nb. 年齢\nc. 尿タンパク定量\nd. eGFR\ne. 血中尿素窒素値",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "a、b、c"
+      },
+      {
+        "label_official": "2",
+        "text": "a、b、e"
+      },
+      {
+        "label_official": "3",
+        "text": "a、d、e"
+      },
+      {
+        "label_official": "4",
+        "text": "b、c、d"
+      },
+      {
+        "label_official": "5",
+        "text": "c、d、e"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "慢性腎臓病、CKD、の重症度分類に用いられるのはどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q18.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。臨床工学の基礎。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "慢性腎臓病、CKD、の重症度分類に用いられるのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q18.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "aは、血圧。bは、年齢。cは、尿タンパク定量。dは、eGFR。eは、血中尿素窒素値。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。a、血圧。b、年齢。c、尿タンパク定量。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q18.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。a、血圧。b、年齢。e、血中尿素窒素値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q18.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。a、血圧。d、eGFR。e、血中尿素窒素値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q18.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。b、年齢。c、尿タンパク定量。d、eGFR。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q18.08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。c、尿タンパク定量。d、eGFR。e、血中尿素窒素値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q18.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "慢性腎臓病、CKD、の重症度分類に用いられるのはどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.10",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は、4番。b、年齢。c、尿タンパク定量。d、eGFRです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q18.11",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、b、年齢。c、尿タンパク定量。d、eGFRという内容でした。公式採点ではこの組合せを採用。尿蛋白とeGFRは直接の分類要素で、年齢はeGFRの推算に関わる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q18.12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、a、血圧。b、年齢。c、尿タンパク定量という内容でした。aを含む。血圧は診療上重要だが、CGA分類の独立した区分軸ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q18.13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、a、血圧。b、年齢。e、血中尿素窒素値という内容でした。a、eを含む。血圧も尿素窒素も重症度表の独立した区分軸ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q18.14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、a、血圧。d、eGFR。e、血中尿素窒素値という内容でした。a、eを含み、尿蛋白の情報がない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q18.15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、c、尿タンパク定量。d、eGFR。e、血中尿素窒素値という内容でした。c、dは直接の評価項目だが、eの尿素窒素は分類区分に使わない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q18.16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "尿蛋白とeGFRは直接の分類要素で、年齢はeGFRの推算に関わる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "a、b、c",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q18.12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "a、b、e",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q18.13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "a、d、e",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q18.14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "b、c、d",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q18.11"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "c、d、e",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q18.15"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題時点の公式資料",
+      "source": "https://www.mhlw.go.jp/content/12400000/001225584.pdf"
+    },
+    {
+      "claim": "出題時点の公式資料",
+      "source": "https://cdn.jsn.or.jp/medic/guideline/pdf/guide/001-294.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q18.11",
+        "q18.12",
+        "q18.13",
+        "q18.14"
+      ],
+      "kind": "compare",
+      "title": "臨床工学の基礎",
+      "rows": [
+        [
+          "4番",
+          "公式採点ではこの組合せを採用"
+        ],
+        [
+          "1番",
+          "aを含む"
+        ],
+        [
+          "2番",
+          "a、eを含む"
+        ],
+        [
+          "3番",
+          "a、eを含み、尿蛋白の情報がない"
+        ]
+      ],
+      "active": {
+        "q18.11": 0,
+        "q18.12": 1,
+        "q18.13": 2,
+        "q18.14": 3
+      }
+    }
+  ]
+}

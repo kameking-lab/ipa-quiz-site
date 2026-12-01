@@ -1,0 +1,325 @@
+{
+  "question_id": "rinsho-kogishi-2021-annual-pm-q58",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/35pm.pdf#page=24",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/35ans.pdf"
+  },
+  "original": {
+    "prompt": "図は入力値の平均を求めるフローチャートである。(a)、(b)に入る組合せはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "(a)n ← n + x (b)s ← s + 1"
+      },
+      {
+        "label_official": "2",
+        "text": "(a)n ← n + n (b)s ← s + n"
+      },
+      {
+        "label_official": "3",
+        "text": "(a)n ← n + 1 (b)s ← s + x"
+      },
+      {
+        "label_official": "4",
+        "text": "(a)n ← n + s (b)s ← x + 1"
+      },
+      {
+        "label_official": "5",
+        "text": "(a)n ← n + x (b)s ← s + s"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "a、b、に入る組合せはどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q58.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問58。臨床工学の基礎。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q58.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q58.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図は入力値の平均を求めるフローチャートである。a、b、に入る組合せはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q58.04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "nとsを0で初期化し、入力xが0以上なら処理、a、b、を実行して入力に戻る。負ならn分のsを出力する。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q58.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。a、n へ左向き n たす x 、b、s へ左向き s たす 1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q58.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。a、n へ左向き n たす n 、b、s へ左向き s たす n。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q58.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。a、n へ左向き n たす 1 、b、s へ左向き s たす x。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q58.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。a、n へ左向き n たす s 、b、s へ左向き x たす 1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q58.09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。a、n へ左向き n たす x 、b、s へ左向き s たす s。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q58.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "a、b、に入る組合せはどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q58.11",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は、3番。a、n へ左向き n たす 1 、b、s へ左向き s たす x。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q58.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、a、n へ左向き n たす 1 、b、s へ左向き s たす xという内容でした。nを1増やしsにxを足すので、件数と合計を正しく更新する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q58.13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、a、n へ左向き n たす x 、b、s へ左向き s たす 1という内容でした。入力値を件数に加え、合計に1を加えており、役割が逆。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q58.14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、a、n へ左向き n たす n 、b、s へ左向き s たす nという内容でした。n たす nは件数の加算にならず、sにも入力値xが加わらない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q58.15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、a、n へ左向き n たす s 、b、s へ左向き x たす 1という内容でした。件数が合計に依存し、sも以前の合計を引き継がない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q58.16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、a、n へ左向き n たす x 、b、s へ左向き s たす sという内容でした。nにxを足しても件数にならず、s たす sには入力値が入らない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q58.17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "nを1増やしsにxを足すので、件数と合計を正しく更新する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "(a)n ← n + x (b)s ← s + 1",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q58.13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "(a)n ← n + n (b)s ← s + n",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q58.14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "(a)n ← n + 1 (b)s ← s + x",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q58.12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "(a)n ← n + s (b)s ← x + 1",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q58.15"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "(a)n ← n + x (b)s ← s + s",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q58.16"
+    }
+  ],
+  "imageUrls": [
+    "https://kakomon-ai.jp/questions/rinsho-kogishi/2021/2021-pm-q58.webp"
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "full",
+      "gist_note": "nとsを0で初期化し、入力xが0以上なら処理(a)(b)を実行して入力に戻る。負ならs/nを出力する。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q58.12",
+        "q58.13",
+        "q58.14",
+        "q58.15"
+      ],
+      "kind": "compare",
+      "title": "臨床工学の基礎",
+      "rows": [
+        [
+          "3番",
+          "nを1増やしsにxを足すので、件数と合計を正しく更新する"
+        ],
+        [
+          "1番",
+          "入力値を件数に加え、合計に1を加えており、役割が逆"
+        ],
+        [
+          "2番",
+          "n たす nは件数の加算にならず、sにも入力値xが加わらない"
+        ],
+        [
+          "4番",
+          "件数が合計に依存し、sも以前の合計を引き継がない"
+        ]
+      ],
+      "active": {
+        "q58.12": 0,
+        "q58.13": 1,
+        "q58.14": 2,
+        "q58.15": 3
+      }
+    }
+  ]
+}

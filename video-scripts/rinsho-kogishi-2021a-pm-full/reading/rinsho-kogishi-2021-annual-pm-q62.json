@@ -1,0 +1,321 @@
+{
+  "question_id": "rinsho-kogishi-2021-annual-pm-q62",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/35pm.pdf#page=25",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/35ans.pdf"
+  },
+  "original": {
+    "prompt": "図のシステム関数(Y/X)はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "2s"
+      },
+      {
+        "label_official": "2",
+        "text": "1/(2s)"
+      },
+      {
+        "label_official": "3",
+        "text": "1/(1 + 2s)"
+      },
+      {
+        "label_official": "4",
+        "text": "1/(1 + s)"
+      },
+      {
+        "label_official": "5",
+        "text": "2/(2 + s)"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "図のシステム関数、X分のY、はどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q62.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問62。臨床工学の基礎。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q62.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q62.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のシステム関数、X分のY、はどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q62.04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "XからYへの順方向経路と、Yを2秒倍して加算点の負側へ戻す帰還経路。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q62.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。2秒。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q62.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。1スラッシュ、2秒。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q62.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。1スラッシュ、1 たす 2秒。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q62.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。1スラッシュ、1 たす s。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q62.09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。2スラッシュ、2 たす s。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q62.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "図のシステム関数、X分のY、はどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q62.11",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は、3番。1スラッシュ、1 たす 2秒です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q62.12",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件を確認します。2秒。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q62.13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、1スラッシュ、1 たす 2秒という内容でした。Y、1 たす 2秒、 イコール Xを満たす。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q62.14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、2秒という内容でした。2秒は帰還経路の伝達関数だけを取り出したもの。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q62.15",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、1スラッシュ、2秒という内容でした。順方向の信号を合成した1 たす 2秒が分母に必要。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q62.16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、1スラッシュ、1 たす sという内容でした。帰還経路の係数2が抜けている。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q62.17",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、2スラッシュ、2 たす sという内容でした。この式は1スラッシュ、1 たす 2分のs、で、帰還経路を2分のsとした場合に相当する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q62.18",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "Y、1 たす 2秒、 イコール Xを満たす。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "2s",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q62.14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "1/(2s)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q62.15"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "1/(1 + 2s)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q62.13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "1/(1 + s)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q62.16"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "2/(2 + s)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q62.17"
+    }
+  ],
+  "imageUrls": [
+    "https://kakomon-ai.jp/questions/rinsho-kogishi/2021/2021-pm-q62.webp"
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "XからYへの順方向経路と、Yを2s倍して加算点の負側へ戻す帰還経路。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q62.12",
+        "q62.13",
+        "q62.18"
+      ],
+      "kind": "calc",
+      "title": "臨床工学の基礎",
+      "rows": [
+        [
+          "計算 1",
+          "Y=X−2sYを解くと、Y/X=1/(1+2s)となる"
+        ]
+      ],
+      "pinned_numbers": [
+        "2s"
+      ],
+      "progressive": false
+    }
+  ]
+}

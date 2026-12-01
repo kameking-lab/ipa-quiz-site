@@ -1,0 +1,295 @@
+{
+  "question_id": "rinsho-kogishi-2021-annual-pm-q77",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/35pm.pdf#page=30",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/35ans.pdf"
+  },
+  "original": {
+    "prompt": "透析量を表す尿素の治療指標はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "除去率"
+      },
+      {
+        "label_official": "2",
+        "text": "Kt/V"
+      },
+      {
+        "label_official": "3",
+        "text": "週平均濃度(TAC)"
+      },
+      {
+        "label_official": "4",
+        "text": "タンパク異化率(PCR)"
+      },
+      {
+        "label_official": "5",
+        "text": "除去量"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "透析量を表す尿素の治療指標はどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q77.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問77。透析量を表す尿素の治療指標。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q77.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "透析量を表す尿素の治療指標はどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q77.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。除去率。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q77.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。KtスラッシュV。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q77.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。週平均濃度、TAC。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q77.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。タンパク異化率、PCR。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q77.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。除去量。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q77.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "透析量を表す尿素の治療指標はどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q77.09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は、2番。KtスラッシュVです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q77.10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、KtスラッシュVという内容でした。K かける tをVで割って、分布容積に対する透析量を評価する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q77.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、除去率という内容でした。除去率は前後の濃度の減少割合で、標準化透析量KtスラッシュVとは算出方法が異なる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q77.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、週平均濃度、TACという内容でした。TACは期間を通じた尿素濃度の平均。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q77.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、タンパク異化率、PCRという内容でした。PCRはたんぱく質の異化速度の推定値。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q77.14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、除去量という内容でした。除去された質量を表し、体内の分布容積で標準化した指標ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q77.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "K かける tをVで割って、分布容積に対する透析量を評価する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "除去率",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q77.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "Kt/V",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q77.10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "週平均濃度(TAC)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q77.12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "タンパク異化率(PCR)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q77.13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "除去量",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q77.14"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題時点の公式資料",
+      "source": "https://www.jstage.jst.go.jp/article/jsdt/46/7/46_597/_pdf/-char/ja"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q77.10",
+        "q77.11",
+        "q77.12",
+        "q77.13"
+      ],
+      "kind": "compare",
+      "title": "透析量を表す尿素の治療指標",
+      "rows": [
+        [
+          "2番",
+          "K かける tをVで割って、分布容積に対する透析量を評価する"
+        ],
+        [
+          "1番",
+          "除去率は前後の濃度の減少割合で、標準化透析量KtスラッシュVとは算出方法が異なる"
+        ],
+        [
+          "3番",
+          "TACは期間を通じた尿素濃度の平均"
+        ],
+        [
+          "4番",
+          "PCRはたんぱく質の異化速度の推定値"
+        ]
+      ],
+      "active": {
+        "q77.10": 0,
+        "q77.11": 1,
+        "q77.12": 2,
+        "q77.13": 3
+      }
+    }
+  ]
+}
