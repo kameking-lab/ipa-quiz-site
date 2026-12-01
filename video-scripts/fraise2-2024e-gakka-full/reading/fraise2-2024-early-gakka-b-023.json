@@ -113,7 +113,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。200ワットです。",
+      "say": "正解はロ。消費電力は200ワットです。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "消費電力は電圧の二乗を抵抗で割った値です。100の二乗を50で割ると、200ワットです。電流を先に求めるなら100を50で割って2アンペアで、100ボルトをかけると同じ値になります。",
+      "say": "ロは200ワットでした。電圧は100ボルト、抵抗は50オームです。電気を流す押しの強さである電圧を抵抗で割ると、流れる電流は2アンペアです。100ボルトに2アンペアをかけて、消費電力は200ワットになります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -133,7 +133,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "電圧と抵抗が分かるときは、電圧の二乗を抵抗で割って電力を求めます。",
+      "say": "まず電圧を抵抗で割って電流を求め、その電流と電圧をかけます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -154,7 +154,7 @@
       "verdict": "correct",
       "judgement_span": "200 W",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -190,6 +190,37 @@
     {
       "claim": "問題に示された条件からの導出。消費電力は電圧の二乗を抵抗で割った値です。100の二乗を50で割ると、200ワットです。電流を先に求めるなら100を50で割って2アンペアで、100ボルトをかけると同じ値になります。",
       "source": "https://www.kentei.javada.or.jp/pdf/R06-1-B10-%E6%A9%9F%E6%A2%B0%E5%8A%A0%E5%B7%A5%EF%BC%88%E3%83%95%E3%83%A9%E3%82%A4%E3%82%B9%E7%9B%A4%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=8"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "summary-1"
+      ],
+      "kind": "calc",
+      "title": "抵抗で消費する電力",
+      "rows": [
+        [
+          "電流",
+          "100 ÷ 50 ＝ 2 A"
+        ],
+        [
+          "電力",
+          "100 × 2 ＝ 200 W"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "電圧",
+          "100 V"
+        ],
+        [
+          "抵抗",
+          "50 Ω"
+        ]
+      ]
     }
   ]
 }

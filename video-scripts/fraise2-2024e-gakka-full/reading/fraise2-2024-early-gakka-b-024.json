@@ -107,7 +107,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。電流計は回路に直列に、電圧計は並列に接続して使用する、という記述です。",
+      "say": "正解はハ。電流計は直列、電圧計は並列にします。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "電流計には回路電流を通し、電圧計は測定箇所の両端に並列に接続します。",
+      "say": "ハは電流計を直列、電圧計を並列にする組合せでした。電流計は、知りたい電流と同じ電流を中に通す必要があります。そこで回路の途中に入れます。電圧計は2点間の電気の押しの差を測るので、測定する部分の両端につなぎます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -125,7 +125,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "電流は測る場所を通る量、電圧は測る二点間の差です。",
+      "say": "電流を知るには回路の途中、電圧を知るには測る場所の両端につなぎます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -154,7 +154,7 @@
       "verdict": "correct",
       "judgement_span": "電流計は回路に直列に、電圧計は並列に接続して使用する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -164,6 +164,26 @@
       "error_span": "電流計も電圧計も共に、回路に直列に接続して使用する。",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "summary-1"
+      ],
+      "kind": "compare",
+      "title": "電気の測定器のつなぎ方",
+      "rows": [
+        [
+          "電流計",
+          "回路の途中に直列"
+        ],
+        [
+          "電圧計",
+          "測る部分の両端に並列"
+        ]
+      ]
     }
   ]
 }

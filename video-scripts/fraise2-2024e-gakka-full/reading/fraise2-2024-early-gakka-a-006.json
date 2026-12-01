@@ -79,7 +79,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつ。工作精度の検査は仕上げ切削で行います。",
       "transform_codes": [
         "label"
       ],
@@ -89,7 +89,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "工作精度の検査では、機械の精度を評価しやすい仕上げ切削を行います。荒削りでは大きな切削力による変形の影響が増えます。",
+      "say": "大きな力がかかる荒削りで工作精度を検査する、という記述でした。工作精度は、作った物の寸法や形が指定にどれだけ近いかです。荒削りだと大きな力で工具と材料がたわみます。仕上げ切削ならその影響が小さく、機械の精度を見やすくなります。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -97,7 +97,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "機械の精度を調べるときは、大きな切削力による変形の影響を抑えます。",
+      "say": "検査では切削力による変形を抑え、機械の精度を見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -118,7 +118,7 @@
       "verdict": "correct",
       "judgement_span": "フライス盤の工作精度の検査は、大きな切削力が発生する荒削りで行う。",
       "error_span": "フライス盤の工作精度の検査は、大きな切削力が発生する荒削りで行う。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     }
   ],
@@ -132,6 +132,26 @@
       "literal": "×",
       "meaning": "正答表の真偽ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "summary-1"
+      ],
+      "kind": "compare",
+      "title": "工作精度の検査で使う切削",
+      "rows": [
+        [
+          "荒削り",
+          "切削力による変形が大きい"
+        ],
+        [
+          "仕上げ切削",
+          "機械自体の精度を見やすい"
+        ]
+      ]
     }
   ]
 }

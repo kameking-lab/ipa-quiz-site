@@ -107,7 +107,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。ウォームとウォームホイールです。",
+      "say": "正解はニ。ウォームとウォームホイールの組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ウォームの条数に対してホイールの歯数を大きく取れ、一段で大きな減速比を得られます。",
+      "say": "ニは、ねじ形のウォームとそれにかみ合う車でした。減速比は入力の回転数が出力の何倍かです。ウォームが1回転しても歯車はウォームの条数分しか進みません。条数より車の歯数を多く取れば、1組で大きく減速できます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。大きな減速比には歯数差や歯車径が大きくなります。",
+      "say": "イ。平歯車どうしでは、減速を大きくするには歯の数と車の大きさに差が要ります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。平行軸の伝動に使いますが、一対での大きな減速には制約があります。",
+      "say": "ロ。はすば歯車どうしは平行な軸の回転を伝えます。車の歯数の比で減速します。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。交わる軸の間で回転を伝える歯車です。",
+      "say": "ハ。かさ歯車どうしは交わる軸の間で回転を伝える組合せです。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -149,7 +149,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "一段でどれだけ減速できるかは、かみ合う歯や条数の比に着目します。",
+      "say": "ねじの条数と相手の歯数に大きな差をつけられるので、一段で減速できます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -162,7 +162,7 @@
       "verdict": "incorrect",
       "judgement_span": "平歯車と平歯車",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -170,7 +170,7 @@
       "verdict": "incorrect",
       "judgement_span": "はすば歯車とはすば歯車",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -178,7 +178,7 @@
       "verdict": "incorrect",
       "judgement_span": "かさ歯車とかさ歯車",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
@@ -186,8 +186,31 @@
       "verdict": "correct",
       "judgement_span": "ウォームとウォームホイール",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4",
+        "summary-1"
+      ],
+      "kind": "compare",
+      "title": "歯車1組での減速",
+      "rows": [
+        [
+          "ウォームとホイール",
+          "条数と歯数の比で大きく減速"
+        ],
+        [
+          "一般の歯車対",
+          "歯数の差を大きくすると寸法差も大きい"
+        ]
+      ]
     }
   ]
 }

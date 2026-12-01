@@ -127,7 +127,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。0.059ミリメートルです。",
+      "say": "正解はイ。最大すき間は0.059ミリメートルです。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "すき間が最大になる組合せは、穴が最大で、軸が最小のときです。呼び寸法に対する穴の上の寸法許容差プラス0.03から、軸の下の寸法許容差マイナス0.029を引くと、0.059ミリメートルになります。",
+      "say": "イは0.059ミリでした。基準は52ミリで、穴のずれはゼロからプラス0.03です。軸のずれはマイナス0.029からマイナス0.01です。最大すき間は、最も大きい穴から最も細い軸を引いた値です。基準の52は両方に入るので消えます。プラス0.03からマイナス0.029を引くと0.059です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -147,7 +147,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。穴の最大寸法と軸の最大寸法との差です。最大すき間ではありません。",
+      "say": "ロ。0.04ミリは大きい穴から太い軸を引いた値で、最も細い軸を使っていません。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -155,7 +155,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。穴の最小寸法と軸の最大寸法との差で、最小すき間です。",
+      "say": "ニ。0.01ミリは小さい穴から太い軸を引いた値なので、最小すき間です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -163,7 +163,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "最大すき間には、最も大きい穴と最も小さい軸の寸法を使います。",
+      "say": "すき間を最大にするのは、いちばん大きい穴と、いちばん細い軸です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -176,7 +176,7 @@
       "verdict": "correct",
       "judgement_span": "0.059",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -200,7 +200,7 @@
       "verdict": "incorrect",
       "judgement_span": "0.01",
       "error_span": "0.01",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     }
   ],
@@ -245,6 +245,47 @@
     {
       "claim": "問題に示された条件からの導出。すき間が最大になる組合せは、穴が最大で、軸が最小のときです。呼び寸法に対する穴の上の寸法許容差プラス0.03から、軸の下の寸法許容差マイナス0.029を引くと、0.059ミリメートルになります。",
       "source": "https://www.kentei.javada.or.jp/pdf/R06-1-B10-%E6%A9%9F%E6%A2%B0%E5%8A%A0%E5%B7%A5%EF%BC%88%E3%83%95%E3%83%A9%E3%82%A4%E3%82%B9%E7%9B%A4%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=8"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "summary-1"
+      ],
+      "kind": "calc",
+      "title": "はめあいの最大すき間",
+      "rows": [
+        [
+          "最大の穴",
+          "52 ＋ 0.030 mm"
+        ],
+        [
+          "最小の軸",
+          "52 − 0.029 mm"
+        ],
+        [
+          "差",
+          "0.030 − (−0.029) ＝ 0.059 mm"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "基準",
+          "52 mm"
+        ],
+        [
+          "穴",
+          "0〜+0.030 mm"
+        ],
+        [
+          "軸",
+          "−0.029〜−0.010 mm"
+        ]
+      ]
     }
   ]
 }
