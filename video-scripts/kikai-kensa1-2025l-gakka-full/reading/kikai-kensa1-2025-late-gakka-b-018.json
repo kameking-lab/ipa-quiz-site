@@ -110,7 +110,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。送り速度を遅くし、ノーズ半径を大きくするという記述です。",
+      "say": "正解はロ。送りを遅くし、刃先の丸みの半径を大きくします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -121,7 +121,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "送りを遅くすると切削痕の間隔が狭くなります。さらに刃具のノーズ半径を大きくすると、切削痕の凹凸が低くなります。",
+      "say": "ロは、送りを遅くして刃先のノーズ半径を大きくする組み合わせです。ノーズ半径は、刃先の丸みの大きさです。送りが遅いと刃の跡の間隔が狭くなります。丸みが大きいと、切削の跡の凹凸も低くなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -131,7 +131,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "切削痕の間隔と高さの両方を小さくする条件を選びます。",
+      "say": "旋削の細かな切削痕には、刃を送る間隔と刃先の丸みが効きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,6 +170,27 @@
       "error_span": "送り速度を速くし、ノーズ半径を大きくする。",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "summary"
+      ],
+      "kind": "compare",
+      "title": "旋削の仕上げ面の粗さ",
+      "rows": [
+        [
+          "送りを遅くする",
+          "切削痕の間隔を狭くする"
+        ],
+        [
+          "刃先の半径を大きくする",
+          "切削痕の凹凸を低くする"
+        ]
+      ],
+      "caption": "刃の跡の間隔と高さを抑える"
     }
   ]
 }

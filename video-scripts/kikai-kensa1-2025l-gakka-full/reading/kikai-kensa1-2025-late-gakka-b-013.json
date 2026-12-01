@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。消費者危険です。",
+      "say": "正解はイ。不合格とすべきロットが合格する確率は、消費者危険です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -122,7 +122,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "不合格とすべき品質を合格と判定した場合、そのロットを受け取る側に不利益が生じます。この確率が消費者危険です。",
+      "say": "イの消費者危険は、悪い品質のロットが抜取検査に合格してしまう確率です。ロットは、まとめて調べる品物の集団です。悪いロットが通ると、受け取る側が不利になります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -132,7 +132,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。生産者危険は、合格とすべき品質のロットが不合格になる確率です。",
+      "say": "ロの生産者危険は、反対に、合格すべき品質のロットが不合格になってしまう確率です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -142,7 +142,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "どんなロットが、どちらの判定を受ける確率かを確かめます。",
+      "say": "誤った合否で不利になるのが、受け取る側か作る側かを考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "verdict": "incorrect",
       "judgement_span": "生産者危険",
       "error_span": "生産者危険",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
@@ -188,6 +188,28 @@
       "literal": "( )",
       "meaning": "解答欄",
       "reading": "空欄"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reason_2",
+        "summary"
+      ],
+      "kind": "compare",
+      "title": "抜取検査で起こる2つの誤り",
+      "rows": [
+        [
+          "消費者危険",
+          "悪いロットが合格"
+        ],
+        [
+          "生産者危険",
+          "良いロットが不合格"
+        ]
+      ],
+      "caption": "不利益を受ける側で名前を区別"
     }
   ]
 }

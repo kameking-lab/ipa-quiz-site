@@ -117,7 +117,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。ピッチにより規定されているという記述です。",
+      "say": "正解はロ。三針法でおねじを測るときの推奨測定力は、ねじのピッチで決まります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "推奨する測定力は、ねじのピッチによって決まります。押し付ける力で針とねじの接触部が変形すると、測定に影響するためです。",
+      "say": "ロは、ピッチごとに測定力が決まるという記述です。ピッチは、ねじ山が並ぶ間隔です。三針法では針をねじ山の間に当てて測ります。強く押して接する所が変形すると読みが変わるため、規格の条件に従います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -138,7 +138,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "力を一律に決めるのではなく、ねじのピッチに対応する条件を使います。",
+      "say": "ねじを押さえる力は、どの大きさにも同じ値を使うとは限りません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -189,6 +189,31 @@
       "literal": "N",
       "meaning": "単位",
       "reading": "ニュートン"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "summary"
+      ],
+      "kind": "steps",
+      "title": "三針法での測定力",
+      "rows": [
+        [
+          "確認",
+          "ねじ山の間隔を示すピッチ"
+        ],
+        [
+          "選択",
+          "ピッチに応じた推奨測定力"
+        ],
+        [
+          "目的",
+          "針とねじの変形による誤差を抑える"
+        ]
+      ],
+      "caption": "一律の力では測らない"
     }
   ]
 }

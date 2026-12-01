@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。ビッカース硬さ550です。",
+      "say": "正解はロ。表面からビッカース硬さが550になる位置までです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -134,7 +134,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "設問の定義では、硬化層の表面から、ビッカース硬さが550になる位置までの距離が有効硬化層深さです。",
+      "say": "ロのビッカース硬さ550が基準です。浸炭焼入れは、鋼の表面に炭素を取り込ませて硬くする処理です。設問の焼戻し条件では、硬い表面から内側へ測って、硬さ550になる位置を有効硬化層の境目にします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -144,7 +144,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "有効硬化層深さは、硬さが所定の値に下がる位置を境界にします。",
+      "say": "有効硬化層深さは、表面から決められた硬さの位置までの距離です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -200,6 +200,27 @@
       "literal": "HV",
       "meaning": "英字の読み",
       "reading": "エイチブイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "summary"
+      ],
+      "kind": "table",
+      "title": "浸炭焼入れ後の有効硬化層深さ",
+      "rows": [
+        [
+          "焼戻し温度",
+          "200 ℃を超えない"
+        ],
+        [
+          "境界の硬さ",
+          "550 HV"
+        ]
+      ],
+      "caption": "表面から硬さ550 HVの位置まで"
     }
   ]
 }

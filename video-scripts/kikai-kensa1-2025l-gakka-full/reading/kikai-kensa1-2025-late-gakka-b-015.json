@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。試料個数が一定のめっき品の外観不良個数です。",
+      "say": "正解はニ。めっき品の外観不良個数には、エックスバー・アール管理図が適しません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -122,17 +122,47 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "外観不良個数は、該当する品物を数えた計数値です。エックスバー・アール管理図は、寸法、濃度、強度のような測定値を群に分け、その平均と範囲を扱います。",
+      "say": "ニは、めっき品に外観の不良があった個数を数える場合です。エックスバー・アール管理図は、測った値を群に分けて、平均と最大・最小の差を見ます。不良品の個数のように数えて出す量には、別の型を用います。",
       "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": "ニ"
     },
     {
+      "id": "reveal.r1",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イのエンジン部品の寸法は、長さを測って得る値です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reveal.r2",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロの薬品の濃度は、測った値の大小に連続した違いがあります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "reveal.r3",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハの鉛筆の芯の強度も、試験で測定する値です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "不良の個数を管理するときは、計数値用の管理図を用います。",
+      "say": "連続した値を測るのか、不良品を何個と数えるのかで管理図を選びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -144,25 +174,25 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "ロットから抜き取ったエンジン部品の寸法",
-      "error_span": "ロットから抜き取ったエンジン部品の寸法",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason_correct"
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reveal.r1"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "バッチ製造される化学薬品の濃度",
-      "error_span": "バッチ製造される化学薬品の濃度",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason_correct"
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reveal.r2"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "製造ラインにて1時間に一度検査される鉛筆の芯の強度",
-      "error_span": "製造ラインにて1時間に一度検査される鉛筆の芯の強度",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason_correct"
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reveal.r3"
     },
     {
       "choice_label": "ニ",
@@ -178,6 +208,30 @@
       "literal": "X̄−R",
       "meaning": "エックスバー・アール",
       "reading": "エックスバー・アール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reveal.r1",
+        "reveal.r2",
+        "reveal.r3",
+        "summary"
+      ],
+      "kind": "compare",
+      "title": "管理図で使う値の種類",
+      "rows": [
+        [
+          "測定値",
+          "寸法、濃度、芯の強度"
+        ],
+        [
+          "個数",
+          "不良品を数えた値"
+        ]
+      ],
+      "caption": "外観不良の個数は数えて得る値"
     }
   ]
 }

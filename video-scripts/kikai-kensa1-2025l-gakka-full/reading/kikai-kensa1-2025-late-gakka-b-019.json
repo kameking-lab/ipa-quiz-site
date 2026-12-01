@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。クロメート処理です。",
+      "say": "正解はイ。金属表面に化合物の膜を作る、クロメート処理です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -122,7 +122,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "クロメート処理では、金属表面に化学反応で皮膜を作ります。りん酸塩処理や黒染処理と同じく、化成処理の例です。",
+      "say": "イのクロメート処理は、金属の表面を化学的に変化させ、安定した膜を作ります。このように表面で化合物を作る方法が化成処理です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -132,7 +132,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。ブラスト処理は、粒子を吹き付けて表面に作用させます。",
+      "say": "ロのブラスト処理は、細かな粒を吹き付けて表面を削ったり整えたりします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -142,7 +142,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。溶射は、加熱した材料を吹き付けて皮膜を作ります。",
+      "say": "ハの溶射は、加熱した材料を吹き付けて表面を覆います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -152,7 +152,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。スパッタリングは、材料の粒子を飛ばして対象面に堆積させます。",
+      "say": "ニのスパッタリングは、材料から粒子を飛ばし、部品の表面に薄い層を作ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -162,7 +162,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "化成処理は、金属表面の反応によって化合物の皮膜を作ります。",
+      "say": "化成処理は、金属の表面に化学反応で新しい層を作る方法です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "ブラスト処理",
       "error_span": "ブラスト処理",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
@@ -191,7 +191,7 @@
       "verdict": "incorrect",
       "judgement_span": "溶射",
       "error_span": "溶射",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -199,7 +199,7 @@
       "verdict": "incorrect",
       "judgement_span": "スパッタリング",
       "error_span": "スパッタリング",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_4"
     }
   ],
@@ -208,6 +208,38 @@
       "literal": "( )",
       "meaning": "解答欄",
       "reading": "空欄"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reason_2",
+        "reason_3",
+        "reason_4",
+        "summary"
+      ],
+      "kind": "table",
+      "title": "金属の表面処理",
+      "rows": [
+        [
+          "クロメート",
+          "化成処理"
+        ],
+        [
+          "ブラスト",
+          "粒子を当てて表面を整える"
+        ],
+        [
+          "溶射",
+          "加熱した材料を吹き付ける"
+        ],
+        [
+          "スパッタリング",
+          "飛ばした粒子を薄く積む"
+        ]
+      ],
+      "caption": "クロメート処理は化学反応で膜を作る"
     }
   ]
 }

@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。10ニュートン当たりです。",
+      "say": "正解はニ。50ニュートンで測ったたわみを、10ニュートン当たりへ換算します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -122,7 +122,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "50ニュートン相当の荷重で測ったたわみを、10ニュートン当たりに換算します。測定した値を5で割ります。",
+      "say": "ニの10ニュートンが換算の基準です。条件は、枠に50ニュートン相当の荷重をかけることです。たわみは、力で枠がどれだけ曲がるかです。50は10の5倍なので、測ったたわみを5で割り、10ニュートン当たりの量に直します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -132,7 +132,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "試験で加える荷重と、たわみを表示するときの基準の荷重を区別します。",
+      "say": "50ニュートンで得たたわみを10ニュートン当たりにそろえるには、測定値を5で割ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -188,6 +188,31 @@
       "literal": "JIS",
       "meaning": "問題文・選択肢の表記",
       "reading": "ジス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "summary"
+      ],
+      "kind": "calc",
+      "title": "フレームのたわみ量を換算する",
+      "rows": [
+        [
+          "荷重の倍率",
+          "50 ÷ 10 ＝ 5"
+        ],
+        [
+          "換算したたわみ",
+          "50 Nで測ったたわみ ÷ 5"
+        ]
+      ],
+      "caption": "規格の表示は10 N当たり",
+      "pinned_numbers": [
+        "試験荷重 50 N相当",
+        "換算の基準 10 N"
+      ]
     }
   ]
 }

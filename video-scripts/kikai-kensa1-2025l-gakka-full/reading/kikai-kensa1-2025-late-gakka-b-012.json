@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。20ルクス以下です。",
+      "say": "正解はイ。蛍光磁粉を使うとき、試験面の照度は20ルクス以下です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -122,7 +122,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "蛍光磁粉を使うとき、試験面の照度は20ルクス以下です。周囲が明るいと、蛍光による指示が見えにくくなります。",
+      "say": "イの20ルクス以下が、この規格の試験面の明るさです。蛍光磁粉は、決められた光を当てると光って見える粉です。周りが明るいと、きずの近くに集まった粉が見えにくくなるので、試験面の照度に上限があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -132,7 +132,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "蛍光を見分けるため、試験面の照度には上限があります。",
+      "say": "周りの光を抑えると、傷の位置に集まった磁粉の光が見えやすくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -188,6 +188,23 @@
       "literal": "JIS",
       "meaning": "問題文・選択肢の表記",
       "reading": "ジス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "summary"
+      ],
+      "kind": "table",
+      "title": "蛍光磁粉探傷の明るさ",
+      "rows": [
+        [
+          "試験面の照度",
+          "20 lx 以下"
+        ]
+      ],
+      "caption": "蛍光を見分けるため周囲の光を抑える"
     }
   ]
 }

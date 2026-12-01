@@ -110,7 +110,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。普通旋盤、ホブ盤、立削り盤です。",
+      "say": "正解はハ。普通旋盤、ホブ盤、立削り盤を組み合わせます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -121,7 +121,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "普通旋盤で歯車の素材を加工し、ホブ盤で歯を創成し、立削り盤でキー溝を加工します。",
+      "say": "ハは、普通旋盤、ホブ盤、立削り盤の組み合わせです。普通旋盤で歯車のもとの円筒形を作ります。ホブ盤では、刃と材料のかみ合いで歯を作ります。立削り盤は、軸に固定するための内側のキー溝を削ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -131,7 +131,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "素材、歯、キー溝の三つに必要な加工をそろえる組合せです。",
+      "say": "歯車のもとの形、歯の形、軸との固定に使う溝は、それぞれ別の加工です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,6 +170,31 @@
       "error_span": "円筒研削盤、普通旋盤、立削り盤",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "summary"
+      ],
+      "kind": "steps",
+      "title": "キー溝付き平歯車の製作",
+      "rows": [
+        [
+          "普通旋盤",
+          "もとの円筒形を作る"
+        ],
+        [
+          "ホブ盤",
+          "歯を創成する"
+        ],
+        [
+          "立削り盤",
+          "キー溝を削る"
+        ]
+      ],
+      "caption": "素材・歯・溝で機械を使い分ける"
     }
   ]
 }

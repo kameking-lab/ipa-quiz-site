@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。「使用面の直角からの狂いの許容値」の10倍以下とするという記述です。",
+      "say": "正解はハ。側面の倒れは、使用面の直角からの狂いの許容値の10倍以下です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -122,7 +122,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "側面の倒れの許容値は、使用面が直角からどれだけ狂ってよいかを示す許容値の10倍以下です。",
+      "say": "ハは、使用面の直角からの狂いの許容値の10倍以下です。使用面は直角を確かめるときに当てる面です。直角からずれてよい範囲を先に取り、その10倍を、側面の倒れに許される上限とします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -132,7 +132,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "側面の倒れと使用面の直角度は別の項目で、許容値には規格上の関係があります。",
+      "say": "側面の倒れの上限は、使用面の直角の許容値を基準にします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,6 +183,27 @@
       "literal": "I",
       "meaning": "英字の読み",
       "reading": "アイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "summary"
+      ],
+      "kind": "table",
+      "title": "直角定規の側面の倒れ",
+      "rows": [
+        [
+          "基準",
+          "使用面の直角からの狂いの許容値"
+        ],
+        [
+          "側面の倒れ",
+          "基準の10倍以下"
+        ]
+      ],
+      "caption": "使用面の許容値と側面の許容値を区別"
     }
   ]
 }

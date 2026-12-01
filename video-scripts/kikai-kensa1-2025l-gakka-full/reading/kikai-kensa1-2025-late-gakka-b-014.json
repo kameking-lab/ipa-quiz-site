@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。アール管理図は群の標準偏差で変動を評価するという組合せです。",
+      "say": "正解はニ。アール管理図で群の標準偏差を使う、という説明が誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -134,7 +134,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "アール管理図が使うのは、群の最大値と最小値の差である範囲です。群の標準偏差を用いるという説明が誤っています。",
+      "say": "ニは、アール管理図が群の標準偏差を使うとしています。実際に使うのは、群のいちばん大きい値と小さい値の差です。この差は範囲と呼ばれます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -144,7 +144,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。エックス管理図は、個々の観測値で工程の水準を評価します。",
+      "say": "イのエックス管理図は、1つずつの測定値で、工程がどの水準で動くかを見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -154,7 +154,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。ユー管理図は、試料の大きさが変わる場合も、一単位当たりの発生数で評価します。",
+      "say": "ロのユー管理図は、試料の大小が変わっても、単位当たりの発生数にそろえて比べます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -164,7 +164,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。エヌピー管理図は、試料の大きさが一定のときに、分類に該当する単位の個数を用います。",
+      "say": "ハのエヌピー管理図は、同じ個数ずつ検査した中から、分類に当たる個数を数えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -174,7 +174,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "平均、範囲、標準偏差、個数のうち、どの量を管理する図かを確認します。",
+      "say": "アール管理図のアールは範囲で、1つの群の最大値と最小値の差です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,24 +186,24 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "X管理図：サンプルの個々の観測値を用いて工程水準を評価するための計量値管理図。",
-      "error_span": "X管理図：サンプルの個々の観測値を用いて工程水準を評価するための計量値管理図。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "u管理図：サンプルサイズが変動する場合に、単位当たりの発生数を評価するための計数値管理図。",
-      "error_span": "u管理図：サンプルサイズが変動する場合に、単位当たりの発生数を評価するための計数値管理図。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "np管理図：サンプルサイズが一定の場合に、所与の分類項目に該当する単位の数を評価するための計数値管理図。",
-      "error_span": "np管理図：サンプルサイズが一定の場合に、所与の分類項目に該当する単位の数を評価するための計数値管理図。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -235,6 +235,38 @@
       "literal": "R",
       "meaning": "英字の読み",
       "reading": "アール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reason_1",
+        "reason_2",
+        "reason_3",
+        "summary"
+      ],
+      "kind": "table",
+      "title": "管理図が使う値",
+      "rows": [
+        [
+          "X管理図",
+          "個々の測定値"
+        ],
+        [
+          "u管理図",
+          "単位当たりの発生数"
+        ],
+        [
+          "np管理図",
+          "一定の試料中で該当した個数"
+        ],
+        [
+          "R管理図",
+          "最大値 − 最小値"
+        ]
+      ],
+      "caption": "R管理図は群の範囲で変動を見る"
     }
   ]
 }

@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。2.0メートル以上です。",
+      "say": "正解はニ。高さ2メートル以上で、墜落のおそれがある箇所には囲いなどを設けます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -122,7 +122,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "労働安全衛生規則では、高さ2メートル以上の作業床の端や開口部などで、墜落の危険がある箇所に囲い、手すり、覆いなどを設けることを定めています。",
+      "say": "ニの2.0メートル以上が、問題の規則の高さです。作業床の端や床の穴から落ちるおそれがある場所が対象です。囲いや手すり、覆いを付けて、作業する人が落ちる経路をふさぎます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -132,7 +132,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "高さと、墜落により危険を及ぼすおそれの両方が判断の条件です。",
+      "say": "高さだけでなく、作業床の端や開口部に落ちる危険があるかを確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -184,6 +184,31 @@
     {
       "claim": "高さ2メートル以上の作業床の端や開口部などでの墜落防止措置",
       "source": "https://laws.e-gov.go.jp/law/347M50002000032#Mp-At_519"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "summary"
+      ],
+      "kind": "table",
+      "title": "作業床からの墜落防止",
+      "rows": [
+        [
+          "対象となる高さ",
+          "2.0 m 以上"
+        ],
+        [
+          "危険な箇所",
+          "作業床の端や開口部など"
+        ],
+        [
+          "措置の例",
+          "囲い、手すり、覆い"
+        ]
+      ],
+      "caption": "高さ2 mちょうども含む"
     }
   ]
 }

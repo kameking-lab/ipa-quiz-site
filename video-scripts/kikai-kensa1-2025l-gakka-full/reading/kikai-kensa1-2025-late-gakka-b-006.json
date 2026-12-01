@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。1種は0.02、2種は0.05、3種は0.1です。",
+      "say": "正解はロ。1種は0.02、2種は0.05、3種は0.1ミリメートル毎メートルです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -134,7 +134,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "1種が0.02、2種が0.05、3種が0.1ミリメートル毎メートルです。値が小さいほど、より小さな傾きを読み取れます。",
+      "say": "ロは、1種から順に0.02、0.05、0.1ミリメートル毎メートルです。この感度は、目盛りを1つ動かすのに必要な傾きです。1メートル進んだときの高さの差で考えると、1種が最も小さな傾きを読み取れます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -144,7 +144,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "水準器の感度は、1メートル当たりの高さの差で表します。",
+      "say": "感度の数値が小さい精密水準器は、より小さな傾きを読み取れます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -190,6 +190,31 @@
       "literal": "mm/m",
       "meaning": "ミリメートル毎メートル",
       "reading": "ミリメートル毎メートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "summary"
+      ],
+      "kind": "table",
+      "title": "精密水準器の感度",
+      "rows": [
+        [
+          "1種",
+          "0.02"
+        ],
+        [
+          "2種",
+          "0.05"
+        ],
+        [
+          "3種",
+          "0.1"
+        ]
+      ],
+      "caption": "単位は mm/m"
     }
   ]
 }

@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。外径、円筒度、真円度です。",
+      "say": "正解はロ。全形プラグゲージでは、外径、円筒度、真円度を検査します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -122,7 +122,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "全形プラグゲージでは、外径と、円筒度および真円度を検査します。円筒度は円筒面全体の形、真円度は断面の円の形を見ます。",
+      "say": "ロにある外径、円筒度、真円度が検査項目です。プラグゲージは、穴に入るかどうかで穴の寸法を確かめます。外径は大きさ、真円度は断面の円の形です。円筒度は、円筒の表面全体が正しい形に近いかを調べます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -132,7 +132,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "外径の寸法と、それを構成する円筒面の形状の両方を確認します。",
+      "say": "円筒を測るときは、大きさ、断面の丸さ、円筒全体の形を分けて考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -178,6 +178,31 @@
       "literal": "JIS",
       "meaning": "問題文・選択肢の表記",
       "reading": "ジス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "summary"
+      ],
+      "kind": "table",
+      "title": "全形プラグゲージの検査項目",
+      "rows": [
+        [
+          "外径",
+          "外側の直径"
+        ],
+        [
+          "真円度",
+          "断面の円の形"
+        ],
+        [
+          "円筒度",
+          "円筒の表面全体の形"
+        ]
+      ],
+      "caption": "寸法と形状を別々に検査する"
     }
   ]
 }
