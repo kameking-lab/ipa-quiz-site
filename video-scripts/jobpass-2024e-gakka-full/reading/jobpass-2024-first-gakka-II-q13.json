@@ -1,0 +1,303 @@
+{
+  "question_id": "jobpass-2024-first-gakka-II-q13",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_06first-2.pdf#page=8",
+    "answer_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_06first-ans.pdf"
+  },
+  "original": {
+    "prompt": "ある書店での店舗担当者の業務について、重要度と緊急度から判断して取り組む優先順位として、適切なものを選択肢から選べ。\n① 明後日から設置予定の「推理小説コーナー」のＰＯＰを店長から頼まれていたため、 本の内容や作家、受賞歴などを確認しながら作成する。\n② 前日に本を購入したお客さまが来店され、本のページに破損があったので交換して欲しいという要望に対応する。\n③ 月曜日のミーティングで店長から来週中の作成指示を受けたアルバイト店員に対する教育マニュアルを作成する。\n④ １週間後に設置する「話題の本コーナー」で販売する本の注文を今日中に行わなければならないため、数量の確認をして注文をする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "④→②→③→①"
+      },
+      {
+        "label_official": "イ",
+        "text": "②→①→④→③"
+      },
+      {
+        "label_official": "ウ",
+        "text": "④→①→③→②"
+      },
+      {
+        "label_official": "エ",
+        "text": "②→④→①→③"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "組織、業務基本について、適切なものを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。組織・業務基本。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある書店での店舗担当者の業務について、重要度と緊急度から判断して取り組む優先順位として、適切なものを選択肢から選べ。項目1、明後日から設置予定の推理小説コーナーのピーオーピーを店長から頼まれていたため、本の内容や作家、受賞歴などを確認しながら作成する。項目2、前日に本を購入したお客さまが来店され、本のページに破損があったので交換して欲しいという要望に対応する。項目3、月曜日のミーティングで店長から来週中の作成指示を受けたアルバイト店員に対する教育マニュアルを作成する。項目4、1週間後に設置する話題の本コーナーで販売する本の注文を今日中に行わなければならないため、数量の確認をして注文をする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-ア",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。項目4、次に、項目2、次に、項目3、次に、項目1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-イ",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。項目2、次に、項目1、次に、項目4、次に、項目3。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-ウ",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。項目4、次に、項目1、次に、項目3、次に、項目2。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-エ",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。項目2、次に、項目4、次に、項目1、次に、項目3。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "組織、業務基本について、適切なものを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。項目2、次に、項目4、次に、項目1、次に、項目3です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、項目2、次に、項目4、次に、項目1、次に、項目3、という内容でした。来店中の顧客への対応項目2、今日中の発注項目4、明後日のピーオーピー項目1、来週中のマニュアル項目3、の順に緊急度を判断する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-ア",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、項目4、次に、項目2、次に、項目3、次に、項目1、という内容でした。今来店しているお客さまの交換希望への対応が最優先です。また明後日のピーオーピーは来週中のマニュアルより先に進める。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-イ",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、項目2、次に、項目1、次に、項目4、次に、項目3、という内容でした。交換対応は最優先で合う。その次は、明後日のピーオーピーより締切が早い今日中の発注です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-ウ",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、項目4、次に、項目1、次に、項目3、次に、項目2、という内容でした。来店客からの破損品の交換要望には、その場で早めに対応する必要があります。締切に余裕のある他の作業より優先する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "来店中の顧客への対応項目2、今日中の発注項目4、明後日のピーオーピー項目1、来週中のマニュアル項目3、の順に緊急度を判断する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "④→②→③→①",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-ア"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "②→①→④→③",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-イ"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "④→①→③→②",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-ウ"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "②→④→①→③",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "①",
+      "meaning": "番号付きの項目",
+      "reading": "項目1、"
+    },
+    {
+      "literal": "②",
+      "meaning": "番号付きの項目",
+      "reading": "項目2、"
+    },
+    {
+      "literal": "③",
+      "meaning": "番号付きの項目",
+      "reading": "項目3、"
+    },
+    {
+      "literal": "④",
+      "meaning": "番号付きの項目",
+      "reading": "項目4、"
+    },
+    {
+      "literal": "「",
+      "meaning": "引用の区切り",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "引用の区切り",
+      "reading": ""
+    },
+    {
+      "literal": "POP",
+      "meaning": "英字または略語",
+      "reading": "ピーオーピー"
+    },
+    {
+      "literal": "→",
+      "meaning": "順番または進行方向",
+      "reading": "、次に、"
+    },
+    {
+      "literal": "・",
+      "meaning": "語や項目の区切り",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-answer",
+        "reason-ア",
+        "reason-イ",
+        "reason-ウ"
+      ],
+      "kind": "compare",
+      "title": "組織・業務基本",
+      "rows": [
+        [
+          "エ ②→④→①→③",
+          "来店中の顧客への対応②、今日中の発注④、明後日のPOP①"
+        ],
+        [
+          "ア ④→②→③→①",
+          "今来店しているお客さまの交換希望への対応が最優先である"
+        ],
+        [
+          "イ ②→①→④→③",
+          "交換対応は最優先で合う。その次は、明後日のPOPより締切が早い今日中の発注である"
+        ],
+        [
+          "ウ ④→①→③→②",
+          "来店客からの破損品の交換要望には、その場で早めに対応する必要がある"
+        ]
+      ]
+    }
+  ]
+}

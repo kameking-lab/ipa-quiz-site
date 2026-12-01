@@ -1,0 +1,246 @@
+{
+  "question_id": "jobpass-2024-first-gakka-II-q30",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_06first-2.pdf#page=20",
+    "answer_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_06first-ans.pdf"
+  },
+  "original": {
+    "prompt": "アンケート結果と経営理念をもとに、桜山公園店が売上拡大のために注力すべき取り組みについて、最も適切なものを選択肢から選べ。\n\n経営理念は「高品質なこだわりのコーヒーを提供し、お客さまに喜んでいただく。」である。図表は教室の受講者アンケートと配布した商品券の利用状況を示す。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "風味よりも価格を重視した低価格帯のオリジナルブレンドコーヒーを開発し、テイクアウト販売を強化する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "店内にキッズスペースを設置して小さなお子さまづれでも気軽にコーヒーを楽しめる環境を整備し、近隣に住む 30 ～ 40 代の子育て世代の住民を集客する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "月定額制でコーヒーやコーヒー豆が購入できるサブスクリプションサービスを始め、多品種のプレミアムコーヒーを手頃な価格で楽しんでいただく。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "組織、業務基本について、最も適切なものを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問30。組織・業務基本。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アンケート結果と経営理念をもとに、桜山公園店が売上拡大のために注力すべき取り組みについて、最も適切なものを選択肢から選べ。経営理念は高品質なこだわりのコーヒーを提供し、お客さまに喜んでいただく。である。図表は教室の受講者アンケートと配布した商品券の利用状況を示す。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "コーヒー教室受講者アンケートと商品券利用率です。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-ア",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。風味よりも価格を重視した低価格帯のオリジナルブレンドコーヒーを開発し、テイクアウト販売を強化する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-イ",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。店内にキッズスペースを設置して小さなお子さまづれでも気軽にコーヒーを楽しめる環境を整備し、近隣に住む30から40代の子育て世代の住民を集客する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-ウ",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。月定額制でコーヒーやコーヒー豆が購入できるサブスクリプションサービスを始め、多品種のプレミアムコーヒーを手頃な価格で楽しんでいただく。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "組織、業務基本について、最も適切なものを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。月定額制でコーヒーやコーヒー豆が購入できるサブスクリプションサービスを始め、多品種のプレミアムコーヒーを手頃な価格で楽しんでいただく、という選択肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、月定額制でコーヒーやコーヒー豆が購入できるサブスクリプションサービスを始め、という内容でした。毎日飲む人が計86パーセントおり、おいしさや種類の多さの評価も高い。定額制で品質と品揃えを生かしつつ割高感に対応できます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-ア",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、風味よりも価格を重視した低価格帯のオリジナルブレンドコーヒーを開発し、テイクアウト販売を強化する、という内容でした。価格を抑えるために風味を重視しない方針は、高品質なこだわりのコーヒーという経営理念や、品揃え、おいしさへの高評価と合わない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-イ",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、店内にキッズスペースを設置して小さなお子さまづれでも気軽にコーヒーを楽しめる環境を整備し、という内容でした。子育て世代の需要やキッズスペースによる売上への効果は示されていない。コーヒーを頻繁に飲む回答者が多いことを生かせる案を考える。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "定額制で品質と品揃えを生かしつつ割高感に対応できます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "風味よりも価格を重視した低価格帯のオリジナルブレンドコーヒーを開発し、テイクアウト販売を強化する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-ア"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "店内にキッズスペースを設置して小さなお子さまづれでも気軽にコーヒーを楽しめる環境を整備し、近隣に住む 30 ～ 40 代の子育て世代の住民を集客する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-イ"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "月定額制でコーヒーやコーヒー豆が購入できるサブスクリプションサービスを始め、多品種のプレミアムコーヒーを手頃な価格で楽しんでいただく。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "「",
+      "meaning": "引用の区切り",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "引用の区切り",
+      "reading": ""
+    },
+    {
+      "literal": "~",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "・",
+      "meaning": "語や項目の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "%",
+      "meaning": "数値の単位",
+      "reading": "パーセント"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "コーヒー教室受講者アンケートと商品券利用率です。"
+    }
+  ],
+  "imageUrls": [
+    "/questions/jobpass/2024-first-grade2/p20.webp"
+  ]
+}

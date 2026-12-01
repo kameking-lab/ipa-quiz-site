@@ -1,0 +1,246 @@
+{
+  "question_id": "jobpass-2024-first-gakka-II-q32",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_06first-2.pdf#page=23",
+    "answer_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_06first-ans.pdf"
+  },
+  "original": {
+    "prompt": "＜資料１＞、＜資料２＞に関する記述について、適切なものを選択肢から選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "40 歳以上の顧客の売上高全体に占める割合は、2022 年、2023 年ともに前年に対して増加している。"
+      },
+      {
+        "label_official": "イ",
+        "text": "20 歳～ 39 歳の顧客の売上高は、2022 年、2023 年ともに、前年に対して増加している。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "20 歳未満の顧客の売上高は、2021 年から 2023 年にかけて半分に落ち込んでいる。"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "資料1、資料2に関する記述について、適切なものを選択肢から一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問32。ビジネス常識。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "資料1、資料2に関する記述について、適切なものを選択肢から選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "自転車の売上高と粗利益率、年齢層別売上構成比、カテゴリー別販売台数と粗利益のグラフです。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-ア",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。40歳以上の顧客の売上高全体に占める割合は、2022年、2023年ともに前年に対して増加している。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-イ",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。20歳から39歳の顧客の売上高は、2022年、2023年ともに、前年に対して増加している。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-ウ",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。20歳未満の顧客の売上高は、2021年から2023年にかけて半分に落ち込んでいる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "資料1、資料2に関する記述について、適切なものを選択肢から一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。40歳以上の顧客の売上高全体に占める割合は、2022年、2023年ともに前年に対して増加している、という選択肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、40歳以上の顧客の売上高全体に占める割合は、2022年、2023年ともに前年に対して増加している、という内容でした。40歳以上は、40から59歳と60歳以上を足すと55パーセント、60パーセント、65パーセントとなり、2022年と2023年にそれぞれ前年を上回る。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-イ",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、20歳から39歳の顧客の売上高は、2022年、2023年ともに、前年に対して増加している、という内容でした。20から39歳の売上高は2021年1250万円、2022年1100万円、2023年1500万円です。2022年には減少している。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-ウ",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、20歳未満の顧客の売上高は、2021年から2023年にかけて半分に落ち込んでいる、という内容でした。20歳未満の構成比は20パーセントから10パーセントに半減したが、金額では5000かける20パーセントに等しい1000万円から6000かける10パーセントに等しい600万円への減少です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[ア]",
+      "say": "40歳以上は、40から59歳と60歳以上を足すと55パーセント、60パーセント、65パーセントとなり、2022年と2023年にそれぞれ前年を上回る。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "40 歳以上の顧客の売上高全体に占める割合は、2022 年、2023 年ともに前年に対して増加している。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "20 歳～ 39 歳の顧客の売上高は、2022 年、2023 年ともに、前年に対して増加している。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-イ"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "20 歳未満の顧客の売上高は、2021 年から 2023 年にかけて半分に落ち込んでいる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-ウ"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "%",
+      "meaning": "数値の単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "〜",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算または選択欄の記号",
+      "reading": "かける"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "に等しい"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "自転車の売上高と粗利益率、年齢層別売上構成比、カテゴリー別販売台数と粗利益のグラフです。"
+    }
+  ],
+  "imageUrls": [
+    "/questions/jobpass/2024-first-grade2/p22.webp"
+  ]
+}

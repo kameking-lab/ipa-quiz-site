@@ -1,0 +1,216 @@
+{
+  "question_id": "jobpass-2024-first-gakka-II-q20",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_06first-2.pdf#page=11",
+    "answer_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_06first-ans.pdf"
+  },
+  "original": {
+    "prompt": "年末調整と確定申告に関する記述の正誤の組み合わせとして、適切なものを選択肢から選べ。\n① 源泉所得税額は給与や賞与からおおよその見込みで天引きされた金額で、実際の年税額との差額は１年間の給与総額が確定した時点で年末調整により精算される。\n② 確定申告は毎年１月１日から 12 月 31 日までに得た所得金額と税額を算出し、翌年の決まった期間内に、税務署に電子申告か書面で提出する。\n③ １年間に一定金額以上の医療費・災害等での支出があった場合、医療費控除、雑損控除として年末調整によって還付金として受け取ることができる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "正 ／ 正 ／ 誤"
+      },
+      {
+        "label_official": "イ",
+        "text": "誤 ／ 正 ／ 誤"
+      },
+      {
+        "label_official": "ウ",
+        "text": "正 ／ 誤 ／ 正"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "年末調整と確定申告に関する記述の正誤の組み合わせとして、適切なものを選択肢から一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。ビジネス常識。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "年末調整と確定申告に関する記述の正誤の組み合わせとして、適切なものを選択肢から選べ。項目1、源泉所得税額は給与や賞与からおおよその見込みで天引きされた金額で、実際の年税額との差額は1年間の給与総額が確定した時点で年末調整により精算される。項目2、確定申告は毎年1月1日から12月31日までに得た所得金額と税額を算出し、翌年の決まった期間内に、税務署に電子申告か書面で提出する。項目3、1年間に一定金額以上の医療費、災害等での支出があった場合、医療費控除、雑損控除として年末調整によって還付金として受け取ることができる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-ア",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。正、正しい、誤っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-イ",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。誤、正しい、誤っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-ウ",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。正、誤っている、正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "年末調整と確定申告に関する記述の正誤の組み合わせとして、適切なものを選択肢から一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。正、正しい、誤っているです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、正しい、正しい、誤っている、という内容でした。天引きした所得税は年末調整で年税額との差を精算できます。確定申告は年間所得を対象とし、医療費控除や雑損控除を受けるには原則として確定申告を行う。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-イ",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、誤っている、正しい、誤っている、という内容でした。項目2、と項目3、の判定は合う。源泉徴収された税額と実際の年間税額を年末調整で精算するという項目1、も正しい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-ウ",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、正しい、誤っている、正しい、という内容でした。確定申告の対象期間は原則1月1日から12月31日までです。医療費控除や雑損控除は年末調整だけでは受けられない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[ア]",
+      "say": "確定申告は年間所得を対象とし、医療費控除や雑損控除を受けるには原則として確定申告を行う。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "正 ／ 正 ／ 誤",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "誤 ／ 正 ／ 誤",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-イ"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "正 ／ 誤 ／ 正",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-ウ"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "①",
+      "meaning": "番号付きの項目",
+      "reading": "項目1、"
+    },
+    {
+      "literal": "②",
+      "meaning": "番号付きの項目",
+      "reading": "項目2、"
+    },
+    {
+      "literal": "③",
+      "meaning": "番号付きの項目",
+      "reading": "項目3、"
+    },
+    {
+      "literal": "・",
+      "meaning": "語や項目の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "/",
+      "meaning": "項目区切り",
+      "reading": "、"
+    }
+  ]
+}

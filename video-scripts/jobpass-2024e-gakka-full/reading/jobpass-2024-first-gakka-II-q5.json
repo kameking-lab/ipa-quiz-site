@@ -1,0 +1,263 @@
+{
+  "question_id": "jobpass-2024-first-gakka-II-q5",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_06first-2.pdf#page=3",
+    "answer_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_06first-ans.pdf"
+  },
+  "original": {
+    "prompt": "サプライチェーンに関する記述について、空欄に入れるべき語句の組み合わせとして、適切なものを選択肢から選べ。\n\n原料調達から製造、輸送、販売を通して製品を消費者に届けるまでの一連の流れを指す。 グローバルに構築された場合、この流れは ［①］や自然災害により分断されることがある。これにより部品の調達や製品の輸送が ［②］になり、結果として自動車や電化製品の納期が長期化したり、食料品の価格や光熱費が ［③］したりするなどの影響が出る。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "地域紛争 ／ 活発 ／ 下落"
+      },
+      {
+        "label_official": "イ",
+        "text": "人口増加 ／ 困難 ／ 下落"
+      },
+      {
+        "label_official": "ウ",
+        "text": "地域紛争 ／ 困難 ／ 高騰"
+      },
+      {
+        "label_official": "エ",
+        "text": "人口増加 ／ 活発 ／ 高騰"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "時事、社会について、適切な組み合わせを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。時事・社会。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "サプライチェーンに関する記述について、空欄に入れるべき語句の組み合わせとして、適切なものを選択肢から選べ。原料調達から製造、輸送、販売を通して製品を消費者に届けるまでの一連の流れを指す。グローバルに構築された場合、この流れは、項目1、や自然災害により分断されることがある。これにより部品の調達や製品の輸送が、項目2、になり、結果として自動車や電化製品の納期が長期化したり、食料品の価格や光熱費が、項目3、したりするなどの影響が出る。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-ア",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。地域紛争、活発、下落。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-イ",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。人口増加、困難、下落。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-ウ",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。地域紛争、困難、高騰。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-エ",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。人口増加、活発、高騰。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "時事、社会について、適切な組み合わせを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。地域紛争、困難、高騰です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、地域紛争、困難、高騰、という内容でした。地域紛争で生産、物流網が途切れると、部品調達や輸送が難しくなり、納期遅延や価格高騰につながる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-ア",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、地域紛争、活発、下落、という内容でした。地域紛争が分断を起こす点は正しいが、輸送は滞り、供給不足が価格を押し上げることがあります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-イ",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、人口増加、困難、下落、という内容でした。部品の調達や輸送が困難になる点は合う。本文が想定するのは地域紛争による供給の滞りと、品不足などによる価格の高騰です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-エ",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、人口増加、活発、高騰、という内容でした。価格高騰は可能性として合う。地域紛争などで物流が滞る場合、調達や輸送が活発になるとはいえない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "地域紛争で生産、物流網が途切れると、部品調達や輸送が難しくなり、納期遅延や価格高騰につながる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "地域紛争 ／ 活発 ／ 下落",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-ア"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "人口増加 ／ 困難 ／ 下落",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-イ"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "地域紛争 ／ 困難 ／ 高騰",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "人口増加 ／ 活発 ／ 高騰",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-エ"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "①",
+      "meaning": "番号付きの項目",
+      "reading": "項目1、"
+    },
+    {
+      "literal": "②",
+      "meaning": "番号付きの項目",
+      "reading": "項目2、"
+    },
+    {
+      "literal": "③",
+      "meaning": "番号付きの項目",
+      "reading": "項目3、"
+    },
+    {
+      "literal": "[",
+      "meaning": "範囲の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "]",
+      "meaning": "範囲の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "/",
+      "meaning": "項目区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "・",
+      "meaning": "語や項目の区切り",
+      "reading": "、"
+    }
+  ]
+}

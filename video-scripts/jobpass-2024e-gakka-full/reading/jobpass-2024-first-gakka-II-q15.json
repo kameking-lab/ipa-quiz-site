@@ -1,0 +1,279 @@
+{
+  "question_id": "jobpass-2024-first-gakka-II-q15",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_06first-2.pdf#page=9",
+    "answer_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_06first-ans.pdf"
+  },
+  "original": {
+    "prompt": "ランチを提供する定食屋を出店するにあたって、定番ランチセットの１セットあたりの価格を検討することになった。以下の条件を満たした最低限の価格（消費税抜き）として、適切なものを選択肢から選べ。\n\n【価格の検討条件】\n\n条件１ １セットあたりの売上原価（ライス、野菜、肉、スープなど） 300円／セット\n条件２ １日あたりの経費（人件費、光熱費、店舗賃借料など） 17,000円／日\n条件３ １日あたりの目標営業利益率 20%\n\n条件４ １日あたりに見込むランチセットの販売数 50セット",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "700 円"
+      },
+      {
+        "label_official": "イ",
+        "text": "800 円"
+      },
+      {
+        "label_official": "ウ",
+        "text": "900 円"
+      },
+      {
+        "label_official": "エ",
+        "text": "1,000 円"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "組織、業務基本について、適切なものを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。組織・業務基本。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ランチを提供する定食屋を出店するにあたって、定番ランチセットの1セットあたりの価格を検討することになった。以下の条件を満たした最低限の価格、消費税抜き、として、適切なものを選択肢から選べ。価格の検討条件。条件11セットあたりの売上原価、ライス、野菜、肉、スープなど、300円、セット。条件21日あたりの経費、人件費、光熱費、店舗賃借料など、17000円、日。条件31日あたりの目標営業利益率20パーセント。条件41日あたりに見込むランチセットの販売数50セット。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-ア",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。700円。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-イ",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。800円。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-ウ",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。900円。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-エ",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。1000円。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "組織、業務基本について、適切なものを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。800円です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、800円、という内容でした。条件は、300円、1日、17000円、20パーセント、50です。1日の費用は300かける50プラス17000に等しい32000円。売上高の80パーセントが費用となる下限は32000割る0.8に等しい40000円で、50セットなら800円になります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "売上高の80パーセントが費用となる下限は32000割る0.8に等しい40000円で、50セットなら800円になります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "700 円",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "800 円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "900 円",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "1,000 円",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "数値の単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "/",
+      "meaning": "項目区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "(",
+      "meaning": "補足や式の範囲",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "補足や式の範囲",
+      "reading": "、"
+    },
+    {
+      "literal": "【",
+      "meaning": "見出しの区切り",
+      "reading": ""
+    },
+    {
+      "literal": "】",
+      "meaning": "見出しの区切り",
+      "reading": "。"
+    },
+    {
+      "literal": "・",
+      "meaning": "語や項目の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算または選択欄の記号",
+      "reading": "かける"
+    },
+    {
+      "literal": "÷",
+      "meaning": "除算",
+      "reading": "割る"
+    },
+    {
+      "literal": "+",
+      "meaning": "加算または端子の極性",
+      "reading": "プラス"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "に等しい"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "calc",
+      "title": "組織・業務基本の計算",
+      "pinned_numbers": [
+        "300 円",
+        "1 日",
+        "17,000 円",
+        "20 %",
+        "50"
+      ],
+      "rows": [
+        [
+          "条件",
+          "300 円、1 日、17,000 円"
+        ],
+        [
+          "式 1",
+          "300×50+17000=32000"
+        ],
+        [
+          "式 2",
+          "32000÷0.8=40000"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}
