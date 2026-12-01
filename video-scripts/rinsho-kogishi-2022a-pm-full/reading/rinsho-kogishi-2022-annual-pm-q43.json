@@ -1,0 +1,299 @@
+{
+  "question_id": "rinsho-kogishi-2022-annual-pm-q43",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/36pm.pdf#page=18",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/36ans.pdf"
+  },
+  "original": {
+    "prompt": "あるME 機器の定常アベイラビリティが0.9、MTTR が20 日のとき、\nMTBF[日]はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "100"
+      },
+      {
+        "label_official": "2",
+        "text": "130"
+      },
+      {
+        "label_official": "3",
+        "text": "180"
+      },
+      {
+        "label_official": "4",
+        "text": "220"
+      },
+      {
+        "label_official": "5",
+        "text": "310"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "MTBF、日、はどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q43.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問43。臨床工学の基礎。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q43.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "あるME 機器の定常アベイラビリティが0.9、MTTR が20 日のとき。MTBF、日、はどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q43.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。100。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q43.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。130。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q43.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。180。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q43.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。220。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q43.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。310。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q43.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "MTBF、日、はどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q43.09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は、3番。180です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q43.10",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件を確認します。20 日。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q43.11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、180という内容でした。180 わる 、180 たす 20、 イコール 0.9となる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q43.12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、100という内容でした。100日なら100 わる 120で約0.83。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q43.13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、130という内容でした。130日なら130 わる 150で約0.87。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q43.14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、220という内容でした。220 わる 240は0.9より大きい。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q43.15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、310という内容でした。310 わる 330は0.9より大きい。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q43.16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "180 わる 、180 たす 20、 イコール 0.9となる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "100",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q43.12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "130",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q43.13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "180",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q43.11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "220",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q43.14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "310",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q43.15"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題時点の公式資料",
+      "source": "https://www.jaame.or.jp/ce/past-test.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q43.10",
+        "q43.11",
+        "q43.16"
+      ],
+      "kind": "calc",
+      "title": "臨床工学の基礎",
+      "rows": [
+        [
+          "計算 1",
+          "定常アベイラビリティはMTBF÷(MTBF+MTTR)"
+        ],
+        [
+          "計算 2",
+          "0.9=MTBF÷(MTBF+20)を解くと、MTBFは180日"
+        ]
+      ],
+      "pinned_numbers": [
+        "20 日"
+      ],
+      "progressive": true
+    }
+  ]
+}

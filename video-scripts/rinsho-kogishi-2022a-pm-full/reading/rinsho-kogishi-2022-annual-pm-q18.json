@@ -1,0 +1,342 @@
+{
+  "question_id": "rinsho-kogishi-2022-annual-pm-q18",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/36pm.pdf#page=9",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/36ans.pdf"
+  },
+  "original": {
+    "prompt": "図のように基質X から酵素A により代謝物Y が生成され、さらに代謝物\nY から酵素B により代謝物Z が生成される。ある患者では酵素A の活性は正常\nで、酵素B の活性が極度に低下していた。この患者の体内におけるY、Z の量に\nついて正しいのはどれか。\nただし、基質X は十分に供給され、代謝物Z は正常に排泄されるものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "減少 ／ 減少"
+      },
+      {
+        "label_official": "2",
+        "text": "不変 ／ 減少"
+      },
+      {
+        "label_official": "3",
+        "text": "不変 ／ 増加"
+      },
+      {
+        "label_official": "4",
+        "text": "増加 ／ 減少"
+      },
+      {
+        "label_official": "5",
+        "text": "増加 ／ 不変"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "ついて正しいのはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q18.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。臨床工学の基礎。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のように基質X から酵素A により代謝物Y が生成され、さらに代謝物。Y から酵素B により代謝物Z が生成される。ある患者では酵素A の活性は正常。で、酵素B の活性が極度に低下していた。この患者の体内におけるY、Z の量に。ついて正しいのはどれか。ただし、基質X は十分に供給され、代謝物Z は正常に排泄されるものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "酵素Aと酵素Bによる基質Xから代謝物Y・Zへの反応経路と、二列の選択肢。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。減少 スラッシュ 減少。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q18.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。不変 スラッシュ 減少。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q18.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。不変 スラッシュ 増加。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q18.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。増加 スラッシュ 減少。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q18.09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。増加 スラッシュ 不変。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q18.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ついて正しいのはどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.11",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は、4番。増加 スラッシュ 減少です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q18.12",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "代謝とは、体の中で物質を作ったり分解したりする働きです。酵素とは、体の中などで化学反応を進める物質です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、増加 スラッシュ 減少という内容でした。Yは変換されずに蓄積し、Zは産生が減る。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q18.14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、減少 スラッシュ 減少という内容でした。Yの生成は保たれ、消費が減るためYは減少しない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q18.15",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、不変 スラッシュ 減少という内容でした。Bの活性が低下すると、Yの消費が減る。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q18.16",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、不変 スラッシュ 増加という内容でした。Zの産生は酵素Bの活性低下で減る。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q18.17",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、増加 スラッシュ 不変という内容でした。Zは通常どおり排泄され、産生が減るので減少する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q18.18",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "Yは変換されずに蓄積し、Zは産生が減る。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "減少 ／ 減少",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q18.14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "不変 ／ 減少",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q18.15"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "不変 ／ 増加",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q18.16"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "増加 ／ 減少",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q18.13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "増加 ／ 不変",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q18.17"
+    }
+  ],
+  "imageUrls": [
+    "https://kakomon-ai.jp/images/exams/rinsho-kogishi/plan5-240/36-pm-q18.webp"
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "酵素Aと酵素Bによる基質Xから代謝物Y・Zへの反応経路と、二列の選択肢。"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題時点の公式資料",
+      "source": "https://www.jaame.or.jp/ce/past-test.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q18.13",
+        "q18.14",
+        "q18.15",
+        "q18.16"
+      ],
+      "kind": "compare",
+      "title": "臨床工学の基礎",
+      "rows": [
+        [
+          "4番",
+          "Yは変換されずに蓄積し、Zは産生が減る"
+        ],
+        [
+          "1番",
+          "Yの生成は保たれ、消費が減るためYは減少しない"
+        ],
+        [
+          "2番",
+          "Bの活性が低下すると、Yの消費が減る"
+        ],
+        [
+          "3番",
+          "Zの産生は酵素Bの活性低下で減る"
+        ]
+      ],
+      "active": {
+        "q18.13": 0,
+        "q18.14": 1,
+        "q18.15": 2,
+        "q18.16": 3
+      }
+    }
+  ]
+}

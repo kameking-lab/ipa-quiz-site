@@ -1,0 +1,331 @@
+{
+  "question_id": "rinsho-kogishi-2022-annual-pm-q57",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/36pm.pdf#page=26",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/36ans.pdf"
+  },
+  "original": {
+    "prompt": "図の網掛け部分に対応する論理式はどれか。\nただし、図中の網掛け部分は論理値の1 を表す。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "¬A · (B + C)"
+      },
+      {
+        "label_official": "2",
+        "text": "A · ¬(B + C)"
+      },
+      {
+        "label_official": "3",
+        "text": "A + ¬(B · C)"
+      },
+      {
+        "label_official": "4",
+        "text": "¬A · (¬B + ¬C)"
+      },
+      {
+        "label_official": "5",
+        "text": "A · (B · ¬C + ¬B · C)"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "図の網掛け部分に対応する論理式はどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q57.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問57。臨床工学の基礎。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q57.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q57.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図の網掛け部分に対応する論理式はどれか。ただし、図中の網掛け部分は論理値の1 を表す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q57.04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "集合A・B・Cのベン図と、否定の上線が付いた数式の選択肢。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q57.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。¬A · 、B たす C。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q57.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。A · ¬、B たす C。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q57.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。A たす ¬、B · C。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q57.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。¬A · 、¬B たす ¬C。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q57.09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。A · 、B · ¬C たす ¬B · C。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q57.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "図の網掛け部分に対応する論理式はどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q57.11",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は、5番。A · 、B · ¬C たす ¬B · Cです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q57.12",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件を確認します。1。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q57.13",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、A · 、B · ¬C たす ¬B · Cという内容でした。A内に限定し、BとCの片方だけが真の部分を選ぶ。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q57.14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、¬A · 、B たす Cという内容でした。Aの否定を取るのでAの外側を含む。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q57.15",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、A · ¬、B たす Cという内容でした。BにもCにも属さないA内の領域を表す。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q57.16",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、A たす ¬、B · Cという内容でした。Aの内側全体が真になり、網掛けのない部分も含む。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q57.17",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、¬A · 、¬B たす ¬Cという内容でした。Aを否定しており、網掛けの範囲に合わない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q57.18",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "A内に限定し、BとCの片方だけが真の部分を選ぶ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "¬A · (B + C)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q57.14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "A · ¬(B + C)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q57.15"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "A + ¬(B · C)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q57.16"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "¬A · (¬B + ¬C)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q57.17"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "A · (B · ¬C + ¬B · C)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q57.13"
+    }
+  ],
+  "imageUrls": [
+    "https://kakomon-ai.jp/images/exams/rinsho-kogishi/plan5-240/36-pm-q57.webp"
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "集合A・B・Cのベン図と、否定の上線が付いた数式の選択肢。"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題時点の公式資料",
+      "source": "https://www.jaame.or.jp/ce/past-test.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q57.12",
+        "q57.13",
+        "q57.18"
+      ],
+      "kind": "calc",
+      "title": "臨床工学の基礎",
+      "rows": [
+        [
+          "条件",
+          "1"
+        ],
+        [
+          "計算の要点",
+          "A内に限定し、BとCの片方だけが真の部分を選ぶ"
+        ]
+      ],
+      "pinned_numbers": [
+        "1"
+      ],
+      "progressive": true
+    }
+  ]
+}

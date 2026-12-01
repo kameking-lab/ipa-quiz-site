@@ -1,0 +1,300 @@
+{
+  "question_id": "rinsho-kogishi-2022-annual-pm-q39",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/36pm.pdf#page=16",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/36ans.pdf",
+    "law_reference_date": "2023-03-05"
+  },
+  "original": {
+    "prompt": "JIS T 1022 の規定で一般の人工透析室に設けなければならない電気設備は\nどれか。\na.保護接地\nb.等電位接地\nc.非接地配線方式\nd.無停電非常電源\ne.一般非常電源",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "a、b"
+      },
+      {
+        "label_official": "2",
+        "text": "a、e"
+      },
+      {
+        "label_official": "3",
+        "text": "b、c"
+      },
+      {
+        "label_official": "4",
+        "text": "c、d"
+      },
+      {
+        "label_official": "5",
+        "text": "d、e"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "どれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q39.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問39。臨床工学の基礎。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q39.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "JIS T 1022 の規定で一般の人工透析室に設けなければならない電気設備は。どれか。aは、保護接地。bは、等電位接地。cは、非接地配線方式。dは、無停電非常電源。eは、一般非常電源。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q39.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。a、保護接地。b、等電位接地。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q39.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。a、保護接地。e、一般非常電源。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q39.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。b、等電位接地。c、非接地配線方式。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q39.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。c、非接地配線方式。d、無停電非常電源。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q39.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。d、無停電非常電源。e、一般非常電源。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q39.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "どれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q39.09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は、2番。a、保護接地。e、一般非常電源です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q39.10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、a、保護接地。e、一般非常電源という内容でした。aは、電気的安全を確保する保護接地を設ける。 e。停電に備えて一般非常電源を設ける。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q39.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、a、保護接地。b、等電位接地という内容でした。aは、電気的安全を確保する保護接地を設ける。 b。この試験が問う一般の透析室の必須組合せに含まれない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q39.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、b、等電位接地。c、非接地配線方式という内容でした。bは、この試験が問う一般の透析室の必須組合せに含まれない。 c。非接地配線方式は室の用途に応じて要求される。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q39.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、c、非接地配線方式。d、無停電非常電源という内容でした。cは、非接地配線方式は室の用途に応じて要求される。 d。無停電非常電源と一般非常電源の要求は異なる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q39.14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、d、無停電非常電源。e、一般非常電源という内容でした。dは、無停電非常電源と一般非常電源の要求は異なる。 e。停電に備えて一般非常電源を設ける。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q39.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "停電に備えて一般非常電源を設ける。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "a、b",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q39.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "a、e",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q39.10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "b、c",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q39.12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "c、d",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q39.13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "d、e",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q39.14"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題時点の公式資料",
+      "source": "https://www.jaame.or.jp/ce/past-test.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q39.10",
+        "q39.11",
+        "q39.12",
+        "q39.13"
+      ],
+      "kind": "compare",
+      "title": "臨床工学の基礎",
+      "rows": [
+        [
+          "2番",
+          "aは、電気的安全を確保する保護接地を設ける"
+        ],
+        [
+          "1番",
+          "aは、電気的安全を確保する保護接地を設ける"
+        ],
+        [
+          "3番",
+          "bは、この試験が問う一般の透析室の必須組合せに含まれない"
+        ],
+        [
+          "4番",
+          "cは、非接地配線方式は室の用途に応じて要求される"
+        ]
+      ],
+      "active": {
+        "q39.10": 0,
+        "q39.11": 1,
+        "q39.12": 2,
+        "q39.13": 3
+      }
+    }
+  ]
+}

@@ -1,0 +1,299 @@
+{
+  "question_id": "rinsho-kogishi-2022-annual-pm-q35",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/36pm.pdf#page=15",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/36ans.pdf"
+  },
+  "original": {
+    "prompt": "除細動器内部コンデンサの静電容量が150 μF で、設定エネルギーが300 J\nの場合、除細動に用いる充電電圧[V]はどれか。\nただし、内部損失がないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "141"
+      },
+      {
+        "label_official": "2",
+        "text": "200"
+      },
+      {
+        "label_official": "3",
+        "text": "1,414"
+      },
+      {
+        "label_official": "4",
+        "text": "2,000"
+      },
+      {
+        "label_official": "5",
+        "text": "14,142"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "の場合、除細動に用いる充電電圧、V、はどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q35.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問35。臨床工学の基礎。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q35.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "除細動器内部コンデンサの静電容量が150 マイクロF で、設定エネルギーが300ジュール。の場合、除細動に用いる充電電圧、V、はどれか。ただし、内部損失がないものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q35.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。141。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q35.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。200。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q35.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。1414。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q35.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。2000。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q35.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。14142。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q35.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "の場合、除細動に用いる充電電圧、V、はどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q35.09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は、4番。2000です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q35.10",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件を確認します。300ジュール。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q35.11",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、2000という内容でした。2000ボルトなら150 マイクロFで300ジュールを蓄積する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q35.12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、141という内容でした。141ボルトでは蓄積エネルギーが300ジュールに達しない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q35.13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、200という内容でした。200ボルトは必要電圧の10分の1で、エネルギーは100分の1となる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q35.14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、1414という内容でした。1414ボルトではおよそ150ジュールです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q35.15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、14142という内容でした。14142ボルトでは計算上のエネルギーが大きすぎる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q35.16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "2000ボルトなら150 マイクロFで300ジュールを蓄積する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "141",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q35.12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "200",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q35.13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "1,414",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q35.14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "2,000",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q35.11"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "14,142",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q35.15"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題時点の公式資料",
+      "source": "https://www.jaame.or.jp/ce/past-test.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q35.10",
+        "q35.11",
+        "q35.16"
+      ],
+      "kind": "calc",
+      "title": "臨床工学の基礎",
+      "rows": [
+        [
+          "条件",
+          "300 J"
+        ],
+        [
+          "計算の要点",
+          "2000 Vなら150 μFで300 Jを蓄積する"
+        ]
+      ],
+      "pinned_numbers": [
+        "300 J"
+      ],
+      "progressive": true
+    }
+  ]
+}

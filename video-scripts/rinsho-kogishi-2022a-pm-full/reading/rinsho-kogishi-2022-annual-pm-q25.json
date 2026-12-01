@@ -1,0 +1,299 @@
+{
+  "question_id": "rinsho-kogishi-2022-annual-pm-q25",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/36pm.pdf#page=11",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/36ans.pdf"
+  },
+  "original": {
+    "prompt": "心電図の計測で商用交流雑音対策に用いられるのはどれか。\na.移動平均処理\nb.加算平均処理\nc.差動増幅器\nd.ハムフィルタ\ne.AC ラインフィルタ",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "a、b"
+      },
+      {
+        "label_official": "2",
+        "text": "a、e"
+      },
+      {
+        "label_official": "3",
+        "text": "b、c"
+      },
+      {
+        "label_official": "4",
+        "text": "c、d"
+      },
+      {
+        "label_official": "5",
+        "text": "d、e"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "心電図の計測で商用交流雑音対策に用いられるのはどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q25.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問25。臨床工学の基礎。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q25.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "心電図の計測で商用交流雑音対策に用いられるのはどれか。aは、移動平均処理。bは、加算平均処理。cは、差動増幅器。dは、ハムフィルタ。eは、AC ラインフィルタ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q25.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。a、移動平均処理。b、加算平均処理。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q25.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。a、移動平均処理。e、AC ラインフィルタ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q25.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。b、加算平均処理。c、差動増幅器。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q25.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。c、差動増幅器。d、ハムフィルタ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q25.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。d、ハムフィルタ。e、AC ラインフィルタ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q25.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "心電図の計測で商用交流雑音対策に用いられるのはどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q25.09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は、4番。c、差動増幅器。d、ハムフィルタです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q25.10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、c、差動増幅器。d、ハムフィルタという内容でした。cは、同相成分が差で打ち消されるため交流雑音の抑制に役立つ。 d。商用周波数付近を選択的に減衰させる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q25.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、a、移動平均処理。b、加算平均処理という内容でした。aは、移動平均は時間方向の平滑化であり、商用周波数の除去に特化した方法ではありません。 b。加算平均は刺激と同期した誘発電位の抽出などに用いる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q25.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、a、移動平均処理。e、AC ラインフィルタという内容でした。aは、移動平均は時間方向の平滑化であり、商用周波数の除去に特化した方法ではありません。 e。電源側のラインフィルタは、心電信号に混入した商用周波数を対象とするハムフィルタとは異なる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q25.13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、b、加算平均処理。c、差動増幅器という内容でした。bは、加算平均は刺激と同期した誘発電位の抽出などに用いる。 c。同相成分が差で打ち消されるため交流雑音の抑制に役立つ。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q25.14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、d、ハムフィルタ。e、AC ラインフィルタという内容でした。dは、商用周波数付近を選択的に減衰させる。 e。電源側のラインフィルタは、心電信号に混入した商用周波数を対象とするハムフィルタとは異なる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q25.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "商用周波数付近を選択的に減衰させる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "a、b",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q25.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "a、e",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q25.12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "b、c",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q25.13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "c、d",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q25.10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "d、e",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q25.14"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題時点の公式資料",
+      "source": "https://www.jaame.or.jp/ce/past-test.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q25.10",
+        "q25.11",
+        "q25.12",
+        "q25.13"
+      ],
+      "kind": "compare",
+      "title": "臨床工学の基礎",
+      "rows": [
+        [
+          "4番",
+          "cは、同相成分が差で打ち消されるため交流雑音の抑制に役立つ"
+        ],
+        [
+          "1番",
+          "aは、移動平均は時間方向の平滑化であり、商用周波数の除去に特化した方法ではありません"
+        ],
+        [
+          "2番",
+          "aは、移動平均は時間方向の平滑化であり、商用周波数の除去に特化した方法ではありません"
+        ],
+        [
+          "3番",
+          "bは、加算平均は刺激と同期した誘発電位の抽出などに用いる"
+        ]
+      ],
+      "active": {
+        "q25.10": 0,
+        "q25.11": 1,
+        "q25.12": 2,
+        "q25.13": 3
+      }
+    }
+  ]
+}

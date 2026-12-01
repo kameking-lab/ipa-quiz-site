@@ -1,0 +1,319 @@
+{
+  "question_id": "rinsho-kogishi-2022-annual-pm-q6",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/36pm.pdf#page=4",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/36ans.pdf"
+  },
+  "original": {
+    "prompt": "解剖学的死腔が150 mL の人が、以下に示すAからEの換気を行った。\n誤っているのはどれか。\n[換気A] 1 回換気量:500 mL、分時換気回数:12 回\n[換気B] 1 回換気量:400 mL、分時換気回数:12 回\n[換気C] 1 回換気量:400 mL、分時換気回数:20 回\n[換気D] 1 回換気量:300 mL、分時換気回数:20 回\n[換気E] 1 回換気量:400 mL、分時換気回数:24 回",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "換気Aと換気Dの分時換気量は等しい。"
+      },
+      {
+        "label_official": "2",
+        "text": "換気Aと換気Bの分時死腔換気量は等しい。"
+      },
+      {
+        "label_official": "3",
+        "text": "換気Cと換気Dの分時肺胞換気量は等しい。"
+      },
+      {
+        "label_official": "4",
+        "text": "1 回肺胞換気量は換気Aが一番多い。"
+      },
+      {
+        "label_official": "5",
+        "text": "分時肺胞換気量は換気Eが一番多い。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "誤っているのはどれか。1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q6.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。臨床工学の基礎。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "解剖学的死腔が150ミリリットル の人が、以下に示すAからEの換気を行った。誤っているのはどれか。換気A、 1 回換気量、500ミリリットル、分時換気回数、12 回。換気B、 1 回換気量、400ミリリットル、分時換気回数、12 回。換気C、 1 回換気量、400ミリリットル、分時換気回数、20 回。換気D、 1 回換気量、300ミリリットル、分時換気回数、20 回。換気E、 1 回換気量、400ミリリットル、分時換気回数、24 回。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。換気Aと換気Dの分時換気量は等しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q6.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。換気Aと換気Bの分時死腔換気量は等しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q6.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。換気Cと換気Dの分時肺胞換気量は等しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q6.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。1 回肺胞換気量は換気Aが一番多い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q6.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。分時肺胞換気量は換気Eが一番多い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q6.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "誤っているのはどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は、3番。換気Cと換気Dの分時肺胞換気量は等しいです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q6.10",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件を確認します。150ミリリットル、1 回、500ミリリットル、12 回、400ミリリットル、20 回、300ミリリットル、24 回。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、換気Cと換気Dの分時肺胞換気量は等しいという内容でした。Cは250 かける 20、Dは150 かける 20となり異なる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q6.12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、換気Aと換気Dの分時換気量は等しいという内容でした。Aは500 かける 12、Dは300 かける 20で、ともに6000ミリリットル毎分。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q6.13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、換気Aと換気Bの分時死腔換気量は等しいという内容でした。ともに死腔150ミリリットルで毎分12回なので、1800ミリリットル毎分。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q6.14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、1 回肺胞換気量は換気Aが一番多いという内容でした。Aは350ミリリットルで、他の条件より多い。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q6.15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、分時肺胞換気量は換気Eが一番多いという内容でした。Eは250 かける 24 イコール 6000ミリリットル毎分で5条件中最大。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q6.16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "Cは250 かける 20、Dは150 かける 20となり異なる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "換気Aと換気Dの分時換気量は等しい",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q6.12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "換気Aと換気Bの分時死腔換気量は等しい",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q6.13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "換気Cと換気Dの分時肺胞換気量は等しい",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q6.11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "1 回肺胞換気量は換気Aが一番多い",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q6.14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "分時肺胞換気量は換気Eが一番多い",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q6.15"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "500 mL",
+      "meaning": "数値と単位",
+      "reading": "500ミリリットル"
+    },
+    {
+      "literal": "400 mL",
+      "meaning": "数値と単位",
+      "reading": "400ミリリットル"
+    },
+    {
+      "literal": "300 mL",
+      "meaning": "数値と単位",
+      "reading": "300ミリリットル"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題時点の公式資料",
+      "source": "https://www.jaame.or.jp/ce/past-test.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q6.10",
+        "q6.11",
+        "q6.16"
+      ],
+      "kind": "calc",
+      "title": "臨床工学の基礎",
+      "rows": [
+        [
+          "計算 1",
+          "分時肺胞換気量は(1回換気量-死腔150 mL)×換気回数"
+        ]
+      ],
+      "pinned_numbers": [
+        "150 mL",
+        "1 回",
+        "500 mL",
+        "12 回",
+        "400 mL",
+        "20 回",
+        "300 mL",
+        "24 回"
+      ],
+      "progressive": false
+    }
+  ]
+}

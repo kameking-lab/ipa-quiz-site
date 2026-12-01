@@ -1,0 +1,299 @@
+{
+  "question_id": "rinsho-kogishi-2022-annual-pm-q22",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/36pm.pdf#page=10",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/36ans.pdf"
+  },
+  "original": {
+    "prompt": "正球性貧血はどれか。\na.サラセミア\nb.腎性貧血\nc.再生不良性貧血\nd.鉄欠乏性貧血\ne.ビタミンB12 欠乏性貧血",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "a、b"
+      },
+      {
+        "label_official": "2",
+        "text": "a、e"
+      },
+      {
+        "label_official": "3",
+        "text": "b、c"
+      },
+      {
+        "label_official": "4",
+        "text": "c、d"
+      },
+      {
+        "label_official": "5",
+        "text": "d、e"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "正球性貧血はどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q22.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。正球性貧血。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "正球性貧血はどれか。aは、サラセミア。bは、腎性貧血。cは、再生不良性貧血。dは、鉄欠乏性貧血。eは、ビタミンB12 欠乏性貧血。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。a、サラセミア。b、腎性貧血。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q22.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。a、サラセミア。e、ビタミンB12 欠乏性貧血。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q22.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。b、腎性貧血。c、再生不良性貧血。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q22.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。c、再生不良性貧血。d、鉄欠乏性貧血。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q22.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。d、鉄欠乏性貧血。e、ビタミンB12 欠乏性貧血。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q22.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "正球性貧血はどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は、3番。b、腎性貧血。c、再生不良性貧血です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q22.10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、b、腎性貧血。c、再生不良性貧血という内容でした。bは、エリスロポエチン不足で生じ、一般に正球性を示す。 c。骨髄の造血不全で生じ、正球性を示し得る。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q22.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、a、サラセミア。b、腎性貧血という内容でした。aは、サラセミアはヘモグロビン鎖合成異常による小球性貧血。 b。エリスロポエチン不足で生じ、一般に正球性を示す。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q22.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、a、サラセミア。e、ビタミンB12 欠乏性貧血という内容でした。aは、サラセミアはヘモグロビン鎖合成異常による小球性貧血。 e。ビタミンB12欠乏は大球性の巨赤芽球性貧血を来す。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q22.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、c、再生不良性貧血。d、鉄欠乏性貧血という内容でした。cは、骨髄の造血不全で生じ、正球性を示し得る。 d。鉄欠乏は代表的な小球性貧血。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q22.14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、d、鉄欠乏性貧血。e、ビタミンB12 欠乏性貧血という内容でした。dは、鉄欠乏は代表的な小球性貧血。 e。ビタミンB12欠乏は大球性の巨赤芽球性貧血を来す。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q22.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "骨髄の造血不全で生じ、正球性を示し得る。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "a、b",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q22.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "a、e",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q22.12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "b、c",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q22.10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "c、d",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q22.13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "d、e",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q22.14"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題時点の公式資料",
+      "source": "https://www.jaame.or.jp/ce/past-test.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q22.10",
+        "q22.11",
+        "q22.12",
+        "q22.13"
+      ],
+      "kind": "compare",
+      "title": "正球性貧血",
+      "rows": [
+        [
+          "3番",
+          "bは、エリスロポエチン不足で生じ、一般に正球性を示す"
+        ],
+        [
+          "1番",
+          "aは、サラセミアはヘモグロビン鎖合成異常による小球性貧血"
+        ],
+        [
+          "2番",
+          "aは、サラセミアはヘモグロビン鎖合成異常による小球性貧血"
+        ],
+        [
+          "4番",
+          "cは、骨髄の造血不全で生じ、正球性を示し得る"
+        ]
+      ],
+      "active": {
+        "q22.10": 0,
+        "q22.11": 1,
+        "q22.12": 2,
+        "q22.13": 3
+      }
+    }
+  ]
+}

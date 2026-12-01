@@ -1,0 +1,305 @@
+{
+  "question_id": "rinsho-kogishi-2022-annual-pm-q56",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/36pm.pdf#page=25",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/36ans.pdf"
+  },
+  "original": {
+    "prompt": "輝度分解能が8 bit で、画素数10,000 × 10,000 で構成された画像がある。\nこの画像10 枚を1 Gbps の伝送路で伝送するために必要な最短時間[s]はどれか。\nただし、伝送時に圧縮符号化等の処理を行わず、画像構成データ以外のデータは\n無視する。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0.1"
+      },
+      {
+        "label_official": "2",
+        "text": "0.8"
+      },
+      {
+        "label_official": "3",
+        "text": "1"
+      },
+      {
+        "label_official": "4",
+        "text": "8"
+      },
+      {
+        "label_official": "5",
+        "text": "10"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "この画像10 枚を1 Gbps の伝送路で伝送するために必要な最短時間、s、はどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q56.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問56。臨床工学の基礎。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q56.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "輝度分解能が8 bit で、画素数10000 かける 10000 で構成された画像がある。この画像10 枚を1 Gbps の伝送路で伝送するために必要な最短時間、s、はどれか。ただし、伝送時に圧縮符号化等の処理を行わず、画像構成データ以外のデータは。無視する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q56.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。0.1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q56.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。0.8。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q56.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q56.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。8。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q56.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。10。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q56.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この画像10 枚を1 Gbps の伝送路で伝送するために必要な最短時間、s、はどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q56.09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は、4番。8です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q56.10",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件を確認します。8、10、000、1。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q56.11",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、8という内容でした。10枚で8 Gbitとなり、毎秒1 Gbitで8秒。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q56.12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、0.1という内容でした。0.1秒は10枚分を送る時間ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q56.13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、0.8という内容でした。0.8秒は画像1枚分です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q56.14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、1という内容でした。1秒では1 Gbitしか送れない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q56.15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、10という内容でした。10秒より短い8秒で全データを送れる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q56.16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "10枚で8 Gbitとなり、毎秒1 Gbitで8秒。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "0.1",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q56.12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "0.8",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q56.13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "1",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q56.14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "8",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q56.11"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "10",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q56.15"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "000 × 10",
+      "meaning": "計算式",
+      "reading": "000 かける 10"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題時点の公式資料",
+      "source": "https://www.jaame.or.jp/ce/past-test.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q56.10",
+        "q56.11",
+        "q56.16"
+      ],
+      "kind": "calc",
+      "title": "臨床工学の基礎",
+      "rows": [
+        [
+          "計算 1",
+          "1枚のデータ量は10,000×10,000画素×8 bit=0.8 Gbit"
+        ]
+      ],
+      "pinned_numbers": [
+        "8",
+        "10",
+        "000",
+        "1"
+      ],
+      "progressive": false
+    }
+  ]
+}

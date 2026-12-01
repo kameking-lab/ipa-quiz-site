@@ -1,0 +1,331 @@
+{
+  "question_id": "rinsho-kogishi-2022-annual-pm-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/36pm.pdf#page=2",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/36ans.pdf"
+  },
+  "original": {
+    "prompt": "下記のグラフより、令和2 年(2020)の\n従属人口指数[100 ×(年少人口+ 老年人口)/(生産年齢人口)]に近いのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "10"
+      },
+      {
+        "label_official": "2",
+        "text": "30"
+      },
+      {
+        "label_official": "3",
+        "text": "50"
+      },
+      {
+        "label_official": "4",
+        "text": "70"
+      },
+      {
+        "label_official": "5",
+        "text": "100"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "臨床工学の基礎について、当てはまるものはどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。臨床工学の基礎。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "下記のグラフより、令和2 年、2020、の。従属人口指数、100 かける 、年少人口 たす 老年人口、スラッシュ、生産年齢人口、に近いのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "日本の総人口と年齢別人口の推移。2020年の内訳を右に拡大。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。10。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。30。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。50。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。70。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。100。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "臨床工学の基礎について、当てはまるものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.11",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は、4番。70です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q1.12",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件を確認します。2 年。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、70という内容でした。65歳以上の2区分も合算すると約68になる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q1.14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、10という内容でした。年少・老年人口合計を分子にすると10より大きい。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q1.15",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、30という内容でした。分母は総人口ではなく15から64歳人口。30では低すぎる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q1.16",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、50という内容でした。2020年の対象3区分を集計すると約68で、50より70に近い。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q1.17",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、100という内容でした。従属人口5105万人が生産年齢人口7509万人より少ないので100未満。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q1.18",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "65歳以上の2区分も合算すると約68になる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "10",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q1.14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "30",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q1.15"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "50",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q1.16"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "70",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q1.13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "100",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q1.17"
+    }
+  ],
+  "imageUrls": [
+    "https://kakomon-ai.jp/images/exams/rinsho-kogishi/plan5-240/36-pm-q1.webp"
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "日本の総人口と年齢別人口の推移。2020年の内訳を右に拡大。"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題時点の公式資料",
+      "source": "https://www.jaame.or.jp/ce/past-test.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q1.12",
+        "q1.13",
+        "q1.18"
+      ],
+      "kind": "calc",
+      "title": "臨床工学の基礎",
+      "rows": [
+        [
+          "計算 1",
+          "図の2020年欄では年少人口1503万人、老年人口1742+1860万人、生産年齢人口7509万人"
+        ],
+        [
+          "計算 2",
+          "100×5105÷7509は約68で、70に最も近い"
+        ]
+      ],
+      "pinned_numbers": [
+        "2 年"
+      ],
+      "progressive": true
+    }
+  ]
+}
