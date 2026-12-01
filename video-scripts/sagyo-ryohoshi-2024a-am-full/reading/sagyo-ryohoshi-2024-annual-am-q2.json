@@ -1,0 +1,285 @@
+{
+  "question_id": "sagyo-ryohoshi-2024-annual-am-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-09a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-09seitou.pdf"
+  },
+  "original": {
+    "prompt": "56 歳の男性。数年前から頸椎椎間板ヘルニアを指摘されていた。昨日、自宅で\n転倒して突然に麻痺を呈した。頸髄損傷と診断され、主な損傷部位以下の機能は\nASIA 機能障害尺度［ASIA Impairment Scale〈AIS〉］でB である。頸椎MRI（別冊\nNo. 1）を別に示す。\n　正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "横隔膜の麻痺がある。"
+      },
+      {
+        "label_official": "2",
+        "text": "肩をすくめることができる。"
+      },
+      {
+        "label_official": "3",
+        "text": "頸部の感覚機能障害を認める。"
+      },
+      {
+        "label_official": "4",
+        "text": "スプーンを握り食事ができる。"
+      },
+      {
+        "label_official": "5",
+        "text": "棚の上の物をとることができる。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "正しいのはどれですか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。頸髄損傷。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "56歳の男性。数年前から頸椎椎間板ヘルニアを指摘されていた。昨日、自宅で。転倒して突然に麻痺を呈した。頸髄損傷と診断され、主な損傷部位以下の機能は。ASIA機能障害尺度、ASIA Impairment Scale「AIS」、でBである。頸椎MRI、別冊。番号1、を別に示す。正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。横隔膜の麻痺がある。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。肩をすくめることができる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。頸部の感覚機能障害を認める。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。スプーンを握り食事ができる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。棚の上の物をとることができる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "正しいのはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。肩をすくめることができるです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「肩をすくめることができる」という内容でした。肩をすくめる運動は僧帽筋上部を中心に行う。提示された頸髄損傷より上位に残る頸部、肩甲帯の機能を利用できるため、この動作は可能と判断します。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「横隔膜の麻痺がある」という内容でした。横隔膜は主にC3〜C5由来の横隔神経で支配される。提示MRIとAIS Bという記載だけから横隔膜麻痺を断定することはできず、本例の正答となる残存機能ではない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「頸部の感覚機能障害を認める」という内容でした。頸部の感覚は上位頸髄の皮膚分節と対応します。本例では損傷部位より上位の感覚まで障害されるとは示されていない。またAIS Bは感覚が全て失われる分類でもない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「スプーンを握り食事ができる」という内容でした。スプーンを直接握って口へ運ぶには、手指の把持機能に加えて上肢を操作する随意運動が必要です。本例の損傷部位と機能から、その動作が可能とは判断できない。万能カフなどで把持を代償する場合とは区別します。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「棚の上の物をとることができる」という内容でした。棚上の物を取るには肩、肘を協調させて上肢を挙上し、さらに手指で物品を把持する機能が必要です。肩をすくめられることだけで、これらの動作全体が可能になるわけではない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "要点は、肩をすくめる運動は僧帽筋上部を中心に行う。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "横隔膜の麻痺がある。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "肩をすくめることができる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "頸部の感覚機能障害を認める。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "スプーンを握り食事ができる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "棚の上の物をとることができる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "[ASIA Impairment Scale「AIS」]",
+      "meaning": "括弧で括った範囲",
+      "reading": "、ASIA Impairment Scale「AIS」、"
+    },
+    {
+      "literal": "No.",
+      "meaning": "番号",
+      "reading": "番号"
+    },
+    {
+      "literal": "・",
+      "meaning": "語句の区切り",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "頸髄損傷",
+      "rows": [
+        [
+          "選ぶ記述",
+          "肩をすくめることができる"
+        ],
+        [
+          "判断の理由",
+          "肩をすくめる運動は僧帽筋上部を中心に行う"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,293 @@
+{
+  "question_id": "sagyo-ryohoshi-2024-annual-am-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-09a_01.pdf#page=15",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-09seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "72 歳の女性。慢性心不全。左室駆出率〈LVEF〉は35 %、NYHA 分類はⅢ度。今回、心不全の急性増悪で入院した。経過良好で退院に向けて作業療法が開始された。認知機能の低下を認める。入院前は平屋に独居で生活しており、自宅退院に向けて不安が残る。介護保険の要介護認定は未申請である。退院に向けた作業療法で誤っているのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "要介護認定の申請を勧める。"
+      },
+      {
+        "label_official": "2",
+        "text": "入浴は半身浴とするよう指導する。"
+      },
+      {
+        "label_official": "3",
+        "text": "心電図モニター下で炊事動作訓練を行う。"
+      },
+      {
+        "label_official": "4",
+        "text": "Borg 指数15～18 の範囲での活動を指導する。"
+      },
+      {
+        "label_official": "5",
+        "text": "日常生活活動は最高心拍数の50～70 % で行う。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "退院に向けた作業療法で誤っているのはどれですか。1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。作業療法士。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "72歳の女性。慢性心不全。左室駆出率「LVEF」は35パーセント、NYHA分類はIII度。今回、心不全の急性増悪で入院した。経過良好で退院に向けて作業療法が開始された。認知機能の低下を認める。入院前は平屋に独居で生活しており、自宅退院に向けて不安が残る。介護保険の要介護認定は未申請である。退院に向けた作業療法で誤っているのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。要介護認定の申請を勧める。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。入浴は半身浴とするよう指導する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。心電図モニター下で炊事動作訓練を行う。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。Borg指数15から18の範囲での活動を指導する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。日常生活活動は最高心拍数の50から70パーセントで行う。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "退院に向けた作業療法で誤っているのはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。Borg指数15から18の範囲での活動を指導するです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「Borg指数15から18の範囲での活動を指導する」という内容でした。Borg指数15から18という強い負荷を勧める点が誤りです。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「要介護認定の申請を勧める」という内容でした。独居で認知機能低下もあり、在宅生活支援のため要介護認定の申請を勧める。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「入浴は半身浴とするよう指導する」という内容でした。入浴時の循環負荷を減らすため、湯温や時間とともに浸かる範囲を調整します。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「心電図モニター下で炊事動作訓練を行う」という内容でした。心電図モニター下で生活動作の反応を確認し、負荷を評価できます。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「日常生活活動は最高心拍数の50から70パーセントで行う」という内容でした。本問では不適切な高負荷を示す4を選ぶ。実際の活動強度は心拍数だけでなく病態や症状も含めて判断します。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "Borg指数15から18という強い負荷を勧める点が誤りです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "要介護認定の申請を勧める。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "入浴は半身浴とするよう指導する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "心電図モニター下で炊事動作訓練を行う。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "Borg 指数15～18 の範囲での活動を指導する。",
+      "error_span": "Borg 指数15～18 の範囲での活動を指導する。",
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "日常生活活動は最高心拍数の50～70 % で行う。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "15~18",
+      "meaning": "数値の範囲",
+      "reading": "15から18"
+    },
+    {
+      "literal": "50~70",
+      "meaning": "数値の範囲",
+      "reading": "50から70"
+    },
+    {
+      "literal": "15〜18",
+      "meaning": "数値の範囲",
+      "reading": "15から18"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "作業療法士",
+      "rows": [
+        [
+          "選ぶ記述",
+          "Borg 指数15~18 の範囲での活動を指導する"
+        ],
+        [
+          "判断の理由",
+          "Borg指数15から18という強い負荷を勧める点が誤りです"
+        ]
+      ]
+    }
+  ]
+}

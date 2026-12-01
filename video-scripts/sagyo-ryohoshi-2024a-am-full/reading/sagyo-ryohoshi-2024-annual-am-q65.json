@@ -1,0 +1,279 @@
+{
+  "question_id": "sagyo-ryohoshi-2024-annual-am-q65",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-09a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-09seitou.pdf"
+  },
+  "original": {
+    "prompt": "心臓の刺激伝導系で正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "洞房結節は左心房にある。"
+      },
+      {
+        "label_official": "2",
+        "text": "心筋細胞はK＋の流入によって脱分極する。"
+      },
+      {
+        "label_official": "3",
+        "text": "心電図のP 波は心室の興奮に対応している。"
+      },
+      {
+        "label_official": "4",
+        "text": "副交感神経が興奮すると心拍数は増加する。"
+      },
+      {
+        "label_official": "5",
+        "text": "房室結節の興奮はHis 束を経て心室に伝わる。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "心臓の刺激伝導系で正しいのはどれですか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問65。作業療法士。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "心臓の刺激伝導系で正しいのはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。洞房結節は左心房にある。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。心筋細胞はKプラスの流入によって脱分極する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。心電図のP波は心室の興奮に対応している。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。副交感神経が興奮すると心拍数は増加する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。房室結節の興奮はHis束を経て心室に伝わる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "心臓の刺激伝導系で正しいのはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。房室結節の興奮はHis束を経て心室に伝わるです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「房室結節の興奮はHis束を経て心室に伝わる」という内容でした。房室結節からHis束を経て心室へ伝わる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「洞房結節は左心房にある」という内容でした。洞房結節は右心房、上大静脈開口部付近、にある。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「心筋細胞はKプラスの流入によって脱分極する」という内容でした。心筋の脱分極は主にNaプラスの流入で始まり、Ca2プラスの流入が続く。Kプラスは再分極で流出します。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「心電図のP波は心室の興奮に対応している」という内容でした。Pの記述、波は心房の興奮、脱分極、を表す。心室の興奮はQRS波です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「副交感神経が興奮すると心拍数は増加する」という内容でした。副交感神経、迷走神経、が興奮すると心拍数は減少します。増加は交感神経による。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "要点は、房室結節からHis束を経て心室へ伝わる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "洞房結節は左心房にある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "心筋細胞はK＋の流入によって脱分極する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "心電図のP 波は心室の興奮に対応している。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "副交感神経が興奮すると心拍数は増加する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "房室結節の興奮はHis 束を経て心室に伝わる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "+",
+      "meaning": "加算または正の符号",
+      "reading": "プラス"
+    },
+    {
+      "literal": "P ",
+      "meaning": "記述ラベル",
+      "reading": "Pの記述、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "作業療法士",
+      "rows": [
+        [
+          "選ぶ記述",
+          "房室結節の興奮はHis 束を経て心室に伝わる"
+        ],
+        [
+          "判断の理由",
+          "房室結節からHis束を経て心室へ伝わる"
+        ]
+      ]
+    }
+  ]
+}

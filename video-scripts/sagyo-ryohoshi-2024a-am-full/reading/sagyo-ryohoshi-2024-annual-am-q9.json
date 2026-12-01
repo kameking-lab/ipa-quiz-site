@@ -1,0 +1,369 @@
+{
+  "question_id": "sagyo-ryohoshi-2024-annual-am-q9",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-09a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-09seitou.pdf"
+  },
+  "original": {
+    "prompt": "68 歳の女性。2 か月前に頭部打撲歴あり。10 日前から歩行障害が出現し徐々に\n悪化した。病院を受診したところ緊急入院となった。穿頭血腫ドレナージ術後、症\n状は改善した。\n　別に示す頭部CT 画像（別冊No. 3）のうち、この患者の術前の頭部CT 画像はど\nれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "①"
+      },
+      {
+        "label_official": "2",
+        "text": "②"
+      },
+      {
+        "label_official": "3",
+        "text": "③"
+      },
+      {
+        "label_official": "4",
+        "text": "④"
+      },
+      {
+        "label_official": "5",
+        "text": "⑤"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "頭部CT画像の所見について、条件に当てはまるのはどれですか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。頭部CT画像の所見。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure[0]",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "68歳の女性。2か月前に頭部打撲歴あり。10日前から歩行障害が出現し徐々に。悪化した。病院を受診したところ緊急入院となった。穿頭血腫ドレナージ術後、症。状は改善した。別に示す頭部CT画像、別冊No. 3、のうち、この患者の術前の頭部CT画像はど。れか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": [
+        "figure[0]",
+        "figure[1]",
+        "figure[2]",
+        "figure[3]",
+        "figure[4]"
+      ],
+      "say": "頭を横に切った向きのCT画像が5枚あります。頭の骨は外周の白い輪です。選択肢では、頭の中で明るく見える部分と暗く見える部分の位置や形を比べます。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。中央の左右対称な暗い部分が大きく広がっています。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。頭の片側で、内部に暗い部分が広がっています。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。頭の片側で、内部に明るい塊があります。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。頭の骨の内側に沿って、三日月形の暗い部分が見えます。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。中央と脳の溝に沿って、明るい部分があります。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "頭部CT画像の所見について、条件に当てはまるのはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。頭の骨の内側に沿って、三日月形の暗い部分が見えますです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「頭の骨の内側に沿って、三日月形の暗い部分が見えます」という内容でした。図4は頭蓋内面に沿う三日月状の低吸収域が脳を圧排しており、慢性硬膜下血腫に合致します。打撲から遅れて症状が進行し、穿頭血腫除去で改善したという病歴とも一致します。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「中央の左右対称な暗い部分が大きく広がっています」という内容でした。図1では脳室の拡大が目立つ。歩行障害を生じる病態は複数あるが、画像は本例で問われる三日月状の硬膜下血腫を示していない。脳室拡大だけを根拠に本例の術式を説明することはできない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「頭の片側で、内部に暗い部分が広がっています」という内容でした。図2の低吸収域は脳実質内の広い範囲に分布します。頭蓋内面に沿う硬膜下の液体貯留とは位置、形状が異なり、穿頭血腫除去で改善した本例に対応しない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「頭の片側で、内部に明るい塊があります」という内容でした。図3では脳実質内に高吸収域の塊が認められる。実質内の出血を示す像であり、慢性硬膜下血腫でみられる頭蓋内面に沿う三日月状の貯留像とは異なります。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「中央と脳の溝に沿って、明るい部分があります」という内容でした。図5では脳溝、脳槽に沿う高吸収域が目立つ。血液の分布が本例の硬膜下貯留像とは異なり、慢性硬膜下血腫を示す図4を選ぶ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "打撲後に遅れて症状が出た経過と、頭の骨に沿う三日月形の所見を結び付けます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "①",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "②",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "③",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "④",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "⑤",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure[0]",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    },
+    {
+      "id": "figure[1]",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    },
+    {
+      "id": "figure[2]",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    },
+    {
+      "id": "figure[3]",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    },
+    {
+      "id": "figure[4]",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "imageUrls": [
+        "https://kakomon-ai.jp/questions/sagyo-ryohoshi/ot13-recovered/r60-am-q9-choice-1.png"
+      ]
+    },
+    {
+      "kind": "figure",
+      "imageUrls": [
+        "https://kakomon-ai.jp/questions/sagyo-ryohoshi/ot13-recovered/r60-am-q9-choice-2.png"
+      ]
+    },
+    {
+      "kind": "figure",
+      "imageUrls": [
+        "https://kakomon-ai.jp/questions/sagyo-ryohoshi/ot13-recovered/r60-am-q9-choice-3.png"
+      ]
+    },
+    {
+      "kind": "figure",
+      "imageUrls": [
+        "https://kakomon-ai.jp/questions/sagyo-ryohoshi/ot13-recovered/r60-am-q9-choice-4.png"
+      ]
+    },
+    {
+      "kind": "figure",
+      "imageUrls": [
+        "https://kakomon-ai.jp/questions/sagyo-ryohoshi/ot13-recovered/r60-am-q9-choice-5.png"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "語句の区切り",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s12",
+      "kind": "compare",
+      "title": "頭部CT画像の所見",
+      "rows": [
+        [
+          "選ぶ記述",
+          "4"
+        ],
+        [
+          "判断の理由",
+          "図4は頭蓋内面に沿う三日月状の低吸収域が脳を圧排しており、慢性硬膜下血腫に合致します"
+        ]
+      ]
+    }
+  ]
+}
