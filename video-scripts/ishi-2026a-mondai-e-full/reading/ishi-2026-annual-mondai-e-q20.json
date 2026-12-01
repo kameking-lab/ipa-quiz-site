@@ -1,0 +1,228 @@
+{
+  "question_id": "ishi-2026-annual-mondai-e-q20",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01e_01.pdf#page=11",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "血圧高値を主訴とする患者の初診時の問診項目で優先度が低いのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "飲酒歴"
+      },
+      {
+        "label_official": "b",
+        "text": "渡航歴"
+      },
+      {
+        "label_official": "c",
+        "text": "運動習慣"
+      },
+      {
+        "label_official": "d",
+        "text": "睡眠中のいびき"
+      },
+      {
+        "label_official": "e",
+        "text": "高血圧の家族歴"
+      }
+    ],
+    "answer_official_label": "b"
+  },
+  "ask": {
+    "text": "血圧高値を主訴とする患者の初診時の問診項目で優先度が低いのはどれか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。血圧高値の初診時問診。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "血圧高値を主訴とする患者の初診時の問診項目で優先度が低いのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー、飲酒歴。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー、渡航歴。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー、運動習慣。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー、睡眠中のいびき。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー、高血圧の家族歴。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "血圧高値を主訴とする患者の初診時の問診項目で優先度が低いのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[b]",
+      "say": "正解はビー。渡航歴です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "血圧高値の初回評価で、他の生活歴や家族歴に比べ直接の情報が少ない。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エーについて、飲酒量は血圧に関わる生活習慣を評価する項目。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シーについて、身体活動量を把握し、生活習慣への対応につなげる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "ディーについて、睡眠時無呼吸の手がかりになる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[e]",
+      "say": "イーについて、高血圧の背景や家族内のリスクを把握できる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "血圧高値の初回評価で、他の生活歴や家族歴に比べ直接の情報が少ない。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "飲酒歴",
+      "error_span": "飲酒歴",
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "correct",
+      "judgement_span": "渡航歴",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "運動習慣",
+      "error_span": "運動習慣",
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "睡眠中のいびき",
+      "error_span": "睡眠中のいびき",
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "incorrect",
+      "judgement_span": "高血圧の家族歴",
+      "error_span": "高血圧の家族歴",
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    }
+  ]
+}

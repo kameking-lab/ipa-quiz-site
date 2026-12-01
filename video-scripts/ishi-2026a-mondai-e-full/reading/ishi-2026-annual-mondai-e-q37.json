@@ -1,0 +1,286 @@
+{
+  "question_id": "ishi-2026-annual-mondai-e-q37",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01e_01.pdf#page=23",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "A 64-year-old man. He visited the family physician for an abnormal finding in the annual health check-up. He quit smoking three years ago. He does not have any history of stroke, coronary heart disease, or peripheral artery disease. He is currently not on any medication.\nHis body measurements are as follows：height 170 cm, weight 65 kg, waist circumference 81 cm, blood pressure 128/74 mmHg.\nHis fasting blood test results are as follows：LDL cholesterol 183 mg/dL, HDL cholesterol 58 mg/dL, triglycerides 130 mg/dL, glucose 102 mg/dL, HbA1c 5.5 %（reference range 4.9-6.0）, creatinine 0.76 mg/dL.\nWhich of the following best describes the man’s condition?",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "Obesity"
+      },
+      {
+        "label_official": "b",
+        "text": "Dyslipidemia"
+      },
+      {
+        "label_official": "c",
+        "text": "Hypertension"
+      },
+      {
+        "label_official": "d",
+        "text": "Diabetes mellitus"
+      },
+      {
+        "label_official": "e",
+        "text": "Metabolic syndrome"
+      }
+    ],
+    "answer_official_label": "b"
+  },
+  "ask": {
+    "text": "この男性の状態を最もよく表しているのはどれか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問37。健康診断での異常所見。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "64歳の男性。年に一度の健康診断で異常を指摘され、かかりつけ医を受診した。3年前に禁煙している。脳卒中、冠動脈疾患、末梢動脈疾患の既往はない。現在、薬を使用していない。身体計測の結果は、身長170センチメートル、体重65キログラム、腹囲81センチメートル、血圧は上が128、下が74ミリメートル水銀柱である。空腹時血液検査では、エルディーエルコレステロール183、エイチディーエルコレステロール58、トリグリセリド130、血糖102で、単位はミリグラム毎デシリットルである。ヘモグロビンエーワンシーは5.5パーセント、基準範囲は4.9から6.0パーセント、クレアチニンは0.76ミリグラム毎デシリットルである。この男性の状態を最もよく表しているのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー、肥満。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー、脂質異常症。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー、高血圧。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー、糖尿病。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー、メタボリックシンドローム。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この男性の状態を最もよく表しているのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[b]",
+      "say": "正解はビー。脂質異常症です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "エルディーエルコレステロール183ミリグラム毎デシリットルという脂質異常が主な所見。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エーについて、身長と体重から算出したビーエムアイは約22.5。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シーについて、血圧上が128、下が74ミリメートル水銀柱から高血圧を選ぶ根拠がない。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "ディーについて、空腹時血糖102ミリグラム毎デシリットル、ヘモグロビン、エーワンシー5.5パーセントは糖尿病に診断を絞る所見ではない。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[e]",
+      "say": "イーについて、腹囲81センチメートルで、この症例の主な異常はエルディーエルコレステロールです。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "エルディーエルコレステロール183ミリグラム毎デシリットルという脂質異常が主な所見。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "Obesity",
+      "error_span": "Obesity",
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "correct",
+      "judgement_span": "Dyslipidemia",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "Hypertension",
+      "error_span": "Hypertension",
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "Diabetes mellitus",
+      "error_span": "Diabetes mellitus",
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "incorrect",
+      "judgement_span": "Metabolic syndrome",
+      "error_span": "Metabolic syndrome",
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "183 mg/dL",
+      "meaning": "数値と単位",
+      "reading": "183ミリグラム毎デシリットル"
+    },
+    {
+      "literal": "LDL",
+      "meaning": "文字、略号または型番",
+      "reading": "エルディーエル"
+    },
+    {
+      "literal": "BMI",
+      "meaning": "文字、略号または型番",
+      "reading": "ビーエムアイ"
+    },
+    {
+      "literal": "128/74 mmHg",
+      "meaning": "血圧の収縮期と拡張期",
+      "reading": "上が128、下が74ミリメートル水銀柱"
+    },
+    {
+      "literal": "102 mg/dL",
+      "meaning": "数値と単位",
+      "reading": "102ミリグラム毎デシリットル"
+    },
+    {
+      "literal": "5.5%",
+      "meaning": "数値と単位",
+      "reading": "5.5パーセント"
+    },
+    {
+      "literal": "HbA1c",
+      "meaning": "用語または略号",
+      "reading": "ヘモグロビン・エーワンシー"
+    },
+    {
+      "literal": "81 cm",
+      "meaning": "数値と単位",
+      "reading": "81センチメートル"
+    }
+  ]
+}

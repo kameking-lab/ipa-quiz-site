@@ -1,0 +1,228 @@
+{
+  "question_id": "ishi-2026-annual-mondai-e-q21",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01e_01.pdf#page=12",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "外科的気道確保を考慮すべきなのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "上咽頭癌"
+      },
+      {
+        "label_official": "b",
+        "text": "声帯結節"
+      },
+      {
+        "label_official": "c",
+        "text": "気管支喘息"
+      },
+      {
+        "label_official": "d",
+        "text": "急性喉頭蓋炎"
+      },
+      {
+        "label_official": "e",
+        "text": "一側性反回神経麻痺"
+      }
+    ],
+    "answer_official_label": "d"
+  },
+  "ask": {
+    "text": "外科的気道確保を考慮すべきなのはどれか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。外科的気道確保。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "外科的気道確保を考慮すべきなのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー、上咽頭癌。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー、声帯結節。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー、気管支喘息。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー、急性喉頭蓋炎。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー、一側性反回神経麻痺。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "外科的気道確保を考慮すべきなのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[d]",
+      "say": "正解はディー。急性喉頭蓋炎です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "喉頭蓋周囲の腫脹で上気道閉塞が急に進み得るため、確実な気道確保を考える。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エーについて、この項目には急な上気道閉塞を示す条件が付いていない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "ビーについて、声帯結節の主症状は嗄声であり、この選択肢では緊急の気道確保を示す所見がない。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シーについて、主に下気道の閉塞をきたす。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[e]",
+      "say": "イーについて、一側性では、両側の声帯運動障害と比べ気道閉塞を起こしにくい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "喉頭蓋周囲の腫脹で上気道閉塞が急に進み得るため、確実な気道確保を考える。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "上咽頭癌",
+      "error_span": "上咽頭癌",
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "声帯結節",
+      "error_span": "声帯結節",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "気管支喘息",
+      "error_span": "気管支喘息",
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "correct",
+      "judgement_span": "急性喉頭蓋炎",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "incorrect",
+      "judgement_span": "一側性反回神経麻痺",
+      "error_span": "一側性反回神経麻痺",
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    }
+  ]
+}

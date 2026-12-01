@@ -1,0 +1,254 @@
+{
+  "question_id": "ishi-2026-annual-mondai-e-q14",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01e_01.pdf#page=9",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "抗核抗体は全身性エリテマトーデス〈SLE〉に対して感度99 %、特異度60 % と報告されている。SLE の検査前確率が30 % と想定される。抗核抗体が陽性の場合にSLE である確率はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "7 %"
+      },
+      {
+        "label_official": "b",
+        "text": "15 %"
+      },
+      {
+        "label_official": "c",
+        "text": "51 %"
+      },
+      {
+        "label_official": "d",
+        "text": "96 %"
+      },
+      {
+        "label_official": "e",
+        "text": "99 %"
+      }
+    ],
+    "answer_official_label": "c"
+  },
+  "ask": {
+    "text": "抗核抗体が陽性の場合にエスエルイーである確率はどれか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。抗核抗体の検査後確率。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "抗核抗体は全身性エリテマトーデス、エスエルイー、に対して感度99パーセント、特異度60パーセントと報告されている。エスエルイーの検査前確率が30パーセントと想定される。抗核抗体が陽性の場合にエスエルイーである確率はどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー、7パーセント。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー、15パーセント。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー、51パーセント。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー、96パーセント。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー、99パーセント。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "抗核抗体が陽性の場合にエスエルイーである確率はどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[c]",
+      "say": "正解はシー。51パーセントです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "検査を受ける人を10000人と仮定します。病気のある3000人のうち99パーセント、2970人が真陽性です。病気のない7000人のうち、特異度60パーセントの裏返しである40パーセント、2800人は偽陽性になります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "陽性者5770人に占める真陽性者2970人の割合なので、検査後確率は約51パーセントです。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "7 %",
+      "error_span": "7 %",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "15 %",
+      "error_span": "15 %",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "correct",
+      "judgement_span": "51 %",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "96 %",
+      "error_span": "96 %",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "incorrect",
+      "judgement_span": "99 %",
+      "error_span": "99 %",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "99 %",
+      "meaning": "数値と単位",
+      "reading": "99パーセント"
+    },
+    {
+      "literal": "60 %",
+      "meaning": "数値と単位",
+      "reading": "60パーセント"
+    },
+    {
+      "literal": "30 %",
+      "meaning": "数値と単位",
+      "reading": "30パーセント"
+    },
+    {
+      "literal": "SLE",
+      "meaning": "文字、略号または型番",
+      "reading": "エスエルイー"
+    },
+    {
+      "literal": "〈",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": "〉",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": "7 %",
+      "meaning": "数値と単位",
+      "reading": "7パーセント"
+    },
+    {
+      "literal": "15 %",
+      "meaning": "数値と単位",
+      "reading": "15パーセント"
+    },
+    {
+      "literal": "51 %",
+      "meaning": "数値と単位",
+      "reading": "51パーセント"
+    },
+    {
+      "literal": "96 %",
+      "meaning": "数値と単位",
+      "reading": "96パーセント"
+    }
+  ]
+}

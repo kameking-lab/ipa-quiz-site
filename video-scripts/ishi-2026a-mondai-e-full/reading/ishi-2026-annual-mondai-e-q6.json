@@ -1,0 +1,233 @@
+{
+  "question_id": "ishi-2026-annual-mondai-e-q6",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01e_01.pdf#page=6",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "血液培養検体の採取方法で正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "皮膚の消毒薬が乾かないうちに採血を行う。"
+      },
+      {
+        "label_official": "b",
+        "text": "採血時には滅菌手袋を使用する。"
+      },
+      {
+        "label_official": "c",
+        "text": "同部位から複数回採取する。"
+      },
+      {
+        "label_official": "d",
+        "text": "鼠径部からの採取が推奨される。"
+      },
+      {
+        "label_official": "e",
+        "text": "好気性ボトル、嫌気性ボトルの順に血液を注入する。"
+      }
+    ],
+    "answer_official_label": "b"
+  },
+  "ask": {
+    "text": "血液培養検体の採取方法で正しいのはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。血液培養検体の採取。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "血液培養検体の採取方法で正しいのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー、皮膚の消毒薬が乾かないうちに採血を行う。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー、採血時には滅菌手袋を使用する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー、同部位から複数回採取する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー、鼠径部からの採取が推奨される。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー、好気性ボトル、嫌気性ボトルの順に血液を注入する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "血液培養検体の採取方法で正しいのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[b]",
+      "say": "正解はビー。採血時には滅菌手袋を使用する、という選択肢です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "皮膚常在菌などの混入を避けるため、採取時は滅菌手袋を用いる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エーについて、消毒薬の乾燥を待ってから穿刺する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シーについて、複数組は異なる部位から採り、汚染の判別に役立てる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "ディーについて、汚染を避ける観点から鼠径部を採取の第一選択としない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[e]",
+      "say": "イーについて、ボトルの順番は採取器具によって異なる。この記述では器具の条件が示されていない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "皮膚常在菌などの混入を避けるため、採取時は滅菌手袋を用いる。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "皮膚の消毒薬が乾かないうちに採血を行う。",
+      "error_span": "皮膚の消毒薬が乾かないうちに採血を行う。",
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "correct",
+      "judgement_span": "採血時には滅菌手袋を使用する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "同部位から複数回採取する。",
+      "error_span": "同部位から複数回採取する。",
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "鼠径部からの採取が推奨される。",
+      "error_span": "鼠径部からの採取が推奨される。",
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "incorrect",
+      "judgement_span": "好気性ボトル、嫌気性ボトルの順に血液を注入する。",
+      "error_span": "好気性ボトル、嫌気性ボトルの順に血液を注入する。",
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    }
+  ]
+}

@@ -1,0 +1,242 @@
+{
+  "question_id": "ishi-2026-annual-mondai-e-q32",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01e_01.pdf#page=19",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "85 歳の女性。右大腿骨頸部骨折のため入院し、人工骨頭置換術を受けた。術後3 日目にリハビリテーションが開始された。術後2 週間の時点で座位への体位変換にも軽介助が必要で、歩行器で3 m 歩行が可能な状態である。認知機能には問題なく意思疎通が可能である。むせることはなく食事を摂取できている。担当医は現時点で、退院先を検討するにあたり、リハビリテーションによるADL の改善の見込み及び必要なリハビリテーションの期間について、情報収集が必要と判断した。担当医が初めに情報を求めるべき職種はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "管理栄養士"
+      },
+      {
+        "label_official": "b",
+        "text": "言語聴覚士"
+      },
+      {
+        "label_official": "c",
+        "text": "作業療法士"
+      },
+      {
+        "label_official": "d",
+        "text": "理学療法士"
+      },
+      {
+        "label_official": "e",
+        "text": "医療ソーシャルワーカー"
+      }
+    ],
+    "answer_official_label": "d"
+  },
+  "ask": {
+    "text": "担当医が初めに情報を求めるべき職種はどれか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問32。術後のリハビリテーション。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "85歳の女性。右大腿骨頸部骨折のため入院し、人工骨頭置換術を受けた。術後3日目にリハビリテーションが開始された。術後2週間の時点で座位への体位変換にも軽介助が必要で、歩行器で3メートル歩行が可能な状態である。認知機能には問題なく意思疎通が可能である。むせることはなく食事を摂取できている。担当医は現時点で、退院先を検討するにあたり、リハビリテーションによるエーディーエルの改善の見込み及び必要なリハビリテーションの期間について、情報収集が必要と判断した。担当医が初めに情報を求めるべき職種はどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー、管理栄養士。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー、言語聴覚士。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー、作業療法士。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー、理学療法士。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー、医療ソーシャルワーカー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "担当医が初めに情報を求めるべき職種はどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[d]",
+      "say": "正解はディー。理学療法士です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "術後の基本動作や歩行訓練を担当する職種へ、移動能力の回復見込みを確認する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エーについて、栄養状態の評価は大切だが、ここでは歩行などの回復見込みを聞く。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "ビーについて、嚥下やコミュニケーションの評価が主となります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シーについて、生活動作への助言も役立つが、この時点では下肢術後の運動機能担当者にまず確認する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[e]",
+      "say": "イーについて、退院先の制度、社会資源の調整には役立つが、機能回復の見込みは担当療法士に確認する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "術後の基本動作や歩行訓練を担当する職種へ、移動能力の回復見込みを確認する。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "管理栄養士",
+      "error_span": "管理栄養士",
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "言語聴覚士",
+      "error_span": "言語聴覚士",
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "作業療法士",
+      "error_span": "作業療法士",
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "correct",
+      "judgement_span": "理学療法士",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "incorrect",
+      "judgement_span": "医療ソーシャルワーカー",
+      "error_span": "医療ソーシャルワーカー",
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "3 m",
+      "meaning": "数値と単位",
+      "reading": "3メートル"
+    },
+    {
+      "literal": "ADL",
+      "meaning": "文字、略号または型番",
+      "reading": "エーディーエル"
+    }
+  ]
+}

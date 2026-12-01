@@ -1,0 +1,267 @@
+{
+  "question_id": "ishi-2026-annual-mondai-e-q31",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01e_01.pdf#page=19",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "56 歳の女性。大腸癌の末期で在宅療養中である。夫と2 人暮らし。訪問診療の開始時に本人および同居している夫と話し合い、心肺蘇生処置をしない方針（DNAR）で合意され診療録に記載してある。徐々に全身状態は悪化し、数日前から食事量が低下していた。昨日に意識がもうろうとしたため往診したところ、収縮期血圧が80 mmHg 台に低下し、尿量が減少していた。 今朝、呼吸が停止していると夫から連絡があった。1 時間後患者を診察し、呼吸停止と瞳孔散大を確認した。夫にDNAR の方針は変わっていないことを確認したが、別居の息子から心肺蘇生処置を希望された。息子への説明で適切なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "「救急搬送します」"
+      },
+      {
+        "label_official": "b",
+        "text": "「胸骨圧迫をはじめます」"
+      },
+      {
+        "label_official": "c",
+        "text": "「人工呼吸をはじめます」"
+      },
+      {
+        "label_official": "d",
+        "text": "「お母さんの意思（DNAR）を尊重しましょう」"
+      },
+      {
+        "label_official": "e",
+        "text": "「電気ショック（電気的除細動）を試してみます」"
+      }
+    ],
+    "answer_official_label": "d"
+  },
+  "ask": {
+    "text": "息子への説明で適切なのはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問31。在宅療養と本人の意思。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "56歳の女性。大腸癌の末期で在宅療養中である。夫と2人暮らし。訪問診療の開始時に本人および同居している夫と話し合い、心肺蘇生処置をしない方針、ディーエヌエーアール、で合意され診療録に記載してある。徐々に全身状態は悪化し、数日前から食事量が低下していた。昨日に意識がもうろうとしたため往診したところ、収縮期血圧が80ミリメートル水銀柱台に低下し、尿量が減少していた。今朝、呼吸が停止していると夫から連絡があった。1時間後患者を診察し、呼吸停止と瞳孔散大を確認した。夫にディーエヌエーアールの方針は変わっていないことを確認したが、別居の息子から心肺蘇生処置を希望された。息子への説明で適切なのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー、救急搬送します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー、胸骨圧迫をはじめます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー、人工呼吸をはじめます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー、お母さんの意思、ディーエヌエーアールを尊重しましょう。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー、電気ショック、電気的除細動、を試してみます。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "息子への説明で適切なのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[d]",
+      "say": "正解はディー。お母さんの意思、ディーエヌエーアールを尊重しましょうです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "事前に確かめた患者本人の意思を、経緯を知らない家族にも説明する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エーについて、本人の在宅での方針と意思を共有することが先。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "ビーについて、心肺蘇生を行わないという事前の意思と合わない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シーについて、呼吸停止時に蘇生として行う人工呼吸も事前の方針と合わない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[e]",
+      "say": "イーについて、除細動を試すことより本人の意思と医療チームの方針を共有する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "事前に確かめた患者本人の意思を、経緯を知らない家族にも説明する。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "「救急搬送します」",
+      "error_span": "「救急搬送します」",
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "「胸骨圧迫をはじめます」",
+      "error_span": "「胸骨圧迫をはじめます」",
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "「人工呼吸をはじめます」",
+      "error_span": "「人工呼吸をはじめます」",
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "correct",
+      "judgement_span": "「お母さんの意思（DNAR）を尊重しましょう」",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "incorrect",
+      "judgement_span": "「電気ショック（電気的除細動）を試してみます」",
+      "error_span": "「電気ショック（電気的除細動）を試してみます」",
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "80 mmHg",
+      "meaning": "数値と単位",
+      "reading": "80ミリメートル水銀柱"
+    },
+    {
+      "literal": "DNAR",
+      "meaning": "文字、略号または型番",
+      "reading": "ディーエヌエーアール"
+    },
+    {
+      "literal": "(",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": "「",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": "」",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    }
+  ]
+}
