@@ -179,7 +179,7 @@
       "id": "s013",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は5番。アイ添字エーはアイ添字シーより大きく、アイ添字シーはアイ添字ビーより大きいです。",
+      "say": "正解は5番。電流の大きい順は、端子エー、シー、ビーです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -189,7 +189,7 @@
       "id": "s014",
       "role": "reason",
       "source_ref": "explanations[main:5]",
-      "say": "線電流は、つながる枝電流を位相も含めて足し引きして求めます。端子エーの線電流は、実数成分28、虚数成分マイナス28で、大きさは約39.6アンペアです。端子ビーは、実数成分4、虚数成分28で約28.3アンペア、端子シーは、実数成分マイナス32、虚数成分0で32アンペアです。したがって、大きい順にエー、シー、ビーです。",
+      "say": "条件は、エービー間とビーシー間が各100ボルト、エーシー間が200ボルトです。各枝は、抵抗とリアクタンスが順に3と誘導性4、4と容量性3、8と誘導性6オームです。それぞれの電圧を、抵抗とリアクタンスを合わせた値で割ります。実数と虚数に分けて端子で足し引きすると、エーは28とマイナス28、ビーは4と28、シーはマイナス32と0です。大きさは約39.6、28.3、32アンペアなので、5番の順です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -199,7 +199,7 @@
       "id": "s015",
       "role": "summary",
       "source_ref": "summary",
-      "say": "交流電流は、大きさだけで足し引きせず位相も含めて合成します。",
+      "say": "交流の電流は向きと位相を合わせて足し、最後に各端子の電流の大きさを比べます。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -212,7 +212,7 @@
       "selected": false,
       "judgement_span": "Ic > Ia > Ib",
       "error_span": "Ic > Ia > Ib",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s014"
       ]
@@ -223,7 +223,7 @@
       "selected": false,
       "judgement_span": "Ib > Ic > Ia",
       "error_span": "Ib > Ic > Ia",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s014"
       ]
@@ -234,7 +234,7 @@
       "selected": false,
       "judgement_span": "Ia = Ic > Ib",
       "error_span": "Ia = Ic > Ib",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s014"
       ]
@@ -245,7 +245,7 @@
       "selected": false,
       "judgement_span": "Ib > Ia > Ic",
       "error_span": "Ib > Ia > Ic",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s014"
       ]
@@ -405,5 +405,41 @@
       "meaning": "選択肢の式又は結線図全体。括弧と否定範囲を保持",
       "reading": "アイ添字エーはアイ添字シーより大きく、アイ添字シーはアイ添字ビーより大きい。"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s014"
+      ],
+      "kind": "calc",
+      "title": "枝の電流を足し引きして端子電流を求める",
+      "rows": [
+        [
+          "枝の電流",
+          "AB：12−j16、BC：16＋j12、AC：16−j12 A"
+        ],
+        [
+          "端子A",
+          "28−j28 A → 約39.6 A"
+        ],
+        [
+          "端子B",
+          "4＋j28 A → 約28.3 A"
+        ],
+        [
+          "端子C",
+          "−32 A → 32 A"
+        ]
+      ],
+      "caption": "電流の大きさの順はA、C、B",
+      "pinned_numbers": [
+        "電圧AB・BC 100 V、AC 200 V（位相0度）",
+        "枝AB 3＋j4 Ω・BC 4−j3 Ω・AC 8＋j6 Ω"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/denken3/2026-upper-native/theory-q09-p12.jpg"
   ]
 }

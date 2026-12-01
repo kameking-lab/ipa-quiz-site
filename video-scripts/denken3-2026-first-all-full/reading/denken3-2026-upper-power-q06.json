@@ -130,7 +130,7 @@
       "id": "s009",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は1番。同一の単相変圧器2台を使用して三相平衡負荷に供給している場合、変圧器の利用率は3分のルート3となるです。",
+      "say": "正解は1番。ブイ結線の利用率はルート3を2で割った値です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -140,7 +140,7 @@
       "id": "s010",
       "role": "reason",
       "source_ref": "explanations[main:1]",
-      "say": "同じ容量の単相変圧器2台によるブイ結線の三相容量は、1台の容量のルート3倍です。利用率は、この容量を2台の容量の合計で割るので、2分のルート3、約86.6パーセントです。3台のデルタ結線に対する出力比は、3分のルート3です。選択肢1は、この出力比を利用率と取り違えています。",
+      "say": "1番は、同じ単相変圧器2台の利用率をルート3割る3とする、でした。条件は、1台の容量をエスとすると、ブイ結線で供給できる三相容量がルート3倍のエスです。取り付けた2台の容量は2エスです。その比はルート3を2で割り、約86.6パーセントです。4番で比べるのはデルタ結線の3台分なので、そこでルート3割る3になります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "s011",
       "role": "summary",
       "source_ref": "summary",
-      "say": "利用率と、デルタ結線に対する出力比を区別しましょう。",
+      "say": "どの容量で割るかを確認すると、変圧器の利用率と、デルタ結線に対する比を区別できます。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -174,7 +174,7 @@
       "selected": false,
       "judgement_span": "電灯動力共用方式の場合，共用変圧器には電灯と動力の電流が加わって流れるため，一般に動力専用変圧器の容量と比較して共用変圧器の容量の方が大きい。",
       "error_span": "",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s010"
       ]
@@ -185,7 +185,7 @@
       "selected": false,
       "judgement_span": "単相変圧器2台で三相が得られる。",
       "error_span": "",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s010"
       ]
@@ -196,7 +196,7 @@
       "selected": false,
       "judgement_span": "同一の単相変圧器3台をΔ結線とした場合と比較すると，供給することのできる電力は√3/3倍となる。",
       "error_span": "",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s010"
       ]
@@ -207,7 +207,7 @@
       "selected": false,
       "judgement_span": "単相変圧器を用いたΔ結線方式と比較して，変圧器の電柱への設置が簡素化できる。",
       "error_span": "",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s010"
       ]
@@ -244,6 +244,39 @@
       "literal": "Δ",
       "meaning": "表記の音声化",
       "reading": "デルタ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s010"
+      ],
+      "kind": "calc",
+      "title": "V結線の出力を何と比べるか",
+      "rows": [
+        [
+          "1台の容量",
+          "S"
+        ],
+        [
+          "V結線の出力",
+          "√3 × S"
+        ],
+        [
+          "2台の容量に対する利用率",
+          "(√3 × S) ÷ (2S) ≒ 86.6%"
+        ],
+        [
+          "デルタ結線との比較",
+          "(√3 × S) ÷ (3S) ＝ √3/3"
+        ]
+      ],
+      "caption": "利用率の分母は、実際に設置した2台の容量",
+      "pinned_numbers": [
+        "同じ容量の単相変圧器2台",
+        "1台当たり S"
+      ],
+      "progressive": true
     }
   ]
 }

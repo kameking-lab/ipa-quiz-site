@@ -298,7 +298,7 @@
       "id": "s018",
       "role": "reveal",
       "source_ref": "original.answer_official_label(a)",
-      "say": "正解は4番。3.0倍です。",
+      "say": "正解は4番。電源電圧を3倍にすると、最大磁束も3倍です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -309,7 +309,7 @@
       "id": "s019",
       "role": "reason",
       "source_ref": "explanations[(a):4]",
-      "say": "最大磁束は、電源電圧に比例し、周波数に反比例します。周波数と巻数が変わらず、電圧が3倍になるので、最大磁束も3倍です。",
+      "say": "条件は、電圧だけを3倍にし、巻数と周波数を変えないことです。最大磁束は、鉄心を通る磁気の量が最も大きい時点の値です。同じ周波数なら電圧に比例するので、4番の3倍です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -430,7 +430,7 @@
       "id": "s029",
       "role": "reveal",
       "source_ref": "original.answer_official_label(b)",
-      "say": "正解は4番。1.5倍です。",
+      "say": "正解は4番。周波数も2倍にした場合、元の最大磁束の1.5倍です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -441,7 +441,7 @@
       "id": "s030",
       "role": "reason",
       "source_ref": "explanations[(b):4]",
-      "say": "最大磁束の倍率は、電圧の倍率を周波数の倍率で割って求めます。電圧が3倍、周波数が2倍なので、3割る2で1.5倍です。",
+      "say": "条件は、元の状態に比べて電圧は3倍のまま、周波数は2倍です。同じ電圧でも、周期が短いと鉄心の磁束の振れ幅は小さくなります。電圧の3倍を周波数の2倍で割るので、4番の1.5倍です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -452,7 +452,7 @@
       "id": "s031",
       "role": "summary",
       "source_ref": "summary",
-      "say": "最大磁束は、電圧を周波数で割った比に従います。",
+      "say": "最大磁束を比べるときは、電圧の倍率を周波数の倍率で割ります。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -465,7 +465,7 @@
       "selected": false,
       "judgement_span": "1.0",
       "error_span": "1.0",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s019"
       ],
@@ -477,7 +477,7 @@
       "selected": false,
       "judgement_span": "0.11",
       "error_span": "0.11",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s019"
       ],
@@ -489,7 +489,7 @@
       "selected": false,
       "judgement_span": "0.33",
       "error_span": "0.33",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s019"
       ],
@@ -513,7 +513,7 @@
       "selected": false,
       "judgement_span": "9.0",
       "error_span": "9.0",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s019"
       ],
@@ -525,7 +525,7 @@
       "selected": false,
       "judgement_span": "0.67",
       "error_span": "0.67",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s030"
       ],
@@ -537,7 +537,7 @@
       "selected": false,
       "judgement_span": "0.17",
       "error_span": "0.17",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s030"
       ],
@@ -549,7 +549,7 @@
       "selected": false,
       "judgement_span": "3.0",
       "error_span": "3.0",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s030"
       ],
@@ -573,7 +573,7 @@
       "selected": false,
       "judgement_span": "0.50",
       "error_span": "0.50",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s030"
       ],
@@ -675,5 +675,66 @@
       "reading": "、"
     }
   ],
-  "unspoken_administrative_note": "会場向けの配点・選択解答・採点案内のみをR5 B1-6により読まない。original.promptには保持。"
+  "unspoken_administrative_note": "会場向けの配点・選択解答・採点案内のみをR5 B1-6により読まない。original.promptには保持。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s019"
+      ],
+      "kind": "calc",
+      "title": "電圧だけを変えたときの磁束",
+      "rows": [
+        [
+          "電圧",
+          "元の3倍"
+        ],
+        [
+          "周波数・巻数",
+          "変えない"
+        ],
+        [
+          "最大磁束",
+          "電圧と同じ3倍"
+        ]
+      ],
+      "caption": "鉄心の飽和などがないという設問の条件を使う",
+      "pinned_numbers": [
+        "電圧 E → 3E",
+        "周波数 f・巻数は一定"
+      ],
+      "progressive": true
+    },
+    {
+      "after_segment": [
+        "s030"
+      ],
+      "kind": "calc",
+      "title": "電圧と周波数を同時に変えたとき",
+      "rows": [
+        [
+          "電圧の倍率",
+          "3倍"
+        ],
+        [
+          "周波数の倍率",
+          "2倍"
+        ],
+        [
+          "最大磁束の倍率",
+          "3 ÷ 2 ＝ 1.5倍"
+        ]
+      ],
+      "caption": "最大磁束は電圧に比例し、周波数に反比例",
+      "pinned_numbers": [
+        "電圧3E",
+        "周波数2f",
+        "巻数は一定"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/denken3/2026-upper-native/theory-q17-p20.jpg",
+    "/images/denken3/2026-upper-native/theory-q17-p21.jpg"
+  ]
 }

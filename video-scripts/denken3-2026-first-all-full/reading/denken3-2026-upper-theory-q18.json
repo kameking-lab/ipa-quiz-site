@@ -270,7 +270,7 @@
       "id": "s016",
       "role": "reveal",
       "source_ref": "original.answer_official_label(a)",
-      "say": "正解は2番。5.3ボルトです。",
+      "say": "正解は2番。コレクタとエミッタ間の直流電圧は約5.3ボルトです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -281,7 +281,7 @@
       "id": "s017",
       "role": "reason",
       "source_ref": "explanations[(a):2]",
-      "say": "ベース電流を無視すると、分圧によるベース電位は12掛ける100割る700で、約1.714ボルトです。ここから0.6ボルトを引くと、エミッタ電位は約1.114ボルト、エミッタ電流は約1.114ミリアンペアです。コレクタ電流もほぼ同じなので、5キロオームの抵抗で約5.57ボルト下がります。電源の12ボルトから、この電圧降下とエミッタ電位を引くと、約5.3ボルトです。",
+      "say": "条件は、電源12ボルト、ベースとエミッタの間は0.6ボルトです。ベース側の抵抗は100と600キロオーム、コレクタ側は5キロオーム、エミッタ側は1キロオームです。ベースの電流を無視すると、分圧でベースは約1.714ボルトです。0.6を引いたエミッタは約1.114ボルトです。1キロオームで割ると約1.114ミリアンペアです。コレクタ側では約5.57ボルト下がります。12から5.57と1.114を引き、約5.3ボルトです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -495,7 +495,7 @@
       "id": "s033",
       "role": "reveal",
       "source_ref": "original.answer_official_label(b)",
-      "say": "正解は2番。5.3ヘルツです。",
+      "say": "正解は2番。増幅度が中域のルート2分の1となる周波数は、約5.3ヘルツです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -506,7 +506,7 @@
       "id": "s034",
       "role": "reason",
       "source_ref": "explanations[(b):2]",
-      "say": "入力側の結合コンデンサと入力インピーダンスが、周波数によって信号を分圧します。増幅度が中域のルート2分の1になる条件は、コンデンサのリアクタンスの大きさが入力インピーダンスに等しいことです。周波数は、2パイと10マイクロファラドと3キロオームの積の逆数で、約5.3ヘルツになります。",
+      "say": "条件は、結合コンデンサが10マイクロファラド、入力側の抵抗に相当する値が3キロオームです。増幅度の比がルート2分の1になるのは、コンデンサが交流を妨げる強さと、その入力側の値が等しくなるときです。2パイ、10マイクロファラド、3キロオームを掛け、その逆数を取ると約5.3ヘルツです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -517,7 +517,7 @@
       "id": "s035",
       "role": "summary",
       "source_ref": "summary",
-      "say": "直流動作点と交流の周波数特性を分けて求めましょう。",
+      "say": "直流の電圧を決める計算と、低い周波数で信号が弱まる計算を分けます。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -530,7 +530,7 @@
       "selected": false,
       "judgement_span": "6.4",
       "error_span": "6.4",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s017"
       ],
@@ -554,7 +554,7 @@
       "selected": false,
       "judgement_span": "4.5",
       "error_span": "4.5",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s017"
       ],
@@ -566,7 +566,7 @@
       "selected": false,
       "judgement_span": "1.7",
       "error_span": "1.7",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s017"
       ],
@@ -578,7 +578,7 @@
       "selected": false,
       "judgement_span": "1.1",
       "error_span": "1.1",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s017"
       ],
@@ -590,7 +590,7 @@
       "selected": false,
       "judgement_span": "7.9",
       "error_span": "7.9",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s034"
       ],
@@ -614,7 +614,7 @@
       "selected": false,
       "judgement_span": "2.1",
       "error_span": "2.1",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s034"
       ],
@@ -626,7 +626,7 @@
       "selected": false,
       "judgement_span": "1.6",
       "error_span": "1.6",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s034"
       ],
@@ -638,7 +638,7 @@
       "selected": false,
       "judgement_span": "1.2",
       "error_span": "1.2",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s034"
       ],
@@ -782,5 +782,71 @@
       "reading": "。"
     }
   ],
-  "unspoken_administrative_note": "会場向けの配点・選択解答・採点案内のみをR5 B1-6により読まない。original.promptには保持。"
+  "unspoken_administrative_note": "会場向けの配点・選択解答・採点案内のみをR5 B1-6により読まない。original.promptには保持。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s017"
+      ],
+      "kind": "calc",
+      "title": "トランジスタの直流電圧を求める",
+      "rows": [
+        [
+          "ベース",
+          "12 × 100 ÷ (100 ＋ 600) ≒ 1.714 V"
+        ],
+        [
+          "エミッタ",
+          "1.714 − 0.6 ≒ 1.114 V、電流は約1.114 mA"
+        ],
+        [
+          "コレクタ抵抗の電圧降下",
+          "1.114 mA × 5 kΩ ≒ 5.57 V"
+        ],
+        [
+          "求める電圧",
+          "12 − 5.57 − 1.114 ≒ 5.3 V"
+        ]
+      ],
+      "caption": "コレクタ側の電圧からエミッタの電圧を引く",
+      "pinned_numbers": [
+        "電源12 V・Vbe 0.6 V",
+        "分圧100・600 kΩ",
+        "コレクタ5 kΩ・エミッタ1 kΩ"
+      ],
+      "progressive": true
+    },
+    {
+      "after_segment": [
+        "s034"
+      ],
+      "kind": "calc",
+      "title": "増幅度が中域から下がる周波数",
+      "rows": [
+        [
+          "条件",
+          "コンデンサのリアクタンスの大きさ ＝ 3 kΩ"
+        ],
+        [
+          "リアクタンス",
+          "1 ÷ (2π × f × C)"
+        ],
+        [
+          "周波数",
+          "1 ÷ (2π × 10 × 10⁻⁶ × 3,000) ≒ 5.3 Hz"
+        ]
+      ],
+      "caption": "リアクタンスと入力インピーダンスの大きさが等しいときに1/√2になる",
+      "pinned_numbers": [
+        "入力インピーダンス3 kΩ",
+        "結合コンデンサ10 μF",
+        "増幅度は中域の1/√2"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/denken3/2026-upper-native/theory-q18-p22.jpg",
+    "/images/denken3/2026-upper-native/theory-q18-p23.jpg"
+  ]
 }

@@ -286,7 +286,7 @@
       "id": "s017",
       "role": "reveal",
       "source_ref": "original.answer_official_label(a)",
-      "say": "正解は4番。3880ワットです。",
+      "say": "正解は4番。更新後の定格時の負荷損は、約3880ワットです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -297,7 +297,7 @@
       "id": "s018",
       "role": "reason",
       "source_ref": "explanations[(a):4]",
-      "say": "基準損失1080ワットを達成率1.4で割ると、更新後の40パーセント負荷時の全損失は約771.4ワットです。無負荷損150ワットを引くと、40パーセント負荷時の負荷損は約621.4ワットです。負荷損は電流の2乗に比例するので、0.4の2乗で割り、定格時の負荷損は約3880ワットになります。",
+      "say": "条件は、基準の損失1080ワット、達成率140パーセント、新しい変圧器の無負荷損150ワットです。1080を1.40で割ると、負荷率40パーセントでの全損失は約771.4ワットです。そこから150を引いて約621.4ワットです。負荷による損失は電流の2乗に比例するので、0.4の2乗で割ります。4番の約3880ワットです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -432,7 +432,7 @@
       "id": "s029",
       "role": "reveal",
       "source_ref": "original.answer_official_label(b)",
-      "say": "正解は2番。55パーセントです。",
+      "say": "正解は2番。更新後の全損失は、更新する前の約55パーセントです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -443,7 +443,7 @@
       "id": "s030",
       "role": "reason",
       "source_ref": "explanations[(b):2]",
-      "say": "負荷の皮相電力は300を0.8で割って375キロボルトアンペア、負荷率は0.75です。更新前の全損失は、500に6700掛ける0.75の2乗を足して約4269ワットです。更新後は、150に約3884掛ける0.75の2乗を足して約2335ワットです。更新後を更新前で割ると、約55パーセントとなります。",
+      "say": "条件は、定格容量500キロボルトアンペア、負荷が300キロワット、力率0.8です。300を0.8で割ると375なので、負荷率は0.75です。更新前は無負荷の500に、6700に0.75の2乗を掛けた値を足し、約4269ワットです。更新後は無負荷の150と、約3884に0.75の2乗を掛けた値の合計で、約2335ワットです。後を前で割ると、約55パーセントです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -454,7 +454,7 @@
       "id": "s031",
       "role": "summary",
       "source_ref": "summary",
-      "say": "変圧器の負荷損は負荷率の2乗で変わります。",
+      "say": "全損失から無負荷の分を引き、負荷によって増える損失を電流の2乗で換算します。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -467,7 +467,7 @@
       "selected": false,
       "judgement_span": "1 920",
       "error_span": "1 920",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s018"
       ],
@@ -479,7 +479,7 @@
       "selected": false,
       "judgement_span": "2 510",
       "error_span": "2 510",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s018"
       ],
@@ -491,7 +491,7 @@
       "selected": false,
       "judgement_span": "3 140",
       "error_span": "3 140",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s018"
       ],
@@ -515,7 +515,7 @@
       "selected": false,
       "judgement_span": "4 700",
       "error_span": "4 700",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s018"
       ],
@@ -527,7 +527,7 @@
       "selected": false,
       "judgement_span": "46",
       "error_span": "46",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s030"
       ],
@@ -551,7 +551,7 @@
       "selected": false,
       "judgement_span": "66",
       "error_span": "66",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s030"
       ],
@@ -563,7 +563,7 @@
       "selected": false,
       "judgement_span": "79",
       "error_span": "79",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s030"
       ],
@@ -575,7 +575,7 @@
       "selected": false,
       "judgement_span": "86",
       "error_span": "86",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s030"
       ],
@@ -687,6 +687,68 @@
       "literal": "[％]",
       "meaning": "単位",
       "reading": "、単位はパーセント、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s018"
+      ],
+      "kind": "calc",
+      "title": "新しい変圧器の定格負荷損",
+      "rows": [
+        [
+          "40%負荷での全損失",
+          "1,080 ÷ 1.40 ≒ 771.4 W"
+        ],
+        [
+          "40%負荷での負荷損",
+          "771.4 − 150 ≒ 621.4 W"
+        ],
+        [
+          "定格時の負荷損",
+          "621.4 ÷ 0.4² ≒ 3,884 W"
+        ]
+      ],
+      "caption": "定格時と40%負荷での負荷損を区別",
+      "pinned_numbers": [
+        "基準1,080 W、達成率140%",
+        "無負荷損150 W",
+        "基準と比較する負荷率40%"
+      ],
+      "progressive": true
+    },
+    {
+      "after_segment": [
+        "s030"
+      ],
+      "kind": "calc",
+      "title": "同じ負荷で更新前後の損失を比較",
+      "rows": [
+        [
+          "負荷率",
+          "300 ÷ 0.8 ÷ 500 ＝ 0.75"
+        ],
+        [
+          "更新前",
+          "500 ＋ 6,700 × 0.75² ≒ 4,269 W"
+        ],
+        [
+          "更新後",
+          "150 ＋ 3,884 × 0.75² ≒ 2,335 W"
+        ],
+        [
+          "損失の比",
+          "2,335 ÷ 4,269 ≒ 55%"
+        ]
+      ],
+      "caption": "負荷率の2乗を掛けるのは、定格時の負荷損だけ",
+      "pinned_numbers": [
+        "定格500 kV·A、負荷300 kW、力率0.8",
+        "無負荷損500 W → 150 W",
+        "定格負荷損6,700 W → 約3,884 W"
+      ],
+      "progressive": true
     }
   ]
 }

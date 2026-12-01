@@ -207,7 +207,7 @@
       "id": "s015",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は2番。31.3アンペアです。",
+      "say": "正解は2番。発電機の間を流れる横流は約31.3アンペアです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -217,7 +217,7 @@
       "id": "s016",
       "role": "reason",
       "source_ref": "explanations[main:2]",
-      "say": "短絡比1.25の逆数から、同期リアクタンスは基準値の0.8倍です。基準インピーダンスは6000ボルトの2乗を450万ボルトアンペアで割った8オームなので、1台の同期リアクタンスは6.4オームです。横流の経路には2台分が直列に入ります。相起電力の差400ボルトを12.8オームで割って、約31.3アンペアです。",
+      "say": "条件は、同じ発電機が2台で、各6000ボルト、4500キロボルトアンペア、短絡比1.25です。相起電力の差は400ボルトです。6000の2乗を容量で割ると、基準は8オームです。短絡比の逆数は0.8なので、1台の同期リアクタンスは6.4オームです。横流は2台分の12.8オームを通ります。400を12.8で割り、約31.3アンペアです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -227,7 +227,7 @@
       "id": "s017",
       "role": "summary",
       "source_ref": "summary",
-      "say": "横流の経路には、発電機2台分のリアクタンスが入ります。",
+      "say": "同じ母線につないだ発電機の電圧に差があると、発電機同士の間を電流が巡ります。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -240,7 +240,7 @@
       "selected": false,
       "judgement_span": "18.0",
       "error_span": "18.0",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s016"
       ]
@@ -262,7 +262,7 @@
       "selected": false,
       "judgement_span": "54.1",
       "error_span": "54.1",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s016"
       ]
@@ -273,7 +273,7 @@
       "selected": false,
       "judgement_span": "62.5",
       "error_span": "62.5",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s016"
       ]
@@ -284,7 +284,7 @@
       "selected": false,
       "judgement_span": "108",
       "error_span": "108",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s016"
       ]
@@ -380,5 +380,41 @@
       "meaning": "書式の音声化",
       "reading": "、"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s016"
+      ],
+      "kind": "calc",
+      "title": "発電機2台の横流を求める",
+      "rows": [
+        [
+          "基準の抵抗相当値",
+          "6,000² ÷ 4,500,000 ＝ 8 Ω"
+        ],
+        [
+          "1台の同期リアクタンス",
+          "8 ÷ 1.25 ＝ 6.4 Ω"
+        ],
+        [
+          "2台分",
+          "6.4 ＋ 6.4 ＝ 12.8 Ω"
+        ],
+        [
+          "横流",
+          "400 ÷ 12.8 ≒ 31.3 A"
+        ]
+      ],
+      "caption": "相起電力の差が、2台のリアクタンスに掛かる",
+      "pinned_numbers": [
+        "各発電機6,000 V・4,500 kV·A",
+        "短絡比1.25・相起電力差400 V"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/denken3/2026-upper-native/machine-q06-p09.jpg"
   ]
 }

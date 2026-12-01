@@ -221,7 +221,7 @@
       "id": "s016",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は3番。7.04アンペア毎メートルです。",
+      "say": "正解は3番。点エーの磁界は、点シーの向きで約7.04アンペア毎メートルです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -231,7 +231,7 @@
       "id": "s017",
       "role": "reason",
       "source_ref": "explanations[main:3]",
-      "say": "点エーでは、エヌ極から離れる磁界とエス極に向かう磁界が、どちらも点シーへ向きます。それぞれの磁界は距離の2乗に反比例します。与えられた透磁率と磁極の強さを使うと、3メートル離れたエヌ極による磁界が約0.704、1メートル離れたエス極による磁界が約6.33アンペア毎メートルです。和は約7.04アンペア毎メートルです。",
+      "say": "条件は、点エーからエヌ極が3メートル、エス極が1メートルです。磁極の強さの大きさは両方とも10のマイナス4乗ウェーバです。エヌ極からは離れる向き、エス極には近付く向きなので、点エーでは両方が点シーの向きです。磁界は距離の2乗に反比例します。エヌ極が約0.704、エス極が約6.33アンペア毎メートルです。足すと約7.04です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -241,7 +241,7 @@
       "id": "s018",
       "role": "summary",
       "source_ref": "summary",
-      "say": "磁界は、各磁極からの距離と向きの両方で合成します。",
+      "say": "磁界は、各磁極から受ける強さだけでなく、どちらを向くかも見て足し合わせます。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -254,7 +254,7 @@
       "selected": false,
       "judgement_span": "3.52",
       "error_span": "3.52",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s017"
       ]
@@ -265,7 +265,7 @@
       "selected": false,
       "judgement_span": "1.76",
       "error_span": "1.76",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s017"
       ]
@@ -287,7 +287,7 @@
       "selected": false,
       "judgement_span": "5.28",
       "error_span": "5.28",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s017"
       ]
@@ -298,7 +298,7 @@
       "selected": false,
       "judgement_span": "10.6",
       "error_span": "10.6",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s017"
       ]
@@ -394,5 +394,37 @@
       "meaning": "表記の音声化",
       "reading": "掛ける"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s017"
+      ],
+      "kind": "calc",
+      "title": "2つの磁極がつくる磁界",
+      "rows": [
+        [
+          "N極",
+          "3 m離れ、N極から遠ざかる向き。約0.704 A/m"
+        ],
+        [
+          "S極",
+          "1 m離れ、S極へ向かう。約6.33 A/m"
+        ],
+        [
+          "合計",
+          "同じ向きなので加える：約7.04 A/m、点Cの向き"
+        ]
+      ],
+      "caption": "磁界の強さは磁極からの距離の2乗に反比例",
+      "pinned_numbers": [
+        "磁極の強さの大きさ10⁻⁴ Wb",
+        "点AからN極3 m、S極1 m"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/denken3/2026-upper-native/theory-q04-p07.jpg"
   ]
 }

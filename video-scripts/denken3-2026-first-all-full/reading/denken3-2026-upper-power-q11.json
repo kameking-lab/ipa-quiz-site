@@ -130,7 +130,7 @@
       "id": "s009",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は4番。一般的にネットワーク変圧器の一次側には保護装置としてネットワークプロテクタが設置され、二次側には断路器が設置されるです。",
+      "say": "正解は4番。ネットワークプロテクタは、変圧器の二次側に置きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -140,7 +140,7 @@
       "id": "s010",
       "role": "reason",
       "source_ref": "explanations[main:4]",
-      "say": "ネットワークプロテクタは、変圧器の二次側に設置します。低圧側から故障した一次側へ電力が逆流することを防ぎ、健全な回線からの供給を続けるためです。選択肢4は、一次側と二次側の装置の配置を取り違えています。",
+      "say": "4番は、ネットワークプロテクタを一次側、断路器を二次側に置く、でした。この保護装置は、低圧の二次側から故障した回線へ電気が逆流するのを止めます。設置する場所は二次側です。1番と5番は、残る回線を使って電気を届け続ける説明です。2番は格子状につなぐ低圧方式、3番は大きな建物などに供給するスポット方式です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "s011",
       "role": "summary",
       "source_ref": "summary",
-      "say": "ネットワーク保護では、二次側からの逆送を防ぎます。",
+      "say": "複数の回線で電力を届けるので、故障した回線を切り離しても残りで供給できます。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -163,7 +163,7 @@
       "selected": false,
       "judgement_span": "一般的に複数回線の配電線により電力を供給するので，1回線が停電しても電力供給を継続することができる配電方式である。",
       "error_span": "",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s010"
       ]
@@ -174,7 +174,7 @@
       "selected": false,
       "judgement_span": "低圧ネットワーク方式では，供給信頼度を高めるために低圧配電線を格子状に連系している。",
       "error_span": "",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s010"
       ]
@@ -185,7 +185,7 @@
       "selected": false,
       "judgement_span": "スポットネットワーク方式は，負荷密度が極めて高い大都市中心部の高層ビルなど大口需要家への供給に適している。",
       "error_span": "",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s010"
       ]
@@ -207,7 +207,7 @@
       "selected": false,
       "judgement_span": "スポットネットワーク方式において，ネットワーク変圧器一次側で単一故障が発生したときでも停電は発生しない。",
       "error_span": "",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s010"
       ]
@@ -239,6 +239,34 @@
       "literal": "，",
       "meaning": "書式の音声化",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s010"
+      ],
+      "kind": "steps",
+      "title": "ネットワーク配電の故障時の動き",
+      "rows": [
+        [
+          "平常時",
+          "複数の配電回線から供給"
+        ],
+        [
+          "一次側の故障",
+          "低圧側から故障回線への逆流を防ぐ必要がある"
+        ],
+        [
+          "保護装置",
+          "変圧器の二次側のネットワークプロテクタで切り離す"
+        ],
+        [
+          "供給継続",
+          "健全な回線から電気を送る"
+        ]
+      ],
+      "caption": "逆流を止める保護装置を置くのは二次側"
     }
   ]
 }

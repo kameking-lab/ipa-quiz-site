@@ -193,7 +193,7 @@
       "id": "s014",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は2番。ジー添字エム掛けるアール添字エルです。",
+      "say": "正解は2番。電圧増幅度の大きさは、ジー添字エムとアール添字エルの積です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -203,7 +203,7 @@
       "id": "s015",
       "role": "reason",
       "source_ref": "explanations[main:2]",
-      "say": "入力電圧がゲートとソースの間に加わるため、制御電流の大きさは相互コンダクタンスと入力電圧の積です。出力側では、ドレイン抵抗と負荷抵抗が並列になります。ドレイン抵抗は十分大きいので、並列合成抵抗は負荷抵抗で近似できます。したがって電圧増幅度の大きさは、ジー添字エム掛けるアール添字エルです。",
+      "say": "条件は、ドレイン側の抵抗が負荷より十分大きいことです。ジー添字エムは、入力の電圧を変えたとき、電流がどれだけ変わるかを示します。出力の抵抗はドレイン抵抗と負荷抵抗の並列です。大きい方の影響が小さいので、ほぼ負荷抵抗です。電流に負荷の抵抗を掛けると出力電圧です。入力電圧で割るので、2番の積が残ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -213,7 +213,7 @@
       "id": "s016",
       "role": "summary",
       "source_ref": "summary",
-      "say": "電圧増幅度は、相互コンダクタンスと出力側の合成抵抗で考えます。",
+      "say": "電流の変化を負荷の抵抗で電圧の変化に直すので、増幅度は二つの量の積です。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -226,7 +226,7 @@
       "selected": false,
       "judgement_span": "g_m r_d",
       "error_span": "g_m r_d",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s015"
       ]
@@ -248,7 +248,7 @@
       "selected": false,
       "judgement_span": "g_m (R_L + r_d)",
       "error_span": "g_m (R_L + r_d)",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s015"
       ]
@@ -259,7 +259,7 @@
       "selected": false,
       "judgement_span": "g_m r_d / R_L",
       "error_span": "g_m r_d / R_L",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s015"
       ]
@@ -270,7 +270,7 @@
       "selected": false,
       "judgement_span": "g_m R_L / (R_L + r_d)",
       "error_span": "g_m R_L / (R_L + r_d)",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s015"
       ]
@@ -386,5 +386,36 @@
       "meaning": "選択肢の式又は結線図全体。括弧と否定範囲を保持",
       "reading": "分子ジー添字エム掛けるアール添字エル、分母アール添字エル足すアール添字ディー。"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s015"
+      ],
+      "kind": "calc",
+      "title": "増幅度を近似する",
+      "rows": [
+        [
+          "信号電流の大きさ",
+          "gₘ × 入力電圧"
+        ],
+        [
+          "出力側の並列抵抗",
+          "大きいドレイン抵抗と小さい負荷抵抗 → 約R_L"
+        ],
+        [
+          "出力と入力の比",
+          "gₘ × R_L"
+        ]
+      ],
+      "caption": "出力側の合成抵抗を、負荷の抵抗で近似",
+      "pinned_numbers": [
+        "ドレイン抵抗 ≫ 負荷抵抗 R_L"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/denken3/2026-upper-native/theory-q13-p16.jpg"
   ]
 }

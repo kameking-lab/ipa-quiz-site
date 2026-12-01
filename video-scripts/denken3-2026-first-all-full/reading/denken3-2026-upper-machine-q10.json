@@ -165,7 +165,7 @@
       "id": "s012",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は5番。サイリスタ4個によるブリッジ整流回路、平滑リアクトル、抵抗負荷、です。",
+      "say": "正解は5番。サイリスタを4個使うブリッジ整流回路です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -175,7 +175,7 @@
       "id": "s013",
       "role": "reason",
       "source_ref": "explanations[main:5]",
-      "say": "電流が正負両方向に流れるため、半波回路ではなくブリッジ回路です。さらに電流の切替えが電圧の零点より遅れているため、ダイオードだけの回路ではなく、点弧位相を制御するサイリスタ回路になります。十分大きな平滑リアクトルがあるので、電流の大きさはほぼ一定です。",
+      "say": "5番は、サイリスタを使うブリッジでした。電流がプラスとマイナスの両方向に流れるので、片方だけ流す1番から3番の半波回路ではありません。また電流の向きが変わる時刻は、電圧がゼロを通るより遅れています。4番のダイオードと違い、サイリスタは信号で流れ始める時刻を調整できます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -185,7 +185,7 @@
       "id": "s014",
       "role": "summary",
       "source_ref": "summary",
-      "say": "入力電流の向きと、電圧零点からの遅れで回路を判断します。",
+      "say": "電流が両向きに流れることと、向きが変わる時刻が電圧の零点より遅いことを確認します。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -198,7 +198,7 @@
       "selected": false,
       "judgement_span": "(1) 交流電源－ダイオード1個－抵抗負荷の単相半波整流回路（平滑リアクトルなし）",
       "error_span": "(1) 交流電源－ダイオード1個－抵抗負荷の単相半波整流回路（平滑リアクトルなし）",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s013"
       ]
@@ -209,7 +209,7 @@
       "selected": false,
       "judgement_span": "(2) 交流電源－ダイオード－平滑リアクトル－抵抗負荷。ダイオードの後に還流ダイオードを負荷と並列に接続した単相半波整流回路",
       "error_span": "(2) 交流電源－ダイオード－平滑リアクトル－抵抗負荷。ダイオードの後に還流ダイオードを負荷と並列に接続した単相半波整流回路",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s013"
       ]
@@ -220,7 +220,7 @@
       "selected": false,
       "judgement_span": "(3) 交流電源－サイリスタ－平滑リアクトル－抵抗負荷。サイリスタの後に還流ダイオードを負荷と並列に接続した単相半波整流回路",
       "error_span": "(3) 交流電源－サイリスタ－平滑リアクトル－抵抗負荷。サイリスタの後に還流ダイオードを負荷と並列に接続した単相半波整流回路",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s013"
       ]
@@ -231,7 +231,7 @@
       "selected": false,
       "judgement_span": "(4) ダイオード4個によるブリッジ整流回路（平滑リアクトル，抵抗負荷）",
       "error_span": "(4) ダイオード4個によるブリッジ整流回路（平滑リアクトル，抵抗負荷）",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s013"
       ]
@@ -304,5 +304,32 @@
       "meaning": "書式の音声化",
       "reading": "、"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s013"
+      ],
+      "kind": "steps",
+      "title": "入力の波形から回路を特定する",
+      "rows": [
+        [
+          "正と負に電流が流れる",
+          "半波ではなく全波のブリッジ"
+        ],
+        [
+          "電圧の零点より切替えが遅れる",
+          "通電開始を制御できるサイリスタ"
+        ],
+        [
+          "電流がほぼ一定",
+          "大きな平滑リアクトルの働き"
+        ]
+      ],
+      "caption": "波形の符号と、電圧に対する時間のずれを両方見る"
+    }
+  ],
+  "imageUrls": [
+    "/images/denken3/2026-upper-native/machine-q10-p13.jpg"
   ]
 }

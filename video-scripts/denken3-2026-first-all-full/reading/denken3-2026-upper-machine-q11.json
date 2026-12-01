@@ -143,7 +143,7 @@
       "id": "s010",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は4番。5.5キロワットです。",
+      "say": "正解は4番。必要な電動機出力は約5.44キロワットで、選択肢では約5.5キロワットです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "s011",
       "role": "reason",
       "source_ref": "explanations[main:4]",
-      "say": "物体を持ち上げるのに必要な動力は、質量と重力加速度と速度の積です。1000掛ける9.8掛ける0.5で4900ワットです。機械効率が90パーセントなので、電動機出力は4900を0.9で割って約5444ワット、すなわち約5.5キロワットです。",
+      "say": "条件は、質量1000キログラムを、秒速0.5メートルで上げ、機械効率は90パーセントです。重力加速度を9.8として、重さは9800ニュートンです。速さを掛けると、荷物を上げる動力は4900ワットです。電動機が出した動力の一部は失われるので、0.90で割ります。約5.44キロワットです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "id": "s012",
       "role": "summary",
       "source_ref": "summary",
-      "say": "必要な巻上げ動力を、機械効率で割って電動機出力を求めます。",
+      "say": "持ち上げるために使える動力を先に求め、機械の損失を見込んで電動機出力に直します。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -176,7 +176,7 @@
       "selected": false,
       "judgement_span": "0.6",
       "error_span": "0.6",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s011"
       ]
@@ -187,7 +187,7 @@
       "selected": false,
       "judgement_span": "4.4",
       "error_span": "4.4",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s011"
       ]
@@ -198,7 +198,7 @@
       "selected": false,
       "judgement_span": "4.9",
       "error_span": "4.9",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s011"
       ]
@@ -220,7 +220,7 @@
       "selected": false,
       "judgement_span": "6.0",
       "error_span": "6.0",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s011"
       ]
@@ -262,6 +262,35 @@
       "literal": "，",
       "meaning": "書式の音声化",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s011"
+      ],
+      "kind": "calc",
+      "title": "巻上機を動かす出力を求める",
+      "rows": [
+        [
+          "物体にかかる重力",
+          "1,000 × 9.8 ＝ 9,800 N"
+        ],
+        [
+          "持ち上げに使う動力",
+          "9,800 × 0.5 ＝ 4,900 W"
+        ],
+        [
+          "電動機出力",
+          "4,900 ÷ 0.90 ≒ 5.44 kW"
+        ]
+      ],
+      "caption": "選択肢から最も近い約5.5 kWを選ぶ",
+      "pinned_numbers": [
+        "質量1,000 kg・速さ0.5 m/s",
+        "機械効率90%"
+      ],
+      "progressive": true
     }
   ]
 }

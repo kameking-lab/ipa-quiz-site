@@ -179,7 +179,7 @@
       "id": "s013",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は4番。時刻ティーは0秒から回路の時定数だけ時間が経過すると、コイルの端子間電圧ブイ添字エル、単位はボルト、は電源電圧イー、単位はボルト、の0.632倍に等しいです。",
+      "say": "正解は4番。時定数が経過したとき、コイルの電圧は電源の約0.368倍です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -189,7 +189,7 @@
       "id": "s014",
       "role": "reason",
       "source_ref": "explanations[main:4]",
-      "say": "時定数はインダクタンスを抵抗で割った値です。コイルの電圧は電源電圧から指数関数的に減り、時定数だけ経過したときは電源電圧の約0.368倍です。0.632倍になるのは、抵抗の電圧と、最終値に対する電流です。選択肢4は、この二つを取り違えています。",
+      "say": "4番は、時定数が経過するとコイルの電圧が約0.632倍になる、でした。条件は、時刻0でスイッチを閉じ、インダクタンスを抵抗で割った時間だけ待つことです。閉じた瞬間は、コイルにほぼ全ての電圧が掛かります。そこから電圧は下がり、時定数で約0.368倍に減ります。残りの約0.632倍が抵抗に掛かります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -199,7 +199,7 @@
       "id": "s015",
       "role": "summary",
       "source_ref": "summary",
-      "say": "時定数後の、増える量と減る量を区別しましょう。",
+      "say": "コイルの電圧が下がるのと同時に、抵抗の電圧と回路の電流は最終値に近付きます。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -212,7 +212,7 @@
       "selected": false,
       "judgement_span": "この回路の時定数は，Rの値[Ω]に反比例する。",
       "error_span": "",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s014"
       ]
@@ -223,7 +223,7 @@
       "selected": false,
       "judgement_span": "コイルの端子間電圧v_L [V]は，Lの値[H]が大きいほど緩やかに変化する。",
       "error_span": "",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s014"
       ]
@@ -234,7 +234,7 @@
       "selected": false,
       "judgement_span": "時刻t＝0 sから回路の時定数の2倍だけ時間が経過すると，抵抗の端子間電圧v_R [V]は電源電圧E [V]の0.865倍に等しい。",
       "error_span": "",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s014"
       ]
@@ -256,7 +256,7 @@
       "selected": false,
       "judgement_span": "時刻t＝0 sから回路の時定数だけ時間が経過すると，電流i [A]はE/Rの0.632倍に等しい。",
       "error_span": "",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s014"
       ]
@@ -362,5 +362,37 @@
       "meaning": "表記の音声化",
       "reading": "割る"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s014"
+      ],
+      "kind": "calc",
+      "title": "スイッチを閉じてからの電圧",
+      "rows": [
+        [
+          "時定数",
+          "τ ＝ L/R"
+        ],
+        [
+          "コイルの電圧",
+          "t＝τ で E × e⁻¹ ≒ 0.368E"
+        ],
+        [
+          "抵抗の電圧",
+          "残りの E − 0.368E ＝ 0.632E"
+        ]
+      ],
+      "caption": "0.632倍は抵抗の電圧と、最終電流に対する現在の電流",
+      "pinned_numbers": [
+        "t＝0でスイッチを閉じる",
+        "評価する時刻 t＝L/R"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/denken3/2026-upper-native/theory-q10-p13.jpg"
   ]
 }

@@ -169,7 +169,7 @@
       "id": "s012",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は3番。49.0メガワットです。",
+      "say": "正解は3番。故障前の最大の総負荷は約49.0メガワットです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -179,7 +179,7 @@
       "id": "s013",
       "role": "reason",
       "source_ref": "explanations[main:3]",
-      "say": "故障後は、20メガボルトアンペアの変圧器2バンクを120パーセントで運用できます。有効電力では、20掛ける2掛ける1.2掛ける0.95で45.6メガワットです。これは故障前負荷の93パーセントに相当するため、45.6を0.93で割り、故障前の最大総負荷は約49.0メガワットです。",
+      "say": "条件は、20メガボルトアンペアの変圧器が3組あり、故障で1組を失うことです。残る組は120パーセントで運転でき、力率は95パーセントです。20に2と1.2と0.95を掛けて、残る組が供給できる電力は45.6メガワットです。他へ移すのが7パーセントなので、これは事故前の93パーセントです。45.6を0.93で割ると、3番の約49.0メガワットです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -189,7 +189,7 @@
       "id": "s014",
       "role": "summary",
       "source_ref": "summary",
-      "say": "故障後の供給能力と、切替え後に残る負荷を対応させましょう。",
+      "say": "事故の後も残る変圧器で受け持つ負荷を求め、故障前の全体の負荷に戻します。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -202,7 +202,7 @@
       "selected": false,
       "judgement_span": "24.5",
       "error_span": "24.5",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s013"
       ]
@@ -213,7 +213,7 @@
       "selected": false,
       "judgement_span": "42.4",
       "error_span": "42.4",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s013"
       ]
@@ -235,7 +235,7 @@
       "selected": false,
       "judgement_span": "63.6",
       "error_span": "63.6",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s013"
       ]
@@ -246,7 +246,7 @@
       "selected": false,
       "judgement_span": "73.5",
       "error_span": "73.5",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s013"
       ]
@@ -288,6 +288,36 @@
       "literal": ")",
       "meaning": "書式の音声化",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s013"
+      ],
+      "kind": "calc",
+      "title": "変圧器1組が故障したときの上限",
+      "rows": [
+        [
+          "残る設備",
+          "20 MV·A × 2 × 1.2 ＝ 48 MV·A"
+        ],
+        [
+          "有効電力",
+          "48 × 0.95 ＝ 45.6 MW"
+        ],
+        [
+          "元の負荷の93%を担当",
+          "45.6 ÷ 0.93 ≒ 49.0 MW"
+        ]
+      ],
+      "caption": "7%を別の変電所へ切り替え、93%を残る設備で供給",
+      "pinned_numbers": [
+        "20 MV·A × 3組、故障は1組",
+        "残る設備は120%まで・力率95%",
+        "負荷の7%を移す"
+      ],
+      "progressive": true
     }
   ]
 }

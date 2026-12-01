@@ -165,7 +165,7 @@
       "id": "s012",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は5番。147ワットです。",
+      "say": "正解は5番。負荷で消費する電力は約147ワットです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -175,7 +175,7 @@
       "id": "s013",
       "role": "reason",
       "source_ref": "explanations[main:5]",
-      "say": "同じ電池4個を並列にすると、起電力は9ボルトのままで、内部抵抗は4分の1の0.025オームになります。負荷を含めた抵抗は0.525オーム、電流は9を0.525で割って約17.1アンペアです。その電流の2乗に負荷の0.5オームを掛けると、負荷電力は約147ワットです。",
+      "say": "条件は、電池が4個、1個の起電力が9ボルト、内部抵抗が0.1オームです。負荷は0.5オームです。4個の電池は並列なので、電圧は9のままです。内部抵抗は0.1を4で割り、0.025オームです。負荷を足すと0.525オームです。9を0.525で割り、約17.1アンペアです。電流を2回掛け、負荷の0.5を掛けると約147ワットです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -185,7 +185,7 @@
       "id": "s014",
       "role": "summary",
       "source_ref": "summary",
-      "say": "同じ電池の並列接続では、起電力は変わらず内部抵抗が減ります。",
+      "say": "電池を複数並列にすると、電圧はそのままで、電源の内部抵抗が小さくなります。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -198,7 +198,7 @@
       "selected": false,
       "judgement_span": "820",
       "error_span": "820",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s013"
       ]
@@ -209,7 +209,7 @@
       "selected": false,
       "judgement_span": "4 050",
       "error_span": "4 050",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s013"
       ]
@@ -220,7 +220,7 @@
       "selected": false,
       "judgement_span": "253",
       "error_span": "253",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s013"
       ]
@@ -231,7 +231,7 @@
       "selected": false,
       "judgement_span": "50",
       "error_span": "50",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s013"
       ]
@@ -318,5 +318,41 @@
       "meaning": "書式の音声化",
       "reading": "、"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s013"
+      ],
+      "kind": "calc",
+      "title": "4個の電池と負荷で消費する電力",
+      "rows": [
+        [
+          "電源の内部抵抗",
+          "0.1 ÷ 4 ＝ 0.025 Ω"
+        ],
+        [
+          "回路全体の抵抗",
+          "0.025 ＋ 0.5 ＝ 0.525 Ω"
+        ],
+        [
+          "負荷の電流",
+          "9 ÷ 0.525 ≒ 17.1 A"
+        ],
+        [
+          "負荷の電力",
+          "(9 ÷ 0.525)² × 0.5 ≒ 147 W"
+        ]
+      ],
+      "caption": "電力を求める最後の式では、負荷の抵抗0.5 Ωだけを使う",
+      "pinned_numbers": [
+        "4個並列・各9 V・内部抵抗0.1 Ω",
+        "負荷0.5 Ω"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/denken3/2026-upper-native/theory-q05-p08.jpg"
   ]
 }

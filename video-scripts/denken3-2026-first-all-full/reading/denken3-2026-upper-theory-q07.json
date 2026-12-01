@@ -179,7 +179,7 @@
       "id": "s013",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は4番。分子ブイ掛けるアール、分母はアイ掛けるアール引くブイです。",
+      "say": "正解は4番。アールエックスは、ブイ掛けるアールを、アイ掛けるアール引くブイで割った値です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -189,7 +189,7 @@
       "id": "s014",
       "role": "reason",
       "source_ref": "explanations[main:4]",
-      "say": "並列回路なので、抵抗アールに流れる電流は、ブイ割るアールです。抵抗アールエックスに流れる電流は、全電流アイから、その電流を引いたものです。したがってアールエックスは、ブイを、アイ引くブイ割るアールで割った式です。分子と分母にアールを掛けると、分子がブイ掛けるアール、分母がアイ掛けるアール引くブイとなります。",
+      "say": "条件は、二つの抵抗を並列につなぎ、電圧ブイを掛けると全体でアイが流れることです。並列では、両方の抵抗に同じ電圧が掛かります。アールを流れる電流はブイをアールで割った値です。全体のアイからそれを引くと、アールエックスに流れる電流です。ブイをその電流で割り、分子と分母にアールを掛けると、4番の式です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -199,7 +199,7 @@
       "id": "s015",
       "role": "summary",
       "source_ref": "summary",
-      "say": "並列抵抗の逆算は、枝電流の差から考えましょう。",
+      "say": "枝に掛かる電圧を共通とし、全体の電流から分かっている枝の電流を引きます。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -212,7 +212,7 @@
       "selected": false,
       "judgement_span": "V/I + R",
       "error_span": "V/I + R",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s014"
       ]
@@ -223,7 +223,7 @@
       "selected": false,
       "judgement_span": "V/I − R",
       "error_span": "V/I − R",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s014"
       ]
@@ -234,7 +234,7 @@
       "selected": false,
       "judgement_span": "R / (IR/V − V)",
       "error_span": "R / (IR/V − V)",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s014"
       ]
@@ -256,7 +256,7 @@
       "selected": false,
       "judgement_span": "V / (I / (V − R))",
       "error_span": "V / (I / (V − R))",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s014"
       ]
@@ -357,5 +357,37 @@
       "meaning": "選択肢の式又は結線図全体。括弧と否定範囲を保持",
       "reading": "ブイを、アイ割る、括弧ブイ引くアール括弧閉じ、で割る。"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s014"
+      ],
+      "kind": "calc",
+      "title": "並列の未知の抵抗を求める",
+      "rows": [
+        [
+          "Rの枝電流",
+          "V ÷ R"
+        ],
+        [
+          "Rxの枝電流",
+          "I − V/R"
+        ],
+        [
+          "Rx",
+          "V ÷ (I − V/R) ＝ VR ÷ (IR − V)"
+        ]
+      ],
+      "caption": "並列では同じ電圧。分かっている枝の電流を全体から引く",
+      "pinned_numbers": [
+        "並列の両枝に電圧V",
+        "全体の電流I、既知の抵抗R"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/denken3/2026-upper-native/theory-q07-p10.jpg"
   ]
 }

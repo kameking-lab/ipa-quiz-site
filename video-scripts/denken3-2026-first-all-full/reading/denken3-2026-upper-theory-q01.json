@@ -152,7 +152,7 @@
       "id": "s011",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は2番。静電容量4マイクロファラド、静電エネルギー8ジュールです。",
+      "say": "正解は2番。静電容量は4マイクロファラド、静電エネルギーは8ジュールです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -162,7 +162,7 @@
       "id": "s012",
       "role": "reason",
       "source_ref": "explanations[main:2]",
-      "say": "電源から外しているので、一定なのは電圧ではなく電荷です。極板の距離が2倍になると、静電容量は半分の4マイクロファラドになります。電荷が一定のとき、静電エネルギーは容量に反比例するため、もとの4ジュールから8ジュールに増えます。",
+      "say": "条件は、容量8マイクロファラド、最初の電圧1000ボルトです。電源を外し、電荷を保って板の間を2倍に広げます。容量は板の間の距離に反比例するので、半分の4になります。最初のエネルギーは、容量に電圧を2回掛けて2で割ると4ジュールです。電荷を変えずに容量を半分にすると、エネルギーは2倍です。2番の8ジュールになります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -172,7 +172,7 @@
       "id": "s013",
       "role": "summary",
       "source_ref": "summary",
-      "say": "電源を外したコンデンサでは、電荷を一定として考えましょう。",
+      "say": "電荷を残して電極を離すと、容量は小さくなり、蓄えたエネルギーは増えます。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -185,7 +185,7 @@
       "selected": false,
       "judgement_span": "静電容量 4 μF、静電エネルギー 4 J",
       "error_span": "静電容量 4 μF、静電エネルギー 4 J",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s012"
       ]
@@ -207,7 +207,7 @@
       "selected": false,
       "judgement_span": "静電容量 16 μF、静電エネルギー 2 J",
       "error_span": "静電容量 16 μF、静電エネルギー 2 J",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s012"
       ]
@@ -218,7 +218,7 @@
       "selected": false,
       "judgement_span": "静電容量 16 μF、静電エネルギー 4 J",
       "error_span": "静電容量 16 μF、静電エネルギー 4 J",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s012"
       ]
@@ -229,7 +229,7 @@
       "selected": false,
       "judgement_span": "静電容量 16 μF、静電エネルギー 8 J",
       "error_span": "静電容量 16 μF、静電エネルギー 8 J",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s012"
       ]
@@ -287,6 +287,36 @@
       "literal": " J",
       "meaning": "単位",
       "reading": "ジュール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s012"
+      ],
+      "kind": "calc",
+      "title": "電荷を保って極板を離す",
+      "rows": [
+        [
+          "距離を2倍にする",
+          "容量は半分：8 ÷ 2 ＝ 4 μF"
+        ],
+        [
+          "最初のエネルギー",
+          "8 × 10⁻⁶ × 1,000² ÷ 2 ＝ 4 J"
+        ],
+        [
+          "電荷は一定",
+          "容量が半分ならエネルギーは2倍：8 J"
+        ]
+      ],
+      "caption": "電源から外すため、電圧ではなく電荷が一定",
+      "pinned_numbers": [
+        "初期容量8 μF・初期電圧1,000 V",
+        "極板間距離は2倍",
+        "電荷は一定"
+      ],
+      "progressive": true
     }
   ]
 }

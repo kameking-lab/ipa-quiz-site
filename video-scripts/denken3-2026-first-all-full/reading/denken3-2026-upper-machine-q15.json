@@ -240,7 +240,7 @@
       "id": "s014",
       "role": "reveal",
       "source_ref": "original.answer_official_label(a)",
-      "say": "正解は3番。735ニュートンメートルです。",
+      "say": "正解は3番。トルクは約735ニュートンメートルです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -251,7 +251,7 @@
       "id": "s015",
       "role": "reason",
       "source_ref": "explanations[(a):3]",
-      "say": "同期速度は、120掛ける60を4で割って毎分1800回転です。損失がなく力率1なので、機械出力は入力と等しく、ルート3掛ける400掛ける200で約138.6キロワットです。これを同期角速度で割ると、トルクは約735ニュートンメートルになります。",
+      "say": "条件は、60ヘルツ、4極、線間電圧400ボルト、電流200アンペア、力率1で、損失を無視します。同期速度は毎分1800回転です。三相の入力は、ルート3と400と200を掛けて約138.6キロワットです。これは損失を無視した出力です。同期角速度で割ると3番の約735ニュートンメートルです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -405,7 +405,7 @@
       "id": "s027",
       "role": "reveal",
       "source_ref": "original.answer_official_label(b)",
-      "say": "正解は3番。400ボルトです。",
+      "say": "正解は3番。1相の誘導起電力は400ボルトです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -416,7 +416,7 @@
       "id": "s028",
       "role": "reason",
       "source_ref": "explanations[(b):3]",
-      "say": "出力と端子電圧が一定なので、電流の有効分は200アンペアのままです。力率が2分のルート3なので、電流は約230.9アンペアです。進み電流の無効分は約115.5アンペアになります。電動機の相起電力は、相端子電圧から同期リアクタンスによる電圧降下をベクトルで引いて求めます。実数成分約346.4、虚数成分マイナス200ボルトなので、大きさは400ボルトです。",
+      "say": "条件は、出力と端子電圧を保ち、力率がルート3を2で割った値で、30度進みになることです。同期リアクタンスは1オームです。電流の仕事をする成分は200アンペアのままです。進みの成分は約115.5アンペアです。これを使い、相電圧からリアクタンスによる電圧を位相も含めて引きます。成分の大きさは約346.4と200ボルトです。二つの2乗の和の平方根が、400ボルトです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -427,7 +427,7 @@
       "id": "s029",
       "role": "summary",
       "source_ref": "summary",
-      "say": "同期電動機では、有効電流と無効電流を分けて考えます。",
+      "say": "回転力は電力を角速度で割ります。進み電流の起電力は、位相を含めて電圧の差を取ります。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -440,7 +440,7 @@
       "selected": false,
       "judgement_span": "12.3",
       "error_span": "12.3",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s015"
       ],
@@ -452,7 +452,7 @@
       "selected": false,
       "judgement_span": "368",
       "error_span": "368",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s015"
       ],
@@ -476,7 +476,7 @@
       "selected": false,
       "judgement_span": "1 270",
       "error_span": "1 270",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s015"
       ],
@@ -488,7 +488,7 @@
       "selected": false,
       "judgement_span": "1 470",
       "error_span": "1 470",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s015"
       ],
@@ -500,7 +500,7 @@
       "selected": false,
       "judgement_span": "374",
       "error_span": "374",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s028"
       ],
@@ -512,7 +512,7 @@
       "selected": false,
       "judgement_span": "387",
       "error_span": "387",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s028"
       ],
@@ -536,7 +536,7 @@
       "selected": false,
       "judgement_span": "446",
       "error_span": "446",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s028"
       ],
@@ -548,7 +548,7 @@
       "selected": false,
       "judgement_span": "475",
       "error_span": "475",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s028"
       ],
@@ -699,5 +699,74 @@
       "meaning": "表記の音声化",
       "reading": "は"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s015"
+      ],
+      "kind": "calc",
+      "title": "同期電動機のトルクを求める",
+      "rows": [
+        [
+          "同期速度",
+          "120 × 60 ÷ 4 ＝ 1,800回/分"
+        ],
+        [
+          "同期角速度",
+          "2π × 1,800 ÷ 60 ≒ 188.5 rad/s"
+        ],
+        [
+          "出力",
+          "√3 × 400 × 200 ≒ 138.6 kW"
+        ],
+        [
+          "トルク",
+          "138,600 ÷ 188.5 ≒ 735 N·m"
+        ]
+      ],
+      "caption": "損失を無視するため、機械出力は三相の入力に等しい",
+      "pinned_numbers": [
+        "60 Hz・4極・力率1",
+        "線間電圧400 V・電流200 A"
+      ],
+      "progressive": true
+    },
+    {
+      "after_segment": [
+        "s028"
+      ],
+      "kind": "calc",
+      "title": "進み力率での相起電力",
+      "rows": [
+        [
+          "有効・無効電流成分",
+          "200 A・200 tan30° ≒ 115.5 A"
+        ],
+        [
+          "リアクタンスの電圧",
+          "j × 1.00 × (200 ＋ j115.5)"
+        ],
+        [
+          "相起電力",
+          "400/√3 − (−115.5 ＋ j200) ≒ 346.4 − j200 V"
+        ],
+        [
+          "大きさ",
+          "√(346.4² ＋ 200²) ≒ 400 V"
+        ]
+      ],
+      "caption": "端子電圧とリアクタンスによる電圧を、位相を含めて引く",
+      "pinned_numbers": [
+        "出力・端子電圧は一定",
+        "進み30度、電流の有効成分200 A",
+        "同期リアクタンス1.00 Ω"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/denken3/2026-upper-native/machine-q15-p18.jpg",
+    "/images/denken3/2026-upper-native/machine-q15-p19.jpg"
   ]
 }

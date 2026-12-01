@@ -207,7 +207,7 @@
       "id": "s015",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は2番。ブイエーは99.3ボルト、ブイビーは98.4ボルト、アイ1は3.26アンペアです。",
+      "say": "正解は2番。ブイエーは99.3ボルト、ブイビーは98.4ボルト、一次電流は約3.26アンペアです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -217,7 +217,7 @@
       "id": "s016",
       "role": "reason",
       "source_ref": "explanations[main:2]",
-      "say": "電圧線の電流は、負荷3の45アンペアも加えて、片側100アンペア、他方105アンペアです。中性線には差の5アンペアが流れます。各線の電圧降下を考えると、ブイエーは105引く6足す0.3で99.3ボルト、ブイビーは105引く6.3引く0.3で98.4ボルトです。変圧器側の電力は105掛ける205で21525ワットとなり、6600ボルトで割ると一次電流は約3.26アンペアです。",
+      "say": "条件は、二次側が210ボルトと105ボルト、負荷の電流が55、60、45アンペア、各線は0.06オームです。外側の線には45アンペアも加わり、100と105アンペアです。中性線は差の5アンペアです。各線の電圧降下は6、6.3、0.3ボルトです。中性線の向きに合わせてプラスとマイナスを決めると、99.3と98.4ボルトです。二次の電力は105と205を掛けて21525ワットです。一次の6600ボルトで割ると、約3.26アンペアです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -227,7 +227,7 @@
       "id": "s017",
       "role": "summary",
       "source_ref": "summary",
-      "say": "単相3線式では、中性線の電圧降下も含めましょう。",
+      "say": "外側の線は負荷電流を足し、中性線は差を取ります。各線に流れる電流で電圧の下がり方が決まります。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -240,7 +240,7 @@
       "selected": false,
       "judgement_span": "Va=98.6 V，Vb=96.2 V，I1=3.12 A",
       "error_span": "Va=98.6 V，Vb=96.2 V，I1=3.12 A",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s016"
       ]
@@ -262,7 +262,7 @@
       "selected": false,
       "judgement_span": "Va=98.6 V，Vb=96.2 V，I1=3.26 A",
       "error_span": "Va=98.6 V，Vb=96.2 V，I1=3.26 A",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s016"
       ]
@@ -273,7 +273,7 @@
       "selected": false,
       "judgement_span": "Va=99.3 V，Vb=99.0 V，I1=3.26 A",
       "error_span": "Va=99.3 V，Vb=99.0 V，I1=3.26 A",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s016"
       ]
@@ -284,7 +284,7 @@
       "selected": false,
       "judgement_span": "Va=99.3 V，Vb=98.4 V，I1=3.12 A",
       "error_span": "Va=99.3 V，Vb=98.4 V，I1=3.12 A",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s016"
       ]
@@ -386,5 +386,42 @@
       "meaning": "表記の音声化",
       "reading": "は"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s016"
+      ],
+      "kind": "calc",
+      "title": "単相3線式の電圧と電流",
+      "rows": [
+        [
+          "3本の線の電流",
+          "L1 は100 A、L2 は105 A、Nは差の5 A"
+        ],
+        [
+          "各線の電圧降下",
+          "6.0 V、6.3 V、0.3 V"
+        ],
+        [
+          "負荷側電圧",
+          "Va＝105−6.0＋0.3、Vb＝105−6.3−0.3"
+        ],
+        [
+          "一次側",
+          "105 × (100 ＋ 105) ÷ 6,600 ≒ 3.26 A"
+        ]
+      ],
+      "caption": "中性線の電位変化を2つの負荷側電圧に逆の符号で反映",
+      "pinned_numbers": [
+        "一次6,600 V・二次210/105 V",
+        "負荷1：55 A、負荷2：60 A、負荷3：45 A",
+        "線路の抵抗は1線当たり0.06 Ω"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/denken3/2026-upper-native/power-q13-p16.jpg"
   ]
 }

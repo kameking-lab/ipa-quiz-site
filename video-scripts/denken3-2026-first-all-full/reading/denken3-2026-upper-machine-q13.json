@@ -166,7 +166,7 @@
       "id": "s012",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は4番。分子1足すジェイオメガティー1、分母1足すジェイオメガティー2です。",
+      "say": "正解は4番。分子は1足すジェイオメガティー1、分母は1足すジェイオメガティー2です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -176,7 +176,7 @@
       "id": "s013",
       "role": "reason",
       "source_ref": "explanations[main:4]",
-      "say": "積分ブロックの出力を一つの信号と置きます。その信号は、入力との差を積分したものなので、入力に対する比は、1を、1足すジェイオメガティー2で割った式です。最終出力は、その信号と比例経路の信号の和になります。整理すると、分子が1足すジェイオメガティー1、分母が1足すジェイオメガティー2です。",
+      "say": "4番は、分子にティー1、分母にティー2を使う式でした。条件は、入力から積分側の出力を引き、その差を二つの道に入れることです。積分側の出力をエックスと置けば、入力とエックスの差を、ジェイオメガティー2で割った値です。これを整理して、入力に対するエックスの比を出します。比例の道の出力も加わるので、分子には定数1とジェイオメガティー1が残ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,7 +186,7 @@
       "id": "s014",
       "role": "summary",
       "source_ref": "summary",
-      "say": "ブロック線図は、分岐信号を置いて関係式に直しましょう。",
+      "say": "先に戻り道を含む積分側を求め、その信号に比例側の出力を足します。",
       "transform_codes": [
         "oral_syntax",
         "oral_reference"
@@ -200,7 +200,7 @@
       "selected": false,
       "judgement_span": "(T1 + jω)/(T2 + jω)",
       "error_span": "(T1 + jω)/(T2 + jω)",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s013"
       ]
@@ -211,7 +211,7 @@
       "selected": false,
       "judgement_span": "(T2 + jω)/(T1 + jω)",
       "error_span": "(T2 + jω)/(T1 + jω)",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s013"
       ]
@@ -222,7 +222,7 @@
       "selected": false,
       "judgement_span": "jωT1/(1 + jωT2)",
       "error_span": "jωT1/(1 + jωT2)",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s013"
       ]
@@ -244,7 +244,7 @@
       "selected": false,
       "judgement_span": "(1 + jω·T1/T2)/(1 + jωT2)",
       "error_span": "(1 + jω·T1/T2)/(1 + jωT2)",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s013"
       ]
@@ -325,5 +325,42 @@
       "meaning": "選択肢の式又は結線図全体。括弧と否定範囲を保持",
       "reading": "分子1足す、ジェイオメガ掛けるティー1割るティー2、分母1足すジェイオメガティー2。"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s013"
+      ],
+      "kind": "calc",
+      "title": "負帰還の信号を先に求める",
+      "rows": [
+        [
+          "積分側 X",
+          "X ＝ (R − X)/(jωT₂)"
+        ],
+        [
+          "Xと入力の比",
+          "X/R ＝ 1/(1 ＋ jωT₂)"
+        ],
+        [
+          "比例側",
+          "(R − X) × T₁/T₂"
+        ],
+        [
+          "出力と入力の比",
+          "C/R ＝ (1 ＋ jωT₁)/(1 ＋ jωT₂)"
+        ]
+      ],
+      "caption": "比例側と積分側の両方が出力に加わる",
+      "pinned_numbers": [
+        "比例ブロック T₁/T₂",
+        "積分ブロック 1/(jωT₂)",
+        "戻るのは積分側の出力"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/denken3/2026-upper-native/machine-q13-p16.jpg"
   ]
 }

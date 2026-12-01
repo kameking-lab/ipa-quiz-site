@@ -193,7 +193,7 @@
       "id": "s014",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は4番。15.7ボルトです。",
+      "say": "正解は4番。コイルに生じる起電力は約15.7ボルトです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -203,7 +203,7 @@
       "id": "s015",
       "role": "reason",
       "source_ref": "explanations[main:4]",
-      "say": "まず電機子表面の速さを求めます。直径0.5メートルの円周に、毎秒25回転を掛けて、秒速約39.3メートルです。1本の導体の起電力は、磁束密度と有効長と速さの積で、約7.85ボルトになります。1巻きのコイルには有効な導体が2本あるため、合計は約15.7ボルトです。",
+      "say": "条件は、電機子の直径と導体の有効な長さがともに0.5メートル、磁束密度は0.4テスラです。毎分1500回転なので、1秒に25回転です。円周に25を掛けると、導体は秒速約39.3メートルで動きます。磁束密度と長さと速さを掛けると、1本の起電力が約7.85ボルトです。2本分を足し、4番の約15.7です。",
       "transform_codes": [
         "oral_syntax",
         "oral_reference"
@@ -214,7 +214,7 @@
       "id": "s016",
       "role": "summary",
       "source_ref": "summary",
-      "say": "1巻きのコイルでは、2本の有効導体の起電力を合計します。",
+      "say": "導体1本の電圧を求め、1巻きに含まれる2本分を足します。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -227,7 +227,7 @@
       "selected": false,
       "judgement_span": "2.50",
       "error_span": "2.50",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s015"
       ]
@@ -238,7 +238,7 @@
       "selected": false,
       "judgement_span": "5.00",
       "error_span": "5.00",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s015"
       ]
@@ -249,7 +249,7 @@
       "selected": false,
       "judgement_span": "7.85",
       "error_span": "7.85",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s015"
       ]
@@ -271,7 +271,7 @@
       "selected": false,
       "judgement_span": "942",
       "error_span": "942",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s015"
       ]
@@ -357,5 +357,42 @@
       "meaning": "書式の音声化",
       "reading": "、"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s015"
+      ],
+      "kind": "calc",
+      "title": "回転する1巻きのコイルが生む電圧",
+      "rows": [
+        [
+          "回転速度",
+          "1,500 ÷ 60 ＝ 25回/秒"
+        ],
+        [
+          "導体の速さ",
+          "π × 0.5 × 25 ≒ 39.3 m/s"
+        ],
+        [
+          "導体1本の起電力",
+          "0.4 × 0.5 × 39.3 ≒ 7.85 V"
+        ],
+        [
+          "1巻きの起電力",
+          "2本分なので約15.7 V"
+        ]
+      ],
+      "caption": "直径から円周を出し、1秒当たりの移動距離を求める",
+      "pinned_numbers": [
+        "直径0.5 m・有効長0.5 m",
+        "磁束密度0.4 T、毎分1,500回転",
+        "コイル1巻きに導体2本"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/denken3/2026-upper-native/machine-q02-p05.jpg"
   ]
 }

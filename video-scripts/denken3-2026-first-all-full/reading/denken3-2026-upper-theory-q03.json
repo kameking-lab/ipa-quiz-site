@@ -182,7 +182,7 @@
       "id": "s013",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は1番。、空欄ア、1掛ける10のマイナス2乗、空欄イ、5掛ける10のマイナス2乗、空欄ウ、プサイ2はプサイ1の3倍、ダブリュー2はダブリュー1の9倍です。",
+      "say": "正解は1番。磁束鎖交数は0.01ウェーバ、最初の磁気エネルギーは0.05ジュールです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,7 +192,7 @@
       "id": "s014",
       "role": "reason",
       "source_ref": "explanations[main:1]",
-      "say": "磁束鎖交数はインダクタンスと電流の積です。1ミリヘンリーに10アンペアを掛けて、0.01ウェーバとなります。磁気エネルギーはインダクタンスと電流の2乗の積の半分なので、0.05ジュールです。電流を3倍にすると、磁束鎖交数は3倍、エネルギーは9倍になります。",
+      "say": "条件は、コイルが1ミリヘンリー、電流が10アンペアです。磁束鎖交数は、コイルの巻き線と結び付く磁束の量を表します。0.001ヘンリーに10を掛けると0.01ウェーバです。エネルギーは0.001に10を2回掛けて半分にするので、0.05ジュールです。電流を3倍にすると、前の値は3倍、後の値は9倍です。これが1番です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -202,7 +202,7 @@
       "id": "s015",
       "role": "summary",
       "source_ref": "summary",
-      "say": "磁束鎖交数は電流に比例し、磁気エネルギーは電流の2乗に比例します。",
+      "say": "磁束の量は電流に比例します。エネルギーは電流を2回掛けるので、より大きく変化します。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -226,7 +226,7 @@
       "selected": false,
       "judgement_span": "(ア) 5×10^-3 , (イ) 5×10^-2 , (ウ) Ψ2はΨ1の3倍,W2はW1の9倍",
       "error_span": "(ア) 5×10^-3 , (イ) 5×10^-2 , (ウ) Ψ2はΨ1の3倍,W2はW1の9倍",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s014"
       ]
@@ -237,7 +237,7 @@
       "selected": false,
       "judgement_span": "(ア) 1×10^-2 , (イ) 1×10^-2 , (ウ) Ψ2はΨ1の9倍,W2はW1の3倍",
       "error_span": "(ア) 1×10^-2 , (イ) 1×10^-2 , (ウ) Ψ2はΨ1の9倍,W2はW1の3倍",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s014"
       ]
@@ -248,7 +248,7 @@
       "selected": false,
       "judgement_span": "(ア) 1×10^-2 , (イ) 5×10^-1 , (ウ) Ψ2はΨ1の3倍,W2はW1の9倍",
       "error_span": "(ア) 1×10^-2 , (イ) 5×10^-1 , (ウ) Ψ2はΨ1の3倍,W2はW1の9倍",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s014"
       ]
@@ -259,7 +259,7 @@
       "selected": false,
       "judgement_span": "(ア) 5×10^-2 , (イ) 5×10^-1 , (ウ) Ψ2はΨ1の9倍,W2はW1の27倍",
       "error_span": "(ア) 5×10^-2 , (イ) 5×10^-1 , (ウ) Ψ2はΨ1の9倍,W2はW1の27倍",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s014"
       ]
@@ -352,6 +352,36 @@
       "literal": "×",
       "meaning": "表記の音声化",
       "reading": "掛ける"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s014"
+      ],
+      "kind": "calc",
+      "title": "コイルの磁束とエネルギー",
+      "rows": [
+        [
+          "磁束鎖交数",
+          "0.001 × 10 ＝ 0.01 Wb"
+        ],
+        [
+          "磁気エネルギー",
+          "0.001 × 10² ÷ 2 ＝ 0.05 J"
+        ],
+        [
+          "電流を3倍",
+          "磁束鎖交数は3倍、エネルギーは9倍"
+        ]
+      ],
+      "caption": "磁束鎖交数は電流に、エネルギーは電流の2乗に比例",
+      "pinned_numbers": [
+        "インダクタンス1 mH",
+        "初期電流10 A",
+        "電流を3倍"
+      ],
+      "progressive": true
     }
   ]
 }

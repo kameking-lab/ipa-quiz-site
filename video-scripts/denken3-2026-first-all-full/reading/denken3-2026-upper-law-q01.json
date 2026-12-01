@@ -157,7 +157,7 @@
       "id": "s011",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は3番。出力5キロワットの風力発電設備の設置です。",
+      "say": "正解は3番。出力5キロワットの風力発電設備は、使い始める前の届出が必要です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -167,7 +167,7 @@
       "id": "s012",
       "role": "reason",
       "source_ref": "explanations[main:3]",
-      "say": "小規模事業用電気工作物は、設備の種類と出力の範囲で区分します。風力発電設備では20キロワット未満が対象で、5キロワットの設備も含まれます。したがって選択肢3は、使用の開始前の届出が必要です。",
+      "say": "3番は、出力5キロワットの風力発電設備でした。設問の制度では、出力20キロワット未満の風力発電設備が小規模事業用電気工作物に当たります。5キロワットはその範囲なので、使う前に経済産業大臣に届け出ます。2番の水力、4番の内燃力、5番の燃料電池は、この小規模事業用の区分の対象ではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -177,7 +177,7 @@
       "id": "s013",
       "role": "reason",
       "source_ref": "explanations[main:1]",
-      "say": "1番の補足です。太陽電池発電設備が小規模事業用となる範囲は、10キロワット以上50キロワット未満です。5キロワットは、その範囲に入りません。",
+      "say": "1番は、出力5キロワットの太陽電池発電設備でした。太陽電池のこの区分は10キロワット以上50キロワット未満なので、5キロワットは入りません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -187,7 +187,7 @@
       "id": "s014",
       "role": "summary",
       "source_ref": "summary",
-      "say": "小規模事業用かどうかは、発電方式と出力範囲で判断します。",
+      "say": "小規模事業用に当たるかは、発電の方式と出力の条件を組み合わせて判断します。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -211,7 +211,7 @@
       "selected": false,
       "judgement_span": "出力15 kW の水力発電設備(最大使用水量が毎秒1 m³未満であってダムを伴わないもの)の設置",
       "error_span": "出力15 kW の水力発電設備(最大使用水量が毎秒1 m³未満であってダムを伴わないもの)の設置",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s012"
       ]
@@ -233,7 +233,7 @@
       "selected": false,
       "judgement_span": "出力5 kW の内燃力発電設備の設置",
       "error_span": "出力5 kW の内燃力発電設備の設置",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s012"
       ]
@@ -244,7 +244,7 @@
       "selected": false,
       "judgement_span": "出力8 kW の燃料電池発電設備(固体高分子型のものであって燃料・改質系統設備の最高使用圧力が0.1 MPa 未満のもの)の設置",
       "error_span": "出力8 kW の燃料電池発電設備(固体高分子型のものであって燃料・改質系統設備の最高使用圧力が0.1 MPa 未満のもの)の設置",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s012"
       ]
@@ -300,6 +300,31 @@
       "literal": "・",
       "meaning": "書式の音声化",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s012",
+        "s013"
+      ],
+      "kind": "compare",
+      "title": "発電方式ごとに届出の対象を判断",
+      "rows": [
+        [
+          "風力",
+          "20 kW未満が対象。設問の5 kWを含む"
+        ],
+        [
+          "太陽電池",
+          "10 kW以上50 kW未満が対象。設問の5 kWは入らない"
+        ],
+        [
+          "届出の時期",
+          "小規模事業用に当たる設備は、使用を始める前"
+        ]
+      ],
+      "caption": "出力の数字だけでなく、方式ごとの範囲を確認"
     }
   ]
 }

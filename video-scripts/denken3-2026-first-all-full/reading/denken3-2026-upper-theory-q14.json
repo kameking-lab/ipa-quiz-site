@@ -207,7 +207,7 @@
       "id": "s015",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は4番。465ワットです。",
+      "say": "正解は4番。三相の電力は465ワットです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -217,7 +217,7 @@
       "id": "s016",
       "role": "reason",
       "source_ref": "explanations[main:4]",
-      "say": "二電力計法の三相電力は、二つの指示値の符号付きの和です。逆振れした電力計は、極性を反転して25ワットを示したので、元の符号ではマイナス25ワットです。490から25を引いて465ワットになります。",
+      "say": "条件は、電力計が2台で、1台目は490ワットです。2台目は逆に振れ、電圧端子の極性を反転すると25ワットを示しました。元のつなぎ方ではマイナス25ワットです。二電力計法では符号も含めて足します。490から25を引いて、4番の465ワットです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -227,7 +227,7 @@
       "id": "s017",
       "role": "summary",
       "source_ref": "summary",
-      "say": "二電力計法では、逆振れした指示を負の値として合計します。",
+      "say": "測定器の端子を逆にして読んだ値には、元の符号を付け直します。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -240,7 +240,7 @@
       "selected": false,
       "judgement_span": "490",
       "error_span": "490",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s016"
       ]
@@ -251,7 +251,7 @@
       "selected": false,
       "judgement_span": "25",
       "error_span": "25",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s016"
       ]
@@ -262,7 +262,7 @@
       "selected": false,
       "judgement_span": "515",
       "error_span": "515",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s016"
       ]
@@ -284,7 +284,7 @@
       "selected": false,
       "judgement_span": "258",
       "error_span": "258",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s016"
       ]
@@ -355,5 +355,37 @@
       "meaning": "書式の音声化",
       "reading": "、"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s016"
+      ],
+      "kind": "calc",
+      "title": "2台の電力計の指示値を使う",
+      "rows": [
+        [
+          "電力計1",
+          "490 W"
+        ],
+        [
+          "電力計2",
+          "反転して25 W → 元の符号で −25 W"
+        ],
+        [
+          "三相電力",
+          "490 ＋ (−25) ＝ 465 W"
+        ]
+      ],
+      "caption": "逆振れした表示を正の値のまま足さない",
+      "pinned_numbers": [
+        "線間電圧200 V",
+        "490 W・極性反転後の25 W"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/denken3/2026-upper-native/theory-q14-p17.jpg"
   ]
 }

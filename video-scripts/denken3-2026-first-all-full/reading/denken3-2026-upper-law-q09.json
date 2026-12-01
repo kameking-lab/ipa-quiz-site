@@ -326,7 +326,7 @@
       "id": "s027",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は2番。、空欄ア、金属線ぴ、空欄イ、金属ダクト、空欄ウ、バスダクトです。",
+      "say": "正解は2番。空欄は、金属線ぴ、金属ダクト、バスダクトの順です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -336,7 +336,7 @@
       "id": "s028",
       "role": "reason",
       "source_ref": "explanations[main:2]",
-      "say": "空欄アは、乾燥した展開場所と点検できる隠ぺい場所の、300ボルト以下に使用できる工事です。空欄イは、それらの乾燥場所なら300ボルト超過でも使用できます。空欄ウは、それに加え、展開した湿気や水気のある場所の300ボルト以下にも使用できます。この対応から、金属線ぴ、金属ダクト、バスダクトの順です。",
+      "say": "2番は、金属線ぴ、金属ダクト、バスダクトでした。空欄アは、乾燥した展開場所や点検できる隠ぺい場所で、300ボルト以下だけに使えます。これが金属線ぴです。イの金属ダクトは、それらの乾燥場所で300ボルトを超えても使えます。ウのバスダクトはさらに、露出した湿気や水気のある場所の、300ボルト以下の欄にも丸が付きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -346,7 +346,7 @@
       "id": "s029",
       "role": "summary",
       "source_ref": "summary",
-      "say": "配線工事の可否は、場所、湿気、電圧の組合せで判断します。",
+      "say": "工事方法を選ぶ表では、点検できるか、乾燥しているか、電圧が300ボルトを超えるかを見ます。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -359,7 +359,7 @@
       "selected": false,
       "judgement_span": "(ア)金属線ぴ　(イ)バスダクト　(ウ)金属ダクト",
       "error_span": "(ア)金属線ぴ　(イ)バスダクト　(ウ)金属ダクト",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s028"
       ]
@@ -381,7 +381,7 @@
       "selected": false,
       "judgement_span": "(ア)金属ダクト　(イ)金属線ぴ　(ウ)バスダクト",
       "error_span": "(ア)金属ダクト　(イ)金属線ぴ　(ウ)バスダクト",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s028"
       ]
@@ -392,7 +392,7 @@
       "selected": false,
       "judgement_span": "(ア)金属ダクト　(イ)バスダクト　(ウ)金属線ぴ",
       "error_span": "(ア)金属ダクト　(イ)バスダクト　(ウ)金属線ぴ",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s028"
       ]
@@ -403,7 +403,7 @@
       "selected": false,
       "judgement_span": "(ア)バスダクト　(イ)金属ダクト　(ウ)金属線ぴ",
       "error_span": "(ア)バスダクト　(イ)金属ダクト　(ウ)金属線ぴ",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s028"
       ]
@@ -476,5 +476,33 @@
       "meaning": "書式の音声化",
       "reading": " "
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s028"
+      ],
+      "kind": "table",
+      "title": "3つの工事を表の条件で見分ける",
+      "rows": [
+        [
+          "ア：金属線ぴ",
+          "対象の乾燥場所で300 V以下"
+        ],
+        [
+          "イ：金属ダクト",
+          "対象の乾燥場所で300 V超でも可"
+        ],
+        [
+          "ウ：バスダクト",
+          "展開した湿気・水気のある場所の300 V以下にも対応"
+        ]
+      ],
+      "caption": "丸が付く範囲の違いを使って空欄を特定する"
+    }
+  ],
+  "imageUrls": [
+    "/images/denken3/2026-upper-native/law-q09-p14.png",
+    "/images/denken3/2026-upper-native/law-q09-p15.png"
   ]
 }

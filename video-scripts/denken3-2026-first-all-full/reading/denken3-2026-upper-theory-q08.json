@@ -179,7 +179,7 @@
       "id": "s013",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は1番。イーは20ボルト、ピーは96ワットです。",
+      "say": "正解は1番。電源電圧は20ボルト、消費電力は96ワットです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -189,7 +189,7 @@
       "id": "s014",
       "role": "reason",
       "source_ref": "explanations[main:1]",
-      "say": "6オームのコンデンサの電圧が12ボルトなので、その枝の電流は2アンペアです。直列の8オームの抵抗とのインピーダンスの大きさは10オームで、電源電圧は20ボルトです。もう一方の枝のインピーダンスは5オームなので、電流は4アンペアです。抵抗の消費電力を足すと、2の2乗掛ける8と、4の2乗掛ける4の和で、96ワットになります。",
+      "say": "条件は、一方が抵抗8オームとコンデンサ6オームで、そのコンデンサに12ボルトです。もう一方は抵抗4オームとコンデンサ3オームです。最初の枝の電流は12を6で割って2アンペアです。抵抗とコンデンサは位相が90度違うため、8と6の2乗を足してルートを取ると、10オームです。電源電圧は2掛ける10で20ボルトです。もう一方は5オームなので4アンペアです。抵抗で消費する電力32ワットと64ワットを足し、96ワットです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -199,7 +199,7 @@
       "id": "s015",
       "role": "summary",
       "source_ref": "summary",
-      "say": "交流の電圧は位相を考え、電力は抵抗部分で計算します。",
+      "say": "交流での枝の電流を別々に求め、実際に電力を消費する抵抗の分だけを足します。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -223,7 +223,7 @@
       "selected": false,
       "judgement_span": "E=20 V, P=32 W",
       "error_span": "E=20 V, P=32 W",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s014"
       ]
@@ -234,7 +234,7 @@
       "selected": false,
       "judgement_span": "E=28 V, P=168 W",
       "error_span": "E=28 V, P=168 W",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s014"
       ]
@@ -245,7 +245,7 @@
       "selected": false,
       "judgement_span": "E=28 V, P=120 W",
       "error_span": "E=28 V, P=120 W",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s014"
       ]
@@ -256,7 +256,7 @@
       "selected": false,
       "judgement_span": "E=40 V, P=309 W",
       "error_span": "E=40 V, P=309 W",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s014"
       ]
@@ -350,5 +350,41 @@
       "meaning": "書式の音声化",
       "reading": "、"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s014"
+      ],
+      "kind": "calc",
+      "title": "並列の交流回路で電圧と電力を求める",
+      "rows": [
+        [
+          "1つ目の枝の電流",
+          "12 ÷ 6 ＝ 2 A"
+        ],
+        [
+          "1つ目の枝から電源電圧",
+          "2 × √(8² ＋ 6²) ＝ 20 V"
+        ],
+        [
+          "2つ目の枝の電流",
+          "20 ÷ √(4² ＋ 3²) ＝ 4 A"
+        ],
+        [
+          "抵抗で消費する電力",
+          "2² × 8 ＋ 4² × 4 ＝ 96 W"
+        ]
+      ],
+      "caption": "理想的なコンデンサは平均電力を消費しない",
+      "pinned_numbers": [
+        "枝1：抵抗8 Ω・リアクタンス6 Ω・コンデンサ電圧12 V",
+        "枝2：抵抗4 Ω・リアクタンス3 Ω"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/denken3/2026-upper-native/theory-q08-p11.jpg"
   ]
 }

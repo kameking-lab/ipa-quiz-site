@@ -143,7 +143,7 @@
       "id": "s010",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は5番。15テラワット時です。",
+      "say": "正解は5番。年間の理論値は、およそ15テラワット時です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "s011",
       "role": "reason",
       "source_ref": "explanations[main:5]",
-      "say": "年間の雨の体積は、6500平方キロメートルに1.1メートルを掛けて、71億5000万立方メートルです。これに水の密度、重力加速度、平均海抜750メートルを掛けて位置エネルギーを求めます。ジュールからテラワット時に直すと、約14.6テラワット時で、最も近い値は15です。",
+      "say": "条件は、面積6500平方キロメートル、高さ750メートル、年に降る雨は1100ミリメートルで、流出係数は1です。雨の深さを1.1メートルに直し、面積を掛けると約71億5000万立方メートルです。水1立方メートルを1000キログラムとして質量を求め、重力加速度と高さを掛けます。ジュールをテラワット時に直すと約14.6なので、5番の15が近いです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "id": "s012",
       "role": "summary",
       "source_ref": "summary",
-      "say": "雨の体積を位置エネルギーに直し、電力量へ換算します。",
+      "say": "一年分の雨の体積を質量に直し、高さを掛けて位置エネルギーを求めます。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -176,7 +176,7 @@
       "selected": false,
       "judgement_span": "1.7",
       "error_span": "1.7",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s011"
       ]
@@ -187,7 +187,7 @@
       "selected": false,
       "judgement_span": "6.0",
       "error_span": "6.0",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s011"
       ]
@@ -198,7 +198,7 @@
       "selected": false,
       "judgement_span": "30",
       "error_span": "30",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s011"
       ]
@@ -209,7 +209,7 @@
       "selected": false,
       "judgement_span": "150",
       "error_span": "150",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s011"
       ]
@@ -272,6 +272,40 @@
       "literal": "，",
       "meaning": "書式の音声化",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s011"
+      ],
+      "kind": "calc",
+      "title": "地域に降る雨の位置エネルギー",
+      "rows": [
+        [
+          "水の体積",
+          "6,500 × 10⁶ m² × 1.1 m ＝ 7.15 × 10⁹ m³"
+        ],
+        [
+          "水の質量",
+          "体積 × 1,000 kg/m³ ＝ 7.15 × 10¹² kg"
+        ],
+        [
+          "位置エネルギー",
+          "質量 × 9.8 m/s² × 750 m ≒ 5.26 × 10¹⁶ J"
+        ],
+        [
+          "電力量",
+          "5.26 × 10¹⁶ ÷ (3.6 × 10¹⁵) ≒ 14.6 TWh"
+        ]
+      ],
+      "caption": "1 TWh＝3.6 × 10¹⁵ Jで換算",
+      "pinned_numbers": [
+        "面積6,500 km²・平均海抜750 m",
+        "年間降水量1,100 mm",
+        "流出係数1"
+      ],
+      "progressive": true
     }
   ]
 }

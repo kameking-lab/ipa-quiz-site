@@ -256,7 +256,7 @@
       "id": "s015",
       "role": "reveal",
       "source_ref": "original.answer_official_label(a)",
-      "say": "正解は3番。12.5アンペアです。",
+      "say": "正解は3番。バランサの巻線を流れる電流は12.5アンペアです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -267,7 +267,7 @@
       "id": "s016",
       "role": "reason",
       "source_ref": "explanations[(a):3]",
-      "say": "二つの負荷電流の差は25アンペアです。バランサによって電源側の両電圧線の電流を等しくするので、この差を半分ずつ分担します。バランサの巻線電流は12.5アンペアです。",
+      "say": "条件は、二つの負荷が75アンペアと50アンペアで、力率はどちらも100パーセントです。バランサをつなぐと、電源側から見た両線の電流が等しくなります。負荷の差25アンペアを両側で半分ずつ分けるので、巻線は3番の12.5アンペアです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -374,7 +374,7 @@
       "id": "s025",
       "role": "reveal",
       "source_ref": "original.answer_official_label(b)",
-      "say": "正解は5番。172ワットです。",
+      "say": "正解は5番。バランサをつなぐと、線路の損失は約172ワット減ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -385,7 +385,7 @@
       "id": "s026",
       "role": "reason",
       "source_ref": "explanations[(b):5]",
-      "say": "接続前の線路損失は、75の2乗と50の2乗の和に0.15を掛け、さらに中性線の25の2乗に0.20を掛けて、1343.75ワットです。接続後の電圧線電流は両方62.5アンペア、中性線電流は0になります。損失は1171.875ワットなので、減少量は約172ワットです。",
+      "say": "条件は、電圧線の抵抗が0.15オーム、中性線が0.20オームです。つなぐ前は電圧線に75と50、中性線に差の25アンペアが流れます。それぞれ電流の2乗に各線の抵抗を掛け、足すと1343.75ワットです。つないだ後は両方の電圧線が62.5アンペア、中性線は0です。損失は約1171.88ワットです。差は5番の約172ワットです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -396,7 +396,7 @@
       "id": "s027",
       "role": "summary",
       "source_ref": "summary",
-      "say": "バランサは負荷の不平衡を減らし、中性線損失も抑えます。",
+      "say": "電流を両側に均等に配ると、中性線に電流が流れなくなり、線の損失が減ります。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -409,7 +409,7 @@
       "selected": false,
       "judgement_span": "8.3",
       "error_span": "8.3",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s016"
       ],
@@ -421,7 +421,7 @@
       "selected": false,
       "judgement_span": "10.0",
       "error_span": "10.0",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s016"
       ],
@@ -445,7 +445,7 @@
       "selected": false,
       "judgement_span": "15.0",
       "error_span": "15.0",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s016"
       ],
@@ -457,7 +457,7 @@
       "selected": false,
       "judgement_span": "25.0",
       "error_span": "25.0",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s016"
       ],
@@ -469,7 +469,7 @@
       "selected": false,
       "judgement_span": "57",
       "error_span": "57",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s026"
       ],
@@ -481,7 +481,7 @@
       "selected": false,
       "judgement_span": "69",
       "error_span": "69",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s026"
       ],
@@ -493,7 +493,7 @@
       "selected": false,
       "judgement_span": "86",
       "error_span": "86",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s026"
       ],
@@ -505,7 +505,7 @@
       "selected": false,
       "judgement_span": "103",
       "error_span": "103",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s026"
       ],
@@ -613,5 +613,64 @@
       "meaning": "単位",
       "reading": "、単位はワット、"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s016"
+      ],
+      "kind": "calc",
+      "title": "電流の差をバランサで振り分ける",
+      "rows": [
+        [
+          "2つの負荷の差",
+          "75 − 50 ＝ 25 A"
+        ],
+        [
+          "巻線の電流",
+          "25 ÷ 2 ＝ 12.5 A"
+        ],
+        [
+          "調整後の電源側",
+          "どちらも(75 ＋ 50) ÷ 2 ＝ 62.5 A"
+        ]
+      ],
+      "caption": "電流の差を、片側だけで受け持たない",
+      "pinned_numbers": [
+        "負荷電流75 A・50 A",
+        "力率100%"
+      ],
+      "progressive": true
+    },
+    {
+      "after_segment": [
+        "s026"
+      ],
+      "kind": "calc",
+      "title": "電流を均等にした前後の損失",
+      "rows": [
+        [
+          "接続前",
+          "(75² ＋ 50²) × 0.15 ＋ 25² × 0.20 ＝ 1,343.75 W"
+        ],
+        [
+          "接続後",
+          "2 × 62.5² × 0.15 ＝ 1,171.875 W"
+        ],
+        [
+          "減少した分",
+          "1,343.75 − 1,171.875 ≒ 172 W"
+        ]
+      ],
+      "caption": "接続後は中性線に電流が流れない",
+      "pinned_numbers": [
+        "電圧線0.15 Ω・中性線0.20 Ω",
+        "負荷電流75 A・50 A"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/denken3/2026-upper-native/power-q17-p21.jpg"
   ]
 }

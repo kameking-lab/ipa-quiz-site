@@ -290,7 +290,7 @@
       "id": "s017",
       "role": "reveal",
       "source_ref": "original.answer_official_label(a)",
-      "say": "正解は1番。アール相6.6アンペア、エス相5.0アンペア、ティー相5.0アンペアです。",
+      "say": "正解は1番。アール相は約6.6アンペア、エス相とティー相は約5.0アンペアです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -301,7 +301,7 @@
       "id": "s018",
       "role": "reason",
       "source_ref": "explanations[(a):1]",
-      "say": "三相コンデンサの定格電流は、定格容量を、ルート3と線間電圧の積で割って求めます。50キロバールを、ルート3掛ける6.6キロボルトで割ると約4.37アンペアです。これに各相の比を掛けると、アール相は約6.6アンペア、エス相とティー相は約5.0アンペアになります。",
+      "say": "条件は、三相50ヘルツ、6.6キロボルト、定格容量50キロバールで、直列リアクトルはありません。定格電流は、50をルート3と6.6の積で割って約4.37アンペアです。測定値の比はアール相で1.50、ほかの二相で1.15です。4.37にそれぞれを掛けると、約6.6と5.0アンペアです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -440,7 +440,7 @@
       "id": "s029",
       "role": "reveal",
       "source_ref": "original.answer_official_label(b)",
-      "say": "正解は2番。エスとティー相間の測定値は、最も小さいです。",
+      "say": "正解は2番。測った容量がいちばん小さいのは、エス相とティー相の間です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -451,7 +451,7 @@
       "id": "s030",
       "role": "reason",
       "source_ref": "explanations[(b):2]",
-      "say": "各素子の静電容量を同じ値とします。正常相は2素子直列なので、その半分ですが、短絡した素子を含むアール相は1素子分となります。開放した第三相には電流が流れないため、測定する二相の枝だけが直列になります。エス・ティー間は素子容量の4分の1、アール・エス間とティー・アール間は3分の1です。したがって、最も小さいのはエス・ティー間です。",
+      "say": "条件は、星形で各相に同じ素子が二つ直列にあり、アール相の一つが短絡していることです。正常な相は一つの素子の半分の容量で、アール相は一つ分です。三つ目の相を開放すると、測る二つの相だけが直列になります。正常な二相を測ると4分の1、アール相を含めると3分の1です。したがって小さいのはエス相とティー相の間です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -462,7 +462,7 @@
       "id": "s031",
       "role": "summary",
       "source_ref": "summary",
-      "say": "進相コンデンサの診断では、相電流と端子間容量を対応させます。",
+      "say": "運転中の電流で違いを見つけ、停止後に相と相の間の容量を比べます。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -496,7 +496,7 @@
       "selected": false,
       "judgement_span": "R相 7.5 A，S相 5.7 A，T相 5.7 A",
       "error_span": "R相 7.5 A，S相 5.7 A，T相 5.7 A",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s018"
       ],
@@ -508,7 +508,7 @@
       "selected": false,
       "judgement_span": "R相 3.8 A，S相 2.9 A，T相 2.9 A",
       "error_span": "R相 3.8 A，S相 2.9 A，T相 2.9 A",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s018"
       ],
@@ -520,7 +520,7 @@
       "selected": false,
       "judgement_span": "R相 11.3 A，S相 8.6 A，T相 8.6 A",
       "error_span": "R相 11.3 A，S相 8.6 A，T相 8.6 A",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s018"
       ],
@@ -532,7 +532,7 @@
       "selected": false,
       "judgement_span": "R相 7.2 A，S相 5.5 A，T相 5.5 A",
       "error_span": "R相 7.2 A，S相 5.5 A，T相 5.5 A",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s018"
       ],
@@ -544,7 +544,7 @@
       "selected": false,
       "judgement_span": "R-S相間の測定値は，最も小さい。",
       "error_span": "R-S相間の測定値は，最も小さい。",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s030"
       ],
@@ -568,7 +568,7 @@
       "selected": false,
       "judgement_span": "T-R相間は，測定不能である。",
       "error_span": "T-R相間は，測定不能である。",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s030"
       ],
@@ -580,7 +580,7 @@
       "selected": false,
       "judgement_span": "R-S相間の測定値は，S-T相間の測定値の約75 %である。",
       "error_span": "R-S相間の測定値は，S-T相間の測定値の約75 %である。",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s030"
       ],
@@ -592,7 +592,7 @@
       "selected": false,
       "judgement_span": "R-S相間とS-T相間の測定値は，等しい。",
       "error_span": "R-S相間とS-T相間の測定値は，等しい。",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s030"
       ],
@@ -735,5 +735,70 @@
       "meaning": "単位",
       "reading": "パーセント"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s018"
+      ],
+      "kind": "calc",
+      "title": "比で示された測定値を電流に直す",
+      "rows": [
+        [
+          "定格電流",
+          "50 ÷ (√3 × 6.6) ≒ 4.37 A"
+        ],
+        [
+          "R相",
+          "4.37 × 1.50 ≒ 6.6 A"
+        ],
+        [
+          "S相・T相",
+          "4.37 × 1.15 ≒ 5.0 A"
+        ]
+      ],
+      "caption": "すべて同じ定格電流を基準に倍率を掛ける",
+      "pinned_numbers": [
+        "50 Hz・6.6 kV・50 kvar、リアクトルなし",
+        "R：1.50、S・T：1.15"
+      ],
+      "progressive": true
+    },
+    {
+      "after_segment": [
+        "s030"
+      ],
+      "kind": "calc",
+      "title": "どの相の間で静電容量が小さいか",
+      "rows": [
+        [
+          "正常なS相・T相",
+          "素子Cが2つ直列なので各C/2"
+        ],
+        [
+          "R相",
+          "1素子が短絡し、実質1素子分のC"
+        ],
+        [
+          "SとTの間",
+          "C/2とC/2が直列 → C/4"
+        ],
+        [
+          "Rを含む間",
+          "CとC/2が直列 → C/3"
+        ]
+      ],
+      "caption": "第3端子を開いているため、測定する2相だけを考える",
+      "pinned_numbers": [
+        "各相2素子のY結線",
+        "R相の1素子が短絡",
+        "測定に使わない1端子は開放"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/denken3/2026-upper-native/law-q13-p20.jpg",
+    "/images/denken3/2026-upper-native/law-q13-p21.jpg"
   ]
 }

@@ -246,7 +246,7 @@
       "id": "s014",
       "role": "reveal",
       "source_ref": "original.answer_official_label(a)",
-      "say": "正解は5番。173掛ける10の3乗キロジュールです。",
+      "say": "正解は5番。必要な熱量は約17万3364キロジュールです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -257,7 +257,7 @@
       "id": "s015",
       "role": "reason",
       "source_ref": "explanations[(a):5]",
-      "say": "乾いた木材は30キログラム、水は70キログラムです。両方を20度から100度まで80度上げる熱量は約26464キロジュールです。さらに水を65キログラム蒸発させる熱量146900キロジュールを加えると、合計約173364キロジュールになります。",
+      "say": "条件は、湿った木材100キログラムに水が70キログラムです。20度から100度まで上げ、水を5キログラム残します。木材は30キログラムです。比熱は木材が1.25、水が4.19です。両方を80度上げる熱は2万6464キロジュールです。水65キログラムを蒸発させるため、1キログラム当たり2260を掛けて14万6900キロジュールです。足すと約17万3364キロジュールです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -364,7 +364,7 @@
       "id": "s024",
       "role": "reveal",
       "source_ref": "original.answer_official_label(b)",
-      "say": "正解は2番。4.0時間です。",
+      "say": "正解は2番。乾燥に掛かる時間は約4時間です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -375,7 +375,7 @@
       "id": "s025",
       "role": "reason",
       "source_ref": "explanations[(b):2]",
-      "say": "有効に使われる電力は22キロワットの55パーセントで、12.1キロワットです。必要熱量約173364キロジュールを12.1キロジュール毎秒で割り、さらに3600で割って時間に直すと、約4.0時間です。",
+      "say": "条件は、電力22キロワット、熱に使える割合が55パーセントです。有効な電力は22に0.55を掛けて12.1キロワットです。毎秒12.1キロジュールを使えるので、必要な約17万3364キロジュールを12.1で割ります。その秒数を3600で割って、約4時間です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -386,7 +386,7 @@
       "id": "s026",
       "role": "summary",
       "source_ref": "summary",
-      "say": "乾燥熱量は、温度上昇と蒸発に必要な熱を合計します。",
+      "say": "温度を上げる熱に加え、水を蒸発させる熱が必要です。熱量を有効な電力で割って時間を出します。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -399,7 +399,7 @@
       "selected": false,
       "judgement_span": "14.3×10^3",
       "error_span": "14.3×10^3",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s015"
       ],
@@ -411,7 +411,7 @@
       "selected": false,
       "judgement_span": "23.0×10^3",
       "error_span": "23.0×10^3",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s015"
       ],
@@ -423,7 +423,7 @@
       "selected": false,
       "judgement_span": "147×10^3",
       "error_span": "147×10^3",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s015"
       ],
@@ -435,7 +435,7 @@
       "selected": false,
       "judgement_span": "161×10^3",
       "error_span": "161×10^3",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s015"
       ],
@@ -459,7 +459,7 @@
       "selected": false,
       "judgement_span": "1.2",
       "error_span": "1.2",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s025"
       ],
@@ -483,7 +483,7 @@
       "selected": false,
       "judgement_span": "5.0",
       "error_span": "5.0",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s025"
       ],
@@ -495,7 +495,7 @@
       "selected": false,
       "judgement_span": "14.0",
       "error_span": "14.0",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s025"
       ],
@@ -507,7 +507,7 @@
       "selected": false,
       "judgement_span": "17.0",
       "error_span": "17.0",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s025"
       ],
@@ -606,5 +606,66 @@
       "reading": "、"
     }
   ],
-  "unspoken_administrative_note": "会場向けの配点・選択解答・採点案内のみをR5 B1-6により読まない。original.promptには保持。"
+  "unspoken_administrative_note": "会場向けの配点・選択解答・採点案内のみをR5 B1-6により読まない。original.promptには保持。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s015"
+      ],
+      "kind": "calc",
+      "title": "木材と水を温め、水を蒸発させる",
+      "rows": [
+        [
+          "木材30 kgを温める",
+          "30 × 1.25 × 80 ＝ 3,000 kJ"
+        ],
+        [
+          "水70 kgを温める",
+          "70 × 4.19 × 80 ＝ 23,464 kJ"
+        ],
+        [
+          "水65 kgを蒸発",
+          "(70 − 5) × 2,260 ＝ 146,900 kJ"
+        ],
+        [
+          "熱量の合計",
+          "173,364 kJ"
+        ]
+      ],
+      "caption": "比熱は温度を上げる計算、潜熱は蒸発の計算に使う",
+      "pinned_numbers": [
+        "湿った木材100 kg、含水70 kg → 5 kg",
+        "20℃ → 100℃",
+        "比熱1.25・4.19 kJ/(kg·K)、蒸発潜熱2,260 kJ/kg"
+      ],
+      "progressive": true
+    },
+    {
+      "after_segment": [
+        "s025"
+      ],
+      "kind": "calc",
+      "title": "必要熱量を有効な電力で割る",
+      "rows": [
+        [
+          "有効電力",
+          "22 × 0.55 ＝ 12.1 kW"
+        ],
+        [
+          "所要秒数",
+          "173,364 kJ ÷ 12.1 kJ/s ≒ 14,328秒"
+        ],
+        [
+          "時間へ換算",
+          "14,328 ÷ 3,600 ≒ 4.0時間"
+        ]
+      ],
+      "caption": "効率を掛けた後の電力を分母にする",
+      "pinned_numbers": [
+        "消費電力22 kW・総合効率55%",
+        "必要熱量約173,364 kJ"
+      ],
+      "progressive": true
+    }
+  ]
 }

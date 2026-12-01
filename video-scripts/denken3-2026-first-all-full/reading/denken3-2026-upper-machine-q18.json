@@ -208,7 +208,7 @@
       "id": "s011",
       "role": "reveal",
       "source_ref": "original.answer_official_label(a)",
-      "say": "正解は5番。エックスかつワイ、または、ノットエックスかつゼットです。",
+      "say": "正解は5番。エックスかつワイと、エックスの否定かつゼットを、論理和でつなぎます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -219,7 +219,7 @@
       "id": "s012",
       "role": "reason",
       "source_ref": "explanations[(a):5]",
-      "say": "ゼットだけが否定されている項と、否定されていない項をまとめると、エックスかつワイになります。エックスが否定された残りの二項は、ワイの値によらず成立するので、ノットエックスかつゼットにまとめられます。この二つの論理和が答えです。",
+      "say": "5番は、エックスかつワイ、またはエックスの否定かつゼット、でした。前の二項は、ゼットが真でも偽でも片方が成り立つので、エックスかつワイにまとまります。後ろの二項はワイが真でも偽でも成り立つので、エックスの否定かつゼットです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -327,7 +327,7 @@
       "id": "s021",
       "role": "reveal",
       "source_ref": "original.answer_official_label(b)",
-      "say": "正解は4番。エックスまたはゼット、と、ワイまたはゼット、の論理積です。",
+      "say": "正解は4番。エックスまたはゼットと、ワイまたはゼットの両方が成り立つ式です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -338,7 +338,7 @@
       "id": "s022",
       "role": "reason",
       "source_ref": "explanations[(b):4]",
-      "say": "最初の二つの括弧は、ワイとノットワイの違いだけなので、エックスまたはゼットにまとまります。これに残りの括弧を掛け合わせ、吸収則を使うと、エックスまたはゼットと、ワイまたはゼットの論理積になります。",
+      "say": "4番は、エックスまたはゼットと、ワイまたはゼットを論理積でつなぐ式でした。最初の二つの括弧はワイだけが逆なので、エックスまたはゼットが共通です。残る括弧にはエックスの否定があります。共通の式が成り立つ条件で、ゼットが真なら両方が真です。ゼットが偽ならエックスが真で、最後の括弧を満たすにはワイが真です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -349,7 +349,7 @@
       "id": "s023",
       "role": "summary",
       "source_ref": "summary",
-      "say": "論理式は、否定の対象と括弧の範囲を保ってまとめましょう。",
+      "say": "同じところをくくり、ある値と、その否定の両方が現れる箇所をまとめます。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -362,7 +362,7 @@
       "selected": false,
       "judgement_span": "X·Y + X·Z",
       "error_span": "X·Y + X·Z",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s012"
       ],
@@ -374,7 +374,7 @@
       "selected": false,
       "judgement_span": "X·Ȳ + Y·Z",
       "error_span": "X·Ȳ + Y·Z",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s012"
       ],
@@ -386,7 +386,7 @@
       "selected": false,
       "judgement_span": "X̄·Y + X·Z",
       "error_span": "X̄·Y + X·Z",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s012"
       ],
@@ -398,7 +398,7 @@
       "selected": false,
       "judgement_span": "X·Y + Ȳ·Z",
       "error_span": "X·Y + Ȳ·Z",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s012"
       ],
@@ -422,7 +422,7 @@
       "selected": false,
       "judgement_span": "(X+Z)·(Ȳ+Z)",
       "error_span": "(X+Z)·(Ȳ+Z)",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s022"
       ],
@@ -434,7 +434,7 @@
       "selected": false,
       "judgement_span": "(X̄+Y)·(X+Z)",
       "error_span": "(X̄+Y)·(X+Z)",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s022"
       ],
@@ -446,7 +446,7 @@
       "selected": false,
       "judgement_span": "(X+Y)·(Y+Z)",
       "error_span": "(X+Y)·(Y+Z)",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s022"
       ],
@@ -470,7 +470,7 @@
       "selected": false,
       "judgement_span": "(X+Y)·(X̄+Z)",
       "error_span": "(X+Y)·(X̄+Z)",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s022"
       ],
@@ -569,5 +569,55 @@
       "reading": "エックスまたはワイ、と、ノットエックスまたはゼット、の論理積。"
     }
   ],
-  "unspoken_administrative_note": "会場向けの配点・選択解答・採点案内のみをR5 B1-6により読まない。original.promptには保持。"
+  "unspoken_administrative_note": "会場向けの配点・選択解答・採点案内のみをR5 B1-6により読まない。original.promptには保持。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s012"
+      ],
+      "kind": "steps",
+      "title": "積和形式の4項を2つにまとめる",
+      "rows": [
+        [
+          "前の2項",
+          "X・Yを共通にし、ZとNOT Zをまとめる → X・Y"
+        ],
+        [
+          "後ろの2項",
+          "NOT X・Zを共通にし、YとNOT Yをまとめる"
+        ],
+        [
+          "結果",
+          "(X AND Y) OR (NOT X AND Z)"
+        ]
+      ],
+      "caption": "論理和で、条件の一方とその否定は常にどちらかが真"
+    },
+    {
+      "after_segment": [
+        "s022"
+      ],
+      "kind": "steps",
+      "title": "和積形式を共通の項からまとめる",
+      "rows": [
+        [
+          "最初の2括弧",
+          "Yだけが逆なので X OR Z にまとまる"
+        ],
+        [
+          "Zが真",
+          "両方の条件を満たす"
+        ],
+        [
+          "Zが偽",
+          "XとYが両方必要"
+        ],
+        [
+          "結果",
+          "(X OR Z) AND (Y OR Z)"
+        ]
+      ],
+      "caption": "Zの真偽で分けると、最後の式と同じ条件になる"
+    }
+  ]
 }

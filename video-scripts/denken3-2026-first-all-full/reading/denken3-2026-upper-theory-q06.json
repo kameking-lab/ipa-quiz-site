@@ -179,7 +179,7 @@
       "id": "s013",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は4番。3分の8ボルトです。",
+      "say": "正解は4番。つなぎ直した後は、3分の8ボルトです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -189,7 +189,7 @@
       "id": "s014",
       "role": "reason",
       "source_ref": "explanations[main:4]",
-      "say": "最初の直列合成容量は、4と2の積を和で割って、3分の4マイクロファラドです。6ボルトで充電すると、それぞれに8マイクロクーロンの電荷が蓄えられます。同じ極性で並列につなぎ直すと、電荷は合計16マイクロクーロン、容量は合計6マイクロファラドです。電圧は16を6で割って、3分の8ボルトになります。",
+      "say": "条件は、4マイクロファラドと2マイクロファラドを、直列で6ボルトにつなぐことです。直列の全体容量は、4と2を掛けて6で割るので、3分の4です。6を掛けると、それぞれに8マイクロクーロンがたまります。電源を外し、同じ極性の端子を並列につなぐと、電荷は16、容量は6です。16を6で割ると、4番の3分の8ボルトです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -199,7 +199,7 @@
       "id": "s015",
       "role": "summary",
       "source_ref": "summary",
-      "say": "つなぎ替えの前後では、接続される極板の電荷を保存します。",
+      "say": "直列で一つずつに蓄えた電荷を足し、並列につなぎ直した後の合計容量で割ります。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -212,7 +212,7 @@
       "selected": false,
       "judgement_span": "32/3",
       "error_span": "32/3",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s014"
       ]
@@ -223,7 +223,7 @@
       "selected": false,
       "judgement_span": "4/3",
       "error_span": "4/3",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s014"
       ]
@@ -234,7 +234,7 @@
       "selected": false,
       "judgement_span": "16/3",
       "error_span": "16/3",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s014"
       ]
@@ -256,7 +256,7 @@
       "selected": false,
       "judgement_span": "2/3",
       "error_span": "2/3",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s014"
       ]
@@ -323,5 +323,41 @@
       "meaning": "書式の音声化",
       "reading": "、"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s014"
+      ],
+      "kind": "calc",
+      "title": "直列で充電し、並列につなぎ直す",
+      "rows": [
+        [
+          "直列の容量",
+          "4 × 2 ÷ (4 ＋ 2) ＝ 4/3 μF"
+        ],
+        [
+          "各コンデンサの電荷",
+          "4/3 × 6 ＝ 8 μC"
+        ],
+        [
+          "並列の容量と電荷",
+          "容量6 μF、電荷は16 μC"
+        ],
+        [
+          "並列の電圧",
+          "16 ÷ 6 ＝ 8/3 V"
+        ]
+      ],
+      "caption": "同じ極性を合わせるので、2つの電荷を加える",
+      "pinned_numbers": [
+        "容量4 μF・2 μF・充電電圧6 V",
+        "電源を外し同じ極性を合わせる"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/denken3/2026-upper-native/theory-q06-p09.jpg"
   ]
 }

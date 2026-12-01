@@ -156,7 +156,7 @@
       "id": "s011",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は3番。21キロワットです。",
+      "say": "正解は3番。二次入力は約20.9キロワットなので、21キロワットが近い値です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,7 +166,7 @@
       "id": "s012",
       "role": "reason",
       "source_ref": "explanations[main:3]",
-      "say": "二次入力は、トルクに同期角速度を掛けて求められます。50ヘルツ、6極なので同期速度は毎分1000回転、同期角速度は毎秒約104.7ラジアンです。200ニュートンメートルを掛けると約20.9キロワットで、21キロワットが最も近い値です。",
+      "say": "条件は、50ヘルツ、6極、回す力が200ニュートンメートルです。機械出力は20キロワットで、機械損は無視します。二次入力はトルクに同期角速度を掛けた値です。120に50を掛けて6で割ると、同期の毎分回転数は1000です。毎秒約104.7ラジアンに直して200を掛けると、約20.9キロワットです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -176,7 +176,7 @@
       "id": "s013",
       "role": "summary",
       "source_ref": "summary",
-      "say": "二次入力は、トルクと同期角速度の積です。",
+      "say": "二次入力を求めるときは、実際の回転速度ではなく、磁界の同期速度を使います。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -189,7 +189,7 @@
       "selected": false,
       "judgement_span": "19",
       "error_span": "19",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s012"
       ]
@@ -200,7 +200,7 @@
       "selected": false,
       "judgement_span": "20",
       "error_span": "20",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s012"
       ]
@@ -222,7 +222,7 @@
       "selected": false,
       "judgement_span": "25",
       "error_span": "25",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s012"
       ]
@@ -233,7 +233,7 @@
       "selected": false,
       "judgement_span": "27",
       "error_span": "27",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s012"
       ]
@@ -285,6 +285,35 @@
       "literal": "，",
       "meaning": "書式の音声化",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s012"
+      ],
+      "kind": "calc",
+      "title": "トルクから二次入力を求める",
+      "rows": [
+        [
+          "同期速度",
+          "120 × 50 ÷ 6 ＝ 1,000回/分"
+        ],
+        [
+          "同期角速度",
+          "2π × 1,000 ÷ 60 ≒ 104.7 rad/s"
+        ],
+        [
+          "二次入力",
+          "200 × 104.7 ≒ 20.9 kW"
+        ]
+      ],
+      "caption": "機械出力20 kWは、実際の回転速度での出力",
+      "pinned_numbers": [
+        "50 Hz・6極",
+        "トルク200 N·m、機械出力20 kW"
+      ],
+      "progressive": true
     }
   ]
 }

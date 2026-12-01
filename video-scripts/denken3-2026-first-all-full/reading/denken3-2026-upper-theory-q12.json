@@ -271,7 +271,7 @@
       "id": "s019",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は2番。、空欄ア、核融合、空欄イ、減少、空欄ウ、デルタエム掛けるシーの2乗、空欄エ、5.8掛ける10のマイナス14乗です。",
+      "say": "正解は2番。核融合、総質量の減少、質量差と光速の2乗の積、という組合せです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -281,7 +281,7 @@
       "id": "s020",
       "role": "reason",
       "source_ref": "explanations[main:2]",
-      "say": "二つの軽い原子核が結び付くので、核融合反応です。放出されたエネルギーの分だけ総質量は減少し、そのエネルギーは質量減少分と光速の2乗の積です。また、静電気力による位置エネルギーは、与えられたクーロン定数に電気素量の2乗を掛け、距離で割ります。計算すると約5.8掛ける10のマイナス14乗ジュールです。",
+      "say": "2番では、二つの軽い核が結び付くので核融合です。放出した分だけ、反応後の質量は小さくなります。位置エネルギーについては、点電荷二つが同じ電気素量を持ち、その距離は4.0掛ける10のマイナス15乗メートルです。比例定数9.0掛ける10の9乗に、電気素量1.6掛ける10のマイナス19乗を2回掛け、距離で割ります。約5.8掛ける10のマイナス14乗ジュールです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -291,7 +291,7 @@
       "id": "s021",
       "role": "summary",
       "source_ref": "summary",
-      "say": "核反応のエネルギーは、質量変化と対応します。",
+      "say": "原子核が結び付く反応を核融合と呼びます。反応で放出したエネルギーは、減った質量に対応します。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -304,7 +304,7 @@
       "selected": false,
       "judgement_span": "(ア)核分裂 (イ)増加 (ウ)Δm·c² (エ)3.6×10^-14",
       "error_span": "(ア)核分裂 (イ)増加 (ウ)Δm·c² (エ)3.6×10^-14",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s020"
       ]
@@ -326,7 +326,7 @@
       "selected": false,
       "judgement_span": "(ア)核融合 (イ)減少 (ウ)Δm·c² (エ)3.6×10^-14",
       "error_span": "(ア)核融合 (イ)減少 (ウ)Δm·c² (エ)3.6×10^-14",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s020"
       ]
@@ -337,7 +337,7 @@
       "selected": false,
       "judgement_span": "(ア)核融合 (イ)増加 (ウ)(1/2)Δm·c² (エ)5.8×10^-14",
       "error_span": "(ア)核融合 (イ)増加 (ウ)(1/2)Δm·c² (エ)5.8×10^-14",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s020"
       ]
@@ -348,7 +348,7 @@
       "selected": false,
       "judgement_span": "(ア)核分裂 (イ)減少 (ウ)(1/2)Δm·c² (エ)3.6×10^-14",
       "error_span": "(ア)核分裂 (イ)減少 (ウ)(1/2)Δm·c² (エ)3.6×10^-14",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s020"
       ]
@@ -541,6 +541,36 @@
       "literal": "(1/2)Δm·c²",
       "meaning": "数式。演算範囲と記号の対象を保持",
       "reading": "2分の1掛けるデルタエム掛けるシーの2乗"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s020"
+      ],
+      "kind": "calc",
+      "title": "質量の変化と電荷の位置エネルギー",
+      "rows": [
+        [
+          "核の変化",
+          "軽い原子核が結び付く核融合"
+        ],
+        [
+          "反応で出るエネルギー",
+          "減少した質量 × 光速²"
+        ],
+        [
+          "位置エネルギー",
+          "k × e² ÷ r ≒ 5.8 × 10⁻¹⁴ J"
+        ]
+      ],
+      "caption": "放出エネルギーと、点電荷同士の位置エネルギーは別の量",
+      "pinned_numbers": [
+        "比例定数 k＝9.0 × 10⁹",
+        "電気素量 e＝1.6 × 10⁻¹⁹ C",
+        "点電荷の距離 r＝4.0 × 10⁻¹⁵ m"
+      ],
+      "progressive": true
     }
   ]
 }
