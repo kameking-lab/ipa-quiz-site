@@ -1,0 +1,269 @@
+{
+  "question_id": "sa-2023h-am1-q6",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "ハッシュ表の理論的な探索時間を示すグラフはどれか。ここで、複数のデータが同じハッシュ値になることはないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "表の中のデータの個数が増えるにつれて探索時間が指数関数的に増加するグラフ"
+      },
+      {
+        "label_official": "イ",
+        "text": "表の中のデータの個数が増えるにつれて探索時間が線形に増加するグラフ"
+      },
+      {
+        "label_official": "ウ",
+        "text": "表の中のデータの個数が増えるにつれて探索時間が対数的に増加し、その後飽和するグラフ"
+      },
+      {
+        "label_official": "エ",
+        "text": "表の中のデータの個数によらず探索時間が一定のグラフ"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "ハッシュ表の理論的な探索時間を示すグラフはどれですか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。ハッシュ表の探索時間。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure[0]",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ハッシュ表の理論的な探索時間を示すグラフはどれか。ここで、複数のデータが同じハッシュ値になることはないものとする。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure[0]",
+      "say": "4つのグラフで、横軸は表の中のデータの個数、縦軸はデータ1個当たりの探索時間です。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。増えるにつれて傾きが急になる曲線。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。一定の傾きで右上に向かう直線。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。初めは増え、次第に傾きが小さくなる曲線。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。データの個数にかかわらず横に延びる水平線。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ハッシュ表の理論的な探索時間を示すグラフはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。データの個数にかかわらず横に延びる水平線です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「データの個数にかかわらず横に延びる水平線」という内容でした。ハッシュ値は、データから決まる数です。ハッシュ表では、この数からテーブル上の位置を求めます。異なるデータが同じ値にならない条件なので、候補を何個も探す必要がありません。個数が増えても探索時間は一定です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「増えるにつれて傾きが急になる曲線」という内容でした。データが増えても、値から位置を計算して直接見られます。傾きが急になる曲線にはなりません。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「一定の傾きで右上に向かう直線」という内容でした。データを端から1個ずつ調べる場合は時間が個数に比例します。この条件では、位置を計算します。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「初めは増え、次第に傾きが小さくなる曲線」という内容でした。候補の範囲を何度も半分にする探索とは違います。テーブル上の位置を計算して直接たどります。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ハッシュ値は、データから決まる数です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "表の中のデータの個数が増えるにつれて探索時間が指数関数的に増加するグラフ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "表の中のデータの個数が増えるにつれて探索時間が線形に増加するグラフ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "表の中のデータの個数が増えるにつれて探索時間が対数的に増加し、その後飽和するグラフ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "表の中のデータの個数によらず探索時間が一定のグラフ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure[0]",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/sa-2023h-am1-q6.png",
+      "page": 5
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "term_list",
+      "title": "ハッシュ表の探索時間",
+      "rows": [
+        [
+          "ハッシュ値",
+          "データの内容から決まる短い値"
+        ]
+      ]
+    }
+  ]
+}

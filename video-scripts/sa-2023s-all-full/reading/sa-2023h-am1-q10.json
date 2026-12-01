@@ -1,0 +1,230 @@
+{
+  "question_id": "sa-2023h-am1-q10",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "1個のTCP パケットをイーサネットに送出したとき,イーサネットフレームに含まれる宛先情報の、送出順序はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "宛先IPアドレス、宛先MACアドレス、宛先ポート番号"
+      },
+      {
+        "label_official": "イ",
+        "text": "宛先IPアドレス、宛先ポート番号,宛先MACアドレス"
+      },
+      {
+        "label_official": "ウ",
+        "text": "宛先MACアドレス、宛先IPアドレス、宛先ポート番号"
+      },
+      {
+        "label_official": "エ",
+        "text": "宛先 MACアドレス、宛先ポート番号,宛先IPアドレス"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "ネットワークについて、条件に当てはまるのはどれですか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。ネットワーク。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "1個のTCPパケットをイーサネットに送出したとき、イーサネットフレームに含まれる宛先情報の、送出順序はどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。宛先IPアドレス、宛先MACアドレス、宛先ポート番号。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。宛先IPアドレス、宛先ポート番号、宛先MACアドレス。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。宛先MACアドレス、宛先IPアドレス、宛先ポート番号。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。宛先MACアドレス、宛先ポート番号、宛先IPアドレス。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ネットワークについて、条件に当てはまるのはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。宛先MACアドレス、宛先IPアドレス、宛先ポート番号です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「宛先MACアドレス、宛先IPアドレス、宛先ポート番号」という内容でした。外側からイーサネット、IP、TCPの順にヘッダが付いています。そのため各宛先情報も、MACアドレス、IPアドレス、ポート番号の順で送出されます。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「宛先IPアドレス、宛先MACアドレス、宛先ポート番号」という内容でした。イーサネットのフレームでは外側のヘッダが先に送られるので、宛先MACアドレスが宛先IPより前です。内側のTCPヘッダのポート番号はその後になります。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「宛先IPアドレス、宛先ポート番号、宛先MACアドレス」という内容でした。IPヘッダやTCPヘッダより前に、外側のイーサネットヘッダがあります。したがってMACアドレスを最後へ置くのは、カプセル化されたデータの順序と逆です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「宛先MACアドレス、宛先ポート番号、宛先IPアドレス」という内容でした。MACアドレスが最初という点は合っていますが、TCPはIPの内側へ格納します。したがってTCPの宛先ポートよりも先に、IPの宛先アドレスが現れます。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "外側からイーサネット、IP、TCPの順にヘッダが付いています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "宛先IPアドレス、宛先MACアドレス、宛先ポート番号",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "宛先IPアドレス、宛先ポート番号,宛先MACアドレス",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "宛先MACアドレス、宛先IPアドレス、宛先ポート番号",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "宛先 MACアドレス、宛先ポート番号,宛先IPアドレス",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "ネットワーク",
+      "rows": [
+        [
+          "選ぶ記述",
+          "宛先MACアドレス、宛先IPアドレス、宛先ポート番号"
+        ],
+        [
+          "判断の理由",
+          "外側からイーサネット、IP、TCPの順にヘッダが付いています"
+        ]
+      ]
+    }
+  ]
+}
