@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "脱窒はアルカリ度を回復しピーエイチ上昇の要因になる。",
+      "say": "3番の脱窒反応が進むと、酸を打ち消せる力を表すアルカリ度が回復します。そのため、水のピーエイチが上がる方向に働きます。硝化でアルカリ度が下がるのとは逆の変化です。",
       "transform_codes": [
         "format",
         "label"
@@ -144,7 +144,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。硝化はアルカリ度を消費してピーエイチを下げる。",
+      "say": "1番。硝化が進むとアルカリ度を消費するため、ピーエイチは下がる方向です。",
       "transform_codes": [
         "format",
         "label"
@@ -155,7 +155,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。炭酸は酸性側への要因。",
+      "say": "2番。炭酸ができると水が酸性に傾き、ピーエイチは下がります。",
       "transform_codes": [
         "label"
       ],
@@ -165,7 +165,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。酸性洗剤はピーエイチを下げる。",
+      "say": "4番。酸性洗剤が入れば、一般にピーエイチは下がる方向に動きます。",
       "transform_codes": [
         "format",
         "label"
@@ -176,7 +176,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。有機酸の生成はピーエイチを下げる。",
+      "say": "5番。有機酸ができた場合も、酸性に傾く要因になります。",
       "transform_codes": [
         "format",
         "label"
@@ -187,7 +187,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "脱窒はアルカリ度を回復しピーエイチ上昇の要因になる。",
+      "say": "硝化はピーエイチを下げる方向、脱窒は回復させる方向に働きます。",
       "transform_codes": [
         "format",
         "label"
@@ -242,6 +242,28 @@
       "literal": "pH",
       "meaning": "略号",
       "reading": "ピーエイチ"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "浄化槽でpHが変わる向き",
+      "rows": [
+        [
+          "硝化",
+          "アルカリ度を消費し、pHが下がる"
+        ],
+        [
+          "脱窒",
+          "アルカリ度が回復し、pHが上がる"
+        ],
+        [
+          "酸の生成や流入",
+          "酸性に傾く"
+        ]
+      ],
+      "caption": "同じ窒素の処理でも作用は異なる",
+      "after_segment": "reason-main"
     }
   ]
 }

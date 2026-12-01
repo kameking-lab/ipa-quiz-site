@@ -133,7 +133,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。長時間ばっ気方式のばっ気槽。維持すべき値は、エムエルエスエス、3000から6000ミリグラム毎リットルです。",
+      "say": "正解は1番。長時間ばっ気槽のエムエルエスエスが3000から6000ミリグラム毎リットルです。",
       "transform_codes": [
         "format",
         "label",
@@ -145,7 +145,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "長時間ばっ気方式はエムエルエスエス、3000から6000ミリグラム毎リットルを目安とします。",
+      "say": "1番は、長時間ばっ気槽でエムエルエスエスを3000から6000ミリグラム毎リットルに維持する組合せです。この値は、槽の水に浮く汚泥などの濃度です。エスブイ30は30分後に沈んだ汚泥の体積の割合で、別の指標です。",
       "transform_codes": [
         "format",
         "label",
@@ -157,7 +157,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。標準活性汚泥方式の管理濃度はこれより低い。",
+      "say": "2番。標準活性汚泥方式を3000から6000ミリグラム毎リットルとしています。設問の区分では長時間ばっ気の方が高くなります。",
       "transform_codes": [
         "label"
       ],
@@ -167,7 +167,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。硝化液循環方式では提示値より高いエムエルエスエスを維持する。",
+      "say": "3番。硝化液循環方式の硝化槽を1000から3000ミリグラム毎リットルとしています。この方式では提示より高い濃度を保ちます。",
       "transform_codes": [
         "format",
         "label"
@@ -178,7 +178,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。膜分離方式は高いエムエルエスエスを指標とし、このエスブイ30範囲では管理しない。",
+      "say": "4番。膜分離槽をエスブイ30の10から60パーセントで管理するという記述です。この方式では高いエムエルエスエスを管理指標に使います。",
       "transform_codes": [
         "format",
         "label"
@@ -189,7 +189,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。全ばっ気方式でエスブイ30を60パーセント以上に保つという説明は不適当。",
+      "say": "5番。全ばっ気方式をエスブイ30の60パーセント以上とする組合せです。設問の管理値とは異なります。",
       "transform_codes": [
         "format",
         "label",
@@ -201,7 +201,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "長時間ばっ気方式はエムエルエスエス、3000から6000ミリグラム毎リットルを目安とします。",
+      "say": "方式ごとの管理値と、濃度か体積の割合かを区別します。",
       "transform_codes": [
         "format",
         "label",
@@ -224,7 +224,7 @@
       "verdict": "incorrect",
       "judgement_span": "標準活性汚泥方式のばっ気槽 MLSS 3,000~6,000 mg/L",
       "error_span": "標準活性汚泥方式のばっ気槽 MLSS 3,000~6,000 mg/L",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -282,6 +282,28 @@
       "literal": "〜",
       "meaning": "範囲",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "浄化槽の汚泥の指標",
+      "rows": [
+        [
+          "MLSS",
+          "槽の混合液中の浮遊物質の濃度、mg/L"
+        ],
+        [
+          "SV30",
+          "30分後の沈殿汚泥の体積割合、％"
+        ],
+        [
+          "長時間ばっ気槽",
+          "MLSS 3,000〜6,000 mg/L"
+        ]
+      ],
+      "caption": "濃度と沈んだ後の体積割合は別の測定",
+      "after_segment": "reason-main"
     }
   ]
 }

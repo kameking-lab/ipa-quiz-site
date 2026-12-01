@@ -132,7 +132,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "図面と対にして記述を補うのは仕様書で、見積書ではありません。",
+      "say": "4番の見積書は、工事に必要な費用の概算などを示す書類です。図面と合わせて工事の内容や条件を伝えるのは仕様書です。図面や普通の仕様書で表しにくいことは、特別仕様書に示します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -140,7 +140,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。規模が大きいほど必要な図面情報は多くなる。",
+      "say": "1番。槽の規模が大きくなるという語です。規模が大きいほど、図面で伝える情報が増えます。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。複雑な施設では図面の種類も増える。",
+      "say": "2番。図面の種類が増えるという記述です。構造や配管などを別の図面に分けて示します。",
       "transform_codes": [
         "label"
       ],
@@ -160,7 +160,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。多くの施工関係者の分担を明示する。",
+      "say": "3番。工事業者が多く関係する場合についてです。どの業者がどこを施工するかを図面で明らかにします。",
       "transform_codes": [
         "label"
       ],
@@ -170,7 +170,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。特別仕様書で図面に表しにくい条件を示します。",
+      "say": "5番。特別仕様書は、図面などで表しにくい条件を具体的に示す書類です。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "図面と対にして記述を補うのは仕様書で、見積書ではありません。",
+      "say": "費用を示す見積書と、施工に必要な条件を示す仕様書を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -191,7 +191,7 @@
       "verdict": "incorrect",
       "judgement_span": "大きく",
       "error_span": "大きく",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -199,7 +199,7 @@
       "verdict": "incorrect",
       "judgement_span": "種類",
       "error_span": "種類",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -207,7 +207,7 @@
       "verdict": "incorrect",
       "judgement_span": "工事業者",
       "error_span": "工事業者",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -253,5 +253,6 @@
       "meaning": "本文中の語句の番号",
       "reading": "、項目5、"
     }
-  ]
+  ],
+  "visuals": []
 }

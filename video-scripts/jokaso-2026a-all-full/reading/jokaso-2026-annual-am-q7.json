@@ -133,7 +133,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。空欄アは40ワット。空欄イは4台。空欄ウは4か月。",
+      "say": "正解は3番。40ワット、4台、4か月です。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "4か月は30日掛ける4、さらに24時間を掛けて2880時間です。40ワットのブロワ4台をこの時間運転すると460800ワット時、つまり460.8キロワット時です。",
+      "say": "3番は、40ワットのブロワ4台を4か月動かす組合せです。1か月を30日として、4か月は120日。1日24時間なので2880時間です。4台は合計160ワット。160に2880を掛け、1000で割ると460.8キロワット時です。1番。40ワットを2台、1か月です。電力と連続運転時間を掛けると57.6キロワット時です。2番。40ワットを2台、2か月です。115.2キロワット時で、約460には届きません。4番。60ワットを2台、2か月では172.8キロワット時です。5番。60ワットを4台、4か月では691.2キロワット時になります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -151,7 +151,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "40掛ける4掛ける2880割る1000イコール460.8キロワット時となります。",
+      "say": "電力に台数と時間を掛け、ワット時をキロワット時に直します。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -166,7 +166,7 @@
       "verdict": "incorrect",
       "judgement_span": "40 2 1",
       "error_span": "40 2 1",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
@@ -174,7 +174,7 @@
       "verdict": "incorrect",
       "judgement_span": "40 2 2",
       "error_span": "40 2 2",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "60 2 2",
       "error_span": "60 2 2",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -198,7 +198,7 @@
       "verdict": "incorrect",
       "judgement_span": "60 4 4",
       "error_span": "60 4 4",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     }
   ],
@@ -227,6 +227,44 @@
       "literal": "=",
       "meaning": "等号",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "ブロワ4台を連続運転した電力量",
+      "rows": [
+        [
+          "運転時間",
+          "30日/月 × 4か月 × 24 h/日 = 2,880 h"
+        ],
+        [
+          "4台の電力",
+          "40 W × 4台 = 160 W"
+        ],
+        [
+          "消費電力量",
+          "160 W × 2,880 h = 460,800 Wh"
+        ],
+        [
+          "単位を換算",
+          "460,800 Wh ÷ 1,000 = 460.8 kWh"
+        ]
+      ],
+      "caption": "設問の約460 kWhに当てはまる",
+      "progressive": true,
+      "pinned_numbers": [
+        "30日/月",
+        "4か月",
+        "24 h/日",
+        "2,880 h",
+        "40 W",
+        "4台",
+        "160 W",
+        "460,800 Wh",
+        "460.8 kWh"
+      ],
+      "after_segment": "reason-main"
     }
   ]
 }

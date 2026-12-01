@@ -124,7 +124,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。脱水装置では、汚泥の含水率を50パーセント以下にする。",
+      "say": "正解は1番。脱水装置で汚泥の含水率を50パーセント以下にするという記述です。",
       "transform_codes": [
         "format",
         "label",
@@ -136,7 +136,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一般的な機械脱水で含水率を50パーセント以下にするという説明は不適当。通常はなお多くの水分を含みます。",
+      "say": "1番は、脱水装置で汚泥に残る水の割合が50パーセント以下になるとしています。一般的な機械脱水で水分を減らしても、できた汚泥には水分が多く残ります。50パーセント以下を普通の目安にするのは不適当です。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -147,7 +147,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。濃縮は固形物濃度を数パーセント程度まで高める工程。",
+      "say": "2番。濃縮で固形物の割合を4パーセント程度にするという記述です。水分を一部除いて固形物を集めます。",
       "transform_codes": [
         "format",
         "label",
@@ -159,7 +159,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。凝集剤は汚泥の脱水性を改善する。",
+      "say": "3番。脱水前に凝集剤を使うという記述です。細かい粒を集めると水と分けやすくなります。",
       "transform_codes": [
         "label"
       ],
@@ -169,7 +169,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。重力沈降を利用する装置が汚泥濃縮槽。",
+      "say": "4番。重力濃縮に汚泥濃縮槽を使うという記述です。重力で固形物を沈めます。",
       "transform_codes": [
         "label"
       ],
@@ -179,7 +179,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。ベルトプレスは機械脱水法の一つ。",
+      "say": "5番。ベルトプレスは、ベルトで汚泥をはさみ、圧力を掛けて水をしぼる機械脱水の方法です。",
       "transform_codes": [
         "label"
       ],
@@ -189,7 +189,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "通常はなお多くの水分を含みます。",
+      "say": "濃縮は固形物の割合を上げ、脱水は水分をさらに減らす工程です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -208,7 +208,7 @@
       "verdict": "incorrect",
       "judgement_span": "濃縮装置では、汚泥中の固形物濃度を4 %程度まで高める。",
       "error_span": "濃縮装置では、汚泥中の固形物濃度を4 %程度まで高める。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -216,7 +216,7 @@
       "verdict": "incorrect",
       "judgement_span": "脱水の前処理として、無機系あるいは有機系凝集剤が使用される。",
       "error_span": "脱水の前処理として、無機系あるいは有機系凝集剤が使用される。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -224,7 +224,7 @@
       "verdict": "incorrect",
       "judgement_span": "重力濃縮には、汚泥濃縮槽が用いられる。",
       "error_span": "重力濃縮には、汚泥濃縮槽が用いられる。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
@@ -241,6 +241,28 @@
       "literal": "%",
       "meaning": "単位",
       "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "汚泥から水分を減らす工程",
+      "rows": [
+        [
+          "濃縮",
+          "沈降などで固形物の割合を上げる"
+        ],
+        [
+          "脱水の前処理",
+          "凝集剤などで粒を集める"
+        ],
+        [
+          "機械脱水",
+          "ベルトプレスなどでさらに水を除く"
+        ]
+      ],
+      "caption": "脱水後の汚泥にも水分が残る",
+      "after_segment": "reason-main"
     }
   ]
 }

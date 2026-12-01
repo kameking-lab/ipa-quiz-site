@@ -122,7 +122,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。水素供与体。生物化学反応における酸化還元反応において、酸化剤として作用する物質。",
+      "say": "正解は4番。水素供与体を酸化剤とする記述です。",
       "transform_codes": [
         "format",
         "label"
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "水素供与体は相手を還元し、自身は酸化される還元剤。",
+      "say": "4番は、水素供与体を酸化剤としています。供与体は相手に水素を渡す側です。相手を還元し、自分は酸化されるので、相手に対して還元剤として働きます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -141,7 +141,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。加水分解は水との反応で結合を分解する。",
+      "say": "1番。加水分解は、水と反応して物質の結合が切れることです。たんぱく質などが小さな成分に分かれます。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。電子を失うのが酸化、受け取るのが還元。",
+      "say": "2番。電子を失う酸化と、電子を受け取る還元を区別する記述です。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。水素イオンと水酸化物イオンが反応して水を生じる。",
+      "say": "3番。水素イオンと水酸化物イオンで水ができるという説明です。酸と塩基が打ち消し合う反応です。",
       "transform_codes": [
         "label"
       ],
@@ -171,7 +171,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。酵素は生体内の反応を調節する触媒として働く。",
+      "say": "5番。酵素が触媒として働くという記述です。体の中などで、特定の反応の速さに関わります。",
       "transform_codes": [
         "label"
       ],
@@ -181,7 +181,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "水素供与体は相手を還元し、自身は酸化される還元剤。",
+      "say": "自分が酸化されるということと、相手を酸化することを区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "加水分解 水分子との反応によって有機物質等が分解され  る反応の総称で、タンパク質や糖類はこの反応  によってアミノ酸やグルコース等に分解される。",
       "error_span": "加水分解 水分子との反応によって有機物質等が分解され  る反応の総称で、タンパク質や糖類はこの反応  によってアミノ酸やグルコース等に分解される。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -224,8 +224,30 @@
       "verdict": "incorrect",
       "judgement_span": "酵素 生物化学反応において、特定の反応を速くする  ことや反応を制限するような触媒作用を有する  タンパク質。",
       "error_span": "酵素 生物化学反応において、特定の反応を速くする  ことや反応を制限するような触媒作用を有する  タンパク質。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "酸化と還元の関係",
+      "rows": [
+        [
+          "酸化",
+          "電子を失う"
+        ],
+        [
+          "還元",
+          "電子を受け取る"
+        ],
+        [
+          "水素供与体",
+          "自分が酸化され、相手を還元"
+        ]
+      ],
+      "caption": "供与体は還元剤として作用",
+      "after_segment": "reason-main"
     }
   ]
 }

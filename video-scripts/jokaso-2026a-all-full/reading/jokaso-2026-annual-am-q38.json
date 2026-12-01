@@ -120,7 +120,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。雨水勾配は、配管勾配と同一とする。",
+      "say": "正解は5番。雨水を流す勾配と配管の勾配を同じにすることです。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "雨水を流す表面勾配と配管の排水勾配は目的が異なり、同一とはしない。",
+      "say": "5番は、上部スラブの雨水を流す傾きと、配管の傾きを同じにするとしています。上部スラブは雨水を槽から遠ざけます。配管は管の中の水を送ります。流す場所と目的に合わせて、それぞれの勾配を決めます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -138,7 +138,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。雨水の流入を防ぐため周囲より高くする。",
+      "say": "1番。スラブを周りの地面より高くするという記述です。雨水が槽のほうへ入らないようにします。",
       "transform_codes": [
         "label"
       ],
@@ -148,7 +148,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。上部スラブは雨水浸入の防止にも役立つ。",
+      "say": "2番。スラブで槽内への雨水の侵入を防ぐという記述です。雨を周りへ流します。",
       "transform_codes": [
         "label"
       ],
@@ -158,7 +158,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。上部荷重は浮上防止にも寄与する。",
+      "say": "3番。スラブの重みで槽が浮くのを防ぐという記述です。地中で水に押し上げられる力に対抗します。",
       "transform_codes": [
         "label"
       ],
@@ -168,7 +168,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。開口部は応力が集中するため補強する。",
+      "say": "4番。マンホールなどの周りに鉄筋を足すという記述です。穴の周囲に力が集中しやすいためです。",
       "transform_codes": [
         "label"
       ],
@@ -178,7 +178,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "雨水を流す表面勾配と配管の排水勾配は目的が異なり、同一とはしない。",
+      "say": "槽の上の表面と、配管の中では、水を流す目的が違います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -189,7 +189,7 @@
       "verdict": "incorrect",
       "judgement_span": "周囲の地盤より高く施工する。",
       "error_span": "周囲の地盤より高く施工する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -197,7 +197,7 @@
       "verdict": "incorrect",
       "judgement_span": "槽内部への雨水の浸入を防止する。",
       "error_span": "槽内部への雨水の浸入を防止する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -205,7 +205,7 @@
       "verdict": "incorrect",
       "judgement_span": "浄化槽本体に下向きの力を加え、浮上を防止する。",
       "error_span": "浄化槽本体に下向きの力を加え、浮上を防止する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -213,7 +213,7 @@
       "verdict": "incorrect",
       "judgement_span": "マンホールなど、開口部周囲には補強筋を入れる。",
       "error_span": "マンホールなど、開口部周囲には補強筋を入れる。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
@@ -224,5 +224,6 @@
       "reason_mode": "detailed",
       "covered_by": "reason-main"
     }
-  ]
+  ],
+  "visuals": []
 }

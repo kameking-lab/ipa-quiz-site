@@ -120,7 +120,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。54です。",
+      "say": "正解は2番。1日54キログラムです。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ビーオーディーの減少濃度は200から20を引いて180ミリグラム毎リットル。日流入量1万リットルを掛けた除去量は1.8キログラム毎日です。60パーセントが汚泥に転換するので乾燥汚泥は1.08キログラム。含水率98パーセントでは固形分率は0.02なので、1.08を0.02で割った54キログラム毎日です。",
+      "say": "2番は1日54キログラムです。入る水は1日10立方メートル、つまり1万リットル。ビーオーディーは200から20を引いて180ミリグラム毎リットル減っています。1万リットル分で1日1.8キログラムです。その60パーセントが乾いた汚泥になり、1.08キログラムです。水分98パーセントなら固形分は2パーセントなので、0.02で割ると54キログラムです。1番。540キログラムは、乾いた汚泥を固形分2パーセントで割った値の10倍です。3番。5.4キログラムでは、含水率98パーセントに対応する値より1桁小さくなります。4番。0.54キログラムでは、固形分だけの1.08キログラムよりも軽くなってしまいます。5番。0.054キログラムは水分を含めた1日当たりの量として小さ過ぎます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -138,7 +138,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "含水率から固形分率を求めると、乾燥汚泥量を水分込みの汚泥量に換算できます。",
+      "say": "除去した汚れから乾いた汚泥を求め、固形分の割合で割って湿った汚泥の重さに直します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -149,7 +149,7 @@
       "verdict": "incorrect",
       "judgement_span": "540",
       "error_span": "540",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -165,7 +165,7 @@
       "verdict": "incorrect",
       "judgement_span": "5.4",
       "error_span": "5.4",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -173,7 +173,7 @@
       "verdict": "incorrect",
       "judgement_span": "0.54",
       "error_span": "0.54",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -181,8 +181,48 @@
       "verdict": "incorrect",
       "judgement_span": "0.054",
       "error_span": "0.054",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "1日に発生する湿った汚泥の質量",
+      "rows": [
+        [
+          "流量と濃度差",
+          "10,000 L/日、200 − 20 = 180 mg/L"
+        ],
+        [
+          "除去BOD",
+          "10,000 L/日 × 180 mg/L = 1.8 kg/日"
+        ],
+        [
+          "乾燥汚泥",
+          "1.8 kg/日 × 60％ = 1.08 kg/日"
+        ],
+        [
+          "湿った汚泥",
+          "1.08 kg/日 ÷ 0.02 = 54 kg/日"
+        ]
+      ],
+      "caption": "含水率98％なら固形分は2％",
+      "progressive": true,
+      "pinned_numbers": [
+        "10 m³/日",
+        "10,000 L/日",
+        "200 mg/L",
+        "20 mg/L",
+        "180 mg/L",
+        "1.8 kg/日",
+        "60％",
+        "1.08 kg/日",
+        "98％",
+        "2％",
+        "54 kg/日"
+      ],
+      "after_segment": "reason-main"
     }
   ]
 }

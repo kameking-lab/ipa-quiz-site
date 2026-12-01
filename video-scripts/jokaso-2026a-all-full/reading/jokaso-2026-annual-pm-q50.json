@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。流出口付近で中間水が混ざらないように表層水を採取して、透視度を測定する。",
+      "say": "正解は2番。流出口近くで中間水を混ぜず表層水を採ることです。",
       "transform_codes": [
         "format",
         "label"
@@ -134,7 +134,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "代表試料として中間水を採る。表層水だけでは中間水の性状を示さない。",
+      "say": "2番は、流出口で中ほどの水が混ざらないよう、表面の水だけを採るという記述です。透視度は水の向こうがどこまで見えるかの指標です。流出水の状態を代表する中間水を採って測ります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -142,7 +142,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。過去の透視度と比較して流出状況を確認する。",
+      "say": "1番。以前の透視度と比べるという記述です。透視度の変化は、汚泥が出た程度を判断する手掛かりです。",
       "transform_codes": [
         "label"
       ],
@@ -152,7 +152,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。専用器具でスカム厚を測定する。",
+      "say": "3番。器具でスカムのたまり方を測るという記述です。水面付近にある層の厚さを調べます。",
       "transform_codes": [
         "label"
       ],
@@ -162,7 +162,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。界面計や透明パイプで汚泥層を確認する。",
+      "say": "4番。界面計や透明な管で底の汚泥を調べるという記述です。水と汚泥の境目を見ます。",
       "transform_codes": [
         "label"
       ],
@@ -172,7 +172,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。位置による偏りがあるため複数箇所で測定する。",
+      "say": "5番。流入部、中央、流出部の少なくとも3か所で測るという記述です。たまり方が場所によって違うためです。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "表層水だけでは中間水の性状を示さない。",
+      "say": "水面の浮いている汚れと、槽から出ていく水の性質は別に調べます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "流出水の透視度を過去の点検時と比較し、沈殿分離室からの汚泥流出の  程度を判断する。",
       "error_span": "流出水の透視度を過去の点検時と比較し、沈殿分離室からの汚泥流出の  程度を判断する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -209,7 +209,7 @@
       "verdict": "incorrect",
       "judgement_span": "スカムの蓄積状況は、スカム測定器具を用いて測定する。",
       "error_span": "スカムの蓄積状況は、スカム測定器具を用いて測定する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -217,7 +217,7 @@
       "verdict": "incorrect",
       "judgement_span": "汚泥の堆積状況は、汚泥界面計や透明パイプを用いて測定する。",
       "error_span": "汚泥の堆積状況は、汚泥界面計や透明パイプを用いて測定する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
@@ -225,8 +225,34 @@
       "verdict": "incorrect",
       "judgement_span": "スカム、堆積汚泥の厚さは、少なくとも流入部、中央部、流出部の3 か  所で測定する。",
       "error_span": "スカム、堆積汚泥の厚さは、少なくとも流入部、中央部、流出部の3 か  所で測定する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "沈殿分離室の点検",
+      "rows": [
+        [
+          "流出水の透視度",
+          "中間水を採って測る"
+        ],
+        [
+          "水面のスカム",
+          "専用器具で厚さを測る"
+        ],
+        [
+          "底の汚泥",
+          "界面計や透明パイプで確認"
+        ],
+        [
+          "厚さの測定箇所",
+          "流入・中央・流出の少なくとも3か所"
+        ]
+      ],
+      "caption": "何を調べるかで採水や器具を選ぶ",
+      "after_segment": "reason-main"
     }
   ]
 }

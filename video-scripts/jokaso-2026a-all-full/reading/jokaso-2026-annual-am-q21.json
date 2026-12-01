@@ -140,7 +140,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。ア。吐出口の高さから水面まで。",
+      "say": "正解は1番。アの矢印です。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "原図のアは吸込側水面と吐出位置の高低差で、揚程に相当する。",
+      "say": "1番のアは、吸い込む側の水面から、水が出る口までの高さです。揚程は、水を基準の水面からどれだけ持ち上げるかを示します。水中の空気を入れる位置や管の底までの距離は含めません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -158,7 +158,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。イは吸込側水面から給気位置までの深さ、空気の吹込み深さ、を示す。揚程は水面から吐出位置までの高さなので異なる。",
+      "say": "2番。イは、吸い込む側の水面から空気を吹き込む場所までの深さです。",
       "transform_codes": [
         "format",
         "label"
@@ -169,7 +169,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ウは吸込側水面から揚水管の吸込口までの深さを示す。水面より下の距離であり、水面から吐出位置までの揚程ではありません。",
+      "say": "3番。ウは、水面から揚水管の吸込口までの、水面より下の深さです。",
       "transform_codes": [
         "label"
       ],
@@ -179,7 +179,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。エは給気位置から吐出位置までの高さを示す。水面下の給気位置までの深さも含むため、揚程アより大きい。",
+      "say": "4番。エは、空気を吹き込む場所から水が出る口までです。水面下の部分も含みます。",
       "transform_codes": [
         "label"
       ],
@@ -189,7 +189,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。オは揚水管の吸込口から吐出位置までの高さを示す。水面下の吸込口までの深さも含み、吸込側水面を基準とする揚程とは異なる。",
+      "say": "5番。オは、揚水管の吸込口から水が出る口までです。水面を基準にした距離ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -199,7 +199,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "原図のアは吸込側水面と吐出位置の高低差で、揚程に相当する。",
+      "say": "揚程の下側の基準は、吸い込む側の水面です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -218,7 +218,7 @@
       "verdict": "incorrect",
       "judgement_span": "イ",
       "error_span": "イ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -226,7 +226,7 @@
       "verdict": "incorrect",
       "judgement_span": "ウ",
       "error_span": "ウ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -260,5 +260,30 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "エアリフトポンプの各距離",
+      "rows": [
+        [
+          "ア：揚程",
+          "吸込側水面から吐出位置"
+        ],
+        [
+          "イとウ",
+          "水面から水中の給気位置・吸込口"
+        ],
+        [
+          "エとオ",
+          "給気位置・吸込口から吐出位置"
+        ]
+      ],
+      "caption": "どの位置を距離の基準にするか",
+      "after_segment": "reason-main"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/jokaso/2026-q21.png"
   ]
 }

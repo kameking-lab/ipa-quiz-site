@@ -122,7 +122,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。現象は破砕状況が悪い。原因は閉塞。対処は芯出し。",
+      "say": "正解は3番。破砕状況の悪化と閉塞に対し芯出しを行う組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "閉塞には詰まりの除去が必要で、芯出しは対応しない。",
+      "say": "3番は、破砕がうまくいかない原因が詰まりなのに、軸の中心を合わせる芯出しをするという記述です。閉塞ならまず、機械を安全に止めて、詰まっている原因を取り除きます。芯出しは軸のずれへの対処です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -140,7 +140,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。軸の異常に応じた交換で振動を改善する。",
+      "say": "1番。軸芯のずれによる振動に対して軸を交換する組合せです。軸に変形などがあると、軸の修理や交換を検討します。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。緩んだ締結部は締め付ける。",
+      "say": "2番。締結部の緩みによる振動には、ボルトやナットの締付けで対処します。",
       "transform_codes": [
         "label"
       ],
@@ -160,7 +160,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。接触の原因となる軸の不具合を修理する。",
+      "say": "4番。ドラムが接触して過負荷になる場合です。軸に原因があれば、修理して接触を防ぎます。",
       "transform_codes": [
         "label"
       ],
@@ -170,7 +170,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。噛み込んだ異物を除去する。",
+      "say": "5番。異物がかみ込んで過負荷になる場合は、機械を止めて異物を取り除きます。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "閉塞には詰まりの除去が必要で、芯出しは対応しない。",
+      "say": "異常の名前だけでなく、機械のどこが原因かを見て対処を選びます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -191,7 +191,7 @@
       "verdict": "incorrect",
       "judgement_span": "振動が大きい／軸芯が出ていない／軸の交換",
       "error_span": "振動が大きい／軸芯が出ていない／軸の交換",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -215,7 +215,7 @@
       "verdict": "incorrect",
       "judgement_span": "過負荷／ドラムの接触／軸の修理",
       "error_span": "過負荷／ドラムの接触／軸の修理",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
@@ -225,6 +225,32 @@
       "error_span": "過負荷／異物の噛み込み／異物の除去",
       "reason_mode": "brief",
       "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "破砕装置の異常と対処",
+      "rows": [
+        [
+          "通り道が詰まる",
+          "詰まりの原因を除く"
+        ],
+        [
+          "軸の位置がずれる",
+          "軸や芯出しを点検"
+        ],
+        [
+          "締結部が緩む",
+          "締付けを確認"
+        ],
+        [
+          "異物をかみ込む",
+          "停止後に異物を除去"
+        ]
+      ],
+      "caption": "原因に対応する作業を選ぶ",
+      "after_segment": "reason-main"
     }
   ]
 }

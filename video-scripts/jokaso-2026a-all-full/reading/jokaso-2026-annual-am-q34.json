@@ -120,7 +120,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。0.25です。",
+      "say": "正解は4番。0.25キログラム毎立方メートル毎日です。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "2.8立方メートル毎分は168立方メートル毎時です。ばっ気強度1.4で割ると槽容積は120立方メートル。1日のビーオーディー負荷30キログラムを120で割ると、0.25キログラム毎立方メートル毎日です。",
+      "say": "4番は0.25です。汚れの負荷は1日30キログラム、送風は毎分2.8立方メートルです。毎時に直すため60を掛けて168立方メートル毎時。これを、槽1立方メートル当たりの送風量1.4で割ると、槽の容積が120立方メートルです。負荷の30を120で割って0.25です。1番。0.10は、30キログラムを120立方メートルで割った値と合いません。2番。0.15は、負荷を求めた槽容積で割った値より小さくなります。3番。0.20では、容積と掛け合わせたとき1日30キログラムに達しません。5番。0.30では、同じ容積で1日30キログラムを超えます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -138,7 +138,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "30割る120イコール0.25。",
+      "say": "まず送風量から槽の容積を出し、毎日の負荷をその容積で割ります。",
       "transform_codes": [
         "format",
         "formula"
@@ -151,24 +151,24 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "0.10",
-      "error_span": "0.10",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "0.15",
-      "error_span": "0.15",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "0.20",
-      "error_span": "0.20",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -183,8 +183,8 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "0.30",
-      "error_span": "0.30",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     }
   ],
@@ -198,6 +198,41 @@
       "literal": "=",
       "meaning": "等号",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "ばっ気槽のBOD容積負荷",
+      "rows": [
+        [
+          "送風量を換算",
+          "2.8 m³/min × 60 = 168 m³/h"
+        ],
+        [
+          "ばっ気強度",
+          "1.4 m³/(m³·h)"
+        ],
+        [
+          "槽容積",
+          "168 ÷ 1.4 = 120 m³"
+        ],
+        [
+          "容積負荷",
+          "30 kg/日 ÷ 120 m³ = 0.25 kg/(m³·日)"
+        ]
+      ],
+      "caption": "毎分と毎時の単位をそろえる",
+      "progressive": true,
+      "pinned_numbers": [
+        "2.8 m³/min",
+        "168 m³/h",
+        "1.4 m³/(m³·h)",
+        "120 m³",
+        "30 kg/日",
+        "0.25 kg/(m³·日)"
+      ],
+      "after_segment": "reason-main"
     }
   ]
 }

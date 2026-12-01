@@ -124,7 +124,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。一次処理装置に設けられた流量調整装置の移送水量が、循環水量を下まわるよう調整した。",
+      "say": "正解は5番。一次処理の移送量を循環水量より少なくすることです。",
       "transform_codes": [
         "format",
         "label"
@@ -135,7 +135,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "循環水量より小さくすると正味の流入汚水を移送できなくなる。循環を含めた水量を確保する。",
+      "say": "5番は、一次処理から送る水を、槽に戻ってくる水の量より少なくするという調節です。送り出す水には、新たに入ってきた水だけでなく、戻ってきた水も含まれます。戻る分より少なく送ると、入ってきた水を十分に先へ送れません。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。バルブ操作で配管内の付着物を除去できます。",
+      "say": "1番。移送バルブを開閉して洗うという記述です。装置内の付着物を流すためです。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。オリフィス清掃で流量が変わり得るため再測定する。",
+      "say": "2番。オリフィスの掃除後に水量を再測定する記述です。管の絞りを掃除すると流れる量が変わることがあります。",
       "transform_codes": [
         "label"
       ],
@@ -163,7 +163,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。水量負荷が低い日中に逆洗する設定は合理的。",
+      "say": "3番。夜間より水量の少ない日中に逆洗を設定するという記述です。負荷の低い時間を選びます。",
       "transform_codes": [
         "label"
       ],
@@ -173,7 +173,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。貯留余力に応じて移送時間を調整する場合があります。",
+      "say": "4番。清掃が近いときに逆洗排水を移す時間を短くするという記述です。汚泥などをためる余裕に合わせて調節するものです。",
       "transform_codes": [
         "label"
       ],
@@ -183,7 +183,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "循環を含めた水量を確保する。",
+      "say": "移送量には、流入する分と循環して戻る分を見込みます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "処理水移送装置の移送用バルブの全閉、全開を繰り返し、移送装置を洗  浄した。",
       "error_span": "処理水移送装置の移送用バルブの全閉、全開を繰り返し、移送装置を洗  浄した。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -210,7 +210,7 @@
       "verdict": "incorrect",
       "judgement_span": "昼間より夜間の水量負荷が高いため、自動逆洗の開始時間を日中に設定  した。",
       "error_span": "昼間より夜間の水量負荷が高いため、自動逆洗の開始時間を日中に設定  した。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -229,5 +229,6 @@
       "reason_mode": "detailed",
       "covered_by": "reason-main"
     }
-  ]
+  ],
+  "visuals": []
 }

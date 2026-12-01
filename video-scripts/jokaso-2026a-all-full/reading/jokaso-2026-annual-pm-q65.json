@@ -120,7 +120,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。個人保護具の使用による有害物質の侵入抑制です。",
+      "say": "正解は2番。個人保護具で有害物質が体に入るのを抑えることです。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "保護具の使用や作業方法の改善は作業管理に該当します。",
+      "say": "2番は、働く人が個人保護具を使って有害物質が入るのを防ぐという対策です。働く場所の空気の成分を変えるのではなく、一人ひとりの作業時の方法を変えるので、作業管理です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -138,7 +138,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。発生源の抑制は作業環境管理。",
+      "say": "1番。別の物質に置き換えて発生を抑えるのは、発生源を変える作業環境管理です。",
       "transform_codes": [
         "label"
       ],
@@ -148,7 +148,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。局所排気による環境改善は作業環境管理。",
+      "say": "3番。局所排気で有害物質を取り除くのは、空気を変える作業環境管理です。",
       "transform_codes": [
         "label"
       ],
@@ -158,7 +158,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。健康診断は健康管理。",
+      "say": "4番。定期健康診断は、働く人の体の状態を調べる健康管理です。",
       "transform_codes": [
         "label"
       ],
@@ -168,7 +168,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。環境濃度の管理は作業環境管理。",
+      "say": "5番。有害物質の濃度を確認して管理区分を決めるのは、作業環境の評価です。",
       "transform_codes": [
         "label"
       ],
@@ -178,7 +178,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "保護具の使用や作業方法の改善は作業管理に該当します。",
+      "say": "作業環境管理は場所、作業管理は作業の仕方、健康管理は人の健康状態に対する対策です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -223,6 +223,28 @@
       "error_span": "管理区分の設定による有害物質濃度の管理",
       "reason_mode": "brief",
       "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "労働衛生の3管理",
+      "rows": [
+        [
+          "作業環境管理",
+          "発生を抑える、局所排気、濃度の管理"
+        ],
+        [
+          "作業管理",
+          "保護具、作業方法など"
+        ],
+        [
+          "健康管理",
+          "定期健康診断など"
+        ]
+      ],
+      "caption": "対策の対象で見分ける",
+      "after_segment": "reason-main"
     }
   ]
 }

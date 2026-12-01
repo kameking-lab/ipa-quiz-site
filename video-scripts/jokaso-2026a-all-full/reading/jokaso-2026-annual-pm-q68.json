@@ -124,7 +124,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。接触感染、媒介物感染、媒介動物感染等の感染経路を垂直感染という。",
+      "say": "正解は3番。接触や媒介による感染を垂直感染とする記述です。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "接触、媒介物、媒介動物などの経路は水平感染。垂直感染は母子感染など。",
+      "say": "3番は、人との接触や、物や動物を介して広がる感染を垂直感染としています。これらは、母親から子に移るような感染とは異なり、水平感染に分類します。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。感染源、経路、宿主の3条件が感染成立に関わる。",
+      "say": "1番。感染源、感染経路、感染を受ける人などの宿主を挙げています。この3つが感染の成立に関わります。",
       "transform_codes": [
         "format",
         "label"
@@ -155,7 +155,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。抵抗力低下により日和見感染が生じる。",
+      "say": "2番。人の抵抗力が低いと普段は問題になりにくい微生物で感染が起きるという記述です。日和見感染と呼びます。",
       "transform_codes": [
         "label"
       ],
@@ -165,7 +165,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。三密の回避は感染経路を断つ対策となります。",
+      "say": "4番。密集、密接、密閉を避けるのは、感染が広がる経路を断つ対策です。",
       "transform_codes": [
         "label"
       ],
@@ -175,7 +175,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。洗浄により手指の病原体を物理的に除く。",
+      "say": "5番。石けんと水で手を洗うと、手指に付いた病原体や汚れを流し落とせます。",
       "transform_codes": [
         "label"
       ],
@@ -185,7 +185,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "垂直感染は母子感染など。",
+      "say": "感染の経路が分かれば、どこで対策を取るかが分かります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -196,7 +196,7 @@
       "verdict": "incorrect",
       "judgement_span": "感染成立の3 要因は、感染源、感染経路、宿主であり、このうちどれか  が欠ければ感染は成立しない。",
       "error_span": "感染成立の3 要因は、感染源、感染経路、宿主であり、このうちどれか  が欠ければ感染は成立しない。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -204,7 +204,7 @@
       "verdict": "incorrect",
       "judgement_span": "通常時は無害で病原性のない細菌・ウイルスなどでも、宿主である人間  の抵抗力低下等で病原性を示すことがある。",
       "error_span": "通常時は無害で病原性のない細菌・ウイルスなどでも、宿主である人間  の抵抗力低下等で病原性を示すことがある。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -230,6 +230,28 @@
       "error_span": "衛生的な手洗いは、石けんなどを用いて手指に付着した病原体を水で洗  い流す行為である。",
       "reason_mode": "brief",
       "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "垂直感染と水平感染",
+      "rows": [
+        [
+          "垂直感染",
+          "母親から子への感染など"
+        ],
+        [
+          "水平感染",
+          "接触や物・動物を介する感染など"
+        ],
+        [
+          "感染予防",
+          "状況に応じて感染経路を断つ"
+        ]
+      ],
+      "caption": "誰から誰に、何を介して移るかを見る",
+      "after_segment": "reason-main"
     }
   ]
 }

@@ -119,7 +119,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。電線管をコンクリートスラブに埋設する場合、配筋前に配管を設置する。",
+      "say": "正解は3番。スラブの配筋より前に電線管を設置することです。",
       "transform_codes": [
         "label"
       ],
@@ -129,7 +129,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "スラブ内配管は鉄筋との納まりを確認して配筋後に配置する。",
+      "say": "3番は、床などのコンクリート板に電線管を埋めるとき、鉄筋を組む前に管を置くという記述です。配筋後に鉄筋の位置を確かめ、電線管が干渉しないように配置してからコンクリートを打ちます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -137,7 +137,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。電気工事は所定の資格者が行う。",
+      "say": "1番。電気工事士の資格を持つ人が電気工事を行うという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -147,7 +147,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。適合する規格品を使用する。",
+      "say": "2番。電線や電線管にジス規格品を使うという記述です。必要な性能を満たす製品を用います。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。電気設備に関する基準、規程に従う。",
+      "say": "4番。技術基準や内線規程に従うという記述です。設備の安全性を確保するためです。",
       "transform_codes": [
         "format",
         "label"
@@ -168,7 +168,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。施工後には絶縁などの点検、測定を行う。",
+      "say": "5番。工事後に点検や測定をするという記述です。絶縁などが所定の状態かを確認します。",
       "transform_codes": [
         "format",
         "label"
@@ -179,7 +179,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "スラブ内配管は鉄筋との納まりを確認して配筋後に配置する。",
+      "say": "鉄筋の位置と電線管の納まりを確認した上で、スラブを施工します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -198,7 +198,7 @@
       "verdict": "incorrect",
       "judgement_span": "電線及び電線管は、JIS 規格品を用いる。",
       "error_span": "電線及び電線管は、JIS 規格品を用いる。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -214,7 +214,7 @@
       "verdict": "incorrect",
       "judgement_span": "電気設備技術基準、内線規程等に基づいて工事を行う。",
       "error_span": "電気設備技術基準、内線規程等に基づいて工事を行う。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
@@ -222,7 +222,7 @@
       "verdict": "incorrect",
       "judgement_span": "工事終了後、各種の点検及び測定試験を行う。",
       "error_span": "工事終了後、各種の点検及び測定試験を行う。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -232,5 +232,6 @@
       "meaning": "略号",
       "reading": "ジス"
     }
-  ]
+  ],
+  "visuals": []
 }

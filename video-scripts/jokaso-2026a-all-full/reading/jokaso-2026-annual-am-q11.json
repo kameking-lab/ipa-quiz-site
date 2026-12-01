@@ -121,7 +121,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。技術管理者は、浄化槽の保守点検及び清掃に関する技術上の業務を担当するために置かれる。",
+      "say": "正解は4番。保守点検と清掃の技術上の業務を担当することです。",
       "transform_codes": [
         "format",
         "label"
@@ -132,7 +132,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "保守点検及び清掃の技術上の業務を担う。",
+      "say": "4番は、技術管理者が、浄化槽の保守点検と清掃について技術上の仕事を担当するという記述です。大規模な槽の点検や清掃が適切に行われるよう、浄化槽管理者が技術管理者を置きます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -140,7 +140,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。出題時点の法では浄化槽管理者が技術管理者を置く。",
+      "say": "1番。浄化槽管理士が任命するという記述です。設置する主体は浄化槽管理者です。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。技術上の基準に従う必要があります。",
+      "say": "2番。保守点検の技術上の基準に従わなくてよいとしています。担当する業務には技術上の基準が適用されます。",
       "transform_codes": [
         "label"
       ],
@@ -160,7 +160,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。設置対象は原則として処理対象人員501人以上。",
+      "say": "3番。処理対象人員101人以上としています。原則の対象は501人以上です。",
       "transform_codes": [
         "label"
       ],
@@ -170,7 +170,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。技術管理者の設置によって法定検査は免除されない。",
+      "say": "5番。技術管理者がいれば水質検査を受けなくてよいとしています。指定検査機関の検査は免除されません。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "保守点検及び清掃の技術上の業務を担う。",
+      "say": "浄化槽管理者が技術管理者を置きます。指定検査機関の検査は別に受けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -199,7 +199,7 @@
       "verdict": "incorrect",
       "judgement_span": "技術管理者は、必ずしも保守点検の技術上の基準に従う必要はない。",
       "error_span": "技術管理者は、必ずしも保守点検の技術上の基準に従う必要はない。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -207,7 +207,7 @@
       "verdict": "incorrect",
       "judgement_span": "技術管理者は、処理対象人員101 人以上の浄化槽に置かれる。",
       "error_span": "技術管理者は、処理対象人員101 人以上の浄化槽に置かれる。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -225,6 +225,32 @@
       "error_span": "技術管理者が置かれていれば、指定検査機関の行う水質に関する検査を  受けなくてもよい。",
       "reason_mode": "detailed",
       "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "技術管理者を置く目的",
+      "rows": [
+        [
+          "置く人",
+          "浄化槽管理者"
+        ],
+        [
+          "担当",
+          "保守点検・清掃の技術上の業務"
+        ],
+        [
+          "対象",
+          "原則501人以上"
+        ],
+        [
+          "指定検査機関の検査",
+          "技術管理者を置いても必要"
+        ]
+      ],
+      "caption": "管理者と管理士は別の立場",
+      "after_segment": "reason-main"
     }
   ]
 }

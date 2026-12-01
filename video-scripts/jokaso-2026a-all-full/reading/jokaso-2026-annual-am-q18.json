@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。槽内に死水域があれば、実際の滞留時間は長くなる。",
+      "say": "正解は3番。死水域があると実際の滞留時間が長くなるという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "死水域があれば流れに有効な容量が減り、実際の滞留時間は短くなる。",
+      "say": "3番は、水がほとんど入れ替わらない場所があると、実際の滞留時間が長くなるとしています。流れる水が使う容積は、そうした部分を除いた分だけ小さくなります。同じ流量なら、流れる水が槽を通過する時間は短くなります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -141,7 +141,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。押し出し流れの定義に合致する。",
+      "say": "1番。押し出し流れは、前後の水が混ざらず、断面がそろって進む理想的な流れです。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。完全混合の定義に合致する。",
+      "say": "2番。完全混合は、流れ込んだものが槽全体にすぐ行き渡り、濃度が均一になる状態です。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。理想的な押し出し流れでは滞留時間後に到達する。",
+      "say": "4番。押し出し流れで目印を入れると、滞留時間が過ぎたときに出口にまとまって現れます。",
       "transform_codes": [
         "label"
       ],
@@ -171,7 +171,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。理想的な完全混合では投入直後が最大となり、その後減衰する。",
+      "say": "5番。完全混合で目印を一度に入れると、出口の濃度はすぐ最大になり、その後下がります。",
       "transform_codes": [
         "label"
       ],
@@ -181,7 +181,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "死水域があれば流れに有効な容量が減り、実際の滞留時間は短くなる。",
+      "say": "槽全体の容積と、実際に水の流れが使う容積を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -224,8 +224,30 @@
       "verdict": "incorrect",
       "judgement_span": "完全混合では、槽入口にトレーサーを瞬間投入した場合、槽出口のト  レーサー濃度は投入時点で最大となる。",
       "error_span": "完全混合では、槽入口にトレーサーを瞬間投入した場合、槽出口のト  レーサー濃度は投入時点で最大となる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "槽の中で水が混ざるとき",
+      "rows": [
+        [
+          "押し出し流れ",
+          "目印は滞留時間後に出口へ"
+        ],
+        [
+          "完全混合",
+          "目印の濃度は投入時が最大"
+        ],
+        [
+          "死水域",
+          "流れが使う容積が小さくなる"
+        ]
+      ],
+      "caption": "流れ方で物質が出口に現れる時刻が変わる",
+      "after_segment": "reason-main"
     }
   ]
 }

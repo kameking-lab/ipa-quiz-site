@@ -160,7 +160,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。浄化槽エー、ビーともに、全期間を通して適正なディーオー、濃度が維持されている。",
+      "say": "正解は5番。両方の槽が全期間にわたって適切な溶存酸素を維持したという記述です。",
       "transform_codes": [
         "format",
         "label"
@@ -171,7 +171,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "ビーではディーオーが低い期間があり、常に適正濃度を維持しているとはいえない。",
+      "say": "5番は、エーとビーの両槽が、全期間で適切な溶存酸素を保ったという記述です。水に溶けた酸素のビーの日平均は、200日目の少し手前でほぼゼロミリグラム毎リットルです。全期間で適切と言うには、平均の傾向だけでなく、低い値が出ている期間も確認します。",
       "transform_codes": [
         "format",
         "label"
@@ -182,7 +182,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。同じばっ気条件でディーオーが低いビーは酸素消費が多く、ビーオーディー負荷が高いと考えられる。",
+      "say": "1番。ビーのビーオーディー負荷がエーより高いという記述です。同様に空気を送る条件なら、低い酸素濃度は酸素消費が大きい手掛かりです。",
       "transform_codes": [
         "format",
         "label"
@@ -193,7 +193,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。図では高水温の時期にディーオーが低下する。",
+      "say": "2番。水温が高い時期は、両槽とも溶存酸素が低くなる傾向が見られます。",
       "transform_codes": [
         "format",
         "label"
@@ -204,7 +204,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。図の水温はおおむね生物処理可能な範囲。",
+      "say": "3番。水温が生物処理を妨げない範囲で推移したという記述です。示された水温はおおむねその範囲に入ります。",
       "transform_codes": [
         "label"
       ],
@@ -214,7 +214,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。日間最高、最低値に差があり日変動があります。",
+      "say": "4番。1日の中でも変わるという記述です。どちらの槽も、各日の最高と最低に差があります。",
       "transform_codes": [
         "format",
         "label"
@@ -225,7 +225,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ビーではディーオーが低い期間があり、常に適正濃度を維持しているとはいえない。",
+      "say": "2つの槽の溶存酸素は、値の低い期間や1日の振れ幅も比べます。",
       "transform_codes": [
         "format",
         "label"
@@ -255,7 +255,7 @@
       "verdict": "incorrect",
       "judgement_span": "浄化槽A、Bともに、水温はおおむね生物処理に支障のない範囲で推移  している。",
       "error_span": "浄化槽A、Bともに、水温はおおむね生物処理に支障のない範囲で推移  している。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -263,7 +263,7 @@
       "verdict": "incorrect",
       "judgement_span": "浄化槽A、Bともに、1 日の中でDO の変化がおおむね認められる。",
       "error_span": "浄化槽A、Bともに、1 日の中でDO の変化がおおむね認められる。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
@@ -304,5 +304,44 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "溶存酸素と水温の読み方",
+      "rows": [
+        [
+          "高い水温の時期",
+          "両槽でDOが低くなる傾向"
+        ],
+        [
+          "1日の変動",
+          "最高と最低を比べる"
+        ],
+        [
+          "槽Bの低い期間",
+          "200日目の手前で日平均DOがほぼ0 mg/L"
+        ]
+      ],
+      "caption": "平均の傾向と最低値を区別",
+      "after_segment": "reason-main"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/jokaso/2026-q62.png"
+  ],
+  "figure_regions": [
+    [
+      0,
+      0.03,
+      1,
+      0.42
+    ],
+    [
+      0,
+      0.42,
+      1,
+      0.99
+    ]
   ]
 }

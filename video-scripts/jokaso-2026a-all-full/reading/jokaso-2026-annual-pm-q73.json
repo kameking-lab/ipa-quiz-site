@@ -124,7 +124,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エムエルエスエスは、通常、エム、エル、ブイ、エス、エスよりも測定値が高い。",
+      "say": "正解は2番。エムエルエスエスの値がエムエルブイエスエスより高いという記述です。",
       "transform_codes": [
         "format",
         "label"
@@ -135,7 +135,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エム、エル、ブイ、エス、エスはエムエルエスエスの強熱減量部分なので、通常エムエルエスエスの方が大きい。",
+      "say": "2番は、通常エムエルエスエスの方が高いという記述です。エムエルエスエスは水に浮く固形物全体の濃度です。エムエルブイエスエスはそのうち、強く熱を加えると減る分なので、全体より小さくなります。",
       "transform_codes": [
         "format",
         "label"
@@ -146,7 +146,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。エスブイ30は直射日光や温度変化の影響を避けて測る。",
+      "say": "1番。エスブイ30を直射日光の下で測るとしています。日光や温度変化の影響を避けて測ります。",
       "transform_codes": [
         "format",
         "label"
@@ -157,7 +157,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。厚さの低下は汚泥流出の可能性も示す。",
+      "say": "3番。堆積した汚泥が薄いから流出の可能性が低いとしています。薄さは、槽から汚泥が出た結果である可能性もあります。",
       "transform_codes": [
         "label"
       ],
@@ -167,7 +167,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。高濃度エスエスでは蒸発残留物法など適切な方法を選ぶ。",
+      "say": "4番。高濃度エスエスをガラス繊維ろ紙だけで測るという記述です。濃度が高い場合は、蒸発残留物法など適切な方法を選びます。",
       "transform_codes": [
         "format",
         "label"
@@ -178,7 +178,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。エスブイアイは乾燥汚泥1グラムが占める沈殿汚泥容積をミリリットルで表す。",
+      "say": "5番。エスブイアイを沈んだ汚泥1ミリリットルの質量としています。逆に、乾燥汚泥1グラムが沈んだ状態で何ミリリットルを占めるかを表します。",
       "transform_codes": [
         "format",
         "label",
@@ -190,7 +190,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "エム、エル、ブイ、エス、エスはエムエルエスエスの強熱減量部分なので、通常エムエルエスエスの方が大きい。",
+      "say": "全体の濃度、熱で減る部分、沈んだ汚泥の体積は別の指標です。",
       "transform_codes": [
         "format",
         "label"
@@ -220,7 +220,7 @@
       "verdict": "incorrect",
       "judgement_span": "汚泥堆積厚の測定値が小さければ、汚泥が流出した可能性が低い。",
       "error_span": "汚泥堆積厚の測定値が小さければ、汚泥が流出した可能性が低い。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -285,6 +285,28 @@
       "literal": "g",
       "meaning": "単位",
       "reading": "グラム"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "汚泥の測定値",
+      "rows": [
+        [
+          "MLSS",
+          "混合液中の浮遊物質全体の濃度"
+        ],
+        [
+          "MLVSS",
+          "そのうち、強く加熱して減る部分の濃度"
+        ],
+        [
+          "SVI",
+          "乾燥汚泥1 g当たりの沈殿体積、mL/g"
+        ]
+      ],
+      "caption": "全体と一部、質量と体積を区別",
+      "after_segment": "reason-main"
     }
   ]
 }

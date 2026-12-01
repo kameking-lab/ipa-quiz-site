@@ -122,7 +122,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。ビーオーディー、負荷量が同じであれば、ばっ気量は少なくなる。",
+      "say": "正解は5番。同じBOD負荷ならばっ気量が少なくなるという記述です。",
       "transform_codes": [
         "format",
         "label"
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "内生呼吸などにも酸素が必要で、同じビーオーディー負荷でばっ気量が少ないとはいえない。",
+      "say": "5番は、入ってくる汚れの量が同じなら、長時間ばっ気の方が空気を送る量が少ないとしています。長時間ばっ気では、微生物が外からの栄養が少ない状態でも生きるために酸素を使います。汚れの量が同じだからといって、必要な空気が少なくなるとはいえません。",
       "transform_codes": [
         "format",
         "label"
@@ -144,7 +144,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。長時間の滞留を確保するため容量を大きくする。",
+      "say": "1番。同じ量の汚水で槽を大きくするという記述です。汚水が長く留まれるようにします。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。同じ容量では低負荷で運転する。",
+      "say": "2番。槽が同じ大きさならビーオーディー負荷が小さいという記述です。槽の容積に対して汚れの量を抑えます。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。高いエムエルエスエスを維持するため返送率は大きい。",
+      "say": "3番。沈殿した汚泥を戻す割合が大きいという記述です。槽の中に多くの微生物を保つためです。",
       "transform_codes": [
         "format",
         "label"
@@ -175,7 +175,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。内生呼吸により余剰汚泥の発生が少ない。",
+      "say": "4番。微生物が内生呼吸の段階にあり、余分な汚泥が少ないという記述です。微生物が自分の成分も利用するためです。",
       "transform_codes": [
         "label"
       ],
@@ -185,7 +185,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "内生呼吸などにも酸素が必要で、同じビーオーディー負荷でばっ気量が少ないとはいえない。",
+      "say": "長時間ばっ気では余分な汚泥が減りやすい一方、微生物が使う酸素も考えます。",
       "transform_codes": [
         "format",
         "label"
@@ -199,7 +199,7 @@
       "verdict": "incorrect",
       "judgement_span": "計画汚水量が同じであれば、ばっ気槽の有効容量を大きくする。",
       "error_span": "計画汚水量が同じであれば、ばっ気槽の有効容量を大きくする。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -207,7 +207,7 @@
       "verdict": "incorrect",
       "judgement_span": "ばっ気槽の有効容量が同じであれば、BOD 負荷量を小さくする。",
       "error_span": "ばっ気槽の有効容量が同じであれば、BOD 負荷量を小さくする。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -215,7 +215,7 @@
       "verdict": "incorrect",
       "judgement_span": "沈殿槽からばっ気槽への汚泥返送率が大きい。",
       "error_span": "沈殿槽からばっ気槽への汚泥返送率が大きい。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -223,7 +223,7 @@
       "verdict": "incorrect",
       "judgement_span": "微生物は内生呼吸期にあるため、汚泥の発生量が少ない。",
       "error_span": "微生物は内生呼吸期にあるため、汚泥の発生量が少ない。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
@@ -246,5 +246,6 @@
       "meaning": "略号",
       "reading": "エムエルエスエス"
     }
-  ]
+  ],
+  "visuals": []
 }

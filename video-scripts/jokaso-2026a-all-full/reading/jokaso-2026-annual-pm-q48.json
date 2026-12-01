@@ -125,7 +125,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。流入ビーオーディー、負荷の増大に対応するため、種汚泥を添加し、生物膜量を増やす。",
+      "say": "正解は4番。負荷の増大に対して種汚泥で生物膜を増やすことです。",
       "transform_codes": [
         "format",
         "label"
@@ -136,7 +136,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "過負荷時に生物膜を増やすと閉塞を助長する。負荷低減などを検討する。",
+      "say": "4番は、散水ろ床に入る汚れが増えたので種汚泥を入れ、生物膜を増やすという記述です。汚れを処理する膜が厚くなり過ぎると、水や空気が通りにくくなります。負荷が高いときは、まず前の処理や流入の状態を確認します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -144,7 +144,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。前段の固液分離不良はろ床の過負荷につながる。",
+      "say": "1番。前段の固液分離を確認するという記述です。分けきれなかった固形物がろ床に入ると負荷が増えます。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。過剰汚泥を除いて通気性を回復させる。",
+      "say": "2番。ろ床から過剰な汚泥を洗い流すという記述です。水や空気の通り道を確保します。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。散水樋の清掃により散水を均等にする。",
+      "say": "3番。散水樋の汚泥を洗うという記述です。水が偏らず広がるようにします。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。殺虫プレートや防虫網はろ床バエ対策となります。",
+      "say": "5番。防虫網などでろ床バエを防ぐという記述です。通気口からの出入りを抑える対策です。",
       "transform_codes": [
         "label"
       ],
@@ -184,7 +184,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "負荷低減などを検討する。",
+      "say": "過負荷のときは、ろ床の膜を増やすより、負荷や詰まりの原因を調べます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -195,7 +195,7 @@
       "verdict": "incorrect",
       "judgement_span": "散水ろ床への流入負荷が適切であるか確認するため、一次処理装置の固  液分離機能を点検する。",
       "error_span": "散水ろ床への流入負荷が適切であるか確認するため、一次処理装置の固  液分離機能を点検する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -203,7 +203,7 @@
       "verdict": "incorrect",
       "judgement_span": "通気を確保するため、ろ床に水を流して、過剰な蓄積汚泥を洗い流し、  はく離汚泥を移送する。",
       "error_span": "通気を確保するため、ろ床に水を流して、過剰な蓄積汚泥を洗い流し、  はく離汚泥を移送する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -211,7 +211,7 @@
       "verdict": "incorrect",
       "judgement_span": "均等散水を確保するため、散水樋 の付着汚泥を洗浄する。",
       "error_span": "均等散水を確保するため、散水樋 の付着汚泥を洗浄する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -227,7 +227,7 @@
       "verdict": "incorrect",
       "judgement_span": "ろ床バエを防除するため、殺虫プレートを吊り下げ、通気口に防虫網を  設置する。",
       "error_span": "ろ床バエを防除するため、殺虫プレートを吊り下げ、通気口に防虫網を  設置する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -237,5 +237,6 @@
       "meaning": "略号",
       "reading": "ビーオーディー"
     }
-  ]
+  ],
+  "visuals": []
 }

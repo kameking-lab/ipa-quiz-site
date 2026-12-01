@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。水酸化ナトリウムです。",
+      "say": "正解は5番。ゼロ校正に水酸化ナトリウムを使うという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "ゼロ校正には酸素を除く亜硫酸ナトリウム溶液等を用い、水酸化ナトリウムではありません。",
+      "say": "5番は、溶存酸素計のゼロを合わせるため、水酸化ナトリウム溶液を用いるとしています。ゼロ校正は、酸素がない条件で計器がゼロを示すようにする作業です。酸素を取り除く亜硫酸ナトリウム溶液などを使います。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -141,7 +141,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ディーオーは水に溶けた分子状酸素。",
+      "say": "1番。分子状の酸素が水に溶けているという説明です。水を作る酸素原子とは区別します。",
       "transform_codes": [
         "format",
         "label"
@@ -152,7 +152,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。塩分が増すと一般に酸素溶解度は低下する。",
+      "say": "2番。塩分が溶ける酸素の量に影響します。一般に塩分が多いほど溶ける酸素は減ります。",
       "transform_codes": [
         "label"
       ],
@@ -162,7 +162,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。隔膜電極法では酸素還元に伴う電流を用います。",
+      "say": "3番。隔膜電極法は、酸素の反応に伴う電流を測って濃度を求めます。",
       "transform_codes": [
         "label"
       ],
@@ -172,7 +172,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。光学式では酸素による発光の消光を利用する。",
+      "say": "4番。光学式は、酸素があるとセンサーの発光が変わる性質を使って濃度を求めます。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ゼロ校正には酸素を除く亜硫酸ナトリウム溶液等を用い、水酸化ナトリウムではありません。",
+      "say": "酸素を測る仕組みと、測定前にゼロを確かめる方法を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "分子状",
       "error_span": "分子状",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "塩分",
       "error_span": "塩分",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -259,6 +259,28 @@
       "literal": "DO",
       "meaning": "略号",
       "reading": "ディーオー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "溶存酸素を測る方法",
+      "rows": [
+        [
+          "隔膜電極法",
+          "電流を測定"
+        ],
+        [
+          "光学式センサー",
+          "酸素による発光の変化を測定"
+        ],
+        [
+          "ゼロ校正",
+          "酸素のない条件で確認"
+        ]
+      ],
+      "caption": "亜硫酸ナトリウムなどで酸素を取り除く",
+      "after_segment": "reason-main"
     }
   ]
 }

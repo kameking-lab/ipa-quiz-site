@@ -136,7 +136,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。4です。",
+      "say": "正解は1番。浴槽約4杯です。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "汁は0.2リットルです。25000を5で割ると5000倍の希釈なので、希釈後の液量は1000リットルです。水量はほぼ1000リットルで、250リットルの浴槽4杯分に相当します。",
+      "say": "1番は浴槽4杯です。汁200ミリリットルは0.2リットル。水の酸素を消費する汚れの目安であるビーオーディーを、2万5000から5ミリグラム毎リットルに下げます。割ると薄めた後の体積は元の5000倍で、1000リットルです。元の汁を引いた約1000リットルを、1杯250リットルで割って約4杯です。2番。8杯は約2000リットルです。必要な水は約1000リットルです。3番。12杯は約3000リットルで、必要量を上回ります。4番。16杯は約4000リットルです。汁の量をリットルに直してから倍率を掛けます。5番。20杯は約5000リットルです。希釈の5000は倍率で、水の量ではありません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "5ミリグラム毎リットルにする全量は1000リットルで、希釈水999.8リットルは約4杯。",
+      "say": "濃度の比で薄めた後の量を出し、浴槽1杯分で割ります。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -175,32 +175,32 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "8",
-      "error_span": "8",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "12",
-      "error_span": "12",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "16",
-      "error_span": "16",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "20",
-      "error_span": "20",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     }
   ],
@@ -229,6 +229,43 @@
       "literal": "L",
       "meaning": "単位",
       "reading": "リットル"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "ラーメンの汁の希釈",
+      "rows": [
+        [
+          "条件",
+          "200 mL = 0.2 L、浴槽は250 L/杯"
+        ],
+        [
+          "濃度の比",
+          "25,000 mg/L ÷ 5 mg/L = 5,000倍"
+        ],
+        [
+          "希釈水の量",
+          "0.2 L × 5,000 − 0.2 L ≈ 1,000 L"
+        ],
+        [
+          "浴槽の杯数",
+          "約1,000 L ÷ 250 L/杯 ≈ 4杯"
+        ]
+      ],
+      "caption": "希釈水のBODは0 mg/L",
+      "progressive": true,
+      "pinned_numbers": [
+        "200 mL",
+        "0.2 L",
+        "25,000 mg/L",
+        "5 mg/L",
+        "5,000倍",
+        "1,000 L",
+        "250 L/杯",
+        "4杯"
+      ],
+      "after_segment": "reason-main"
     }
   ]
 }

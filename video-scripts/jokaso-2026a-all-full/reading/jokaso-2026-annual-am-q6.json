@@ -148,7 +148,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "微細粒子が沈降しにくい主な説明は水分子の熱運動によるブラウン運動です。",
+      "say": "4番は、微細な粒子が沈みにくいのを水の分子間力で説明しています。細かい粒子は、水の分子がいろいろな方向から当たることで、不規則に動きます。このブラウン運動が目立つため、重力だけから考えたようには沈みません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -156,7 +156,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ストークス式の沈降速度は粒径の2乗に依存する。",
+      "say": "1番。沈む速さの式に粒径を使う記述です。粒径は粒の直径です。",
       "transform_codes": [
         "label"
       ],
@@ -166,7 +166,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。他条件が同じなら粒径の2乗に比例する。",
+      "say": "2番。粒径の二乗に比例するという記述です。ストークスの式では、ほかの条件が同じなら、大きい粒ほど速く沈みます。",
       "transform_codes": [
         "label"
       ],
@@ -176,7 +176,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。極微細な粒子は沈降しにくくなる。",
+      "say": "3番。1ナノメートル程度という非常に小さな尺度を示す箇所です。設問が訂正を求めるのは、沈みにくさの説明です。",
       "transform_codes": [
         "label"
       ],
@@ -186,7 +186,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。微細なコロイド粒子は濁りの原因となります。",
+      "say": "5番。コロイド粒子は、水の中に散らばった非常に細かい粒で、濁りの原因になります。",
       "transform_codes": [
         "label"
       ],
@@ -196,7 +196,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "微細粒子が沈降しにくい主な説明は水分子の熱運動によるブラウン運動です。",
+      "say": "細かい粒子はブラウン運動で動き続け、濁りとして残ることがあります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -207,7 +207,7 @@
       "verdict": "incorrect",
       "judgement_span": "粒径",
       "error_span": "粒径",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -215,7 +215,7 @@
       "verdict": "incorrect",
       "judgement_span": "比例",
       "error_span": "比例",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -223,7 +223,7 @@
       "verdict": "incorrect",
       "judgement_span": "1 nm",
       "error_span": "1 nm",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -273,6 +273,28 @@
       "literal": "nm",
       "meaning": "単位",
       "reading": "ナノメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "粒の大きさと沈み方",
+      "rows": [
+        [
+          "ストークス式の範囲",
+          "沈降速度は粒径の2乗に比例"
+        ],
+        [
+          "極めて細かい粒",
+          "水分子に押されて不規則に動く"
+        ],
+        [
+          "不規則な動き",
+          "ブラウン運動"
+        ]
+      ],
+      "caption": "分子間力と水分子の熱運動を区別",
+      "after_segment": "reason-main"
     }
   ]
 }

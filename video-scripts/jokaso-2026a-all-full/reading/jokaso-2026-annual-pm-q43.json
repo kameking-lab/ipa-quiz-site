@@ -130,7 +130,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "硝化槽では硝化菌の活動のため適切なディーオー保持が必要です。",
+      "say": "5番の硝化槽では、水に溶けている酸素の量を適切に保つことが規定されています。アンモニア中の窒素を硝酸などに変える微生物が酸素を使うためです。",
       "transform_codes": [
         "format",
         "label"
@@ -141,7 +141,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。脱窒ろ床槽は無酸素条件を利用する。",
+      "say": "1番。脱窒ろ床槽は、酸素がほとんどない状態で硝酸などから窒素を除きます。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ばっ気沈砂槽の主目的は砂の分離など。",
+      "say": "2番。ばっ気沈砂槽は、空気などを使って砂を分ける槽です。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。流量調整槽は流量変動を緩和する。",
+      "say": "3番。流量調整槽は、その後へ送る水の量の増減をならします。",
       "transform_codes": [
         "label"
       ],
@@ -171,7 +171,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。回転板は空気と汚水に交互に接触して酸素を取り込む。",
+      "say": "4番。回転板接触槽では、板が回りながら、汚水と空気に順に触れます。",
       "transform_codes": [
         "label"
       ],
@@ -181,7 +181,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "硝化槽では硝化菌の活動のため適切なディーオー保持が必要です。",
+      "say": "硝化槽で酸素を保つことと、脱窒ろ床で酸素の少ない状態を使うことを区別します。",
       "transform_codes": [
         "format",
         "label"
@@ -219,7 +219,7 @@
       "verdict": "incorrect",
       "judgement_span": "回転板接触槽",
       "error_span": "回転板接触槽",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -236,6 +236,24 @@
       "literal": "DO",
       "meaning": "略号",
       "reading": "ディーオー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "硝化槽と脱窒ろ床槽",
+      "rows": [
+        [
+          "硝化槽",
+          "水に溶けた酸素を適切に保つ"
+        ],
+        [
+          "脱窒ろ床槽",
+          "酸素が少ない条件を利用"
+        ]
+      ],
+      "caption": "処理の働きに応じて酸素の条件が異なる",
+      "after_segment": "reason-main"
     }
   ]
 }

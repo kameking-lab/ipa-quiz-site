@@ -125,7 +125,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。第2室のろ材の汚泥捕捉性が強く、水の流れが下向流の場合、ろ床下部には、主に第1室から流出した汚泥が蓄積する。",
+      "say": "正解は5番。下向流のろ床下部に前室の汚泥が主にたまるという記述です。",
       "transform_codes": [
         "format",
         "label"
@@ -136,7 +136,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "下向流で前室由来の汚泥は主に上部で捕捉され、下部を主とする説明は不適当。",
+      "say": "5番は、第2室の水が下向きに流れるとき、前の室から来た汚泥がろ床の下部に主にたまるとしています。捕まえる力が強いろ材では、汚泥が先に通る上部で多く捕まります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -144,7 +144,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。バッフルが短絡を抑え、汚泥貯留を助ける。",
+      "say": "1番。第1室の流入口の仕切りで汚泥をためる働きが高まるという記述です。汚水が一部の経路を抜けるのを抑えます。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。捕捉性が強いと上部に汚泥が蓄積しやすい。",
+      "say": "2番。第1室で捕捉性が強いと、汚泥が主にろ床上部にたまるという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。過大な循環水量は流出を増やし得る。",
+      "say": "3番。ピーク時に第2室から汚泥が流出する場合、循環水量が多過ぎる可能性があります。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。上向流のろ床上部には後段から自然移送された汚泥が蓄積する。",
+      "say": "4番。上向流の第2室の上部に、後段の接触ばっ気槽から自然に移ってきた汚泥がたまるという記述です。どこから来た汚泥かを見ます。",
       "transform_codes": [
         "label"
       ],
@@ -184,7 +184,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "下向流で前室由来の汚泥は主に上部で捕捉され、下部を主とする説明は不適当。",
+      "say": "ろ材が汚泥を捕まえやすいときは、汚泥の入る方向を先に見ます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -195,7 +195,7 @@
       "verdict": "incorrect",
       "judgement_span": "第1 室の流入部にバッフルが設けられている場合、バッフルがない場合  に比べて汚泥貯留機能が向上する。",
       "error_span": "第1 室の流入部にバッフルが設けられている場合、バッフルがない場合  に比べて汚泥貯留機能が向上する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -229,6 +229,24 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "ろ床のどこに汚泥がたまるか",
+      "rows": [
+        [
+          "下向流の第2室",
+          "前室の汚泥は先に通る上部で捕捉"
+        ],
+        [
+          "上向流の第2室の上部",
+          "後段から自然に移った汚泥がたまることがある"
+        ]
+      ],
+      "caption": "水の向きと汚泥の出どころを見る",
+      "after_segment": "reason-main"
     }
   ]
 }

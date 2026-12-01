@@ -122,7 +122,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。260です。",
+      "say": "正解は4番。260リットルです。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "容量1.40立方メートルは1400リットルです。逆洗時と水張り直後の浮遊物質濃度の差は3000から1700を引いた1300ミリグラム毎リットル。1400を掛けて移送対象の汚泥量を求め、移送汚泥の濃度7000で割ると260リットルです。",
+      "say": "4番は260リットルです。槽の1.40立方メートルは1400リットルです。浮いている固形物の濃度は、逆洗時の3000から水を張り直した後の1700を引いて、1リットル当たり1300ミリグラム減っています。この差に1400を掛け、移送する汚泥の濃度7000で割ると260リットルです。1番。200リットルでは、濃度7000ミリグラム毎リットルを掛けても、移した固形物の量に足りません。2番。220リットルは求めた量より少なくなります。減った濃度は1300ミリグラム毎リットルです。3番。240リットルも、減った濃度と槽の容量から求める260リットルより少ないです。5番。280リットルでは、移した固形物の重さを移送汚泥の濃度で割った値を超えます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -140,7 +140,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "1400掛ける、3000引く1700、割る7000イコール260リットルが移送汚泥量。",
+      "say": "先に移した固形物の重さを求め、その重さを移送汚泥の濃度で割ります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -154,24 +154,24 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "200",
-      "error_span": "200",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "220",
-      "error_span": "220",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "240",
-      "error_span": "240",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -186,8 +186,8 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "280",
-      "error_span": "280",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     }
   ],
@@ -236,6 +236,43 @@
       "literal": "=",
       "meaning": "等号",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "逆洗後に移送した汚泥の量",
+      "rows": [
+        [
+          "槽の容量",
+          "1.40 m³ = 1,400 L"
+        ],
+        [
+          "濃度の差",
+          "3,000 − 1,700 = 1,300 mg/L"
+        ],
+        [
+          "移送した固形物の質量",
+          "1,300 mg/L × 1,400 L = 1,820,000 mg"
+        ],
+        [
+          "汚泥の体積",
+          "1,820,000 mg ÷ 7,000 mg/L = 260 L"
+        ]
+      ],
+      "caption": "濃度の差を使い、残っている分を除く",
+      "progressive": true,
+      "pinned_numbers": [
+        "1.40 m³",
+        "1,400 L",
+        "3,000 mg/L",
+        "1,700 mg/L",
+        "1,300 mg/L",
+        "1,820,000 mg",
+        "7,000 mg/L",
+        "260 L"
+      ],
+      "after_segment": "reason-main"
     }
   ]
 }

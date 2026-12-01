@@ -125,7 +125,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。嫌気ろ床槽の余裕高を沈殿分離槽より大きくする、という部分です。",
+      "say": "正解は5番。嫌気ろ床槽の余裕高を沈殿分離槽より大きくするという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "嫌気ろ床槽の余裕高を沈殿分離槽より大きく設計するという5番の箇所が不適当です。円筒横置型の槽についての4番とは、比較対象が異なります。",
+      "say": "5番は、嫌気ろ床槽の余裕高を、沈殿分離槽より大きくするという記述です。余裕高は水面から槽の天井までの空間です。円筒横置型で余裕を大きくする記述が4番で、5番はこれとは別の槽同士を比べています。その比較で嫌気ろ床槽を大きくするという記述が不適当です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。水面から天井までの高さを表します。",
+      "say": "1番。余裕高は水面から槽の天井までの高さです。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。維持管理作業の空間を確保する。",
+      "say": "2番。保守点検を行うための空間を確保するという記述です。配管や浮いた汚れのための空間にもなります。",
       "transform_codes": [
         "label"
       ],
@@ -163,7 +163,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。5から10人の沈殿分離槽では250ミリメートル以上とします。",
+      "say": "3番。5人から10人用で250ミリメートル以上という記述です。設問の沈殿分離槽の基準に当たります。",
       "transform_codes": [
         "format",
         "label",
@@ -175,7 +175,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。円筒横置型ではスカム貯留などを考え余裕高を大きくする。",
+      "say": "4番。円筒を横に置く形の槽では、汚れが水面に浮くことなどを考え、余裕高を大きくします。",
       "transform_codes": [
         "label"
       ],
@@ -185,7 +185,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "嫌気ろ床槽は沈殿分離槽より大きい余裕高とするものではありません。",
+      "say": "同じより大きくという表現でも、槽の形を比べているか、槽の種類を比べているかを見ます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -204,7 +204,7 @@
       "verdict": "incorrect",
       "judgement_span": "保守点検作業を確実に行う",
       "error_span": "保守点検作業を確実に行う",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -220,7 +220,7 @@
       "verdict": "incorrect",
       "judgement_span": "より大きく",
       "error_span": "より大きく",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -277,6 +277,32 @@
       "literal": "〜",
       "meaning": "範囲",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "沈殿分離槽の余裕高",
+      "rows": [
+        [
+          "5〜10人",
+          "250 mm以上"
+        ],
+        [
+          "11〜30人",
+          "350 mm以上"
+        ],
+        [
+          "31〜50人",
+          "450 mm以上"
+        ],
+        [
+          "円筒横置型",
+          "余裕高を大きく取る"
+        ]
+      ],
+      "caption": "同じ語句でも4番は円筒横置型を指す",
+      "after_segment": "reason-main"
     }
   ]
 }

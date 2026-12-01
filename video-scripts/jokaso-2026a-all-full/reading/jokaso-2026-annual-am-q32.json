@@ -150,7 +150,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。空欄エーは5から30人。空欄ビーは31から50人。",
+      "say": "正解は3番。エーが5人から30人、ビーが31人から50人です。",
       "transform_codes": [
         "format",
         "label",
@@ -162,7 +162,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "原図の汚泥移送の違いに対応する区分はエーイコール5から30人、ビーイコール31から50人。",
+      "say": "3番は、エーが5人から30人、ビーが31人から50人の組合せです。処理全体の順番は同じですが、沈殿槽の汚泥の戻し先が違います。少ない方のエーでは接触ばっ気槽に戻り、多い方のビーでは沈殿分離槽に戻ります。",
       "transform_codes": [
         "format",
         "label",
@@ -175,7 +175,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。第1の分離接触ばっ気方式の人員区分と合わない。",
+      "say": "1番。10人と11人で分け、500人まで含める組合せです。設問の区分は30人と31人が境目です。",
       "transform_codes": [
         "label"
       ],
@@ -185,7 +185,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。20人で分ける区分ではありません。",
+      "say": "2番。20人と21人で分けています。ここでの少ない方の上限は30人です。",
       "transform_codes": [
         "label"
       ],
@@ -195,7 +195,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。40人で分ける区分ではありません。",
+      "say": "4番。40人と41人で分けています。31人から多い方の流れに入ります。",
       "transform_codes": [
         "label"
       ],
@@ -205,7 +205,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。第1に示す50人以下の方式を超える。",
+      "say": "5番。50人と51人で分け、500人を含めています。設問の分離接触ばっ気方式の区分は50人までです。",
       "transform_codes": [
         "label"
       ],
@@ -215,7 +215,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "原図の汚泥移送の違いに対応する区分はエーイコール5から30人、ビーイコール31から50人。",
+      "say": "人数の境目は30人と31人です。沈殿汚泥の戻り先で2つの流れを見分けます。",
       "transform_codes": [
         "format",
         "label",
@@ -231,7 +231,7 @@
       "verdict": "incorrect",
       "judgement_span": "5 ~10 11~500",
       "error_span": "5 ~10 11~500",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -239,7 +239,7 @@
       "verdict": "incorrect",
       "judgement_span": "5 ~20 21~50",
       "error_span": "5 ~20 21~50",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -255,7 +255,7 @@
       "verdict": "incorrect",
       "judgement_span": "5 ~40 41~50",
       "error_span": "5 ~40 41~50",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
@@ -263,7 +263,7 @@
       "verdict": "incorrect",
       "judgement_span": "5 ~50 51~500",
       "error_span": "5 ~50 51~500",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -301,5 +301,26 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "分離接触ばっ気方式の区分",
+      "rows": [
+        [
+          "A：5〜30人",
+          "沈殿汚泥を接触ばっ気槽へ"
+        ],
+        [
+          "B：31〜50人",
+          "沈殿汚泥を沈殿分離槽へ"
+        ]
+      ],
+      "caption": "主処理の流れは共通、汚泥の戻り先が異なる",
+      "after_segment": "reason-main"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/jokaso/2026-q32.png"
   ]
 }

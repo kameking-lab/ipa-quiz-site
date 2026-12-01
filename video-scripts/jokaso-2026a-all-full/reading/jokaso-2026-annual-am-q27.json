@@ -129,7 +129,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。回転板の円周速度は2、メートル毎分以下とする。",
+      "say": "正解は4番。回転板の円周速度を毎分2メートル以下とする記述です。",
       "transform_codes": [
         "format",
         "label",
@@ -141,7 +141,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "円周速度は20、メートル毎分以下であり、2、メートル毎分以下ではありません。",
+      "say": "4番は、回転板の外周が動く速さを毎分2メートル以下としています。告示の該当する構造基準は毎分20メートル以下です。毎分の回転数ではなく、円周上の点が1分に進む長さを規定しています。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -152,7 +152,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。出題の構造基準における有効容量の条件に合致する。",
+      "say": "1番。流量調整槽がない場合、有効容量を日平均汚水量の4分の1以上とする記述です。",
       "transform_codes": [
         "label"
       ],
@@ -162,7 +162,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。回転板表面の約40パーセントを汚水に接触させる。",
+      "say": "2番。回転板の表面のおよそ40パーセントを汚水に触れさせる記述です。",
       "transform_codes": [
         "format",
         "label",
@@ -174,7 +174,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。板間隔は20ミリメートル以上とします。",
+      "say": "3番。回転板同士は20ミリメートル以上離すという記述です。",
       "transform_codes": [
         "format",
         "label",
@@ -186,7 +186,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。槽壁との間隔は回転板直径のおおむね10パーセントとします。",
+      "say": "5番。槽の壁と回転板は、板の直径の約10パーセント離すという記述です。",
       "transform_codes": [
         "format",
         "label",
@@ -198,7 +198,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "円周速度は20、メートル毎分以下であり、2、メートル毎分以下ではありません。",
+      "say": "速度を読むときは、毎分の距離と上限20を確認します。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -212,7 +212,7 @@
       "verdict": "incorrect",
       "judgement_span": "流量調整槽を設けない場合、有効容量は日平均汚水量の4 分の1 以上と  する。",
       "error_span": "流量調整槽を設けない場合、有効容量は日平均汚水量の4 分の1 以上と  する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -244,7 +244,7 @@
       "verdict": "incorrect",
       "judgement_span": "槽壁と回転板との間隔は、回転板の直径のおおむね10 %とする。",
       "error_span": "槽壁と回転板との間隔は、回転板の直径のおおむね10 %とする。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -263,6 +263,32 @@
       "literal": "m/分",
       "meaning": "単位",
       "reading": "メートル毎分"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "回転板接触槽の構造基準",
+      "rows": [
+        [
+          "板の円周速度",
+          "20 m/分以下"
+        ],
+        [
+          "汚水に触れる部分",
+          "表面積のおよそ40％"
+        ],
+        [
+          "板同士の間隔",
+          "20 mm以上"
+        ],
+        [
+          "壁と板の間隔",
+          "板の直径のおよそ10％"
+        ]
+      ],
+      "caption": "板の間隔と円周速度は単位が異なる",
+      "after_segment": "reason-main"
     }
   ]
 }

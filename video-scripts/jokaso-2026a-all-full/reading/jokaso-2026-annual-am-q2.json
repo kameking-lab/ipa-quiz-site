@@ -122,7 +122,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。空欄アは深層水。空欄イは藍藻。空欄ウは暖水性。",
+      "say": "正解は4番。深層水、藍藻、暖水性の組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "深層水の酸素欠乏、藍藻の増殖、暖水性魚類の多さを示します。",
+      "say": "4番は、富栄養湖の深い所で酸素が減り、藍藻と暖水性の魚が多いという組合せです。浅い所では光が届きますが、深い所では沈んだ有機物の分解に酸素が使われます。栄養分が多いと藍藻も増えやすくなります。1番。藍藻と暖水性は合います。酸素が減るのは表層水ではなく深層水です。2番。深層水は合います。緑藻と熱帯性は、設問の代表である藍藻と暖水性の組合せになりません。3番。藍藻は合います。表層水と熱帯性ではなく、深層水と暖水性です。5番。深層水と暖水性は合っていますが、ここで主に挙げるのは緑藻ではなく藍藻です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -140,7 +140,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "深層水の酸素欠乏、藍藻の増殖、暖水性魚類の多さを示します。",
+      "say": "栄養が多い湖では、表面と深い所で酸素の量が違うことに注目します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -151,7 +151,7 @@
       "verdict": "incorrect",
       "judgement_span": "表層水 藍藻 暖水性",
       "error_span": "表層水 藍藻 暖水性",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
@@ -159,7 +159,7 @@
       "verdict": "incorrect",
       "judgement_span": "深層水 緑藻 熱帯性",
       "error_span": "深層水 緑藻 熱帯性",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
@@ -167,7 +167,7 @@
       "verdict": "incorrect",
       "judgement_span": "表層水 藍藻 熱帯性",
       "error_span": "表層水 藍藻 熱帯性",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "深層水 緑藻 暖水性",
       "error_span": "深層水 緑藻 暖水性",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     }
   ],
@@ -192,6 +192,28 @@
       "literal": "~",
       "meaning": "範囲",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "富栄養湖の特徴",
+      "rows": [
+        [
+          "酸素が減る層",
+          "深層水"
+        ],
+        [
+          "植物プランクトンの代表",
+          "藍藻"
+        ],
+        [
+          "魚類",
+          "暖水性のものが多い"
+        ]
+      ],
+      "caption": "栄養分が多く、深い所では酸素が使われる",
+      "after_segment": "reason-main"
     }
   ]
 }

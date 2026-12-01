@@ -120,7 +120,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。計画流入汚水量での移送が維持されるように、せき高を調整する。",
+      "say": "正解は2番。移送量を計画流入汚水量にそのまま合わせる記述です。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "移送量は計画汚水量の時間変動等を考え設定する。単に計画流入汚水量と同じ量を維持する説明は不適当。",
+      "say": "2番は、流れてくる計画水量そのもので移送を続けるよう、せきの高さを調整するという記述です。流量調整は、水が入る量の時間ごとの変化をならし、後の処理へ所定の量を送るために行います。単に計画流入量と同じ値に合わせる説明は不適当です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -138,7 +138,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。越流水深から流量を確認できます。",
+      "say": "1番。二次処理へ流れる部分のせきの水位から、移送水量を確認するという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -148,7 +148,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。移送水の状態は前段の負荷や脱離液の影響を表します。",
+      "say": "3番。移送水の状態から、入ってくる水や脱離液の影響を調べるという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -158,7 +158,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。付着物の除去で計量精度を保つ。",
+      "say": "4番。せき板の付着物をブラシなどで落とすという記述です。水量を測る部分を正しく機能させます。",
       "transform_codes": [
         "label"
       ],
@@ -168,7 +168,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。底部の堆積汚泥は装置機能を妨げるので除く。",
+      "say": "5番。底にたまった汚泥を定期的に除くという記述です。移送装置の働きを保ちます。",
       "transform_codes": [
         "label"
       ],
@@ -178,7 +178,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "単に計画流入汚水量と同じ量を維持する説明は不適当。",
+      "say": "計画上の流入と、調整装置から実際に送る量を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -205,7 +205,7 @@
       "verdict": "incorrect",
       "judgement_span": "移送水の性状から、流入水質、脱離液の影響の有無を確認する。",
       "error_span": "移送水の性状から、流入水質、脱離液の影響の有無を確認する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -213,7 +213,7 @@
       "verdict": "incorrect",
       "judgement_span": "移流部及び返送部のせき板の付着物は、ブラシなどで洗浄する。",
       "error_span": "移流部及び返送部のせき板の付着物は、ブラシなどで洗浄する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
@@ -221,8 +221,9 @@
       "verdict": "incorrect",
       "judgement_span": "装置底部に堆積した汚泥は、定期的に除去する。",
       "error_span": "装置底部に堆積した汚泥は、定期的に除去する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
-  ]
+  ],
+  "visuals": []
 }

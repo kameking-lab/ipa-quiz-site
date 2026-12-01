@@ -140,7 +140,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。沈殿槽の槽内水の一部は、定量ポンプにより嫌気ろ床槽に循環される。",
+      "say": "正解は4番。沈殿槽から嫌気ろ床槽へ水を戻すという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "定量ポンプによる循環配管は、槽の並びで一番流入側にある固液分離槽へ戻ります。嫌気ろ床槽を循環先とした4番が不適当です。",
+      "say": "4番は、沈殿槽の水をポンプで嫌気ろ床槽へ戻すとしています。循環の配管は、一番手前の流入側にある固液分離槽まで伸びています。戻り先は嫌気ろ床槽よりさらに前です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -158,7 +158,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。図では固液分離槽と嫌気ろ床槽が一次処理を担う。",
+      "say": "1番。固液分離槽と嫌気ろ床槽が一次処理を行うという記述です。どちらも担体反応槽より流入側にあります。",
       "transform_codes": [
         "label"
       ],
@@ -168,7 +168,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。嫌気ろ床槽には高低水位線があり流量調整機能を持つ。",
+      "say": "2番。嫌気ろ床槽に流量調整部があり水位が変わるという記述です。槽に高水位と低水位の線があります。",
       "transform_codes": [
         "label"
       ],
@@ -178,7 +178,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。嫌気ろ床槽に逆洗用配管が示される。",
+      "say": "3番。嫌気ろ床槽に逆洗管があるという記述です。ろ材などを洗うための配管が示されています。",
       "transform_codes": [
         "label"
       ],
@@ -188,7 +188,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。沈殿槽内のバッフル内に定量ポンプが配置される。",
+      "say": "5番。定量ポンプの位置をバッフルの内側とする記述です。沈殿槽の仕切りの内側に置かれています。",
       "transform_codes": [
         "label"
       ],
@@ -198,7 +198,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "嫌気ろ床槽を循環先とする記述が不適当。",
+      "say": "水が入る側と出る側を先に確認し、循環の管の終点をたどります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -209,7 +209,7 @@
       "verdict": "incorrect",
       "judgement_span": "一次処理は、固液分離槽と嫌気ろ床槽の2 槽で行われる。",
       "error_span": "一次処理は、固液分離槽と嫌気ろ床槽の2 槽で行われる。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -225,7 +225,7 @@
       "verdict": "incorrect",
       "judgement_span": "嫌気ろ床槽は、逆洗管が設置されている。",
       "error_span": "嫌気ろ床槽は、逆洗管が設置されている。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -241,7 +241,7 @@
       "verdict": "incorrect",
       "judgement_span": "沈殿槽の定量ポンプは、バッフル内に設けられている。",
       "error_span": "沈殿槽の定量ポンプは、バッフル内に設けられている。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -252,5 +252,48 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "小型浄化槽の水の流れ",
+      "rows": [
+        [
+          "一次処理",
+          "固液分離槽、嫌気ろ床槽"
+        ],
+        [
+          "続く槽",
+          "担体反応槽、沈殿槽、消毒槽"
+        ],
+        [
+          "循環の出発点",
+          "沈殿槽内の定量ポンプ"
+        ],
+        [
+          "循環の戻り先",
+          "最も流入側の固液分離槽"
+        ]
+      ],
+      "caption": "循環配管の終点までたどる",
+      "after_segment": "reason-main"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/jokaso/2026-q37.png"
+  ],
+  "figure_regions": [
+    [
+      0.07,
+      0.03,
+      0.93,
+      0.4
+    ],
+    [
+      0.07,
+      0.45,
+      0.93,
+      0.98
+    ]
   ]
 }

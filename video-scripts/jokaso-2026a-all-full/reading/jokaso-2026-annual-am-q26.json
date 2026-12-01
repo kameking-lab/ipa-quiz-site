@@ -119,7 +119,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。減速機を併用すると、トルクが減少する。",
+      "say": "正解は5番。減速機を使うとトルクが小さくなるという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -129,7 +129,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "減速すると回転数が下がり、損失を除けば出力トルクは増加する。",
+      "say": "5番は、減速機を使うと回す力を表すトルクが減るとしています。減速機は回る速さを落とします。損失を無視して伝える動力が同じなら、ゆっくり回る分、トルクは大きくなります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -137,7 +137,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。交流電動機は電源の相数で分類できます。",
+      "say": "1番。交流電動機を単相と多相に分けています。電源の相数による区分です。",
       "transform_codes": [
         "label"
       ],
@@ -147,7 +147,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。外被の構造で開放型、全閉型に分ける。",
+      "say": "2番。外被の形で開放型と全閉型に分けています。機器の外側の構造による区分です。",
       "transform_codes": [
         "format",
         "label"
@@ -158,7 +158,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。同期電動機は同期速度で回転する。",
+      "say": "3番。同期型電動機は、定常状態で磁界が回る同期速度と同じ速さで回ります。",
       "transform_codes": [
         "label"
       ],
@@ -168,7 +168,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。絶縁材料の耐熱クラスで区分する。",
+      "say": "4番。電動機の耐熱性は、絶縁材料の耐熱区分に基づいて分けられます。",
       "transform_codes": [
         "label"
       ],
@@ -178,7 +178,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "減速すると回転数が下がり、損失を除けば出力トルクは増加する。",
+      "say": "減速機を通すと、回転の速さは下がり、トルクは上がります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -189,7 +189,7 @@
       "verdict": "incorrect",
       "judgement_span": "交流電動機は、単相電動機と多相電動機に大別できる。",
       "error_span": "交流電動機は、単相電動機と多相電動機に大別できる。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -197,7 +197,7 @@
       "verdict": "incorrect",
       "judgement_span": "電動機は、外被の形によって開放型と全閉型に分けられる。",
       "error_span": "電動機は、外被の形によって開放型と全閉型に分けられる。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -230,6 +230,28 @@
       "literal": "JIS",
       "meaning": "略号",
       "reading": "ジス"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "減速機を通したときの変化",
+      "rows": [
+        [
+          "回転速度",
+          "下がる"
+        ],
+        [
+          "トルク",
+          "大きくなる"
+        ],
+        [
+          "動力",
+          "損失を無視すれば同じ"
+        ]
+      ],
+      "caption": "回転数の低下とトルクの低下を混同しない",
+      "after_segment": "reason-main"
     }
   ]
 }

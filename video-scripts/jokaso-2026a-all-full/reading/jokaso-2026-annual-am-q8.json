@@ -121,7 +121,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。水中で正に帯電している微細な粒子は、無機凝集剤、陽イオン性、を添加することにより、フロックが形成しやすくなる。",
+      "say": "正解は2番。正に帯電した粒子に陽イオン性の凝集剤という記述です。",
       "transform_codes": [
         "format",
         "label"
@@ -132,7 +132,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "陽イオン性凝集剤は主に負に帯電した粒子の電荷を中和する。同じ正電荷の粒子への説明は不適当。",
+      "say": "2番は、正の電気を帯びた粒子が、陽イオン性の凝集剤で集まりやすくなるとしています。陽イオンも正の電気を帯びています。凝集では、主に負の電気を帯びた粒子を中和して反発を弱め、粒を集めます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -140,7 +140,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。生成した水酸化アルミニウムに微粒子が取り込まれる。",
+      "say": "1番。硫酸バンドから生じた水に溶けにくい水酸化アルミニウムが、小さな粒を取り込む記述です。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。リン酸アルミニウムとしてリンを除去できます。",
+      "say": "3番。アルミニウム塩でリンを沈める記述です。水に溶けにくいリン酸アルミニウムになります。",
       "transform_codes": [
         "label"
       ],
@@ -160,7 +160,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ジャーテストで薬剤量やピーエイチ条件を検討する。",
+      "say": "4番。注入量をジャーテストで決める記述です。小分けにした水で条件を比べ、粒が集まる様子を見ます。",
       "transform_codes": [
         "format",
         "label"
@@ -171,7 +171,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。凝集による吸着、分離は色度成分にも有効。",
+      "say": "5番。処理水に残る色を減らすという記述です。色の原因を吸着させて分離できます。",
       "transform_codes": [
         "format",
         "label"
@@ -182,7 +182,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "同じ正電荷の粒子への説明は不適当。",
+      "say": "凝集は、細かい粒を集めて、沈めたり取り除いたりしやすくする処理です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "生物処理水中に硫酸バンドを添加した場合、不溶性の水酸化アルミニウ  ムが生成され、それが水中の微細な粒子を吸着する。",
       "error_span": "生物処理水中に硫酸バンドを添加した場合、不溶性の水酸化アルミニウ  ムが生成され、それが水中の微細な粒子を吸着する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -209,7 +209,7 @@
       "verdict": "incorrect",
       "judgement_span": "リンを含む生物処理水中にアルミニウム塩を添加すると、不溶性のリン  酸アルミニウムを形成して沈殿する。",
       "error_span": "リンを含む生物処理水中にアルミニウム塩を添加すると、不溶性のリン  酸アルミニウムを形成して沈殿する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -217,7 +217,7 @@
       "verdict": "incorrect",
       "judgement_span": "凝集剤の注入量は、一般的にはジャーテストによって求められる。",
       "error_span": "凝集剤の注入量は、一般的にはジャーテストによって求められる。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
@@ -225,7 +225,7 @@
       "verdict": "incorrect",
       "judgement_span": "凝集は、生物処理水中に残存している色度成分の除去にも有効である。",
       "error_span": "凝集は、生物処理水中に残存している色度成分の除去にも有効である。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -234,6 +234,28 @@
       "literal": "pH",
       "meaning": "略号",
       "reading": "ピーエイチ"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "凝集処理の働き",
+      "rows": [
+        [
+          "電荷を中和",
+          "微粒子同士の反発を弱める"
+        ],
+        [
+          "集合する",
+          "粒の集まりであるフロックができる"
+        ],
+        [
+          "分離する",
+          "大きな粒を沈めるなどして除く"
+        ]
+      ],
+      "caption": "凝集剤の量はジャーテストで検討",
+      "after_segment": "reason-main"
     }
   ]
 }

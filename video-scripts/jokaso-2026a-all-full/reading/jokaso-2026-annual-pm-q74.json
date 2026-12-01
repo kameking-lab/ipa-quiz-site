@@ -122,7 +122,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。測定では、水層を蒸発させて、残留した抽出物質の重量を測定する。",
+      "say": "正解は4番。水層を蒸発させて残りを量るという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "蒸発させるのはヘキサン層であり、水層ではありません。",
+      "say": "4番は、分かれた水の層を蒸発させ、残った物を量るという記述です。対象の油脂などは、水ではなくヘキサンの層に移ります。そこからヘキサンを除くと、残った抽出物を量れます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -140,7 +140,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ヘキサン抽出物質を油脂の指標にする。",
+      "say": "1番。ヘキサン抽出物質を油脂の指標にするという記述です。浄化槽の水質を調べる項目の一つです。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。非揮発性の油脂等が主な測定対象。",
+      "say": "2番。主に揮発しにくい鉱物油や動植物性油脂を表すという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -160,7 +160,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ヘキサンで抽出して水層と分離する。",
+      "say": "3番。ヘキサンを加えて混ぜた後に、水とヘキサンの層に分けるという記述です。油脂などはヘキサン側へ移ります。",
       "transform_codes": [
         "label"
       ],
@@ -170,7 +170,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。油脂は分解に多くの酸素を要し高ビーオーディーとなります。",
+      "say": "5番。油脂の多い排水はビーオーディーが高いという記述です。分解の際に多くの酸素が使われます。",
       "transform_codes": [
         "format",
         "label"
@@ -181,7 +181,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "蒸発させるのはヘキサン層であり、水層ではありません。",
+      "say": "油脂がどちらの層へ移るかを先に考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "浄化槽分野では、ヘキサン抽出物質が油脂類の指標として用いられる。",
       "error_span": "浄化槽分野では、ヘキサン抽出物質が油脂類の指標として用いられる。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -208,7 +208,7 @@
       "verdict": "incorrect",
       "judgement_span": "測定では、試料にn-ヘキサンを加え、振り混ぜて静置後、水層とヘキ  サン層に分離する。",
       "error_span": "測定では、試料にn-ヘキサンを加え、振り混ぜて静置後、水層とヘキ  サン層に分離する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -243,6 +243,28 @@
       "literal": "BOD",
       "meaning": "略号",
       "reading": "ビーオーディー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "油脂類の評価の流れ",
+      "rows": [
+        [
+          "抽出",
+          "試料中の油脂などをヘキサンに移す"
+        ],
+        [
+          "分離",
+          "水層とヘキサン層を分ける"
+        ],
+        [
+          "測定",
+          "ヘキサンを除き、抽出物の重量を測る"
+        ]
+      ],
+      "caption": "量るのは水層に残った物ではない",
+      "after_segment": "reason-main"
     }
   ]
 }

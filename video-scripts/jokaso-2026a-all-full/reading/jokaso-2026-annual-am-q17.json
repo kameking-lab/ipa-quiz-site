@@ -122,7 +122,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。2.0です。",
+      "say": "正解は3番。2.0倍です。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "除去量は、ビーオーディー濃度と除去率の積を滞留時間で割ります。元の条件との比は、2掛ける0.8を0.8で割るので、2.0です。",
+      "say": "3番は2.0倍です。1日当たり、槽の容積当たりの除去量は、入る水のビーオーディー濃度に除去率を掛け、滞留時間で割ります。濃度はもとの2倍、除去率と滞留時間はどちらも0.8倍です。2掛ける0.8を0.8で割ると、2.0倍です。1番。1.3倍に近いのは、滞留時間の0.8倍も掛けた場合です。滞留時間は割る側です。2番。1.6倍は濃度と除去率の倍率を掛けたところまでです。滞留時間でさらに割ります。4番。2.5倍は、除去率の変化を入れずに濃度の2倍を0.8で割った値です。5番。3.1倍に近い値は2を0.8で2回割ると出ます。除去率の0.8は掛ける方です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -140,7 +140,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "容積当たりの除去量は、濃度と除去率に比例し、滞留時間に反比例します。",
+      "say": "分子と分母に同じ0.8倍があるので、濃度の2倍が残ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -151,7 +151,7 @@
       "verdict": "incorrect",
       "judgement_span": "1.3",
       "error_span": "1.3",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
@@ -159,7 +159,7 @@
       "verdict": "incorrect",
       "judgement_span": "1.6",
       "error_span": "1.6",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
@@ -175,7 +175,7 @@
       "verdict": "incorrect",
       "judgement_span": "2.5",
       "error_span": "2.5",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "3.1",
       "error_span": "3.1",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     }
   ],
@@ -192,6 +192,35 @@
       "literal": "ア",
       "meaning": "記述のラベル",
       "reading": "記述ア。"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "槽の容積当たりのBOD除去量",
+      "rows": [
+        [
+          "分子の倍率",
+          "濃度2倍 × 除去率0.8倍 = 1.6倍"
+        ],
+        [
+          "分母の倍率",
+          "滞留時間0.8倍"
+        ],
+        [
+          "除去量の倍率",
+          "1.6 ÷ 0.8 = 2.0倍"
+        ]
+      ],
+      "caption": "濃度と除去率は掛け、滞留時間で割る",
+      "progressive": true,
+      "pinned_numbers": [
+        "2倍",
+        "0.8倍",
+        "1.6倍",
+        "2.0倍"
+      ],
+      "after_segment": "reason-main"
     }
   ]
 }

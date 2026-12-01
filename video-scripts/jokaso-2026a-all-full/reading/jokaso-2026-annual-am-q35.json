@@ -138,7 +138,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。球面の寸法をエス、アール、ファイ、50と表した図です。",
+      "say": "正解は1番。球面の直径にエスアールファイと付けた図です。",
       "transform_codes": [
         "label"
       ],
@@ -148,7 +148,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "球面の直径にはエスファイを用いる。エス、アールは球面の半径であり、エス、アールとファイを重ねる表示が誤り。",
+      "say": "1番は、球の直径にエスアールファイを付けています。エスアールは球面の半径を示す記号です。球面の直径なら、球面のエスと直径のファイを組み合わせます。半径を示すアールは入りません。",
       "transform_codes": [
         "format",
         "label"
@@ -159,7 +159,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。円弧長さには円弧の補助記号を付す。",
+      "say": "2番。円弧記号を付けた長さ105は、曲がった円弧に沿った長さです。",
       "transform_codes": [
         "label"
       ],
@@ -169,7 +169,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。直径寸法にはファイを用います。",
+      "say": "3番。ファイ40とファイ30は、円筒などの断面の直径を示します。",
       "transform_codes": [
         "format",
         "label"
@@ -180,7 +180,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。正方形の辺には四角を用います。",
+      "say": "4番。四角に40を続けるのは、正方形の一辺が40であることを示す書き方です。",
       "transform_codes": [
         "format",
         "label"
@@ -191,7 +191,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。半径寸法にはアールを用います。",
+      "say": "5番。アール15とアール10は、丸みを付ける円の半径です。",
       "transform_codes": [
         "format",
         "label"
@@ -202,7 +202,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "エス、アールは球面の半径であり、エス、アールとファイを重ねる表示が誤り。",
+      "say": "球面を示すエスと、直径のファイまたは半径のアールを組み合わせます。",
       "transform_codes": [
         "format",
         "label"
@@ -213,7 +213,7 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "球面の直径を「SRφ50」と表示した図",
       "error_span": "球面の直径を「SRφ50」と表示した図",
       "reason_mode": "detailed",
@@ -221,7 +221,7 @@
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "円弧の長さを円弧記号付き「105」と表示した図",
       "error_span": null,
       "reason_mode": "brief",
@@ -229,7 +229,7 @@
     },
     {
       "choice_label": "3",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "直径を「φ40」「φ30」と表示した図",
       "error_span": null,
       "reason_mode": "brief",
@@ -237,7 +237,7 @@
     },
     {
       "choice_label": "4",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "正方形の一辺を「□40」と表示した図",
       "error_span": null,
       "reason_mode": "brief",
@@ -245,7 +245,7 @@
     },
     {
       "choice_label": "5",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "半径を「R15」「R10」と表示した図",
       "error_span": null,
       "reason_mode": "brief",
@@ -286,5 +286,34 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "製図の寸法の補助記号",
+      "rows": [
+        [
+          "球面の直径・半径",
+          "S⌀・SR"
+        ],
+        [
+          "円の直径・半径",
+          "⌀・R"
+        ],
+        [
+          "正方形の一辺",
+          "□"
+        ],
+        [
+          "円弧に沿う長さ",
+          "円弧記号"
+        ]
+      ],
+      "caption": "SRに直径記号を重ねない",
+      "after_segment": "reason-main"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/jokaso/2026-q35.png"
   ]
 }

@@ -122,7 +122,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。灰褐色の汚泥塊の浮上。原因は、沈殿槽底部での硝化です。",
+      "say": "正解は1番。灰褐色の汚泥塊の浮上を硝化とする組合せです。",
       "transform_codes": [
         "format",
         "label"
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "灰褐色汚泥の浮上は主に脱窒ガスによるもので、硝化ではありません。",
+      "say": "1番は、灰褐色の汚泥の塊が浮く原因を、沈殿槽の底での硝化としています。汚泥が浮く代表的な原因は、脱窒で出た窒素ガスの泡です。泡が塊に付いて、汚泥を水面へ持ち上げます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -141,7 +141,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。汚泥の腐敗、嫌気性化で黒色化し浮上する。",
+      "say": "2番。黒っぽい汚泥の塊が多く浮くという記述です。底で酸素が不足し、汚泥が嫌気性に傾いたことが原因になります。",
       "transform_codes": [
         "format",
         "label"
@@ -152,7 +152,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。汚泥が細分化して沈降しにくくなる。",
+      "say": "3番。細かく分かれた汚泥が全面に浮くという記述です。塊が崩れて沈みにくくなった場合があります。",
       "transform_codes": [
         "label"
       ],
@@ -162,7 +162,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。膨化した汚泥は雲状に浮遊しやすい。",
+      "say": "4番。ふわっとした汚泥が雲のように浮くという記述です。汚泥が膨らみ沈みにくくなる膨化と結び付きます。",
       "transform_codes": [
         "label"
       ],
@@ -172,7 +172,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。放線菌は褐色のスカム発生の原因となります。",
+      "say": "5番。ばっ気槽の汚泥に似た色のスカムという記述です。放線菌の多量の発生が原因になることがあります。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "灰褐色汚泥の浮上は主に脱窒ガスによるもので、硝化ではありません。",
+      "say": "汚泥の色や形を見て、ガスで持ち上がるのか、沈みにくくなったのかを考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "黒色がかった比較的多量の汚泥塊 の浮上 沈殿槽底部での汚泥  の嫌気性化",
       "error_span": "黒色がかった比較的多量の汚泥塊 の浮上 沈殿槽底部での汚泥  の嫌気性化",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -209,7 +209,7 @@
       "verdict": "incorrect",
       "judgement_span": "全面に細分化した汚泥の浮上 活性汚泥の解体",
       "error_span": "全面に細分化した汚泥の浮上 活性汚泥の解体",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -217,7 +217,7 @@
       "verdict": "incorrect",
       "judgement_span": "雲状のふわっとした多量の汚泥の浮上 活性汚泥の膨化",
       "error_span": "雲状のふわっとした多量の汚泥の浮上 活性汚泥の膨化",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
@@ -225,8 +225,34 @@
       "verdict": "incorrect",
       "judgement_span": "全面にばっ気槽の汚泥と同色のスカムの発生 ／ 放線菌の多量発生",
       "error_span": "全面にばっ気槽の汚泥と同色のスカムの発生 ／ 放線菌の多量発生",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "沈殿槽の汚泥の見分け方",
+      "rows": [
+        [
+          "灰褐色の塊が浮く",
+          "脱窒で出るガス"
+        ],
+        [
+          "黒っぽい塊",
+          "汚泥の嫌気性化"
+        ],
+        [
+          "細かい汚泥",
+          "汚泥の塊が崩れる"
+        ],
+        [
+          "雲のような浮き方",
+          "汚泥の膨化"
+        ]
+      ],
+      "caption": "硝化と脱窒を区別",
+      "after_segment": "reason-main"
     }
   ]
 }

@@ -136,7 +136,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。2.5、上げる。",
+      "say": "正解は5番。循環比を2.5上げる調整です。",
       "transform_codes": [
         "format",
         "label"
@@ -147,7 +147,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "日平均汚水量1440リットルは、毎分1リットルです。循環比は1.5で、1.5を1たす1.5で割ると除去率は60パーセント。80パーセントにするには循環比4が必要で、4から1.5を引いた2.5だけ上げます。",
+      "say": "5番は循環比を2.5上げます。1日の汚水1440リットルは、1日が1440分なので、毎分1リットルです。循環は毎分1.5リットルだから、循環比は1.5。1.5を1足す1.5で割ると、除去率は60パーセントです。この式を80パーセントと置くと、循環比の0.2倍が0.8となるので、必要な循環比は4です。4から1.5を引くと、2.5上げます。1番。1.0下げると循環比は0.5になり、除去率を高める方向ではありません。2番。0.5下げると循環比は1.0になり、やはり除去率が下がります。3番。0.5上げても循環比は2.0です。目標の4に届きません。4番。1.5上げると循環比は3.0で、計算上の除去率は75パーセントです。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -155,7 +155,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "80パーセントにはアールイコール4が必要で2.5上げる。",
+      "say": "目標の80パーセントに当たる循環比を求め、現在の循環比との差を出します。",
       "transform_codes": [
         "format",
         "label",
@@ -171,7 +171,7 @@
       "verdict": "incorrect",
       "judgement_span": "1.0 下げる。",
       "error_span": "1.0 下げる。",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "0.5 下げる。",
       "error_span": "0.5 下げる。",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "0.5 上げる。",
       "error_span": "0.5 上げる。",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
@@ -195,7 +195,7 @@
       "verdict": "incorrect",
       "judgement_span": "1.5 上げる。",
       "error_span": "1.5 上げる。",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -232,6 +232,43 @@
       "literal": "=",
       "meaning": "等号",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "窒素除去率を60％から80％へ",
+      "rows": [
+        [
+          "流入と循環比",
+          "1,440 L/日 = 1 L/min、1.5 ÷ 1 = 1.5"
+        ],
+        [
+          "現状の除去率",
+          "1.5 ÷ (1 + 1.5) = 60％"
+        ],
+        [
+          "目標の循環比",
+          "0.80 × (1 + R) = R → 0.20R = 0.80 → R = 4"
+        ],
+        [
+          "上げる幅",
+          "4 − 1.5 = 2.5"
+        ]
+      ],
+      "caption": "20％向上を20ポイントの増加として計算",
+      "progressive": true,
+      "pinned_numbers": [
+        "1,440 L/日",
+        "1 L/min",
+        "1.5 L/min",
+        "1.5（循環比）",
+        "60％",
+        "80％",
+        "4（循環比）",
+        "2.5（調整幅）"
+      ],
+      "after_segment": "reason-main"
     }
   ]
 }

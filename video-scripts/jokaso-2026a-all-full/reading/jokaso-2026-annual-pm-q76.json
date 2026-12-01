@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。浄化槽周辺で強いし尿臭が感じられる場合、ばっ気量が多過ぎ、槽内水から臭気成分が揮散していることが多い。",
+      "say": "正解は1番。強いし尿臭はばっ気量が多過ぎるためだという記述です。",
       "transform_codes": [
         "format",
         "label"
@@ -134,7 +134,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "強いし尿臭は一般に酸素不足や処理不良などを疑い、過剰ばっ気を主因とする説明は不適当。",
+      "say": "1番は、周りで強いし尿のにおいがするとき、空気を送り過ぎたことが多いとしています。強いにおいは、まず処理が十分か、酸素が足りているかなども確かめる手掛かりです。においだけで過剰なばっ気と決めません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -142,7 +142,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ミズワタの繁殖は未処理有機物の流出を示唆する。",
+      "say": "2番。放流先にミズワタが多いという記述です。処理しきれなかった有機物が流出している可能性があります。",
       "transform_codes": [
         "label"
       ],
@@ -152,7 +152,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。着色剤等が処理水の色に影響する。",
+      "say": "3番。入浴剤やトイレの洗浄剤で処理水が着色することがあります。色に影響する物が入っていないか確認します。",
       "transform_codes": [
         "label"
       ],
@@ -162,7 +162,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。適切な活性汚泥は茶褐色を呈する。",
+      "say": "4番。活性汚泥が茶褐色という記述です。酸素が適量で、処理が安定したときの目安の一つです。",
       "transform_codes": [
         "label"
       ],
@@ -172,7 +172,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。酸素供給状態の変化で汚泥の色相は変わり、白っぽい状態を示す場合があります。",
+      "say": "5番。酸素供給が不十分で白っぽく見える場合を挙げています。汚泥の色はほかの条件でも変わるため、色だけで酸素の状態を判断しません。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "強いし尿臭は一般に酸素不足や処理不良などを疑い、過剰ばっ気を主因とする説明は不適当。",
+      "say": "におい、色、放流先の状態を合わせて、処理の働きを確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "放流先の排水路に多量のミズワタの群体がみられる場合、浄化槽の処理  機能が低下していると考えられる。",
       "error_span": "放流先の排水路に多量のミズワタの群体がみられる場合、浄化槽の処理  機能が低下していると考えられる。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -209,7 +209,7 @@
       "verdict": "incorrect",
       "judgement_span": "処理水の着色は、風呂の入浴剤やトイレの芳香洗浄剤の使用によって生  じる場合がある。",
       "error_span": "処理水の着色は、風呂の入浴剤やトイレの芳香洗浄剤の使用によって生  じる場合がある。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -217,7 +217,7 @@
       "verdict": "incorrect",
       "judgement_span": "活性汚泥は、酸素の供給量が適量の場合、茶褐色を呈する。",
       "error_span": "活性汚泥は、酸素の供給量が適量の場合、茶褐色を呈する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
@@ -228,5 +228,6 @@
       "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
-  ]
+  ],
+  "visuals": []
 }
