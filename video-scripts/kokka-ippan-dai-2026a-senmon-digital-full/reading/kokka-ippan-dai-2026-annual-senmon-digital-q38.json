@@ -1,0 +1,392 @@
+{
+  "question_id": "kokka-ippan-dai-2026-annual-senmon-digital-q38",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018477.pdf#page=37",
+    "answer_url": "https://www.jinji.go.jp/content/000018477.pdf#page=43"
+  },
+  "original": {
+    "prompt": "ε推移を含む非決定性有限オートマトンに関する次の記述の㋐、㋑、㋒に当てはまるものの組合せとして、最も妥当なのはどれか。",
+    "conditions": [
+      "「［㋐］文法から生成される記号列の集合を受理する、ε推移を含む非決定性有限オートマトンが必ず存在する。n個の状態をもつ、ε推移を含む非決定性有限オートマトンが与えられたとき、それと同じ記号列の集合を受理する、状態が［㋑］個以下の決定性有限オートマトンが必ず存在する。以下の図で示されるε推移を含む非決定性有限オートマトンについて、それと同じ記号列の集合を受理する、3個の状態を有する決定性有限オートマトンは［㋒］。ただし、開始状態はS、終了状態の集合は｛B｝である。」"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "正規／n／存在しない"
+      },
+      {
+        "label_official": "2",
+        "text": "正規／2ⁿ／存在する"
+      },
+      {
+        "label_official": "3",
+        "text": "正規／2ⁿ／存在しない"
+      },
+      {
+        "label_official": "4",
+        "text": "文脈自由／n／存在する"
+      },
+      {
+        "label_official": "5",
+        "text": "文脈自由／2ⁿ／存在しない"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "空欄アからウの組合せとして最も妥当なのはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問38。非決定性有限オートマトン。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "イプシロン推移を含む非決定性有限オートマトンに関する次の記述の空欄ア、空欄イ、空欄ウに当てはまるものの組合せとして、最も妥当なのはどれか。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "空欄ア文法から生成される記号列の集合を受理する、イプシロン推移を含む非決定性有限オートマトンが必ず存在する。エヌ個の状態をもつ、イプシロン推移を含む非決定性有限オートマトンが与えられたとき、それと同じ記号列の集合を受理する、状態が空欄イ個以下の決定性有限オートマトンが必ず存在する。以下の図で示されるイプシロン推移を含む非決定性有限オートマトンについて、それと同じ記号列の集合を受理する、3個の状態を有する決定性有限オートマトンは空欄ウ。ただし、開始状態はエス、終了状態の集合は、ビー、である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-5",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "開始状態エスからエーへは文字を消費しないイプシロン推移です。エーには文字の小文字エーによる自己ループと、同じ文字で終了状態ビーに進む矢印があり、ビーには小文字ビーによる自己ループがあります。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。空欄アは、正規。空欄イは、エヌ。空欄ウは、存在しない。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。空欄アは、正規。空欄イは、2のエヌ乗。空欄ウは、存在する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。空欄アは、正規。空欄イは、2のエヌ乗。空欄ウは、存在しない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。空欄アは、文脈自由。空欄イは、エヌ。空欄ウは、存在する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。空欄アは、文脈自由。空欄イは、2のエヌ乗。空欄ウは、存在しない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "空欄アからウの組合せとして最も妥当なのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-12",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。空欄アは、正規。空欄イは、2のエヌ乗。空欄ウは、存在するです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "有限オートマトンは正規言語を受理し、イプシロン閉包を取る部分集合構成で状態数の上限は2のエヌ乗となります。図は一つ以上のエーに零個以上のビーが続く列を受理し、未定義の推移を拒否とすれば開始・エーの列・ビーの列の3状態で表せる。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "正規文法という選択は合っている。部分集合構成では元のエヌ状態の部分集合を一つの状態にするので、一般に上限はエヌではなく2のエヌ乗となります。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "正規文法と2のエヌ乗は妥当です。図の言語は、エーを一つ以上読んだ状態と、その後ビーを読んだ状態を受理とし、許されない推移を描かない3状態で表せる。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "一般の文脈自由言語には有限オートマトンで受理できないものがあります。有限オートマトンで必ず受理できるのは正規言語であり、決定化の上限は2のエヌ乗個です。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-17",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "2のエヌ乗の上限は妥当です。正規文法が適切で、図では開始・一つ以上のエーを読んだ状態・続くビーを読んだ状態の三つで受理経路を表せる。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-18",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "複数の候補状態の集合を、決定性オートマトンの一つの状態として扱えます。",
+      "transform_codes": [],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "正規／n／存在しない",
+      "error_span": "正規／n／存在しない",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "正規／2ⁿ／存在する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "正規／2ⁿ／存在しない",
+      "error_span": "正規／2ⁿ／存在しない",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-15"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "文脈自由／n／存在する",
+      "error_span": "文脈自由／n／存在する",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-16"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "文脈自由／2ⁿ／存在しない",
+      "error_span": "文脈自由／2ⁿ／存在しない",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-17"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "㋐",
+      "reading": "空欄ア",
+      "meaning": "記述または空欄のラベル"
+    },
+    {
+      "literal": "㋑",
+      "reading": "空欄イ",
+      "meaning": "記述または空欄のラベル"
+    },
+    {
+      "literal": "㋒",
+      "reading": "空欄ウ",
+      "meaning": "記述または空欄のラベル"
+    },
+    {
+      "literal": "ε",
+      "reading": "イプシロン",
+      "meaning": "数式"
+    },
+    {
+      "literal": "[㋐]",
+      "reading": "空欄ア",
+      "meaning": "空欄または項目のラベル"
+    },
+    {
+      "literal": "[㋑]",
+      "reading": "空欄イ",
+      "meaning": "空欄または項目のラベル"
+    },
+    {
+      "literal": "[㋒]",
+      "reading": "空欄ウ",
+      "meaning": "空欄または項目のラベル"
+    },
+    {
+      "literal": "n",
+      "reading": "エヌ",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "S",
+      "reading": "エス",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "B",
+      "reading": "ビー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "「",
+      "reading": "、",
+      "meaning": "引用・括弧の区切り"
+    },
+    {
+      "literal": "{",
+      "reading": "、",
+      "meaning": "引用・括弧の区切り"
+    },
+    {
+      "literal": "}",
+      "reading": "、",
+      "meaning": "引用・括弧の区切り"
+    },
+    {
+      "literal": "」",
+      "reading": "、",
+      "meaning": "引用・括弧の区切り"
+    },
+    {
+      "literal": "/",
+      "reading": "、",
+      "meaning": "記号の読み"
+    },
+    {
+      "literal": "2ⁿ",
+      "reading": "2のエヌ乗",
+      "meaning": "数式"
+    },
+    {
+      "literal": "ⁿ",
+      "reading": "のエヌ乗",
+      "meaning": "指数"
+    },
+    {
+      "literal": "a",
+      "reading": "エー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "b",
+      "reading": "ビー",
+      "meaning": "アルファベットのラベルまたは変数"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ]
+}

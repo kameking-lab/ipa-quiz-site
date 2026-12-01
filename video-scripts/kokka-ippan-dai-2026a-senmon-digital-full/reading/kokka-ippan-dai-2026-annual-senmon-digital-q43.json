@@ -1,0 +1,297 @@
+{
+  "question_id": "kokka-ippan-dai-2026-annual-senmon-digital-q43",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018477.pdf#page=41",
+    "answer_url": "https://www.jinji.go.jp/content/000018477.pdf#page=43"
+  },
+  "original": {
+    "prompt": "図のように、演算増幅器と抵抗値1 kΩの抵抗を組み合わせた回路において、電圧v₁、v₂を入力したときに出力される電圧vₒとして最も妥当なのはどれか。\nただし、演算増幅器は理想的なものであり、演算増幅器の入力端子間の電位差はなく、各入力端子には電流が流れ込まないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "－v₁＋v₂"
+      },
+      {
+        "label_official": "2",
+        "text": "v₁－v₂"
+      },
+      {
+        "label_official": "3",
+        "text": "2(－v₁＋v₂)"
+      },
+      {
+        "label_official": "4",
+        "text": "v₁＋v₂"
+      },
+      {
+        "label_official": "5",
+        "text": "2(v₁＋v₂)"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "出力電圧として最も妥当なのはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問43。演算増幅器の出力電圧。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のように、演算増幅器と抵抗値1キロオームの抵抗を組み合わせた回路において、電圧ブイの添字1、ブイの添字2を入力したときに出力される電圧ブイの添字オーとして最も妥当なのはどれか。ただし、演算増幅器は理想的なものであり、演算増幅器の入力端子間の電位差はなく、各入力端子には電流が流れ込まないものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-4",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "入力1は抵抗を通って反転入力につながり、出力から反転入力にも抵抗で戻ります。入力2は抵抗を通って非反転入力につながり、非反転入力から接地へも抵抗があります。各抵抗は1キロオームです。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。マイナスブイの添字1足すブイの添字2。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ブイの添字1引くブイの添字2。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。2掛けるかっこ、マイナスブイの添字1足すブイの添字2、かっこ閉じ。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ブイの添字1足すブイの添字2。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。2掛けるかっこ、ブイの添字1足すブイの添字2、かっこ閉じ。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "出力電圧として最も妥当なのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-11",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。マイナスブイの添字1足すブイの添字2です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "非反転入力は等しい抵抗で分圧されて分子がブイの添字2、分母が2の分数となり、負帰還で反転入力も分子がブイの添字2、分母が2の分数になります。反転入力では分子がブイの添字1足すブイの添字オー、分母が2の分数イコール分子がブイの添字2、分母が2の分数なので、ブイの添字オーイコールマイナスブイの添字1足すブイの添字2です。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "理想演算増幅器の負帰還では、入力端子の電位を等しいとして回路を解けます。",
+      "transform_codes": [],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "－v₁＋v₂",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "v₁－v₂",
+      "error_span": "v₁－v₂",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "2(－v₁＋v₂)",
+      "error_span": "2(－v₁＋v₂)",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "v₁＋v₂",
+      "error_span": "v₁＋v₂",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "2(v₁＋v₂)",
+      "error_span": "2(v₁＋v₂)",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1 kΩ",
+      "reading": "1キロオーム",
+      "meaning": "数値の単位"
+    },
+    {
+      "literal": "v₁",
+      "reading": "ブイの添字1",
+      "meaning": "数式"
+    },
+    {
+      "literal": "v₂",
+      "reading": "ブイの添字2",
+      "meaning": "数式"
+    },
+    {
+      "literal": "vₒ",
+      "reading": "ブイの添字オー",
+      "meaning": "数式"
+    },
+    {
+      "literal": "-v₁+v₂",
+      "reading": "マイナスブイの添字1足すブイの添字2",
+      "meaning": "数式"
+    },
+    {
+      "literal": "v₁-v₂",
+      "reading": "ブイの添字1引くブイの添字2",
+      "meaning": "数式"
+    },
+    {
+      "literal": "2(-v₁+v₂)",
+      "reading": "2掛けるかっこ、マイナスブイの添字1足すブイの添字2、かっこ閉じ",
+      "meaning": "数式"
+    },
+    {
+      "literal": "v₁+v₂",
+      "reading": "ブイの添字1足すブイの添字2",
+      "meaning": "数式"
+    },
+    {
+      "literal": "2(v₁+v₂)",
+      "reading": "2掛けるかっこ、ブイの添字1足すブイの添字2、かっこ閉じ",
+      "meaning": "数式"
+    },
+    {
+      "literal": "v₂/2",
+      "reading": "分子がブイの添字2、分母が2の分数",
+      "meaning": "数式"
+    },
+    {
+      "literal": "(v₁+vₒ)/2=v₂/2",
+      "reading": "分子がブイの添字1足すブイの添字オー、分母が2の分数イコール分子がブイの添字2、分母が2の分数",
+      "meaning": "数式"
+    },
+    {
+      "literal": "vₒ=-v₁+v₂",
+      "reading": "ブイの添字オーイコールマイナスブイの添字1足すブイの添字2",
+      "meaning": "数式"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ]
+}

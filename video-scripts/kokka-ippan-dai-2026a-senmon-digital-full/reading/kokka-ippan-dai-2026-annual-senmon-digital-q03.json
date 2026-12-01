@@ -1,0 +1,241 @@
+{
+  "question_id": "kokka-ippan-dai-2026-annual-senmon-digital-q03",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018477.pdf#page=3",
+    "answer_url": "https://www.jinji.go.jp/content/000018477.pdf#page=43"
+  },
+  "original": {
+    "prompt": "x→0 のときの 2x sin x /（1－cos x）の極限はいくらか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0"
+      },
+      {
+        "label_official": "2",
+        "text": "1/2"
+      },
+      {
+        "label_official": "3",
+        "text": "1"
+      },
+      {
+        "label_official": "4",
+        "text": "2"
+      },
+      {
+        "label_official": "5",
+        "text": "4"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "エックスを0に近づけたときの極限はいくらか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。三角関数の極限。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エックスを0に近づけたとき、分子が2掛けるエックス掛けるサインエックス、分母が1引くコサインエックスの分数の極限はいくらか。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。0。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。2分の1。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。1。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。2。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。4。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エックスを0に近づけたときの極限はいくらか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。4です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "分子と分母に、1足すコサインエックスを掛けます。分母がサインエックスの二乗になるので、式は2と、1足すコサインエックスと、サインエックスで割ったエックスの積です。エックスを0に近づけると、後ろ二つの因子はそれぞれ2と1に近づきます。積は4に近づきます。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-11",
+      "role": "summary",
+      "source_ref": "choices[5]",
+      "say": "分母をサインの二乗に直すと、基本の極限が使えます。",
+      "transform_codes": [],
+      "choice_label": "5"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "0",
+      "error_span": "0",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "1/2",
+      "error_span": "1/2",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "1",
+      "error_span": "1",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "2",
+      "error_span": "2",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "4",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "2x sin x /(1-cos x)",
+      "reading": "分子が2掛けるエックス掛けるサイン、エックス、分母が1引くコサイン、エックスの分数",
+      "meaning": "数式"
+    },
+    {
+      "literal": "x",
+      "reading": "エックス",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "→",
+      "reading": "から移る",
+      "meaning": "演算子または関係記号"
+    },
+    {
+      "literal": "1/2",
+      "reading": "2分の1",
+      "meaning": "数式"
+    },
+    {
+      "literal": "1+cos x",
+      "reading": "1足すコサイン、エックス",
+      "meaning": "数式"
+    },
+    {
+      "literal": "2(1+cos x)x/sin x",
+      "reading": "分子が2掛けるかっこ、1足すコサイン、エックス、かっこ閉じ掛けるエックス、分母がサイン、エックスの分数",
+      "meaning": "数式"
+    },
+    {
+      "literal": "x/sin x",
+      "reading": "分子がエックス、分母がサイン、エックスの分数",
+      "meaning": "数式"
+    }
+  ]
+}

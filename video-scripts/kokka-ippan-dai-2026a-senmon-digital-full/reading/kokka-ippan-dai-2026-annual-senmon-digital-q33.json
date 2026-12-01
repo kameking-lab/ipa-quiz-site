@@ -1,0 +1,371 @@
+{
+  "question_id": "kokka-ippan-dai-2026-annual-senmon-digital-q33",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018477.pdf#page=32",
+    "answer_url": "https://www.jinji.go.jp/content/000018477.pdf#page=43"
+  },
+  "original": {
+    "prompt": "関数f(t)がt≧0で定義されているとき、F(s)＝∫₀^∞ e^(－st)f(t)dt をf(t)のラプラス変換という。\nf(t)のグラフが図のように表され、f(t)＝t（0≦t＜1）、f(t)＝0（1≦t）であるとき、f(t)のラプラス変換として正しいのはどれか。\nただし、eは自然対数の底である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1/s"
+      },
+      {
+        "label_official": "2",
+        "text": "1/s²"
+      },
+      {
+        "label_official": "3",
+        "text": "1/s²－(1/s²)e^(－s)"
+      },
+      {
+        "label_official": "4",
+        "text": "1/s²－(1/s²)e^(－s)－(1/s)e^(－s)"
+      },
+      {
+        "label_official": "5",
+        "text": "1/s²－(1/s²)e^(－2s)－(1/s)e^(－2s)"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "関数エフのラプラス変換として正しいものはどれか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問33。関数のラプラス変換。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "関数エフ、引数はティー、がティーが0以上の範囲で定義されているとします。0から無限大まで、自然対数の底イーのマイナスエスティー乗と関数エフの積を、ティーについて積分した値を、大文字のエフ、引数はエス、と表し、関数エフのラプラス変換といいます。ティーが0以上1未満で関数値がティー、ティーが1以上で関数値が0のとき、ラプラス変換として正しいのはどれか。ただし、イーは自然対数の底です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-4",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "横軸は時刻ティー、縦軸は関数エフです。0から1の手前までは真っすぐ増加し、時刻1で0になって以後は0のままです。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。分子が1、分母がエスの分数。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。分子が1、分母がエスの2乗の分数。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。分子が1、分母がエスの2乗の分数引くかっこ、分子が1、分母がエスの2乗の分数、かっこ閉じ掛けるイーのマイナスエス乗。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。分子が1、分母がエスの2乗の分数引くかっこ、分子が1、分母がエスの2乗の分数、かっこ閉じ掛けるイーのマイナスエス乗引くかっこ、分子が1、分母がエスの分数、かっこ閉じ掛けるイーのマイナスエス乗。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。分子が1、分母がエスの2乗の分数引くかっこ、分子が1、分母がエスの2乗の分数、かっこ閉じ掛けるイーのマイナス2掛けるエス乗引くかっこ、分子が1、分母がエスの分数、かっこ閉じ掛けるイーのマイナス2掛けるエス乗。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "関数エフのラプラス変換として正しいものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-11",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。エスの二乗分の1から、イーのマイナスエス乗を含む二つの項を引く式です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "エフが0ではない時刻0から1まで、ティーとイーのマイナスエスティー乗の積を積分します。部分積分すると、境界の項はイーのマイナスエス乗をエスで割った値のマイナスです。残る積分は、1からイーのマイナスエス乗を引いた値を、エスの二乗で割ったものです。二つを足すと4番です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "関数値が0になる区間は、ラプラス変換の積分に寄与しません。",
+      "transform_codes": [],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1/s",
+      "error_span": "1/s",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "1/s²",
+      "error_span": "1/s²",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "1/s²－(1/s²)e^(－s)",
+      "error_span": "1/s²－(1/s²)e^(－s)",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "1/s²－(1/s²)e^(－s)－(1/s)e^(－s)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "1/s²－(1/s²)e^(－2s)－(1/s)e^(－2s)",
+      "error_span": "1/s²－(1/s²)e^(－2s)－(1/s)e^(－2s)",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "t≧0",
+      "reading": "ティーは次の値以上。0",
+      "meaning": "数式"
+    },
+    {
+      "literal": "e^(-st)f(t)dt",
+      "reading": "イーのマイナスエス掛けるティー乗掛けるエフ掛けるかっこ、ティー、かっこ閉じ掛けるディー掛けるティー",
+      "meaning": "数式"
+    },
+    {
+      "literal": "f",
+      "reading": "エフ",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "t",
+      "reading": "ティー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "F",
+      "reading": "エフ",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "s",
+      "reading": "エス",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "e",
+      "reading": "イー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "₀",
+      "reading": "の添字0",
+      "meaning": "添字"
+    },
+    {
+      "literal": "≦",
+      "reading": "以下",
+      "meaning": "演算子または関係記号"
+    },
+    {
+      "literal": "<",
+      "reading": "未満",
+      "meaning": "演算子または関係記号"
+    },
+    {
+      "literal": "=",
+      "reading": "イコール",
+      "meaning": "演算子または関係記号"
+    },
+    {
+      "literal": "∞",
+      "reading": "無限大",
+      "meaning": "演算子または関係記号"
+    },
+    {
+      "literal": "∫",
+      "reading": "積分",
+      "meaning": "記号の読み"
+    },
+    {
+      "literal": "^",
+      "reading": "の累乗",
+      "meaning": "記号の読み"
+    },
+    {
+      "literal": "(",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": ")",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": "1/s",
+      "reading": "分子が1、分母がエスの分数",
+      "meaning": "数式"
+    },
+    {
+      "literal": "1/s²",
+      "reading": "分子が1、分母がエスの2乗の分数",
+      "meaning": "数式"
+    },
+    {
+      "literal": "1/s²-(1/s²)e^(-s)",
+      "reading": "分子が1、分母がエスの2乗の分数引くかっこ、分子が1、分母がエスの2乗の分数、かっこ閉じ掛けるイーのマイナスエス乗",
+      "meaning": "数式"
+    },
+    {
+      "literal": "1/s²-(1/s²)e^(-s)-(1/s)e^(-s)",
+      "reading": "分子が1、分母がエスの2乗の分数引くかっこ、分子が1、分母がエスの2乗の分数、かっこ閉じ掛けるイーのマイナスエス乗引くかっこ、分子が1、分母がエスの分数、かっこ閉じ掛けるイーのマイナスエス乗",
+      "meaning": "数式"
+    },
+    {
+      "literal": "1/s²-(1/s²)e^(-2s)-(1/s)e^(-2s)",
+      "reading": "分子が1、分母がエスの2乗の分数引くかっこ、分子が1、分母がエスの2乗の分数、かっこ閉じ掛けるイーのマイナス2掛けるエス乗引くかっこ、分子が1、分母がエスの分数、かっこ閉じ掛けるイーのマイナス2掛けるエス乗",
+      "meaning": "数式"
+    },
+    {
+      "literal": "-e^(-s)/s",
+      "reading": "分子がマイナスイーのマイナスエス乗、分母がエスの分数",
+      "meaning": "数式"
+    },
+    {
+      "literal": "(1-e^(-s))/s²",
+      "reading": "分子が1引くイーのマイナスエス乗、分母がエスの2乗の分数",
+      "meaning": "数式"
+    },
+    {
+      "literal": "¹",
+      "reading": "の1乗",
+      "meaning": "指数"
+    },
+    {
+      "literal": "^(-st)",
+      "reading": "の、かっこ-stかっこ閉じ、乗",
+      "meaning": "指数"
+    },
+    {
+      "literal": "-",
+      "reading": "引く",
+      "meaning": "演算子または関係記号"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ]
+}

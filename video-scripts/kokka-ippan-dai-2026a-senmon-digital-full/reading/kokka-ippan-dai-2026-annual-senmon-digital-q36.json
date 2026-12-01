@@ -1,0 +1,337 @@
+{
+  "question_id": "kokka-ippan-dai-2026-annual-senmon-digital-q36",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018477.pdf#page=34",
+    "answer_url": "https://www.jinji.go.jp/content/000018477.pdf#page=43"
+  },
+  "original": {
+    "prompt": "図Ⅰは、抵抗値10 Ωの抵抗と自己インダクタンス0.1 Hのコイルとが直列に接続された負荷に、角周波数100 rad/sの正弦波交流電圧源を接続した回路である。図Ⅱのように、図Ⅰの回路の負荷に静電容量Cのコンデンサを並列に接続して、回路の力率を改善することを考える。図Ⅱの回路の力率を1にするとき、コンデンサの静電容量Cとして最も妥当なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "10 μF"
+      },
+      {
+        "label_official": "2",
+        "text": "100 μF"
+      },
+      {
+        "label_official": "3",
+        "text": "200 μF"
+      },
+      {
+        "label_official": "4",
+        "text": "500 μF"
+      },
+      {
+        "label_official": "5",
+        "text": "1000 μF"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "力率が1になる容量として最も妥当なのはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問36。交流回路の力率。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図1は、抵抗値10オームの抵抗と自己インダクタンス0.1ヘンリーのコイルとが直列に接続された負荷に、角周波数100ラジアン毎秒の正弦波交流電圧源を接続した回路である。図2のように、図1の回路の負荷に静電容量シーのコンデンサを並列に接続して、回路の力率を改善することを考える。図2の回路の力率を1にするとき、コンデンサの静電容量シーとして最も妥当なのはどれか。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-4",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "初めの回路には直列の抵抗とコイルがあり、次の回路ではその直列負荷全体と並列にコンデンサをつなぎます。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。10マイクロファラド。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。100マイクロファラド。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。200マイクロファラド。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。500マイクロファラド。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。1000マイクロファラド。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "力率が1になる容量として最も妥当なのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-11",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。500マイクロファラドです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "抵抗とコイルの直列負荷のインピーダンスは、実部10オーム、虚部10オームです。その逆数の虚部はマイナス0.05ジーメンスです。コンデンサのアドミタンスの虚部は角周波数100と容量の積なので、これがプラス0.05ジーメンスなら打ち消し合います。容量は0.0005ファラド、つまり500マイクロファラドです。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "並列回路ではアドミタンスの虚部を足し合わせて、打ち消す条件を求めます。",
+      "transform_codes": [],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "10 μF",
+      "error_span": "10 μF",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "100 μF",
+      "error_span": "100 μF",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "200 μF",
+      "error_span": "200 μF",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "500 μF",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "1000 μF",
+      "error_span": "1000 μF",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "10 Ω",
+      "reading": "10オーム",
+      "meaning": "数値の単位"
+    },
+    {
+      "literal": "0.1 H",
+      "reading": "0.1ヘンリー",
+      "meaning": "数値の単位"
+    },
+    {
+      "literal": "100 rad/s",
+      "reading": "100ラジアン毎秒",
+      "meaning": "数値の単位"
+    },
+    {
+      "literal": "Ⅰ",
+      "reading": "1",
+      "meaning": "ローマ数字の番号"
+    },
+    {
+      "literal": "Ⅱ",
+      "reading": "2",
+      "meaning": "ローマ数字の番号"
+    },
+    {
+      "literal": "C",
+      "reading": "シー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "10 μF",
+      "reading": "10マイクロファラド",
+      "meaning": "数値の単位"
+    },
+    {
+      "literal": "100 μF",
+      "reading": "100マイクロファラド",
+      "meaning": "数値の単位"
+    },
+    {
+      "literal": "200 μF",
+      "reading": "200マイクロファラド",
+      "meaning": "数値の単位"
+    },
+    {
+      "literal": "500 μF",
+      "reading": "500マイクロファラド",
+      "meaning": "数値の単位"
+    },
+    {
+      "literal": "1000 μF",
+      "reading": "1000マイクロファラド",
+      "meaning": "数値の単位"
+    },
+    {
+      "literal": "0 Ω",
+      "reading": "0オーム",
+      "meaning": "数値の単位"
+    },
+    {
+      "literal": "05 S",
+      "reading": "05ジーメンス",
+      "meaning": "数値の単位"
+    },
+    {
+      "literal": "0.0005 F",
+      "reading": "0.0005ファラド",
+      "meaning": "数値の単位"
+    },
+    {
+      "literal": "RL",
+      "reading": "アール掛けるエル",
+      "meaning": "数式"
+    },
+    {
+      "literal": "10+j10",
+      "reading": "10足すジェイ掛ける10",
+      "meaning": "数式"
+    },
+    {
+      "literal": "0.05-j0.05",
+      "reading": "0.05引くジェイ掛ける0.05",
+      "meaning": "数式"
+    },
+    {
+      "literal": "100C=0.05",
+      "reading": "100掛けるシーイコール0.05",
+      "meaning": "数式"
+    },
+    {
+      "literal": "C=0.0005",
+      "reading": "シーイコール0.0005",
+      "meaning": "数式"
+    },
+    {
+      "literal": "=",
+      "reading": "イコール",
+      "meaning": "演算子または関係記号"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ]
+}

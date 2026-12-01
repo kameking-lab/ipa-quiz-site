@@ -1,0 +1,226 @@
+{
+  "question_id": "kokka-ippan-dai-2026-annual-senmon-digital-q09",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018477.pdf#page=6",
+    "answer_url": "https://www.jinji.go.jp/content/000018477.pdf#page=43"
+  },
+  "original": {
+    "prompt": "2進数で表された次の数を5進数で表したものとして正しいのはどれか。",
+    "conditions": [
+      "1110101"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "341"
+      },
+      {
+        "label_official": "2",
+        "text": "343"
+      },
+      {
+        "label_official": "3",
+        "text": "432"
+      },
+      {
+        "label_official": "4",
+        "text": "441"
+      },
+      {
+        "label_official": "5",
+        "text": "443"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "この数を5進数で表したものとして正しいものはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。二進数と五進数。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "2進数で表された1、1、1、0、1、0、1を、5進数で表したものとして正しいのはどれか。",
+      "transform_codes": [
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "1、1、1、0、1、0、1。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。3、4、1。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。3、4、3。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。4、3、2。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。4、4、1。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。4、4、3。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-9",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この数を5進数で表したものとして正しいものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-10",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。4、3、2です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "右から0、2、4、5、6番目の桁が1です。対応する2の累乗、1、4、16、32、64を足すと117です。117は25が四つと5が三つと1が二つの合計なので、5進数では4、3、2です。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-12",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "桁の位置に対応する底の累乗で、同じ値を表し直します。",
+      "transform_codes": [],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "341",
+      "error_span": "341",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "343",
+      "error_span": "343",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "432",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "441",
+      "error_span": "441",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "443",
+      "error_span": "443",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-11"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1110101₂=64+32+16+4+1=117",
+      "reading": "1110101の添字2イコール64足す32足す16足す4足す1イコール117",
+      "meaning": "数式"
+    },
+    {
+      "literal": "117=4×25+3×5+2",
+      "reading": "117イコール4掛ける25足す3掛ける5足す2",
+      "meaning": "数式"
+    }
+  ]
+}

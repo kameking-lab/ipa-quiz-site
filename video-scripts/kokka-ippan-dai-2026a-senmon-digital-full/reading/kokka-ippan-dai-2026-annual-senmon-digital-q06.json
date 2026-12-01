@@ -1,0 +1,268 @@
+{
+  "question_id": "kokka-ippan-dai-2026-annual-senmon-digital-q06",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018477.pdf#page=4",
+    "answer_url": "https://www.jinji.go.jp/content/000018477.pdf#page=43"
+  },
+  "original": {
+    "prompt": "4log₄(3x＋2y)＝log₂(2x)＋log₂(3y)＋2 のとき、12xy /（6x²＋2xy＋y²）はいくらか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "3/4"
+      },
+      {
+        "label_official": "2",
+        "text": "1"
+      },
+      {
+        "label_official": "3",
+        "text": "36/35"
+      },
+      {
+        "label_official": "4",
+        "text": "4/3"
+      },
+      {
+        "label_official": "5",
+        "text": "8/5"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "対数方程式の条件を満たすとき、求める分数の値はいくらか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。対数方程式。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "4掛ける底が4の対数、真数はかっこ、3掛けるエックス足す2掛けるワイ、かっこ閉じイコール底が2の対数、真数はかっこ、2掛けるエックス、かっこ閉じ足す底が2の対数、真数はかっこ、3掛けるワイ、かっこ閉じ足す2のとき、分子が12掛けるエックス掛けるワイ、分母が6掛けるエックスの2乗足す2掛けるエックス掛けるワイ足すワイの2乗の分数はいくらか。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。4分の3。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。1。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。35分の36。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。3分の4。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。5分の8。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "対数方程式の条件を満たすとき、求める分数の値はいくらか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。5分の8です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "底を2にそろえて整理するとかっこ、3掛けるエックス足す2掛けるワイ、かっこ閉じの2乗イコール24掛けるエックス掛けるワイ、すなわちかっこ、3掛けるエックス引く2掛けるワイ、かっこ閉じの2乗イコール0になります。エックス、ワイイコール2、3を与式に代入すると45分の72イコール5分の8です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-11",
+      "role": "summary",
+      "source_ref": "choices[5]",
+      "say": "対数の底をそろえると、積と平方の関係が見えてきます。",
+      "transform_codes": [],
+      "choice_label": "5"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "3/4",
+      "error_span": "3/4",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "1",
+      "error_span": "1",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "36/35",
+      "error_span": "36/35",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "4/3",
+      "error_span": "4/3",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "8/5",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "4log₄(3x+2y)=log₂(2x)+log₂(3y)+2",
+      "reading": "4掛ける底が4の対数、真数はかっこ、3掛けるエックス足す2掛けるワイ、かっこ閉じイコール底が2の対数、真数はかっこ、2掛けるエックス、かっこ閉じ足す底が2の対数、真数はかっこ、3掛けるワイ、かっこ閉じ足す2",
+      "meaning": "数式"
+    },
+    {
+      "literal": "12xy /(6x²+2xy+y²)",
+      "reading": "分子が12掛けるエックス掛けるワイ、分母が6掛けるエックスの2乗足す2掛けるエックス掛けるワイ足すワイの2乗の分数",
+      "meaning": "数式"
+    },
+    {
+      "literal": "3/4",
+      "reading": "4分の3",
+      "meaning": "数式"
+    },
+    {
+      "literal": "36/35",
+      "reading": "35分の36",
+      "meaning": "数式"
+    },
+    {
+      "literal": "4/3",
+      "reading": "3分の4",
+      "meaning": "数式"
+    },
+    {
+      "literal": "8/5",
+      "reading": "5分の8",
+      "meaning": "数式"
+    },
+    {
+      "literal": "(3x+2y)²=24xy",
+      "reading": "かっこ、3掛けるエックス足す2掛けるワイ、かっこ閉じの2乗イコール24掛けるエックス掛けるワイ",
+      "meaning": "数式"
+    },
+    {
+      "literal": "(3x-2y)²=0",
+      "reading": "かっこ、3掛けるエックス引く2掛けるワイ、かっこ閉じの2乗イコール0",
+      "meaning": "数式"
+    },
+    {
+      "literal": "y=2",
+      "reading": "ワイイコール2",
+      "meaning": "数式"
+    },
+    {
+      "literal": "72/45=8/5",
+      "reading": "45分の72イコール5分の8",
+      "meaning": "数式"
+    },
+    {
+      "literal": "x",
+      "reading": "エックス",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": ":",
+      "reading": "、",
+      "meaning": "記号の読み"
+    }
+  ]
+}

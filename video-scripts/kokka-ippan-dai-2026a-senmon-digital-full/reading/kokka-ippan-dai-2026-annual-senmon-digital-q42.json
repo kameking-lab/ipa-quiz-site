@@ -1,0 +1,267 @@
+{
+  "question_id": "kokka-ippan-dai-2026-annual-senmon-digital-q42",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018477.pdf#page=41",
+    "answer_url": "https://www.jinji.go.jp/content/000018477.pdf#page=43"
+  },
+  "original": {
+    "prompt": "図のバイポーラトランジスタにおいて、端子B、C、Eは、それぞれベース、コレクタ、エミッタの端子を示している。図のように、コレクタ電流、エミッタ電流がそれぞれ8 mA、8.08 mAのとき、エミッタ接地電流増幅率として最も妥当なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0.01"
+      },
+      {
+        "label_official": "2",
+        "text": "1.01"
+      },
+      {
+        "label_official": "3",
+        "text": "10"
+      },
+      {
+        "label_official": "4",
+        "text": "50"
+      },
+      {
+        "label_official": "5",
+        "text": "100"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "エミッタ接地電流増幅率として最も妥当なのはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問42。バイポーラトランジスタ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のバイポーラトランジスタにおいて、端子ビー、シー、イーは、それぞれベース、コレクタ、エミッタの端子を示している。図のように、コレクタ電流、エミッタ電流がそれぞれ8ミリアンペア、8.08ミリアンペアのとき、エミッタ接地電流増幅率として最も妥当なのはどれか。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-4",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "トランジスタのコレクタに8ミリアンペアが流れ込み、エミッタから8.08ミリアンペアが流れ出ます。残りの端子がベースです。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。0.01。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。1.01。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。10。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。50。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。100。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エミッタ接地電流増幅率として最も妥当なのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-11",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。100です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "エミッタ電流とコレクタ電流の差からベース電流は0.08ミリアンペアです。エミッタ接地電流増幅率はコレクタ電流をベース電流で割った分子が8、分母が0.08の分数イコール100となります。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[5]",
+      "say": "コレクタ電流とエミッタ電流の差から、ベース電流を求められます。",
+      "transform_codes": [],
+      "choice_label": "5"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "0.01",
+      "error_span": "0.01",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "1.01",
+      "error_span": "1.01",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "10",
+      "error_span": "10",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "50",
+      "error_span": "50",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "100",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "8 mA",
+      "reading": "8ミリアンペア",
+      "meaning": "数値の単位"
+    },
+    {
+      "literal": "8.08 mA",
+      "reading": "8.08ミリアンペア",
+      "meaning": "数値の単位"
+    },
+    {
+      "literal": "B",
+      "reading": "ビー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "C",
+      "reading": "シー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "E",
+      "reading": "イー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "0.08 mA",
+      "reading": "0.08ミリアンペア",
+      "meaning": "数値の単位"
+    },
+    {
+      "literal": "8/0.08=100",
+      "reading": "分子が8、分母が0.08の分数イコール100",
+      "meaning": "数式"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ]
+}

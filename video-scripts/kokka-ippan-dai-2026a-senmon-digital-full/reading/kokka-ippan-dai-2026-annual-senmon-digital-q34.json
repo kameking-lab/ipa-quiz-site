@@ -1,0 +1,296 @@
+{
+  "question_id": "kokka-ippan-dai-2026-annual-senmon-digital-q34",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018477.pdf#page=32",
+    "answer_url": "https://www.jinji.go.jp/content/000018477.pdf#page=43"
+  },
+  "original": {
+    "prompt": "有効数字に関する次の記述の㋐、㋑に当てはまるものの組合せとして最も妥当なのはどれか。",
+    "conditions": [
+      "「ある量の測定値が0.03であったとき、この値の有効数字は［㋐］桁である。また、測定値2.3×10³と0.03を、有効数字の桁数を考慮して乗算すると、結果は［㋑］となる。」"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1／6.9×10"
+      },
+      {
+        "label_official": "2",
+        "text": "1／7.0×10"
+      },
+      {
+        "label_official": "3",
+        "text": "1／7×10"
+      },
+      {
+        "label_official": "4",
+        "text": "3／6.9×10"
+      },
+      {
+        "label_official": "5",
+        "text": "3／7×10"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "有効数字の空欄アとイの組合せとして最も妥当なのはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問34。有効数字。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "有効数字に関する次の記述の空欄ア、空欄イに当てはまるものの組合せとして最も妥当なのはどれか。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ある量の測定値が0.03であったとき、この値の有効数字は空欄ア桁である。また、測定値2.3掛ける10の3乗と0.03を、有効数字の桁数を考慮して乗算すると、結果は空欄イとなる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。空欄アは、1。空欄イは、6.9掛ける10。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。空欄アは、1。空欄イは、7.0掛ける10。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。空欄アは、1。空欄イは、7掛ける10。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。空欄アは、3。空欄イは、6.9掛ける10。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。空欄アは、3。空欄イは、7掛ける10。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-9",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "有効数字の空欄アとイの組合せとして最も妥当なのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-10",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。空欄アは、1。空欄イは、7掛ける10です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "0.03の先頭の0は位を示すだけで、有効数字は3の1桁です。積69を1桁に丸めると7掛ける10になります。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-12",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "先頭の0は桁の位置を示し、乗算結果は少ない方の有効数字にそろえます。",
+      "transform_codes": [],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1／6.9×10",
+      "error_span": "1／6.9×10",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "1／7.0×10",
+      "error_span": "1／7.0×10",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "1／7×10",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "3／6.9×10",
+      "error_span": "3／6.9×10",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "3／7×10",
+      "error_span": "3／7×10",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-11"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "㋐",
+      "reading": "空欄ア",
+      "meaning": "記述または空欄のラベル"
+    },
+    {
+      "literal": "㋑",
+      "reading": "空欄イ",
+      "meaning": "記述または空欄のラベル"
+    },
+    {
+      "literal": "[㋐]",
+      "reading": "空欄ア",
+      "meaning": "空欄または項目のラベル"
+    },
+    {
+      "literal": "[㋑]",
+      "reading": "空欄イ",
+      "meaning": "空欄または項目のラベル"
+    },
+    {
+      "literal": "2.3×10³",
+      "reading": "2.3掛ける10の3乗",
+      "meaning": "数式"
+    },
+    {
+      "literal": "「",
+      "reading": "、",
+      "meaning": "引用・括弧の区切り"
+    },
+    {
+      "literal": "」",
+      "reading": "、",
+      "meaning": "引用・括弧の区切り"
+    },
+    {
+      "literal": "6.9×10",
+      "reading": "6.9掛ける10",
+      "meaning": "数式"
+    },
+    {
+      "literal": "1/6.9×10",
+      "reading": "分子が1、分母が6.9の分数掛ける10",
+      "meaning": "数式"
+    },
+    {
+      "literal": "7.0×10",
+      "reading": "7.0掛ける10",
+      "meaning": "数式"
+    },
+    {
+      "literal": "1/7.0×10",
+      "reading": "分子が1、分母が7.0の分数掛ける10",
+      "meaning": "数式"
+    },
+    {
+      "literal": "7×10",
+      "reading": "7掛ける10",
+      "meaning": "数式"
+    },
+    {
+      "literal": "1/7×10",
+      "reading": "7分の1掛ける10",
+      "meaning": "数式"
+    },
+    {
+      "literal": "3/6.9×10",
+      "reading": "分子が3、分母が6.9の分数掛ける10",
+      "meaning": "数式"
+    },
+    {
+      "literal": "3/7×10",
+      "reading": "7分の3掛ける10",
+      "meaning": "数式"
+    }
+  ]
+}

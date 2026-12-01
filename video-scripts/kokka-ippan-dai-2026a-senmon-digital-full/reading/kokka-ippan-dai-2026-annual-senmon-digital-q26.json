@@ -1,0 +1,295 @@
+{
+  "question_id": "kokka-ippan-dai-2026-annual-senmon-digital-q26",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018477.pdf#page=25",
+    "answer_url": "https://www.jinji.go.jp/content/000018477.pdf#page=43"
+  },
+  "original": {
+    "prompt": "ハフマン符号に関する次の記述の㋐、㋑、㋒に当てはまるものの組合せとして最も妥当なのはどれか。",
+    "conditions": [
+      "「ハフマン符号は［㋐］するための符号である。ハフマン符号の［㋑］は語頭符号の中で最小である。語頭符号の［㋑］は［㋒］未満にならないことが知られている。」"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "誤りを訂正／符号化率／通信路の通信路容量"
+      },
+      {
+        "label_official": "2",
+        "text": "誤りを訂正／復号誤り確率／情報源のエントロピー"
+      },
+      {
+        "label_official": "3",
+        "text": "誤りを訂正／平均符号語長／情報源のエントロピー"
+      },
+      {
+        "label_official": "4",
+        "text": "データを圧縮／符号化率／通信路の通信路容量"
+      },
+      {
+        "label_official": "5",
+        "text": "データを圧縮／平均符号語長／情報源のエントロピー"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "ハフマン符号の空欄アからウの組合せとして最も妥当なのはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問26。ハフマン符号。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ハフマン符号に関する次の記述の空欄ア、空欄イ、空欄ウに当てはまるものの組合せとして最も妥当なのはどれか。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ハフマン符号は空欄アするための符号である。ハフマン符号の空欄イは語頭符号の中で最小である。語頭符号の空欄イは空欄ウ未満にならないことが知られている。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。空欄アは、誤りを訂正。空欄イは、符号化率。空欄ウは、通信路の通信路容量。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。空欄アは、誤りを訂正。空欄イは、復号誤り確率。空欄ウは、情報源のエントロピー。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。空欄アは、誤りを訂正。空欄イは、平均符号語長。空欄ウは、情報源のエントロピー。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。空欄アは、データを圧縮。空欄イは、符号化率。空欄ウは、通信路の通信路容量。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。空欄アは、データを圧縮。空欄イは、平均符号語長。空欄ウは、情報源のエントロピー。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-9",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ハフマン符号の空欄アからウの組合せとして最も妥当なのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-10",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。空欄アは、データを圧縮。空欄イは、平均符号語長。空欄ウは、情報源のエントロピーです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "ハフマン符号は頻出する記号ほど短い符号を割り当てる圧縮方式で、接頭語条件を満たす符号の平均符号語長を最小にする。その平均長は情報源のエントロピーを下回らない。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "ハフマン符号は頻出する記号に短い符号語を割り当てる圧縮用の符号です。最小にするのは通信路符号の符号化率ではなく、情報源の平均符号語長です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "情報源のエントロピーが下限となるのは平均符号語長です。ハフマン符号の目的は誤りを訂正することではなく、可逆にデータ量を減らすことです。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "平均符号語長と情報源のエントロピーの関係は妥当です。目的は頻度に合わせてデータを圧縮することであり、誤り訂正用ではありません。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "圧縮用という点は正しい。最小にするのは平均符号語長であり、その下限は通信路容量ではなく情報源のエントロピーです。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-16",
+      "role": "summary",
+      "source_ref": "choices[5]",
+      "say": "頻度の違いを符号の長さに反映させると、平均符号語長を短くできます。",
+      "transform_codes": [],
+      "choice_label": "5"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "誤りを訂正／符号化率／通信路の通信路容量",
+      "error_span": "誤りを訂正／符号化率／通信路の通信路容量",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "誤りを訂正／復号誤り確率／情報源のエントロピー",
+      "error_span": "誤りを訂正／復号誤り確率／情報源のエントロピー",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "誤りを訂正／平均符号語長／情報源のエントロピー",
+      "error_span": "誤りを訂正／平均符号語長／情報源のエントロピー",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "データを圧縮／符号化率／通信路の通信路容量",
+      "error_span": "データを圧縮／符号化率／通信路の通信路容量",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-15"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "データを圧縮／平均符号語長／情報源のエントロピー",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "㋐",
+      "reading": "空欄ア",
+      "meaning": "記述または空欄のラベル"
+    },
+    {
+      "literal": "㋑",
+      "reading": "空欄イ",
+      "meaning": "記述または空欄のラベル"
+    },
+    {
+      "literal": "㋒",
+      "reading": "空欄ウ",
+      "meaning": "記述または空欄のラベル"
+    },
+    {
+      "literal": "[㋐]",
+      "reading": "空欄ア",
+      "meaning": "空欄または項目のラベル"
+    },
+    {
+      "literal": "[㋑]",
+      "reading": "空欄イ",
+      "meaning": "空欄または項目のラベル"
+    },
+    {
+      "literal": "[㋒]",
+      "reading": "空欄ウ",
+      "meaning": "空欄または項目のラベル"
+    },
+    {
+      "literal": "「",
+      "reading": "、",
+      "meaning": "引用・括弧の区切り"
+    },
+    {
+      "literal": "」",
+      "reading": "、",
+      "meaning": "引用・括弧の区切り"
+    },
+    {
+      "literal": "/",
+      "reading": "、",
+      "meaning": "記号の読み"
+    }
+  ]
+}

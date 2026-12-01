@@ -1,0 +1,262 @@
+{
+  "question_id": "kokka-ippan-dai-2026-annual-senmon-digital-q21",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018477.pdf#page=16",
+    "answer_url": "https://www.jinji.go.jp/content/000018477.pdf#page=43"
+  },
+  "original": {
+    "prompt": "次の㋐～㋔のうち、いずれかの頂点から一筆書きを行うことができるグラフとして妥当なもののみを全て挙げているのはどれか。\nただし、グラフを描く際には、頂点から頂点へ線分を引くものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "㋐、㋒、㋓"
+      },
+      {
+        "label_official": "2",
+        "text": "㋑、㋔"
+      },
+      {
+        "label_official": "3",
+        "text": "㋑、㋒"
+      },
+      {
+        "label_official": "4",
+        "text": "㋑、㋓、㋔"
+      },
+      {
+        "label_official": "5",
+        "text": "㋓、㋔"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "一筆書きできるグラフとして妥当なもののみを全て挙げているのはどれか。",
+    "direction": "correct",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。グラフの一筆書き。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述アから記述オのうち、いずれかの頂点から一筆書きを行うことができるグラフとして妥当なもののみを全て挙げているのはどれか。ただし、グラフを描く際には、頂点から頂点へ線分を引くものとする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-4",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "五つの連結グラフがあります。外周に沿う辺と、離れた頂点を結ぶ辺の配置が、記述アからオで異なります。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。記述ア、記述ウ、記述エ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。記述イ、記述オ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。記述イ、記述ウ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。記述イ、記述エ、記述オ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。記述エ、記述オ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "一筆書きできるグラフとして妥当なもののみを全て挙げているのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-11",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。記述イ、記述エ、記述オです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "連結グラフが一筆書きできるのは、次数が奇数の頂点が0個か2個の場合です。記述イ、記述エ、記述オがこの条件を満たします。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "一筆書きの判定では、辺の数が奇数になる頂点の個数を数えます。",
+      "transform_codes": [],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "㋐、㋒、㋓",
+      "error_span": "㋐、㋒、㋓",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "㋑、㋔",
+      "error_span": "㋑、㋔",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "㋑、㋒",
+      "error_span": "㋑、㋒",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "㋑、㋓、㋔",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "㋓、㋔",
+      "error_span": "㋓、㋔",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "reading": "から",
+      "meaning": "範囲"
+    },
+    {
+      "literal": "㋐",
+      "reading": "記述ア",
+      "meaning": "記述または空欄のラベル"
+    },
+    {
+      "literal": "㋔",
+      "reading": "記述オ",
+      "meaning": "記述または空欄のラベル"
+    },
+    {
+      "literal": "㋒",
+      "reading": "記述ウ",
+      "meaning": "記述または空欄のラベル"
+    },
+    {
+      "literal": "㋓",
+      "reading": "記述エ",
+      "meaning": "記述または空欄のラベル"
+    },
+    {
+      "literal": "㋑",
+      "reading": "記述イ",
+      "meaning": "記述または空欄のラベル"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ]
+}

@@ -1,0 +1,296 @@
+{
+  "question_id": "kokka-ippan-dai-2026-annual-senmon-digital-q40",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018477.pdf#page=39",
+    "answer_url": "https://www.jinji.go.jp/content/000018477.pdf#page=43"
+  },
+  "original": {
+    "prompt": "以下のC言語で定義される関数move_diskについて、n＝4、a＝1、b＝2を入力したときの実行結果を以下に示す。実行結果の空欄㋐に表示される数字として最も妥当なのはどれか。\nただし、プログラムの動作に必要なヘッダーファイルは適切に読み込まれるものとする。",
+    "conditions": [
+      "実行結果：\nStep 1: Move disk 1 from 1 to 3\n（中略）\nStep ［㋐］: Move disk 3 from 3 to 2\n（中略）\nStep 15: Move disk 1 from 3 to 2"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "4"
+      },
+      {
+        "label_official": "2",
+        "text": "6"
+      },
+      {
+        "label_official": "3",
+        "text": "8"
+      },
+      {
+        "label_official": "4",
+        "text": "10"
+      },
+      {
+        "label_official": "5",
+        "text": "12"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "実行結果の空欄アに入る数字として最も妥当なのはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問40。円盤を移す再帰関数。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "シー言語で定義される関数ムーブディスクに、エヌが4、エーが1、ビーが2を入力したときの実行結果を読みます。実行結果の空欄アに表示される数字として最も妥当なのはどれか。ただし、プログラムの動作に必要なヘッダーファイルは適切に読み込まれるものとする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "実行結果。ステップ1では、円盤1を棒1から棒3へ移す。中略。ステップの空欄アでは、円盤3を棒3から棒2へ移す。中略。ステップ15では、円盤1を棒3から棒2へ移す。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-5",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "関数は円盤が2枚以上なら、まず小さい円盤を、6から出発先と移動先の番号を引いた番号の棒に移します。次に一番大きい円盤の移動を表示して手順番号を1増やし、最後に小さい円盤を目的の棒に移します。手順番号の初期値は1です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。4。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。6。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。8。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。10。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。12。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "実行結果の空欄アに入る数字として最も妥当なのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-12",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。12です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "最初の七手で小さい三枚を棒3へ移し、手順8で円盤4を棒2へ移す。次の三手で小さい二枚を棒1へ移すので、棒3から棒2への円盤3の移動は手順12になります。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-14",
+      "role": "summary",
+      "source_ref": "choices[5]",
+      "say": "再帰の前半と後半の間に、一番大きい円盤の移動が一手入ります。",
+      "transform_codes": [],
+      "choice_label": "5"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "4",
+      "error_span": "4",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "6",
+      "error_span": "6",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "8",
+      "error_span": "8",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "10",
+      "error_span": "10",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "12",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "㋐",
+      "reading": "空欄ア",
+      "meaning": "記述または空欄のラベル"
+    },
+    {
+      "literal": "n=4",
+      "reading": "エヌイコール4",
+      "meaning": "数式"
+    },
+    {
+      "literal": "a=1",
+      "reading": "エーイコール1",
+      "meaning": "数式"
+    },
+    {
+      "literal": "b=2",
+      "reading": "ビーイコール2",
+      "meaning": "数式"
+    },
+    {
+      "literal": "C",
+      "reading": "シー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "_",
+      "reading": "の添字",
+      "meaning": "記号の読み"
+    },
+    {
+      "literal": "[㋐]",
+      "reading": "空欄ア",
+      "meaning": "空欄または項目のラベル"
+    },
+    {
+      "literal": ":",
+      "reading": "、",
+      "meaning": "記号の読み"
+    },
+    {
+      "literal": "(",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": ")",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ]
+}

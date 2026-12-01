@@ -1,0 +1,378 @@
+{
+  "question_id": "kokka-ippan-dai-2026-annual-senmon-digital-q23",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018477.pdf#page=18",
+    "answer_url": "https://www.jinji.go.jp/content/000018477.pdf#page=43"
+  },
+  "original": {
+    "prompt": "論理回路に関する次の記述の㋐、㋑、㋒に当てはまるものの組合せとして最も妥当なのはどれか。",
+    "conditions": [
+      "「NAND回路は、それ自体を組み合わせて全ての回路（本問においては、AND、OR、NOT、NAND、NOR及びXORの回路を指す。）を実現することができる。例えば、図のように最低二つのNANDゲートを用いることで［㋐］回路を、最低［㋑］つのNANDゲートを用いることでXOR回路を実現できる。他方、NOR回路については、最低三つのNORゲートを用いることで［㋐］回路を、最低五つのNORゲートを用いることでXOR回路を実現できる。NOR回路は、NAND回路と［㋒］。」"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "AND／四／異なり、それ自体を組み合わせても実現できない回路がある"
+      },
+      {
+        "label_official": "2",
+        "text": "AND／四／同様、それ自体を組み合わせて全ての回路を実現できる"
+      },
+      {
+        "label_official": "3",
+        "text": "AND／五／同様、それ自体を組み合わせて全ての回路を実現できる"
+      },
+      {
+        "label_official": "4",
+        "text": "OR／四／異なり、それ自体を組み合わせても実現できない回路がある"
+      },
+      {
+        "label_official": "5",
+        "text": "OR／五／同様、それ自体を組み合わせて全ての回路を実現できる"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "論理回路の空欄アからウの組合せとして最も妥当なのはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。論理ゲートの組合せ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "論理回路に関する次の記述の空欄ア、空欄イ、空欄ウに当てはまるものの組合せとして最も妥当なのはどれか。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ナンド回路は、それ自体を組み合わせて全ての回路、本問においては、アンド、オー掛けるアール、ノット、ナンド、ノア及びエックスオアの回路を指す。を実現することができる。例えば、図のように最低二つのナンドゲートを用いることで空欄ア回路を、最低空欄イつのナンドゲートを用いることでエックスオア回路を実現できる。他方、ノア回路については、最低三つのノアゲートを用いることで空欄ア回路を、最低五つのノアゲートを用いることでエックスオア回路を実現できる。ノア回路は、ナンド回路と空欄ウ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-5",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "二つのナンドゲートが直列に並び、最初のゲートの出力を次のゲートの二つの入力に入れます。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。空欄アは、アンド。空欄イは、四。空欄ウは、異なり、それ自体を組み合わせても実現できない回路がある。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。空欄アは、アンド。空欄イは、四。空欄ウは、同様、それ自体を組み合わせて全ての回路を実現できる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。空欄アは、アンド。空欄イは、五。空欄ウは、同様、それ自体を組み合わせて全ての回路を実現できる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。空欄アは、オー掛けるアール。空欄イは、四。空欄ウは、異なり、それ自体を組み合わせても実現できない回路がある。",
+      "transform_codes": [
+        "format",
+        "label",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。空欄アは、オー掛けるアール。空欄イは、五。空欄ウは、同様、それ自体を組み合わせて全ての回路を実現できる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "論理回路の空欄アからウの組合せとして最も妥当なのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-12",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。空欄アは、アンド。空欄イは、四。空欄ウは、同様、それ自体を組み合わせて全ての回路を実現できるです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "図の二段目は同じ信号を二入力に与えるため、ナンドの出力を反転してアンドとなります。ナンド四つでエックスオアを実現でき、ノアも単独の組合せで全ての基本回路を実現できます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "出力を反転する図はアンドを実現し、ナンド四つでエックスオアを作ることができます。ノアでもノット・オー掛けるアール・アンドが作れるため、実現できない回路があるという記述は誤りです。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "アンドの判断とノアの完全性は妥当です。ナンドによるエックスオアでは最初のナンドの出力を二つの中間ゲートで共有できるため、四つのゲートで足りる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "図の後段はナンド出力を反転するので、得られるのはオー掛けるアールではなくアンドです。ノアは入力を束ねるとノットになり、ノットを組み合わせてアンドとオー掛けるアールを作れる。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-17",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "ノアの完全性は妥当だが、図の出力はアンドです。ナンドでエックスオアを実現するには、両方の入力を受ける最初のゲートと二つの中間ゲート、最後のゲートの四つで足りる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-18",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "同じ信号をナンドの二入力に入れると、その信号が反転します。",
+      "transform_codes": [],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "AND／四／異なり、それ自体を組み合わせても実現できない回路がある",
+      "error_span": "AND／四／異なり、それ自体を組み合わせても実現できない回路がある",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "AND／四／同様、それ自体を組み合わせて全ての回路を実現できる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "AND／五／同様、それ自体を組み合わせて全ての回路を実現できる",
+      "error_span": "AND／五／同様、それ自体を組み合わせて全ての回路を実現できる",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-15"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "OR／四／異なり、それ自体を組み合わせても実現できない回路がある",
+      "error_span": "OR／四／異なり、それ自体を組み合わせても実現できない回路がある",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-16"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "OR／五／同様、それ自体を組み合わせて全ての回路を実現できる",
+      "error_span": "OR／五／同様、それ自体を組み合わせて全ての回路を実現できる",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-17"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "㋐",
+      "reading": "空欄ア",
+      "meaning": "記述または空欄のラベル"
+    },
+    {
+      "literal": "㋑",
+      "reading": "空欄イ",
+      "meaning": "記述または空欄のラベル"
+    },
+    {
+      "literal": "㋒",
+      "reading": "空欄ウ",
+      "meaning": "記述または空欄のラベル"
+    },
+    {
+      "literal": "[㋐]",
+      "reading": "空欄ア",
+      "meaning": "空欄または項目のラベル"
+    },
+    {
+      "literal": "[㋑]",
+      "reading": "空欄イ",
+      "meaning": "空欄または項目のラベル"
+    },
+    {
+      "literal": "[㋒]",
+      "reading": "空欄ウ",
+      "meaning": "空欄または項目のラベル"
+    },
+    {
+      "literal": "OR",
+      "reading": "オー掛けるアール",
+      "meaning": "数式"
+    },
+    {
+      "literal": "NAND",
+      "reading": "ナンド",
+      "meaning": "略語・用語の読み"
+    },
+    {
+      "literal": "AND",
+      "reading": "アンド",
+      "meaning": "略語・用語の読み"
+    },
+    {
+      "literal": "NOT",
+      "reading": "ノット",
+      "meaning": "略語・用語の読み"
+    },
+    {
+      "literal": "NOR",
+      "reading": "ノア",
+      "meaning": "略語・用語の読み"
+    },
+    {
+      "literal": "XOR",
+      "reading": "エックスオア",
+      "meaning": "略語・用語の読み"
+    },
+    {
+      "literal": "「",
+      "reading": "、",
+      "meaning": "引用・括弧の区切り"
+    },
+    {
+      "literal": "」",
+      "reading": "、",
+      "meaning": "引用・括弧の区切り"
+    },
+    {
+      "literal": "(",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": ")",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": "/",
+      "reading": "、",
+      "meaning": "記号の読み"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ]
+}

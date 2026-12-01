@@ -1,0 +1,312 @@
+{
+  "question_id": "kokka-ippan-dai-2026-annual-senmon-digital-q32",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018477.pdf#page=31",
+    "answer_url": "https://www.jinji.go.jp/content/000018477.pdf#page=43"
+  },
+  "original": {
+    "prompt": "図のような、抵抗値Rの抵抗、静電容量Cのコンデンサ、電圧Eの直流電圧源、スイッチSから成る回路がある。最初、コンデンサに電荷は蓄えられておらず、Sは開いていた。時刻t＝0でSを閉じた後、tにおけるコンデンサの両端にかかる電圧v_Cとして最も妥当なのはどれか。\nただし、eは自然対数の底である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "E[1－e^(－Ct/R)]"
+      },
+      {
+        "label_official": "2",
+        "text": "E[1－e^(－t/(CR))]"
+      },
+      {
+        "label_official": "3",
+        "text": "E[1－e^(－Rt/C)]"
+      },
+      {
+        "label_official": "4",
+        "text": "Ee^(－Ct/R)"
+      },
+      {
+        "label_official": "5",
+        "text": "Ee^(－t/(CR))"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "時刻ティーのコンデンサの両端の電圧として最も妥当なのはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問32。コンデンサの充電。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のような、抵抗値アールの抵抗、静電容量シーのコンデンサ、電圧イーの直流電圧源、スイッチエスから成る回路がある。最初、コンデンサに電荷は蓄えられておらず、エスは開いていた。時刻ティーイコール0でエスを閉じた後、ティーにおけるコンデンサの両端にかかる電圧ブイの添字シーとして最も妥当なのはどれか。ただし、イーは自然対数の底である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-4",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "電源、抵抗、コンデンサ、スイッチが一つの輪につながります。求める電圧はコンデンサの両端の電圧です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。イー掛けるかっこ、1引くイーの分子がマイナスシー掛けるティー、分母がアールの分数乗、かっこ閉じ。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。イー掛けるかっこ、1引くイーの分子がマイナスティー、分母がシー掛けるアールの分数乗、かっこ閉じ。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。イー掛けるかっこ、1引くイーの分子がマイナスアール掛けるティー、分母がシーの分数乗、かっこ閉じ。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。イー掛けるイーの分子がマイナスシー掛けるティー、分母がアールの分数乗。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。イー掛けるイーの分子がマイナスティー、分母がシー掛けるアールの分数乗。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "時刻ティーのコンデンサの両端の電圧として最も妥当なのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-11",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。電源電圧に、1から自然対数の底の指数関数を引いた値を掛ける式で、指数は抵抗と容量の積で時刻を割った値にマイナスを付けたものです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "抵抗とコンデンサに同じ電流が流れます。抵抗の電圧とコンデンサの電圧を足すと電源電圧に等しくなります。初めのコンデンサの電圧は0なので、はじめは急速に上がり、抵抗と容量の積で決まる速さで電源電圧に近づく式になります。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "抵抗と容量の積が、充電電圧の変化の速さを決めます。",
+      "transform_codes": [],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "E[1－e^(－Ct/R)]",
+      "error_span": "E[1－e^(－Ct/R)]",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "E[1－e^(－t/(CR))]",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "E[1－e^(－Rt/C)]",
+      "error_span": "E[1－e^(－Rt/C)]",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "Ee^(－Ct/R)",
+      "error_span": "Ee^(－Ct/R)",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "Ee^(－t/(CR))",
+      "error_span": "Ee^(－t/(CR))",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "t=0",
+      "reading": "ティーイコール0",
+      "meaning": "数式"
+    },
+    {
+      "literal": "v_C",
+      "reading": "ブイの添字シー",
+      "meaning": "数式"
+    },
+    {
+      "literal": "R",
+      "reading": "アール",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "C",
+      "reading": "シー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "E",
+      "reading": "イー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "S",
+      "reading": "エス",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "t",
+      "reading": "ティー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "e",
+      "reading": "イー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "E[1-e^(-Ct/R)]",
+      "reading": "イー掛けるかっこ、1引くイーの分子がマイナスシー掛けるティー、分母がアールの分数乗、かっこ閉じ",
+      "meaning": "数式"
+    },
+    {
+      "literal": "E[1-e^(-t/(CR))]",
+      "reading": "イー掛けるかっこ、1引くイーの分子がマイナスティー、分母がシー掛けるアールの分数乗、かっこ閉じ",
+      "meaning": "数式"
+    },
+    {
+      "literal": "E[1-e^(-Rt/C)]",
+      "reading": "イー掛けるかっこ、1引くイーの分子がマイナスアール掛けるティー、分母がシーの分数乗、かっこ閉じ",
+      "meaning": "数式"
+    },
+    {
+      "literal": "Ee^(-Ct/R)",
+      "reading": "イー掛けるイーの分子がマイナスシー掛けるティー、分母がアールの分数乗",
+      "meaning": "数式"
+    },
+    {
+      "literal": "Ee^(-t/(CR))",
+      "reading": "イー掛けるイーの分子がマイナスティー、分母がシー掛けるアールの分数乗",
+      "meaning": "数式"
+    },
+    {
+      "literal": "C dv_C/dt",
+      "reading": "分子がシー掛けるディー掛けるブイの添字シー、分母がディー掛けるティーの分数",
+      "meaning": "数式"
+    },
+    {
+      "literal": "RC dv_C/dt+v_C=E",
+      "reading": "分子がアール掛けるシー掛けるディー掛けるブイの添字シー、分母がディー掛けるティーの分数足すブイの添字シーイコールイー",
+      "meaning": "数式"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ]
+}

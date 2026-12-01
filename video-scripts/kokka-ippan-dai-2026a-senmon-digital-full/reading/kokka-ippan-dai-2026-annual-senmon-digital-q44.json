@@ -1,0 +1,350 @@
+{
+  "question_id": "kokka-ippan-dai-2026-annual-senmon-digital-q44",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018477.pdf#page=42",
+    "answer_url": "https://www.jinji.go.jp/content/000018477.pdf#page=43"
+  },
+  "original": {
+    "prompt": "図①～④はデジタル回路であり、入力1と入力2の端子にはそれぞれ、Hレベル（高い電圧）かLレベル（低い電圧）の電圧が入力される。AND回路（入力1と入力2が共にHのときに限り、出力がHとなる）、OR回路（入力1と入力2が共にLのときに限り、出力がLとなる）を示すものの組合せとして最も妥当なのはどれか。\nただし、Hレベルは図中のV（電源電圧）と同等、Lレベルは0 Vと同等であるものとする。また、ダイオードは理想的であるとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "①／②"
+      },
+      {
+        "label_official": "2",
+        "text": "①／③"
+      },
+      {
+        "label_official": "3",
+        "text": "①／④"
+      },
+      {
+        "label_official": "4",
+        "text": "②／③"
+      },
+      {
+        "label_official": "5",
+        "text": "②／④"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "アンド回路とオア回路の組合せとして最も妥当なのはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問44。ダイオードの論理回路。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図1番から4番はデジタル回路であり、入力1と入力2の端子にはそれぞれ、エイチレベル、高い電圧、かエルレベル、低い電圧、の電圧が入力される。アンド回路、入力1と入力2が共にエイチのときに限り、出力がエイチとなる、オー掛けるアール回路、入力1と入力2が共にエルのときに限り、出力がエルとなる、を示すものの組合せとして最も妥当なのはどれか。ただし、エイチレベルは図中のブイ、電源電圧、と同等、エルレベルは0ボルトと同等であるものとする。また、ダイオードは理想的であるとする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-4",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "四つとも入力と出力を二つのダイオードでつなぎます。図1と図2は出力を抵抗で電源につなぎ、図3と図4は抵抗で接地します。図1と図3はダイオードが入力から出力の方向、図2と図4は出力から入力の方向です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。アンド回路は、1番。オア回路は、2番。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。アンド回路は、1番。オア回路は、3番。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。アンド回路は、1番。オア回路は、4番。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。アンド回路は、2番。オア回路は、3番。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。アンド回路は、2番。オア回路は、4番。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "アンド回路とオア回路の組合せとして最も妥当なのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-11",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。アンド回路は、2番。オア回路は、3番です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "2番ではプルアップされた出力が一つでもエルの入力があるとダイオードを通してエルになり、両方エイチのときだけエイチになります。3番ではプルダウンされた出力がどちらかのエイチ入力からダイオードを通してエイチになります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番では入力がエルでも出力から入力へ電流が流れず、出力がエルに引き下げられない。2番ではどちらかの入力がエルなら出力もエルになるので、2番はアンドです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "3番がオー掛けるアールになるという判断は正しい。アンドには一方がエルでも出力がエルになる必要があり、その向きのダイオードとプルアップを持つのは2番です。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "1番はプルアップされていて、入力がエルでもダイオードが出力をエルへ引き下げない。4番はプルダウンされ、入力がエイチでも出力をエイチへ引き上げる向きにダイオードが付いていない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "2番はアンドになります。4番ではダイオードがエイチ入力から出力に電流を供給する向きではないため、オー掛けるアールになるのは3番です。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-17",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "ダイオードが導通する向きと、抵抗が出力を引き寄せる電位で論理が決まります。",
+      "transform_codes": [],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "①／②",
+      "error_span": "①／②",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "①／③",
+      "error_span": "①／③",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "①／④",
+      "error_span": "①／④",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-15"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "②／③",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "②／④",
+      "error_span": "②／④",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-16"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "reading": "から",
+      "meaning": "範囲"
+    },
+    {
+      "literal": "0 V",
+      "reading": "0ボルト",
+      "meaning": "数値の単位"
+    },
+    {
+      "literal": "①",
+      "reading": "1番",
+      "meaning": "丸数字の番号"
+    },
+    {
+      "literal": "④",
+      "reading": "4番",
+      "meaning": "丸数字の番号"
+    },
+    {
+      "literal": "OR",
+      "reading": "オー掛けるアール",
+      "meaning": "数式"
+    },
+    {
+      "literal": "AND",
+      "reading": "アンド",
+      "meaning": "略語・用語の読み"
+    },
+    {
+      "literal": "H",
+      "reading": "エイチ",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "L",
+      "reading": "エル",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "V",
+      "reading": "ブイ",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "(",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": ")",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": "②",
+      "reading": "2番",
+      "meaning": "丸数字の番号"
+    },
+    {
+      "literal": "/",
+      "reading": "、",
+      "meaning": "記号の読み"
+    },
+    {
+      "literal": "③",
+      "reading": "3番",
+      "meaning": "丸数字の番号"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ]
+}

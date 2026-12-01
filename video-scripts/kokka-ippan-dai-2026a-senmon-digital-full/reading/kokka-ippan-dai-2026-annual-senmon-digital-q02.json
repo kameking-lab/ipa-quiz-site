@@ -1,0 +1,263 @@
+{
+  "question_id": "kokka-ippan-dai-2026-annual-senmon-digital-q02",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018477.pdf#page=2",
+    "answer_url": "https://www.jinji.go.jp/content/000018477.pdf#page=43"
+  },
+  "original": {
+    "prompt": "一辺の長さが1の正四面体の体積はいくらか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "√2/12"
+      },
+      {
+        "label_official": "2",
+        "text": "√3/12"
+      },
+      {
+        "label_official": "3",
+        "text": "√2/6"
+      },
+      {
+        "label_official": "4",
+        "text": "√3/6"
+      },
+      {
+        "label_official": "5",
+        "text": "√3/4"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "一辺の長さが1の正四面体の体積はいくらか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。正四面体の体積。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "一辺の長さが1の正四面体の体積はいくらか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-4",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "正三角形が四つの面をつくる立体です。各辺の長さは1です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。12分の平方根、2。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。12分の平方根、3。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。6分の平方根、2。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。6分の平方根、3。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。4分の平方根、3。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "一辺の長さが1の正四面体の体積はいくらか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-11",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。12分の平方根、2です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "底面積は4分の平方根、3で、底面の重心から頂点までの高さは平方根、かっこ、3分の2、かっこ閉じ、平方根終わりです。これらを掛けて3で割ると、体積は12分の平方根、2になります。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "正四面体の高さは、底面の正三角形の重心から頂点までの垂直距離です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "√2/12",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "√3/12",
+      "error_span": "√3/12",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "√2/6",
+      "error_span": "√2/6",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "√3/6",
+      "error_span": "√3/6",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "√3/4",
+      "error_span": "√3/4",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "√2/12",
+      "reading": "12分の平方根、2",
+      "meaning": "数式"
+    },
+    {
+      "literal": "√3/12",
+      "reading": "12分の平方根、3",
+      "meaning": "数式"
+    },
+    {
+      "literal": "√2/6",
+      "reading": "6分の平方根、2",
+      "meaning": "数式"
+    },
+    {
+      "literal": "√3/6",
+      "reading": "6分の平方根、3",
+      "meaning": "数式"
+    },
+    {
+      "literal": "√3/4",
+      "reading": "4分の平方根、3",
+      "meaning": "数式"
+    },
+    {
+      "literal": "√(2/3)",
+      "reading": "平方根、かっこ、3分の2、かっこ閉じ、平方根終わり",
+      "meaning": "数式"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ]
+}

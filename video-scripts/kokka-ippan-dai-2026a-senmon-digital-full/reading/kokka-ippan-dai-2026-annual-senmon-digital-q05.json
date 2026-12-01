@@ -1,0 +1,246 @@
+{
+  "question_id": "kokka-ippan-dai-2026-annual-senmon-digital-q05",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018477.pdf#page=4",
+    "answer_url": "https://www.jinji.go.jp/content/000018477.pdf#page=43"
+  },
+  "original": {
+    "prompt": "円弧と2つの半径を合計した一周の長さが16の扇形のうち、その面積が最大となるものの半径及び面積の組合せとして正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "4／16"
+      },
+      {
+        "label_official": "2",
+        "text": "4／20"
+      },
+      {
+        "label_official": "3",
+        "text": "4／32"
+      },
+      {
+        "label_official": "4",
+        "text": "6／16"
+      },
+      {
+        "label_official": "5",
+        "text": "6／20"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "面積が最大となる扇形の半径と面積の組合せで正しいものはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。扇形の面積。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "円弧と2つの半径を合計した一周の長さが16の扇形のうち、その面積が最大となるものの半径及び面積の組合せとして正しいのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。半径は、4。面積は、16。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。半径は、4。面積は、20。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。半径は、4。面積は、32。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。半径は、6。面積は、16。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。半径は、6。面積は、20。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "面積が最大となる扇形の半径と面積の組合せで正しいものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。半径は、4。面積は、16です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "半径アールのとき円弧の長さは16引く2掛けるアールなので、面積は分子がアール掛けるかっこ、16引く2掛けるアール、かっこ閉じ、分母が2の分数イコール16引くかっこ、アール引く4、かっこ閉じの2乗です。したがって半径4のとき面積16が最大となります。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "summary-11",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "周の長さが一定なら、半径を変えると円弧の長さも変わります。",
+      "transform_codes": [],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "4／16",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "4／20",
+      "error_span": "4／20",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "4／32",
+      "error_span": "4／32",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "6／16",
+      "error_span": "6／16",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "6／20",
+      "error_span": "6／20",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "4/16",
+      "reading": "16分の4",
+      "meaning": "数式"
+    },
+    {
+      "literal": "4/20",
+      "reading": "20分の4",
+      "meaning": "数式"
+    },
+    {
+      "literal": "4/32",
+      "reading": "32分の4",
+      "meaning": "数式"
+    },
+    {
+      "literal": "6/16",
+      "reading": "16分の6",
+      "meaning": "数式"
+    },
+    {
+      "literal": "6/20",
+      "reading": "20分の6",
+      "meaning": "数式"
+    },
+    {
+      "literal": "16-2r",
+      "reading": "16引く2掛けるアール",
+      "meaning": "数式"
+    },
+    {
+      "literal": "r(16-2r)/2=16-(r-4)²",
+      "reading": "分子がアール掛けるかっこ、16引く2掛けるアール、かっこ閉じ、分母が2の分数イコール16引くかっこ、アール引く4、かっこ閉じの2乗",
+      "meaning": "数式"
+    },
+    {
+      "literal": "r",
+      "reading": "アール",
+      "meaning": "アルファベットのラベルまたは変数"
+    }
+  ]
+}

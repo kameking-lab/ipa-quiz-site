@@ -1,0 +1,307 @@
+{
+  "question_id": "kokka-ippan-dai-2026-annual-senmon-digital-q31",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018477.pdf#page=30",
+    "answer_url": "https://www.jinji.go.jp/content/000018477.pdf#page=43"
+  },
+  "original": {
+    "prompt": "図のように、抵抗値がRの抵抗を12個組み合わせた回路に、電圧Vの直流電圧源を接続したとき、流れる電流Iの大きさとして最も妥当なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "V/(3R)"
+      },
+      {
+        "label_official": "2",
+        "text": "3V/(5R)"
+      },
+      {
+        "label_official": "3",
+        "text": "2V/(3R)"
+      },
+      {
+        "label_official": "4",
+        "text": "3V/(2R)"
+      },
+      {
+        "label_official": "5",
+        "text": "5V/(2R)"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "電圧源から流れる電流の大きさとして最も妥当なのはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問31。格子状の抵抗回路。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のように、抵抗値がアールの抵抗を12個組み合わせた回路に、電圧ブイの直流電圧源を接続したとき、流れる電流アイの大きさとして最も妥当なのはどれか。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-4",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "左右の頂点に直流電源をつないだ、ひし形の格子です。格子の辺は全て同じ抵抗で、電流アイは左端から流れ込みます。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。分子がブイ、分母が3掛けるアールの分数。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。3ボルト、5アール。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。2ボルト、3アール。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。3ボルト、2アール。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。5ボルト、2アール。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "電圧源から流れる電流の大きさとして最も妥当なのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-11",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。2ボルト、3アールです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "上下対称の接点は同電位で、左右対称に電源をつないだ中央の三点も中間電位になります。左から2分のアール、4分のアール、4分のアール、2分のアールが直列となるので、合成抵抗は分子が3掛けるアール、分母が2の分数、電流は2ボルト、3アール、です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "対称性から等しい電位の点を見つけると、直列と並列に整理できます。",
+      "transform_codes": [],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "V/(3R)",
+      "error_span": "V/(3R)",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "3V/(5R)",
+      "error_span": "3V/(5R)",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "2V/(3R)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "3V/(2R)",
+      "error_span": "3V/(2R)",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "5V/(2R)",
+      "error_span": "5V/(2R)",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "R",
+      "reading": "アール",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "V",
+      "reading": "ブイ",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "I",
+      "reading": "アイ",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "V/(3R)",
+      "reading": "分子がブイ、分母が3掛けるアールの分数",
+      "meaning": "数式"
+    },
+    {
+      "literal": "3V",
+      "reading": "3ボルト",
+      "meaning": "数値の単位"
+    },
+    {
+      "literal": "/",
+      "reading": "、",
+      "meaning": "記号の読み"
+    },
+    {
+      "literal": "(",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": ")",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": "2V",
+      "reading": "2ボルト",
+      "meaning": "数値の単位"
+    },
+    {
+      "literal": "5V",
+      "reading": "5ボルト",
+      "meaning": "数値の単位"
+    },
+    {
+      "literal": "R/2",
+      "reading": "2分のアール",
+      "meaning": "数式"
+    },
+    {
+      "literal": "R/4",
+      "reading": "4分のアール",
+      "meaning": "数式"
+    },
+    {
+      "literal": "3R/2",
+      "reading": "分子が3掛けるアール、分母が2の分数",
+      "meaning": "数式"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ]
+}
