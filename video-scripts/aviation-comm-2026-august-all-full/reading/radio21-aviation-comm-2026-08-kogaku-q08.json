@@ -131,7 +131,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。2機の航空機は、モードエーのデータリンク機能を利用して相互に回避情報を交換し、同一方向に回避する事態を防ぐ、という選択肢です。",
+      "say": "正解は5番。協調した回避情報をモードエーで交換する、という記述が誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -142,7 +142,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "協調回避情報の交換はモードエスのデータリンクによる。モードエーにその協調機能があるとするため誤り。",
+      "say": "5番はモードエーで互いの回避情報を交換するとしています。2機が同じ方向に避けることを防ぐため、回避方向を調整して伝え合います。そのやり取りはモードエスのデータ回線を使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -153,7 +153,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、モードエストランスポンダは約1秒ごとに、自機固有のアイシーエーオー24ビット航空機アドレスを含むスキッタを自発送信する。エーシーエーエスアイアイ、ティーシーエーエスアイアイ、は相手機のスキッタを受信、復号してそのアドレスを取得し、個別質問に用いるので、相手機が周期的に送るアドレス等の情報を受信するという記述に合う。",
+      "say": "1番は相手機の識別情報を一定間隔で受け取る説明です。この情報で、どの機体か区別できます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、エーシーエーエスアイアイは相手機に個別質問を行い、応答から方位、距離、高度情報を監視するので正しい。",
+      "say": "2番は識別情報で相手機に直接質問し、向きや距離、高度などを監視する説明です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、接近状況を評価し、交通情報を操縦者へ提示する機能なので正しい。",
+      "say": "3番は接近を判断し、操縦者に距離や高度差などを知らせる説明です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -185,7 +185,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、回避が必要なら垂直方向の回避指示を視覚、音声で提示するので正しい。",
+      "say": "4番は回避が必要なとき、上昇や下降などの情報を音と表示で知らせる説明です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -196,7 +196,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "モードエーにその協調機能があるとするため誤り。",
+      "say": "識別、監視、知らせる段階を経て、回避方向の調整ではモードエスを使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -210,7 +210,7 @@
       "verdict": "incorrect",
       "judgement_span": "2 機の航空機は、決められた時間間隔で送信されている相手機のアドレスなどの情報を受信する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -306,6 +306,28 @@
       "literal": "）",
       "meaning": "書式または区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "steps",
+      "title": "衝突防止装置が接近時に行うこと",
+      "rows": [
+        [
+          "識別",
+          "相手機のアドレスを受け取る"
+        ],
+        [
+          "監視",
+          "距離・方位・高度などを調べる"
+        ],
+        [
+          "回避",
+          "モードSで互いの回避方向を調整"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

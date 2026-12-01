@@ -151,7 +151,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。空欄エー、感度。空欄ビー、近接。空欄シー、以下です。",
+      "say": "正解は5番。感度を良くし、近接周波数の混信を減らし、規定値以下で雑音を止めます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -162,7 +162,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "アールエフ増幅器は感度、アイエフフィルタは近接周波数選択度、スケルチは閾値以下の雑音遮断に対応する。",
+      "say": "5番は感度、近接、以下です。受信機では初めに弱い信号を拾いやすくします。次の段階で近くの周波数を分けます。信号が弱すぎるとき、雑音が聞こえないようスピーカーを止めるのがスケルチです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、アールエフ増幅器が良くするのは感度で、電源効率ではありません。アイエフ段のフィルタは近接周波数を分離し、スケルチは閾値以下で働く。",
+      "say": "1番は電源効率、同一、以上です。問われるのは弱い信号への感度、近い周波数の選別、弱い信号のときの雑音抑制です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -184,7 +184,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ビーとシーは合うが、アールエフ増幅器によるエス対エヌ改善を電源効率の向上と呼ぶエーが違います。",
+      "say": "2番は近接と以下は合いますが、高周波増幅器で改善したいのは電源の効率ではなく受信感度です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -195,7 +195,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、感度と閾値以下のスケルチは合うが、アイエフ選択度は近接チャネルの混信を抑えるのでビーの「同一」が違います。",
+      "say": "3番は同一周波数の混信としている点が違います。フィルタで主に分けるのは、少し離れた周波数です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -206,7 +206,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、エーとビーは合うが、スケルチで雑音を遮るのは受信信号が閾値以下のときで「以上」ではありません。",
+      "say": "4番は信号が規定値以上のときとしています。スケルチで音を止めるのは、その値以下のときです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -217,7 +217,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "アールエフ増幅器は感度、アイエフフィルタは近接周波数選択度、スケルチは閾値以下の雑音遮断に対応する。",
+      "say": "受信の三つの役割を、弱い信号を拾う、隣を分ける、雑音だけなら音を止める、と分けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -231,7 +231,7 @@
       "verdict": "incorrect",
       "judgement_span": "電源効率 ／ 同一 ／ 以上",
       "error_span": "電源効率 ／ 同一 ／ 以上",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -309,6 +309,27 @@
       "literal": "A",
       "meaning": "英字の記号または略号",
       "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "table",
+      "title": "AM受信機の各部の役割",
+      "rows": [
+        [
+          "高周波増幅器",
+          "弱い信号を拾いやすくする"
+        ],
+        [
+          "中間周波増幅器とフィルタ",
+          "近接周波数を選別"
+        ],
+        [
+          "スケルチ",
+          "規定値以下なら雑音が出るのを防ぐ"
+        ]
+      ]
     }
   ]
 }

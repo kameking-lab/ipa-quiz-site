@@ -129,7 +129,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。空欄エー、小さい。空欄ビー、狭く。空欄シー、少ないです。",
+      "say": "正解は3番。必要な電力は小さく、幅は狭く、選択性フェージングの影響は少なくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +140,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エスエスビーは空中線電力が小さく、片側帯だけなので帯域が狭く、両側帯の異なる減衰による選択性フェージングの影響が少ない。",
+      "say": "3番は、小さい、狭い、少ないです。エスエスビーは、情報を含む二つの側波帯のうち片側だけ送ります。電力と周波数の幅を節約でき、二つの側波帯が別々に弱まる影響も少なくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -151,7 +151,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、エスエスビーは搬送波と片側の側波帯を抑え、同品質を得る空中線電力はディーエスビーより小さくできます。肢1の「大きい」が違います。",
+      "say": "1番は必要な電力が大きいとしています。搬送波と片側の帯を抑えるので、小さくできます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -162,7 +162,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、エスエスビーの必要電力を「大きい」、占有帯域を「広く」とするのでエーとビーが逆。選択性フェージングも「多い」ではありません。",
+      "say": "2番は電力が大きく、幅が広く、影響も多いとしています。片側だけ送ることで得る三つの違いと逆です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、電力とフェージングは合うが、エスエスビーの占有周波数帯幅はディーエスビーより狭くなるので「広く」が違います。",
+      "say": "4番は幅が広いとしています。両側を使う場合より、占める範囲は狭くなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -184,7 +184,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、電力は合うが、帯域は狭く、選択性フェージングの影響も少ないためビー、シーが違います。",
+      "say": "5番は幅が広く、影響が多いとしています。片側を送るので幅は狭くなり、両側の弱まり方の違いも影響しにくくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -195,7 +195,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "エスエスビーは空中線電力が小さく、片側帯だけなので帯域が狭く、両側帯の異なる減衰による選択性フェージングの影響が少ない。",
+      "say": "片側の周波数だけを送ることが、エスエスビーの電力と帯域の節約につながります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "verdict": "incorrect",
       "judgement_span": "大きい ／ 狭く ／ 少ない",
       "error_span": "大きい ／ 狭く ／ 少ない",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -217,7 +217,7 @@
       "verdict": "incorrect",
       "judgement_span": "大きい ／ 広く ／ 多い",
       "error_span": "大きい ／ 広く ／ 多い",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -280,6 +280,27 @@
       "literal": "・",
       "meaning": "記述の区切りまたは記号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "SSBをDSBと比べた特徴",
+      "rows": [
+        [
+          "必要な空中線電力",
+          "小さくできる"
+        ],
+        [
+          "占有する帯域",
+          "狭い"
+        ],
+        [
+          "選択性フェージングの影響",
+          "少ない"
+        ]
+      ]
     }
   ]
 }

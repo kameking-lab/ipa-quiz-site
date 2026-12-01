@@ -147,7 +147,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "記述アの正解は1番。航空機の安全運航に関する通信です。",
+      "say": "記述アは1番。航空機の移動や交通管制は安全運航の通信です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -158,7 +158,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "記述イの正解は2番。航空機の正常運航に関する通信です。",
+      "say": "記述イは2番。運航計画の変更は正常運航の通信です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -169,7 +169,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "記述ウの正解は2番。航空機の正常運航に関する通信です。",
+      "say": "記述ウは2番。予定外の着陸の通報は正常運航に入ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -180,7 +180,7 @@
       "id": "reveal-14",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "記述エの正解は1番。航空機の安全運航に関する通信です。",
+      "say": "記述エは1番。航行中の機体に関する急を要する通報は安全運航です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -191,7 +191,7 @@
       "id": "reveal-15",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "記述オの正解は1番。航空機の安全運航に関する通信です。",
+      "say": "記述オは1番。航行中や出発直前の急を要する気象情報は安全運航です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -202,7 +202,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ア。安全運航。第150条第3項の別表第12号第一号、一、が航空機の移動及び航空交通管制を列挙する。",
+      "say": "アは航空機の移動と交通管制です。航空機を安全に移動させるため、順番や経路などを航空交通管制が調整します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -213,7 +213,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "イ。正常運航。別表第12号第二号、一、が航空機の運航計画の変更を列挙する。飛行計画変更通報である第一号、一、ロ5と混同しない。",
+      "say": "イは運航計画の変更です。別表では正常運航の通報です。安全運航の欄の飛行計画変更という別の項目と混同しないようにします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -224,7 +224,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ウ。正常運航。別表第12号第二号、四、が予定外の着陸に関する通報を列挙する。",
+      "say": "ウは予定にない着陸の通報です。予定外という言葉だけで判断せず、別表の正常運航の項目を確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -235,7 +235,7 @@
       "id": "reason-19",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エ。安全運航。別表第12号第一号、二、は運行者が発する航行中の航空機に関する急を要する通報を列挙する。",
+      "say": "エは機体を運行する者から、航行中の機体について急いで伝える場合です。別表では安全運航に入ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -246,7 +246,7 @@
       "id": "reason-20",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "オ。安全運航。別表第12号第一号、三、は航行中又は出発直前の航空機に関する急を要する気象情報を列挙する。",
+      "say": "オは航行中か出発直前の機体のための、急を要する気象情報です。飛行中の安全な判断に必要なので、安全運航の項目です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -257,7 +257,7 @@
       "id": "summary-21",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "別表第12号第一号、三、は航行中又は出発直前の航空機に関する急を要する気象情報を列挙する。",
+      "say": "日常の言葉だけで区別しづらいときは、別表がどちらに列挙しているかで判断します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -304,6 +304,29 @@
     {
       "claim": "別表第12号第一号(三)は航行中又は出発直前の航空機に関する急を要する気象情報を列挙する。",
       "source": "https://www.kakomon-ai.jp/exam-library/nichimu/aviation-comm/2026-08/koku-tu-hoki.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-16",
+        "reason-17",
+        "reason-18",
+        "reason-19",
+        "reason-20"
+      ],
+      "kind": "compare",
+      "title": "安全運航と正常運航の通報",
+      "rows": [
+        [
+          "安全運航",
+          "移動・航空交通管制、航行中の緊急の情報など"
+        ],
+        [
+          "正常運航",
+          "運航計画の変更、予定外の着陸など"
+        ]
+      ]
     }
   ]
 }

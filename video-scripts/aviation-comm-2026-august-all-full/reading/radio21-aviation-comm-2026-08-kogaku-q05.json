@@ -157,7 +157,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。空欄エー、帯域フィルタ、ビーピーエフ。空欄ビー、周波数混合器です。",
+      "say": "正解は3番。片側帯を選ぶ帯域フィルタと、周波数を移す混合器です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "平衡変調器の後、エーの帯域フィルタで片側帯を選び、ビーの周波数混合器で第2局発と混合して送信周波数へ上げる。",
+      "say": "3番は帯域フィルタと周波数混合器の組合せです。側波帯は、音声などを電波に載せるときに中心の上下にできる周波数のまとまりです。帯域フィルタで必要な片側だけを通し、混合器で送信に使う周波数へ移します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、エーに必要なのは両側波帯から片側を選ぶ帯域フィルタで、高域フィルタだけでは所要帯域を選べない。ビーも位相変調器ではありません。",
+      "say": "1番は高域フィルタと位相変調器です。決まった範囲の片側帯を通し、別の周波数へ移す処理とは違います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -190,7 +190,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、エーの帯域フィルタは合うが、第2局部発振器を受けて周波数変換するビーは位相比較器ではありません。",
+      "say": "2番は前の帯域フィルタは合いますが、後を位相比較器としています。後で必要なのは別の信号との混合による周波数の変換です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -201,7 +201,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、抵抗減衰器では所要片側帯を選別できず、第2局発との周波数変換も位相変調器の役割ではありません。",
+      "say": "4番は抵抗減衰器と位相変調器です。抵抗で全体を弱くしても、必要な片側だけは選べません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -211,7 +211,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、ビーの周波数混合器は合うが、エーの抵抗減衰器は片側帯の選択にならない。",
+      "say": "5番の周波数混合器は合っていますが、前の減衰器は周波数の範囲を選ぶ部品ではありません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -222,7 +222,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "平衡変調器の後、エーの帯域フィルタで片側帯を選び、ビーの周波数混合器で第2局発と混合して送信周波数へ上げる。",
+      "say": "片側だけを取り出すことと、それを送信に使う周波数へ移すことは別の工程です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -236,7 +236,7 @@
       "verdict": "incorrect",
       "judgement_span": "高域フィルタ(HPF) ／ 位相変調器",
       "error_span": "高域フィルタ(HPF) ／ 位相変調器",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -324,6 +324,28 @@
       "literal": "B",
       "meaning": "英字の記号または略号",
       "reading": "ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "steps",
+      "title": "SSB送信機が片側帯を作る流れ",
+      "rows": [
+        [
+          "平衡変調",
+          "側波帯を作る"
+        ],
+        [
+          "帯域フィルタ",
+          "必要な片側帯を選ぶ"
+        ],
+        [
+          "周波数混合器",
+          "送信周波数側に移す"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

@@ -139,7 +139,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。空欄エー、406メガヘルツ帯。空欄ビー、衛星。空欄シー、の方位です。",
+      "say": "正解は3番。406メガヘルツ帯で衛星へ送り、捜索機は救命無線機の方位を知ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -150,7 +150,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "イーエルティーは406メガヘルツ帯で衛星に識別情報を送り、捜索機はホーミング信号からイーエルティーの方位を求めます。",
+      "say": "3番は、406メガヘルツ帯、衛星、方位の組合せです。救命無線機は、識別情報を衛星に送って遭難を知らせます。捜索機は、別の近づくための信号を受け、発信源の向きを調べます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、406メガヘルツ帯は衛星向けとして合うが、航空機識別情報は衛星向けデジタル信号に載り、捜索機向けホーミングで距離を知るわけでもない。",
+      "say": "1番は識別の送り先を捜索機とし、捜索機が距離を知るとしています。識別情報は衛星へ送り、捜索機が知るのは向きです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、エー、ビーは合うが、ホーミング信号から捜索機が得るのは方位であって距離ではありません。",
+      "say": "2番は周波数と衛星は合っています。最後は距離でなく、信号が来る方位です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、捜索機向け識別信号ではなく衛星向けであり、1点6ギガヘルツ帯をイーエルティーの衛星送信用周波数とするエーも違います。",
+      "say": "4番は1.6ギガヘルツで捜索機へ識別を送る組合せです。識別情報は406メガヘルツ帯で衛星へ送ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、識別情報の宛先は合うが、エーの1点6ギガヘルツ帯とシーの距離が違います。",
+      "say": "5番は衛星は合いますが、1.6ギガヘルツ帯と距離が違います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -205,7 +205,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "イーエルティーは406メガヘルツ帯で衛星に識別情報を送り、捜索機はホーミング信号からイーエルティーの方位を求めます。",
+      "say": "遭難を広く知らせる信号と、捜索機が近づくための信号を区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -219,7 +219,7 @@
       "verdict": "incorrect",
       "judgement_span": "406〔MHz〕帯 ／ 捜索救助の航空機 ／ までの距離",
       "error_span": "406〔MHz〕帯 ／ 捜索救助の航空機 ／ までの距離",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -370,6 +370,23 @@
       "literal": "C",
       "meaning": "英字の記号または略号",
       "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "救命無線機の信号の使い分け",
+      "rows": [
+        [
+          "衛星への信号",
+          "406 MHz帯で識別情報を送る"
+        ],
+        [
+          "捜索機が追う信号",
+          "発信源の方位を知る"
+        ]
+      ]
     }
   ]
 }

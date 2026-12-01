@@ -114,7 +114,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。空欄エー、呼出符号若しくは呼出名称。空欄ビー、種類。空欄シー、位置、高度及び針路です。",
+      "say": "正解は1番。呼出符号か名称、事態の種類、位置、高度、針路です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "第176条第2、3、5号は順に呼出符号若しくは呼出名称、緊急事態の種類、位置、高度、針路を定める。",
+      "say": "1番は呼出符号か呼出名称、事態の種類、位置と高度と針路です。緊急通報では、どの機体か、何が起きたか、今どこをどの方向へ進むかを伝えます。相手が必要な対応を決めるためです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、第176条は事態の発生時刻や出発地、目的地でなく、種類と位置、高度、針路を挙げる。",
+      "say": "2番は機体局の呼び方は合いますが、発生時刻と出発地、目的地を挙げています。問われているのは種類と現在の機体の状況です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、第176条第2号は免許人名でなく航空機識別又は航空機局の呼出符号若しくは呼出名称です。",
+      "say": "3番は位置、高度、針路は合いますが、免許人名と発生時刻が違います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ビーの種類は合うが、エーは免許人名ではなく航空機の識別又は航空機局の呼出符号若しくは呼出名称、シーは出発地及び目的地ではなく位置、高度及び針路です。",
+      "say": "4番は事態の種類は合いますが、免許人名と出発地、目的地は設問の送信事項と対応しません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "第176条第2、3、5号は順に呼出符号若しくは呼出名称、緊急事態の種類、位置、高度、針路を定める。",
+      "say": "緊急通報は、識別、事態、今の機体の状況をつなげて覚えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "免許人名 ／ 種類 ／ 出発地及び目的地",
       "error_span": "免許人名 ／ 種類 ／ 出発地及び目的地",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -286,6 +286,27 @@
     {
       "claim": "第176条第2・3・5号は順に呼出符号若しくは呼出名称、緊急事態の種類、位置・高度・針路を定める。",
       "source": "https://www.kakomon-ai.jp/exam-library/nichimu/aviation-comm/2026-08/koku-tu-hoki.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "緊急通報の空欄の要点",
+      "rows": [
+        [
+          "機体を特定",
+          "呼出符号又は呼出名称など"
+        ],
+        [
+          "事態を説明",
+          "緊急の種類"
+        ],
+        [
+          "現在の機体の状況",
+          "位置、高度、針路"
+        ]
+      ]
     }
   ]
 }

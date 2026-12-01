@@ -151,7 +151,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ピーは、ブイかけるアイかける、シータのコサインです。",
+      "say": "正解は4番。有効電力は、ブイかけるアイに位相差のコサインを掛けた値です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -162,7 +162,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "電圧と電流の実効値をブイ、アイとすると、平均される有効電力はブイアイコサインシータ。",
+      "say": "4番の式では、電圧ブイと電流アイの実効値に、位相差シータのコサインを掛けています。位相差は、波がずれる角度です。電圧と同じタイミングで変わる電流の成分が、平均して仕事に使われます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、サインの二乗シータは電流と電圧の同相成分を表さない。有効電力は実効値の積に力率コサインシータを掛ける。",
+      "say": "1番はサインの二乗です。電圧と同じ向きの成分を求めるので、用いるのはコサインです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -184,7 +184,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、コサインの二乗シータは余分な二乗で、平均電力の力率はコサインシータ。",
+      "say": "2番はコサインの二乗です。同じ向きの成分を一度取り出せばよいので、二乗は不要です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -195,7 +195,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、サインシータは直交成分側に対応し、有効電力に掛けるのはコサインシータ。",
+      "say": "3番はサインです。サインは電圧と直角側の成分を取り出す比です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -206,7 +206,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、ブイアイだけでは位相差を反映しない。シータイコール0の場合に限ってコサインシータイコール1となりブイアイに一致する。",
+      "say": "5番のブイかけるアイは、位相差の影響を反映していません。位相差がゼロなら結果は一致します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -217,7 +217,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "電圧と電流の実効値をブイ、アイとすると、平均される有効電力はブイアイコサインシータ。",
+      "say": "交流の平均消費電力には、電圧と電流の波のずれに応じた力率を掛けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -314,6 +314,38 @@
       "literal": "=",
       "meaning": "演算・比較または範囲",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "交流回路の有効電力",
+      "rows": [
+        [
+          "電圧と同じ向きの成分",
+          "I cos θ"
+        ],
+        [
+          "電圧を掛ける",
+          "P = V I cos θ"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "電圧の実効値",
+          "V（V）"
+        ],
+        [
+          "電流の実効値",
+          "I（A）"
+        ],
+        [
+          "位相差",
+          "θ（rad）"
+        ]
+      ]
     }
   ]
 }

@@ -153,7 +153,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。平滑回路には、サイリスタがよく使われる、という選択肢です。",
+      "say": "正解は4番。平滑回路でサイリスタがよく使われる、という記述が誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "平滑回路は通常コンデンサやリアクトルで脈動を低減する。サイリスタを「よく使う」とするのは整流制御素子と平滑素子の混同。",
+      "say": "4番は平滑回路にサイリスタを使うとしています。平滑は、向きをそろえた電圧の上下をなだらかにすることです。主に、電気をいったんためるコンデンサなどを使います。サイリスタは電流を流す時点の制御などに使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -174,7 +174,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、変圧器が交流電圧を必要な大きさへ変換するという説明は、図の段階に合う。",
+      "say": "1番は変圧器で交流電圧を変えるという説明です。最初に必要な電圧の大きさへ調整します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -184,7 +184,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、半波整流と全波整流は整流回路の方式なので正しい。",
+      "say": "2番は全波整流と半波整流です。交流の波の両方を使うか、片方だけ使うかで分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,7 +194,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ダイオードは電流を一方向へ通す整流素子として一般的なので正しい。",
+      "say": "3番のダイオードは、電流を一方向へ通しやすいので、整流に使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -204,7 +204,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、整流後の脈動を減らして直流に近づけるのが平滑回路なので正しい。「完全な直流に近づける」は理想値へ近づく意味。",
+      "say": "5番は電圧や電流の上下を小さくする説明です。平滑は一定の直流に近付けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -214,7 +214,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "サイリスタを「よく使う」とするのは整流制御素子と平滑素子の混同。",
+      "say": "整流で電気の向きをそろえ、平滑で大きさの変動を減らします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -290,6 +290,28 @@
       "literal": ")",
       "meaning": "書式または区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "steps",
+      "title": "直流電源の3段階",
+      "rows": [
+        [
+          "変圧",
+          "交流電圧の大きさを調整"
+        ],
+        [
+          "整流",
+          "電流の向きをそろえる"
+        ],
+        [
+          "平滑",
+          "コンデンサなどで出力の上下を減らす"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }
