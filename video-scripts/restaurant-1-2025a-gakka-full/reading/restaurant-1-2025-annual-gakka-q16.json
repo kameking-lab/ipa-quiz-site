@@ -1,0 +1,175 @@
+{
+  "question_id": "restaurant-1-2025-annual-gakka-q16",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://hrs.or.jp/restaurant/docs/kentei2025/gakkaq&a1.pdf#page=2",
+    "answer_url": "https://hrs.or.jp/restaurant/docs/kentei2025/gakkaq&a1.pdf#page=9"
+  },
+  "title": "問16。旅館業および飲食業。",
+  "original": {
+    "prompt": "旅館業および飲食業の労働者数に応じた安全衛生管理体制において、労働者数３０人以上の事業所は、産業医を選任する義務がある。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "正",
+        "text": "正しい"
+      },
+      {
+        "label_official": "誤",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "誤",
+    "question_official_label": "16"
+  },
+  "ask": {
+    "text": "旅館業および飲食業についての記述です。正しいか誤りか、1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q16.title1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。旅館業および飲食業。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.prompt1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "旅館業および飲食業の労働者数に応じた安全衛生管理体制において、労働者数30人以上の事業所は、産業医を選任する義務がある。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.choice1",
+      "role": "choice",
+      "source_ref": "choices[正]",
+      "say": "正、記述は正しい。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "q16.choice2",
+      "role": "choice",
+      "source_ref": "choices[誤]",
+      "say": "誤、記述は誤り。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "q16.ask1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "旅館業および飲食業についての記述です。正しいか誤りか、1つ選んでください。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.reveal1",
+      "role": "reveal",
+      "source_ref": "choices[誤]",
+      "say": "正解は、誤、記述は誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "q16.reason1",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "記述は、旅館業および飲食業の労働者数に応じた安全衛生管理体制において、労働者数30人以上の事業所は、産業医を選任する義務があるという内容でした。産業医の選任義務があるのは、常時50人以上の労働者を使用する事業場です。旅館業や飲食業だから30人以上になるという規定ではなく、産業医に関する人数の基準を確認します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "q16.summary1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "旅館業や飲食業だから30人以上になるという規定ではなく、産業医に関する人数の基準を確認します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "正",
+      "verdict": "incorrect",
+      "judgement_span": "正しい",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q16.reason1"
+      ]
+    },
+    {
+      "choice_label": "誤",
+      "verdict": "correct",
+      "judgement_span": "誤り",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q16.reason1"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q16.reason1",
+        "q16.summary1"
+      ],
+      "kind": "table",
+      "title": "旅館業および飲食業",
+      "rows": [
+        [
+          "判定",
+          "誤り"
+        ],
+        [
+          "判断の根拠",
+          "産業医の選任義務があるのは、常時50人以上の労働者を使用する事業場である"
+        ],
+        [
+          "補足",
+          "旅館業や飲食業だから30人以上になるという規定ではなく、産業医に関する人数の基準を確認する"
+        ]
+      ],
+      "progressive": true,
+      "caption": "答えを判断する手がかり"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "判定に使用した資料",
+      "source": "https://laws.e-gov.go.jp/law/347AC0000000057"
+    },
+    {
+      "claim": "判定に使用した資料",
+      "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/faq/newpage_50446.html"
+    }
+  ]
+}

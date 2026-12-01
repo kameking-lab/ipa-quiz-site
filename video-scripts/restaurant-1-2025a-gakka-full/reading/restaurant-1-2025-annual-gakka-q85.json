@@ -1,0 +1,182 @@
+{
+  "question_id": "restaurant-1-2025-annual-gakka-q85",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://hrs.or.jp/restaurant/docs/kentei2025/gakkaq&a1.pdf#page=7",
+    "answer_url": "https://hrs.or.jp/restaurant/docs/kentei2025/gakkaq&a1.pdf#page=9"
+  },
+  "title": "問85。食品・飲料・調理。",
+  "original": {
+    "prompt": "肉の焼き加減で、Bien Cuit とは、肉の中心部まで火が通った状態によく焼くことをいう。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "正",
+        "text": "正しい"
+      },
+      {
+        "label_official": "誤",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "正",
+    "question_official_label": "85"
+  },
+  "ask": {
+    "text": "食品、飲料、調理についての記述です。正しいか誤りか、1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q85.title1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問85。食品、飲料、調理。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q85.prompt1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "肉の焼き加減で、ビーien シーuit とは、肉の中心部まで火が通った状態によく焼くことをいう。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q85.choice1",
+      "role": "choice",
+      "source_ref": "choices[正]",
+      "say": "正、記述は正しい。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "q85.choice2",
+      "role": "choice",
+      "source_ref": "choices[誤]",
+      "say": "誤、記述は誤り。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "q85.ask1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "食品、飲料、調理についての記述です。正しいか誤りか、1つ選んでください。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q85.reveal1",
+      "role": "reveal",
+      "source_ref": "choices[正]",
+      "say": "正解は、正、記述は正しいです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "q85.reason1",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "記述は、肉の焼き加減で、ビーien シーuit とは、肉の中心部まで火が通った状態によく焼くことをいうという内容でした。bien cuitは、肉の中心まで十分に火を通した焼き加減を指します。表面だけを焼くbleuや、赤みを残すsaignantなどと、火の通り方の段階を区別します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "q85.summary1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "表面だけを焼くbleuや、赤みを残すsaignantなどと、火の通り方の段階を区別します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "正",
+      "verdict": "correct",
+      "judgement_span": "正しい",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q85.reason1"
+      ]
+    },
+    {
+      "choice_label": "誤",
+      "verdict": "incorrect",
+      "judgement_span": "誤り",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q85.reason1"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q85.reason1",
+        "q85.summary1"
+      ],
+      "kind": "table",
+      "title": "食品・飲料・調理",
+      "rows": [
+        [
+          "判定",
+          "正しい"
+        ],
+        [
+          "判断の根拠",
+          "bien cuitは、肉の中心まで十分に火を通した焼き加減を指す"
+        ],
+        [
+          "補足",
+          "表面だけを焼くbleuや、赤みを残すsaignantなどと、火の通り方の段階を区別する"
+        ]
+      ],
+      "progressive": true,
+      "caption": "答えを判断する手がかり"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "B",
+      "meaning": "英字・識別記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字・識別記号",
+      "reading": "シー"
+    },
+    {
+      "literal": "・",
+      "meaning": "式・約物・記号の読み",
+      "reading": "、"
+    }
+  ]
+}

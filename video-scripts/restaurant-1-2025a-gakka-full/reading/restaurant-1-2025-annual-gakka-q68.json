@@ -1,0 +1,171 @@
+{
+  "question_id": "restaurant-1-2025-annual-gakka-q68",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://hrs.or.jp/restaurant/docs/kentei2025/gakkaq&a1.pdf#page=6",
+    "answer_url": "https://hrs.or.jp/restaurant/docs/kentei2025/gakkaq&a1.pdf#page=9"
+  },
+  "title": "問68。アンフュジョン(ハーブティー)。",
+  "original": {
+    "prompt": "アンフュジョン（ハーブティー）とは、煮出す “煎じ薬”のことである。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "正",
+        "text": "正しい"
+      },
+      {
+        "label_official": "誤",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "正",
+    "question_official_label": "68"
+  },
+  "ask": {
+    "text": "アンフュジョン、ハーブティーについての記述です。正しいか誤りか、1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q68.title1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問68。アンフュジョン、ハーブティー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q68.prompt1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アンフュジョン、ハーブティー、とは、煮出す 、煎じ薬、のことである。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q68.choice1",
+      "role": "choice",
+      "source_ref": "choices[正]",
+      "say": "正、記述は正しい。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "q68.choice2",
+      "role": "choice",
+      "source_ref": "choices[誤]",
+      "say": "誤、記述は誤り。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "q68.ask1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "アンフュジョン、ハーブティーについての記述です。正しいか誤りか、1つ選んでください。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q68.reveal1",
+      "role": "reveal",
+      "source_ref": "choices[正]",
+      "say": "正解は、正、記述は正しいです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "q68.reason1",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "記述は、アンフュジョン、ハーブティー、とは、煮出す 、煎じ薬、のことであるという内容でした。ただしinfusionは、茶葉やハーブに湯を注いで成分を浸出させることを指し、煮出すディーécoctionとは区別されます。ハーブティーの呼称と、具体的な抽出方法を分けて覚える。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "q68.summary1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ハーブティーの呼称と、具体的な抽出方法を分けて覚える。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "正",
+      "verdict": "correct",
+      "judgement_span": "正しい",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q68.reason1"
+      ]
+    },
+    {
+      "choice_label": "誤",
+      "verdict": "incorrect",
+      "judgement_span": "誤り",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q68.reason1"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q68.reason1",
+        "q68.summary1"
+      ],
+      "kind": "table",
+      "title": "アンフュジョン(ハーブティー)",
+      "rows": [
+        [
+          "判定",
+          "正しい"
+        ],
+        [
+          "判断の根拠",
+          "ただしinfusionは、茶葉やハーブに湯を注いで成分を浸出させることを指し、煮出すdécoctionとは区別される"
+        ],
+        [
+          "補足",
+          "ハーブティーの呼称と、具体的な抽出方法を分けて覚える"
+        ]
+      ],
+      "progressive": true,
+      "caption": "答えを判断する手がかり"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "判定に使用した資料",
+      "source": "https://www.cnrtl.fr/definition/infusion"
+    }
+  ]
+}

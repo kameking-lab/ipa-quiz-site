@@ -1,0 +1,165 @@
+{
+  "question_id": "restaurant-1-2025-annual-gakka-q88",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://hrs.or.jp/restaurant/docs/kentei2025/gakkaq&a1.pdf#page=7",
+    "answer_url": "https://hrs.or.jp/restaurant/docs/kentei2025/gakkaq&a1.pdf#page=9"
+  },
+  "title": "問88。公衆衛生行政。",
+  "original": {
+    "prompt": "公衆衛生行政は、個人の疾病の予防や健康の増進を取り扱っている予防衛生行政と、生活環境を正常に保ち、社会全般の衛生を取り扱っている一般衛生行政の２つに分けられる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "正",
+        "text": "正しい"
+      },
+      {
+        "label_official": "誤",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "誤",
+    "question_official_label": "88"
+  },
+  "ask": {
+    "text": "公衆衛生行政についての記述です。正しいか誤りか、1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q88.title1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問88。公衆衛生行政。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q88.prompt1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "公衆衛生行政は、個人の疾病の予防や健康の増進を取り扱っている予防衛生行政と、生活環境を正常に保ち、社会全般の衛生を取り扱っている一般衛生行政の2つに分けられる。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q88.choice1",
+      "role": "choice",
+      "source_ref": "choices[正]",
+      "say": "正、記述は正しい。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "q88.choice2",
+      "role": "choice",
+      "source_ref": "choices[誤]",
+      "say": "誤、記述は誤り。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "q88.ask1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "公衆衛生行政についての記述です。正しいか誤りか、1つ選んでください。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q88.reveal1",
+      "role": "reveal",
+      "source_ref": "choices[誤]",
+      "say": "正解は、誤、記述は誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "q88.reason1",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "記述は、公衆衛生行政は、個人の疾病の予防や健康の増進を取り扱っている予防衛生行政と、生活環境を正常に保ち、社会全般の衛生を取り扱っている一般衛生行政の2つに分けられるという内容でした。一般衛生行政が扱うのは、生活環境など社会全体の衛生に関する領域です。設問は個人の疾病予防や健康増進を扱う領域を予防衛生行政としている点が公式では誤とされています。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "q88.summary1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "設問は個人の疾病予防や健康増進を扱う領域を予防衛生行政としている点が公式では誤とされています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "正",
+      "verdict": "incorrect",
+      "judgement_span": "正しい",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q88.reason1"
+      ]
+    },
+    {
+      "choice_label": "誤",
+      "verdict": "correct",
+      "judgement_span": "誤り",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q88.reason1"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q88.reason1",
+        "q88.summary1"
+      ],
+      "kind": "table",
+      "title": "公衆衛生行政",
+      "rows": [
+        [
+          "判定",
+          "誤り"
+        ],
+        [
+          "判断の根拠",
+          "一般衛生行政が扱うのは、生活環境など社会全体の衛生に関する領域である"
+        ],
+        [
+          "補足",
+          "設問は個人の疾病予防や健康増進を扱う領域を「予防衛生行政」としている点が公式では誤とされる"
+        ]
+      ],
+      "progressive": true,
+      "caption": "答えを判断する手がかり"
+    }
+  ]
+}
