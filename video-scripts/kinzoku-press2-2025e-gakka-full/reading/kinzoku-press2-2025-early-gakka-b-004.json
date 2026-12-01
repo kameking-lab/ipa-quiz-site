@@ -1,0 +1,176 @@
+{
+  "question_id": "kinzoku-press2-2025-early-gakka-b-004",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B21-%E9%87%91%E5%B1%9E%E3%83%97%E3%83%AC%E3%82%B9%E5%8A%A0%E5%B7%A5%EF%BC%88%E9%87%91%E5%B1%9E%E3%83%97%E3%83%AC%E3%82%B9%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=4",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B21-%E9%87%91%E5%B1%9E%E3%83%97%E3%83%AC%E3%82%B9%E5%8A%A0%E5%B7%A5%EF%BC%88%E9%87%91%E5%B1%9E%E3%83%97%E3%83%AC%E3%82%B9%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "一般的な薄板の曲げ加工の場合、V曲げ型のダイ溝幅の標準値はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "製品板厚の3倍"
+      },
+      {
+        "label_official": "ロ",
+        "text": "製品板厚の8倍"
+      },
+      {
+        "label_official": "ハ",
+        "text": "製品板厚の12倍"
+      },
+      {
+        "label_official": "ニ",
+        "text": "製品板厚の15倍"
+      }
+    ],
+    "answer_official_label": "ロ"
+  },
+  "ask": {
+    "text": "一般的な薄板の曲げ加工の場合、ブイ曲げ型のダイ溝幅の標準値はどれか。一つ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問29。薄板曲げのダイ溝幅。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "一般的な薄板の曲げ加工の場合、ブイ曲げ型のダイ溝幅の標準値はどれか。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。製品板厚の3倍。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。製品板厚の8倍。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。製品板厚の12倍。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。製品板厚の15倍。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "一般的な薄板の曲げ加工の場合、ブイ曲げ型のダイ溝幅の標準値はどれか。一つ。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[ロ]",
+      "say": "正解はロ。製品板厚の8倍です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "一般的な薄板のブイ曲げ型を想定したこの設問では、製品の板厚の8倍をダイ溝幅の標準とします。",
+      "transform_codes": [],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "10-summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ブイ溝幅の標準値は、製品の板厚に対する倍数で示します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "製品板厚の3倍",
+      "error_span": "製品板厚の3倍",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "correct",
+      "judgement_span": "製品板厚の8倍",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "製品板厚の12倍",
+      "error_span": "製品板厚の12倍",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "製品板厚の15倍",
+      "error_span": "製品板厚の15倍",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "09-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "V",
+      "meaning": "アルファベットの記号・略称",
+      "reading": "ブイ"
+    }
+  ]
+}
