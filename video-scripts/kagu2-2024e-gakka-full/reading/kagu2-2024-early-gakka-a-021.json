@@ -1,0 +1,142 @@
+{
+  "question_id": "kagu2-2024-early-gakka-a-021",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-1-B48-%E5%AE%B6%E5%85%B7%E8%A3%BD%E4%BD%9C%EF%BC%88%E5%AE%B6%E5%85%B7%E6%89%8B%E5%8A%A0%E5%B7%A5%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-1-B48-%E5%AE%B6%E5%85%B7%E8%A3%BD%E4%BD%9C%EF%BC%88%E5%AE%B6%E5%85%B7%E6%89%8B%E5%8A%A0%E5%B7%A5%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "包み打ち付け接ぎは、組み立てた状態で、打ち付け面から木口が見えない接合法である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "この記述は正しいですか、誤りですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問21。包み打ち付け接ぎ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "包み打ち付け接ぎは、組み立てた状態で、打ち付け面から木口が見えない接合法である。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しいという判断。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤りという判断。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "05-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいですか、誤りですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "06-reveal",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。記述は誤りです。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "07-reason",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "記述のポイントは、打ち付け面から木口が見えないという点です。木口は木の繊維を横に切った面です。包み打ち付け接ぎでは、材の片側を覆っていても、打ち付け側から木口が見えます。組む前の形だけでなく、どちらの方向から見るかが大切です。",
+      "transform_codes": [],
+      "choice_label": "×"
+    },
+    {
+      "id": "08-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "木口が見えるかは、接ぎ方の名前と打ち付け面の方向から判断します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "包み打ち付け接ぎは、組み立てた状態で、打ち付け面から木口が見えない接合法である。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "07-reason"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "包み打ち付け接ぎは、組み立てた状態で、打ち付け面から木口が見えない接合法である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "07-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "公式選択肢のラベル",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "公式選択肢のラベル",
+      "reading": "ばつ"
+    }
+  ],
+  "official_question_label": "A群 21",
+  "section_label": "エー群"
+}

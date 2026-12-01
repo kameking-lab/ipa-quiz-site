@@ -1,0 +1,254 @@
+{
+  "question_id": "kangoshi-2023-annual-pm-q30",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-05c_01.pdf#page=14",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-05seitou.pdf#page=1",
+    "references": [
+      "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp240424-03_04_05.html",
+      "https://www.env.go.jp/hourei/11/000074.html"
+    ]
+  },
+  "original": {
+    "prompt": "医療機関の廃棄物とバイオハザードマークの色の組合せで正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "固体状の放射性廃棄物 ― 黒色"
+      },
+      {
+        "label_official": "2",
+        "text": "注射針などの鋭利な廃棄物 ― 赤色"
+      },
+      {
+        "label_official": "3",
+        "text": "血液などの液状、泥状の廃棄物 ― 黄色"
+      },
+      {
+        "label_official": "4",
+        "text": "血液の付着したガーゼの廃棄物 ― 橙色"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "医療機関の廃棄物とバイオハザードマークの色の組合せで正しいのはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問30。感染性廃棄物の色の表示。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "医療機関の廃棄物とバイオハザードマークの色の組合せで正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。固体状の放射性廃棄物 ― 黒色。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。注射針などの鋭利な廃棄物 ― 赤色。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。血液などの液状、泥状の廃棄物 ― 黄色。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。血液の付着したガーゼの廃棄物 ― 橙色。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "医療機関の廃棄物とバイオハザードマークの色の組合せで正しいのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。血液の付着したガーゼの廃棄物 ― 橙色。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "感染性廃棄物の目印は、液状か、固形か、鋭利かで色が異なります。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、血液の付着したガーゼの廃棄物 ― 橙色という内容でした。感染性廃棄物のバイオハザードマークは、液状、泥状が赤、固形状が橙、鋭利なものが黄。血液の付着したガーゼは固形状に当たる。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、固体状の放射性廃棄物 ― 黒色という内容でした。放射性廃棄物の標識を感染性廃棄物の色分類と混同している。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、注射針などの鋭利な廃棄物 ― 赤色という内容でした。注射針などの鋭利な廃棄物は黄色で示す。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "13-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、血液などの液状、泥状の廃棄物 ― 黄色という内容でした。血液などの液状、泥状の感染性廃棄物は赤色で示す。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "14-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "感染性廃棄物のバイオハザードマークは、液状、泥状が赤、固形状が橙、鋭利なものが黄。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "固体状の放射性廃棄物 ― 黒色",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "注射針などの鋭利な廃棄物 ― 赤色",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "血液などの液状、泥状の廃棄物 ― 黄色",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "13-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "血液の付着したガーゼの廃棄物 ― 橙色",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式選択肢のラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢のラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢のラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢のラベル",
+      "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "10-reason",
+        "14-summary"
+      ],
+      "kind": "compare",
+      "title": "感染性廃棄物の色の表示",
+      "rows": [
+        [
+          "感染性廃棄物",
+          "液状は赤、固形は橙、鋭利なものは黄"
+        ],
+        [
+          "血液が付いたガーゼ",
+          "橙"
+        ]
+      ]
+    }
+  ]
+}

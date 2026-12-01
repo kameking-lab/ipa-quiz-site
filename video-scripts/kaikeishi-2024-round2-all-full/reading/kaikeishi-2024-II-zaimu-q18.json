@@ -1,0 +1,381 @@
+{
+  "question_id": "kaikeishi-2024-II-zaimu-q18",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.fsa.go.jp/cpaaob/kouninkaikeishi-shiken/tantou_mondai_r06b/04.pdf",
+    "answer_url": "https://www.fsa.go.jp/cpaaob/kouninkaikeishi-shiken/r6shiken/tantougoukaku_r06-2/06.pdf"
+  },
+  "original": {
+    "prompt": "問題18    次の〔資料〕に基づき,当社の保有する外貨建有価証券に係る当期における為替差益の金\n額として正しいものの番号を一つ選びなさい。( 8 点)\n〔資料〕\n銘柄              保有目的              取得原価                当期末時価\nA社株式               売買目的             100 千ドル              90 千ドル\nB社社債           満期保有目的               180 千ドル              177 千ドル\nC社株式               子会社株式            300 千ドル              130 千ドル\nD社社債                その他             150 千ドル              152 千ドル\n1.当社は,四つの銘柄を全て当期の期首に取得した。\n2.B社社債は,発行時に取得したもので,額面 200 千ドル,償還期間 5 年である。B\n社社債の取得原価と額面金額との差額は,全て金利の調整部分であると認められるこ\nとから,償却原価法(定額法)によって処理する。\n3.C社株式の時価に関して,回復する見込みがあるかは不明である。\n4.D社社債は,発行時に取得したもので,額面 150 千ドル,償還期間 6 年であり,ド\nルによる時価の変動に係る換算差額は評価差額に含め,それ以外の差額を為替差損益\nとして処理する。\n5.税効果は考慮しない。\n6.計算結果に端数が生じる場合,千円未満を四捨五入する。\n7.換算に当たり使用する為替相場は次のとおりである。\n期首(取得時)相場                  期中平均相場                   期末相場\n110 円/ドル               130 円/ドル            140 円/ドル",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "5,400千円"
+      },
+      {
+        "label_official": "2",
+        "text": "5,440千円"
+      },
+      {
+        "label_official": "3",
+        "text": "5,960千円"
+      },
+      {
+        "label_official": "4",
+        "text": "9,900千円"
+      },
+      {
+        "label_official": "5",
+        "text": "9,940千円"
+      },
+      {
+        "label_official": "6",
+        "text": "10,000千円"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "当てはまるものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問18。外貨建て証券の為替差益。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "03-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の、資料、に基づき,当社の保有する外貨建有価証券に係る当期における為替差益の金額として正しいものの番号を一つ選びなさい、 8 点、資料。銘柄、保有目的、取得原価、当期末時価。エー社株式、売買目的、100 千ドル、90 千ドル。ビー社社債、満期保有目的、180 千ドル、177 千ドル。シー社株式、子会社株式、300 千ドル、130 千ドル。ディー社社債、その他、150 千ドル、152 千ドル。1.当社は,四つの銘柄を全て当期の期首に取得した。2.ビー社社債は,発行時に取得したもので,額面 200 千ドル,償還期間 5 年である。ビー。社社債の取得原価と額面金額との差額は,全て金利の調整部分であると認められることから,償却原価法、定額法、によって処理する。3.シー社株式の時価に関して,回復する見込みがあるかは不明である。4.ディー社社債は,発行時に取得したもので,額面 150 千ドル,償還期間 6 年であり,ドルによる時価の変動に係る換算差額は評価差額に含め,それ以外の差額を為替差損益として処理する。5.税効果は考慮しない。6.計算結果に端数が生じる場合,千円未満を四捨五入する。7.換算に当たり使用する為替相場は次のとおりである。期首、取得時、相場、期中平均相場、期末相場。110 円毎ドル、130 円毎ドル、140 円毎ドル。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "04-figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "外貨で保有する証券について、購入額や期末の時価、期首・期中平均・期末の為替相場を示します。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。5400千円。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。5440千円。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "07-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。5960千円。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "08-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。9900千円。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "09-choice",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。9940千円。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "10-choice",
+      "role": "choice",
+      "source_ref": "choices[6]",
+      "say": "6番。10000千円。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "6"
+    },
+    {
+      "id": "11-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "当てはまるものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "12-reveal",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。9940千円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "13-reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "外貨で測る証券の円換算額は、証券自体の値段と為替レートの両方で変わります。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "14-reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "ビー社債券は償却後184千ドルです。各証券の分類を確認し、為替差益として別に計上する分を抽出します。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "15-reason",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、9940千円という内容でした。売買目的有価証券の為替変動は評価損益に含め、子会社株式の減損に伴う変動は評価損に含める。ビー社債券は割引償却後の184千ドルを期末換算し、期首簿価19800千円と償却益520千円を引いて為替差益5440千円。ディー社債券は時価変動分を評価差額に区分するため、為替差益は150千ドルかける30円イコール4500千円で、合計9940千円となる。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "16-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、5400千円という内容でした。ビー社債券の取得時のドル建て原価に為替差額を掛けるだけでは、当期の償却原価の増加分に係る為替差額を捉えられない。ディー社債券分も必要である。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "17-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、5440千円という内容でした。5440千円はB社債券分であり、ディー社債券の4500千円を足して合計を求める。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "18-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、5960千円という内容でした。償却原価による増加4千ドルの期中換算額520千円は利息の調整であり、為替差益へ重ねて加えない。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "19-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、9900千円という内容でした。ビー社債券の償却原価の増加分にも期中平均と期末の相場差40千円がある。これを含めると9900千円より40千円多い。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "20-reason",
+      "role": "reason",
+      "source_ref": "choices[6]",
+      "say": "6番は、10000千円という内容でした。その他有価証券のD社債券はドル建て時価変動分を評価差額に分けるため、為替差益の合計は10000千円までは増えない。",
+      "transform_codes": [],
+      "choice_label": "6"
+    },
+    {
+      "id": "21-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "ここまでの計算から、9940千円が当てはまります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "5,400千円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "16-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "5,440千円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "17-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "5,960千円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "18-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "9,900千円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "19-reason"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "9,940千円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "15-reason"
+    },
+    {
+      "choice_label": "6",
+      "verdict": "incorrect",
+      "judgement_span": "10,000千円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "20-reason"
+    }
+  ],
+  "imageUrls": [
+    "/questions/kaikeishi/2024-II-zaimu-p20.png"
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "overview",
+      "gist_note": "外貨で保有する証券について、購入額や期末の時価、期首・期中平均・期末の為替相場を示します。"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/kaikeishi/2024-II-zaimu-p20.png"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式選択肢のラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢のラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢のラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢のラベル",
+      "reading": "4番"
+    },
+    {
+      "literal": "5",
+      "meaning": "公式選択肢のラベル",
+      "reading": "5番"
+    },
+    {
+      "literal": "6",
+      "meaning": "公式選択肢のラベル",
+      "reading": "6番"
+    }
+  ],
+  "section_label": "財務会計論",
+  "visuals": [
+    {
+      "after_segment": [
+        "14-reason",
+        "15-reason",
+        "21-summary"
+      ],
+      "kind": "calc",
+      "title": "外貨建て証券の為替差益",
+      "rows": [
+        [
+          "B社債券",
+          "円換算額－19,800－520＝5,440千円"
+        ],
+        [
+          "D社債券",
+          "150千ドル × 30円＝4,500千円"
+        ],
+        [
+          "差益合計",
+          "5,440＋4,500＝9,940千円"
+        ]
+      ],
+      "pinned_numbers": [
+        "B社 184千ドル",
+        "B社期首簿価 19,800千円",
+        "D社 150千ドル",
+        "D社の換算差 30円"
+      ],
+      "progressive": true
+    }
+  ]
+}

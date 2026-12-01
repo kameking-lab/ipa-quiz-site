@@ -1,0 +1,251 @@
+{
+  "question_id": "kangoshi-2023-annual-pm-q9",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-05c_01.pdf#page=9",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-05seitou.pdf#page=1",
+    "references": [
+      "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp240424-03_04_05.html",
+      "https://www.ipss.go.jp/syoushika/tohkei/Data/Popular2022/T06-23.files/sheet001.htm",
+      "https://www.gender.go.jp/kaigi/senmon/keikaku_kanshi/siryo/pdf/ka14-1.pdf"
+    ]
+  },
+  "original": {
+    "prompt": "人口統計資料集2020 年版における生涯未婚率(50 歳時の未婚割合)で、平成22年(2010 年)から令和2年(2020 年)の推移で適切なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "変化はない。"
+      },
+      {
+        "label_official": "2",
+        "text": "下降し続けている。"
+      },
+      {
+        "label_official": "3",
+        "text": "上昇し続けている。"
+      },
+      {
+        "label_official": "4",
+        "text": "上昇と下降を繰り返している。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "適切ものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問9。50歳時の未婚割合。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "人口統計資料集2020 年版における生涯未婚率、50 歳時の未婚割合、で、平成22年、2010 年、から令和2年、2020 年、の推移で適切なのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。変化はない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。下降し続けている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。上昇し続けている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。上昇と下降を繰り返している。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "適切ものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。上昇し続けている。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "この統計の生涯未婚率は、50歳時に未婚の人の割合を示します。設問の二つの年を比べます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、上昇し続けているという内容でした。設問が示す2010年から2020年の50歳時未婚割合は、男女とも上昇する推移である。調査、推計の年と指標の定義を区別して読む。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、変化はないという内容でした。この期間の50歳時未婚割合は一定ではない。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、下降し続けているという内容でした。この期間の50歳時未婚割合は下降傾向ではない。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "13-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、上昇と下降を繰り返しているという内容でした。この期間の推移は上昇と下降の繰り返しではない。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "14-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "設問が示す2010年から2020年の50歳時未婚割合は、男女とも上昇する推移である。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "変化はない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "下降し続けている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "上昇し続けている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "上昇と下降を繰り返している。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "13-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式選択肢のラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢のラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢のラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢のラベル",
+      "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "10-reason",
+        "14-summary"
+      ],
+      "kind": "table",
+      "title": "50歳時の未婚割合",
+      "rows": [
+        [
+          "50歳時の未婚割合",
+          "2010年から2020年にかけて上昇"
+        ]
+      ]
+    }
+  ]
+}

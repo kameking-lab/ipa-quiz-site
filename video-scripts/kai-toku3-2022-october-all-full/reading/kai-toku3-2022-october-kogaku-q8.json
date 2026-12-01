@@ -1,0 +1,141 @@
+{
+  "question_id": "kai-toku3-2022-october-kogaku-q8",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/4/kai-toku-3-kogaku.pdf",
+    "answer_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/4/kai-toku-3-kogaku-kaito.pdf"
+  },
+  "original": {
+    "prompt": "スケルチ調整つまみは、 受信待受け時にスピーカから出る雑音を抑制するとき\nに用いる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "正",
+        "text": "1 正しい"
+      },
+      {
+        "label_official": "誤",
+        "text": "2 誤り"
+      }
+    ],
+    "answer_official_label": "正"
+  },
+  "ask": {
+    "text": "この記述は正しいですか、誤りですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問8。待受け時のスケルチ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "スケルチ調整つまみは、 受信待受け時にスピーカから出る雑音を抑制するときに用いる。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[正]",
+      "say": "まる。正しいという判断。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[誤]",
+      "say": "ばつ。誤りという判断。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "05-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいですか、誤りですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "06-reveal",
+      "role": "reveal",
+      "source_ref": "choices[正]",
+      "say": "正解はまる。記述は正しいです。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "07-reason",
+      "role": "reason",
+      "source_ref": "choices[正]",
+      "say": "記述のポイントは、受信待受け中の雑音を抑えるつまみがスケルチという点です。無線機は、話し声が届かない間にも、雑音を拾うことがあります。スケルチは、信号が弱い間はスピーカーの音を出さないための機能です。呼びかけを待つ間のざわざわした音を抑えられます。",
+      "transform_codes": [],
+      "choice_label": "正"
+    },
+    {
+      "id": "08-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "雑音が聞こえにくくなるのは、受信に必要な強さを決めておくためです。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "正",
+      "verdict": "correct",
+      "judgement_span": "スケルチ調整つまみは、 受信待受け時にスピーカから出る雑音を抑制するとき\nに用いる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "07-reason"
+    },
+    {
+      "choice_label": "誤",
+      "verdict": "incorrect",
+      "judgement_span": "スケルチ調整つまみは、 受信待受け時にスピーカから出る雑音を抑制するとき\nに用いる。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "07-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "正",
+      "meaning": "公式選択肢のラベル",
+      "reading": "まる"
+    },
+    {
+      "literal": "誤",
+      "meaning": "公式選択肢のラベル",
+      "reading": "ばつ"
+    }
+  ],
+  "section_label": "無線工学"
+}

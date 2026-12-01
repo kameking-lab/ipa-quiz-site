@@ -1,0 +1,254 @@
+{
+  "question_id": "kangoshi-2022-annual-pm-q26",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-05c_01.pdf#page=13",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-05seitou.pdf#page=1",
+    "references": [
+      "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp230524-03_04_05.html",
+      "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-05seigo.pdf"
+    ]
+  },
+  "original": {
+    "prompt": "心周期に伴う心臓の変化で、収縮期の初期には心室の容積は変わらずに内圧が上昇していく。このときの心臓で正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "僧房弁は開いている。"
+      },
+      {
+        "label_official": "2",
+        "text": "大動脈弁は開いている。"
+      },
+      {
+        "label_official": "3",
+        "text": "左心室の容積は最小である。"
+      },
+      {
+        "label_official": "4",
+        "text": "左心室の内圧は大動脈圧よりも低い。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "心周期に伴う心臓の変化で、収縮期の初期には心室の容積は変わらずに内圧が上昇していく。このときの心臓で正しいのはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問26。心室が収縮を始める時期。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "心周期に伴う心臓の変化で、収縮期の初期には心室の容積は変わらずに内圧が上昇していく。このときの心臓で正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。僧房弁は開いている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。大動脈弁は開いている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。左心室の容積は最小である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。左心室の内圧は大動脈圧よりも低い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "心周期に伴う心臓の変化で、収縮期の初期には心室の容積は変わらずに内圧が上昇していく。このときの心臓で正しいのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。左心室の内圧は大動脈圧よりも低い。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "心室の圧力が上がり始めたときに、どの弁が開くかを圧力差から考えます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、左心室の内圧は大動脈圧よりも低いという内容でした。等容性収縮期は房室弁も動脈弁も閉じ、心室の容積を保ったまま圧が上昇する。選択肢1の僧房弁は公式正誤表で僧帽弁に訂正されている。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、僧房弁は開いているという内容でした。僧帽弁は閉じており、左室から左房への逆流を防ぐ。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、大動脈弁は開いているという内容でした。大動脈弁はまだ閉じており、開く前に左室内圧が上昇する。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "13-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、左心室の容積は最小であるという内容でした。左室は拡張末期の大きい容積を保ち、最小ではない。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "14-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "等容性収縮期は房室弁も動脈弁も閉じ、心室の容積を保ったまま圧が上昇する。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "僧房弁は開いている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "大動脈弁は開いている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "左心室の容積は最小である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "13-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "左心室の内圧は大動脈圧よりも低い。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式選択肢のラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢のラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢のラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢のラベル",
+      "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "10-reason",
+        "14-summary"
+      ],
+      "kind": "compare",
+      "title": "心室が収縮を始める時期",
+      "rows": [
+        [
+          "収縮期の初め",
+          "心室の容積は一定"
+        ],
+        [
+          "圧力",
+          "左心室は大動脈より低い"
+        ]
+      ]
+    }
+  ]
+}

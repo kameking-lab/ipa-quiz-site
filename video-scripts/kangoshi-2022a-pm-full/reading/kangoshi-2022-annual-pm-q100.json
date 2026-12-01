@@ -1,0 +1,240 @@
+{
+  "question_id": "kangoshi-2022-annual-pm-q100",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-05c_01.pdf#page=42",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-05seitou.pdf#page=2",
+    "law_reference_date": "2023-02-12",
+    "references": [
+      "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp230524-03_04_05.html",
+      "https://laws.e-gov.go.jp/api/1/lawdata/322AC0000000164"
+    ]
+  },
+  "original": {
+    "prompt": "次の文を読み100〜102 の問いに答えよ。A 君(5歳)は父親(40 歳)、母親(38 歳)と兄(10 歳)の4人家族である。A 君は生後6か月のときに白血病 と診断され化学療法で寛解し、退院後は幼稚園に登園していた。4歳になって再発し、兄を骨髄ドナーとした造血幹細胞移植を受けた。\n\nA 君が利用できる制度はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "自立支援医療"
+      },
+      {
+        "label_official": "2",
+        "text": "指定難病の医療費助成"
+      },
+      {
+        "label_official": "3",
+        "text": "未熟児養育医療の給付"
+      },
+      {
+        "label_official": "4",
+        "text": "小児慢性特定疾病医療費助成"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "エー君が利用できる制度はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問100。小児白血病の医療費助成。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の文を読み100から102 の問いに答えよ。エー君、5歳、は父親、40 歳、母親、38 歳、と兄、10 歳、の4人家族である。エー君は生後6か月のときに白血病 と診断され化学療法で寛解し、退院後は幼稚園に登園していた。4歳になって再発し、兄を骨髄ドナーとした造血幹細胞移植を受けた。エー君が利用できる制度はどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。自立支援医療。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。指定難病の医療費助成。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。未熟児養育医療の給付。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。小児慢性特定疾病医療費助成。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エー君が利用できる制度はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。小児慢性特定疾病医療費助成。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "小児期に長く治療を要する病気には、対象となる疾患や年齢を定めた支援があります。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、小児慢性特定疾病医療費助成という内容でした。白血病は小児慢性特定疾病の対象疾患群に含まれ、重症度などの要件に応じて医療費助成を受けられる。未熟児への制度などと区別する。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、自立支援医療という内容でした。育成医療等の対象と、白血病の医療費助成制度を区別する。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、指定難病の医療費助成という内容でした。指定難病の助成制度ではなく、小児慢性特定疾病の制度を選ぶ。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "13-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、未熟児養育医療の給付という内容でした。未熟児を対象とする制度であり、5歳の本症例には該当しない。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "14-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "白血病は小児慢性特定疾病の対象疾患群に含まれ、重症度などの要件に応じて医療費助成を受けられる。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "自立支援医療",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "指定難病の医療費助成",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "未熟児養育医療の給付",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "13-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "小児慢性特定疾病医療費助成",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式選択肢のラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢のラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢のラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢のラベル",
+      "reading": "4番"
+    },
+    {
+      "literal": "〜",
+      "reading": "から",
+      "meaning": "数値の範囲"
+    }
+  ]
+}

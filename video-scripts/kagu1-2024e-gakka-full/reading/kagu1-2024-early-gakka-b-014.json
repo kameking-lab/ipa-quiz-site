@@ -1,0 +1,280 @@
+{
+  "question_id": "kagu1-2024-early-gakka-b-014",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-1-B48-%E5%AE%B6%E5%85%B7%E8%A3%BD%E4%BD%9C%EF%BC%88%E5%AE%B6%E5%85%B7%E6%89%8B%E5%8A%A0%E5%B7%A5%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=6",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-1-B48-%E5%AE%B6%E5%85%B7%E8%A3%BD%E4%BD%9C%EF%BC%88%E5%AE%B6%E5%85%B7%E6%89%8B%E5%8A%A0%E5%B7%A5%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "次図のうち、切削角はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "イ"
+      },
+      {
+        "label_official": "ロ",
+        "text": "ロ"
+      },
+      {
+        "label_official": "ハ",
+        "text": "ハ"
+      },
+      {
+        "label_official": "ニ",
+        "text": "ニ"
+      }
+    ],
+    "answer_official_label": "ハ"
+  },
+  "ask": {
+    "text": "当てはまるものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問14。刃物の切削角。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "03-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図に示したうち、切削角はどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "04-figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "横に続く木材の上に、右に向かって上がる刃が載っています。削りくずが上へ曲がる側がすくい面です。縦の補助線、刃の両面、木の面の間に角が示されています。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。縦の補助線と、削りくずが上がる刃の面との間の角。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。刃の上の面と下の面との間の角。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "07-choice",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。削りくずが上がる刃の面と、木の水平な面との間の角。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "08-choice",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。刃の下の面と木の水平な面の間にある小さな角。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "09-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "当てはまるものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "10-reveal",
+      "role": "reveal",
+      "source_ref": "choices[ハ]",
+      "say": "正解はハ。削りくずが上がる刃の面と、木の水平な面との間の角。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハは、削りくずが上がる刃の面と、木の水平な面との間の角という内容でした。切削面は木を削った後の面です。すくい面は削りくずが通る刃の面です。切削角は、切削面とすくい面とでできる角です。設問のハはその2つの面の間にあります。",
+      "transform_codes": [],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、縦の補助線と、削りくずが上がる刃の面との間の角という内容でした。図のイは切削角として示された角度ではない。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "13-reason",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロは、刃の上の面と下の面との間の角という内容でした。図のロは切削角として示された角度ではない。",
+      "transform_codes": [],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "14-reason",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニは、刃の下の面と木の水平な面の間にある小さな角という内容でした。図のニは切削角として示された角度ではない。",
+      "transform_codes": [],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "15-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "刃の2つの面と加工面を見分け、どの2本の線の間かを追います。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "イ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "ロ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "13-reason"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "correct",
+      "judgement_span": "ハ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "ニ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "14-reason"
+    }
+  ],
+  "imageUrls": [
+    "/questions/kagu1/2024-early/b014.png"
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "横に続く木材の上に、右に向かって上がる刃が載っています。削りくずが上へ曲がる側がすくい面です。縦の補助線、刃の両面、木の面の間に角が示されています。"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/kagu1/2024-early/b014.png"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "イ",
+      "meaning": "公式選択肢のラベル",
+      "reading": "イ"
+    },
+    {
+      "literal": "ロ",
+      "meaning": "公式選択肢のラベル",
+      "reading": "ロ"
+    },
+    {
+      "literal": "ハ",
+      "meaning": "公式選択肢のラベル",
+      "reading": "ハ"
+    },
+    {
+      "literal": "ニ",
+      "meaning": "公式選択肢のラベル",
+      "reading": "ニ"
+    }
+  ],
+  "official_question_label": "B群 14",
+  "section_label": "ビー群",
+  "visuals": [
+    {
+      "after_segment": [
+        "11-reason",
+        "15-summary"
+      ],
+      "kind": "compare",
+      "title": "刃物の切削角",
+      "rows": [
+        [
+          "切削角の基準",
+          "1本目"
+        ],
+        [
+          "木の切削面",
+          "2本目"
+        ]
+      ]
+    }
+  ]
+}

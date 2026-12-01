@@ -1,0 +1,253 @@
+{
+  "question_id": "kangoshi-2023-annual-pm-q40",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-05c_01.pdf#page=18",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-05seitou.pdf#page=1",
+    "references": [
+      "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp240424-03_04_05.html"
+    ]
+  },
+  "original": {
+    "prompt": "午前8時から24 時間蓄尿を開始することになった。蓄尿の方法で正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "滅菌容器に蓄尿する。"
+      },
+      {
+        "label_official": "2",
+        "text": "開始日の午前8時の尿は蓄尿する。"
+      },
+      {
+        "label_official": "3",
+        "text": "終了日の午前8時の尿は蓄尿する。"
+      },
+      {
+        "label_official": "4",
+        "text": "排尿のたびに中間尿を採取して蓄尿する。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "午前8時から24 時間蓄尿を開始することになった。蓄尿の方法で正しいのはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問40。24時間蓄尿の開始と終了。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "午前8時から24 時間蓄尿を開始することになった。蓄尿の方法で正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。滅菌容器に蓄尿する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。開始日の午前8時の尿は蓄尿する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。終了日の午前8時の尿は蓄尿する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。排尿のたびに中間尿を採取して蓄尿する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "午前8時から24 時間蓄尿を開始することになった。蓄尿の方法で正しいのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。終了日の午前8時の尿は蓄尿する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "24時間に腎臓が作った尿を集めるには、開始前から膀胱にあった尿と、時間内の尿を区別します。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、終了日の午前8時の尿は蓄尿するという内容でした。24時間蓄尿では、開始時の尿を捨てて膀胱を空にし、その後の尿から終了時刻の尿までを全量ためる。途中の排尿を取りこぼさず採取することが重要である。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、滅菌容器に蓄尿するという内容でした。通常は指定の蓄尿容器を使い、滅菌は必須条件ではない。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、開始日の午前8時の尿は蓄尿するという内容でした。開始時刻の尿は開始前に作られた尿なので捨てる。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "13-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、排尿のたびに中間尿を採取して蓄尿するという内容でした。中間尿だけでなく、その期間の排尿を全量集める。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "14-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "24時間蓄尿では、開始時の尿を捨てて膀胱を空にし、その後の尿から終了時刻の尿までを全量ためる。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "滅菌容器に蓄尿する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "開始日の午前8時の尿は蓄尿する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "終了日の午前8時の尿は蓄尿する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "排尿のたびに中間尿を採取して蓄尿する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "13-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式選択肢のラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢のラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢のラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢のラベル",
+      "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "10-reason",
+        "14-summary"
+      ],
+      "kind": "compare",
+      "title": "24時間蓄尿の開始と終了",
+      "rows": [
+        [
+          "開始日の8時",
+          "排尿して捨てる"
+        ],
+        [
+          "終了日の8時",
+          "尿を集める"
+        ]
+      ]
+    }
+  ]
+}

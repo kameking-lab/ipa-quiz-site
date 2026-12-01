@@ -1,0 +1,112 @@
+{
+  "question_id": "kangoshi-2023-annual-am-q106",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-05a_01.pdf#page=46",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-05seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "次の文を読み106〜108 の問いに答えよ。A さん(28 歳、会社員)は、夫(30 歳、会社員)と2人で暮らしている。2023 年2月5日からの月経を最後に無月経となり、妊娠の可能性を考えて受診した。医師の診察の結果、妊娠と診断された。\n\nNaegele〈ネーゲレ〉概算法を用いてA さんの分娩予定日を求めよ。\n解答：2023年①②月③④日",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "1112"
+  },
+  "ask": {
+    "text": "ネーゲレ概算法で、分娩予定日は何月何日ですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問106。分娩予定日の計算。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の文を読み106から108 の問いに答えよ。エーさん、28 歳、会社員、は、夫、30 歳、会社員、と2人で暮らしている。2023 年2月5日からの月経を最後に無月経となり、妊娠の可能性を考えて受診した。医師の診察の結果、妊娠と診断された。ネーゲレ概算法を用いてA さんの分娩予定日を求めよ。 解答は空欄に書き入れます。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ネーゲレ概算法で、分娩予定日は何月何日ですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "04-reveal",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "正解は、2023年11月12日です。",
+      "transform_codes": [],
+      "choice_label": "1112"
+    },
+    {
+      "id": "05-reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "条件は、最後の月経が始まったのが2023年2月5日です。出血が終わった日ではなく、始まった日を使います。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "06-reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "ネーゲレ概算法では、2月の場合は月に9を足します。2たす9で11月です。日に7を足すので、5たす7で12日です。こうして2023年11月12日と求めます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "07-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "答えは、2023年11月12日です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": [
+    {
+      "after_segment": [
+        "05-reason",
+        "06-reason",
+        "07-summary"
+      ],
+      "kind": "calc",
+      "title": "分娩予定日の計算",
+      "rows": [
+        [
+          "月",
+          "2 ＋ 9 ＝ 11月"
+        ],
+        [
+          "日",
+          "5 ＋ 7 ＝ 12日"
+        ],
+        [
+          "分娩予定日",
+          "2023年11月12日"
+        ]
+      ],
+      "pinned_numbers": [
+        "最終月経の初日 2023年2月5日"
+      ],
+      "progressive": true
+    }
+  ]
+}

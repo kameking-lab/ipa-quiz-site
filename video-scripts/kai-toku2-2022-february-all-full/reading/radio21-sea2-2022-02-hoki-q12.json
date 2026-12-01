@@ -1,0 +1,256 @@
+{
+  "question_id": "radio21-sea2-2022-02-hoki-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kakomon-ai.jp/exam-library/nichimu/kai-toku2/2022-02/kai-toku-2-hoki.pdf",
+    "answer_url": "https://www.kakomon-ai.jp/exam-library/nichimu/kai-toku2/2022-02/kai-toku-2-hoki-kaito.pdf",
+    "law_reference_date": "2022-02-01",
+    "references": [
+      "https://laws.e-gov.go.jp/law/325AC0000000131_20210401_503AC1000000019#Mp-At_52"
+    ]
+  },
+  "original": {
+    "prompt": "緊急通信は、どのような場合に行うか。次のうちから選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "船舶又は航空機が重大かつ急迫の危険に陥るおそれがある場合その他緊急の事態が発生した場合"
+      },
+      {
+        "label_official": "2",
+        "text": "地震、台風、洪水、津波、雪害、火災等が発生した場合"
+      },
+      {
+        "label_official": "3",
+        "text": "船舶又は航空機の航行に対する重大な危険を予防するために必要な場合"
+      },
+      {
+        "label_official": "4",
+        "text": "船舶又は航空機が重大かつ急迫の危険に陥った場合"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "緊急通信は、どのような場合に行うか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問12。通信の緊急区分。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "緊急通信は、どのような場合に行うか。次のうちから選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。船舶又は航空機が重大かつ急迫の危険に陥るおそれがある場合その他緊急の事態が発生した場合。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。地震、台風、洪水、津波、雪害、火災等が発生した場合。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。船舶又は航空機の航行に対する重大な危険を予防するために必要な場合。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。船舶又は航空機が重大かつ急迫の危険に陥った場合。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "緊急通信は、どのような場合に行うか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。船舶又は航空機が重大かつ急迫の危険に陥るおそれがある場合その他緊急の事態が発生した場合。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、船舶又は航空機が重大かつ急迫の危険に陥るおそれがある場合その他緊急の事態が発生した場合という内容でした。緊急通信は、切迫した重大な危険に陥るおそれがあるときなどに使います。遭難通信は、実際にその危険に陥り、救助を求めるときです。航行上の危険の予防は安全通信に当たります。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、地震、台風、洪水、津波、雪害、火災等が発生した場合という内容でした。災害発生という条件だけでは緊急通信の定義を示さない。電波法は、災害等の際、有線通信が使えないなどの条件で人命救助や救援等のために行う非常通信を別に定める。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、船舶又は航空機の航行に対する重大な危険を予防するために必要な場合という内容でした。これは安全通信を行う場合に対応する。航行に対する重大な危険を予防する安全通信と、緊急事態に対処する緊急通信は区別される。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、船舶又は航空機が重大かつ急迫の危険に陥った場合という内容でした。重大かつ急迫の危険に既に陥った場合は遭難通信の条件に対応する。緊急通信の記述にある、危険に陥るおそれがある場合とは異なる。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "13-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "危険のおそれ、現に起きた遭難、危険の予防で通信を区別します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "船舶又は航空機が重大かつ急迫の危険に陥るおそれがある場合その他緊急の事態が発生した場合",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "地震、台風、洪水、津波、雪害、火災等が発生した場合",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "船舶又は航空機の航行に対する重大な危険を予防するために必要な場合",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "船舶又は航空機が重大かつ急迫の危険に陥った場合",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式選択肢のラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢のラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢のラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢のラベル",
+      "reading": "4番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "緊急通信は、切迫した重大な危険に陥るおそれがあるときなどに使います。遭難通信は、実際にその危険に陥り、救助を求めるときです。航行上の危険の予防は安全通信に当たります。",
+      "source": "https://laws.e-gov.go.jp/law/325AC0000000131_20210401_503AC1000000019#Mp-At_52"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "13-summary"
+      ],
+      "kind": "table",
+      "title": "通信の目的",
+      "rows": [
+        [
+          "緊急",
+          "重大で切迫した危険のおそれなど"
+        ],
+        [
+          "遭難",
+          "現に重大で切迫した危険"
+        ],
+        [
+          "安全",
+          "航行上の危険を予防"
+        ]
+      ]
+    }
+  ]
+}

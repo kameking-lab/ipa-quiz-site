@@ -1,0 +1,422 @@
+{
+  "question_id": "kaijo-hoan-gakko-2025-annual-kiso-special-q20",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016372.pdf#page=18",
+    "answer_url": "https://www.jinji.go.jp/content/000016372.pdf#page=30"
+  },
+  "original": {
+    "prompt": "表は、1990年と2017年における、国別の自動車（乗用車、商用車）の生産台数を示したものである。これから確実にいえることとして最も妥当なのはどれか。",
+    "conditions": [
+      "中国。1990年、乗用車93千台、商用車380千台。2017年、乗用車24806千台、商用車4209千台。",
+      "米国。1990年、乗用車6077千台、商用車3703千台。2017年、乗用車3033千台、商用車8157千台。",
+      "日本。1990年、乗用車9948千台、商用車3539千台。2017年、乗用車8348千台、商用車1343千台。",
+      "ドイツ。1990年、乗用車4813千台、商用車350千台。2017年、乗用車5646千台、商用車0千台。",
+      "インド。1990年、乗用車177千台、商用車188千台。2017年、乗用車3953千台、商用車830千台。",
+      "韓国。1990年、乗用車987千台、商用車335千台。2017年、乗用車3735千台、商用車380千台。",
+      "メキシコ。1990年、乗用車598千台、商用車222千台。2017年、乗用車1900千台、商用車2168千台。",
+      "世界計。1990年、乗用車36261千台、商用車12522千台。2017年、乗用車73457千台、商用車23848千台。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "乗用車と商用車の合計の生産台数についてみると、1990年より2017年の方が多い国は、7か国中5か国である。"
+      },
+      {
+        "label_official": "2",
+        "text": "乗用車の生産台数の、世界計に占める割合についてみると、1990年より2017年の方が高い国は、7か国中4か国である。"
+      },
+      {
+        "label_official": "3",
+        "text": "1990年の乗用車と商用車の合計の生産台数に対する、2017年のそれの増加率についてみると、世界計より高い国は、7か国中3か国である。"
+      },
+      {
+        "label_official": "4",
+        "text": "1990年の乗用車の生産台数に対する、2017年のそれの増加率についてみると、500％を超えている国は、7か国中3か国である。"
+      },
+      {
+        "label_official": "5",
+        "text": "1990年の商用車の生産台数に対する、2017年のそれの増加率についてみると、米国より高い国は、6か国中2か国である。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "2つの年の自動車生産台数から確実にいえることとして、最も妥当なのはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問20。世界の自動車生産。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "03-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "表は、1990年と2017年における、国別の自動車、乗用車、商用車、の生産台数を示したものである。これから確実にいえることとして最も妥当なのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "04-figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "年は1990年、2017年の順です。各年について乗用車、商用車の順に、千台単位で読みます。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "05-condition",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "中国。1990年、乗用車93千台、商用車380千台。2017年、乗用車24806千台、商用車4209千台。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "06-condition",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "米国。1990年、乗用車6077千台、商用車3703千台。2017年、乗用車3033千台、商用車8157千台。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "07-condition",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "日本。1990年、乗用車9948千台、商用車3539千台。2017年、乗用車8348千台、商用車1343千台。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-condition",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "ドイツ。1990年、乗用車4813千台、商用車350千台。2017年、乗用車5646千台、商用車0千台。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "09-condition",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "インド。1990年、乗用車177千台、商用車188千台。2017年、乗用車3953千台、商用車830千台。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "10-condition",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "韓国。1990年、乗用車987千台、商用車335千台。2017年、乗用車3735千台、商用車380千台。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "11-condition",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "メキシコ。1990年、乗用車598千台、商用車222千台。2017年、乗用車1900千台、商用車2168千台。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "12-condition",
+      "role": "condition",
+      "source_ref": "conditions[7]",
+      "say": "世界計。1990年、乗用車36261千台、商用車12522千台。2017年、乗用車73457千台、商用車23848千台。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "13-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。乗用車と商用車の合計の生産台数についてみると、1990年より2017年の方が多い国は、7か国中5か国である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "14-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。乗用車の生産台数の、世界計に占める割合についてみると、1990年より2017年の方が高い国は、7か国中4か国である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "15-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。1990年の乗用車と商用車の合計の生産台数に対する、2017年のそれの増加率についてみると、世界計より高い国は、7か国中3か国である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "16-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。1990年の乗用車の生産台数に対する、2017年のそれの増加率についてみると、500パーセントを超えている国は、7か国中3か国である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "17-choice",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。1990年の商用車の生産台数に対する、2017年のそれの増加率についてみると、米国より高い国は、6か国中2か国である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "18-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "2つの年の自動車生産台数から確実にいえることとして、最も妥当なのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "19-reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。乗用車の生産台数の、世界計に占める割合についてみると、1990年より2017年の方が高い国は、7か国中4か国である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "20-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、乗用車の生産台数の、世界計に占める割合についてみると、1990年より2017年の方が高い国は、7か国中4か国であるという内容でした。条件は1990年と2017年の乗用車と商用車の生産台数です。単位は千台です。構成比を比べるときは、まず年ごとの世界の乗用車の台数を分母にします。1990年は36261、2017年は73457です。それぞれの国を同じ年の世界計で割って比べると、中国、インド、韓国、メキシコの4か国で構成比が上がっています。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "21-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、乗用車と商用車の合計の生産台数についてみると、1990年より2017年の方が多い国は、7か国中5か国であるという内容でした。乗用車と商用車を足すと、1990年から2017年に生産台数が減ったのは日本だけで、増えたのは6か国である。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "22-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、1990年の乗用車と商用車の合計の生産台数に対する、2017年のそれの増加率についてみると、世界計より高い国は、7か国中3か国であるという内容でした。世界計の合計生産台数は約99.5パーセント増えた。これ以上の増加率を示すのは中国、インド、韓国、メキシコの4か国である。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "23-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、1990年の乗用車の生産台数に対する、2017年のそれの増加率についてみると、500パーセントを超えている国は、7か国中3か国であるという内容でした。増加率が500パーセントを超えるには2017年の台数が1990年の6倍より多い必要があり、乗用車で該当するのは中国とインドである。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "24-reason",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、1990年の商用車の生産台数に対する、2017年のそれの増加率についてみると、米国より高い国は、6か国中2か国であるという内容でした。商用車の米国の増加率は約120パーセントである。中国、インド、メキシコの3か国はこれより高い。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "25-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "国の台数が増えたかと、世界に占める割合が増えたかは、計算の基準が違います。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "乗用車と商用車の合計の生産台数についてみると、1990年より2017年の方が多い国は、7か国中5か国である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "21-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "乗用車の生産台数の、世界計に占める割合についてみると、1990年より2017年の方が高い国は、7か国中4か国である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "20-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "1990年の乗用車と商用車の合計の生産台数に対する、2017年のそれの増加率についてみると、世界計より高い国は、7か国中3か国である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "22-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "1990年の乗用車の生産台数に対する、2017年のそれの増加率についてみると、500％を超えている国は、7か国中3か国である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "23-reason"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "1990年の商用車の生産台数に対する、2017年のそれの増加率についてみると、米国より高い国は、6か国中2か国である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "24-reason"
+    }
+  ],
+  "imageUrls": [
+    "/questions/kaijo-hoan-gakko/2025/kiso-special/q20.webp"
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "年は1990年、2017年の順です。各年について乗用車、商用車の順に、千台単位で読みます。"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/kaijo-hoan-gakko/2025/kiso-special/q20.webp"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式選択肢のラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢のラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢のラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢のラベル",
+      "reading": "4番"
+    },
+    {
+      "literal": "5",
+      "meaning": "公式選択肢のラベル",
+      "reading": "5番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "20-reason",
+        "25-summary"
+      ],
+      "kind": "calc",
+      "title": "世界の自動車生産",
+      "rows": [
+        [
+          "1990年",
+          "各国の乗用車 ÷ 36,261千台"
+        ],
+        [
+          "2017年",
+          "各国の乗用車 ÷ 73,457千台"
+        ],
+        [
+          "割合が上がる国",
+          "中国・インド・韓国・メキシコ"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "単位 千台",
+        "1990年 世界の乗用車36,261",
+        "2017年 世界の乗用車73,457"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,261 @@
+{
+  "question_id": "kaijo-hoan-gakko-2025-annual-kiso-special-q08",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016372.pdf#page=10",
+    "answer_url": "https://www.jinji.go.jp/content/000016372.pdf#page=30"
+  },
+  "original": {
+    "prompt": "ある店でクレープを注文した50人について、トッピング3種類（イチゴ、バナナ、チョコレートソース）の注文状況を調べた。その結果について次のことが分かっているとき、トッピングを3種類注文した人は何人か。\n○ イチゴを注文した人は32人で、そのうち、イチゴのみを注文した人は16人であった。\n○ バナナを注文した人は23人であった。\n○ チョコレートソースを注文した人は21人であった。\n○ イチゴとバナナの2種類を注文した人は8人であった。\n○ バナナとチョコレートソースの2種類のみを注文した人は7人であった。\n○ トッピングを1種類のみ注文した人は27人であった。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "3人"
+      },
+      {
+        "label_official": "2",
+        "text": "4人"
+      },
+      {
+        "label_official": "3",
+        "text": "5人"
+      },
+      {
+        "label_official": "4",
+        "text": "6人"
+      },
+      {
+        "label_official": "5",
+        "text": "7人"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "トッピングを3種類注文した人は何人か。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問8。トッピングの集合。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある店でクレープを注文した50人について、トッピング3種類、イチゴ、バナナ、チョコレートソース、の注文状況を調べた。その結果について次のことが分かっているとき、トッピングを3種類注文した人は何人か。 。イチゴを注文した人は32人で、そのうち、イチゴのみを注文した人は16人であった。 。バナナを注文した人は23人であった。 。チョコレートソースを注文した人は21人であった。 。イチゴとバナナの2種類を注文した人は8人であった。 。バナナとチョコレートソースの2種類のみを注文した人は7人であった。 。トッピングを1種類のみ注文した人は27人であった。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。3人。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。4人。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。5人。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。6人。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "07-choice",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。7人。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "08-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "トッピングを3種類注文した人は何人か。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "09-reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。3人。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、3人という内容でした。条件は全50人で、イチゴ32人、バナナ23人、ソース21人です。イチゴだけが16人で、イチゴとバナナが8人。バナナとソースだけが7人、1種類だけが27人です。イチゴ32から16と8を引くと、イチゴとソースだけは8人です。バナナ23から8と7を引くと、バナナだけは8人です。1種類だけの27からイチゴだけ16とバナナだけ8を引き、ソースだけは3人です。最後にソース21から、ソースだけ3と、2種類だけの8と7を引きます。残る3人が3種類全部です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "11-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "「2種類を注文」と「2種類のみを注文」は、3種類の人を含むかどうかが違います。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "3人",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "4人",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "5人",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "6人",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "7人",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式選択肢のラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢のラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢のラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢のラベル",
+      "reading": "4番"
+    },
+    {
+      "literal": "5",
+      "meaning": "公式選択肢のラベル",
+      "reading": "5番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "10-reason",
+        "11-summary"
+      ],
+      "kind": "calc",
+      "title": "トッピングの集合",
+      "rows": [
+        [
+          "イチゴとソースのみ",
+          "32−16−8 ＝ 8人"
+        ],
+        [
+          "バナナのみとソースのみ",
+          "23−8−7 ＝ 8人、27−16−8 ＝ 3人"
+        ],
+        [
+          "3種類",
+          "21−3−8−7 ＝ 3人"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "50人",
+        "イチゴ32人、イチゴのみ16人",
+        "バナナ23人",
+        "チョコレートソース21人",
+        "イチゴ・バナナ8人",
+        "バナナ・ソースのみ7人",
+        "1種類のみ27人"
+      ]
+    }
+  ]
+}

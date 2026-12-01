@@ -1,0 +1,233 @@
+{
+  "question_id": "radio21-sea2-2022-02-hoki-q10",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kakomon-ai.jp/exam-library/nichimu/kai-toku2/2022-02/kai-toku-2-hoki.pdf",
+    "answer_url": "https://www.kakomon-ai.jp/exam-library/nichimu/kai-toku2/2022-02/kai-toku-2-hoki-kaito.pdf",
+    "law_reference_date": "2022-02-01",
+    "references": [
+      "https://laws.e-gov.go.jp/law/325M50080000017_20210820_503M60000008079#Mp-At_39",
+      "https://laws.e-gov.go.jp/law/325M50080000017_20210820_503M60000008079#Mp-At_18"
+    ]
+  },
+  "original": {
+    "prompt": "無線局が電波を発射して行う無線電話の機器の試験中、しばしば確かめなければならないことはどれか。次のうちから選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "空中線電力が許容値を超えていないかどうか。"
+      },
+      {
+        "label_official": "2",
+        "text": "その電波の周波数の偏差が許容値を超えていないかどうか。"
+      },
+      {
+        "label_official": "3",
+        "text": "他の無線局から停止の要求がないかどうか。"
+      },
+      {
+        "label_official": "4",
+        "text": "「本日は晴天なり」の連続及び自局の呼出名称の送信が5秒間を超えていないかどうか。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "無線局が電波を発射して行う無線電話の機器の試験中、しばしば確かめなければならないことはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問10。試験電波と他局。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "無線局が電波を発射して行う無線電話の機器の試験中、しばしば確かめなければならないことはどれか。次のうちから選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。空中線電力が許容値を超えていないかどうか。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。その電波の周波数の偏差が許容値を超えていないかどうか。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。他の無線局から停止の要求がないかどうか。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。本日は晴天なりの連続及び自局の呼出名称の送信が5秒間を超えていないかどうか。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "無線局が電波を発射して行う無線電話の機器の試験中、しばしば確かめなければならないことはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。他の無線局から停止の要求がないかどうか。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、他の無線局から停止の要求がないかどうかという内容でした。試験中の電波がほかの無線局の妨げになることがあります。そのため試験をしながら、同じ周波数をときどき聞きます。発射を止めるよう求められていないかを確かめます。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、空中線電力が許容値を超えていないかどうかという内容でした。空中線電力を適正にすることと、本問が問う試験中にしばしば行う聴守の目的とは別である。試験電波への停止要求が他局から出ていないかを確認する。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、その電波の周波数の偏差が許容値を超えていないかどうかという内容でした。周波数偏差の管理は必要だが、試験電波の発射中にしばしば聴守して確認する事項は、他局から停止要求がないかどうかである。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、本日は晴天なりの連続及び自局の呼出名称の送信が5秒間を超えていないかどうかという内容でした。出題当時の無線電話の試験に関する規定では、設問の送信時間を5秒とする記述は合わない。また本問が問うのは、試験中に聴守して他局の停止要求を確認することである。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "13-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "試験中でも、同じ周波数にいる他局の連絡を聞きます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "空中線電力が許容値を超えていないかどうか。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "その電波の周波数の偏差が許容値を超えていないかどうか。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "他の無線局から停止の要求がないかどうか。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "「本日は晴天なり」の連続及び自局の呼出名称の送信が5秒間を超えていないかどうか。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式選択肢のラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢のラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢のラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢のラベル",
+      "reading": "4番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "試験中の電波がほかの無線局の妨げになることがあります。そのため試験をしながら、同じ周波数をときどき聞きます。発射を止めるよう求められていないかを確かめます。",
+      "source": "https://laws.e-gov.go.jp/law/325M50080000017_20210820_503M60000008079#Mp-At_39"
+    }
+  ]
+}

@@ -1,0 +1,244 @@
+{
+  "question_id": "kagu1-2023-early-gakka-b-012",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B47-%E5%AE%B6%E5%85%B7%E8%A3%BD%E4%BD%9C%EF%BC%88%E5%AE%B6%E5%85%B7%E6%89%8B%E5%8A%A0%E5%B7%A5%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=7",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B47-%E5%AE%B6%E5%85%B7%E8%A3%BD%E4%BD%9C%EF%BC%88%E5%AE%B6%E5%85%B7%E6%89%8B%E5%8A%A0%E5%B7%A5%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "平均年輪密度はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "半径方向25mmの間の年輪数"
+      },
+      {
+        "label_official": "ロ",
+        "text": "半径方向10mmの間の年輪数"
+      },
+      {
+        "label_official": "ハ",
+        "text": "半径方向10cmの間の年輪数"
+      },
+      {
+        "label_official": "ニ",
+        "text": "半径方向5cmの間の年輪数"
+      }
+    ],
+    "answer_official_label": "ロ"
+  },
+  "ask": {
+    "text": "平均年輪密度はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問12。平均年輪密度。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "平均年輪密度はどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。半径方向25ミリメートルの間の年輪数。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。半径方向10ミリメートルの間の年輪数。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。半径方向10センチメートルの間の年輪数。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。半径方向5センチメートルの間の年輪数。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "平均年輪密度はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[ロ]",
+      "say": "正解はロ。半径方向10ミリメートルの間の年輪数。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロは、半径方向10ミリメートルの間の年輪数という内容でした。年輪は木が育つたびにできる輪です。密度は、決まった距離にいくつあるかで比べます。この問題では、丸太の中心から外に向かって10ミリメートルの間の年輪を数えます。",
+      "transform_codes": [],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、半径方向25ミリメートルの間の年輪数という内容でした。この設問の基準長さは25ミリメートルではない。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハは、半径方向10センチメートルの間の年輪数という内容でした。10ミリメートルと10センチメートルを取り違えている。",
+      "transform_codes": [],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニは、半径方向5センチメートルの間の年輪数という内容でした。この設問の基準長さは5センチメートルではない。",
+      "transform_codes": [],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "13-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "数える方向は半径方向で、長さは10ミリメートルです。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "半径方向25mmの間の年輪数",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "correct",
+      "judgement_span": "半径方向10mmの間の年輪数",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "半径方向10cmの間の年輪数",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "半径方向5cmの間の年輪数",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "12-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "イ",
+      "meaning": "公式選択肢のラベル",
+      "reading": "イ"
+    },
+    {
+      "literal": "ロ",
+      "meaning": "公式選択肢のラベル",
+      "reading": "ロ"
+    },
+    {
+      "literal": "ハ",
+      "meaning": "公式選択肢のラベル",
+      "reading": "ハ"
+    },
+    {
+      "literal": "ニ",
+      "meaning": "公式選択肢のラベル",
+      "reading": "ニ"
+    }
+  ],
+  "official_question_label": "B群 12",
+  "section_label": "ビー群",
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "13-summary"
+      ],
+      "kind": "compare",
+      "title": "平均年輪密度",
+      "rows": [
+        [
+          "年輪の数え方",
+          "方向"
+        ],
+        [
+          "中心から外へ",
+          "長さ"
+        ]
+      ]
+    }
+  ]
+}

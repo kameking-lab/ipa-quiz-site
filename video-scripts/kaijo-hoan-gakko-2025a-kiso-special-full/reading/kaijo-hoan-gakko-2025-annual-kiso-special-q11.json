@@ -1,0 +1,292 @@
+{
+  "question_id": "kaijo-hoan-gakko-2025-annual-kiso-special-q11",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016372.pdf#page=11",
+    "answer_url": "https://www.jinji.go.jp/content/000016372.pdf#page=30"
+  },
+  "original": {
+    "prompt": "5チームでリレーを行った際の最終走者A～Eの、バトンを受け取った時点の順位と、ゴールした順位について次のことが分かっている。このとき、ゴールした順位について確実にいえるのはどれか。\nただし、バトンを受け取った時点の順位及びゴールした順位について、同じ順位の者はいなかったものとする。\n○ Aはバトンを受け取った時点から順位を一つ下げた。\n○ Bはバトンを受け取った時点から順位を一つ上げ、3位以内に入った。\n○ Cは3位でバトンを受け取って、順位を二つ上げた。\n○ Dはバトンを受け取った時点から順位を三つ下げた。\n○ Eはバトンを受け取った時点から順位を一つ上げた。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Aは3位、Bは2位であった。"
+      },
+      {
+        "label_official": "2",
+        "text": "Aは4位、Dは5位であった。"
+      },
+      {
+        "label_official": "3",
+        "text": "Bは2位、Eは4位であった。"
+      },
+      {
+        "label_official": "4",
+        "text": "Bは3位、Dは5位であった。"
+      },
+      {
+        "label_official": "5",
+        "text": "Dは4位、Eは2位であった。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "ゴールした順位について確実にいえるのはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問11。リレーの順位。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "5チームでリレーを行った際の最終走者エー～イーの、バトンを受け取った時点の順位と、ゴールした順位について次のことが分かっている。このとき、ゴールした順位について確実にいえるのはどれか。 ただし、バトンを受け取った時点の順位及びゴールした順位について、同じ順位の者はいなかったものとする。 まる エーはバトンを受け取った時点から順位を一つ下げた。 まる ビーはバトンを受け取った時点から順位を一つ上げ、3位以内に入った。 まる シーは3位でバトンを受け取って、順位を二つ上げた。 まる ディーはバトンを受け取った時点から順位を三つ下げた。 まる イーはバトンを受け取った時点から順位を一つ上げた。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。Aは3位、Bは2位であった。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。Aは4位、Dは5位であった。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。Bは2位、Eは4位であった。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。Bは3位、Dは5位であった。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "07-choice",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。Dは4位、Eは2位であった。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "08-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ゴールした順位について確実にいえるのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "09-reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。Bは3位、Dは5位であった。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、Bは3位、Dは5位であったという内容でした。シーは3位でバトンを受け、1位でゴールします。残りの条件を順に当てはめると、ビーは4位から3位、イーは5位から4位です。エーは1位から2位、ディーは2位から5位になります。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、Aは3位、Bは2位であったという内容でした。Bが2位でゴールするなら3位でバトンを受け取る必要があるが、3位で受け取ったのはCである。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、Aは4位、Dは5位であったという内容でした。Aが4位でゴールするなら3位でバトンを受け取る必要があるので、Cの受け取り順位と重なる。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "13-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、Bは2位、Eは4位であったという内容でした。Bの受け取り順位は3位を除くと2位か4位である。2位から1位になるとCと重なるので、Bは4位から3位になる。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "14-reason",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、Dは4位、Eは2位であったという内容でした。Eも2位でゴールするには3位で受け取らなければならないが、受け取り時の3位はCと決まっている。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "15-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "受け取った順位とゴールの順位を別々に書き出して比べます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Aは3位、Bは2位であった。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "Aは4位、Dは5位であった。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "Bは2位、Eは4位であった。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "13-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "Bは3位、Dは5位であった。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "Dは4位、Eは2位であった。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "14-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式選択肢のラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢のラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢のラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢のラベル",
+      "reading": "4番"
+    },
+    {
+      "literal": "5",
+      "meaning": "公式選択肢のラベル",
+      "reading": "5番"
+    },
+    {
+      "literal": "～",
+      "reading": "から",
+      "meaning": "数値の範囲"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "10-reason",
+        "15-summary"
+      ],
+      "kind": "table",
+      "title": "リレーの順位",
+      "rows": [
+        [
+          "1位",
+          "C"
+        ],
+        [
+          "2位",
+          "A"
+        ],
+        [
+          "3位",
+          "B"
+        ],
+        [
+          "4位・5位",
+          "E・D"
+        ]
+      ]
+    }
+  ]
+}

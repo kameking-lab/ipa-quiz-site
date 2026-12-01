@@ -1,0 +1,223 @@
+{
+  "question_id": "radio21-sea2-2022-10-hoki-q04",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/4/kai-toku-2-hoki.pdf",
+    "answer_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/4/kai-toku-2-hoki-kaito.pdf",
+    "law_reference_date": "2022-10-31"
+  },
+  "original": {
+    "prompt": "総務大臣が無線局に対して臨時に電波の発射の停 止を命ずることができるのはどの場合か。次のうち から選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "運用の停止を命じた無線局を運用していると認 めるとき。"
+      },
+      {
+        "label_official": "2",
+        "text": "無線局の発射する電波が他の無線局の通信に混 信を与えていると認めるとき。"
+      },
+      {
+        "label_official": "3",
+        "text": "無線局の発射する電波の質が総務省令で定める ものに適合していないと認めるとき。"
+      },
+      {
+        "label_official": "4",
+        "text": "無線局が免許状に記載された空中線電力の範囲 を超えて運用していると認めるとき。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "総務大臣が無線局に対して臨時に電波の発射の停止を命ずることができるのはどの場合か。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問4。電波発射の臨時停止。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "総務大臣が無線局に対して臨時に電波の発射の停止を命ずることができるのはどの場合か。次のうちから選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。運用の停止を命じた無線局を運用していると認めるとき。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。無線局の発射する電波が他の無線局の通信に混信を与えていると認めるとき。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。無線局の発射する電波の質が総務省令で定めるものに適合していないと認めるとき。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。無線局が免許状に記載された空中線電力の範囲を超えて運用していると認めるとき。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "総務大臣が無線局に対して臨時に電波の発射の停止を命ずることができるのはどの場合か。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。無線局の発射する電波の質が総務省令で定めるものに適合していないと認めるとき。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、無線局の発射する電波の質が総務省令で定めるものに適合していないと認めるときという内容でした。電波の質とは、たとえば周波数のずれや不要な電波の強さです。電波法のこの規定では、それが総務省令の基準に適合しない場合、臨時に電波の発射を止めるよう命じられます。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、運用の停止を命じた無線局を運用していると認めるときという内容でした。運用停止命令への違反と、電波法第72条の電波の質の不適合に対する臨時の発射停止とは要件が異なる。本肢は同条の直接の要件を示していない。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、無線局の発射する電波が他の無線局の通信に混信を与えていると認めるときという内容でした。混信があるという事実だけでは、この設問が問う第72条の直接の要件である電波の質の不適合を示していない。実際に質の不適合もあれば同条の対象となり得ることとは別である。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、無線局が免許状に記載された空中線電力の範囲を超えて運用していると認めるときという内容でした。免許状の電力範囲を超える運用という記述は、第72条が直接定める電波の質の不適合という要件の記述ではない。併せて質の不適合が生じている場合まで除外する意味ではない。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "13-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "問われているのは、電波の質の基準に関する臨時の停止です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "運用の停止を命じた無線局を運用していると認 めるとき。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "無線局の発射する電波が他の無線局の通信に混 信を与えていると認めるとき。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "無線局の発射する電波の質が総務省令で定める ものに適合していないと認めるとき。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "無線局が免許状に記載された空中線電力の範囲 を超えて運用していると認めるとき。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式選択肢のラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢のラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢のラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢のラベル",
+      "reading": "4番"
+    }
+  ]
+}

@@ -1,0 +1,340 @@
+{
+  "question_id": "kaijo-hoan-gakko-2025-annual-kiso-special-q13",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016372.pdf#page=13",
+    "answer_url": "https://www.jinji.go.jp/content/000016372.pdf#page=30"
+  },
+  "original": {
+    "prompt": "図のように、四辺の長さが全て異なる四角形がある。これを矢印の方向に滑らないように回転させていくとき、四角形内の点Xの軌跡として最も妥当なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "図1の軌跡"
+      },
+      {
+        "label_official": "2",
+        "text": "図2の軌跡"
+      },
+      {
+        "label_official": "3",
+        "text": "図3の軌跡"
+      },
+      {
+        "label_official": "4",
+        "text": "図4の軌跡"
+      },
+      {
+        "label_official": "5",
+        "text": "図5の軌跡"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "右に滑らずに回る四角形の点エックスの軌跡として、最も妥当なのはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問13。四角形の回転軌跡。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "03-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のように、四辺の長さが全て異なる四角形がある。これを矢印の方向に滑らないように回転させていくとき、四角形内の点エックスの軌跡として最も妥当なのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "04-figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "四角形の中に点エックスがあり、左端から右へ回っていきます。はじめの四角形の辺は、下がディー、右下がエー、右上がビー、左がシーです。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。最初の小さい弧の後、大きな弧が2つ続きます。2つ目の大きな弧の後は右へ短く上にふくらむ弧があり、最後は右へ降ります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。最初の小さい弧の後、大きな弧が2つ続きます。その後は右へ一度下がってから戻り、軌跡が自分と交差します。最後は右へ降ります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "07-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。最初の小さい弧の後、大きな弧が2つ続きます。右側の次の弧は右へふくらんでから左下へ戻り、最後の弧と交差します。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "08-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。最初の小さい弧の後、大きな弧1つと、その右下に小さめの弧1つが続きます。その先は交差せず、右へ弧を描いてから右下に降ります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "09-choice",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。最初の小さい弧の後、大きな弧1つと、その右下に小さめの弧1つが続きます。その次の弧で地面近くまで降り、最後は緩い弧と短い弧で右下に進みます。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "10-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "右に滑らずに回る四角形の点エックスの軌跡として、最も妥当なのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "11-reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。最初の小さい弧の後、大きな弧1つと、その右下に小さめの弧1つが続きます。その先は交差せず、右へ弧を描いてから右下に降ります。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、最初の小さい弧の後、大きな弧1つと、その右下に小さめの弧1つが続きます。その先は交差せず、右へ弧を描いてから右下に降りますという内容でした。滑らずに倒れる四角形は、地面に触れる頂点を中心に回ります。点エックスは中心から同じ距離で動くので、その部分は円弧です。次の辺が地面に着くと、支点が隣の頂点に移ります。点から支点までの距離を入れ替えながら、円弧をつないでいきます。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "13-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、最初の小さい弧の後、大きな弧が2つ続きます。2つ目の大きな弧の後は右へ短く上にふくらむ弧があり、最後は右へ降りますという内容でした。最初に接点が切り替わった後の弧は、次の頂点とXの距離を半径として、辺が次の接地位置に着くまで続く。図1では、その弧を途中の左寄りの位置で別の弧に切り替えている。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "14-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、最初の小さい弧の後、大きな弧が2つ続きます。その後は右へ一度下がってから戻り、軌跡が自分と交差します。最後は右へ降りますという内容でした。下り側でループを作るには、同じ回転の途中でXが大きく左へ戻る必要がある。図の接地位置とXの位置関係を追うと、このような交差は生じない。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "15-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、最初の小さい弧の後、大きな弧が2つ続きます。右側の次の弧は右へふくらんでから左下へ戻り、最後の弧と交差しますという内容でした。Xは各接頂点を中心に円弧を描き、次の辺が接地したところで回転の中心が切り替わる。下り側で図3のように二つの弧が交差することはない。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "16-reason",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、最初の小さい弧の後、大きな弧1つと、その右下に小さめの弧1つが続きます。その次の弧で地面近くまで降り、最後は緩い弧と短い弧で右下に進みますという内容でした。図5は右側でいったん描いた長い弧を終点の手前で短い別の弧に切り替えるが、そこでは新たな辺が接地して回転の支点が変わることはない。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "17-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "回る中心が変わるたびに、点が描く円弧の半径も変わり得ます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "図1の軌跡",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "13-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "図2の軌跡",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "14-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "図3の軌跡",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "15-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "図4の軌跡",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "図5の軌跡",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "16-reason"
+    }
+  ],
+  "imageUrls": [
+    "/questions/kaijo-hoan-gakko/2025/kiso-special/q13.webp",
+    "/questions/kaijo-hoan-gakko/2025/kiso-special/q13-1.webp",
+    "/questions/kaijo-hoan-gakko/2025/kiso-special/q13-2.webp",
+    "/questions/kaijo-hoan-gakko/2025/kiso-special/q13-3.webp",
+    "/questions/kaijo-hoan-gakko/2025/kiso-special/q13-4.webp",
+    "/questions/kaijo-hoan-gakko/2025/kiso-special/q13-5.webp"
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "四角形の中に点エックスがあり、左端から右へ回っていきます。はじめの四角形の辺は、下がディー、右下がエー、右上がビー、左がシーです。"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/kaijo-hoan-gakko/2025/kiso-special/q13.webp"
+    },
+    {
+      "kind": "figure",
+      "path": "../../public/questions/kaijo-hoan-gakko/2025/kiso-special/q13-1.webp"
+    },
+    {
+      "kind": "figure",
+      "path": "../../public/questions/kaijo-hoan-gakko/2025/kiso-special/q13-2.webp"
+    },
+    {
+      "kind": "figure",
+      "path": "../../public/questions/kaijo-hoan-gakko/2025/kiso-special/q13-3.webp"
+    },
+    {
+      "kind": "figure",
+      "path": "../../public/questions/kaijo-hoan-gakko/2025/kiso-special/q13-4.webp"
+    },
+    {
+      "kind": "figure",
+      "path": "../../public/questions/kaijo-hoan-gakko/2025/kiso-special/q13-5.webp"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式選択肢のラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢のラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢のラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢のラベル",
+      "reading": "4番"
+    },
+    {
+      "literal": "5",
+      "meaning": "公式選択肢のラベル",
+      "reading": "5番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "12-reason",
+        "17-summary"
+      ],
+      "kind": "compare",
+      "title": "四角形の回転軌跡",
+      "rows": [
+        [
+          "1つの円弧",
+          "地面に接する頂点が中心"
+        ],
+        [
+          "次の円弧",
+          "次の辺が地面につくと中心が移る"
+        ]
+      ]
+    }
+  ]
+}

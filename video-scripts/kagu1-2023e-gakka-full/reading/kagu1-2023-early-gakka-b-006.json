@@ -1,0 +1,224 @@
+{
+  "question_id": "kagu1-2023-early-gakka-b-006",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B47-%E5%AE%B6%E5%85%B7%E8%A3%BD%E4%BD%9C%EF%BC%88%E5%AE%B6%E5%85%B7%E6%89%8B%E5%8A%A0%E5%B7%A5%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=6",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B47-%E5%AE%B6%E5%85%B7%E8%A3%BD%E4%BD%9C%EF%BC%88%E5%AE%B6%E5%85%B7%E6%89%8B%E5%8A%A0%E5%B7%A5%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "電動機（モータ）に関する記述として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "電動機（モータ）には、100V用と200V用があるが、いずれも差込みコンセントの形状は同じである。"
+      },
+      {
+        "label_official": "ロ",
+        "text": "三相誘導電動機（モータ）は、200Vの電源（動力用電源）で使用する。"
+      },
+      {
+        "label_official": "ハ",
+        "text": "木工機械の電動機（モータ）において、高速回転が得やすいのは、2極よりも4極の方である。"
+      },
+      {
+        "label_official": "ニ",
+        "text": "三相誘導電動機（モータ）の回転方向は、入力電源の3線のうちの2線を入れ替えても変わらない。"
+      }
+    ],
+    "answer_official_label": "ロ"
+  },
+  "ask": {
+    "text": "電動機、モータ、に関する記述として、適切なものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問6。木工機械の三相電源。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "電動機、モータ、に関する記述として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。電動機、モータ、には、100ボルト用と200ボルト用があるが、いずれも差込みコンセントの形状は同じである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。三相誘導電動機、モータ、は、200ボルトの電源、動力用電源、で使用する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。木工機械の電動機、モータ、において、高速回転が得やすいのは、2極よりも4極の方である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。三相誘導電動機、モータ、の回転方向は、入力電源の3線のうちの2線を入れ替えても変わらない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "電動機、モータ、に関する記述として、適切なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[ロ]",
+      "say": "正解はロ。三相誘導電動機、モータ、は、200ボルトの電源、動力用電源、で使用する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロは、三相誘導電動機、モータ、は、200ボルトの電源、動力用電源、で使用するという内容でした。三相は、3つの交流が順番に強さを変える電源です。この設問の三相誘導電動機は動力用の200ボルトで使います。同じ電動機でも、方式と定格に合う電源を使います。",
+      "transform_codes": [],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、電動機、モータ、には、100ボルト用と200ボルト用があるが、いずれも差込みコンセントの形状は同じであるという内容でした。電圧が異なる接続を防ぐため、同じ形状とする説明は適切でない。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハは、木工機械の電動機、モータ、において、高速回転が得やすいのは、2極よりも4極の方であるという内容でした。同じ周波数では極数が少ない方が回転数は高い。",
+      "transform_codes": [],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニは、三相誘導電動機、モータ、の回転方向は、入力電源の3線のうちの2線を入れ替えても変わらないという内容でした。3線のうち2線を入れ替えると回転方向が変わる。",
+      "transform_codes": [],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "13-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "電動機の定格電圧と、動力用かどうかを確かめます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "電動機（モータ）には、100V用と200V用があるが、いずれも差込みコンセントの形状は同じである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "correct",
+      "judgement_span": "三相誘導電動機（モータ）は、200Vの電源（動力用電源）で使用する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "木工機械の電動機（モータ）において、高速回転が得やすいのは、2極よりも4極の方である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "三相誘導電動機（モータ）の回転方向は、入力電源の3線のうちの2線を入れ替えても変わらない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "イ",
+      "meaning": "公式選択肢のラベル",
+      "reading": "イ"
+    },
+    {
+      "literal": "ロ",
+      "meaning": "公式選択肢のラベル",
+      "reading": "ロ"
+    },
+    {
+      "literal": "ハ",
+      "meaning": "公式選択肢のラベル",
+      "reading": "ハ"
+    },
+    {
+      "literal": "ニ",
+      "meaning": "公式選択肢のラベル",
+      "reading": "ニ"
+    }
+  ],
+  "official_question_label": "B群 6",
+  "section_label": "ビー群"
+}

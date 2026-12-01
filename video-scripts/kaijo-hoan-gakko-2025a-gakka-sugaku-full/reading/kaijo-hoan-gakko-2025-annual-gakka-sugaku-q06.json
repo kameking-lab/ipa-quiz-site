@@ -1,0 +1,308 @@
+{
+  "question_id": "kaijo-hoan-gakko-2025-annual-gakka-sugaku-q06",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016378.pdf#page=6",
+    "answer_url": "https://www.jinji.go.jp/content/000016378.pdf#page=10"
+  },
+  "original": {
+    "prompt": "x円のお菓子Aと180円のお菓子Bを合わせて12個買うことを考える。お菓子Aを4個買うことにして無料の箱に入れる場合の代金は、1800円以上であったが、お菓子Aを7個買うことにして120円の箱に入れる場合の代金よりも安かった。このようなxの範囲として正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "x＜90"
+      },
+      {
+        "label_official": "2",
+        "text": "90≦x＜140"
+      },
+      {
+        "label_official": "3",
+        "text": "140≦x"
+      },
+      {
+        "label_official": "4",
+        "text": "140＜x"
+      },
+      {
+        "label_official": "5",
+        "text": "180＜x"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "エックスの範囲として正しいものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問6。菓子代の比較。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エックス円のお菓子エーと180円のお菓子ビーを合わせて12個買うことを考える。お菓子エーを4個買うことにして無料の箱に入れる場合の代金は、1800円以上であったが、お菓子エーを7個買うことにして120円の箱に入れる場合の代金よりも安かった。このとき、エックスの値の範囲として正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エックスは90未満。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エックスは90以上140未満。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エックスは140以上。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エックスは140より大きい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "07-choice",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エックスは180より大きい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "08-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エックスの範囲として正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "09-reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。エックスは140より大きい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、エックスは140より大きいという内容でした。条件は合計12個、ビーは1個180円です。エー4個ではビーが8個で、箱は無料です。代金は4エックスたす1440円。1800円以上なので、エックスは90以上です。エー7個ではビーが5個で、箱は120円です。代金は7エックスたす1020円。4個の案の方が安いので、両方の式を比べると、3エックスが420より大きくなります。エックスが140より大きいとき、どちらの条件も満たします。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、エックスは90未満という内容でした。90未満では、エー4個の案の代金が1800円以上になりません。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、エックスは90以上140未満という内容でした。140より小さい値では、エー4個の案の方が安いという条件を満たしません。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "13-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、エックスは140以上という内容でした。140円では2つの代金が同額です。安いという条件には、同じ金額を含みません。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "14-reason",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、エックスは180より大きいという内容でした。140円より大きければ条件を満たします。たとえば150円も入るので、180円で区切る必要はありません。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "15-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "「より安い」には同額を含めないので、140円は範囲に入りません。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "x＜90",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "90≦x＜140",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "140≦x",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "13-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "140＜x",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "180＜x",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "14-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式選択肢のラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢のラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢のラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢のラベル",
+      "reading": "4番"
+    },
+    {
+      "literal": "5",
+      "meaning": "公式選択肢のラベル",
+      "reading": "5番"
+    },
+    {
+      "literal": "＜",
+      "meaning": "不等号",
+      "reading": "より小さい"
+    },
+    {
+      "literal": "≦",
+      "meaning": "不等号",
+      "reading": "以下"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "10-reason",
+        "15-summary"
+      ],
+      "kind": "calc",
+      "title": "菓子代の比較",
+      "rows": [
+        [
+          "Aを4個",
+          "4x＋8×180 ＝ 4x＋1,440 ≧ 1,800"
+        ],
+        [
+          "Aを7個",
+          "7x＋5×180＋120 ＝ 7x＋1,020"
+        ],
+        [
+          "2条件の共通部分",
+          "x≧90、3x＞420 → x＞140"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "合計12個",
+        "B 180円",
+        "A 4個で箱は無料",
+        "A 7個で箱120円",
+        "代金1,800円以上"
+      ]
+    }
+  ]
+}

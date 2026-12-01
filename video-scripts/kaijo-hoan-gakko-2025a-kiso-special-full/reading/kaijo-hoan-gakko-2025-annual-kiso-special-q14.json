@@ -1,0 +1,344 @@
+{
+  "question_id": "kaijo-hoan-gakko-2025-annual-kiso-special-q14",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016372.pdf#page=14",
+    "answer_url": "https://www.jinji.go.jp/content/000016372.pdf#page=30"
+  },
+  "original": {
+    "prompt": "図の立体Iは正六面体から立体IIを取り除いたものである。この立体Iをテーブルの上で右方向へ1回倒し、次に後方へ2回倒したとき、テーブルに接する面を上から見た図として最も妥当なのはどれか。\nただし、斜線部はテーブルに接している部分を示すものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "図1の接地面"
+      },
+      {
+        "label_official": "2",
+        "text": "図2の接地面"
+      },
+      {
+        "label_official": "3",
+        "text": "図3の接地面"
+      },
+      {
+        "label_official": "4",
+        "text": "図4の接地面"
+      },
+      {
+        "label_official": "5",
+        "text": "図5の接地面"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "右へ1回、後方へ2回倒した後の接地面として、最も妥当なのはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問14。正六面体を倒した面。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "03-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図の立体Iは正六面体から立体IIを取り除いたものである。この立体Iをテーブルの上で右方向へ1回倒し、次に後方へ2回倒したとき、テーブルに接する面を上から見た図として最も妥当なのはどれか。 ただし、斜線部はテーブルに接している部分を示すものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "04-figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "立体ワンは、縦、横、奥行きに3個ずつ小立方体が並ぶ正六面体から、一部を取り除いた形です。図では、正面を手前にしてテーブルに置いています。取り除いた立体ツーは、小立方体3個の縦列から、最上段だけ隣の2方向へ1個ずつ出た形です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。テーブルに接しないマスは奥の右だけです。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。テーブルに接しないマスは奥の右、中央の真ん中、中央の右です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "07-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。テーブルに接しないマスは奥の真ん中、中央の真ん中、手前の真ん中、手前の右です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "08-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。テーブルに接しないマスは中央の真ん中だけです。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "09-choice",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。テーブルに接しないマスは右の列の中央と手前です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "10-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "右へ1回、後方へ2回倒した後の接地面として、最も妥当なのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "11-reveal",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。テーブルに接しないマスは右の列の中央と手前です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、テーブルに接しないマスは右の列の中央と手前ですという内容でした。最初に右へ1回倒すと、元の左側面が上に来ます。続けて後ろへ2回倒すと、その面が下に回ります。この回転で、最初の上側が右に、後ろ側が手前に移ります。接地しないのは右列の中央と手前です。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "13-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、テーブルに接しないマスは奥の右だけですという内容でした。初めの左側の面が最後に下面となり、この面では縦に隣り合う2マスが欠ける。右上だけが空白の図は合わない。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "14-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、テーブルに接しないマスは奥の右、中央の真ん中、中央の右ですという内容でした。最後の下面は初めの左側の面であり、取り除いた部分はこの面の辺沿いの2マスに現れる。中央を含む3マスが空白にはならない。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "15-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、テーブルに接しないマスは奥の真ん中、中央の真ん中、手前の真ん中、手前の右ですという内容でした。取り除いた立体のうち初めの左側の面に達するのは2マス分なので、空白が4マスある図は合わない。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "16-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、テーブルに接しないマスは中央の真ん中だけですという内容でした。初めの左側の面にできるのは外縁に接する連続した欠けであり、中央1マスだけが抜ける形ではない。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "17-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "元のどの面が下に来るかを先に決め、次に欠けの向きを追います。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "図1の接地面",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "13-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "図2の接地面",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "14-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "図3の接地面",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "15-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "図4の接地面",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "16-reason"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "図5の接地面",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12-reason"
+    }
+  ],
+  "imageUrls": [
+    "/questions/kaijo-hoan-gakko/2025/kiso-special/q14.webp",
+    "/questions/kaijo-hoan-gakko/2025/kiso-special/q14-1.webp",
+    "/questions/kaijo-hoan-gakko/2025/kiso-special/q14-2.webp",
+    "/questions/kaijo-hoan-gakko/2025/kiso-special/q14-3.webp",
+    "/questions/kaijo-hoan-gakko/2025/kiso-special/q14-4.webp",
+    "/questions/kaijo-hoan-gakko/2025/kiso-special/q14-5.webp"
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "立体ワンは、縦、横、奥行きに3個ずつ小立方体が並ぶ正六面体から、一部を取り除いた形です。図では、正面を手前にしてテーブルに置いています。取り除いた立体ツーは、小立方体3個の縦列から、最上段だけ隣の2方向へ1個ずつ出た形です。"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/kaijo-hoan-gakko/2025/kiso-special/q14.webp"
+    },
+    {
+      "kind": "figure",
+      "path": "../../public/questions/kaijo-hoan-gakko/2025/kiso-special/q14-1.webp"
+    },
+    {
+      "kind": "figure",
+      "path": "../../public/questions/kaijo-hoan-gakko/2025/kiso-special/q14-2.webp"
+    },
+    {
+      "kind": "figure",
+      "path": "../../public/questions/kaijo-hoan-gakko/2025/kiso-special/q14-3.webp"
+    },
+    {
+      "kind": "figure",
+      "path": "../../public/questions/kaijo-hoan-gakko/2025/kiso-special/q14-4.webp"
+    },
+    {
+      "kind": "figure",
+      "path": "../../public/questions/kaijo-hoan-gakko/2025/kiso-special/q14-5.webp"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式選択肢のラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢のラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢のラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢のラベル",
+      "reading": "4番"
+    },
+    {
+      "literal": "5",
+      "meaning": "公式選択肢のラベル",
+      "reading": "5番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "12-reason",
+        "17-summary"
+      ],
+      "kind": "table",
+      "title": "正六面体を倒した面",
+      "rows": [
+        [
+          "右へ1回",
+          "元の左側面が上"
+        ],
+        [
+          "後ろへ2回",
+          "その面が下"
+        ],
+        [
+          "欠ける位置",
+          "右列の中央と手前"
+        ]
+      ]
+    }
+  ]
+}

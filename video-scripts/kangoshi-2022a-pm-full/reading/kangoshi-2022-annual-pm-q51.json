@@ -1,0 +1,253 @@
+{
+  "question_id": "kangoshi-2022-annual-pm-q51",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-05c_01.pdf#page=21",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-05seitou.pdf#page=1",
+    "references": [
+      "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp230524-03_04_05.html"
+    ]
+  },
+  "original": {
+    "prompt": "ヒトパピローマウイルス〈HPV〉検査の説明で正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "｢子宮頸部の細胞をこすり取って検査します｣"
+      },
+      {
+        "label_official": "2",
+        "text": "｢HPV ワクチンを接種した人が対象です｣"
+      },
+      {
+        "label_official": "3",
+        "text": "｢陽性であれば子宮頸癌と診断されます｣"
+      },
+      {
+        "label_official": "4",
+        "text": "｢HPV 抗原検査も同時に行います｣"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "ヒトパピローマウイルス、エイチピーブイ、検査の説明で正しいのはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問51。ヒトパピローマウイルス検査。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ヒトパピローマウイルス、エイチピーブイ、検査の説明で正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。子宮頸部の細胞をこすり取って検査します。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エイチピーブイ ワクチンを接種した人が対象です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。陽性であれば子宮頸癌と診断されます。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エイチピーブイ 抗原検査も同時に行います。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ヒトパピローマウイルス、エイチピーブイ、検査の説明で正しいのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。子宮頸部の細胞をこすり取って検査します。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "ヒトパピローマウイルスの一部の型は、長く感染すると子宮頸部の病変と関係します。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、子宮頸部の細胞をこすり取って検査しますという内容でした。エイチピーブイ検査では子宮頸部から細胞等を採取し、エイチピーブイの感染を調べる。感染陽性は癌の確定診断ではなく、追加評価につなげる。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、エイチピーブイ ワクチンを接種した人が対象ですという内容でした。ワクチンを接種した人だけを対象とする検査ではない。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、陽性であれば子宮頸癌と診断されますという内容でした。感染の確認だけでは子宮頸癌と診断できない。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "13-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、エイチピーブイ 抗原検査も同時に行いますという内容でした。核酸等を検出する検査であり、別の抗原検査を必ず同時に行うものではない。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "14-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "エイチピーブイ検査では子宮頸部から細胞等を採取し、エイチピーブイの感染を調べる。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "｢子宮頸部の細胞をこすり取って検査します｣",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "｢HPV ワクチンを接種した人が対象です｣",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "｢陽性であれば子宮頸癌と診断されます｣",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "｢HPV 抗原検査も同時に行います｣",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "13-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式選択肢のラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢のラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢のラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢のラベル",
+      "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "10-reason",
+        "14-summary"
+      ],
+      "kind": "compare",
+      "title": "ヒトパピローマウイルス検査",
+      "rows": [
+        [
+          "HPV検査",
+          "子宮頸部の細胞を採る"
+        ],
+        [
+          "確認",
+          "ウイルスの感染"
+        ]
+      ]
+    }
+  ]
+}

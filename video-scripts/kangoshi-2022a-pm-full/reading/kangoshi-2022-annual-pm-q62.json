@@ -1,0 +1,233 @@
+{
+  "question_id": "kangoshi-2022-annual-pm-q62",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-05c_01.pdf#page=24",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-05seitou.pdf#page=1",
+    "references": [
+      "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp230524-03_04_05.html"
+    ]
+  },
+  "original": {
+    "prompt": "大規模災害が発生し、被災した住民は自治体が設置した避難所に集まり避難生活を始めた。発災3日、自治体から派遣された看護師は避難所の片隅で涙ぐんでいるA さんへの関わりを始めた。A さんは｢悲しい気持ちが止まりません｣と話している。このときのA さんへの看護師の発言で適切なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "｢災害以外のことを何か考えましょう｣"
+      },
+      {
+        "label_official": "2",
+        "text": "｢あなたの悲しい気持ちは乗り越えられるものですよ｣"
+      },
+      {
+        "label_official": "3",
+        "text": "｢悲しい気持ちが止まらないのは異常なことではないですよ｣"
+      },
+      {
+        "label_official": "4",
+        "text": "｢みんなが大変なのですからA さんも元気を出してください｣"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "当てはまるものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問62。避難所で見られる強い悲しみ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "大規模災害が発生し、被災した住民は自治体が設置した避難所に集まり避難生活を始めた。発災3日、自治体から派遣された看護師は避難所の片隅で涙ぐんでいるA さんへの関わりを始めた。エーさんは悲しい気持ちが止まりませんと話している。このときのA さんへの看護師の発言で適切なのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。災害以外のことを何か考えましょう。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。あなたの悲しい気持ちは乗り越えられるものですよ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。悲しい気持ちが止まらないのは異常なことではないですよ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。みんなが大変なのですからA さんも元気を出してください。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "当てはまるものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。悲しい気持ちが止まらないのは異常なことではないですよ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "災害直後の心理的な支援では、本人が話したいことに耳を傾けます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、悲しい気持ちが止まらないのは異常なことではないですよという内容でした。災害後の強い悲しみは、異常な出来事に対する自然な反応として起こり得る。感情を否定したり励ましを急いだりせず受け止める。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、災害以外のことを何か考えましょうという内容でした。考えないように求めると、悲しみを表現する機会を妨げる。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、あなたの悲しい気持ちは乗り越えられるものですよという内容でした。乗り越えられると安易に保証する前に、今の苦痛を受け止める。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "13-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、みんなが大変なのですからA さんも元気を出してくださいという内容でした。他の被災者と比較して励ますと、本人が気持ちを話しにくくなる。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "14-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "災害後の強い悲しみは、異常な出来事に対する自然な反応として起こり得る。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "｢災害以外のことを何か考えましょう｣",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "｢あなたの悲しい気持ちは乗り越えられるものですよ｣",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "｢悲しい気持ちが止まらないのは異常なことではないですよ｣",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "｢みんなが大変なのですからA さんも元気を出してください｣",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "13-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式選択肢のラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢のラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢のラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢のラベル",
+      "reading": "4番"
+    }
+  ]
+}

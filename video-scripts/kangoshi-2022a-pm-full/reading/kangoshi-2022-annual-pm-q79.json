@@ -1,0 +1,290 @@
+{
+  "question_id": "kangoshi-2022-annual-pm-q79",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-05c_01.pdf#page=31",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-05seitou.pdf#page=1",
+    "references": [
+      "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp230524-03_04_05.html"
+    ]
+  },
+  "original": {
+    "prompt": "血液透析について正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "合併症は腹膜炎が多い。"
+      },
+      {
+        "label_official": "2",
+        "text": "食事はカルシウムを制限する。"
+      },
+      {
+        "label_official": "3",
+        "text": "導入初期には不均衡症候群が起こる。"
+      },
+      {
+        "label_official": "4",
+        "text": "導入の原因疾患はIgA 腎症が最も多い。"
+      },
+      {
+        "label_official": "5",
+        "text": "透析に用いる半透膜はタンパク質が通過する。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "血液透析について正しいのはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問79。血液透析の働き。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "血液透析について正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。合併症は腹膜炎が多い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。食事はカルシウムを制限する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。導入初期には不均衡症候群が起こる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。導入の原因疾患はIgA 腎症が最も多い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "07-choice",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。透析に用いる半透膜はタンパク質が通過する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "08-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "血液透析について正しいのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "09-reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。導入初期には不均衡症候群が起こる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "血液透析は、血液を体外の装置に通して水分や不要な物質を除きます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、導入初期には不均衡症候群が起こるという内容でした。血液透析導入時には血液と脳内の浸透圧変化などで不均衡症候群を起こすことがある。頭痛、嘔気、意識の変化などを観察する。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、合併症は腹膜炎が多いという内容でした。腹膜炎は腹膜透析で注意する代表的な合併症である。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "13-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、食事はカルシウムを制限するという内容でした。カルシウムを一律に制限するのではなく、血液所見等に応じて管理する。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "14-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、導入の原因疾患はIgA 腎症が最も多いという内容でした。IgA腎症が透析導入の原因疾患で最も多いわけではない。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "15-reason",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、透析に用いる半透膜はタンパク質が通過するという内容でした。通常の透析膜は血球や大きい蛋白を血中に保持し、老廃物等を除去する。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "16-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "血液透析導入時には血液と脳内の浸透圧変化などで不均衡症候群を起こすことがある。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "合併症は腹膜炎が多い。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "食事はカルシウムを制限する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "13-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "導入初期には不均衡症候群が起こる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "導入の原因疾患はIgA 腎症が最も多い。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "14-reason"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "透析に用いる半透膜はタンパク質が通過する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "15-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式選択肢のラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢のラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢のラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢のラベル",
+      "reading": "4番"
+    },
+    {
+      "literal": "5",
+      "meaning": "公式選択肢のラベル",
+      "reading": "5番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "11-reason",
+        "16-summary"
+      ],
+      "kind": "compare",
+      "title": "血液透析の働き",
+      "rows": [
+        [
+          "始めたばかりの透析",
+          "物質の濃度が急に変化"
+        ],
+        [
+          "注意",
+          "不均衡症候群"
+        ]
+      ]
+    }
+  ]
+}

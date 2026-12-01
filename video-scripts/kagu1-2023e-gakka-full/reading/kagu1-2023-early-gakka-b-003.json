@@ -1,0 +1,284 @@
+{
+  "question_id": "kagu1-2023-early-gakka-b-003",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B47-%E5%AE%B6%E5%85%B7%E8%A3%BD%E4%BD%9C%EF%BC%88%E5%AE%B6%E5%85%B7%E6%89%8B%E5%8A%A0%E5%B7%A5%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=5",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B47-%E5%AE%B6%E5%85%B7%E8%A3%BD%E4%BD%9C%EF%BC%88%E5%AE%B6%E5%85%B7%E6%89%8B%E5%8A%A0%E5%B7%A5%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "第3角法で描いた図面の見取り図として、正しいものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "図のイ"
+      },
+      {
+        "label_official": "ロ",
+        "text": "図のロ"
+      },
+      {
+        "label_official": "ハ",
+        "text": "図のハ"
+      },
+      {
+        "label_official": "ニ",
+        "text": "図のニ"
+      }
+    ],
+    "answer_official_label": "ロ"
+  },
+  "ask": {
+    "text": "第3角法で描いた図面の見取り図として、正しいものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問3。第3角法の見取り図。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "03-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "第3角法で描いた図面の見取り図として、正しいものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "04-figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "第3角法の3つの図があります。上から見ると外枠は四角で、内側に角を曲がる線と小四角があります。正面と右側から見ると、土台の上に段、その一部に高い突起があります。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。正面の左が低く、正面の右が高い土台です。さらに正面寄りに、小さく高く突き出す部分があります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。正面の手前に低い土台が続き、その奥の右寄りに高い段があります。段の左手前に、小さな高い突起が立っています。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "07-choice",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。正面の手前に低い土台が続き、その奥の右寄りに段があります。段の左側には奥行き方向に長い高い突起が続いています。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "08-choice",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。正面の右側にも高い段が張り出し、左側に低い溝があります。段の内側に小さな高い突起が立っています。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "09-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "第3角法で描いた図面の見取り図として、正しいものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "10-reveal",
+      "role": "reveal",
+      "source_ref": "choices[ロ]",
+      "say": "正解はロ。正面の手前に低い土台が続き、その奥の右寄りに高い段があります。段の左手前に、小さな高い突起が立っています。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロは、正面の手前に低い土台が続き、その奥の右寄りに高い段があります。段の左手前に、小さな高い突起が立っていますという内容でした。第3角法では、正面図の上に上から見た図、右側に右から見た図を置きます。四角の土台の上に、左手前の小さな高い部分と、それより低く右奥へ伸びる段がある組合せを探します。",
+      "transform_codes": [],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、正面の左が低く、正面の右が高い土台です。さらに正面寄りに、小さく高く突き出す部分がありますという内容でした。平面図、正面図、側面図の突起や段の位置が、提示された三面図と一致しない。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "13-reason",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハは、正面の手前に低い土台が続き、その奥の右寄りに段があります。段の左側には奥行き方向に長い高い突起が続いていますという内容でした。正面の向きと突起の配置を三面図と照合すると一致しない。",
+      "transform_codes": [],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "14-reason",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニは、正面の右側にも高い段が張り出し、左側に低い溝があります。段の内側に小さな高い突起が立っていますという内容でした。三面図の段の位置と見取り図の配置が一致しない。",
+      "transform_codes": [],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "15-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "正面の矢印から向きを決め、突起と段を各方向で照らします。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "図のイ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "correct",
+      "judgement_span": "図のロ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "図のハ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "13-reason"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "図のニ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "14-reason"
+    }
+  ],
+  "imageUrls": [
+    "/questions/kagu1/2023-early/b003.png"
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "第3角法の3つの図があります。上から見ると外枠は四角で、内側に角を曲がる線と小四角があります。正面と右側から見ると、土台の上に段、その一部に高い突起があります。"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/kagu1/2023-early/b003.png"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "イ",
+      "meaning": "公式選択肢のラベル",
+      "reading": "イ"
+    },
+    {
+      "literal": "ロ",
+      "meaning": "公式選択肢のラベル",
+      "reading": "ロ"
+    },
+    {
+      "literal": "ハ",
+      "meaning": "公式選択肢のラベル",
+      "reading": "ハ"
+    },
+    {
+      "literal": "ニ",
+      "meaning": "公式選択肢のラベル",
+      "reading": "ニ"
+    }
+  ],
+  "official_question_label": "B群 3",
+  "section_label": "ビー群",
+  "visuals": [
+    {
+      "after_segment": [
+        "11-reason",
+        "15-summary"
+      ],
+      "kind": "table",
+      "title": "第3角法の見取り図",
+      "rows": [
+        [
+          "図を照合する順序",
+          "正面図"
+        ],
+        [
+          "土台と段の高さ",
+          "平面図"
+        ],
+        [
+          "内側の線と突起の位置",
+          "右側面図"
+        ]
+      ]
+    }
+  ]
+}

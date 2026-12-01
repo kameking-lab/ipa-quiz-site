@@ -1,0 +1,392 @@
+{
+  "question_id": "kaikeishi-2026-I-kanri-q09",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.fsa.go.jp/cpaaob/kouninkaikeishi-shiken/tantou_mondai_r08a/02.pdf",
+    "answer_url": "https://www.fsa.go.jp/cpaaob/kouninkaikeishi-shiken/r8shiken/tantougoukaku_r08-1/06.pdf"
+  },
+  "original": {
+    "prompt": "問題\t9  我が国の「原価計算基準」では，購入原価および材料副費の計算とその処理について，い\nくつかの方法が示されている。次の材料Ａに関する〔資料〕に基づき，「原価計算基準」に照\nらして，以下の（ア）および（イ）を計算し，正しい金額の組合せとして最も適切なものの番\n号を一つ選びなさい。（６点）\n（ア）　実際配賦を行う場合，材料Ａの購入原価として計算される金額の上限と下限の差額\n（イ）　予定配賦を行う場合，材料Ａに関連する当月の材料副費配賦差異\n〔資料〕\n1．当月は材料Ａを3,850 kg，620 円／kg で購入した。なお，当工場では材料Ａのみ\nを購入している。\n2．材料引取費用以外の全ての材料副費については，現状では実際配賦を行っている\nが，予定配賦も検討している。なお，予定配賦を行う場合は，材料Ａの購入代価の\n５％を予定配賦する。\n3．材料副費実際発生額\n購入事務費\n16,100 円\n倉庫保管費\n49,000 円\n関\n税\n127,650 円\n引取運賃\n60,600 円\n荷\n役\n費\n70,000 円\n買入手数料\n217,300 円\n選\n別\n費\n10,000 円\n整\n理\n費\n16,400 円\n検\n収\n費\n24,000 円\n保\n険\n料\n13,400 円\n（ア）\n（イ）",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "66,500 円\n66,150 円（不利）"
+      },
+      {
+        "label_official": "2",
+        "text": "91,500 円\n  3,850 円（有利）"
+      },
+      {
+        "label_official": "3",
+        "text": "91,500 円\n27,850 円（有利）"
+      },
+      {
+        "label_official": "4",
+        "text": "115,500 円\n  3,850 円（有利）"
+      },
+      {
+        "label_official": "5",
+        "text": "115,500 円\n27,850 円（不利）"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "原価計算基準に照らして、購入原価と材料副費について、正しい番号を1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問9。購入原価と材料副費。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "03-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "我が国の原価計算基準では,購入原価および材料副費の計算とその処理について,いくつかの方法が示されている。次の材料Aに関する、資料、に基づき,原価計算基準に照らして,以下の、空欄ア、および、空欄イ、を計算し,正しい金額の組合せとして最も適切なものの番号を一つ選びなさい、6点、空欄ア、 実際配賦を行う場合,材料Aの購入原価として計算される金額の上限と下限の差額、空欄イ、 予定配賦を行う場合,材料Aに関連する当月の材料副費配賦差異、資料。1.当月は材料Aを3850キログラム,620 円毎キログラム で購入した。なお,当工場では材料Aのみを購入している。2.材料引取費用以外の全ての材料副費については,現状では実際配賦を行っているが,予定配賦も検討している。なお,予定配賦を行う場合は,材料Aの購入代価の。5パーセントを予定配賦する。3.材料副費実際発生額購入事務費。16100 円倉庫保管費。49000 円関税。127650 円引取運賃。60600 円荷役費。70000 円買入手数料。217300 円選別費。10000 円整理費。16400 円検収費。24000 円保険料。13400 円、空欄ア、空欄イ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "04-figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "材料エーの単価と購入量、その後に購入にかかった費用の一覧があります。材料の引取費用と、それ以外の副費を区別します。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。66500 円。66150 円、不利。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。91500 円。 3850 円、有利。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "07-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。91500 円。27850 円、有利。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "08-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。115500 円。 3850 円、有利。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "09-choice",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。115500 円。27850 円、不利。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "10-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "原価計算基準に照らして、購入原価と材料副費について、正しい番号を1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "11-reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。115500 円。 3850 円、有利。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "材料副費は、材料の購入代価以外で、仕入れや受け入れに関係する費用です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "13-reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "材料エーは3850キログラムで、1キログラム620円です。予定では購入代価の5パーセントを材料副費に配賦します。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "14-reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "3850キログラムかける620円毎キログラム イコール 2387000円。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "15-reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "関税127650たす引取運賃60600たす荷役費70000たす買入手数料217300たす保険料13400 イコール 488950円。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "16-reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "購入事務費16100たす倉庫保管費49000たす選別費10000たす整理費16400たす検収費24000 イコール 115500円。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "17-reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "任意算入分115500円を全部含めた場合と除外した場合との差額 イコール 115500円。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "18-reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "購入代価2387000かける5パーセントイコール119350円、実際の任意副費115500円、予定配賦超過119350ひく115500イコール3850円、有利。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "19-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、115500 円。 3850 円、有利という内容でした。任意算入額115500円が上限下限差、予定配賦119350円と実際115500円の差3850円が有利で、この計算結果に当たります。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "20-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、66500 円。66150 円、不利という内容でした。上限、下限差は倉庫保管費等を含む任意算入分115500円であり、66500円ではない。予定配賦差異も3850円有利。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "21-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、91500 円。 3850 円、有利という内容でした。副費差異3850円有利は合うが、任意算入分に購入事務費や倉庫保管費等を全て足した115500円を上限下限差に用いる。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "22-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、91500 円。27850 円、有利という内容でした。上限下限差91500円も副費差異27850円有利も、資料の任意算入分と5パーセント予定配賦の計算に合わない。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "23-reason",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、115500 円。27850 円、不利という内容でした。上限下限差は合うが、副費差異は27850円不利ではなく3850円有利。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "24-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "ここまでの計算から、115500 円。 3850 円、有利、が当てはまります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "66,500 円\n66,150 円（不利）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "20-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "91,500 円\n  3,850 円（有利）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "21-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "91,500 円\n27,850 円（有利）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "22-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "115,500 円\n  3,850 円（有利）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "19-reason"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "115,500 円\n27,850 円（不利）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "23-reason"
+    }
+  ],
+  "imageUrls": [
+    "/questions/kaikeishi/2026-I-kanri-p13.png"
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "overview",
+      "gist_note": "材料エーの単価と購入量、その後に購入にかかった費用の一覧があります。材料の引取費用と、それ以外の副費を区別します。"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/kaikeishi/2026-I-kanri-p13.png"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式選択肢のラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢のラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢のラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢のラベル",
+      "reading": "4番"
+    },
+    {
+      "literal": "5",
+      "meaning": "公式選択肢のラベル",
+      "reading": "5番"
+    }
+  ],
+  "section_label": "管理会計論",
+  "visuals": [
+    {
+      "after_segment": [
+        "13-reason",
+        "14-reason",
+        "15-reason",
+        "16-reason",
+        "17-reason",
+        "18-reason",
+        "19-reason",
+        "24-summary"
+      ],
+      "kind": "calc",
+      "title": "購入原価と材料副費",
+      "rows": [
+        [
+          "購入代価",
+          "3,850 × 620＝2,387,000円"
+        ],
+        [
+          "算入を選べる副費",
+          "16,100＋49,000＋10,000＋16,400＋24,000＝115,500円"
+        ],
+        [
+          "予定配賦額",
+          "2,387,000 × 5％＝119,350円"
+        ],
+        [
+          "有利差異",
+          "119,350－115,500＝3,850円"
+        ]
+      ],
+      "pinned_numbers": [
+        "材料 3,850 kg",
+        "購入単価 620円/kg",
+        "予定配賦率 5％"
+      ],
+      "progressive": true
+    }
+  ]
+}

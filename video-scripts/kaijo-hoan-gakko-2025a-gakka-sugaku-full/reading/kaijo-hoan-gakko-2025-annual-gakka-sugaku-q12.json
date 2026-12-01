@@ -1,0 +1,284 @@
+{
+  "question_id": "kaijo-hoan-gakko-2025-annual-gakka-sugaku-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016378.pdf#page=9",
+    "answer_url": "https://www.jinji.go.jp/content/000016378.pdf#page=10"
+  },
+  "original": {
+    "prompt": "等比数列{aₙ}の初項から第n項までの和をSₙ＝a₁＋…＋aₙとするとき、Tₙ＝Sₙ＋1で定まる数列{Tₙ}は初項3、公比3の等比数列となった。このとき、数列{aₙ}の初項と公比の組合せとして正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "−1/3、1/3"
+      },
+      {
+        "label_official": "2",
+        "text": "2、2"
+      },
+      {
+        "label_official": "3",
+        "text": "2、3"
+      },
+      {
+        "label_official": "4",
+        "text": "3、4"
+      },
+      {
+        "label_official": "5",
+        "text": "4、2"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "もとの数列の初項と公比の正しい組合せを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問12。等比数列の部分和。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "等比数列、エーのエヌ番目の項で表される数列を考えます。初項から第エヌ項までの和、エスエヌは、エー1からエーエヌまでの総和です。ティーエヌをエスエヌたす1と定めると、ティーエヌの数列は初項3、公比3の等比数列となった。このとき、もとの数列の初項と公比の組合せとして正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。初項はマイナス3分の1、公比は3分の1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。初項は2、公比は2。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。初項は2、公比は3。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。初項は3、公比は4。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "07-choice",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。初項は4、公比は2。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "08-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "もとの数列の初項と公比の正しい組合せを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "09-reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。初項は2、公比は3。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、初項は2、公比は3という内容でした。条件は、ティーエヌが部分和に1を足した数で、その初項と公比がともに3です。公比は隣へ進むたびに掛ける数です。ティーの初項は3、2番目は9です。ここから1を引くと、もとの数列の初項までの和は2、2番目までの和は8です。2番目の項だけなら8ひく2で6です。もとの数列も等比数列なので、6を初項2で割った3が公比になります。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "11-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "部分和から直前の部分和を引くと、その番目の項だけが残ります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "−1/3、1/3",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "2、2",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "2、3",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "3、4",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "4、2",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式選択肢のラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢のラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢のラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢のラベル",
+      "reading": "4番"
+    },
+    {
+      "literal": "5",
+      "meaning": "公式選択肢のラベル",
+      "reading": "5番"
+    },
+    {
+      "literal": "＋",
+      "meaning": "加法",
+      "reading": "たす"
+    },
+    {
+      "literal": "−",
+      "meaning": "引き算または負号",
+      "reading": "ひく、またはマイナス"
+    },
+    {
+      "literal": "＝",
+      "meaning": "等式",
+      "reading": "等しい"
+    },
+    {
+      "literal": "/",
+      "meaning": "分数",
+      "reading": "分子と分母を読む"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "10-reason",
+        "11-summary"
+      ],
+      "kind": "calc",
+      "title": "等比数列の部分和",
+      "rows": [
+        [
+          "Tの先頭2項",
+          "T₁ ＝ 3、T₂ ＝ 9"
+        ],
+        [
+          "Sに戻す",
+          "S₁ ＝ 2、S₂ ＝ 8"
+        ],
+        [
+          "aの初項と公比",
+          "a₁ ＝ 2、a₂ ＝ 8−2 ＝ 6、6÷2 ＝ 3"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "Tₙ ＝ Sₙ＋1",
+        "Tの初項3",
+        "Tの公比3"
+      ]
+    }
+  ]
+}

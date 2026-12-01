@@ -1,0 +1,260 @@
+{
+  "question_id": "kaijo-hoan-gakko-2025-annual-kiso-special-q40",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016372.pdf#page=28",
+    "answer_url": "https://www.jinji.go.jp/content/000016372.pdf#page=30"
+  },
+  "original": {
+    "prompt": "動画は、複数の静止画を一定の時間間隔で表示することで、動きを表現している。動画を構成する一つ一つの静止画をフレーム、1秒間に表示されるフレーム数をフレームレートといい、fpsという単位が用いられる。\nいま、1フレーム当たりのデータ量が6 MB、フレームレートが25 fps、動画の長さが10分間の動画を作成した。この動画を、500 GB保存することができるハードディスクに保存したとき、ハードディスクの使用割合として、最も妥当なのはどれか。\nただし、1 GBは1000 MBとし、データの圧縮は行わないものとする。また、ハードディスクにはこの動画のみが保存されているものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "15％"
+      },
+      {
+        "label_official": "2",
+        "text": "18％"
+      },
+      {
+        "label_official": "3",
+        "text": "21％"
+      },
+      {
+        "label_official": "4",
+        "text": "24％"
+      },
+      {
+        "label_official": "5",
+        "text": "27％"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "ハードディスクの使用割合として最も妥当なのはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問40。動画のデータ容量。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "動画は、複数の静止画を一定の時間間隔で表示することで、動きを表現している。動画を構成する一つ一つの静止画をフレーム、1秒間に表示されるフレーム数をフレームレートといい、エフピーエスという単位が用いられる。 いま、1フレーム当たりのデータ量が6 メガバイト、フレームレートが25 エフピーエス、動画の長さが10分間の動画を作成した。この動画を、500 ギガバイト保存することができるハードディスクに保存したとき、ハードディスクの使用割合として、最も妥当なのはどれか。 ただし、1 ギガバイトは1000 メガバイトとし、データの圧縮は行わないものとする。また、ハードディスクにはこの動画のみが保存されているものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。15パーセント。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。18パーセント。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。21パーセント。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。24パーセント。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "07-choice",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。27パーセント。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "08-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ハードディスクの使用割合として最も妥当なのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "09-reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。18パーセント。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、18パーセントという内容でした。条件は、静止画1枚が6メガバイト、毎秒25枚、長さ10分、保存容量が500ギガバイトです。圧縮せず、1ギガバイトは1000メガバイトです。10分は600秒なので、25かける600で15000枚です。6かける15000で90000メガバイト、つまり90ギガバイトです。90を500で割ると0.18。パーセントで18です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "11-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "ストレージに占める割合を計算する前に、動画と保存容量を同じ単位にそろえます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "15％",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "18％",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "21％",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "24％",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "27％",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式選択肢のラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢のラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢のラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢のラベル",
+      "reading": "4番"
+    },
+    {
+      "literal": "5",
+      "meaning": "公式選択肢のラベル",
+      "reading": "5番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "10-reason",
+        "11-summary"
+      ],
+      "kind": "calc",
+      "title": "動画のデータ容量",
+      "rows": [
+        [
+          "フレーム数",
+          "25 × 600 ＝ 15,000枚"
+        ],
+        [
+          "動画容量",
+          "6 MB × 15,000 ＝ 90 GB"
+        ],
+        [
+          "使用割合",
+          "90 ÷ 500 ＝ 18％"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "6 MB/フレーム",
+        "25 fps",
+        "10分",
+        "500 GB",
+        "1 GB＝1,000 MB",
+        "圧縮なし"
+      ]
+    }
+  ]
+}

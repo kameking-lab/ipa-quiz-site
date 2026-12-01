@@ -1,0 +1,238 @@
+{
+  "question_id": "kangoshi-2023-annual-am-q95",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-05a_01.pdf#page=38",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-05seitou.pdf#page=1",
+    "references": [
+      "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp240424-03_04_05.html"
+    ]
+  },
+  "original": {
+    "prompt": "次の文を読み94〜96 の問いに答えよ。A さん(57 歳、男性)は、妻(50 歳)と2人で暮らしている。21 歳から喫煙習慣があり、5年前に風邪で受診した際に肺気腫と診断された。最近は坂道や階段を昇ると息切れを自覚するようになってきた。\n\nA さんは発熱、咳嗽、粘稠痰、呼吸困難を認めたため受診し、肺炎を伴う慢性閉塞性肺疾患〈COPD〉の急性増悪と診断されて入院した。入院後、薬物療法によって病状は改善し退院が決定した。看護師がA さんに退院後の生活について尋ねると、今回の入院をきっかけにA さんは退職し、家事に専念すると答えた。A さんの呼吸機能に対する負荷が最も小さい動作はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "食べる直前に調理する。"
+      },
+      {
+        "label_official": "2",
+        "text": "部屋全体に掃除機をかける。"
+      },
+      {
+        "label_official": "3",
+        "text": "頭より高い位置に洗濯物を干す。"
+      },
+      {
+        "label_official": "4",
+        "text": "買い物した荷物をカートで運ぶ。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "当てはまるものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問95。慢性閉塞性肺疾患と買い物。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の文を読み94から96 の問いに答えよ。エーさん、57 歳、男性、は、妻、50 歳、と2人で暮らしている。21 歳から喫煙習慣があり、5年前に風邪で受診した際に肺気腫と診断された。最近は坂道や階段を昇ると息切れを自覚するようになってきた。エーさんは発熱、咳嗽、粘稠痰、呼吸困難を認めたため受診し、肺炎を伴う慢性閉塞性肺疾患、シーオーピーディー、の急性増悪と診断されて入院した。入院後、薬物療法によって病状は改善し退院が決定した。看護師がA さんに退院後の生活について尋ねると、今回の入院をきっかけにA さんは退職し、家事に専念すると答えた。エーさんの呼吸機能に対する負荷が最も小さい動作はどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。食べる直前に調理する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。部屋全体に掃除機をかける。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。頭より高い位置に洗濯物を干す。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。買い物した荷物をカートで運ぶ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "当てはまるものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。買い物した荷物をカートで運ぶ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "息苦しさがある人には、生活動作を続けながら体への負荷を減らす工夫があります。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、買い物した荷物をカートで運ぶという内容でした。シーオーピーディーでは、上肢挙上や荷物の運搬などで呼吸負荷が増えます。カートを使えば、荷物を持ち上げて運ぶ負担を減らせます。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、食べる直前に調理するという内容でした。調理の動作と食事が連続すると負荷が重なるため、休息を入れる工夫が必要です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、部屋全体に掃除機をかけるという内容でした。広い範囲の掃除機がけは身体活動量が大きく、呼吸負荷を高めます。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "13-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、頭より高い位置に洗濯物を干すという内容でした。腕を頭より高く上げる動作は呼吸を助ける筋の働きを妨げ、負荷が大きくなります。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "14-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "シーオーピーディーでは、上肢挙上や荷物の運搬などで呼吸負荷が増えます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "食べる直前に調理する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "部屋全体に掃除機をかける。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "頭より高い位置に洗濯物を干す。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "13-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "買い物した荷物をカートで運ぶ。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式選択肢のラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢のラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢のラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢のラベル",
+      "reading": "4番"
+    },
+    {
+      "literal": "〜",
+      "reading": "から",
+      "meaning": "数値の範囲"
+    }
+  ]
+}

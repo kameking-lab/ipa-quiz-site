@@ -1,0 +1,288 @@
+{
+  "question_id": "kaijo-hoan-gakko-2025-annual-kiso-special-q10",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016372.pdf#page=11",
+    "answer_url": "https://www.jinji.go.jp/content/000016372.pdf#page=30"
+  },
+  "original": {
+    "prompt": "A～Eの5人の児童に対し、動物園、水族館、植物園の三つの施設のうち、春休みにどの施設に行ったかを尋ねたところ、次のことが分かった。このとき、確実にいえるのはどれか。\n○ 二つの施設のみに行った児童は2人おり、そのうちの1人はEであった。\n○ 一つの施設のみに行った児童は3人おり、その施設は互いに異なっていた。\n○ 動物園に行った児童は3人おり、そのうちの1人はCであった。\n○ 水族館に行った児童は2人おり、それはAとDであった。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Aは、動物園に行った。"
+      },
+      {
+        "label_official": "2",
+        "text": "Bは、植物園に行った。"
+      },
+      {
+        "label_official": "3",
+        "text": "Cは、植物園に行った。"
+      },
+      {
+        "label_official": "4",
+        "text": "動物園に行ったのは、B、C、Dであった。"
+      },
+      {
+        "label_official": "5",
+        "text": "植物園に行ったのは、D、Eであった。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "児童の訪問先について、確実にいえるのはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問10。春休みの訪問先。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エー～イーの5人の児童に対し、動物園、水族館、植物園の三つの施設のうち、春休みにどの施設に行ったかを尋ねたところ、次のことが分かった。このとき、確実にいえるのはどれか。 まる 二つの施設のみに行った児童は2人おり、そのうちの1人はイーであった。 まる 一つの施設のみに行った児童は3人おり、その施設は互いに異なっていた。 まる 動物園に行った児童は3人おり、そのうちの1人はシーであった。 まる 水族館に行った児童は2人おり、それはエーとディーであった。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。Aは、動物園に行った。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。Bは、植物園に行った。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。Cは、植物園に行った。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。動物園に行ったのは、B、C、Dであった。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "07-choice",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。植物園に行ったのは、D、Eであった。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "08-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "児童の訪問先について、確実にいえるのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "09-reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。Bは、植物園に行った。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、Bは、植物園に行ったという内容でした。イーは水族館へ行かずに2施設へ行ったので、動物園と植物園へ行きました。植物園だけに行った児童を探すと、エーとディーは水族館、シーは動物園にも行っています。したがって該当するのはビーです。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、Aは、動物園に行ったという内容でした。AとDは水族館に行き、そのうち一方だけが動物園にも行く。Aを水族館だけ、Dを水族館と動物園とすることもできる。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、Cは、植物園に行ったという内容でした。水族館だけはAかD、植物園だけはBなので、動物園に行ったCは動物園だけに行ったことになる。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "13-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、動物園に行ったのは、B、C、Dであったという内容でした。Bは植物園のみに行き、動物園に行ったのはC、Eと、A、Dのうちどちらか一方である。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "14-reason",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、植物園に行ったのは、D、Eであったという内容でした。植物園に行ったのは、植物園だけを訪れたBと、動物園にも行ったEである。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "15-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "行った先の条件だけでなく、「だけ」という限定で候補を絞ります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Aは、動物園に行った。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "Bは、植物園に行った。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "Cは、植物園に行った。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "動物園に行ったのは、B、C、Dであった。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "13-reason"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "植物園に行ったのは、D、Eであった。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "14-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式選択肢のラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢のラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢のラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢のラベル",
+      "reading": "4番"
+    },
+    {
+      "literal": "5",
+      "meaning": "公式選択肢のラベル",
+      "reading": "5番"
+    },
+    {
+      "literal": "～",
+      "reading": "から",
+      "meaning": "数値の範囲"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "10-reason",
+        "15-summary"
+      ],
+      "kind": "table",
+      "title": "春休みの訪問先",
+      "rows": [
+        [
+          "Eが行った先",
+          "動物園と植物園"
+        ],
+        [
+          "植物園だけの候補から外す",
+          "A・D・C・E"
+        ],
+        [
+          "残る児童",
+          "B"
+        ]
+      ]
+    }
+  ]
+}

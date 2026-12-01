@@ -1,0 +1,285 @@
+{
+  "question_id": "kagu2-2023-early-gakka-b-004",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B47-%E5%AE%B6%E5%85%B7%E8%A3%BD%E4%BD%9C%EF%BC%88%E5%AE%B6%E5%85%B7%E6%89%8B%E5%8A%A0%E5%B7%A5%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=4",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B47-%E5%AE%B6%E5%85%B7%E8%A3%BD%E4%BD%9C%EF%BC%88%E5%AE%B6%E5%85%B7%E6%89%8B%E5%8A%A0%E5%B7%A5%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "日本産業規格(JIS)の建築製図通則によれば、次図の「木材及び木造壁」の材料構造表示記号のうち、合板の表示記号として、正しいものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "図のイ"
+      },
+      {
+        "label_official": "ロ",
+        "text": "図のロ"
+      },
+      {
+        "label_official": "ハ",
+        "text": "図のハ"
+      },
+      {
+        "label_official": "ニ",
+        "text": "図のニ"
+      }
+    ],
+    "answer_official_label": "ニ"
+  },
+  "ask": {
+    "text": "正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問4。材料の表示記号。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "03-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "日本産業規格、ジス、の建築製図通則によれば、図に示した木材及び木造壁の材料構造表示記号のうち、合板の表示記号として、正しいものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "04-figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "木材などを表す断面記号が4つ並んでいます。枠の縦横比と、中に描いた線の向きや本数を順に聞いてください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。縦長の四角に、2本の対角線が交わる記号。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。ほぼ正方形の中を、年輪のような弧が何本か走る記号。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "07-choice",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。横長の四角の中に、緩く曲がる線が何本か走る記号。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "08-choice",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。横に長い薄い帯の中に、まっすぐに近い線が何層も重なる記号。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "09-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "10-reveal",
+      "role": "reveal",
+      "source_ref": "choices[ニ]",
+      "say": "正解はニ。横に長い薄い帯の中に、まっすぐに近い線が何層も重なる記号。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニは、横に長い薄い帯の中に、まっすぐに近い線が何層も重なる記号という内容でした。合板は、薄い板を重ねて接着した材料です。選択肢のニは、薄い層が何本も重なる細長い断面です。年輪の弧や対角線で構造を示す形とは違います。",
+      "transform_codes": [],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、縦長の四角に、2本の対角線が交わる記号という内容でした。対角線を入れた図であり、合板の記号ではない。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "13-reason",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロは、ほぼ正方形の中を、年輪のような弧が何本か走る記号という内容でした。年輪状の曲線が描かれ、合板の積層を示していない。",
+      "transform_codes": [],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "14-reason",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハは、横長の四角の中に、緩く曲がる線が何本か走る記号という内容でした。一枚の木材の木目を描いた図である。",
+      "transform_codes": [],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "15-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "合板の記号では、断面の中に層が重なる様子を探します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "図のイ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "図のロ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "13-reason"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "図のハ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "14-reason"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "correct",
+      "judgement_span": "図のニ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11-reason"
+    }
+  ],
+  "imageUrls": [
+    "/questions/kagu2/2023-early-b-004.png"
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "木材などを表す断面記号が4つ並んでいます。枠の縦横比と、中に描いた線の向きや本数を順に聞いてください。"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/kagu2/2023-early-b-004.png"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "イ",
+      "meaning": "公式選択肢のラベル",
+      "reading": "イ"
+    },
+    {
+      "literal": "ロ",
+      "meaning": "公式選択肢のラベル",
+      "reading": "ロ"
+    },
+    {
+      "literal": "ハ",
+      "meaning": "公式選択肢のラベル",
+      "reading": "ハ"
+    },
+    {
+      "literal": "ニ",
+      "meaning": "公式選択肢のラベル",
+      "reading": "ニ"
+    },
+    {
+      "literal": "JIS",
+      "reading": "ジス",
+      "meaning": "日本産業規格の略称"
+    }
+  ],
+  "official_question_label": "B群 4",
+  "section_label": "ビー群",
+  "visuals": [
+    {
+      "after_segment": [
+        "11-reason",
+        "15-summary"
+      ],
+      "kind": "compare",
+      "title": "層でできる板",
+      "rows": [
+        [
+          "構造",
+          "薄い板を重ねて接着"
+        ],
+        [
+          "断面の特徴",
+          "細長い帯に横線が複数並ぶ"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,253 @@
+{
+  "question_id": "kangoshi-2023-annual-pm-q42",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-05c_01.pdf#page=18",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-05seitou.pdf#page=1",
+    "references": [
+      "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp240424-03_04_05.html"
+    ]
+  },
+  "original": {
+    "prompt": "術後の創傷治癒が遅延する因子となる検査値はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "アルブミン2.2 g/dL"
+      },
+      {
+        "label_official": "2",
+        "text": "推算糸球体濾過量〈eGFR〉 62 mL/分/1.73 m²"
+      },
+      {
+        "label_official": "3",
+        "text": "動脈血酸素分圧〈PaO₂〉 88 Torr(room air)"
+      },
+      {
+        "label_official": "4",
+        "text": "ヘモグロビンA1c〈HbA1c〉 5.5 %"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "術後の創傷治癒が遅延する因子となる検査値はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問42。創傷治癒と血液検査。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "術後の創傷治癒が遅延する因子となる検査値はどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。アルブミン2.2 グラム毎デシリットル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。推算糸球体濾過量、eGFR、 62メートルリットル毎分/1.73平方メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。動脈血酸素分圧、動脈血酸素分圧、 88 トル、room air。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ヘモグロビンA1c、ヘモグロビンエーワンシー、 5.5パーセント。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "術後の創傷治癒が遅延する因子となる検査値はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。アルブミン2.2 グラム毎デシリットル。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "手術後に傷を治すには、新しい組織を作るための栄養が必要です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、アルブミン2.2 グラム毎デシリットルという内容でした。アルブミン2.2グラム毎デシリットルは低値で、蛋白不足や全身状態の不良を示し、創傷修復の遅延に関わる。他の選択肢には同程度に明らかな異常はない。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、推算糸球体濾過量、eGFR、 62メートルリットル毎分/1.73平方メートルという内容でした。この値だけで高度の腎機能低下による創傷治癒遅延とは判断しない。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、動脈血酸素分圧、動脈血酸素分圧、 88 トル、room airという内容でした。室内気で88トルは明らかな低酸素血症を示す値ではない。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "13-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、ヘモグロビンA1c、ヘモグロビンエーワンシー、 5.5パーセントという内容でした。5.5パーセントは高血糖による創傷治癒遅延を示す値ではない。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "14-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "アルブミン2.2グラム毎デシリットルは低値で、蛋白不足や全身状態の不良を示し、創傷修復の遅延に関わる。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "アルブミン2.2 g/dL",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "推算糸球体濾過量〈eGFR〉 62 mL/分/1.73 m²",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "動脈血酸素分圧〈PaO₂〉 88 Torr(room air)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ヘモグロビンA1c〈HbA1c〉 5.5 %",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "13-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式選択肢のラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢のラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢のラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢のラベル",
+      "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "10-reason",
+        "14-summary"
+      ],
+      "kind": "compare",
+      "title": "創傷治癒と血液検査",
+      "rows": [
+        [
+          "アルブミン2.2 g/dL",
+          "低値"
+        ],
+        [
+          "傷の治り",
+          "遅れやすい"
+        ]
+      ]
+    }
+  ]
+}

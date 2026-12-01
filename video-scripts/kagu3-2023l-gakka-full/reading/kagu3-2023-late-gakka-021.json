@@ -1,0 +1,211 @@
+{
+  "question_id": "kagu3-2023-late-gakka-021",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-2-D13-%E5%AE%B6%E5%85%B7%E8%A3%BD%E4%BD%9C%EF%BC%88%E5%AE%B6%E5%85%B7%E6%89%8B%E5%8A%A0%E5%B7%A5%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-2-D13-%E5%AE%B6%E5%85%B7%E8%A3%BD%E4%BD%9C%EF%BC%88%E5%AE%B6%E5%85%B7%E6%89%8B%E5%8A%A0%E5%B7%A5%E4%BD%9C%E6%A5%AD%EF%BC%89-%EF%BC%93%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "角のみ盤の心きりの取付けにおいて、次図のA部は、箱のみよりも1～1.5mm程度突き出させる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "この記述は正しいですか、誤りですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問21。角のみ盤の心きり。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "03-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "角のみ盤の心きりの取付けにおいて、図に示したA部は、箱のみよりも1から1.5ミリメートル程度突き出させる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "04-figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "工具の先端を横から描いた図です。Aは、外側の箱のみの先端と中央の心きりの先端の高さの差です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しいという判断。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤りという判断。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいですか、誤りですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。記述は正しいです。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[○]",
+      "say": "記述のポイントは、心きりを箱のみから1ミリメートルから1.5ミリメートル程度出すという点です。心きりは中心で木材を削るドリルです。箱のみは外側で穴の角を切ります。心きりの先端を先に木に当てるため、問題の寸法だけ箱のみより先に出します。",
+      "transform_codes": [],
+      "choice_label": "○"
+    },
+    {
+      "id": "10-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "Aは刃の全長ではなく、2つの先端の差です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "角のみ盤の心きりの取付けにおいて、次図のA部は、箱のみよりも1～1.5mm程度突き出させる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "角のみ盤の心きりの取付けにおいて、次図のA部は、箱のみよりも1～1.5mm程度突き出させる。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "09-reason"
+    }
+  ],
+  "imageUrls": [
+    "/questions/kagu3/2023-late-a-021.png"
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "工具の先端を横から描いた図です。Aは、外側の箱のみの先端と中央の心きりの先端の高さの差です。"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/kagu3/2023-late-a-021.png"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "公式選択肢のラベル",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "公式選択肢のラベル",
+      "reading": "ばつ"
+    },
+    {
+      "literal": "mm",
+      "reading": "ミリメートル",
+      "meaning": "長さの単位"
+    },
+    {
+      "literal": "～",
+      "reading": "から",
+      "meaning": "数値の範囲"
+    }
+  ],
+  "official_question_label": "21",
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "10-summary"
+      ],
+      "kind": "table",
+      "title": "角のみ盤の先端",
+      "rows": [
+        [
+          "心きり",
+          "中心を先に削る"
+        ],
+        [
+          "箱のみ",
+          "外側で穴の角を切る"
+        ],
+        [
+          "突出量A",
+          "1〜1.5 mm程度"
+        ]
+      ]
+    }
+  ]
+}
