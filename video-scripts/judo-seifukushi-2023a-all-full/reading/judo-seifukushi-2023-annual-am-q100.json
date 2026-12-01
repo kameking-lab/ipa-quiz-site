@@ -1,0 +1,223 @@
+{
+  "question_id": "judo-seifukushi-2023-annual-am-q100",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.zaijusei.com/doc/2024_32_gozen.pdf#page=31",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2024/siken16/dl/seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "酸素分圧が最も高いのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "吸気"
+      },
+      {
+        "label_official": "2",
+        "text": "肺胞気"
+      },
+      {
+        "label_official": "3",
+        "text": "動脈血"
+      },
+      {
+        "label_official": "4",
+        "text": "肺静脈血"
+      }
+    ],
+    "answer_official_label": "1",
+    "question_label_official": "午前 問100"
+  },
+  "ask": {
+    "text": "酸素分圧が最も高いものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "amq100.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問100。酸素分圧の違い。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq100.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "酸素分圧が最も高いのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq100.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。吸気。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq100.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。肺胞気。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq100.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。動脈血。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq100.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。肺静脈血。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "amq100.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "酸素分圧が最も高いものを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq100.c08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番です。1番、吸気。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq100.c09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「吸気」という内容でした。吸気は肺胞内で残気や水蒸気と混ざる前なので、挙げられた中では酸素分圧が最も高い。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq100.c10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「肺胞気」という内容でした。肺胞内では残気と混ざり、酸素が血液へ移るため、肺胞気の酸素分圧は吸気より低い。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq100.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「動脈血」という内容でした。体循環の動脈血は肺で酸素化された血液だが、吸気の酸素分圧には達しない。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq100.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「肺静脈血」という内容でした。肺静脈血の酸素分圧は肺胞気とのガス交換の影響を受けるため、吸気より低い。",
+      "transform_codes": [],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "吸気",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "amq100.c09"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "肺胞気",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq100.c10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "動脈血",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq100.c11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "肺静脈血",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq100.c12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "amq100.c09",
+        "amq100.c10",
+        "amq100.c11",
+        "amq100.c12"
+      ],
+      "kind": "compare",
+      "title": "酸素分圧の違い",
+      "rows": [
+        [
+          "1番",
+          "吸気"
+        ],
+        [
+          "2番",
+          "肺胞気"
+        ],
+        [
+          "3番",
+          "動脈血"
+        ],
+        [
+          "4番",
+          "肺静脈血"
+        ]
+      ],
+      "active": {
+        "amq100.c09": 0,
+        "amq100.c10": 1,
+        "amq100.c11": 2,
+        "amq100.c12": 3
+      }
+    }
+  ]
+}

@@ -1,0 +1,234 @@
+{
+  "question_id": "judo-seifukushi-2023-annual-pm-q17",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.zaijusei.com/doc/2024_32_gogo.pdf#page=9",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2024/siken16/dl/seitou.pdf#page=2"
+  },
+  "original": {
+    "prompt": "有酸素運動が主体なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "重量挙げ"
+      },
+      {
+        "label_official": "2",
+        "text": "腕立て伏せ"
+      },
+      {
+        "label_official": "3",
+        "text": "サイクリング"
+      },
+      {
+        "label_official": "4",
+        "text": "100 m全力疾走"
+      }
+    ],
+    "answer_official_label": "3",
+    "question_label_official": "午後 問17"
+  },
+  "ask": {
+    "text": "有酸素運動が主体なを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pmq17.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。有酸素運動。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "pmq17.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "有酸素運動が主体なのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "pmq17.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。重量挙げ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pmq17.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。腕立て伏せ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pmq17.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。サイクリング。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pmq17.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。100エム全力疾走。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pmq17.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "有酸素運動が主体なを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "pmq17.c08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番です。3番、サイクリング。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pmq17.c09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「サイクリング」という内容でした。一定の強度で継続するサイクリングは、有酸素性のエネルギー供給が主体になります。重量挙げは短時間に強い力を発揮し、無酸素性のエネルギー供給が主体となる。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "pmq17.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「重量挙げ」という内容でした。重量挙げは短時間に強い力を発揮し、無酸素性のエネルギー供給が主体となる。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "pmq17.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「腕立て伏せ」という内容でした。腕立て伏せは自重を負荷とする筋力運動である。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "pmq17.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「100エム全力疾走」という内容でした。100エム全力疾走は短時間、高強度で無酸素性のエネルギー供給が主体となる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "重量挙げ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "pmq17.c10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "腕立て伏せ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "pmq17.c11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "サイクリング",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "pmq17.c09"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "100 m全力疾走",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "pmq17.c12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m",
+      "meaning": "エム",
+      "reading": "エム"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "pmq17.c09",
+        "pmq17.c10",
+        "pmq17.c11",
+        "pmq17.c12"
+      ],
+      "kind": "compare",
+      "title": "有酸素運動",
+      "rows": [
+        [
+          "1番",
+          "重量挙げ"
+        ],
+        [
+          "2番",
+          "腕立て伏せ"
+        ],
+        [
+          "3番",
+          "サイクリング"
+        ],
+        [
+          "4番",
+          "100 m全力疾走"
+        ]
+      ],
+      "active": {
+        "pmq17.c09": 2,
+        "pmq17.c10": 0,
+        "pmq17.c11": 1,
+        "pmq17.c12": 3
+      }
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "question_id": "judo-seifukushi-2023-annual-am-q6",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.zaijusei.com/doc/2024_32_gozen.pdf#page=6",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2024/siken16/dl/seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "国民医療費に含まれるのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "美容整形費"
+      },
+      {
+        "label_official": "2",
+        "text": "人間ドックの費用"
+      },
+      {
+        "label_official": "3",
+        "text": "正常分娩に要する費用"
+      },
+      {
+        "label_official": "4",
+        "text": "柔道整復師による療養費"
+      }
+    ],
+    "answer_official_label": "4",
+    "question_label_official": "午前 問6"
+  },
+  "ask": {
+    "text": "国民医療費に含まれるを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "amq6.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。国民医療費。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq6.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "国民医療費に含まれるのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq6.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。美容整形費。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq6.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。人間ドックの費用。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq6.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。正常分娩に要する費用。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq6.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。柔道整復師による療養費。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "amq6.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "国民医療費に含まれるを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq6.c08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番です。4番、柔道整復師による療養費。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "amq6.c09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「柔道整復師による療養費」という内容でした。健康保険等の給付対象となる柔道整復師の施術の療養費は集計に含まれる。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "amq6.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「美容整形費」という内容でした。美容を目的とする処置は、保険診療の対象となる傷病の治療費には該当しない。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq6.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「人間ドックの費用」という内容でした。人間ドックは健康診断に当たり、傷病の治療費を集計する国民医療費に含まれない。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq6.c12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「正常分娩に要する費用」という内容でした。正常分娩に要する費用は国民医療費の集計範囲外である。",
+      "transform_codes": [],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "美容整形費",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq6.c10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "人間ドックの費用",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq6.c11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "正常分娩に要する費用",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq6.c12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "柔道整復師による療養費",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "amq6.c09"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "amq6.c09",
+        "amq6.c10",
+        "amq6.c11",
+        "amq6.c12"
+      ],
+      "kind": "compare",
+      "title": "国民医療費",
+      "rows": [
+        [
+          "1番",
+          "美容整形費"
+        ],
+        [
+          "2番",
+          "人間ドックの費用"
+        ],
+        [
+          "3番",
+          "正常分娩に要する費用"
+        ],
+        [
+          "4番",
+          "柔道整復師による療養費"
+        ]
+      ],
+      "active": {
+        "amq6.c09": 3,
+        "amq6.c10": 0,
+        "amq6.c11": 1,
+        "amq6.c12": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,243 @@
+{
+  "question_id": "judo-seifukushi-2023-annual-am-q51",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.zaijusei.com/doc/2024_32_gozen.pdf#page=17",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2024/siken16/dl/seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "血液で異常値はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "赤血球 500万個/mm³"
+      },
+      {
+        "label_official": "2",
+        "text": "白血球 6,000個/mm³"
+      },
+      {
+        "label_official": "3",
+        "text": "リンパ球 2,000個/mm³"
+      },
+      {
+        "label_official": "4",
+        "text": "血小板 1,000個/mm³"
+      }
+    ],
+    "answer_official_label": "4",
+    "question_label_official": "午前 問51"
+  },
+  "ask": {
+    "text": "血液で異常値を1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "amq51.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問51。血液で異常値。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq51.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "血液で異常値はどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq51.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。赤血球500万個毎ミリメートル3。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq51.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。白血球6,000個毎ミリメートル3。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq51.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。リンパ球2,000個毎ミリメートル3。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq51.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。血小板1,000個毎ミリメートル3。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "amq51.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "血液で異常値を1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq51.c08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番です。4番、血小板1,000個毎ミリメートル3。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "amq51.c09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「血小板1,000個毎ミリメートル3」という内容でした。血小板1,000個毎ミリメートル3は著しい低値です。他の三つの値と単位をそろえて比較する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "amq51.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「赤血球500万個毎ミリメートル3」という内容でした。赤血球500万個毎ミリメートル3は、この設問で異常と判断するほどの増減ではない。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq51.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「白血球6,000個毎ミリメートル3」という内容でした。白血球6,000個毎ミリメートル3は成人の一般的な基準範囲に収まる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq51.c12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「リンパ球2,000個毎ミリメートル3」という内容でした。リンパ球2,000個毎ミリメートル3は成人の一般的な基準範囲に収まる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "赤血球 500万個/mm³",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq51.c10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "白血球 6,000個/mm³",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq51.c11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "リンパ球 2,000個/mm³",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq51.c12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "血小板 1,000個/mm³",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "amq51.c09"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mm",
+      "meaning": "ミリメートル",
+      "reading": "ミリメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "amq51.c09",
+        "amq51.c10",
+        "amq51.c11",
+        "amq51.c12"
+      ],
+      "kind": "compare",
+      "title": "血液で異常値",
+      "rows": [
+        [
+          "1番",
+          "赤血球 500万個/mm³"
+        ],
+        [
+          "2番",
+          "白血球 6,000個/mm³"
+        ],
+        [
+          "3番",
+          "リンパ球 2,000個/mm³"
+        ],
+        [
+          "4番",
+          "血小板 1,000個/mm³"
+        ]
+      ],
+      "active": {
+        "amq51.c09": 3,
+        "amq51.c10": 0,
+        "amq51.c11": 1,
+        "amq51.c12": 2
+      }
+    }
+  ]
+}
