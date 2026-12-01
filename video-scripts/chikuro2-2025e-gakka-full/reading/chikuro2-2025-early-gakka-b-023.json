@@ -1,0 +1,248 @@
+{
+  "question_id": "chikuro2-2025-early-gakka-b-023",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B64-%E7%AF%89%E7%82%89%EF%BC%88%E7%AF%89%E7%82%89%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=7",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B64-%E7%AF%89%E7%82%89%EF%BC%88%E7%AF%89%E7%82%89%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "日本産業規格(JIS)によれば、半径が100mmであることを表しているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "R100"
+      },
+      {
+        "label_official": "ロ",
+        "text": "□100"
+      },
+      {
+        "label_official": "ハ",
+        "text": "t 100"
+      },
+      {
+        "label_official": "ニ",
+        "text": "φ100"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "日本産業規格によれば、半径100ミリメートルを表すものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問48。製図の半径表示。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "日本産業規格、ジス、によれば、半径が100ミリメートルであることを表しているものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、アール100。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ、□100。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ、ティー100。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ、ファイ100。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "日本産業規格によれば、半径100ミリメートルを表すものを一つ選んでください。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。アール100です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "半径はアールを付けて示すため、アール100が適切です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。□100は半径を表す表記ではありません。本問の半径100ミリメートルにはアール100が対応します。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。ティー100は半径を示す表記ではありません。半径に対応する文字はアールであることを確認します。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。ファイ100は半径の表記ではありません。半径を問う本問では、直径の記号と区別してアール100を選びます。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "半径と直径の記号を取り違えないことが要点です。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "R100",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-9"
+      ]
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "□100",
+      "error_span": "□100",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "t 100",
+      "error_span": "t 100",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "φ100",
+      "error_span": "φ100",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mm",
+      "meaning": "単位",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "JIS",
+      "meaning": "略称または名称",
+      "reading": "ジス"
+    },
+    {
+      "literal": "R100",
+      "meaning": "記号と数値",
+      "reading": "アール100"
+    },
+    {
+      "literal": "t",
+      "meaning": "英字の記号、略号またはラベル",
+      "reading": "ティー"
+    },
+    {
+      "literal": "φ100",
+      "meaning": "直径記号と数値",
+      "reading": "ファイ100"
+    },
+    {
+      "literal": "R",
+      "meaning": "英字の記号、略号またはラベル",
+      "reading": "アール"
+    }
+  ]
+}
