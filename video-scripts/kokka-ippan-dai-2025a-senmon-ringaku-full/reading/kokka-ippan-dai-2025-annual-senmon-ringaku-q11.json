@@ -1,0 +1,366 @@
+{
+  "question_id": "kokka-ippan-dai-2025-annual-senmon-ringaku-q11",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016361.pdf#page=12",
+    "answer_url": "https://www.jinji.go.jp/content/000016361.pdf#page=42"
+  },
+  "original": {
+    "prompt": "図は、長さ6 mの丸太を2 mごとに区分し、模式的に描いたものである。この丸太の材積を、区分求積法の考え方に基づき、スマリアン式を用いて求めた値として最も妥当なのはどれか。\nただし、最も梢端側の丸太は円錐とする。また、π（円周率）＝3.14とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0.0642 m³"
+      },
+      {
+        "label_official": "2",
+        "text": "0.0701 m³"
+      },
+      {
+        "label_official": "3",
+        "text": "0.0732 m³"
+      },
+      {
+        "label_official": "4",
+        "text": "0.0740 m³"
+      },
+      {
+        "label_official": "5",
+        "text": "0.0753 m³"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "スマリアン式と円錐の体積を使うと、丸太の材積はどの値が最も妥当か。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q11.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。スマリアン式による丸太材積。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.c02",
+      "role": "figure_notice",
+      "source_ref": "fig1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図は、長さ6メートルの丸太を2メートルごとに区分し、模式的に描いたものである。この丸太の材積を、区分求積法の考え方に基づき、スマリアン式を用いて求めた値として最も妥当なのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.c04",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "ただし、最も梢端側の丸太は円錐とする。また、円周率パイ、円周率、イコール3.14とする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.c05",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "丸太は根元から先へ細くなっています。2メートルずつの三つの区間です。根元の直径は20センチ、次の境界は14センチ、その次は10センチです。先の区間は円錐です。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.c06",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。0.0642立方メートル。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q11.c07",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。0.0701立方メートル。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q11.c08",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。0.0732立方メートル。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q11.c09",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。0.0740立方メートル。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q11.c10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。0.0753立方メートル。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q11.c11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "スマリアン式と円錐の体積を使うと、丸太の材積はどの値が最も妥当か。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.c12",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は5番。0.0753立方メートル。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q11.c13",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、長さ6メートルの丸太です。2メートルずつに分け、太い側から直径20センチ、14センチ、10センチです。最後は円錐です。円周率は3.14です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.c14",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "材積とは、木材の体積です。スマリアン式では、両端の断面積の平均に長さをかけます。直径を半分にし、半径の2乗に円周率をかけます。根元側の2区間は、約0.0468と0.0232立方メートルです。先端の円錐は断面積に長さをかけ、3で割ります。三つの体積を足すと、約0.0753立方メートルです。",
+      "transform_codes": [
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.c15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、0.0753立方メートル。計算した結果に対応する選択肢です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q11.c16",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "最初の2区間は断面積の平均を使い、先端の区間は円錐として別に計算します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "0.0642 m³",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q11.c15"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "0.0701 m³",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q11.c15"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "0.0732 m³",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q11.c15"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "0.0740 m³",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q11.c15"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "0.0753 m³",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q11.c15"
+    }
+  ],
+  "imageUrls": [
+    "/questions/kokka-ippan-dai/2025/senmon-ringaku/q11.webp"
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "imageUrl": "/questions/kokka-ippan-dai/2025/senmon-ringaku/q11.webp"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m",
+      "meaning": "メートル",
+      "reading": "メートル"
+    },
+    {
+      "literal": "π",
+      "meaning": "円周率パイ",
+      "reading": "円周率パイ"
+    },
+    {
+      "literal": "m³",
+      "meaning": "立方メートル",
+      "reading": "立方メートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q11.c13",
+        "q11.c14"
+      ],
+      "kind": "calc",
+      "title": "スマリアン式による丸太材積",
+      "rows": [
+        [
+          "根元側",
+          "(π×0.10² + π×0.07²) ÷ 2 × 2 = 0.046786 m³"
+        ],
+        [
+          "中間",
+          "(π×0.07² + π×0.05²) ÷ 2 × 2 = 0.023236 m³"
+        ],
+        [
+          "梢端",
+          "π×0.05²×2÷3 ≈ 0.005233 m³"
+        ],
+        [
+          "合計",
+          "約0.0753 m³"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "区間の長さ",
+          "2 mずつ、全長6 m"
+        ],
+        [
+          "断面の直径",
+          "20 cm、14 cm、10 cm"
+        ],
+        [
+          "円周率",
+          "3.14"
+        ],
+        [
+          "梢端の形状",
+          "円錐"
+        ]
+      ],
+      "caption": "スマリアン式による丸太材積"
+    }
+  ]
+}
