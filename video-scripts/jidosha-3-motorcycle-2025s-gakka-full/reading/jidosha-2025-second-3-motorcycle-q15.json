@@ -106,7 +106,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ハンドルに伝わる路面からのショックを低減させる。",
+      "say": "正解は4番。路面からハンドルに伝わる衝撃を減らすという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "路面からの衝撃低減を直接担う説明ではありません。",
+      "say": "4番は、路面からの衝撃を受け止める働きを挙げています。キャスタは前輪を向ける軸の傾きです。トレールは、その軸を地面まで延ばした点とタイヤが地面に触れる点の距離です。この組合せは主に、前輪の向きを安定させます。衝撃は主にサスペンションで受け止めます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -124,7 +124,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。キャスタとトレールは復元力を生む。",
+      "say": "1番。ハンドルに戻る力を与えるという記述です。タイヤが地面から受ける力が、車輪を直進方向へ向け直します。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。適切な値は操舵感と操作力に関係する。",
+      "say": "2番。ハンドルの操作力を軽くするという記述です。軸の傾きと接地点の位置は、ハンドルを切るときの力に関わります。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。直進時の方向安定性を支える。",
+      "say": "3番。ハンドルを直進方向に安定させるという記述です。少し進行方向からずれたときに戻る力が働きます。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "キャスタとトレールは、ハンドルの復元性や直進安定性に関わります。",
+      "say": "キャスタとトレールは、前輪の向きとハンドルの戻り方に関わります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -162,35 +162,53 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "ハンドルに復元力を与える。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "ハンドルの操作力を軽減させる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "ハンドルを直進方向に安定させる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "ハンドルに伝わる路面からのショックを低減させる。",
       "error_span": "ハンドルに伝わる路面からのショックを低減させる。",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "前輪の向きと路面からの衝撃",
+      "rows": [
+        [
+          "キャスタ・トレール",
+          "ハンドルの戻りと直進の安定"
+        ],
+        [
+          "サスペンション",
+          "路面の凹凸からの衝撃を受け止める"
+        ]
+      ],
+      "caption": "向きの安定と衝撃の吸収は別",
+      "after_segment": "reason-main"
     }
   ]
 }

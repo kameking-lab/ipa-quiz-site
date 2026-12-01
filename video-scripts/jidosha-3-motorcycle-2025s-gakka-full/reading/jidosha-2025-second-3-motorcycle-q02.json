@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ピストンピンは、両端よりも中央が薄く作られている。",
+      "say": "正解は4番。ピストン・ピンの中央が両端より薄いという記述です。",
       "transform_codes": [
         "format",
         "label"
@@ -122,7 +122,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "中央部の強度を確保するため、中央を両端より薄くする説明は誤り。",
+      "say": "4番は、ピストン・ピンの中央を薄くするという話です。ピストン・ピンはピストンとコンロッドをつなぐ軸です。中央にはコンロッドから力がかかるので、曲げに耐える厚さを中央で確保します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -130,7 +130,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。圧縮リング2本と油かきリング1本の構成が一般的です。",
+      "say": "1番。圧縮リングが2本、油かきリングが1本という記述です。上のリングが燃焼ガスを封じ、油かきリングが壁の油を調整します。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。フルフローティング式ではピストンピンが両側で自由に回転する。",
+      "say": "2番。ピンが両方の部品に固定されずに回れるという記述です。この取り付け方をフルフローティング式と呼びます。",
       "transform_codes": [
         "format",
         "label"
@@ -151,7 +151,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。特殊鋳鉄や炭素鋼などが使われる。",
+      "say": "3番。リングに特殊鋳鉄や炭素鋼を使うという記述です。高温の気筒内で壁をこするため、熱や摩耗に耐える材料を使います。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ピストンピンは、荷重がかかる中央部を厚くします。",
+      "say": "ピストン・ピンの中央は、部品から力を受ける位置です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -169,7 +169,7 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "ピストン・リングには、コンプレッション・リングとオイル・リングとがあり、一般にコンプレッション・リング2本とオイル・リング1本が組み付けられている。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -177,7 +177,7 @@
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "ピストン・ピンは、コンロッドにもピストン・ボス部にも固定されないで自由に回転できるようにしてある。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -185,19 +185,20 @@
     },
     {
       "choice_label": "3",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "ピストン・リングは、耐熱性及び耐摩耗性の面から、特殊鋳鉄や炭素鋼などが用いられている。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "ピストン・ピンは、両端よりも中央が薄く作られている。",
       "error_span": "ピストン・ピンは、両端よりも中央が薄く作られている。",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
     }
-  ]
+  ],
+  "visuals": []
 }

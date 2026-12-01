@@ -120,7 +120,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。オーバラップとは、インテークバルブ及びエキゾーストバルブの両バルブがともに開いている時期をいう。",
+      "say": "正解は3番。吸気弁と排気弁が同時に開く時期をオーバラップと呼ぶ記述です。",
       "transform_codes": [
         "format",
         "label"
@@ -131,7 +131,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "吸排気両バルブが同時に開く時期がオーバラップです。",
+      "say": "3番は、吸気と排気の弁が両方開く時期の話です。排気の終わりと次の吸気の始まりが少し重なると、2つの弁が同時に開きます。この重なりをオーバラップと呼びます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -139,7 +139,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。クランクケース圧縮は2サイクル機関の説明です。",
+      "say": "1番。混合気をクランクケースで圧縮するという記述です。それは一部の2サイクル機関の仕組みです。この4サイクルでは、気筒の中で圧縮します。",
       "transform_codes": [
         "label"
       ],
@@ -149,7 +149,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。1ストロークでクランクシャフトは半回転する。",
+      "say": "2番。ピストンが1ストロークでクランクを1回転させるという話です。上から下への移動で半回転、戻ってきて1回転です。",
       "transform_codes": [
         "label"
       ],
@@ -159,7 +159,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。排気バルブは下死点前に開き、上死点後に閉じる。上下死点が逆です。",
+      "say": "4番。排気弁が上死点前に開き、下死点後に閉じるという記述です。実際には膨張の終わりの下死点前に開き、排気の終わりの上死点後に閉じます。",
       "transform_codes": [
         "label"
       ],
@@ -169,7 +169,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ピストンの1ストロークは、クランクシャフトの半回転に当たります。",
+      "say": "排気から吸気に切り替わるとき、両方の弁が開く時間があります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -180,7 +180,7 @@
       "verdict": "incorrect",
       "judgement_span": "混合気は、クランクケース内で圧縮された後にシリンダへ送られる。",
       "error_span": "混合気は、クランクケース内で圧縮された後にシリンダへ送られる。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -188,7 +188,7 @@
       "verdict": "incorrect",
       "judgement_span": "ピストンが1ストローク作動すると、クランクシャフトは1回転する。",
       "error_span": "ピストンが1ストローク作動すると、クランクシャフトは1回転する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -213,6 +213,28 @@
       "literal": "AI",
       "meaning": "略号",
       "reading": "エーアイ"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "timeline",
+      "title": "排気弁が開いてから閉じるまで",
+      "rows": [
+        [
+          "膨張の終わり",
+          "下死点前に排気弁が開く"
+        ],
+        [
+          "上死点付近",
+          "吸気弁も開き始める"
+        ],
+        [
+          "排気の終わり",
+          "上死点後に排気弁が閉じる"
+        ]
+      ],
+      "caption": "両方の弁が開く区間がオーバラップ",
+      "after_segment": "reason-main"
     }
   ]
 }

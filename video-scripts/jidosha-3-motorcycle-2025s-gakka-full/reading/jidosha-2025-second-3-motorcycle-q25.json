@@ -109,7 +109,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ダイヤル形は、アームが1枚の板ばねで作られており、締め付けると板ばねがたわむ。",
+      "say": "正解は3番。板ばねのたわみをダイヤル形の特徴とする記述です。",
       "transform_codes": [
         "label"
       ],
@@ -119,7 +119,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "板ばねのたわみを読むのはプレート形の説明です。",
+      "say": "3番では、1枚の板ばねの曲がり方で締め付けを測るとしていました。これはプレート形の構造です。ダイヤル形は、締め付けの力を針と目盛りで読み取る形です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -127,7 +127,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。仮締め後に規定トルクで本締めする。",
+      "say": "1番。ソケット・レンチなどで仮締めしてから使うという記述です。最後の締め付けにトルク・レンチを使い、決められた値に合わせます。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。プリセット形は設定トルク到達を音や手応えで知らせる。",
+      "say": "2番。プリセット形は音や手応えで分かるという記述です。先に値を設定すると、到達時に手に伝わります。",
       "transform_codes": [
         "label"
       ],
@@ -147,7 +147,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。プレート形では握り位置が本体に触れると測定誤差を生む。",
+      "say": "4番。プレート形で握りの縁が本体に触れないようにする記述です。触れると力が別の経路に伝わり、読みがずれます。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "締め付けトルクの読み方は、レンチの形式によって異なります。",
+      "say": "トルクはねじを回す力の大きさで、レンチによって読み取り方が異なります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -165,15 +165,15 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "一般に、ソケット・レンチなどで仮締めしてから使用する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "プリセット形は、締め付け完了が音と手応えで容易に分かる。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -181,7 +181,7 @@
     },
     {
       "choice_label": "3",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "ダイヤル形は、アームが1枚の板ばねで作られており、締め付けると板ばねがたわむ。",
       "error_span": "ダイヤル形は、アームが1枚の板ばねで作られており、締め付けると板ばねがたわむ。",
       "reason_mode": "detailed",
@@ -189,11 +189,33 @@
     },
     {
       "choice_label": "4",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "プレート形を用いて締め付ける際には、握り部分の柄（筒）の縁が本体に触れないようにする。",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "トルク・レンチの表示方法",
+      "rows": [
+        [
+          "プレート形",
+          "板ばねのたわみを使う"
+        ],
+        [
+          "ダイヤル形",
+          "針と目盛りで読む"
+        ],
+        [
+          "プリセット形",
+          "設定値に達すると音や手応え"
+        ]
+      ],
+      "caption": "締め付けの強さを確かめる方式",
+      "after_segment": "reason-main"
     }
   ]
 }

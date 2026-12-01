@@ -158,7 +158,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "3オームと6オームは直列なので、合成抵抗は9オームです。電圧計が測るのは3オームの両端なので、12ボルトに9分の3を掛けて4ボルトです。",
+      "say": "2番は4ボルトです。電源は12ボルトで、3オームと6オームの抵抗が直列です。直列なので、合計は9オームです。2つの抵抗には同じ電流が流れ、電圧は抵抗の大きさに応じて分かれます。測るのは3オームなので、12ボルトの9分の3、つまり4ボルトです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -166,7 +166,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。8ボルトは6オーム側の電圧降下です。",
+      "say": "3番。8ボルトは、もう片方の6オームの両端で測る値です。",
       "transform_codes": [
         "format",
         "label",
@@ -178,7 +178,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。9ボルトは抵抗の合計値9オームを電圧と混同している。",
+      "say": "4番。9ボルトという値は、ここでは電圧と抵抗を混同しています。3と6を足した9の単位はオームです。",
       "transform_codes": [
         "format",
         "label",
@@ -190,7 +190,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "直列回路では、測りたい抵抗の両端の電圧を抵抗の比で求めます。",
+      "say": "直列回路では、測定する抵抗が全体に占める割合に合わせて電圧が分かれます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -253,5 +253,44 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "直列の3 Ωにかかる電圧",
+      "rows": [
+        [
+          "全体の抵抗",
+          "3 Ω + 6 Ω = 9 Ω"
+        ],
+        [
+          "測る側の割合",
+          "3 / 9 = 1/3"
+        ],
+        [
+          "測る電圧",
+          "12 V × 1/3 = 4 V"
+        ]
+      ],
+      "caption": "電圧計は3 Ωの両端につながる",
+      "progressive": true,
+      "pinned_numbers": [
+        "12 V 電源",
+        "3 Ω 測定側",
+        "6 Ω もう一方"
+      ],
+      "after_segment": "reason-main"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/automotive/dd4d1520a4c78c0a118137694eb24d23ae5101f018755cbe85654d4e29cc8e48.webp"
+  ],
+  "figure_regions": [
+    [
+      0.476,
+      0.573,
+      0.777,
+      0.748
+    ]
   ]
 }

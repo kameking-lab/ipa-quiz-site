@@ -130,7 +130,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ディーです。",
+      "say": "正解は4番。最上部のディーです。",
       "transform_codes": [
         "format",
         "label"
@@ -141,7 +141,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ディーはプラグコード側と接続する上端の端子で、点火用の高電圧がここから入ります。",
+      "say": "4番のディーは、上端で点火用のコードなどをつなぐ端子です。高い電圧はここから内部を通って、先端の中心電極へ届きます。先端では小さなすき間を越えて火花が飛びます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -149,7 +149,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。エーは火花ギャップ側の電極で、端子ではありません。",
+      "say": "1番。エーは先端で曲がった側の電極です。中心電極と向かい合って火花の飛ぶすき間を作ります。",
       "transform_codes": [
         "format",
         "label"
@@ -160,7 +160,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ビーは先端の電極付近で、端子ではありません。",
+      "say": "2番。ビーは先端の中央側です。火花を起こす電極の付近で、コードをつなぐ場所とは離れています。",
       "transform_codes": [
         "format",
         "label"
@@ -171,7 +171,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。シーは内部の導電部付近で、外部接続端子ではありません。",
+      "say": "3番。シーは本体上側の内部です。外から電気のコードを接続するのは、そのさらに上にある端子です。",
       "transform_codes": [
         "format",
         "label"
@@ -182,7 +182,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "プラグの接続端子は電気が入る側、電極は火花を飛ばす側です。",
+      "say": "電圧を受け取るのが上端の端子、火花を飛ばすのが先端の電極です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "B",
       "error_span": "B",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -250,5 +250,38 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "プラグの上端から先端まで",
+      "rows": [
+        [
+          "D：上端の端子",
+          "外から高い電圧を受け取る"
+        ],
+        [
+          "本体内部",
+          "電圧を先端へ渡す"
+        ],
+        [
+          "先端の電極",
+          "小さなすき間で火花を飛ばす"
+        ]
+      ],
+      "caption": "外からつなぐ端子はD",
+      "after_segment": "reason-main"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/automotive/a3d512456183caa2df4a5cf3094ebfb3f6dd52a2c168f426a356c329b22905b5.webp"
+  ],
+  "figure_regions": [
+    [
+      0.477,
+      0.136,
+      0.596,
+      0.319
+    ]
   ]
 }

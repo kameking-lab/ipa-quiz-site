@@ -107,7 +107,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。常にいずれかが点灯です。",
+      "say": "正解は2番。前照灯のいずれかが常に点灯です。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "本問が想定する通常の前照灯構成では正しい。なお、細目告示には二輪自動車で昼間走行灯が点灯している場合などの例外があり、この説明を無条件に一般化しない。",
+      "say": "2番は、エンジンが動く間は、走行用かすれ違い用のどちらかが点灯するという話です。走行用は遠く、すれ違い用は手前を照らします。通常の構成では、切り替えてもどちらかが点いています。告示には、二輪車で昼間走行灯が点灯する場合などの例外もあります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。昼間でも消灯する構造ではありません。",
+      "say": "1番。昼間にどちらも消えるという記述です。問題の通常の構成では、時刻だけで両方を消すことはありません。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。走行用だけの常時点灯は要求していない。",
+      "say": "3番。走行用だけが常に点くという記述です。近くを照らすすれ違い用に切り替えられます。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。停止中でも原動機が作動していれば条件は同じです。",
+      "say": "4番。車両が止まると両方が消えるという記述です。条件は車両の速度ではなく、原動機が作動しているかどうかです。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "前照灯の基準では、原動機が作動している間の点灯条件と例外を確認します。",
+      "say": "この問題では、エンジンが動いていることと、2種類の前照灯のいずれかが点くことが条件です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,7 +166,7 @@
       "verdict": "incorrect",
       "judgement_span": "昼間はいずれも消灯",
       "error_span": "昼間はいずれも消灯",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "常に走行用前照灯が点灯",
       "error_span": "常に走行用前照灯が点灯",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -205,6 +205,28 @@
     {
       "claim": "二輪自動車の前照灯の点灯条件と昼間走行灯の例外",
       "source": "https://www.mlit.go.jp/jidosha/kijyun/saimokubetten/saibet_062_00.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "2輪車の前照灯の基本",
+      "rows": [
+        [
+          "走行用前照灯",
+          "遠くまで照らす"
+        ],
+        [
+          "すれ違い用前照灯",
+          "手前を照らす"
+        ],
+        [
+          "通常の構成",
+          "原動機の作動中はいずれか点灯"
+        ]
+      ],
+      "caption": "昼間走行灯が点灯する場合などは例外",
+      "after_segment": "reason-main"
     }
   ]
 }

@@ -117,7 +117,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "道路運送車両法第2条では、自動車、原動機付自転車及び軽車両の三つを道路運送車両と定義します。",
+      "say": "4番は、自動車、原動機付自転車、軽車両の組合せです。道路運送車両法の第2条で定める範囲です。軽車両には自転車などが含まれます。名前に軽が付く軽自動車は、別に挙げる種類ではなく、自動車に含まれます。3番。原動機付自転車と軽自動車を挙げています。軽自動車は自動車の一部で、軽車両とは呼び分けます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -125,7 +125,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "道路運送車両という法令上の用語には、軽車両も含まれます。",
+      "say": "この法律の道路運送車両には、動力が付いた車だけでなく、自転車なども含まれます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -152,7 +152,7 @@
       "verdict": "incorrect",
       "judgement_span": "原動機付自転車及び軽自動車",
       "error_span": "原動機付自転車及び軽自動車",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
@@ -175,6 +175,28 @@
     {
       "claim": "道路運送車両の定義",
       "source": "https://laws.e-gov.go.jp/law/326AC0000000185"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "道路運送車両法での3区分",
+      "rows": [
+        [
+          "自動車",
+          "軽自動車や普通自動車など"
+        ],
+        [
+          "原動機付自転車",
+          "所定の小型の原動機付き車両"
+        ],
+        [
+          "軽車両",
+          "自転車など"
+        ]
+      ],
+      "caption": "軽自動車は自動車の区分",
+      "after_segment": "reason-main"
     }
   ]
 }
