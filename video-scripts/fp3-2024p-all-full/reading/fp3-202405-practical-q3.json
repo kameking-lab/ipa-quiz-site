@@ -1,0 +1,210 @@
+{
+  "question_id": "fp3-202405-practical-q3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jafp.or.jp/exam/mohan/files/j3_202405_q.pdf#page=3",
+    "answer_url": "https://www.jafp.or.jp/exam/mohan/files/j3_202405_a.pdf",
+    "law_reference_date": "2023-04-01"
+  },
+  "original": {
+    "prompt": "山本家の現時点の資産および負債が下記<資料>のとおりである場合、<資料>に基づく山本家のバラ\nンスシートの空欄(ア)にあてはまる金額として、正しいものはどれか。なお、記載のない事項について\nは一切考慮しないこととする。\n\n<山本家のバランスシート>\n(単位:万円)\n[資産]\n×××\n[負債]\n×××\n\n負債合計\n×××\n[純資産]\n( ア )\n資産合計\n×××\n負債・純資産合計\n×××\n\n<資料>\n\n[保有財産(時価)]\n(単位:万円)\n金融資産\n普通預金\n400\n定期預金\n800\n投資信託\n100\n上場株式\n200\n生命保険(解約返戻金相当額)\n80\n不動産(自宅マンション)\n3,000\n\n[負債残高]\n住宅ローン(自宅マンション):2,200万円",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1,580(万円)"
+      },
+      {
+        "label_official": "2",
+        "text": "2,300(万円)"
+      },
+      {
+        "label_official": "3",
+        "text": "2,380(万円)"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "ンスシートの空欄(ア)にあてはまる金額として、正しいものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q3.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。家計の貸借対照表。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q3.figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "山本家の現時点の資産および負債がこのあと読む、資料、のとおりである場合、資料、に基づく山本家のバランスシートの空欄アにあてはまる金額として、正しいものはどれか。なお、記載のない事項については一切考慮しないこととする。山本家のバランスシート。単位、万円。資産。伏せ字。負債。伏せ字。負債合計。伏せ字。純資産。空欄ア。資産合計。伏せ字。負債、純資産合計。伏せ字。資料。保有財産、時価。単位、万円。金融資産普通預金。400。定期預金。800。投資信託。100。上場株式。200。生命保険、解約返戻金相当額。80。不動産、自宅マンション。3,000。負債残高。住宅ローン、自宅マンション、2,200万円。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "設問に続いて読み上げる資料には、問題の対象となる項目と、その条件が示されています。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.choice1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、1,580、万円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q3.choice2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、2,300、万円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q3.choice3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、2,380、万円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q3.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ンスシートの空欄アにあてはまる金額として、正しいものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。2,380、万円、です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q3.reason3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、2,380、万円、という内容でした。資産合計、400足す800足す100足す200足す80足す3,000、4,580万円から負債2,200万円を引くと2,380万円で正しい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q3.reason1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、1,580、万円、という内容でした。純資産は資産合計4,580万円から負債2,200万円を引いた2,380万円であり、1,580万円は算出誤り。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q3.reason2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、2,300、万円、という内容でした。2,300万円は資産または負債の集計を誤った金額で、正しい純資産2,380万円とは一致しない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q3.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "資産合計、400足す800足す100足す200足す80足す3,000、4,580万円から負債2,200万円を引くと2,380万円で正しい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1,580(万円)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q3.reason1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "2,300(万円)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q3.reason2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "2,380(万円)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q3.reason3"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "+",
+      "meaning": "資料の表記",
+      "reading": "足す"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "imageUrls": [
+    "/fp3/practical/202405/q03-1.webp"
+  ]
+}

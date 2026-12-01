@@ -1,0 +1,222 @@
+{
+  "question_id": "fp3-2024-published-gakka-q59",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jafp.or.jp/exam/mohan/files/g3_202405_qa.pdf",
+    "answer_url": "https://www.jafp.or.jp/exam/mohan/files/g3_202405_qa.pdf",
+    "law_reference_date": "2023-04-01"
+  },
+  "original": {
+    "prompt": "貸家建付地の相続税評価額は、その自用地としての価額が1億5,000万円、借地権割合\nが60%、借家権割合が30%、賃貸割合が100%である場合、( )となる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "6,000万円"
+      },
+      {
+        "label_official": "2",
+        "text": "9,000万円"
+      },
+      {
+        "label_official": "3",
+        "text": "1億2,300万円"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "貸家建付地の相続税評価額で、空欄に当てはまるものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q59.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問59。貸家建付地の相続税評価額。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q59.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "貸家建付地の相続税評価額は、その自用地としての価額が1億5,000万円、借地権割合が60パーセント、借家権割合が30パーセント、賃貸割合が100パーセントである場合、空欄となる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q59.choice1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、6,000万円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q59.choice2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、9,000万円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q59.choice3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、1億2,300万円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q59.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "貸家建付地の相続税評価額で、空欄に当てはまるものはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q59.reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。1億2,300万円です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q59.basis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "相続は、亡くなった人の財産や債務を引き継ぐことです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q59.reason3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、1億2,300万円、という内容でした。条件を確認します。価額は1億5,000万円、60パーセント、借家権割合は30パーセント、賃貸割合は100パーセント。貸家建付地評価額イコール自用地価額掛ける、1-借地権割合掛ける借家権割合掛ける賃貸割合、イコール1.5億円掛ける、1-0.6掛ける0.3掛ける1.0、イコール1億2,300万円。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q59.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "求める値は1億2,300万円です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "6,000万円",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q59.reason3"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "9,000万円",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q59.reason3"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "1億2,300万円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q59.reason3"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "割合の単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "掛ける"
+    },
+    {
+      "literal": "=",
+      "meaning": "資料の表記",
+      "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q59.reason3",
+      "kind": "calc",
+      "title": "貸家建付地の相続税評価額",
+      "rows": [
+        [
+          "1段階目",
+          "設問の答えは1億2,300万円"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "価額",
+          "1億5,000万円"
+        ],
+        [
+          "設問の数値",
+          "60%"
+        ],
+        [
+          "借家権割合",
+          "30%"
+        ],
+        [
+          "賃貸割合",
+          "100%"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "1.5億円×(1-0.6×0.3×1.0)=1.5億円×0.82=1億2,300万円と一致し正しい。",
+      "source": "https://laws.e-gov.go.jp/law/325AC0000000073?occasion_date=20230401"
+    },
+    {
+      "claim": "1.5億円×(1-0.6×0.3×1.0)=1.5億円×0.82=1億2,300万円と一致し正しい。",
+      "source": "https://laws.e-gov.go.jp/law/403AC0000000090?occasion_date=20230401"
+    }
+  ]
+}

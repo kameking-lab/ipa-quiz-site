@@ -1,0 +1,208 @@
+{
+  "question_id": "fp3-2024-published-gakka-q52",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jafp.or.jp/exam/mohan/files/g3_202405_qa.pdf",
+    "answer_url": "https://www.jafp.or.jp/exam/mohan/files/g3_202405_qa.pdf",
+    "law_reference_date": "2023-04-01"
+  },
+  "original": {
+    "prompt": "建築基準法によれば、都市計画区域および準都市計画区域内にある建築物の敷地は、原\n則として、幅員( 1 )以上の道路に( 2 )以上接していなければならない。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1 2m 2 4m"
+      },
+      {
+        "label_official": "2",
+        "text": "1 4m 2 2m"
+      },
+      {
+        "label_official": "3",
+        "text": "1 6m 2 3m"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "建築基準法で、空欄に当てはまるものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q52.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問52。不動産。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q52.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築基準法によれば、都市計画区域および準都市計画区域内にある建築物の敷地は、原則として、幅員、1番、以上の道路に、2番、以上接していなければならない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q52.choice1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、12平方メートル4メートル。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q52.choice2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、14平方メートル2メートル。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q52.choice3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、16平方メートル3メートル。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q52.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法で、空欄に当てはまるものはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q52.reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。14平方メートル2メートルです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q52.reason2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、14平方メートル2メートル、という内容でした。正しい。幅員4メートル以上の道路に2メートル以上接するという接道義務の内容と一致します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q52.reason1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、12平方メートル4メートル、という内容でした。数値が逆で、幅員は4メートル以上、接道は2メートル以上とするのが正しい要件です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q52.reason3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、16平方メートル3メートル、という内容でした。幅員6メートル、接道3メートルという数値の接道義務規定は存在しない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q52.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "正しい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1 2m 2 4m",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q52.reason1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "1 4m 2 2m",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q52.reason2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "1 6m 2 3m",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q52.reason3"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m2",
+      "meaning": "資料の表記",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "m",
+      "meaning": "数値の単位",
+      "reading": "メートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q52.reason2",
+      "kind": "table",
+      "title": "不動産",
+      "rows": [
+        [
+          "ポイント",
+          "幅員4m以上の道路に2m以上接するという接道義務の内容と一致します"
+        ]
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正しい。",
+      "source": "https://laws.e-gov.go.jp/law/325AC0000000201?occasion_date=20230401"
+    },
+    {
+      "claim": "正しい。",
+      "source": "https://laws.e-gov.go.jp/law/343AC0000000100?occasion_date=20230401"
+    }
+  ]
+}

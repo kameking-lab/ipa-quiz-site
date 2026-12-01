@@ -1,0 +1,217 @@
+{
+  "question_id": "fp3-2024-published-gakka-q43",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jafp.or.jp/exam/mohan/files/g3_202405_qa.pdf",
+    "answer_url": "https://www.jafp.or.jp/exam/mohan/files/g3_202405_qa.pdf",
+    "law_reference_date": "2023-04-01"
+  },
+  "original": {
+    "prompt": "A資産の期待収益率が2.0%、B資産の期待収益率が5.0%の場合に、A資産を40%、B\n資産を60%の割合で組み入れたポートフォリオの期待収益率は、( )である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "3.5%"
+      },
+      {
+        "label_official": "2",
+        "text": "3.8%"
+      },
+      {
+        "label_official": "3",
+        "text": "7.0%"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "金融資産運用で、空欄に当てはまるものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q43.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問43。金融資産運用。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q43.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エー資産の期待収益率が2.0パーセント、ビー資産の期待収益率が5.0パーセントの場合に、エー資産を40パーセント、ビー。資産を60パーセントの割合で組み入れたポートフォリオの期待収益率は、空欄である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q43.choice1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、3.5パーセント。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q43.choice2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、3.8パーセント。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q43.choice3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、7.0パーセント。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q43.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "金融資産運用で、空欄に当てはまるものはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q43.reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。3.8パーセントです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q43.reason2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、3.8パーセント、という内容でした。条件を確認します。期待収益率は2.0パーセント、期待収益率は5.0パーセント、40パーセント、60パーセント。各資産の期待収益率を組入比率で加重平均すると2.0パーセント掛ける0.4足す5.0パーセント掛ける0.6イコール3.8パーセントとなり正しい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q43.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "求める値は3.8パーセントです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "3.5%",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q43.reason2"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "3.8%",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q43.reason2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "7.0%",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q43.reason2"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "割合の単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "A",
+      "meaning": "アルファベット表記",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "アルファベット表記",
+      "reading": "ビー"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "掛ける"
+    },
+    {
+      "literal": "=",
+      "meaning": "資料の表記",
+      "reading": "イコール"
+    },
+    {
+      "literal": "+",
+      "meaning": "資料の表記",
+      "reading": "足す"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q43.reason2",
+      "kind": "calc",
+      "title": "金融資産運用",
+      "rows": [
+        [
+          "1段階目",
+          "設問の答えは3.8%"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "期待収益率",
+          "2.0%"
+        ],
+        [
+          "期待収益率",
+          "5.0%"
+        ],
+        [
+          "設問の数値",
+          "40%"
+        ],
+        [
+          "設問の数値",
+          "60%"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

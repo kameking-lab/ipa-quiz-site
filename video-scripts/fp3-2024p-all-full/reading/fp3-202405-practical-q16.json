@@ -1,0 +1,203 @@
+{
+  "question_id": "fp3-202405-practical-q16",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jafp.or.jp/exam/mohan/files/j3_202405_q.pdf#page=11",
+    "answer_url": "https://www.jafp.or.jp/exam/mohan/files/j3_202405_a.pdf",
+    "law_reference_date": "2023-04-01"
+  },
+  "original": {
+    "prompt": "会社員の近藤さんの退職に係るデータが下記<資料>のとおりである場合、近藤さんの所得税におけ\nる退職所得の金額として、正しいものはどれか。なお、近藤さんは役員であったことはなく、退職は障\n害者になったことに基因するものではない。また、前年以前に受け取った退職金はないものとする。\n\n<資料>\n支給された退職一時金\n4,400万円\n勤続年数\n38年",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "140万円"
+      },
+      {
+        "label_official": "2",
+        "text": "1,170万円"
+      },
+      {
+        "label_official": "3",
+        "text": "2,340万円"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "る退職所得の金額として、正しいものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q16.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。所得税の計算。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q16.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "会社員の近藤さんの退職に係るデータが次、資料、のとおりである場合、近藤さんの所得税における退職所得の金額として、正しいものはどれか。なお、近藤さんは役員であったことはなく、退職は障害者になったことに基因するものではない。また、前年以前に受け取った退職金はないものとする。資料。支給された退職一時金。4,400万円勤続年数。38年。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.choice1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、140万円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q16.choice2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、1,170万円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q16.choice3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、2,340万円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q16.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "る退職所得の金額として、正しいものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。1,170万円です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q16.reason2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、1,170万円、という内容でした。条件を確認します。4,400万円、38年。勤続38年の退職所得控除額は800万円足す70万円掛ける18年イコール2,060万円。4,400万円-2,060万円、掛ける2分の1イコール1,170万円。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q16.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "求める値は1,170万円です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "140万円",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q16.reason2"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "1,170万円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q16.reason2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "2,340万円",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q16.reason2"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "掛ける"
+    },
+    {
+      "literal": "=",
+      "meaning": "資料の表記",
+      "reading": "イコール"
+    },
+    {
+      "literal": "+",
+      "meaning": "資料の表記",
+      "reading": "足す"
+    },
+    {
+      "literal": "1/2",
+      "meaning": "分数",
+      "reading": "2分の1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q16.reason2",
+      "kind": "calc",
+      "title": "所得税の計算",
+      "rows": [
+        [
+          "1段階目",
+          "勤続38年の退職所得控除額は800万円+70万円×18年=2,060万円"
+        ],
+        [
+          "2段階目",
+          "(4,400万円-2,060万円)×1/2=1,170万円"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "設問の数値",
+          "4,400万円"
+        ],
+        [
+          "設問の数値",
+          "38年"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

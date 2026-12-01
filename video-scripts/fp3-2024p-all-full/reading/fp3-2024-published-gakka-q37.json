@@ -1,0 +1,192 @@
+{
+  "question_id": "fp3-2024-published-gakka-q37",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jafp.or.jp/exam/mohan/files/g3_202405_qa.pdf",
+    "answer_url": "https://www.jafp.or.jp/exam/mohan/files/g3_202405_qa.pdf",
+    "law_reference_date": "2023-04-01"
+  },
+  "original": {
+    "prompt": "生命保険の保険料は、( 1 )および収支相等の原則に基づき、予定死亡率、( 2 )、予\n定事業費率の3つの予定基礎率を用いて計算される。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1 大数の法則 2 予定利率"
+      },
+      {
+        "label_official": "2",
+        "text": "1 適合性の原則 2 予定利率"
+      },
+      {
+        "label_official": "3",
+        "text": "1 大数の法則 2 予定損害率"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "生命保険の保険料で、空欄に当てはまるものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q37.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問37。生命保険の保険料。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q37.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "生命保険の保険料は、1番、および収支相等の原則に基づき、予定死亡率、2番、予定事業費率の3つの予定基礎率を用いて計算される。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q37.choice1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、1大数の法則2予定利率。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q37.choice2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、1適合性の原則2予定利率。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q37.choice3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、1大数の法則2予定損害率。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q37.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "生命保険の保険料で、空欄に当てはまるものはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q37.reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。1大数の法則2予定利率です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q37.reason1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、1大数の法則2予定利率、という内容でした。大数の法則と予定利率の組み合わせが保険料算定の基本原則、基礎率として正しい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q37.reason2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、1適合性の原則2予定利率、という内容でした。適合性の原則は販売勧誘上の原則であり、保険料算定原則ではないため誤り。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q37.reason3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、1大数の法則2予定損害率、という内容でした。予定損害率は損害保険の概念であり、生命保険の3予定基礎率に含まれないため誤り。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q37.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "大数の法則と予定利率の組み合わせが保険料算定の基本原則、基礎率として正しい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "1 大数の法則 2 予定利率",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q37.reason1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "1 適合性の原則 2 予定利率",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q37.reason2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "1 大数の法則 2 予定損害率",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q37.reason3"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q37.reason1",
+      "kind": "table",
+      "title": "生命保険の保険料",
+      "rows": [
+        [
+          "ポイント",
+          "大数の法則と予定利率の組み合わせが保険料算定の基本原則・基礎率として正しい"
+        ]
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "大数の法則と予定利率の組み合わせが保険料算定の基本原則・基礎率として正しい。",
+      "source": "https://laws.e-gov.go.jp/law/323AC0000000025?occasion_date=20230401"
+    }
+  ]
+}
