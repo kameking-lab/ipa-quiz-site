@@ -117,7 +117,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。一般に、切土の法面勾配は、盛土の法面勾配に比べ、緩やかにすべきである、という記述です。",
+      "say": "正解は2番。一般に切土の斜面の方を緩くする、という記述です。",
       "transform_codes": [
         "label"
       ],
@@ -127,7 +127,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "一般に締め固めた盛土の法面は切土地山より安定を確保しにくく、盛土の方を緩やかにする。",
+      "say": "2番の「切土は盛土より緩やかにする」は逆です。切土は元の地面を削り、盛土は土を盛って作ります。一般に盛土は元の地山より崩れない条件を確保しにくく、斜面を緩やかにします。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -135,7 +135,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。適当です。宅地を道路よりやや高くすると雨水排水や道路からの流入防止に有利となります。一方、宅地内の大きな高低差は利用の支障となるため抑えることが望ましい。",
+      "say": "1番の「道路より20センチメートル高くし、宅地内の差を2メートル以内」は、雨が流れにくくならないことや土地の使いやすさを考えた目安です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -143,7 +143,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。適当です。仮設工は本工事の施工中に一時的に必要となる施設を設ける工事で、工事用道路、代替道路、現場事務所、仮設住宅等を含む。",
+      "say": "3番の「工事中だけの道路や事務所は仮設工」は正しいです。工事を進める間だけ使います。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -151,7 +151,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。適当です。供給施設の管理者は施設の構造や供給継続の条件を把握しているため、移設範囲、費用等を協定で定め、その管理者に移設工事を委託する方法が適切です。",
+      "say": "4番の「上下水道やガスの移設は協定で管理者に委託」は適切です。施設の構造や使い続ける条件を管理者が把握しています。",
       "transform_codes": [
         "format"
       ],
@@ -161,7 +161,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "切土の方を一律に緩やかにするとして関係を逆にしている。",
+      "say": "土を足して作る斜面と、元の地面を切って作る斜面は、安定のしやすさが違います。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -172,21 +172,21 @@
       "verdict": "incorrect",
       "judgement_span": "宅地は、道路より 20 cm 高く、かつ、宅地内高低差を最大2 m 以内とすることが望ましい。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "一般に、切土の法面勾配は、盛土の法面勾配に比べ、緩やかにすべきである。",
-      "error_span": "一般に、切土の法面勾配は、盛土の法面勾配に比べ、緩やかにすべきである。",
+      "judgement_span": "切土の法面勾配は、盛土の法面勾配に比べ、緩やか",
+      "error_span": "切土の法面勾配は、盛土の法面勾配に比べ、緩やか",
       "reason_mode": "detailed",
       "covered_by": "reason-correct"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "仮設工とは、工事用道路、工事中の代替道路、現場事務所、仮設住宅など、本工事を実施するために施工期間中一時的に設ける施設に関する工事をいう。",
+      "judgement_span": "仮設工とは、工事用道路、工事中の代替道路、現場事務所、仮設住宅など、本工事を実施する\nために施工期間中一時的に設ける施設に関する工事をいう。",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -194,7 +194,7 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "上下水道、ガス、電気、電話等の施設の移設工事の施工は、移設工事協定書によって施設の管理者に委託することが適当である。",
+      "judgement_span": "上下水道、ガス、電気、電話等の施設の移設工事の施工は、移設工事協定書によって施設の管\n理者に委託することが適当である。",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
@@ -221,6 +221,23 @@
     {
       "claim": "一般に締め固めた盛土の法面は切土地山より安定を確保しにくく、盛土の方を緩やかにする。切土の方を一律に緩やかにするとして関係を逆にしている。",
       "source": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907t_mondaia.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "compare",
+      "title": "地面の斜面の作り方",
+      "rows": [
+        [
+          "切土",
+          "元の地面を削る"
+        ],
+        [
+          "盛土",
+          "土を足して作り、一般に斜面を緩くする"
+        ]
+      ]
     }
   ]
 }

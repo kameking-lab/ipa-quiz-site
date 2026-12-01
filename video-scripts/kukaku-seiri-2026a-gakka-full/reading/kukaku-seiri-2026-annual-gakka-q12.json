@@ -116,7 +116,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。国が所有する高速自動車国道の用に供している土地は、宅地である、という記述です。",
+      "say": "正解は1番。国の所有する高速自動車国道の用地を、宅地とした記述です。",
       "transform_codes": [
         "label"
       ],
@@ -126,7 +126,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "法上の宅地から除かれるのは、公共施設の用に供される国、地方公共団体の所有地です。",
+      "say": "1番の「国の高速自動車国道の土地も宅地」は誤りです。この法律では、国や自治体が所有し、法定の公共施設に使っている土地を宅地から除きます。国有の道路用地はこの条件に当たります。",
       "transform_codes": [
         "format"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。都市計画駐車場であっても道路区域外の駐車場は、ここでいう法定の公共施設には含まれない。地方公共団体所有というだけで宅地から除かれない。",
+      "say": "2番の「道路区域外の都市計画駐車場」は、自治体所有でも、この法律で除く公共施設用地の条件に当たりません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。道路として使われていても個人所有の借地であり、国、地方公共団体の所有地ではないため、法上の宅地として扱う。",
+      "say": "3番の「個人から借りた道路」は、道路に使っていても土地の所有者が個人なので、法律上の宅地です。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。駅前広場として都市計画決定されていても鉄道会社の所有地であるため、国、地方公共団体所有の公共施設用地という除外条件に該当しない。",
+      "say": "4番の「駅前広場内の鉄道会社の土地」も、国や自治体の所有ではないので、法律上の宅地に含まれます。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "国有の高速自動車国道用地は、この除外に該当する。",
+      "say": "除かれるかは、公共施設に使うことと、国や自治体が所有することの両方を見ます。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -173,17 +173,17 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "国が所有する高速自動車国道の用に供している土地は、宅地である。",
-      "error_span": "国が所有する高速自動車国道の用に供している土地は、宅地である。",
+      "judgement_span": "高速自動車国道の用に供している土地は、宅地である",
+      "error_span": "高速自動車国道の用に供している土地は、宅地である",
       "reason_mode": "detailed",
       "covered_by": "reason-correct"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "地方公共団体が所有する道路区域外にある都市計画駐車場の用に供している土地は、宅地である。",
+      "judgement_span": "地方公共団体が所有する道路区域外にある都市計画駐車場の用に供している土地は、宅地であ\nる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -191,7 +191,7 @@
       "verdict": "incorrect",
       "judgement_span": "地方公共団体が個人から借りて道路の用に供している土地は、宅地である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -199,7 +199,7 @@
       "verdict": "incorrect",
       "judgement_span": "都市計画決定された駅前広場内にある鉄道会社所有地は、宅地である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     }
   ],
@@ -218,6 +218,27 @@
     {
       "claim": "法上の宅地から除かれるのは、公共施設の用に供される国・地方公共団体の所有地です。国有の高速自動車国道用地は、この除外に該当する。",
       "source": "https://laws.e-gov.go.jp/law/330CO0000000047"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "table",
+      "title": "法律上の宅地から除く条件",
+      "rows": [
+        [
+          "用途",
+          "法が定める公共施設に使う"
+        ],
+        [
+          "所有者",
+          "国または地方公共団体"
+        ],
+        [
+          "両方に該当",
+          "宅地から除く"
+        ]
+      ]
     }
   ]
 }

@@ -116,7 +116,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。土地区画整理審議会は、審議会の会長が招集する、という記述です。",
+      "say": "正解は2番。審議会を会長が招集する、という記述です。",
       "transform_codes": [
         "label"
       ],
@@ -126,7 +126,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "審議会の招集権者は都道府県知事又は市町村長です。",
+      "say": "2番の「会長が招集」は誤りです。招集は、会議を開くため委員に集まるよう知らせることです。土地区画整理審議会では、都道府県知事または市町村長が行います。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。審議会の会議を開くには委員の半数以上の出席が必要です。会議の成立要件と、成立後に出席委員の過半数で議決する要件を区別する。",
+      "say": "1番の「半数以上が出席しないと会議を開けない」は正しいです。議決に必要な数とは別の条件です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -142,7 +142,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。宅地共有者は、委員選挙については合わせて一人の所有者として扱い、一つの選挙権、被選挙権を持つ。共有持分ごとに票を増やす仕組みではありません。",
+      "say": "3番の「土地を共同で持つ人は合わせて1つの選挙権と被選挙権」は正しいです。",
       "transform_codes": [
         "format"
       ],
@@ -152,7 +152,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。未成年者は審議会委員の被選挙権を持たない。宅地の権利者であることと、委員に選ばれる資格があることを区別する。",
+      "say": "4番の「未成年者は委員に選ばれる資格を持たない」も正しいです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -160,7 +160,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "会長が会務を総理することと、法に定める招集権を持つこととは異なる。",
+      "say": "会議を開くよう知らせる権限と、会長として会議を進める役割を分けます。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -177,17 +177,17 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "土地区画整理審議会は、審議会の会長が招集する。",
-      "error_span": "土地区画整理審議会は、審議会の会長が招集する。",
+      "judgement_span": "審議会の会長が招集する",
+      "error_span": "審議会の会長が招集する",
       "reason_mode": "detailed",
       "covered_by": "reason-correct"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "土地区画整理審議会の委員の選挙について、宅地の共有者は併せて一つの選挙権及び被選挙権を有する。",
+      "judgement_span": "土地区画整理審議会の委員の選挙について、宅地の共有者は併せて一つの選挙権及び被選挙権\nを有する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -195,7 +195,7 @@
       "verdict": "incorrect",
       "judgement_span": "未成年者は、土地区画整理審議会の委員の被選挙権を有しない。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     }
   ],

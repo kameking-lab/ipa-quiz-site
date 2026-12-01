@@ -117,7 +117,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。処分についての審査請求が理由がない場合には、審査庁は、裁決で、当該審査請求を却下する、という記述です。",
+      "say": "正解は1番。審査請求に理由がない場合を、却下とした点が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -127,7 +127,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "審査請求に理由がない場合の裁決は棄却です。",
+      "say": "1番の「理由がないときは却下」は誤りです。却下は、請求の手続の条件を満たさず、内容を審理しない場合です。内容を審理して理由がないときは、棄却といいます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -135,7 +135,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。いわゆる事情裁決では、違法、不当でも公共の福祉への著しい支障等を考慮して棄却できるが、裁決主文で違法又は不当である旨を宣言する必要があります。",
+      "say": "2番の「公共の利益のため取り消せず棄却するときは、違法や不当を裁決で宣言」は事情裁決の説明です。",
       "transform_codes": [
         "format"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。取消訴訟は、原則として処分又は裁決を知った日から6か月の出訴期間に従う。正当な理由がある場合の例外と、処分等の日からの客観的期間も別途規定される。",
+      "say": "3番の「原則、処分や裁決を知った日から6か月を過ぎると取消しを訴えられない」は正しいです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -153,7 +153,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。取消訴訟の提起だけでは処分の効力や執行等は停止しない。停止が必要な場合には別に執行停止の要件を満たして決定を受ける。",
+      "say": "4番の「訴えを出すだけでは、処分や執行は止まらない」も正しいです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -161,7 +161,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "却下は期間徒過など請求が不適法である場合に用いるため、両者を取り違えている。",
+      "say": "手続の入口で認めない却下と、内容を調べて理由がないとする棄却は違います。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -170,25 +170,25 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "処分についての審査請求が理由がない場合には、審査庁は、裁決で、当該審査請求を却下する。",
-      "error_span": "処分についての審査請求が理由がない場合には、審査庁は、裁決で、当該審査請求を却下する。",
+      "judgement_span": "審査請求を却下す",
+      "error_span": "審査請求を却下す",
       "reason_mode": "detailed",
       "covered_by": "reason-correct"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "審査請求に係る処分が違法又は不当ではあるが、これを取り消すことにより公の利益に著しい障害を生ずる場合において、審査請求人の受ける損害の程度等を考慮した上、処分を取り消すことが公共の福祉に適合しないと認めるときは、審査庁は、裁決で、当該審査請求を棄却することができるが、この場合、裁決の主文で、当該処分が違法又は不当であることを宣言しなければならない",
+      "judgement_span": "審査請求に係る処分が違法又は不当ではあるが、これを取り消すことにより公の利益に著しい\n障害を生ずる場合において、審査請求人の受ける損害の程度等を考慮した上、処分を取り消す\nことが公共の福祉に適合しないと認めるときは、審査庁は、裁決で、当該審査請求を棄却する\nことができるが、この場合、裁決の主文で、当該処分が違法又は不当であることを宣言しなけ\nればならない。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "処分の取消しの訴えは、正当な理由があるときを除き、処分又は裁決があったことを知った日から6 か月を経過したときは、提起することができない。",
+      "judgement_span": "処分の取消しの訴えは、正当な理由があるときを除き、処分又は裁決があったことを知った日\nから6 か月を経過したときは、提起することができない。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -196,7 +196,7 @@
       "verdict": "incorrect",
       "judgement_span": "処分の取消しの訴えの提起は、処分の効力、処分の執行又は手続の続行を妨げない。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     }
   ],
@@ -215,6 +215,23 @@
     {
       "claim": "審査請求に理由がない場合の裁決は棄却です。却下は期間徒過など請求が不適法である場合に用いるため、両者を取り違えている。",
       "source": "https://laws.e-gov.go.jp/law/337AC0000000139"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "compare",
+      "title": "審査請求の裁決",
+      "rows": [
+        [
+          "却下",
+          "手続の条件を満たさない"
+        ],
+        [
+          "棄却",
+          "審理したが請求の理由がないなど"
+        ]
+      ]
     }
   ]
 }

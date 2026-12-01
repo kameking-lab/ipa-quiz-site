@@ -117,7 +117,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。縦覧に供された換地計画について意見書を提出できる期間は、縦覧期間満了の日の翌日から起算して2週間を経過する日までである、という記述です。",
+      "say": "正解は4番。換地計画への意見書を、縦覧が終わった後の2週間に出せるという記述です。",
       "transform_codes": [
         "format",
         "label"
@@ -128,7 +128,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "換地計画への意見書は縦覧期間内に提出する。",
+      "say": "4番の「縦覧後にも2週間提出できる」は誤りです。縦覧とは、計画を見られるようにする手続です。換地計画への意見書は、計画を見ることができる期間内に提出します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -136,7 +136,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。組合などが都道府県知事へ換地計画の認可を申請する際は、区域を管轄する市町村長を経由する。知事の認可と市町村経由の申請手続を区別する。",
+      "say": "1番の「組合による知事への申請は市町村長を経由」は正しいです。認可する人と書類を経由させる人が違います。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。個人施行の換地計画にも関係権利者の同意手続が準用される。所有権又は借地権を持つ者については、他の権利者に対する同意不能時の例外を使えない。",
+      "say": "2番の「個人施行の換地計画には所有者と借地権者全員の同意」は正しいです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -152,7 +152,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。市町村施行で縦覧された換地計画への意見書を審査する場合、施行者は土地区画整理審議会の意見を聴かなければならない。",
+      "say": "3番の「市町村施行で意見書を審査するとき、審議会の意見を聴く」も正しいです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -160,7 +160,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "事業計画についての意見書にみられる縦覧期間満了後2週間という期間と混同している。",
+      "say": "換地計画への意見は、縦覧の終わりを待たず、その期間内に出します。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -169,7 +169,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "組合施行において、都道府県知事に換地計画の認可を申請する場合は、換地計画に係る区域を管轄する市町村長を経由して行わなければならない。",
+      "judgement_span": "組合施行において、都道府県知事に換地計画の認可を申請する場合は、換地計画に係る区域を\n管轄する市町村長を経由して行わなければならない。",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -177,24 +177,24 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "個人施行者が換地計画を決定しようとする場合、換地計画に係る区域内の宅地について所有権又は借地権を有する者については、全員の同意を得なければならない。",
+      "judgement_span": "個人施行者が換地計画を決定しようとする場合、換地計画に係る区域内の宅地について所有権\n又は借地権を有する者については、全員の同意を得なければならない。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "市町村施行において、縦覧に供された換地計画についての意見書の内容を審査する場合、施行者は土地区画整理審議会の意見を聴かなければならない。",
+      "judgement_span": "市町村施行において、縦覧に供された換地計画についての意見書の内容を審査する場合、施行\n者は土地区画整理審議会の意見を聴かなければならない。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "縦覧に供された換地計画について意見書を提出できる期間は、縦覧期間満了の日の翌日から起算して2 週間を経過する日までである。",
-      "error_span": "縦覧に供された換地計画について意見書を提出できる期間は、縦覧期間満了の日の翌日から起算して2 週間を経過する日までである。",
+      "judgement_span": "2 週間を経過する日まで",
+      "error_span": "2 週間を経過する日まで",
       "reason_mode": "detailed",
       "covered_by": "reason-correct"
     }
@@ -203,6 +203,23 @@
     {
       "claim": "換地計画への意見書は縦覧期間内に提出する。事業計画についての意見書にみられる縦覧期間満了後2週間という期間と混同している。",
       "source": "https://laws.e-gov.go.jp/law/329AC0000000119"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "timeline",
+      "title": "換地計画の意見書",
+      "rows": [
+        [
+          "縦覧中",
+          "計画を確認し意見書を提出"
+        ],
+        [
+          "期間満了後",
+          "設問の提出期間には含まれない"
+        ]
+      ]
     }
   ]
 }

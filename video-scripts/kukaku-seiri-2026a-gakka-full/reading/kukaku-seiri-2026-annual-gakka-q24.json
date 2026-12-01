@@ -122,7 +122,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。不整形地です。",
+      "say": "正解は4番。面積から奥行を換算し、形の補正も行うのは不整形地です。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "面積を間口長で割って換算した奥行を用います。その奥行に対応する修正奥行百分率と、形状に応じた修正係数、面積を路線価指数に掛けて、評価総指数を求めます。",
+      "say": "4番の「不整形地」は、形が整っていない土地です。道路に接する幅を間口と呼びます。面積を間口で割り、長方形だと考えたときの奥行を出します。その奥行の補正と形の補正を、それぞれ路線価指数に掛けます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -140,7 +140,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "この式は、不整形地の評価に用いられます。",
+      "say": "奥行を1か所で測りにくい土地では、面積と間口から奥行の目安を出します。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -187,6 +187,27 @@
     {
       "claim": "面積を間口長で割って換算した奥行を用います。その奥行に対応する修正奥行百分率と、形状に応じた修正係数、面積を路線価指数に掛けて、評価総指数を求めます。",
       "source": "https://www.city.fukuoka.lg.jp/jutaku-toshi/k_east/shisei/documents/kaigisiryou5.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "steps",
+      "title": "不整形地の評価の流れ",
+      "rows": [
+        [
+          "換算した奥行",
+          "面積 ÷ 間口長"
+        ],
+        [
+          "評価総指数",
+          "路線価指数 × 奥行の補正 × 形の補正 × 面積"
+        ],
+        [
+          "面積当たりの指数",
+          "評価総指数 ÷ 面積"
+        ]
+      ]
     }
   ]
 }

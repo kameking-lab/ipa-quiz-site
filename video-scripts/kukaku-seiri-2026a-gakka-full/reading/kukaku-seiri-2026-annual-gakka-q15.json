@@ -119,7 +119,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。記述いは誤り、記述ろは正しいです。",
+      "say": "正解は3番。イが誤りで、ロが正しい組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -129,7 +129,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "正しい組合せ。換地標準指数の基礎は従前画地の地積を含む総指数なので、イ、は誤り。",
+      "say": "3番の組合せは、イの「平方メートル当たりの指数を使う」を誤り、ロの「施行後の総指数を施行前の総指数で割る」を正しいとします。指数は土地の評価を表す数です。標準指数の計算では、面積を含む元の画地全体の指数を使います。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。組合せが誤り。イ、は誤り、ロ、は正しい。換地標準指数は従前画地の総指数を比例率で調整するもので、平方メートル当たり指数に比例率を乗じたものではありません。",
+      "say": "1番の「イもロも正しい」は、イが単位面積の値を使った点を見落としています。",
       "transform_codes": [
         "label"
       ],
@@ -149,7 +149,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。組合せが誤り。イ、の単位面積当たり指数を使う部分は誤りだが、ロ、の施行後総指数を施行前総指数で除すという比例率の説明は正しい。",
+      "say": "2番の「イが正しくロが誤り」は逆です。ロは一般宅地の総指数の事業後と事業前を比べます。",
       "transform_codes": [
         "label"
       ],
@@ -159,7 +159,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。組合せが誤り。イ、は誤りであるが、ロ、まで誤りとすることはできない。比例率の分子は施行後の一般宅地総指数、分母は施行前の一般宅地総指数です。",
+      "say": "4番の「イもロも誤り」は、ロが比例率の計算を正しく示している点と合いません。",
       "transform_codes": [
         "label"
       ],
@@ -169,7 +169,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "特別扱いを除いた一般宅地の施行後総指数、施行前総指数が比例率なので、ロ、は正しい。",
+      "say": "1平方メートル当たりの値と、土地全体の評価を表す総指数を区別します。",
       "transform_codes": [
         "format",
         "label"
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "正    正",
       "error_span": "正    正",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -207,7 +207,7 @@
       "verdict": "incorrect",
       "judgement_span": "誤    誤",
       "error_span": "誤    誤",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     }
   ],
@@ -246,6 +246,23 @@
     {
       "claim": "正しい組合せ。換地標準指数の基礎は従前画地の地積を含む総指数なので（イ）は誤り。特別扱いを除いた一般宅地の施行後総指数／施行前総指数が比例率なので（ロ）は正しい。",
       "source": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907t_mondaia.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "table",
+      "title": "換地設計に使う指数",
+      "rows": [
+        [
+          "換地標準指数",
+          "従前の画地の総指数 × 比例率"
+        ],
+        [
+          "比例率",
+          "施行後の一般宅地総指数 ÷ 施行前の一般宅地総指数"
+        ]
+      ]
     }
   ]
 }

@@ -116,7 +116,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。従前の地積が等しい宅地については、地積が照応するように等しい地積の換地を定めなければならない、という記述です。",
+      "say": "正解は3番。元の面積が同じなら新しい土地も同じ面積にする義務がある、という記述です。",
       "transform_codes": [
         "label"
       ],
@@ -126,7 +126,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "照応は位置、地積、土質、水利、利用状況、環境などを総合して判断する。",
+      "say": "3番の「等しい地積の換地が必要」は不適切です。照応とは、元の宅地と新しく割り当てる宅地が釣り合うようにする考え方です。広さだけでなく、場所、地質、水の使い方、利用の状態などを合わせて見ます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。適当です。関係権利者全員が合意した申出換地は、公益や事業の施行に支障がなければ申出に基づいて配置を定める余地があります。照応は機械的な原位置一致だけを意味しない。",
+      "say": "1番の「関係者全員が合意した申出換地」は、公益と事業に支障がなければ可能です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -142,7 +142,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。適当です。従前の土地の状況を判断する基準は原則として事業開始時です。土地価額の評価時点をどの時点にするかという論点とは区別する。",
+      "say": "2番の「元の宅地を見る基準は原則として事業開始時」は適切です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -150,7 +150,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。適当です。横の照応は、ある従前地とその換地の対応だけでなく、地区内の権利者相互の換地の公平、均衡にも配慮するという考え方です。",
+      "say": "4番の「横の照応は地区内の宅地相互の均衡」は適切です。元の1宅地と新しい1宅地だけではなく、他の宅地との公平も考えます。",
       "transform_codes": [
         "format"
       ],
@@ -160,7 +160,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "同じ従前地積の宅地に必ず同じ地積の換地を与えるという制度ではありません。",
+      "say": "面積が同じかだけでなく、使い方や場所も含めて換地の釣り合いを判断します。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -169,9 +169,9 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "換地に影響を受ける宅地所有者等の全員の合意に基づく申出換地については、公益に反せず、事業施行上支障が生じない限り、申出に基づいて、換地を定めることも可能である。",
+      "judgement_span": "換地に影響を受ける宅地所有者等の全員の合意に基づく申出換地については、公益に反せず、\n事業施行上支障が生じない限り、申出に基づいて、換地を定めることも可能である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -179,21 +179,21 @@
       "verdict": "incorrect",
       "judgement_span": "照応を考慮する従前の宅地の状況等を判断する基準時点は、原則として事業開始時である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "従前の地積が等しい宅地については、地積が照応するように等しい地積の換地を定めなければならない。",
-      "error_span": "従前の地積が等しい宅地については、地積が照応するように等しい地積の換地を定めなければならない。",
+      "judgement_span": "等しい地積の換地を定めなければ",
+      "error_span": "等しい地積の換地を定めなければ",
       "reason_mode": "detailed",
       "covered_by": "reason-correct"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "いわゆる横の照応とは、施行地区内の従前の宅地相互間において、換地の均衡が保たれていることである。",
+      "judgement_span": "いわゆる横の照応とは、施行地区内の従前の宅地相互間において、換地の均衡が保たれている\nことである。",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
