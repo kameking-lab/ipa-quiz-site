@@ -1,0 +1,305 @@
+{
+  "question_id": "kangoshi-2020-annual-pm-q93",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp210416-05c_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp210416-05seitou.pdf"
+  },
+  "original": {
+    "prompt": "その後、A さんにはペースメーカー植込み術が行われ、看護師は退院後の電磁干渉について説明を行った。A さんからは｢生活の中でどのようなことに注意をすれば良いですか｣と質問があった。 A さんが最も注意する必要がある状況はどれか。",
+    "conditions": [
+      "次の文を読み91～93の問いに答えよ。\nAさん（64歳、女性、主婦）は、50歳で高血圧症と診断され、降圧薬を服用している。栄養指導を受け、食事療法も実施している。趣味はサイクリングと海外旅行である。数か月前からサイクリング中に息苦しさやめまいを感じるようになったため、かかりつけ医から紹介された病院を受診した。外来受診時のバイタルサインは、体温36.8 ℃、呼吸数24/分、脈拍40/分、血圧96/52 mmHg、経皮的動脈血酸素飽和度〈SpO₂〉98%（room air）。（hypertension）"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "新幹線への乗車"
+      },
+      {
+        "label_official": "2",
+        "text": "パーソナルコンピュータの使用"
+      },
+      {
+        "label_official": "3",
+        "text": "電動アシスト付き自転車での移動"
+      },
+      {
+        "label_official": "4",
+        "text": "電子商品監視装置（Electronic Article Surveillance：EAS）の通過"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "A さんが最も注意する必要がある状況はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問93。看護師。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "その後、エーさんにはペースメーカー植込み術が行われ、看護師は退院後の電磁干渉について説明を行った。エーさんからは生活の中でどのようなことに注意をすれば良いですかと質問があった。エーさんが最も注意する必要がある状況はどれか。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "次の文を読み91から93の問いに答えよ。。エーさん、64歳、女性、主婦、は、50歳で高血圧症と診断され、降圧薬を服用している。栄養指導を受け、食事療法も実施している。趣味はサイクリングと海外旅行である。数か月前からサイクリング中に息苦しさやめまいを感じるようになったため、かかりつけ医から紹介された病院を受診した。外来受診時のバイタルサインは、体温36.8度セルシウス、呼吸数24と分、脈拍40と分、血圧52分の96mmHg、経皮的動脈血酸素飽和度、SpOの2、98パーセント、roomair。hypertension。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。新幹線への乗車。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。パーソナルコンピュータの使用。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。電動アシスト付き自転車での移動。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。電子商品監視装置、ElectronicArticleSurveillance、イーエーエス、の通過。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エーさんが最も注意する必要がある状況はどれか。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は、4番、電子商品監視装置、ElectronicArticleSurveillance、イーエーエス、の通過です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、電子商品監視装置、ElectronicArticleSurveillance、イーエーエス、の通過、という内容でした。選択肢の中では、電子商品監視装置のように磁界を発生させる設備に着目する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、新幹線への乗車、という内容でした。公式正答は4。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、パーソナルコンピュータの使用、という内容でした。公式正答は4。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、電動アシスト付き自転車での移動、という内容でした。公式正答は4。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "選択肢の中では、電子商品監視装置のように磁界を発生させる設備に着目する。",
+      "transform_codes": [],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "電子商品監視装置（Electronic Article Surveillance：EAS）の通過",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "新幹線への乗車",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "パーソナルコンピュータの使用",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "電動アシスト付き自転車での移動",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "英字ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "℃",
+      "meaning": "単位",
+      "reading": "度セルシウス"
+    },
+    {
+      "literal": "%",
+      "meaning": "単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "₂",
+      "meaning": "式または設問内の記号",
+      "reading": "の2"
+    },
+    {
+      "literal": "〈",
+      "meaning": "式または設問内の記号",
+      "reading": "、"
+    },
+    {
+      "literal": "〉",
+      "meaning": "式または設問内の記号",
+      "reading": "、"
+    },
+    {
+      "literal": "/",
+      "meaning": "分数",
+      "reading": "分の"
+    },
+    {
+      "literal": "~",
+      "meaning": "演算・対応を示す記号",
+      "reading": "から"
+    },
+    {
+      "literal": "/",
+      "meaning": "演算・対応を示す記号",
+      "reading": "と"
+    },
+    {
+      "literal": "EAS",
+      "meaning": "英字ラベル",
+      "reading": "イーエーエス"
+    },
+    {
+      "literal": ":",
+      "meaning": "表記の区切り",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-4",
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "compare",
+      "title": "看護師",
+      "rows": [
+        [
+          "電子商品監視装置（Electronic Art",
+          "選択肢の中では、電子商品監視装置のように磁界を発生させる設備に着目する"
+        ],
+        [
+          "新幹線への乗車",
+          "公式正答は4"
+        ],
+        [
+          "パーソナルコンピュータの使用",
+          "公式正答は4"
+        ],
+        [
+          "電動アシスト付き自転車での移動",
+          "公式正答は4"
+        ]
+      ],
+      "active": {
+        "reason-4": 0,
+        "reason-1": 1,
+        "reason-2": 2,
+        "reason-3": 3
+      }
+    }
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "question_id": "kangoshi-2020-annual-pm-q45",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp210416-05c_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp210416-05seitou.pdf"
+  },
+  "original": {
+    "prompt": "脂質異常症の成人患者に対する食事指導の内容で正しいのはどれか。（dyslipidemia）",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "不飽和脂肪酸の摂りすぎに注意する。"
+      },
+      {
+        "label_official": "2",
+        "text": "コレステロール摂取量は1日600 mg 未満とする。"
+      },
+      {
+        "label_official": "3",
+        "text": "高トリグリセリド血症では、アルコールを制限する。（hypertriglyceridemia）"
+      },
+      {
+        "label_official": "4",
+        "text": "高LDL コレステロール血症では、トランス脂肪酸の摂取を促す。（high LDL cholesterol）"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "脂質異常症の成人患者に対する食事指導の内容で正しいのはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問45。看護師。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "脂質異常症の成人患者に対する食事指導の内容で正しいのはどれか。dyslipidemia。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。不飽和脂肪酸の摂りすぎに注意する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。コレステロール摂取量は1日600ミリグラム未満とする。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。高トリグリセリド血症では、アルコールを制限する。hypertriglyceridemia。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。高エルディーエルコレステロール血症では、トランス脂肪酸の摂取を促す。highエルディーエルcholesterol。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "脂質異常症の成人患者に対する食事指導の内容で正しいのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は、3番、高トリグリセリド血症では、アルコールを制限する。hypertriglyceridemia、です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、高トリグリセリド血症では、アルコールを制限する。hypertriglyceridemia。という内容でした。高トリグリセリド血症について、飲酒が中性脂肪値に与える影響を考える。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、不飽和脂肪酸の摂りすぎに注意する、という内容でした。公式正答は3。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、コレステロール摂取量は1日600ミリグラム未満とする、という内容でした。公式正答は3。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、高エルディーエルコレステロール血症では、トランス脂肪酸の摂取を促す。highエルディーエルcholesterol。という内容でした。公式正答は3。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "高トリグリセリド血症について、飲酒が中性脂肪値に与える影響を考える。",
+      "transform_codes": [],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "高トリグリセリド血症では、アルコールを制限する。（hypertriglyceridemia）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "不飽和脂肪酸の摂りすぎに注意する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "コレステロール摂取量は1日600 mg 未満とする。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "高LDL コレステロール血症では、トランス脂肪酸の摂取を促す。（high LDL cholesterol）",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mg",
+      "meaning": "単位",
+      "reading": "ミリグラム"
+    },
+    {
+      "literal": "LDL",
+      "meaning": "英字ラベル",
+      "reading": "エルディーエル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-3",
+        "reason-1",
+        "reason-2",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "看護師",
+      "rows": [
+        [
+          "高トリグリセリド血症では",
+          "高トリグリセリド血症について、飲酒が中性脂肪値に与える影響を考える"
+        ],
+        [
+          "不飽和脂肪酸の摂りすぎに注意する",
+          "公式正答は3"
+        ],
+        [
+          "コレステロール摂取量は1日600 mg 未満と",
+          "公式正答は3"
+        ],
+        [
+          "高LDL コレステロール血症では",
+          "公式正答は3"
+        ]
+      ],
+      "active": {
+        "reason-3": 0,
+        "reason-1": 1,
+        "reason-2": 2,
+        "reason-4": 3
+      }
+    }
+  ]
+}

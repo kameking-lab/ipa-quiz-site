@@ -1,0 +1,251 @@
+{
+  "question_id": "kangoshi-2020-annual-pm-q113",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp210416-05c_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp210416-05seitou.pdf"
+  },
+  "original": {
+    "prompt": "入院後1週、身体的拘束は解除された。A さんは常に動き回り、他の患者への過干渉が続いている。食事中に立ち上がりホールから出ていこうとするため、看護師が止めると強い口調で言い返してくる。A さんは｢ゲーム関連の仕事を探したい。早く退院させろ｣と1日に何度も看護師に訴えるが、主治医は退院を許可していない。 A さんへの対応で適切なのはどれか。",
+    "conditions": [
+      "次の文を読み109～111の問いに答えよ。\nAさん（32歳、男性）は、仕事上のストレスを抱えていた際に知人から誘われ、覚せい剤を常用するようになり逮捕された。保釈後、薬物依存症の治療を受けることができる精神科病院に入院し、治療プログラムに参加することになった。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "休息できる場所へ誘導する。"
+      },
+      {
+        "label_official": "2",
+        "text": "過干渉となる理由を確認する。"
+      },
+      {
+        "label_official": "3",
+        "text": "退院後は家族と暮らすように提案する。"
+      },
+      {
+        "label_official": "4",
+        "text": "仕事に必要なスキルについて話し合う。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "A さんへの対応で適切なのはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問113。看護師。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "入院後1週、身体的拘束は解除された。エーさんは常に動き回り、他の患者への過干渉が続いている。食事中に立ち上がりホールから出ていこうとするため、看護師が止めると強い口調で言い返してくる。エーさんはゲーム関連の仕事を探したい。早く退院させろと1日に何度も看護師に訴えるが、主治医は退院を許可していない。エーさんへの対応で適切なのはどれか。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "次の文を読み109から111の問いに答えよ。。エーさん、32歳、男性、は、仕事上のストレスを抱えていた際に知人から誘われ、覚せい剤を常用するようになり逮捕された。保釈後、薬物依存症の治療を受けることができる精神科病院に入院し、治療プログラムに参加することになった。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。休息できる場所へ誘導する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。過干渉となる理由を確認する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。退院後は家族と暮らすように提案する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。仕事に必要なスキルについて話し合う。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エーさんへの対応で適切なのはどれか。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は、1番、休息できる場所へ誘導するです。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、休息できる場所へ誘導する、という内容でした。動き回り刺激を受けやすい状態のため、まず落ち着いて休める場所に誘導する。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、過干渉となる理由を確認する、という内容でした。公式正答は1。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、退院後は家族と暮らすように提案する、という内容でした。公式正答は1。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、仕事に必要なスキルについて話し合う、という内容でした。公式正答は1。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "動き回り刺激を受けやすい状態のため、まず落ち着いて休める場所に誘導する。",
+      "transform_codes": [],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "休息できる場所へ誘導する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "過干渉となる理由を確認する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "退院後は家族と暮らすように提案する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "仕事に必要なスキルについて話し合う。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "英字ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "~",
+      "meaning": "演算・対応を示す記号",
+      "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "看護師",
+      "rows": [
+        [
+          "休息できる場所へ誘導する",
+          "動き回り刺激を受けやすい状態のため、まず落ち着いて休める場所に誘導する"
+        ],
+        [
+          "過干渉となる理由を確認する",
+          "公式正答は1"
+        ],
+        [
+          "退院後は家族と暮らすように提案する",
+          "公式正答は1"
+        ],
+        [
+          "仕事に必要なスキルについて話し合う",
+          "公式正答は1"
+        ]
+      ],
+      "active": {
+        "reason-1": 0,
+        "reason-2": 1,
+        "reason-3": 2,
+        "reason-4": 3
+      }
+    }
+  ]
+}
