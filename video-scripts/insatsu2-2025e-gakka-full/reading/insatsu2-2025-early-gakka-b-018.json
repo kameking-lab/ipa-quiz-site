@@ -109,7 +109,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はい。青です。",
+      "say": "正解はイ。第3種の有機溶剤などの表示色は、青です。",
       "transform_codes": [
         "label"
       ],
@@ -119,7 +119,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "有機溶剤中毒予防規則第25条では、第三種有機溶剤等の区分表示は青です。第一種、第二種と区別する色です。",
+      "say": "イの「青」が、有機溶剤中毒予防規則で決められた第3種の色です。色で区分を示すので、種類を見分ける手がかりになります。ロの緑は、この3種類の表示色にはありません。",
       "transform_codes": [
         "format"
       ],
@@ -129,7 +129,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "は。赤は第一種有機溶剤等の区分表示です。第三種に用いる青と取り違えないようにします。",
+      "say": "ハの「赤」は第1種に使います。青と赤を逆にしないようにします。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -137,7 +137,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "に。黄は第二種有機溶剤等の区分表示です。第三種の表示色ではありません。",
+      "say": "ニの「黄」は第2種です。第3種の色ではありません。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -145,7 +145,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "表示色は、第一種が赤、第二種が黄、第三種が青です。",
+      "say": "区分の順に、第1種は赤、第2種は黄、第3種は青です。",
       "transform_codes": [],
       "choice_label": "イ"
     }
@@ -195,6 +195,27 @@
     {
       "claim": "有機溶剤中毒予防規則第25条では、第三種有機溶剤等の区分表示は青です。第一種・第二種と区別する色です。",
       "source": "https://www.mhlw.go.jp/web/t_doc?da=&dataId=74090000"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "table",
+      "title": "有機溶剤等の区分表示",
+      "rows": [
+        [
+          "第1種",
+          "赤"
+        ],
+        [
+          "第2種",
+          "黄"
+        ],
+        [
+          "第3種",
+          "青"
+        ]
+      ]
     }
   ]
 }

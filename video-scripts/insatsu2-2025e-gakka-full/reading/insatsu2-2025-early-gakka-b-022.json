@@ -108,7 +108,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はに。インキ送りローラです。",
+      "say": "正解はニ。インキ送りローラは、設問の構成要素の名称ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "本問のインキ装置の構成要素として挙げられる名称ではありません。",
+      "say": "ニの「インキ送りローラ」は、設問で挙げる正式な役割の名前には入りません。インキ装置では、インキを受ける、均一にする、版に付けるという仕事を分けます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -126,7 +126,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "い。インキ呼び出しローラは、インキ装置の構成要素です。つぼ側からのインキ受け渡しに関わる名称です。",
+      "say": "イの「インキ呼び出しローラ」は、インキつぼ側からインキを受け渡します。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -134,7 +134,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ろ。インキ練りローラは、インキ装置内でインキを練り、均す役割に関わるローラの名称です。",
+      "say": "ロの「インキ練りローラ」は、インキを練って薄く均一に広げます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -142,7 +142,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "は。インキ着けローラは、刷版へインキを供給するローラです。インキ装置を構成するローラに当たります。",
+      "say": "ハの「インキ着けローラ」は、刷版へインキを付けます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -150,7 +150,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "呼び出し、練り、着けの各ローラと区別します。",
+      "say": "インキの行き先を順にたどると、3つのローラの名と役割を結び付けられます。",
       "transform_codes": [
         "format"
       ],
@@ -163,7 +163,7 @@
       "verdict": "incorrect",
       "judgement_span": "インキ呼び出しローラ",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -171,7 +171,7 @@
       "verdict": "incorrect",
       "judgement_span": "インキ練りローラ",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "インキ着けローラ",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -196,6 +196,27 @@
       "literal": "・",
       "meaning": "区切りの表記",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "steps",
+      "title": "インキが刷版に届くまで",
+      "rows": [
+        [
+          "呼び出し",
+          "つぼから受け渡す"
+        ],
+        [
+          "練り",
+          "インキを均等に広げる"
+        ],
+        [
+          "着け",
+          "刷版に付ける"
+        ]
+      ]
     }
   ]
 }

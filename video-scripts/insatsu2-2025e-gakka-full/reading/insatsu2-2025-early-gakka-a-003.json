@@ -78,7 +78,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。アウトラインピーディーエフには、通常この段階で網点は作られていません。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "アウトラインピーディーエフは、文字のアウトライン化などを済ませた中間データです。",
+      "say": "「アウトラインピーディーエフに網点ができている」とありました。アウトライン化は、文字を書体の情報ではなく輪郭の形で表すことです。網点は、印刷で濃淡を作る小さな点です。輪郭を決めることと、印刷用の点を作ることは違う段階です。",
       "transform_codes": [
         "label"
       ],
@@ -98,7 +98,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "網点化済みの1ビーアイティー画像データと同じものではないため、網点が形成されているという説明は誤りです。",
+      "say": "文字の輪郭を確定する中間データと、濃淡を点で出力する処理を区別します。",
       "transform_codes": [
         "label"
       ],
@@ -109,15 +109,15 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "OutlinePDFデータは、網点が形成されている。",
-      "error_span": "OutlinePDFデータは、網点が形成されている。",
+      "judgement_span": "網点が形成されている",
+      "error_span": "網点が形成されている",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-correct"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "OutlinePDFデータは、網点が形成されている。",
+      "judgement_span": "網点が形成されている",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-correct"
@@ -143,6 +143,23 @@
       "literal": "bit",
       "meaning": "英字または略記",
       "reading": "ビーアイティー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "steps",
+      "title": "文字の輪郭と印刷の網点",
+      "rows": [
+        [
+          "アウトラインPDF",
+          "文字を輪郭の形にする"
+        ],
+        [
+          "版を出力する処理",
+          "濃淡を細かな点にする"
+        ]
+      ]
     }
   ]
 }

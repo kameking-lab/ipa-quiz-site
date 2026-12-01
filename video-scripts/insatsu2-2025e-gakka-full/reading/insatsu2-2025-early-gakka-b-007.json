@@ -108,7 +108,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はろ。小口です。",
+      "say": "正解はロ。本の背と反対の切り口は、小口です。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "小口は、書籍の背と反対側にある切り口です。",
+      "say": "ロの「小口」は、ページの開く側の端です。もう一方の閉じている側を本の背といいます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -126,7 +126,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "い。のどは、本を開いたときの背に近い内側の部分です。背の反対側の切り口である小口と区別します。",
+      "say": "イの「のど」は、本を開いたときに背に近い内側の部分です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -134,7 +134,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "は。天は本の上側です。背と反対の側面を指す小口とは位置が異なります。",
+      "say": "ハの「天」は、表紙などを正しい向きに置いたときの上側です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -142,7 +142,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "に。ひらは表紙の平らな面です。背と向かい合う切り口を指す名称ではありません。",
+      "say": "ニの「ひら」は、表紙の平らな面です。ページの切り口を指しません。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -150,7 +150,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "背に対向する部分、を問う本問では小口を選びます。",
+      "say": "本を開く側の端が小口で、閉じた側に近い内側がのどです。",
       "transform_codes": [
         "format"
       ],
@@ -163,7 +163,7 @@
       "verdict": "incorrect",
       "judgement_span": "のど",
       "error_span": "のど",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "天",
       "error_span": "天",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -201,6 +201,31 @@
       "literal": "」",
       "meaning": "区切りの表記",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "table",
+      "title": "本の場所を示す用語",
+      "rows": [
+        [
+          "小口",
+          "背と反対の切り口"
+        ],
+        [
+          "のど",
+          "開いた本の背に近い所"
+        ],
+        [
+          "天",
+          "本の上側"
+        ],
+        [
+          "ひら",
+          "表紙の平らな面"
+        ]
+      ]
     }
   ]
 }

@@ -78,7 +78,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しいです。",
+      "say": "正解はまる。熱で画像を作るサーマルシーティーピー版には、ポジとネガがあります。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "サーマルシーティーピー版には、ポジタイプとネガタイプの両方があります。",
+      "say": "「サーマルシーティーピー版にはポジとネガがある」とありました。シーティーピーは、データから直接版を作る方式です。サーマルは熱の作用を使います。ポジとネガでは、光を当てた部分を現像後に残す側にするか、除く側にするかが違います。",
       "transform_codes": [
         "label"
       ],
@@ -98,7 +98,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "熱を利用する記録方式の分類と、ポジ、ネガという版の分類を分けて整理します。",
+      "say": "同じ熱を使う版でも、照射した部分の扱いで種類が分かれます。",
       "transform_codes": [
         "format"
       ],
@@ -109,7 +109,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "サーマルCTP版には、ポジタイプとネガタイプがある。",
+      "judgement_span": "ポジタイプとネガタイプ",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-correct"
@@ -117,7 +117,7 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "サーマルCTP版には、ポジタイプとネガタイプがある。",
+      "judgement_span": "ポジタイプとネガタイプ",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-correct"
@@ -143,6 +143,23 @@
       "literal": "・",
       "meaning": "区切りの表記",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "compare",
+      "title": "サーマルCTP版の現像後",
+      "rows": [
+        [
+          "ポジ",
+          "照射した部分を除く方式"
+        ],
+        [
+          "ネガ",
+          "照射した部分を残す方式"
+        ]
+      ]
     }
   ]
 }

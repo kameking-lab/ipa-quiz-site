@@ -108,7 +108,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はろ。スカミングです。",
+      "say": "正解はロ。インキを付けない部分の汚れは、スカミングです。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "スカミングは、版の非画線部にインキが付いて生じる地汚れです。",
+      "say": "ロの「スカミング」は、版の非画線部にインキが付くことで起こります。非画線部は、絵柄や文字を刷らない部分です。そこにインキが付くと、紙の白いはずの所が汚れます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -126,7 +126,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "い。ブロッキングは、積み重ねた印刷物が貼り付く現象です。版の非画線部にインキが付く汚れとは異なります。",
+      "say": "イの「ブロッキング」は、積んだ印刷物の面どうしが貼り付く現象です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -134,7 +134,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "は。チョーキングは、印刷面の顔料が粉状に落ちる乾燥不良です。非画線部のインキ汚れを指す用語ではありません。",
+      "say": "ハの「チョーキング」は、印刷面の色の粉がこすれて落ちる現象です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -142,7 +142,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "に。クリスタリゼーションは、先刷りの面が後刷りインキを受け付けにくくなる現象です。地汚れと区別します。",
+      "say": "ニの「クリスタリゼーション」は、先に刷った面に後で刷るインキが付きにくくなる現象です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -150,7 +150,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "設問の発生場所と現象が一致します。",
+      "say": "スカミングは、紙の白い所にインキが付く版の汚れに対応します。",
       "transform_codes": [],
       "choice_label": "ロ"
     }
@@ -161,7 +161,7 @@
       "verdict": "incorrect",
       "judgement_span": "ブロッキング",
       "error_span": "ブロッキング",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -177,7 +177,7 @@
       "verdict": "incorrect",
       "judgement_span": "チョーキング",
       "error_span": "チョーキング",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -185,8 +185,33 @@
       "verdict": "incorrect",
       "judgement_span": "クリスタリゼーション",
       "error_span": "クリスタリゼーション",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "term_list",
+      "title": "印刷で起きる不具合",
+      "rows": [
+        [
+          "スカミング",
+          "白いはずの箇所が汚れる"
+        ],
+        [
+          "ブロッキング",
+          "印刷面が貼り付く"
+        ],
+        [
+          "チョーキング",
+          "顔料が粉状に落ちる"
+        ],
+        [
+          "クリスタリゼーション",
+          "後刷りインキが付きにくい"
+        ]
+      ]
     }
   ]
 }

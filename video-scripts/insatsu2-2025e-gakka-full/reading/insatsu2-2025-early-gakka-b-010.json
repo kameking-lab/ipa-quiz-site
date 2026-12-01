@@ -104,7 +104,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はろ。フレキソ印刷の版は、合成ゴムや感光性樹脂を素材とした凹版である、という記述です。",
+      "say": "正解はロ。フレキソのゴムや樹脂の版を、凹版とした点が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -114,7 +114,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "フレキソ版は弾性のある凸版です。素材の説明に加えて、凹版、としている部分が誤りです。",
+      "say": "ロの「フレキソ印刷は凹版」は誤りです。ゴムや樹脂で作った柔らかい版のうち、インキを載せる所が出っ張っています。フレキソは凸版です。",
       "transform_codes": [
         "format"
       ],
@@ -124,7 +124,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "い。活版は凸版の一種です。突き出した画線部にインキを付けて印刷する説明は適切です。",
+      "say": "イの「活版は凸状の画線部にインキを載せる」は適切です。画線部は絵柄が刷られる部分です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -132,7 +132,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "は。グラビアは凹部にインキを保持し、表面の余剰インキをドクターブレードで除きます。凹版の仕組みを説明しています。",
+      "say": "ハの「グラビアは凹部へインキを入れ、余分を刃で取る」は適切です。その刃をドクターブレードと呼びます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -140,7 +140,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "に。スクリーン印刷は、インキが通る部分と通らない部分を作る孔版です。非画線部をマスクする説明は適切です。",
+      "say": "ニの「スクリーンは非画線部を覆う」は適切です。覆っていない穴だけにインキが通ります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -148,7 +148,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "版の素材と、画線部の凹凸を分けて整理します。",
+      "say": "版の素材だけでなく、インキが付く部分の形で方式を分類します。",
       "transform_codes": [],
       "choice_label": "ロ"
     }
@@ -165,8 +165,8 @@
     {
       "choice_label": "ロ",
       "verdict": "correct",
-      "judgement_span": "フレキソ印刷の版は、合成ゴムや感光性樹脂を素材とした凹版である。",
-      "error_span": "フレキソ印刷の版は、合成ゴムや感光性樹脂を素材とした凹版である。",
+      "judgement_span": "素材とした凹版",
+      "error_span": "素材とした凹版",
       "reason_mode": "detailed",
       "covered_by": "reason-correct"
     },
@@ -197,6 +197,27 @@
       "literal": "」",
       "meaning": "区切りの表記",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "compare",
+      "title": "インキを載せる版の形",
+      "rows": [
+        [
+          "フレキソ・活版",
+          "出っ張り"
+        ],
+        [
+          "グラビア",
+          "くぼみ"
+        ],
+        [
+          "スクリーン",
+          "インキを通す穴"
+        ]
+      ]
     }
   ]
 }

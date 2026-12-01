@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はい。1対ルート2です。",
+      "say": "正解はイ。エーゼロの紙の短辺と長辺の比は、1対ルート2です。",
       "transform_codes": [
         "formula",
         "label"
@@ -122,7 +122,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "短辺を1とすると、長辺はルート2です。半分に裁っても短辺と長辺が同じ比になるよう定められています。",
+      "say": "条件は、エー判の紙を長い辺の半分で切っても、短辺と長辺の比が変わらないことです。短辺を1、長辺をある数とします。半分にすると、新しい短辺は長辺の半分で、長辺は元の1です。前後の比が同じなので、元の長辺を二乗すると2です。その値はルート2です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -130,7 +130,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "日本産業規格のエー列の紙では、短辺と長辺の比は1対ルート2です。",
+      "say": "長い側を半分に切っても同じ形になる比が、1対ルート2です。",
       "transform_codes": [],
       "choice_label": "イ"
     }
@@ -205,6 +205,36 @@
     {
       "claim": "短辺を1とすると、長辺はルート2です。半分に裁っても短辺と長辺が同じ比になるよう定められています。",
       "source": "https://www.jagat.or.jp/cat5/dtp/exam/curriculum/printing"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "calc",
+      "title": "半分に切っても同じ形になる比",
+      "rows": [
+        [
+          "元の辺",
+          "短辺1・長辺x"
+        ],
+        [
+          "半分にした辺",
+          "短辺x/2・長辺1"
+        ],
+        [
+          "比が等しい",
+          "1÷x ＝ (x/2)÷1"
+        ],
+        [
+          "結果",
+          "x² ＝ 2、x ＝ √2"
+        ]
+      ],
+      "pinned_numbers": [
+        "元の短辺 1",
+        "長い辺を1/2に切る"
+      ],
+      "progressive": true
     }
   ]
 }

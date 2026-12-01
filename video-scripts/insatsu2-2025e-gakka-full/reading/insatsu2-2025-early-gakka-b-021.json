@@ -104,7 +104,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はろ。ペーハーが5から6へ上昇した場合、5になるまでエッチ液を補充する、という記述です。",
+      "say": "正解はロ。ペーハーが6に上がったとき、5に戻るまでエッチ液を足すという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -114,7 +114,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ペーハーだけを目標にエッチ液を継ぎ足すと、濃度を過剰にするおそれがあります。",
+      "say": "ロの「ペーハーだけを見てエッチ液を足す」は不適切です。エッチ液は、版を適した状態に保つために湿し水へ加える液です。数字だけを合わせると、加える量が多くなり過ぎるおそれがあります。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "い。湿し水が不足すると非画線部を保護できず、インキが付く地汚れにつながります。水量不足の影響として適切です。",
+      "say": "イの「湿し水が不足すると地汚れ」は、インキを付けない場所を十分に湿らせられないためです。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -132,7 +132,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "は。エッチ液を加えすぎると、インキの過剰乳化などの原因になります。少なすぎる場合だけでなく過多にも注意します。",
+      "say": "ハの「エッチ液が多いと過剰乳化」は、インキと水が混じり過ぎることです。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -140,7 +140,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "に。紙やインキから電解物質が入ると湿し水の導電率が上がります。汚れや混入を把握する管理項目になります。",
+      "say": "ニの「紙やインキから入る物質で導電率が上がる」は、電気を通しやすい成分が増えるためです。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -148,7 +148,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "ペーハーを5へ戻すだけの管理は適切ではありません。",
+      "say": "湿し水の管理では、ペーハーとともに、添加した量や汚れの状態を確認します。",
       "transform_codes": [
         "label"
       ],
@@ -161,14 +161,14 @@
       "verdict": "incorrect",
       "judgement_span": "湿し水量が少なすぎると、地汚れを起こす。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "ロ",
       "verdict": "correct",
-      "judgement_span": "pHが5から6へ上昇した場合、5になるまでエッチ液を補充する。",
-      "error_span": "pHが5から6へ上昇した場合、5になるまでエッチ液を補充する。",
+      "judgement_span": "5になるまでエッチ液を補充する",
+      "error_span": "5になるまでエッチ液を補充する",
       "reason_mode": "detailed",
       "covered_by": "reason-correct"
     },
@@ -177,7 +177,7 @@
       "verdict": "incorrect",
       "judgement_span": "エッチ液の添加量が多すぎると、過剰乳化などを起こす。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "導電率が上昇する原因は、主に、紙やインキからの電解物質の流入による、湿し水の汚れである。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     }
   ],
@@ -200,6 +200,27 @@
     {
       "claim": "pHだけを目標にエッチ液を継ぎ足すと、濃度を過剰にするおそれがあります。pHを5へ戻すだけの管理は適切ではありません。",
       "source": "https://www.jfpi.or.jp/JBFA/seminar/Print_unit_20170829.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "table",
+      "title": "湿し水に起こること",
+      "rows": [
+        [
+          "水量の不足",
+          "地汚れ"
+        ],
+        [
+          "エッチ液の過多",
+          "インキと水が混じり過ぎる"
+        ],
+        [
+          "成分の流入",
+          "導電率が上がる"
+        ]
+      ]
     }
   ]
 }

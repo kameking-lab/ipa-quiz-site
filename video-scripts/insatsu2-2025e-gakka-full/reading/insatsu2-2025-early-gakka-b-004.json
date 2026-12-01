@@ -108,7 +108,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はは。ラウンド、円形、ドットは、網点の並びに周期性がない、という記述です。",
+      "say": "正解はハ。円形ドットの並びに周期性がない、という記述です。",
       "transform_codes": [
         "format",
         "label"
@@ -119,7 +119,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "円形のラウンドドットもエーエムスクリーンでは周期的に並びます。",
+      "say": "ハの「ラウンドドットには周期性がない」は、点の形と配置を混同しています。ラウンドは点が丸いという意味です。一定間隔に並べる方式では、丸い点も同じ間隔で繰り返します。",
       "transform_codes": [
         "label"
       ],
@@ -129,7 +129,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "い。スクエアドットは網点が接する50パーセント付近で調子が急変しやすくなります。この変化をトーンジャンプと呼びます。",
+      "say": "イの「スクエアドットは50パーセント付近でトーンジャンプ」は、点同士が接して濃さが急に変わりやすいという意味です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ろ。チェーンドットは菱形の形状により接触の段階を分けます。トーンジャンプを2段階に分ける説明は適切です。",
+      "say": "ロの「チェーンドットは菱形で2段階にする」は適切です。異なる向きで隣の点と接する時期をずらします。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -147,7 +147,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "に。エフエムスクリーンは微小なドットの密度を変えて濃淡を表します。網点の面積を変えるエーエム方式との違いです。",
+      "say": "ニの「エフエムスクリーンは点の密度で濃淡を表す」は、一定の広さに入る点の数を変える方式です。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "円形という網点の形と、並びの周期性を混同しています。",
+      "say": "点の形と、点をどんな間隔や密度で置くかを別々に考えます。",
       "transform_codes": [],
       "choice_label": "ハ"
     }
@@ -168,7 +168,7 @@
       "verdict": "incorrect",
       "judgement_span": "スクエアドットは、50%付近でトーンジャンプが発生しやすい。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -182,8 +182,8 @@
     {
       "choice_label": "ハ",
       "verdict": "correct",
-      "judgement_span": "ラウンド（円形）ドットは、網点の並びに周期性がない。",
-      "error_span": "ラウンド（円形）ドットは、網点の並びに周期性がない。",
+      "judgement_span": "網点の並びに周期性がない",
+      "error_span": "網点の並びに周期性がない",
       "reason_mode": "detailed",
       "covered_by": "reason-correct"
     },
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "FMスクリーン方式は、絵柄の濃淡をドットの密度によって表現する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     }
   ],
@@ -221,6 +221,23 @@
       "literal": "AM",
       "meaning": "英字または略記",
       "reading": "エーエム"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "compare",
+      "title": "印刷で濃淡を作る方法",
+      "rows": [
+        [
+          "AM",
+          "規則的に並べた点の面積を変える"
+        ],
+        [
+          "FM",
+          "細かな点の密度を変える"
+        ]
+      ]
     }
   ]
 }

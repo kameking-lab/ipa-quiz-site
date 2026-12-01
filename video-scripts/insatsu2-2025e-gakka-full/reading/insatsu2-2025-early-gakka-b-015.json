@@ -105,7 +105,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はろ。規定寸法に仕上げた板紙1000枚を、一連とする、という記述です。",
+      "say": "正解はロ。板紙の1連を1,000枚とした記述です。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "板紙は100枚を一連とする扱いです。",
+      "say": "ロの「板紙1,000枚で1連」は誤りです。連は、同じ寸法の紙を何枚かまとめて数える単位です。設問の板紙は100枚で1連とします。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -123,7 +123,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "い。坪量は紙の単位面積当たりの質量で、グラム毎平方メートルを使います。1平方メートル分の紙の重さという説明は適切です。",
+      "say": "イの「紙1平方メートルの重さが坪量」は適切です。グラム毎平方メートルで表します。",
       "transform_codes": [
         "number_unit"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "は。紙は水分を吸うと寸法が変わります。吸湿による伸縮は、印刷時の見当管理にも関わります。",
+      "say": "ハの「吸湿で紙の寸法が変わる」は適切です。繊維が水分を吸うと寸法が変わります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "に。針葉樹パルプの繊維は、一般に広葉樹パルプより長いものです。繊維長の比較として適切です。",
+      "say": "ニの「針葉樹の繊維が広葉樹より一般に長い」も適切です。原料となる木の種類で繊維の長さが違います。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -149,7 +149,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "洋紙の1000枚を一連とする単位と混同しています。",
+      "say": "坪量は面積当たりの重さで、連は紙の枚数をまとめる単位です。",
       "transform_codes": [],
       "choice_label": "ロ"
     }
@@ -204,6 +204,23 @@
     {
       "claim": "板紙は100枚を一連とする扱いです。洋紙の1000枚を一連とする単位と混同しています。",
       "source": "https://asset-fb.fujifilm.com/master/fb/files/2025-10/b61142951b78a131c2ca9f00b009c2fe/nid9811_paper.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "compare",
+      "title": "紙を測る単位",
+      "rows": [
+        [
+          "坪量",
+          "1 m²当たりの重さ"
+        ],
+        [
+          "板紙1連",
+          "100枚"
+        ]
+      ]
     }
   ]
 }

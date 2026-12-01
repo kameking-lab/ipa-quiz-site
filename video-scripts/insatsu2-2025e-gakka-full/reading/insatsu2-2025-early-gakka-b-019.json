@@ -104,7 +104,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はい。つぼキーは、電気的に制御されるので、メンテナンスを必要としない、という記述です。",
+      "say": "正解はイ。電気制御のつぼキーには手入れが要らない、という記述です。",
       "transform_codes": [
         "label"
       ],
@@ -114,7 +114,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "電気制御されていても、つぼキーの機構には点検、清掃などが必要です。",
+      "say": "イの「電気制御なので手入れは不要」は誤りです。つぼキーは、インキをどの位置にどれだけ送るかを調整する部品です。電気で動かしても、部品にインキが残れば、清掃や点検が必要です。",
       "transform_codes": [
         "format"
       ],
@@ -124,7 +124,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ろ。インキローラの温度が変わるとインキの粘度や流れやすさが変化します。温度は印刷状態に関わる管理項目です。",
+      "say": "ロの「ローラ温度でインキの流れが変わる」は適切です。温度によって粘りが変わるからです。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -132,7 +132,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "は。ブランケットの材質や特性は、網点の転移、再現に関わります。種類によって再現性が変わるという説明は適切です。",
+      "say": "ハの「ブランケットの種類で網点の再現が変わる」は適切です。紙へインキを渡すゴム面の違いで、小さな点の形が変わります。",
       "transform_codes": [
         "format"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "に。湿し水着けローラは、一般にインキ着けローラより硬度が低いものを使います。二つのローラの硬度の比較は適切です。",
+      "say": "ニの「湿し水着けローラは一般にインキ着けローラより軟らかい」は、設問の硬さの比較として適切です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -150,7 +150,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "制御方式を理由に保守不要とする点が誤りです。",
+      "say": "自動制御で動く部品も、インキが触れる機械として点検します。",
       "transform_codes": [],
       "choice_label": "イ"
     }
@@ -159,8 +159,8 @@
     {
       "choice_label": "イ",
       "verdict": "correct",
-      "judgement_span": "つぼキーは、電気的に制御されるので、メンテナンスを必要としない。",
-      "error_span": "つぼキーは、電気的に制御されるので、メンテナンスを必要としない。",
+      "judgement_span": "メンテナンスを必要としない",
+      "error_span": "メンテナンスを必要としない",
       "reason_mode": "detailed",
       "covered_by": "reason-correct"
     },
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "湿し水着けローラ硬度は、一般に、インキ着けローラ硬度よりも低い。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     }
   ],

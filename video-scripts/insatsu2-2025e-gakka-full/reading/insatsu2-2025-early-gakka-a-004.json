@@ -78,7 +78,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。印刷の色校正は、一般にディー50の観察光で行います。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "印刷物の色校正では、一般にディー50の観察条件を用います。",
+      "say": "「色校正の指示はディー65の光の下で行う」とありました。色校正は、本番の前に刷った見本の色を確かめる作業です。同じ紙でも照明の色で見え方が変わるため、一般にディー50の観察条件にそろえます。",
       "transform_codes": [
         "label"
       ],
@@ -98,7 +98,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ディー65は別の昼光条件なので、色を判断する光源を取り違えないことが要点です。",
+      "say": "色の違いを紙やインキの違いとして判断するために、光の条件を統一します。",
       "transform_codes": [
         "label"
       ],
@@ -109,15 +109,15 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "色校正刷りに対する指示は、一般に、D65の光源の下で行われる。",
-      "error_span": "色校正刷りに対する指示は、一般に、D65の光源の下で行われる。",
+      "judgement_span": "D65の光源",
+      "error_span": "D65の光源",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-correct"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "色校正刷りに対する指示は、一般に、D65の光源の下で行われる。",
+      "judgement_span": "D65の光源",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-correct"
@@ -144,6 +144,23 @@
     {
       "claim": "印刷物の色校正では、一般にD50の観察条件を用います。D65は別の昼光条件なので、色を判断する光源を取り違えないことが要点です。",
       "source": "https://www.jstage.jst.go.jp/article/shikizai/93/6/93_175/_article/-char/ja"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "table",
+      "title": "色校正刷りを見る光",
+      "rows": [
+        [
+          "一般的な条件",
+          "D50"
+        ],
+        [
+          "設問の光源",
+          "D65"
+        ]
+      ]
     }
   ]
 }

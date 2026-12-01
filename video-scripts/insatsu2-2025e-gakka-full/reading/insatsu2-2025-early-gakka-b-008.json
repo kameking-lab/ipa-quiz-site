@@ -106,7 +106,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はろ。アルカリの最高値は、10である、という記述です。",
+      "say": "正解はロ。アルカリ性の値が10で頭打ちになるという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ペーハーは10が上限ではなく、10を超えるアルカリ性もあります。",
+      "say": "ロの「アルカリの最高値は10」は誤りです。ペーハーは、水溶液の酸性やアルカリ性の強さを表す値です。10を超えるアルカリ性の水溶液もあります。",
       "transform_codes": [
         "label"
       ],
@@ -126,7 +126,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "い。本問のピーエイチの読み方では7が中性を表します。酸性側、アルカリ性側を判断する基準となる値です。",
+      "say": "イの「7が中性」は、この設問で酸性側とアルカリ性側を分ける基準です。",
       "transform_codes": [
         "format",
         "label"
@@ -137,7 +137,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "は。本問では0を強い酸性側の値として示しています。誤りとして選ぶのは、アルカリ性の上限を10とする記述です。",
+      "say": "ハの「0」は、設問の一般的な目盛りで強い酸性側の値です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -145,7 +145,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "に。ペーハーは水素イオン濃度を対数で扱う尺度です。数値の差をそのまま濃度の差として読むものではありません。",
+      "say": "ニの「水素イオン濃度に対して対数で変化する」は、濃度そのものを直接示す目盛りではないという意味です。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "アルカリの最高値、を10に限定する点が誤りです。",
+      "say": "7を中性の基準として読み、10をアルカリ性の上限と考えないようにします。",
       "transform_codes": [
         "format"
       ],
@@ -168,7 +168,7 @@
       "verdict": "incorrect",
       "judgement_span": "7は、中性であることを示している。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -184,7 +184,7 @@
       "verdict": "incorrect",
       "judgement_span": "酸の最高値は、0である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "水素イオン濃度に対して、対数的に変化する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     }
   ],
@@ -216,6 +216,27 @@
       "literal": "」",
       "meaning": "区切りの表記",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "table",
+      "title": "この設問でのpHの読み方",
+      "rows": [
+        [
+          "中性の基準",
+          "7"
+        ],
+        [
+          "酸性側",
+          "値が小さい方向"
+        ],
+        [
+          "アルカリ性側",
+          "値が大きい方向"
+        ]
+      ]
     }
   ]
 }

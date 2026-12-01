@@ -105,7 +105,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はに。エフエスシー認証は、非木材原料が10パーセント以上である紙製品に与えられるものである、という記述です。",
+      "say": "正解はニ。非木材原料が10パーセント以上という条件をエフエスシー認証とした記述です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -116,7 +116,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "エフエスシー認証は、森林管理や林産物の調達、流通の管理に関わる制度です。",
+      "say": "ニは「非木材原料が10パーセント以上なら認証」としています。エフエスシー認証は、森林の管理や、その森林に由来する材料を製品まで管理する制度です。非木材原料を一定量入れる認証とは違います。",
       "transform_codes": [
         "format",
         "label"
@@ -127,7 +127,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "い。グリーン購入法は、環境物品等の調達を促進するための法律です。環境への負荷の少ない物品を選ぶ取組に関わります。",
+      "say": "イの「環境物品などの調達を進めるグリーン購入法」は適切です。買うときに環境に配慮した物を選ぶ取組を進めます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -135,7 +135,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ろ。グリーンマークは、古紙の利用を示すマークです。森林管理を対象とするエフエスシー認証との違いを押さえます。",
+      "say": "ロの「古紙を規定の割合以上使うグリーンマーク」は、再生資源を使ったことを表します。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "は。エコマークは製品のライフサイクルを通じた環境負荷を考える環境ラベルです。特定の原料の配合率だけを示すものではありません。",
+      "say": "ハの「製品の一生を通じた環境負荷を考えるエコマーク」は適切です。製造から使用、廃棄までを見ます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -153,7 +153,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "非木材原料が10パーセント以上という定義ではありません。",
+      "say": "マークや制度ごとに、古紙、環境負荷、森林管理など確認する対象が違います。",
       "transform_codes": [
         "number_unit"
       ],
@@ -174,7 +174,7 @@
       "verdict": "incorrect",
       "judgement_span": "グリーンマークは、古紙を規定の割合以上に使用した製品であることを示すマークである。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -188,8 +188,8 @@
     {
       "choice_label": "ニ",
       "verdict": "correct",
-      "judgement_span": "FSC認証は、非木材原料が10%以上である紙製品に与えられるものである。",
-      "error_span": "FSC認証は、非木材原料が10%以上である紙製品に与えられるものである。",
+      "judgement_span": "非木材原料が10%以上",
+      "error_span": "非木材原料が10%以上",
       "reason_mode": "detailed",
       "covered_by": "reason-correct"
     }
@@ -215,6 +215,31 @@
     {
       "claim": "FSC認証は、森林管理や林産物の調達・流通の管理に関わる制度です。非木材原料が10%以上という定義ではありません。",
       "source": "https://www.jp.fsc.org/jp-ja/about_FSC_certificate"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "table",
+      "title": "制度や表示の対象",
+      "rows": [
+        [
+          "グリーン購入法",
+          "環境に配慮した調達"
+        ],
+        [
+          "グリーンマーク",
+          "古紙の利用"
+        ],
+        [
+          "エコマーク",
+          "製品の一生での環境負荷"
+        ],
+        [
+          "FSC認証",
+          "森林管理と材料の流通"
+        ]
+      ]
     }
   ]
 }

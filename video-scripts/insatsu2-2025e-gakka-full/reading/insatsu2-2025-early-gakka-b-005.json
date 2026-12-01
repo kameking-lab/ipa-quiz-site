@@ -110,7 +110,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はろ。キャプションです。",
+      "say": "正解はロ。図や写真に添える説明文は、キャプションです。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "キャプションは、図や写真などの内容を説明する文です。",
+      "say": "ロの「キャプション」は、図や写真が何を表すかを補足する短い文です。ページの中では役割によって文章や記号の名前が変わります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -128,7 +128,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "い。ノンブルはページ番号を指します。図版に付ける説明文の名称ではありません。",
+      "say": "イの「ノンブル」はページの番号です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -136,7 +136,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "は。リードは本文へ導くための導入文です。図版の説明書きとは用途が異なります。",
+      "say": "ハの「リード」は本文へ読者を導く冒頭の文です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -144,7 +144,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "に。タイトルは題名や見出しです。図や写真の内容を補足するキャプションと区別します。",
+      "say": "ニの「タイトル」は本や記事などの題名です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -152,7 +152,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "設問の、図版の説明書き、に当たります。",
+      "say": "図版の近くで図や写真の内容を説明する文は、キャプションと呼びます。",
       "transform_codes": [
         "format"
       ],
@@ -165,7 +165,7 @@
       "verdict": "incorrect",
       "judgement_span": "ノンブル",
       "error_span": "ノンブル",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -181,7 +181,7 @@
       "verdict": "incorrect",
       "judgement_span": "リード",
       "error_span": "リード",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -189,7 +189,7 @@
       "verdict": "incorrect",
       "judgement_span": "タイトル",
       "error_span": "タイトル",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     }
   ],
@@ -203,6 +203,31 @@
       "literal": "」",
       "meaning": "区切りの表記",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "term_list",
+      "title": "ページ内の要素",
+      "rows": [
+        [
+          "キャプション",
+          "図や写真の説明"
+        ],
+        [
+          "ノンブル",
+          "ページ番号"
+        ],
+        [
+          "リード",
+          "本文への導入"
+        ],
+        [
+          "タイトル",
+          "題名"
+        ]
+      ]
     }
   ]
 }

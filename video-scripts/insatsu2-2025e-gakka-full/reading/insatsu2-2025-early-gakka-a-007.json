@@ -76,7 +76,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しいです。",
+      "say": "正解はまる。アニロックスローラは、インキを一定量ずつ送ります。",
       "transform_codes": [
         "label"
       ],
@@ -86,7 +86,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "アニロックスローラは、表面のセルでインキを計量し、一定量を供給するためのローラです。",
+      "say": "「ローラが一定の量のインキを供給する」とありました。アニロックスローラの表面には、小さなくぼみが並びます。このくぼみをセルといいます。インキが入る量が決まっているので、回転してもそろった量を渡せます。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -94,7 +94,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "単にインキを混ぜる働きと、供給量をそろえる働きを区別します。",
+      "say": "ローラの表面の小さなくぼみが、インキを量る役目を持ちます。",
       "transform_codes": [],
       "choice_label": "○"
     }
@@ -103,7 +103,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "アニロックスローラには、一定の量のインキを供給する役割がある。",
+      "judgement_span": "一定の量のインキを供給する",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-correct"
@@ -111,7 +111,7 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "アニロックスローラには、一定の量のインキを供給する役割がある。",
+      "judgement_span": "一定の量のインキを供給する",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-correct"
@@ -127,6 +127,23 @@
       "literal": "×",
       "meaning": "正誤法の公式ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "steps",
+      "title": "インキを一定量送る仕組み",
+      "rows": [
+        [
+          "セル",
+          "細かなくぼみにインキが入る"
+        ],
+        [
+          "回転",
+          "くぼみに入った量を次へ渡す"
+        ]
+      ]
     }
   ]
 }

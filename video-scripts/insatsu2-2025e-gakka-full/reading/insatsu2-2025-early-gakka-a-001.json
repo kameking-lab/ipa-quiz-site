@@ -76,7 +76,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しいです。",
+      "say": "正解はまる。オフセットは、版から別の面へ移してから刷る間接印刷です。",
       "transform_codes": [
         "label"
       ],
@@ -86,7 +86,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "オフセットは、版の画像をいったん別の面に移してから被印刷物に転写する間接印刷を指します。",
+      "say": "「平版印刷に限らず、間接印刷を指す」とありました。版は、刷りたい文字や絵の形を持つ部分です。版から紙へ直接移す代わりに、いったん別の面に移し、その面から紙などに移す方法をオフセットと呼びます。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -94,7 +94,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "平版かどうかという版式の分類とは区別します。",
+      "say": "版の種類ではなく、インキが紙などへ届くまでの経路を見ます。",
       "transform_codes": [],
       "choice_label": "○"
     }
@@ -103,7 +103,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "オフセット印刷方式とは、平版印刷方式に限定したものではなく、間接印刷方式のことをいう。",
+      "judgement_span": "間接印刷方式のこと",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-correct"
@@ -111,7 +111,7 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "オフセット印刷方式とは、平版印刷方式に限定したものではなく、間接印刷方式のことをいう。",
+      "judgement_span": "間接印刷方式のこと",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-correct"
@@ -127,6 +127,27 @@
       "literal": "×",
       "meaning": "正誤法の公式ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "steps",
+      "title": "オフセットのインキの移動",
+      "rows": [
+        [
+          "版",
+          "文字や絵を持つ"
+        ],
+        [
+          "中間の面",
+          "版からインキを受け取る"
+        ],
+        [
+          "用紙など",
+          "中間の面から転写"
+        ]
+      ]
     }
   ]
 }

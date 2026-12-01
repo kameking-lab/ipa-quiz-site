@@ -106,7 +106,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はろ。有機イーエルディスプレイです。",
+      "say": "正解はロ。発光ダイオードの一種を使う有機イーエルです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "有機イーエルはオーエルイーディーとも呼ばれ、有機発光ダイオードを用います。",
+      "say": "ロの「有機イーエル」は、有機物で作った発光ダイオードを使います。それぞれの画素が自分で光ります。画素とは、画像を作る小さな点です。",
       "transform_codes": [
         "label"
       ],
@@ -126,7 +126,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "い。シーアールティーは電子線で蛍光面を発光させる方式です。発光ダイオードの一種を用いる方式ではありません。",
+      "say": "イの「シーアールティー」は、電子線を蛍光面に当てて光らせます。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "は。プラズマディスプレイは放電を利用します。設問の発光ダイオードを使う方式とは異なります。",
+      "say": "ハの「プラズマ」は、気体の中で放電を起こす仕組みを使います。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -144,7 +144,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "に。液晶は光の通過を制御する方式です。有機イーエルのように画素自体が発光する方式とは異なります。",
+      "say": "ニの「液晶」は、背後などから来る光を通す量を調節します。画素自身が光る方式ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "画素が自ら発光する方式です。",
+      "say": "自分で光る方式の中から、光を出す部品がダイオードのものを選びます。",
       "transform_codes": [],
       "choice_label": "ロ"
     }
@@ -165,7 +165,7 @@
       "verdict": "incorrect",
       "judgement_span": "CRTディスプレイ",
       "error_span": "CRTディスプレイ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -181,7 +181,7 @@
       "verdict": "incorrect",
       "judgement_span": "プラズマディスプレイ",
       "error_span": "プラズマディスプレイ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -208,6 +208,31 @@
       "literal": "OLED",
       "meaning": "英字または略記",
       "reading": "オーエルイーディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "table",
+      "title": "ディスプレイの仕組み",
+      "rows": [
+        [
+          "有機EL",
+          "画素のダイオードが発光"
+        ],
+        [
+          "CRT",
+          "電子線で蛍光面を発光"
+        ],
+        [
+          "プラズマ",
+          "放電を利用"
+        ],
+        [
+          "液晶",
+          "光の透過を調整"
+        ]
+      ]
     }
   ]
 }

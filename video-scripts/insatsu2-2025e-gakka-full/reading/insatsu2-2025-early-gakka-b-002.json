@@ -104,7 +104,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はい。凸版方式は、画線部である凸部が低いほど、印刷されるインキ量が多くなる、という記述です。",
+      "say": "正解はイ。凸版の出っ張りが低いほどインキ量が増える、という記述です。",
       "transform_codes": [
         "label"
       ],
@@ -114,7 +114,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "凸版の凸部を低くするほどインキ量が多くなる、という関係にはなりません。",
+      "say": "イの「凸部が低いほどインキが多い」は適切ではありません。凸版は、はんこのように出っ張った部分へインキを付けます。高さを下げればインキが増えるという仕組みではありません。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -122,7 +122,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ろ。凹版のくぼみはインキを保持する部分です。深い凹部ほど多くのインキを保持して転移させる関係になります。",
+      "say": "ロの「凹版はくぼみが深いほどインキが多い」は適切です。深いくぼみほど多くの液を入れられます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -130,7 +130,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "は。平版では網点の面積が広がると、インキを受ける画線部が増えます。網点面積とインキ量の関係として適切です。",
+      "say": "ハの「平版は網点の面積が大きいほどインキが多い」は、インキが付く点の面積が増えるためです。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -138,7 +138,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "に。孔版では開口部をインキが通過します。開口部が大きいほどインキの通る部分も大きくなります。",
+      "say": "ニの「孔版は開口部が大きいとインキが多い」は、インキが通る穴の範囲が広がるためです。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -146,7 +146,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "凸部はインキを受けて被印刷物に接触する部分です。",
+      "say": "どこにインキを付けるかは、出っ張り、くぼみ、点、穴で方式が違います。",
       "transform_codes": [],
       "choice_label": "イ"
     }
@@ -173,7 +173,7 @@
       "verdict": "incorrect",
       "judgement_span": "平版方式は、画線部である網点の面積が大きいほど、印刷されるインキ量が多くなる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -181,8 +181,33 @@
       "verdict": "incorrect",
       "judgement_span": "孔版方式は、画線部である開口部が大きいほど、印刷されるインキ量が多くなる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "table",
+      "title": "版でインキが付く場所",
+      "rows": [
+        [
+          "凸版",
+          "出っ張り"
+        ],
+        [
+          "凹版",
+          "くぼみ"
+        ],
+        [
+          "平版",
+          "インキを受ける網点"
+        ],
+        [
+          "孔版",
+          "インキが通る穴"
+        ]
+      ]
     }
   ]
 }
