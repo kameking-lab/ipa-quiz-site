@@ -1,0 +1,246 @@
+{
+  "question_id": "chusho-kigyo-shindanshi-2025-annual-keiei-joho-q23",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jf-cmca.jp/attach/test/shikenmondai/1ji2025/F1JI2025.pdf",
+    "answer_url": "https://www.jf-cmca.jp/attach/test/r07/1ji_seikai/f_v2_20250902.pdf"
+  },
+  "original": {
+    "prompt": "ある中小企業では、完成時総予算が1,080 万円で、期間が半年の4 つのプロジェ\nクトＡ、Ｂ、Ｃ、Ｄが実施されている。プロジェクト期間がちょうど半分を経過し\nた時点で、各プロジェクトの進捗をまとめたところ、次の表が得られた。\n（単位：万円）\nプロジェクト\nＡ\nＢ\nＣ\nＤ\n完成時総予算（BAC）\n1,080\n1,080\n1,080\n1,080\n出来高計画値（PV）\n432\n450\n480\n500\nコスト実績値（AC）\n600\n400\n512\n512\n出来高実績値（EV）\n540\n432\n540\n480\n　このままのコスト効率でプロジェクトが進んでいくとすると、プロジェクト完了\n時の総コストは、いくらになると予測されるか。予測される総コストを小さい順に\n並べたものとして、最も適切なものを選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "Ａ、Ｂ、Ｃ、Ｄ"
+      },
+      {
+        "label_official": "イ",
+        "text": "Ａ、Ｂ、Ｄ、Ｃ"
+      },
+      {
+        "label_official": "ウ",
+        "text": "Ｂ、Ａ、Ｃ、Ｄ"
+      },
+      {
+        "label_official": "エ",
+        "text": "Ｂ、Ｃ、Ａ、Ｄ"
+      },
+      {
+        "label_official": "オ",
+        "text": "Ｂ、Ｃ、Ｄ、Ａ"
+      }
+    ],
+    "answer_official_label": "オ"
+  },
+  "ask": {
+    "text": "予測される完了時総コストが小さい順として、最も適切なものを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": null,
+      "say": "問23。プロジェクトの総コスト。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある中小企業では、完成時総予算が1080 万円で、期間が半年の4 つのプロジェクトエー、ビー、シー、ディーが実施されている。プロジェクト期間がちょうど半分を経過した時点で、各プロジェクトの進捗をまとめたところ、問題の表が得られた。このままのコスト効率でプロジェクトが進んでいくとすると、プロジェクト完了時の総コストは、いくらになると予測されるか。予測される総コストを小さい順に並べたものとして、最も適切なものを選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "表の数値の単位は万円です。順に、完成時総予算、ビーエーシー。出来高計画値、ピーブイ。コスト実績値、エーシー。出来高実績値、イーブイを読みます。エーは1080、432、600、540。ビーは1080、450、400、432。シーは1080、480、512、540。ディーは1080、500、512、480です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。プロジェクトエー、次いでプロジェクトビー、次いでプロジェクトシー、次いでプロジェクトディー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。プロジェクトエー、次いでプロジェクトビー、次いでプロジェクトディー、次いでプロジェクトシー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。プロジェクトビー、次いでプロジェクトエー、次いでプロジェクトシー、次いでプロジェクトディー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。プロジェクトビー、次いでプロジェクトシー、次いでプロジェクトエー、次いでプロジェクトディー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[オ]",
+      "say": "オ。プロジェクトビー、次いでプロジェクトシー、次いでプロジェクトディー、次いでプロジェクトエー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "ask-9",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "予測される完了時総コストが小さい順として、最も適切なものを一つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-10",
+      "role": "reveal",
+      "source_ref": "choices[オ]",
+      "say": "正解はオの選択肢。プロジェクトビー、次いでプロジェクトシー、次いでプロジェクトディー、次いでプロジェクトエーです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[オ]",
+      "say": "現在の効率が続くので、完成時総予算に、コスト実績値を出来高実績値で割った割合を掛けます。エーは1080かける600割る540で1200万円。ビーは1080かける400割る432で1000万円。シーは1080かける512割る540で1024万円。ディーは1080かける512割る480で1152万円です。小さい順にビー、シー、ディー、エーです。",
+      "transform_codes": [],
+      "choice_label": "オ"
+    },
+    {
+      "id": "summary-12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "完了時の総コストは、予算を実績に基づくコスト効率で補正して予測します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "Ａ、Ｂ、Ｃ、Ｄ",
+      "error_span": "Ａ、Ｂ、Ｃ、Ｄ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "Ａ、Ｂ、Ｄ、Ｃ",
+      "error_span": "Ａ、Ｂ、Ｄ、Ｃ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "Ｂ、Ａ、Ｃ、Ｄ",
+      "error_span": "Ｂ、Ａ、Ｃ、Ｄ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "Ｂ、Ｃ、Ａ、Ｄ",
+      "error_span": "Ｂ、Ｃ、Ａ、Ｄ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "オ",
+      "verdict": "correct",
+      "judgement_span": "Ｂ、Ｃ、Ｄ、Ａ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "文字または識別子",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "文字または識別子",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "文字または識別子",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "文字または識別子",
+      "reading": "ディー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ]
+}

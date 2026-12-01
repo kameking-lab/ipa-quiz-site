@@ -1,0 +1,242 @@
+{
+  "question_id": "chusho-kigyo-shindanshi-2025-annual-keiei-joho-q11",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jf-cmca.jp/attach/test/shikenmondai/1ji2025/F1JI2025.pdf",
+    "answer_url": "https://www.jf-cmca.jp/attach/test/r07/1ji_seikai/f_v2_20250902.pdf"
+  },
+  "original": {
+    "prompt": "以下に示す表は、ある学校における特定の期間中の開講講座の一覧である。この\n表に関する正規化の観点からの記述の正誤の組み合わせとして、最も適切なものを\n下記の解答群から選べ。なお、この表の主キーは「開講コード」であり、また、それ\nぞれの講師は開講コードの異なる同一名の講座を担当することがある。\n開講コード\n講座コード\n講座名\n講師コード\n講師\nMIS01\nC01\n経営情報システム入門\nT01\n中小　太郎\nMIS02\nC01\n経営情報システム入門\nT01\n中小　太郎\nMIS03\nC01\n経営情報システム入門\nT02\n診断　次郎\nMIS04\nC01\n経営情報システム入門\nT02\n診断　次郎\nMIS05\nC01\n経営情報システム入門\nT03\n連合　三郎\nMIS06\nC01\n経営情報システム入門\nT03\n連合　三郎\nMIS07\nC02\n経営情報システム実践\nT01\n中小　太郎\nMIS08\nC02\n経営情報システム実践\nT02\n診断　次郎\nMIS09\nC02\n経営情報システム実践\nT03\n連合　三郎\nａ　第1 正規形である。\nｂ　第2 正規形である。\nｃ　第3 正規形である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "ａ：正　　ｂ：正　　ｃ：正"
+      },
+      {
+        "label_official": "イ",
+        "text": "ａ：正　　ｂ：正　　ｃ：誤"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ａ：正　　ｂ：誤　　ｃ：正"
+      },
+      {
+        "label_official": "エ",
+        "text": "ａ：正　　ｂ：誤　　ｃ：誤"
+      },
+      {
+        "label_official": "オ",
+        "text": "ａ：誤　　ｂ：誤　　ｃ：誤"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "開講講座の表の正規化に関する記述の正誤で、最も適切な組合せを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": null,
+      "say": "問11。正規化。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "以下に示す表は、ある学校における特定の期間中の開講講座の一覧である。この表に関する正規化の観点からの記述の正誤の組み合わせとして、最も適切なものを選択肢から選べ。なお、この表の主キーは開講コードであり、また、それぞれの講師は開講コードの異なる同一名の講座を担当することがある。記述エー。第1正規形である。記述ビー。第2正規形である。記述シー。第3正規形である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "開講講座の表。順に開講コード、講座コード、講座名、講師コード、講師を読みます。エムアイエス01、シー01、経営情報システム入門、ティー01、中小太郎。エムアイエス02、シー01、経営情報システム入門、ティー01、中小太郎。エムアイエス03、シー01、経営情報システム入門、ティー02、診断次郎。エムアイエス04、シー01、経営情報システム入門、ティー02、診断次郎。エムアイエス05、シー01、経営情報システム入門、ティー03、連合三郎。エムアイエス06、シー01、経営情報システム入門、ティー03、連合三郎。エムアイエス07、シー02、経営情報システム実践、ティー01、中小太郎。エムアイエス08、シー02、経営情報システム実践、ティー02、診断次郎。エムアイエス09、シー02、経営情報システム実践、ティー03、連合三郎。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。記述エーは正しい。記述ビーは正しい。記述シーは正しい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。記述エーは正しい。記述ビーは正しい。記述シーは誤り。",
+      "transform_codes": [
+        "format",
+        "label",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。記述エーは正しい。記述ビーは誤り。記述シーは正しい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。記述エーは正しい。記述ビーは誤り。記述シーは誤り。",
+      "transform_codes": [
+        "format",
+        "label",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[オ]",
+      "say": "オ。記述エーは誤り。記述ビーは誤り。記述シーは誤り。",
+      "transform_codes": [
+        "format",
+        "label",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "ask-9",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "開講講座の表の正規化に関する記述の正誤で、最も適切な組合せを一つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-10",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイの選択肢。記述エーは正しい、記述ビーは正しい、記述シーは誤りの組合せです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "各セルには分割する必要のない一つの値が入るので、第1正規形です。主キーは開講コード一つで、主キーの一部分にだけ依存する列はないので、第2正規形でもあります。一方、講座名は講座コードに、講師名は講師コードに依存するので、主キーからの推移的な従属があり、第3正規形ではありません。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "summary-12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "単一の主キーでも、主キー以外の列を経由する従属関係があれば第3正規形になりません。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "ａ：正　　ｂ：正　　ｃ：正",
+      "error_span": "ａ：正　　ｂ：正　　ｃ：正",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "ａ：正　　ｂ：正　　ｃ：誤",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "ａ：正　　ｂ：誤　　ｃ：正",
+      "error_span": "ａ：正　　ｂ：誤　　ｃ：正",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "ａ：正　　ｂ：誤　　ｃ：誤",
+      "error_span": "ａ：正　　ｂ：誤　　ｃ：誤",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "オ",
+      "verdict": "incorrect",
+      "judgement_span": "ａ：誤　　ｂ：誤　　ｃ：誤",
+      "error_span": "ａ：誤　　ｂ：誤　　ｃ：誤",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a",
+      "meaning": "文字または識別子",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "文字または識別子",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "文字または識別子",
+      "reading": "シー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ]
+}
