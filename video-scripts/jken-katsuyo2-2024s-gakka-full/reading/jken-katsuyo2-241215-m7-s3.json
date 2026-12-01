@@ -1,0 +1,542 @@
+{
+  "question_id": "jken-katsuyo2-241215-m7-s3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jken.sgec.or.jp/common/pdf/past_test/241215_mondaijk02.pdf",
+    "answer_url": "https://www.jken.sgec.or.jp/common/pdf/past_test/241215_kaitojk02.pdf"
+  },
+  "original": {
+    "prompt": "問題7の解答欄(3)に答えてください。",
+    "conditions": [
+      "問題７ この問題で使用する表計算ソフトの仕様を読み，各設問に答えよ。\n\n               この問題で使用する表計算ソフトの仕様は下記のとおりである。\n           IF 関数\n               条件が真のときに真の場合，偽のときに偽の場合の計算結果や値を返す。\n               書式：IF(条件，真の場合，偽の場合)\n\n           ROUNDUP 関数\n               指定した桁で値を切り上げる。桁数が正の数であれば小数点以下，負の数であれば\n               小数点以上の桁になる。例えば，1にすると小数点第2位以下の桁を切り上げて小数\n               点第1位までを表示し，-1にすると1の位以下の桁を切り上げる。\n               書式：ROUNDUP(値，桁数)\n\n           SUMIF 関数\n               指定した検索範囲の中で，条件に一致するセルの合計範囲に対応するセルの値の合\n               計値を返す。\n               書式：SUMIF(検索範囲, 条件, 合計範囲)\n\n           式\n               ＝に続いて計算式や関数などを入力する。\n\n           セル番地の絶対参照\n               セル番地に＄を付けることで，絶対番地（絶対参照）を表す。\n\n           別シートの参照\n               ワークシート名に「！」を付けてセル位置を指定することにより，別のワークシー\n               トを参照できる。 例：ワークシート名「集計」のセルA1を参照する場合は，\n                                                  「集計!A1」\n               と記述する。\n\n               Ｊ社は 3 種類の商品（PA，PB，PC）を製造し，3 つの直営店（S1，S2，S3）で販売\n           している。販売している商品は，前月までに製造したものである。\n\n          ［販売計画ワークシートについて］\n               Ｊ社では半年間の月別販売計画を作成する。今回は 11 月に翌年 1～6 月のものを作\n           成した。月別販売計画は，「販売計画」ワークシートに入力する。\n\n［図1 「販売計画」ワークシート］\n\n     月別販売計画をもとに月別生産計画を作成する。月別生産計画は，販売計画の 1 か\n 月前の生産量を計画するものである。今回は 12 月から翌年 5 月までの生産計画を作\n 成する。\n     なお，月別販売計画で設定した数量より多く売れる月もあるので，各月の在庫量は\n 翌月の販売計画量の 10%増となるように生産する。\n     また，商品ごとに 1 か月に生産できる最大数量（以下，最大月産量とする）が決まっ\n ているので，前月までにすべてを生産できない場合がある。\n\n＜設問＞          次の「生産計画」ワークシートの作成に関する記述中の ［空欄］に入れる\n べき適切な字句を解答群から選べ\n\n     図１の「販売計画」ワークシートをもとに，\n                        「生産計画」ワークシートを作成する。\n 図２は，商品 PA について表示したものである。このワークシートは，セル A2 に商品\n 名，セル B2 に最大月産量を入力することで表示を切り替える。\n     ここで，月ごとに必要となる生産数量を必要生産量とし，最大月産量を考慮して月\n ごとに生産する商品の量を計画生産量とする。\n\n［図2 「生産計画」ワークシート］\n\n ①    セル A2 に，商品名を入力する。\n ②    セル B2 に，セル A2 の商品の最大月産量を入力する。\n ③    セル E2 は前年 12 月の販売計画量であるが，ここでは 0 を入力する。\n ④    2 行の販売計画量は，セル A2 に入力した商品名の販売計画量を各月ごとに集計し\n\n             たものである。セル F2 に次の式を入力し，セル G2～K2 に複写した。\n             ＝     (1)\n\n         (1) の解答群\n             ア．SUMIF(販売計画!$B2:$B10, $A2, 販売計画!C2:C10)\n             イ．SUMIF(販売計画!$B2:$B10, $A2, 販売計画!$C2:$C10)\n             ウ．SUMIF(販売計画!$C2:$C10, $A2, 販売計画!$B2:$B10)\n             エ．SUMIF(販売計画!C2:C10, $A2, 販売計画!$B2:$B10)\n\n         ⑤       3 行の必要在庫量は，翌月の販売計画量を 10%増やした値である。セル E3 に次の\n             式を入力し，セル F3～J3 に複写した。なお，小数点以下は切り上げる。\n             ＝     (2)\n\n         (2) の解答群\n             ア．ROUNDUP(E2 * 1.1, 0)         イ．ROUNDUP(F2 * 1.1, 0)\n             ウ．ROUNDUP(E3 * 1.1, 0)         エ．ROUNDUP(F3 * 1.1, 0)\n\n         ⑥       前年 12 月の繰越在庫量は 0 とするため，セル E4 に 0 を入力する。\n         ⑦       4 行の繰越在庫量は，前月の繰越在庫量と前月の必要生産量の合計から当月の販\n             売計画量を引いて求める。セル F4 に次の式を入力し，セル G4～J4 に複写した。\n             ＝     (3)\n\n         (3)の解答群\n             ア．E4 + E5 + F2                 イ．E4 + E5 - F2\n             ウ．E4 - E5 + F2                 エ．E4 - E5 - F2\n\n         ⑧       5 行の必要生産量は，当月の必要在庫量から当月の繰越在庫量を引いた数量であ\n             る。ただし，繰越在庫量が必要在庫量以上ある場合は，0 とする。必要生産量を計\n             算するため，セル E5 に次の式を入力し，セル F5～J5 に複写した。\n             ＝     (4)\n\n         (4) の解答群\n             ア．IF(E3 <= E4, 0, E3 - E4)     イ．IF(E3 <= E4, 0, E4 - E3)\n             ウ．IF(E3 >= E4, 0, E3 - E4)     エ．IF(E3 >= E4, 0, E4 - E3)\n\n⑨       セル K6 に 6 月の繰上生産量として 0 を入力する。\n⑩       6 行の繰上生産量は，当月の必要生産量と翌月の繰上生産量を加えた値から当月\n    の計画生産量を引いて求める。セル J6 に次の式を入力し，セル E6～I6 に複写する。\n    ＝    (5)\n\n(5) の解答群\n    ア．J5 + K6 + J7                          イ．J5 + K6 - J7\n    ウ．J5 - K6 + J7                          エ．J5 - K6 - J7\n\n⑪       7 行の計画生産量は，当月の必要生産量と翌月の繰上生産量を加えたものである。\n    ただし，この数が最大月産量を超える場合は，計画生産量は最大月産数とする。セ\n    ル J7 に次の式を入力し，セル E7～I7 に複写する。\n    ＝    (6)\n\n(6) の解答群\n    ア．IF($J5 + $K6 > $B2, $B2, $J5 + $K6)\n    イ．IF($J5 + $K6 > B2, B2, $J5 + $K6)\n    ウ．IF(J5 + K6 > $B2, $B2, J5 + K6)\n    エ．IF(J5 + K6 > B$2, B$2, J5 + K6)"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "E4 + E5 + F2"
+      },
+      {
+        "label_official": "イ",
+        "text": "E4 + E5 - F2"
+      },
+      {
+        "label_official": "ウ",
+        "text": "E4 - E5 + F2"
+      },
+      {
+        "label_official": "エ",
+        "text": "E4 - E5 - F2"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "問題7の解答欄3に当てはまる選択肢を一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問48。「生産計画」ワークシートの作成。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "問題7の解答欄3に当てはまる選択肢を選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "問題7この問題で使用する表計算ソフトの仕様を読み、各設問に答えよ。この問題で使用する表計算ソフトの仕様は下記のとおりである。アイエフ関数条件が真のときに真の場合、偽のときに偽の場合の計算結果や値を返す。書式、アイエフ、条件、真の場合、偽の場合。アールオーユーエヌディーユーピー関数指定した桁で値を切り上げる。桁数が正の数であれば小数点以下、負の数であれば小数点以上の桁になる。例えば、1にすると小数点第2位以下の桁を切り上げて小数点第1位までを表示し、マイナス1にすると1の位以下の桁を切り上げる。書式、アールオーユーエヌディーユーピー、値、桁数。エスユーエムアイエフ関数指定した検索範囲の中で、条件に一致するセルの合計範囲に対応するセルの値の合計値を返す。書式、エスユーエムアイエフ、検索範囲、条件、合計範囲。式。に等しいに続いて計算式や関数などを入力する。セル番地の絶対参照セル番地にドルを付けることで、絶対番地、絶対参照、を表す。別シートの参照ワークシート名に。を付けてセル位置を指定することにより、別のワークシートを参照できる。例、ワークシート名集計のセルエー1を参照する場合は。集計。エー1。と記述する。ジェー社は3種類の商品、ピーエー、ピービー、ピーシー、を製造し、3つの直営店、エス1、エス2、エス3、で販売している。販売している商品は、前月までに製造したものである。販売計画ワークシートについて。ジェー社では半年間の月別販売計画を作成する。今回は11月に翌年1から6月のものを作成した。月別販売計画は、販売計画ワークシートに入力する。図1販売計画ワークシート。月別販売計画をもとに月別生産計画を作成する。月別生産計画は、販売計画の1か月前の生産量を計画するものである。今回は12月から翌年5月までの生産計画を作成する。なお、月別販売計画で設定した数量より多く売れる月もあるので、各月の在庫量は翌月の販売計画量の10パーセント増となるように生産する。また、商品ごとに1か月に生産できる最大数量、以下、最大月産量とする、が決まっているので、前月までにすべてを生産できない場合がある。より小さい設問より大きい、次の生産計画ワークシートの作成に関する記述中の、空欄、に入れるべき適切な字句を解答群から選べ。図1の販売計画ワークシートをもとに。生産計画ワークシートを作成する。図2は、商品ピーエーについて表示したものである。このワークシートは、セルエー2に商品名、セルビー2に最大月産量を入力することで表示を切り替える。ここで、月ごとに必要となる生産数量を必要生産量とし、最大月産量を考慮して月ごとに生産する商品の量を計画生産量とする。図2生産計画ワークシート。項目1、セルエー2に、商品名を入力する。項目2、セルビー2に、セルエー2の商品の最大月産量を入力する。項目3、セルイー2は前年12月の販売計画量であるが、ここでは0を入力する。項目4、2行の販売計画量は、セルエー2に入力した商品名の販売計画量を各月ごとに集計し。たものである。セルエフ2に次の式を入力し、セルジー2からケー2に複写した。に等しい、解答欄1。項目5、3行の必要在庫量は、翌月の販売計画量を10パーセント増やした値である。セルイー3に次の式を入力し、セルエフ3からジェー3に複写した。なお、小数点以下は切り上げる。に等しい、解答欄2。項目6、前年12月の繰越在庫量は0とするため、セルイー4に0を入力する。項目7、4行の繰越在庫量は、前月の繰越在庫量と前月の必要生産量の合計から当月の販売計画量を引いて求める。セルエフ4に次の式を入力し、セルジー4からジェー4に複写した。に等しい、解答欄3。項目8、5行の必要生産量は、当月の必要在庫量から当月の繰越在庫量を引いた数量である。ただし、繰越在庫量が必要在庫量以上ある場合は、0とする。必要生産量を計算するため、セルイー5に次の式を入力し、セルエフ5からジェー5に複写した。に等しい、解答欄4。項目9、セルケー6に6月の繰上生産量として0を入力する。項目10、6行の繰上生産量は、当月の必要生産量と翌月の繰上生産量を加えた値から当月の計画生産量を引いて求める。セルジェー6に次の式を入力し、セルイー6からアイ6に複写する。に等しい、解答欄5。項目11、7行の計画生産量は、当月の必要生産量と翌月の繰上生産量を加えたものである。ただし、この数が最大月産量を超える場合は、計画生産量は最大月産数とする。セルジェー7に次の式を入力し、セルイー7からアイ7に複写する。に等しい、解答欄6。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "生産計画ワークシートの作成の図です。関係する部品や項目の配置を示します。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-ア",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。イー4プラスイー5プラスエフ2。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-イ",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。イー4プラスイー5、エフ2。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-ウ",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。イー4、イー5プラスエフ2。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-エ",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。イー4、イー5、エフ2。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "問題7の解答欄3に当てはまる選択肢を一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。イー4プラスイー5、エフ2です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、イー4プラスイー5、エフ2、という内容でした。条件は、3種類、11月、6月、12月、5月です。1月の繰越在庫量は、12月の繰越在庫量と必要生産量の合計から、1月に販売予定の数量を引く。当月に販売する数量は在庫から減るため、エフ2を加えるのではなく引く。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-ア",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、イー4プラスイー5プラスエフ2、という内容でした。当月に販売する数量は在庫から減るため、エフ2を加えるのではなく引く。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-ウ",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、イー4、イー5プラスエフ2、という内容でした。前月の生産量は在庫を増やし、当月の販売量は減らす。両方の符号が逆です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-エ",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、イー4、イー5、エフ2、という内容でした。販売量を引く点は合うが、前月の生産量イー5は在庫に加える。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "当月に販売する数量は在庫から減るため、エフ2を加えるのではなく引く。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "E4 + E5 + F2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-ア"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "E4 + E5 - F2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "E4 - E5 + F2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-ウ"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "E4 - E5 - F2",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-エ"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "数値の単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "(1)",
+      "meaning": "解答欄番号",
+      "reading": "解答欄1"
+    },
+    {
+      "literal": "(2)",
+      "meaning": "解答欄番号",
+      "reading": "解答欄2"
+    },
+    {
+      "literal": "(3)",
+      "meaning": "解答欄番号",
+      "reading": "解答欄3"
+    },
+    {
+      "literal": "(4)",
+      "meaning": "解答欄番号",
+      "reading": "解答欄4"
+    },
+    {
+      "literal": "(5)",
+      "meaning": "解答欄番号",
+      "reading": "解答欄5"
+    },
+    {
+      "literal": "(6)",
+      "meaning": "解答欄番号",
+      "reading": "解答欄6"
+    },
+    {
+      "literal": "①",
+      "meaning": "番号付きの項目",
+      "reading": "項目1、"
+    },
+    {
+      "literal": "②",
+      "meaning": "番号付きの項目",
+      "reading": "項目2、"
+    },
+    {
+      "literal": "③",
+      "meaning": "番号付きの項目",
+      "reading": "項目3、"
+    },
+    {
+      "literal": "④",
+      "meaning": "番号付きの項目",
+      "reading": "項目4、"
+    },
+    {
+      "literal": "⑤",
+      "meaning": "番号付きの項目",
+      "reading": "項目5、"
+    },
+    {
+      "literal": "⑥",
+      "meaning": "番号付きの項目",
+      "reading": "項目6、"
+    },
+    {
+      "literal": "⑦",
+      "meaning": "番号付きの項目",
+      "reading": "項目7、"
+    },
+    {
+      "literal": "⑧",
+      "meaning": "番号付きの項目",
+      "reading": "項目8、"
+    },
+    {
+      "literal": "⑨",
+      "meaning": "番号付きの項目",
+      "reading": "項目9、"
+    },
+    {
+      "literal": "⑩",
+      "meaning": "番号付きの項目",
+      "reading": "項目10、"
+    },
+    {
+      "literal": "⑪",
+      "meaning": "番号付きの項目",
+      "reading": "項目11、"
+    },
+    {
+      "literal": "-",
+      "meaning": "負の数",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "に等しい"
+    },
+    {
+      "literal": "<",
+      "meaning": "不等号",
+      "reading": "より小さい"
+    },
+    {
+      "literal": ">",
+      "meaning": "不等号",
+      "reading": "より大きい"
+    },
+    {
+      "literal": "~",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": ":",
+      "meaning": "項目区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "$",
+      "meaning": "ドルまたはセルの固定",
+      "reading": "ドル"
+    },
+    {
+      "literal": "「",
+      "meaning": "引用の区切り",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "引用の区切り",
+      "reading": ""
+    },
+    {
+      "literal": "(",
+      "meaning": "補足や式の範囲",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "補足や式の範囲",
+      "reading": "、"
+    },
+    {
+      "literal": "[",
+      "meaning": "範囲の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "]",
+      "meaning": "範囲の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "IF",
+      "meaning": "英字または略語",
+      "reading": "アイエフ"
+    },
+    {
+      "literal": "ROUNDUP",
+      "meaning": "英字または略語",
+      "reading": "アールオーユーエヌディーユーピー"
+    },
+    {
+      "literal": "SUMIF",
+      "meaning": "英字または略語",
+      "reading": "エスユーエムアイエフ"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字または略語",
+      "reading": "エー"
+    },
+    {
+      "literal": "J",
+      "meaning": "英字または略語",
+      "reading": "ジェー"
+    },
+    {
+      "literal": "PA",
+      "meaning": "英字または略語",
+      "reading": "ピーエー"
+    },
+    {
+      "literal": "PB",
+      "meaning": "英字または略語",
+      "reading": "ピービー"
+    },
+    {
+      "literal": "PC",
+      "meaning": "英字または略語",
+      "reading": "ピーシー"
+    },
+    {
+      "literal": "S",
+      "meaning": "英字または略語",
+      "reading": "エス"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字または略語",
+      "reading": "ビー"
+    },
+    {
+      "literal": "E",
+      "meaning": "英字または略語",
+      "reading": "イー"
+    },
+    {
+      "literal": "F",
+      "meaning": "英字または略語",
+      "reading": "エフ"
+    },
+    {
+      "literal": "G",
+      "meaning": "英字または略語",
+      "reading": "ジー"
+    },
+    {
+      "literal": "K",
+      "meaning": "英字または略語",
+      "reading": "ケー"
+    },
+    {
+      "literal": "I",
+      "meaning": "英字または略語",
+      "reading": "アイ"
+    },
+    {
+      "literal": "+",
+      "meaning": "加算または端子の極性",
+      "reading": "プラス"
+    },
+    {
+      "literal": "-",
+      "meaning": "区切り",
+      "reading": "、"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "「生産計画」ワークシートの作成の図です。関係する部品や項目の配置を示します。"
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/jken-katsuyo2/241215-sales-worksheet.png",
+    "/images/questions/jken-katsuyo2/241215-production-worksheet.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "calc",
+      "title": "「生産計画」ワークシートの作成の計算",
+      "pinned_numbers": [
+        "3 種類",
+        "11 月",
+        "6 月",
+        "12 月",
+        "5 月",
+        "10 %",
+        "2 行",
+        "3 行"
+      ],
+      "rows": [
+        [
+          "条件",
+          "3 種類、11 月、6 月"
+        ],
+        [
+          "結果",
+          "E4 + E5 - F2"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

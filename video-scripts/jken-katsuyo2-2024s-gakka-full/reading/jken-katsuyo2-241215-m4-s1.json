@@ -1,0 +1,316 @@
+{
+  "question_id": "jken-katsuyo2-241215-m4-s1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jken.sgec.or.jp/common/pdf/past_test/241215_mondaijk02.pdf",
+    "answer_url": "https://www.jken.sgec.or.jp/common/pdf/past_test/241215_kaitojk02.pdf"
+  },
+  "original": {
+    "prompt": "問題4の解答欄(1)に答えてください。",
+    "conditions": [
+      "問題４ フローチャートに関する次の記述を読み，各設問に答えよ。\n\n      J 博物館では様々なものが展示されており，子供からお年寄りまで楽しめる施設で\n  ある。J 博物館では，利用者の区分や人数などの条件によって入場料金が決まる。以\n  下がそれぞれの条件である。\n\n      [利用者区分について]\n       ・利用者の区分は大人，学生，子供の 3 つがある。\n\n      [入場料金について]\n       ・大人の入場料金は 1,000 円とする。\n       ・学生の入場料金は 700 円とする。\n       ・子供の入場料金は 400 円とする。\n\n      [団体割引について]\n       ・1 団体につき，利用者の合計人数が 10 人以上であれば，それぞれの区分の入場\n        料金から 20％が割引される。\n\n      以上の条件から，J 博物館の入場料金(total_fee)を計算するため，次のようなフ\n  ローチャートを作成した。\n\n         ＜設問１＞   次のフローチャートの ［空欄］   に入れるべき適切な字句を解答群から選べ。\n\n                         図    フローチャート\n\n (1) の解答群\n  ア．0              イ．0.1        ウ．0.2         エ．0.8\n\n (2) の解答群\n  ア．400            イ．600        ウ．700         エ．1000\n\n (3) ，(6) の解答群\n  ア．ad + st + ch\n  イ．ad_fee + st_fee + ch_fee\n  ウ．ad_fee × dis + st_fee × dis + ch_fee × dis\n  エ．ad_fee × ad + st_fee × st + ch_fee × ch\n\n (4) の解答群\n  ア．ad_fee : 1000               イ．ch_fee : 400\n  ウ．st_fee : 700                エ．sum : 10\n\n (5) の解答群\n  ア．(1 – dis)                   イ．ad\n  ウ．dis                         エ．st\n\n＜設問２＞     次の記述中の ［空欄］     に入れるべき適切な字句を解答群から選べ。\n\n  J 博物館では更なる集客のために，オンライン予約の導入を検討することとなった。\n オンラインで予約した利用者は 10 人未満でもそれぞれの入場料金から 10％が割引さ\n れる。ただし，団体割引との併用はできないものとし，オンライン予約で 10 人以上\n の場合は団体割引のみが適用される。\n  ここで，オンライン予約を判断するための分岐処理は図の                           (7)   に追加するこ\n とが望ましい。また，追加した分岐処理でオンライン予約であった場合は                             (8)   の\n 処理を追加する。\n\n (7) の解答群\n  ア．αの位置            イ．βの位置              ウ．γの位置\n\n (8) の解答群\n  ア．dis ← 0.1                           イ．dis ← 0.2\n  ウ．dis ← 0.8                           エ．dis ← 0.9"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "0"
+      },
+      {
+        "label_official": "イ",
+        "text": "0.1"
+      },
+      {
+        "label_official": "ウ",
+        "text": "0.2"
+      },
+      {
+        "label_official": "エ",
+        "text": "0.8"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "問題4の解答欄1に当てはまる選択肢を一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。フローチャート。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "問題4の解答欄1に当てはまる選択肢を選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "問題4フローチャートに関する次の記述を読み、各設問に答えよ。ジェー博物館では様々なものが展示されており、子供からお年寄りまで楽しめる施設である。ジェー博物館では、利用者の区分や人数などの条件によって入場料金が決まる。以下がそれぞれの条件である。利用者区分について。利用者の区分は大人、学生、子供の3つがある。入場料金について。大人の入場料金は1000円とする。学生の入場料金は700円とする。子供の入場料金は400円とする。団体割引について。1団体につき、利用者の合計人数が10人以上であれば、それぞれの区分の入場料金から20パーセントが割引される。以上の条件から、ジェー博物館の入場料金、totalアンダースコアfee、を計算するため、次のようなフローチャートを作成した。設問1。次のフローチャートの、空欄、に入れるべき適切な字句を解答群から選べ。図、フローチャート。設問2。次の記述中の、空欄、に入れるべき適切な字句を解答群から選べ。ジェー博物館では更なる集客のために、オンライン予約の導入を検討することとなった。オンラインで予約した利用者は10人未満でもそれぞれの入場料金から10パーセントが割引される。ただし、団体割引との併用はできないものとし、オンライン予約で10人以上の場合は団体割引のみが適用される。ここで、オンライン予約を判断するための分岐処理は図の、解答欄7、に追加することが望ましい。また、追加した分岐処理でオンライン予約であった場合は、解答欄8、の処理を追加する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "フローチャートの図です。関係する部品や項目の配置を示します。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-ア",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。0。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-イ",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。0.1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-ウ",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。0.2。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-エ",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。0.8。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "問題4の解答欄1に当てはまる選択肢を一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。0です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、0、という内容でした。条件は、1000円、700円、400円、10人、20パーセントです。人数の合計を判定する前には割引条件が成立していないので、disを0で初期化する。0.1は予約割引を後で追加する場合の値であり、元のフローチャートの初期値にはならない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[ア]",
+      "say": "0.1は予約割引を後で追加する場合の値であり、元のフローチャートの初期値にはならない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "0",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "0.1",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "0.2",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "0.8",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "数値の単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "(7)",
+      "meaning": "解答欄番号",
+      "reading": "解答欄7"
+    },
+    {
+      "literal": "(8)",
+      "meaning": "解答欄番号",
+      "reading": "解答欄8"
+    },
+    {
+      "literal": "_",
+      "meaning": "識別子の区切り",
+      "reading": "アンダースコア"
+    },
+    {
+      "literal": "・",
+      "meaning": "語や項目の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "(",
+      "meaning": "補足や式の範囲",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "補足や式の範囲",
+      "reading": "、"
+    },
+    {
+      "literal": "[",
+      "meaning": "範囲の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "]",
+      "meaning": "範囲の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "J",
+      "meaning": "英字または略語",
+      "reading": "ジェー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "フローチャートの図です。関係する部品や項目の配置を示します。"
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/jken-katsuyo2/241215-admission-flowchart.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "calc",
+      "title": "フローチャートの計算",
+      "pinned_numbers": [
+        "1,000 円",
+        "700 円",
+        "400 円",
+        "10 人",
+        "20 %",
+        "10 %"
+      ],
+      "rows": [
+        [
+          "条件",
+          "1,000 円、700 円、400 円"
+        ],
+        [
+          "結果",
+          "0"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}
