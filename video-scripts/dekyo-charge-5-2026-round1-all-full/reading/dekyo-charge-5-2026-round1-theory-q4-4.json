@@ -1,0 +1,302 @@
+{
+  "question_id": "dekyo-charge-5-2026-round1-theory-q4-4",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a1629f1a9617.pdf#page=11",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a162b1af27fb.pdf"
+  },
+  "original": {
+    "prompt": "ＩＥＥＥ８０２.３で規定されたイーサネットのフレームフォーマットを用いてフレームを送信する場合、受信側に受信準備をさせるなどの目的でフレーム本体ではない８バイトの信号が先頭に付加される。この信号の初めから７バイトは、受信中に受信タイミングの調整などを行う(エ)といわれるフィールドであり、続く１バイトはＳＦＤといわれるフィ－ルドである。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ＰＡＤ"
+      },
+      {
+        "label_official": "2",
+        "text": "ＤＡ"
+      },
+      {
+        "label_official": "3",
+        "text": "ＳＡ"
+      },
+      {
+        "label_official": "4",
+        "text": "Ｐｒｅａｍｂｌｅ"
+      },
+      {
+        "label_official": "5",
+        "text": "ＦＣＳ"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "空欄エに最も適したものはどれですか。一つ選びます。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問41。イーサネットフレームの先頭。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt_1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アイトリプルイー802点3で規定されたイーサネットのフレームフォーマットを用いてフレームを送信する場合、受信側に受信準備をさせるなどの目的でフレーム本体ではない8バイトの信号が先頭に付加される。この信号の初めから7バイトは、受信中に受信タイミングの調整などを行う空欄エといわれるフィールドであり、続く1バイトはエスエフディーといわれるフィ-ルドである。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice_1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ピーエーディー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice_2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ディーエー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice_3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エスエー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice_4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。プリアンブル。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice_5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エフシーエス。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "空欄エに最も適したものはどれですか。一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。プリアンブルです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason_correct",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "受信側がタイミングを合わせるための7バイトがプリアンブルです。後続のエスエフディーがフレームの開始位置を示します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason_5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番について。エフシーエスはフレームの末尾に置く、誤り検出用のフィールドです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "プリアンブルは受信のタイミングを整え、その次のフィールドが開始位置を示します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": {
+        "source_ref": "choices[1]",
+        "text": "ＰＡＤ"
+      },
+      "error_span": {
+        "source_ref": "choices[1]",
+        "text": "ＰＡＤ"
+      },
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": {
+        "source_ref": "choices[2]",
+        "text": "ＤＡ"
+      },
+      "error_span": {
+        "source_ref": "choices[2]",
+        "text": "ＤＡ"
+      },
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": {
+        "source_ref": "choices[3]",
+        "text": "ＳＡ"
+      },
+      "error_span": {
+        "source_ref": "choices[3]",
+        "text": "ＳＡ"
+      },
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": {
+        "source_ref": "choices[4]",
+        "text": "Ｐｒｅａｍｂｌｅ"
+      },
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": {
+        "source_ref": "choices[5]",
+        "text": "ＦＣＳ"
+      },
+      "error_span": {
+        "source_ref": "choices[5]",
+        "text": "ＦＣＳ"
+      },
+      "reason_mode": "brief",
+      "covered_by": "reason_5"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "８０２.３",
+      "meaning": "802点3",
+      "reading": "802点3"
+    },
+    {
+      "literal": "(エ)",
+      "meaning": "空欄のラベル",
+      "reading": "空欄エ"
+    },
+    {
+      "literal": "IEEE",
+      "meaning": "アイトリプルイー",
+      "reading": "アイトリプルイー"
+    },
+    {
+      "literal": "SFD",
+      "meaning": "英字表記",
+      "reading": "エスエフディー"
+    },
+    {
+      "literal": "PAD",
+      "meaning": "英字表記",
+      "reading": "ピーエーディー"
+    },
+    {
+      "literal": "DA",
+      "meaning": "英字表記",
+      "reading": "ディーエー"
+    },
+    {
+      "literal": "SA",
+      "meaning": "英字表記",
+      "reading": "エスエー"
+    },
+    {
+      "literal": "Preamble",
+      "meaning": "プリアンブル",
+      "reading": "プリアンブル"
+    },
+    {
+      "literal": "FCS",
+      "meaning": "英字表記",
+      "reading": "エフシーエス"
+    }
+  ]
+}

@@ -1,0 +1,290 @@
+{
+  "question_id": "dekyo-charge-5-2026-round1-kiso-q5-3",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a1629f1a9617.pdf#page=7",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a162b1af27fb.pdf"
+  },
+  "original": {
+    "prompt": "デジタル回線の伝送品質を評価する尺度の一つである％ＳＥＳは、１秒ごとに平均符号誤り率を測定し、平均符号誤り率が(ウ)を超える符号誤りの発生した秒の延べ時間(秒)が、稼働時間(秒)に占める割合を表したものである。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1×10^−8"
+      },
+      {
+        "label_official": "2",
+        "text": "1×10^−6"
+      },
+      {
+        "label_official": "3",
+        "text": "1×10^−5"
+      },
+      {
+        "label_official": "4",
+        "text": "1×10^−4"
+      },
+      {
+        "label_official": "5",
+        "text": "1×10^−3"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "どの平均符号誤り率を超える秒を数えますか。一つ選びます。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。デジタル回線の誤り率。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt_1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "デジタル回線の伝送品質を評価する尺度の一つであるパーセントエスイーエスは、1秒ごとに平均符号誤り率を測定し、平均符号誤り率が空欄ウを超える符号誤りの発生した秒の延べ時間、秒、が、稼働時間、秒、に占める割合を表したものである。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice_1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1かける10のマイナス8乗。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice_2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。1かける10のマイナス6乗。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice_3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。1かける10のマイナス5乗。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice_4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。1かける10のマイナス4乗。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice_5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。1かける10のマイナス3乗。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "どの平均符号誤り率を超える秒を数えますか。一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。1かける10のマイナス3乗です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason_correct",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "まず1秒ごとに平均符号誤り率を測ります。この設問のしきい値は1かける10のマイナス3乗です。これを超えた秒数を合計し、稼働時間の秒数で割ります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "この指標は、しきい値を超えた秒が全稼働時間に占める割合です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": {
+        "source_ref": "choices[1]",
+        "text": "1×10^−8"
+      },
+      "error_span": {
+        "source_ref": "choices[1]",
+        "text": "1×10^−8"
+      },
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": {
+        "source_ref": "choices[2]",
+        "text": "1×10^−6"
+      },
+      "error_span": {
+        "source_ref": "choices[2]",
+        "text": "1×10^−6"
+      },
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": {
+        "source_ref": "choices[3]",
+        "text": "1×10^−5"
+      },
+      "error_span": {
+        "source_ref": "choices[3]",
+        "text": "1×10^−5"
+      },
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": {
+        "source_ref": "choices[4]",
+        "text": "1×10^−4"
+      },
+      "error_span": {
+        "source_ref": "choices[4]",
+        "text": "1×10^−4"
+      },
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": {
+        "source_ref": "choices[5]",
+        "text": "1×10^−3"
+      },
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason_correct"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "％",
+      "meaning": "パーセント",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "(ウ)",
+      "meaning": "空欄のラベル",
+      "reading": "空欄ウ"
+    },
+    {
+      "literal": "SES",
+      "meaning": "英字表記",
+      "reading": "エスイーエス"
+    },
+    {
+      "literal": "1×10^−8",
+      "meaning": "選択肢の式",
+      "reading": "1かける10のマイナス8乗"
+    },
+    {
+      "literal": "1×10^−6",
+      "meaning": "選択肢の式",
+      "reading": "1かける10のマイナス6乗"
+    },
+    {
+      "literal": "1×10^−5",
+      "meaning": "選択肢の式",
+      "reading": "1かける10のマイナス5乗"
+    },
+    {
+      "literal": "1×10^−4",
+      "meaning": "選択肢の式",
+      "reading": "1かける10のマイナス4乗"
+    },
+    {
+      "literal": "1×10^−3",
+      "meaning": "選択肢の式",
+      "reading": "1かける10のマイナス3乗"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "まず1秒ごとに平均符号誤り率を測ります。この設問のしきい値は1かける10のマイナス3乗です。これを超えた秒数を合計し、稼働時間の秒数で割ります。",
+      "source": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a1629f1a9617.pdf#page=7"
+    }
+  ]
+}

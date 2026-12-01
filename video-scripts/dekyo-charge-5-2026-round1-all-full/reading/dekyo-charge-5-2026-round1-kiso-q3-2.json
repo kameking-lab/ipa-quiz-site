@@ -1,0 +1,323 @@
+{
+  "question_id": "dekyo-charge-5-2026-round1-kiso-q3-2",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a1629f1a9617.pdf#page=4",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a162b1af27fb.pdf"
+  },
+  "original": {
+    "prompt": "表の2進数のX₁～X₄を用いて、加算の計算式で、X₀はX₁とX₂とX₃とX₄の和として求める。X₀を16進数で表すと、(イ)になる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "２Ｂ８"
+      },
+      {
+        "label_official": "2",
+        "text": "２Ｃ２"
+      },
+      {
+        "label_official": "3",
+        "text": "２Ｄ６"
+      },
+      {
+        "label_official": "4",
+        "text": "３Ｃ２"
+      },
+      {
+        "label_official": "5",
+        "text": "６Ｃ０"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "エックスの添字ゼロを16進数で表すとどれですか。一つ選びます。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。二進数の加算。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt_1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "表の2進数のエックスの添字1からエックスの添字4を用いて、加算の計算式で、エックスの添字0はエックスの添字1とエックスの添字2とエックスの添字3とエックスの添字4の和として求める。エックスの添字0を16進数で表すと、空欄イになる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_1",
+      "role": "condition",
+      "source_ref": "table1",
+      "say": "表の二進数を左の桁から読みます。エックスの添字1は、1、1、0、0、1、1、1、1。エックスの添字2は、1、0、1、1、0、1、0、0。エックスの添字3は、1、0、1、0、1、0、0、1。エックスの添字4は、1、0、0、1、0、1、1、0。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice_1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。2、ビー、8。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice_2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。2、シー、2。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice_3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。2、ディー、6。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice_4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。3、シー、2。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice_5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。6、シー、0。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エックスの添字ゼロを16進数で表すとどれですか。一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。16進数で2、シー、2です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason_correct",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "左から読む二進数を十進数に直すと207、180、169、150で、合計706です。二進数では1、0、1、1、0、0、0、0、1、0です。これを右から四ビットずつ区切ると、十六進数では2、シー、2になります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "二進数を十六進数に直すときは、下位から四ビットずつ区切ります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": {
+        "source_ref": "choices[1]",
+        "text": "２Ｂ８"
+      },
+      "error_span": {
+        "source_ref": "choices[1]",
+        "text": "２Ｂ８"
+      },
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": {
+        "source_ref": "choices[2]",
+        "text": "２Ｃ２"
+      },
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": {
+        "source_ref": "choices[3]",
+        "text": "２Ｄ６"
+      },
+      "error_span": {
+        "source_ref": "choices[3]",
+        "text": "２Ｄ６"
+      },
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": {
+        "source_ref": "choices[4]",
+        "text": "３Ｃ２"
+      },
+      "error_span": {
+        "source_ref": "choices[4]",
+        "text": "３Ｃ２"
+      },
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": {
+        "source_ref": "choices[5]",
+        "text": "６Ｃ０"
+      },
+      "error_span": {
+        "source_ref": "choices[5]",
+        "text": "６Ｃ０"
+      },
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(イ)",
+      "meaning": "空欄のラベル",
+      "reading": "空欄イ"
+    },
+    {
+      "literal": "X₁",
+      "meaning": "変数の添字",
+      "reading": "エックスの添字1"
+    },
+    {
+      "literal": "X₄",
+      "meaning": "変数の添字",
+      "reading": "エックスの添字4"
+    },
+    {
+      "literal": "X₀",
+      "meaning": "変数の添字",
+      "reading": "エックスの添字0"
+    },
+    {
+      "literal": "X₂",
+      "meaning": "変数の添字",
+      "reading": "エックスの添字2"
+    },
+    {
+      "literal": "X₃",
+      "meaning": "変数の添字",
+      "reading": "エックスの添字3"
+    },
+    {
+      "literal": "２Ｂ８",
+      "meaning": "選択肢の数値または規格の表記",
+      "reading": "2、ビー、8"
+    },
+    {
+      "literal": "２Ｃ２",
+      "meaning": "選択肢の数値または規格の表記",
+      "reading": "2、シー、2"
+    },
+    {
+      "literal": "２Ｄ６",
+      "meaning": "選択肢の数値または規格の表記",
+      "reading": "2、ディー、6"
+    },
+    {
+      "literal": "３Ｃ２",
+      "meaning": "選択肢の数値または規格の表記",
+      "reading": "3、シー、2"
+    },
+    {
+      "literal": "６Ｃ０",
+      "meaning": "選択肢の数値または規格の表記",
+      "reading": "6、シー、0"
+    }
+  ],
+  "figures": [
+    {
+      "id": "table1",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "左から読む二進数を十進数に直すと207、180、169、150で、合計706です。二進数では1、0、1、1、0、0、0、0、1、0です。これを右から四ビットずつ区切ると、十六進数では2、シー、2になります。",
+      "source": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a1629f1a9617.pdf#page=4"
+    }
+  ]
+}

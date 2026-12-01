@@ -1,0 +1,256 @@
+{
+  "question_id": "dekyo-charge-5-2026-round1-theory-q4-2",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a1629f1a9617.pdf#page=11",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a162b1af27fb.pdf"
+  },
+  "original": {
+    "prompt": "ＩＰ電話で用いられるプロトコルについて述べた次の文章のうち、誤っているものは、(イ)である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "呼制御プロトコルとしてＳＩＰを用いた場合、ＳＩＰには音声などのデータを転送する機能がないため、ＳＩＰは他のプロトコルと組み合わせて用いられる。"
+      },
+      {
+        "label_official": "2",
+        "text": "ＵＤＰは、コネクションレス型のトランスポート層プロトコルであり、アプリケーションから送信要求のあったデータを、送信要求のあったタイミングでそのまま転送できることから、一般に、音声、動画などの転送に用いられる。"
+      },
+      {
+        "label_official": "3",
+        "text": "音声などのリアルタイム性が要求されるデータを転送するためのアプリケーション層プロトコルには、一般に、ＲＴＰが用いられており、ＲＴＰパケットはＵＤＰ上で転送される。"
+      },
+      {
+        "label_official": "4",
+        "text": "ＲＴＰでは、ＲＴＰヘッダに格納されたタイムスタンプ情報はＲＴＰパケットの順序制御及びパケット損失の検出に、シーケンス番号情報は音声再生のタイミングの決定に用いられる。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "誤っているものはどれですか。一つ選びます。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問39。アイピー電話のプロトコル。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt_1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アイピー電話で用いられるプロトコルについて述べた次の文章のうち、誤っているものは、空欄イである。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice_1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。呼制御プロトコルとしてシップを用いた場合、シップには音声などのデータを転送する機能がないため、シップは他のプロトコルと組み合わせて用いられる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice_2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ユーディーピーは、コネクションレス型のトランスポート層プロトコルであり、アプリケーションから送信要求のあったデータを、送信要求のあったタイミングでそのまま転送できることから、一般に、音声、動画などの転送に用いられる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice_3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。音声などのリアルタイム性が要求されるデータを転送するためのアプリケーション層プロトコルには、一般に、アールティーピーが用いられており、アールティーピーパケットはユーディーピー上で転送される。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice_4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。アールティーピーでは、アールティーピーヘッダに格納されたタイムスタンプ情報はアールティーピーパケットの順序制御及びパケット損失の検出に、シーケンス番号情報は音声再生のタイミングの決定に用いられる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "誤っているものはどれですか。一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。タイムスタンプを順序制御に、シーケンス番号を再生タイミングに使うという記述です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason_correct",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "アールティーピーのシーケンス番号で順序や欠落を確認します。タイムスタンプは音声などの再生時刻を揃えるために用います。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason_1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。シップは呼の確立や終了などを制御します。音声そのものは別のプロトコルで運びます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason_2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について。ユーディーピーはあらかじめ相手との接続を確立しないため、音声や映像の転送に使われます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "パケットに振る番号と、再生用の時刻情報は役割が異なります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": {
+        "source_ref": "choices[1]",
+        "text": "呼制御プロトコルとしてＳＩＰを用いた場合、ＳＩＰには音声などのデータを転送する機能がないため、ＳＩＰは他のプロトコルと組み合わせて用いられる。"
+      },
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason_1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": {
+        "source_ref": "choices[2]",
+        "text": "ＵＤＰは、コネクションレス型のトランスポート層プロトコルであり、アプリケーションから送信要求のあったデータを、送信要求のあったタイミングでそのまま転送できることから、一般に、音声、動画などの転送に用いられる。"
+      },
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason_2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": {
+        "source_ref": "choices[3]",
+        "text": "音声などのリアルタイム性が要求されるデータを転送するためのアプリケーション層プロトコルには、一般に、ＲＴＰが用いられており、ＲＴＰパケットはＵＤＰ上で転送される。"
+      },
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": {
+        "source_ref": "choices[4]",
+        "text": "タイムスタンプ情報"
+      },
+      "error_span": {
+        "source_ref": "choices[4]",
+        "text": "タイムスタンプ情報"
+      },
+      "reason_mode": "detailed",
+      "covered_by": "reason_correct"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(イ)",
+      "meaning": "空欄のラベル",
+      "reading": "空欄イ"
+    },
+    {
+      "literal": "IP",
+      "meaning": "英字表記",
+      "reading": "アイピー"
+    },
+    {
+      "literal": "SIP",
+      "meaning": "シップ",
+      "reading": "シップ"
+    },
+    {
+      "literal": "UDP",
+      "meaning": "英字表記",
+      "reading": "ユーディーピー"
+    },
+    {
+      "literal": "RTP",
+      "meaning": "英字表記",
+      "reading": "アールティーピー"
+    }
+  ]
+}

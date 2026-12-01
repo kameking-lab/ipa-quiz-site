@@ -1,0 +1,286 @@
+{
+  "question_id": "dekyo-charge-5-2026-round1-theory-q6-1",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a1629f1a9617.pdf#page=13",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a162b1af27fb.pdf"
+  },
+  "original": {
+    "prompt": "ＤｏＳ攻撃の一つであるスマーフ攻撃は、送信元ＩＰアドレスを攻撃対象のホストのＩＰアドレスに偽装した(ア)のエコー要求パケットを、当該ホストが所属するネットワークのブロードキャストアドレス宛に送信することにより、当該ホストを過負荷状態にする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ＤＮＳ"
+      },
+      {
+        "label_official": "2",
+        "text": "ＡＲＰ"
+      },
+      {
+        "label_official": "3",
+        "text": "ＲＡＲＰ"
+      },
+      {
+        "label_official": "4",
+        "text": "ＩＣＭＰ"
+      },
+      {
+        "label_official": "5",
+        "text": "ＤＨＣＰ"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "空欄アに最も適したものはどれですか。一つ選びます。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問48。サービス妨害攻撃。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt_1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ドス攻撃の一つであるスマーフ攻撃は、送信元アイピーアドレスを攻撃対象のホストのアイピーアドレスに偽装した空欄アのエコー要求パケットを、当該ホストが所属するネットワークのブロードキャストアドレス宛に送信することにより、当該ホストを過負荷状態にする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice_1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ディーエヌエス。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice_2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エーアールピー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice_3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。アールエーアールピー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice_4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。アイシーエムピー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice_5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ディーエイチシーピー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "空欄アに最も適したものはどれですか。一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。アイシーエムピーです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason_correct",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "エコー要求と応答はアイシーエムピーのメッセージです。通信監視では通常の診断通信と異常な量の応答を区別します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "通信監視では、通常の疎通確認と異常な量の応答を区別します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": {
+        "source_ref": "choices[1]",
+        "text": "ＤＮＳ"
+      },
+      "error_span": {
+        "source_ref": "choices[1]",
+        "text": "ＤＮＳ"
+      },
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": {
+        "source_ref": "choices[2]",
+        "text": "ＡＲＰ"
+      },
+      "error_span": {
+        "source_ref": "choices[2]",
+        "text": "ＡＲＰ"
+      },
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": {
+        "source_ref": "choices[3]",
+        "text": "ＲＡＲＰ"
+      },
+      "error_span": {
+        "source_ref": "choices[3]",
+        "text": "ＲＡＲＰ"
+      },
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": {
+        "source_ref": "choices[4]",
+        "text": "ＩＣＭＰ"
+      },
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": {
+        "source_ref": "choices[5]",
+        "text": "ＤＨＣＰ"
+      },
+      "error_span": {
+        "source_ref": "choices[5]",
+        "text": "ＤＨＣＰ"
+      },
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(ア)",
+      "meaning": "空欄のラベル",
+      "reading": "空欄ア"
+    },
+    {
+      "literal": "DoS",
+      "meaning": "ドス",
+      "reading": "ドス"
+    },
+    {
+      "literal": "IP",
+      "meaning": "英字表記",
+      "reading": "アイピー"
+    },
+    {
+      "literal": "DNS",
+      "meaning": "英字表記",
+      "reading": "ディーエヌエス"
+    },
+    {
+      "literal": "ARP",
+      "meaning": "英字表記",
+      "reading": "エーアールピー"
+    },
+    {
+      "literal": "RARP",
+      "meaning": "英字表記",
+      "reading": "アールエーアールピー"
+    },
+    {
+      "literal": "ICMP",
+      "meaning": "英字表記",
+      "reading": "アイシーエムピー"
+    },
+    {
+      "literal": "DHCP",
+      "meaning": "英字表記",
+      "reading": "ディーエイチシーピー"
+    }
+  ]
+}

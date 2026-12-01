@@ -1,0 +1,339 @@
+{
+  "question_id": "dekyo-charge-5-2026-round1-theory-q10-5",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a1629f1a9617.pdf#page=18",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a162b1af27fb.pdf"
+  },
+  "original": {
+    "prompt": "図６に示すアローダイアグラムについて述べた次の記述のうち、誤っているものは、(オ)である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "クリティカルパスは一つだけである。"
+      },
+      {
+        "label_official": "2",
+        "text": "作業Ｄのトータルフロートは３日である。"
+      },
+      {
+        "label_official": "3",
+        "text": "作業Ｆのトータルフロートは１日である。"
+      },
+      {
+        "label_official": "4",
+        "text": "作業Ｅのフリーフロートはゼロである。"
+      },
+      {
+        "label_official": "5",
+        "text": "作業Ｇの最遅開始時刻は８日である。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "この工程について、誤っているものはどれですか。一つ選びます。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問72。工事工程のアローダイアグラム。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice",
+      "role": "figure_notice",
+      "source_ref": "fig6",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt_1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "これから説明するアローダイアグラムについて述べた次の記述のうち、誤っているものは、空欄オである。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_1",
+      "role": "figure_overview",
+      "source_ref": "fig6",
+      "say": "九つの結合点を矢印で結んだ工程図です。1から2へはエーの4日、1から3へはビーの5日、1から4へはシーの3日です。2から3へはダミー、2から6へはディーの2日、3から6へはイーの4日、4から5へはエフの5日です。5から6へはダミー、5から8へはジーの9日、6から7へはエイチの4日です。7から9へはアイの7日、7から8へはジェーの5日、8から9へはケーの3日です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice_1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。クリティカルパスは一つだけである。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice_2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。作業ディーのトータルフロートは3日である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice_3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。作業エフのトータルフロートは1日である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice_4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。作業イーのフリーフロートはゼロである。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice_5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。作業ジーの最遅開始時刻は8日である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この工程について、誤っているものはどれですか。一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。作業ジーの最遅開始時刻は8日であるという記述です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason_correct",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "結合点9に最も早く到達するのは21日目です。結合点8の後には3日かかる作業ケーがあるので、点8には遅くとも18日目に到達する必要があります。作業ジーは点8まで9日かかるため、最遅開始は18から9を引いた9日目です。8日とする記述が誤りです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason_1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。所要日数が21日になる経路は作業ビー、イー、エイチ、ジェー、ケーを通る一本です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason_2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について。作業ディーの最早開始は4日目で、点6の最遅時刻9日目から2日引いた最遅開始は7日目です。差は3日です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason_3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について。点5における最遅時刻は9日目で、3日目から5日かける作業エフの最早終了は8日目です。差は1日です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason_4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番について。作業イーの終了は9日目で、点6の最早時刻と一致します。後続の開始に影響を及ぼさずに遅らせられる時間はゼロです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "工程の最遅時刻は、完了時刻を保てるよう後続作業から逆算します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": {
+        "source_ref": "choices[1]",
+        "text": "クリティカルパスは一つだけである。"
+      },
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason_1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": {
+        "source_ref": "choices[2]",
+        "text": "作業Ｄのトータルフロートは３日である。"
+      },
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason_2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": {
+        "source_ref": "choices[3]",
+        "text": "作業Ｆのトータルフロートは１日である。"
+      },
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason_3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": {
+        "source_ref": "choices[4]",
+        "text": "作業Ｅのフリーフロートはゼロである。"
+      },
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason_4"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": {
+        "source_ref": "choices[5]",
+        "text": "最遅開始時刻は８日"
+      },
+      "error_span": {
+        "source_ref": "choices[5]",
+        "text": "最遅開始時刻は８日"
+      },
+      "reason_mode": "detailed",
+      "covered_by": "reason_correct"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(オ)",
+      "meaning": "空欄のラベル",
+      "reading": "空欄オ"
+    },
+    {
+      "literal": "D",
+      "meaning": "英字表記",
+      "reading": "ディー"
+    },
+    {
+      "literal": "F",
+      "meaning": "英字表記",
+      "reading": "エフ"
+    },
+    {
+      "literal": "E",
+      "meaning": "英字表記",
+      "reading": "イー"
+    },
+    {
+      "literal": "G",
+      "meaning": "英字表記",
+      "reading": "ジー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig6",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "最早・最遅時刻の計算に使う経路を全て読み上げるため。"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "結合点9に最も早く到達するのは21日目です。結合点8の後には3日かかる作業ケーがあるので、点8には遅くとも18日目に到達する必要があります。作業ジーは点8まで9日かかるため、最遅開始は18から9を引いた9日目です。8日とする記述が誤りです。",
+      "source": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a1629f1a9617.pdf#page=18"
+    }
+  ]
+}

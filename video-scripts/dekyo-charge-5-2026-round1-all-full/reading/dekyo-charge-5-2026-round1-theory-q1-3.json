@@ -1,0 +1,262 @@
+{
+  "question_id": "dekyo-charge-5-2026-round1-theory-q1-3",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a1629f1a9617.pdf#page=8",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a162b1af27fb.pdf"
+  },
+  "original": {
+    "prompt": "デジタル式ＰＢＸの外線応答方式について述べた次の二つの記述は、(ウ)。",
+    "conditions": [
+      "記述Ａ。外線応答方式としてＰＢダイヤルインを用いた場合は、一般に、電気通信事業者が提供する発信者番号通知の機能を使ったサービスを利用できない。",
+      "記述Ｂ。外線から特定の内線に着信させる方式のうち、電気通信事業者の交換機にあらかじめ登録した内線指定番号をＰＢ信号によりＰＢＸで受信する方式は、一般に、モデムダイヤルインといわれる。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Ａのみ正しい"
+      },
+      {
+        "label_official": "2",
+        "text": "Ｂのみ正しい"
+      },
+      {
+        "label_official": "3",
+        "text": "ＡもＢも正しい"
+      },
+      {
+        "label_official": "4",
+        "text": "ＡもＢも正しくない"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "記述の正しい組合せはどれですか。一つ選びます。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問25。外線のダイヤルイン。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt_1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "デジタル式ピービーエックスの外線応答方式について述べた次の二つの記述は、空欄ウに入る組合せである。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition_1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "記述エー。外線応答方式としてピービーダイヤルインを用いた場合は、一般に、電気通信事業者が提供する発信者番号通知の機能を使ったサービスを利用できない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition_2",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "記述ビー。外線から特定の内線に着信させる方式のうち、電気通信事業者の交換機にあらかじめ登録した内線指定番号をピービー信号によりピービーエックスで受信する方式は、一般に、モデムダイヤルインといわれる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice_1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーのみ正しい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice_2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ビーのみ正しい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice_3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エーもビーも正しい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice_4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エーもビーも正しくない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "記述の正しい組合せはどれですか。一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。エーのみ正しい。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason_correct",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "エーは、ピービー信号で内線指定をする方式では発信者番号通知の機能を使ったサービスを一般に利用できないことを述べています。ビーが説明するピービー信号での内線指定は、ピービーダイヤルインです。モデムダイヤルインとする名称が違います。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "内線の指定に何の信号を使うかが、ダイヤルイン方式を見分ける手掛かりです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": {
+        "source_ref": "choices[1]",
+        "text": "Ａのみ正しい"
+      },
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": {
+        "source_ref": "choices[2]",
+        "text": "Ｂのみ正しい"
+      },
+      "error_span": {
+        "source_ref": "choices[2]",
+        "text": "Ｂのみ正しい"
+      },
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": {
+        "source_ref": "choices[3]",
+        "text": "ＡもＢも正しい"
+      },
+      "error_span": {
+        "source_ref": "choices[3]",
+        "text": "ＡもＢも正しい"
+      },
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": {
+        "source_ref": "choices[4]",
+        "text": "ＡもＢも正しくない"
+      },
+      "error_span": {
+        "source_ref": "choices[4]",
+        "text": "ＡもＢも正しくない"
+      },
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "PBX",
+      "meaning": "英字表記",
+      "reading": "ピービーエックス"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字表記",
+      "reading": "エー"
+    },
+    {
+      "literal": "PB",
+      "meaning": "英字表記",
+      "reading": "ピービー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字表記",
+      "reading": "ビー"
+    }
+  ]
+}

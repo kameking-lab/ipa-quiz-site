@@ -1,0 +1,319 @@
+{
+  "question_id": "dekyo-charge-5-2026-round1-kiso-q3-1",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a1629f1a9617.pdf#page=4",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a162b1af27fb.pdf"
+  },
+  "original": {
+    "prompt": "五つのベン図において、A、B及びCが、それぞれの円の内部を表すとき、斜線部分を示す論理式が、AとCの論理積全体の否定とBの論理積に、A、B、Cの論理和全体の否定を論理和で加えた式と表すことができるベン図は、図1～図5のうち(ア)である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "図１"
+      },
+      {
+        "label_official": "2",
+        "text": "図２"
+      },
+      {
+        "label_official": "3",
+        "text": "図３"
+      },
+      {
+        "label_official": "4",
+        "text": "図４"
+      },
+      {
+        "label_official": "5",
+        "text": "図５"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "論理式が表す斜線のベン図はどれですか。一つ選びます。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。三つの集合のベン図。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice",
+      "role": "figure_notice",
+      "source_ref": "fig1-5",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt_1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "五つのベン図において、エー、ビー及びシーが、それぞれの円の内部を表すとき、斜線部分を示す論理式が、エーとシーの論理積全体の否定とビーの論理積に、エー、ビー、シーの論理和全体の否定を論理和で加えた式に当たるベン図は、図1から図5までのうち、空欄アである。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_1",
+      "role": "figure_overview",
+      "source_ref": "fig1-5",
+      "say": "五つのベン図はいずれも、上の円がエー、左下がビー、右下がシーです。円の内外の領域のうち、斜線で示す範囲がそれぞれ異なります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice_1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。図1。いずれの円にも属さない領域と、ビーの単独領域、エーとビーだけの重なり、ビーとシーだけの重なりに斜線。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "figure"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice_2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。図2。三つの円それぞれの単独領域と、エーとビーだけの重なり、ビーとシーだけの重なりに斜線。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "figure"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice_3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。図3。ビーの単独領域と、三つの円すべてが重なる領域に斜線。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "figure"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice_4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。図4。いずれの円にも属さない領域と、ビーの単独領域に斜線。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "figure"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice_5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。図5。三つの円それぞれの単独領域と、三つすべてが重なる領域に斜線。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "figure"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "論理式が表す斜線のベン図はどれですか。一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。図1の斜線です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason_correct",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "第一項は、ビーの円の中から、エーとシーが共に重なる領域を除くという意味です。第二項は、三つの円のどれにも属さない領域です。この二つを合わせると、円の外側と、ビーのうち三つの円が重なる部分を除いた領域を塗った図1になります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "上線のある範囲を一つのまとまりとして、積と和が表す領域を重ねます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": {
+        "source_ref": "choices[1]",
+        "text": "図１"
+      },
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": {
+        "source_ref": "choices[2]",
+        "text": "図２"
+      },
+      "error_span": {
+        "source_ref": "choices[2]",
+        "text": "図２"
+      },
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": {
+        "source_ref": "choices[3]",
+        "text": "図３"
+      },
+      "error_span": {
+        "source_ref": "choices[3]",
+        "text": "図３"
+      },
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": {
+        "source_ref": "choices[4]",
+        "text": "図４"
+      },
+      "error_span": {
+        "source_ref": "choices[4]",
+        "text": "図４"
+      },
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": {
+        "source_ref": "choices[5]",
+        "text": "図５"
+      },
+      "error_span": {
+        "source_ref": "choices[5]",
+        "text": "図５"
+      },
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "英字表記",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字表記",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字表記",
+      "reading": "シー"
+    },
+    {
+      "literal": "図１",
+      "meaning": "選択肢の図または波形のラベルと内容",
+      "reading": "図1。いずれの円にも属さない領域と、ビーの単独領域、エーとビーだけの重なり、ビーとシーだけの重なりに斜線"
+    },
+    {
+      "literal": "図２",
+      "meaning": "選択肢の図または波形のラベルと内容",
+      "reading": "図2。三つの円それぞれの単独領域と、エーとビーだけの重なり、ビーとシーだけの重なりに斜線"
+    },
+    {
+      "literal": "図３",
+      "meaning": "選択肢の図または波形のラベルと内容",
+      "reading": "図3。ビーの単独領域と、三つの円すべてが重なる領域に斜線"
+    },
+    {
+      "literal": "図４",
+      "meaning": "選択肢の図または波形のラベルと内容",
+      "reading": "図4。いずれの円にも属さない領域と、ビーの単独領域に斜線"
+    },
+    {
+      "literal": "図５",
+      "meaning": "選択肢の図または波形のラベルと内容",
+      "reading": "図5。三つの円それぞれの単独領域と、三つすべてが重なる領域に斜線"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1-5",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "第一項は、ビーの円の中から、エーとシーが共に重なる領域を除くという意味です。第二項は、三つの円のどれにも属さない領域です。この二つを合わせると、円の外側と、ビーのうち三つの円が重なる部分を除いた領域を塗った図1になります。",
+      "source": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a1629f1a9617.pdf#page=4"
+    }
+  ]
+}
