@@ -1,0 +1,157 @@
+{
+  "question_id": "kikai-seizu-cad3-2023-late-gakka-004",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-2-D23%2CD24-%E6%A9%9F%E6%A2%B0%E3%83%BB%E3%83%97%E3%83%A9%E3%83%B3%E3%83%88%E8%A3%BD%E5%9B%B3%EF%BC%88%E6%A9%9F%E6%A2%B0%E8%A3%BD%E5%9B%B3%E6%89%8B%E6%9B%B8%E3%81%8D%E4%BD%9C%E6%A5%AD_CAD%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-2-D24-%E6%A9%9F%E6%A2%B0%E3%83%BB%E3%83%97%E3%83%A9%E3%83%B3%E3%83%88%E8%A3%BD%E5%9B%B3%EF%BC%88%E6%A9%9F%E6%A2%B0%E8%A3%BD%E5%9B%B3%EF%BC%A3%EF%BC%A1%EF%BC%A4%E4%BD%9C%E6%A5%AD%EF%BC%89-%EF%BC%93%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "円すいの底面から頂点までの高さの1/2の高さで切断した面の面積は、底面の面積の1/2倍である。ただし、切断面は底面と平行であるものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "×",
+    "question_official_label": "4"
+  },
+  "ask": {
+    "text": "半分の高さで平行に切ると面積も2分の1になるという記述は正しいですか。まるかばつを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q4.title1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。円すいの切断面。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q4.prompt1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "円すいの底面から頂点までの高さの2分の1の高さで切断した面の面積は、底面の面積の2分の1倍である。ただし、切断面は底面と平行であるものとする。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.choice1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q4.choice2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q4.ask1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "半分の高さで平行に切ると面積も2分の1になるという記述は正しいですか。まるかばつを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q4.reveal1",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。記述は誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q4.reason1",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "半分の高さで平行に切ると面積も2分の1になるという記述でした。条件は、切り口が底面と平行で、頂点から半分の高さにあることです。切り口の円の半径は底面の半分です。面積は半径を2回掛けるので、底面の4分の1になります。",
+      "transform_codes": [],
+      "choice_label": "×"
+    },
+    {
+      "id": "q4.summary1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "長さが半分なら、相似な図形の面積は半分の半分です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "正しい",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q4.reason1"
+      ]
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "誤り",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q4.reason1"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1/2",
+      "meaning": "分数",
+      "reading": "2分の1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q4.reason1",
+        "q4.summary1"
+      ],
+      "kind": "calc",
+      "title": "円すいの切断面",
+      "rows": [
+        [
+          "長さの比",
+          "1/2"
+        ],
+        [
+          "面積の比",
+          "(1/2) × (1/2) ＝ 1/4"
+        ]
+      ],
+      "progressive": true,
+      "caption": "面積の比を確認",
+      "pinned_numbers": [
+        "1/2（高さと半径の比）"
+      ]
+    }
+  ]
+}

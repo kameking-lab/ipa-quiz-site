@@ -1,0 +1,145 @@
+{
+  "question_id": "kikai-seizu-cad3-2023-late-gakka-010",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-2-D23%2CD24-%E6%A9%9F%E6%A2%B0%E3%83%BB%E3%83%97%E3%83%A9%E3%83%B3%E3%83%88%E8%A3%BD%E5%9B%B3%EF%BC%88%E6%A9%9F%E6%A2%B0%E8%A3%BD%E5%9B%B3%E6%89%8B%E6%9B%B8%E3%81%8D%E4%BD%9C%E6%A5%AD_CAD%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-2-D24-%E6%A9%9F%E6%A2%B0%E3%83%BB%E3%83%97%E3%83%A9%E3%83%B3%E3%83%88%E8%A3%BD%E5%9B%B3%EF%BC%88%E6%A9%9F%E6%A2%B0%E8%A3%BD%E5%9B%B3%EF%BC%A3%EF%BC%A1%EF%BC%A4%E4%BD%9C%E6%A5%AD%EF%BC%89-%EF%BC%93%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "イナートガスアーク溶接は、抵抗溶接の一種である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "×",
+    "question_official_label": "10"
+  },
+  "ask": {
+    "text": "イナートガスアーク溶接は抵抗溶接の一種という記述は正しいですか。まるかばつを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q10.title1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。溶接の熱源。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q10.prompt1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "イナートガスアーク溶接は、抵抗溶接の一種である。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q10.choice1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q10.choice2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q10.ask1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "イナートガスアーク溶接は抵抗溶接の一種という記述は正しいですか。まるかばつを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q10.reveal1",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。記述は誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q10.reason1",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "イナートガスアーク溶接は抵抗溶接の一種という記述でした。アークは、電極と金属のすき間を電気が飛ぶ現象です。その熱で溶接し、不活性ガスで溶けた部分を空気から守ります。抵抗溶接では、接合部を電流が通るときの発熱を使います。",
+      "transform_codes": [],
+      "choice_label": "×"
+    },
+    {
+      "id": "q10.summary1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "溶接の種類は、金属を温める仕組みで見分けます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "正しい",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q10.reason1"
+      ]
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "誤り",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q10.reason1"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q10.reason1",
+        "q10.summary1"
+      ],
+      "kind": "compare",
+      "title": "溶接の熱源",
+      "rows": [
+        [
+          "アーク溶接",
+          "放電の熱"
+        ],
+        [
+          "抵抗溶接",
+          "電気抵抗で生じる熱"
+        ]
+      ],
+      "progressive": false,
+      "caption": "抵抗溶接を確認"
+    }
+  ]
+}

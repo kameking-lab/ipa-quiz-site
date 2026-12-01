@@ -1,0 +1,180 @@
+{
+  "question_id": "kikai-seizu-cad3-2023-late-gakka-013",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-2-D23%2CD24-%E6%A9%9F%E6%A2%B0%E3%83%BB%E3%83%97%E3%83%A9%E3%83%B3%E3%83%88%E8%A3%BD%E5%9B%B3%EF%BC%88%E6%A9%9F%E6%A2%B0%E8%A3%BD%E5%9B%B3%E6%89%8B%E6%9B%B8%E3%81%8D%E4%BD%9C%E6%A5%AD_CAD%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-2-D24-%E6%A9%9F%E6%A2%B0%E3%83%BB%E3%83%97%E3%83%A9%E3%83%B3%E3%83%88%E8%A3%BD%E5%9B%B3%EF%BC%88%E6%A9%9F%E6%A2%B0%E8%A3%BD%E5%9B%B3%EF%BC%A3%EF%BC%A1%EF%BC%A4%E4%BD%9C%E6%A5%AD%EF%BC%89-%EF%BC%93%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "温度の単位において、T₁K（ケルビン）をT₂℃（セルシウス度）に換算する式として、次式は正しい。",
+    "conditions": [
+      "T₂（℃）＝T₁（K）－200"
+    ],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "×",
+    "question_official_label": "13"
+  },
+  "ask": {
+    "text": "ケルビンの値から200を引くとセルシウス度になるという記述は正しいですか。まるかばつを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q13.title1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。温度の単位換算。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q13.prompt1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "温度の単位で、ケルビンで表したティーいちを、セルシウス度で表したティーにに換算する式として、次の式は正しい。",
+      "transform_codes": [
+        "oral_reference",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.condition1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "セルシウス度で表したティーには、ケルビンで表したティーいちから200を引いた値と等しい。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.choice1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q13.choice2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q13.ask1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ケルビンの値から200を引くとセルシウス度になるという記述は正しいですか。まるかばつを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q13.reveal1",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。記述は誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q13.reason1",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "ケルビンの値から200を引くとセルシウス度になるという記述でした。条件は、ケルビン表示をセルシウス度に直すことです。同じ温度の変化なら1ケルビンと1セルシウス度の幅は同じです。摂氏0度が273.15ケルビンなので、引く値は273.15です。",
+      "transform_codes": [],
+      "choice_label": "×"
+    },
+    {
+      "id": "q13.summary1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "温度を換算するときは、2つの目盛の基準点の差を使います。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "正しい",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q13.reason1"
+      ]
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "誤り",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q13.reason1"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "T₁",
+      "meaning": "式の変数と添字",
+      "reading": "ティーいち"
+    },
+    {
+      "literal": "T₂",
+      "meaning": "式の変数と添字",
+      "reading": "ティーに"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q13.reason1",
+        "q13.summary1"
+      ],
+      "kind": "calc",
+      "title": "温度の単位換算",
+      "rows": [
+        [
+          "セルシウス度の基準点",
+          "0 °C"
+        ],
+        [
+          "同じ温度のケルビン表示",
+          "273.15 K"
+        ],
+        [
+          "換算",
+          "T₂ ＝ T₁ − 273.15"
+        ]
+      ],
+      "progressive": true,
+      "caption": "換算を確認",
+      "pinned_numbers": [
+        "0 °C",
+        "273.15 K"
+      ]
+    }
+  ]
+}
