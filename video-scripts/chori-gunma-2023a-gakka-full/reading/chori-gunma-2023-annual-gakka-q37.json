@@ -1,0 +1,289 @@
+{
+  "question_id": "chori-gunma-2023-annual-gakka-q37",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.gunma.jp/uploaded/attachment/605802.pdf#page=10",
+    "answer_url": "https://www.pref.gunma.jp/uploaded/attachment/639313.pdf#page=1",
+    "law_reference_date": "2023-09-05"
+  },
+  "original": {
+    "prompt": "次の牛乳の殺菌法に関する記述で、 A ～ C にあてはまる正しい組合せを選びなさい。A は、 B ℃で C 以上加熱する殺菌法であり、たんぱく質が変性せず、乳本来の味を保つことができる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "高温短時間殺菌法 100～120 15秒間"
+      },
+      {
+        "label_official": "2",
+        "text": "高温短時間殺菌法 120～150 3 秒 間"
+      },
+      {
+        "label_official": "3",
+        "text": "低 温 殺 菌 法 6 3 ～ 6 5 30分間"
+      },
+      {
+        "label_official": "4",
+        "text": "低 温 殺 菌 法 7 0 ～ 7 5 20分間"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "牛乳の殺菌法について、正しい組合せを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問37。牛乳の殺菌法。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の牛乳の殺菌法に関する記述で、アンペア、から、シー、にあてはまる正しい組合せを選びなさい。エー、は、ビー、度で、シー、以上加熱する殺菌法であり、たんぱく質が変性せず、乳本来の味を保つことができる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。高温短時間殺菌法100から12015秒間。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。高温短時間殺菌法120から1503秒間。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。低温殺菌法63から6530分間。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。低温殺菌法70から7520分間。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "牛乳の殺菌法について、正しい組合せを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。低温殺菌法63から6530分間。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、低温殺菌法63から6530分間、という内容でした。低温保持殺菌は63から65度程度で30分間行い、高温の方法より加熱による風味の変化を抑える。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、高温短時間殺菌法100から12015秒間、という内容でした。高温短時間殺菌は一般に72度で15秒程度を目安とし、この温度設定は高すぎる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、高温短時間殺菌法120から1503秒間、という内容でした。120から150度の短時間の処理は、超高温瞬間殺菌に近い条件です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、低温殺菌法70から7520分間、という内容でした。低温保持殺菌の標準的な組合せは63から65度程度で30分間です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "低温保持殺菌は63から65度程度で30分間行い、高温の方法より加熱による風味の変化を抑える。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "高温短時間殺菌法 100～120 15秒間",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "高温短時間殺菌法 120～150 3 秒 間",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "低 温 殺 菌 法 6 3 ～ 6 5 30分間",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "低 温 殺 菌 法 7 0 ～ 7 5 20分間",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "title": "問37。牛乳の殺菌法。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "牛乳の殺菌法",
+      "rows": [
+        [
+          "3番",
+          "高温の方法より加熱による風味の変化を抑える"
+        ],
+        [
+          "1番",
+          "高温短時間殺菌は一般に72℃で15秒程度を目安とし、この温度設定は高すぎる"
+        ],
+        [
+          "2番",
+          "120〜150℃の短時間の処理は、超高温瞬間殺菌に近い条件である"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "牛乳の殺菌法"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "℃",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "度"
+    },
+    {
+      "literal": "～",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "から"
+    },
+    {
+      "literal": "A",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "エー"
+    },
+    {
+      "literal": "C",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "シー"
+    },
+    {
+      "literal": "B",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "ビー"
+    }
+  ]
+}
