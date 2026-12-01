@@ -1,0 +1,444 @@
+{
+  "question_id": "radio21-riku-tech1-2026-07-engineering-a-q01",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kakomon-ai.jp/exam-library/nichimu/riku-tech1/2026-07/riku-gi-1-kogaku-a.pdf",
+    "answer_url": "https://www.kakomon-ai.jp/exam-library/nichimu/riku-tech1/2026-07/riku-gi-1-kogaku-a-kaito.pdf"
+  },
+  "original": {
+    "prompt": "次の記述は、地上系デジタル放送波中継において SFN(Single Frequency Network)を構成した場合の回り込みの影響について述べたものである。 空欄に入れるべき字句の正しい組合せを下の番号から選べ。ただし、回り込み波を 1 波、回り込みの影響はサブキャリア毎に独立、回り込み波の主波に対する遅延時間はガードインターバル長より短く、e は自然対数の底とする。\n(1) 送受で同一の周波数を用いる SFN では、中継局の送信アンテナから放射された電波の一部が受信アンテナに回り込むフィードバックループが形成されると、中継器を発振させたり伝送特性を大きく劣化させたりする恐れがある。\n(2) 図に示す放送波中継 SFN の回り込みモデルにおいて、親局からの主波 Si(t)の周波数 f における複素表示を□ □□□□□ 、合成波を So(t)、回り込み特性を F、合成波に対する単一の回り込み波の振幅比を r、遅延時間差を td、位相差を θ とし、So(t)=Si(t)+F So(t)、□ = □□ □(□□□□□□□ )が成り立つとすると、So(t) = [ A ]□ □□□□□ となる。\n(3) したがって、合成波の周波数特性 A( f ) は A( f ) = 空欄B    となり、 C    の周期で振幅リプルが生じ、等価 CNR の劣化やループ発振の可能性もある。そのため、低サイドローブの受信アンテナによる回り込み波の低減や回り込みキャンセラ等により、回り込み D/U を改善する必要がある。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "A=1/{1−re^{j(θ−2πftd)}}、B=1/√{1+2r cos(θ−2πftd)+r²}、C=1/td"
+      },
+      {
+        "label_official": "2",
+        "text": "A=1/{1−re^{j(θ−2πftd)}}、B=1/√{1−2r cos(θ−2πftd)+r²}、C=1/td"
+      },
+      {
+        "label_official": "3",
+        "text": "A=1/{1−re^{j(θ−2πftd)}}、B=1/√{1−2r cos(θ−2πftd)+r²}、C=1/(2td)"
+      },
+      {
+        "label_official": "4",
+        "text": "A=1/{1+re^{j(θ−2πftd)}}、B=1/√{1+2r cos(θ−2πftd)+r²}、C=1/(2td)"
+      },
+      {
+        "label_official": "5",
+        "text": "A=1/{1+re^{j(θ−2πftd)}}、B=1/√{1+2r cos(θ−2πftd)+r²}、C=1/td"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "単一周波数網の回り込みの空欄に入る正しい組合せを選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。単一周波数網の回り込み。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "地上系デジタル放送波中継で単一周波数網を構成した場合の回り込みについて、空欄に入る正しい組合せを選べ。ただし回り込み波は一波、回り込みの影響はサブキャリアごとに独立、主波に対する遅延はガードインターバルより短く、イーは自然対数の底とする。一、送受で同一周波数を用いる単一周波数網で、送信アンテナからの電波の一部が受信アンテナへ回り込む帰還路が形成されると、中継器の発振や伝送特性の劣化を起こし得る。二、周波数エフにおける親局の主波の複素表示をイーのジェー二パイエフティー乗とする。合成波をエスオー、回り込み特性をエフ、回り込み波の合成波に対する振幅比をアール、遅延時間差をティーディー、位相差をシータとする。合成波は主波エスアイと、回り込み特性を合成波に掛けたものとの和である。回り込み特性はアールかける、シータから二パイエフティーディーを引いた値にジェーを掛けた指数関数である。このとき合成波は、空欄エーかけるイーのジェー二パイエフティー乗となる。三、合成波の周波数特性エーエフは空欄ビー、振幅リプルの周期は空欄シーであり、等価シーエヌアールの劣化やループ発振の可能性がある。そのため、低サイドローブ受信アンテナや回り込みキャンセラなどで、回り込みのディー対ユー比を改善する必要がある。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "受信した主波エスアイに、出力の一部が回り込んだ波を加え、合成波エスオーを得ます。帰還の枝の伝達特性をエフとします。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。空欄エー、1割る、1マイナスアールイーの指数、ジェー、かっこ開く、シータマイナス2パイエフティーディー、かっこ閉じる。空欄ビー、1割るルート、1プラス2アールコサイン、かっこ開く、シータマイナス2パイエフティーディー、かっこ閉じる、プラスアールの二乗。空欄シー、1割るティーディー。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。空欄エー、1割る、1マイナスアールイーの指数、ジェー、かっこ開く、シータマイナス2パイエフティーディー、かっこ閉じる。空欄ビー、1割るルート、1マイナス2アールコサイン、かっこ開く、シータマイナス2パイエフティーディー、かっこ閉じる、プラスアールの二乗。空欄シー、1割るティーディー。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。空欄エー、1割る、1マイナスアールイーの指数、ジェー、かっこ開く、シータマイナス2パイエフティーディー、かっこ閉じる。空欄ビー、1割るルート、1マイナス2アールコサイン、かっこ開く、シータマイナス2パイエフティーディー、かっこ閉じる、プラスアールの二乗。空欄シー、1割る、2ティーディー。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。空欄エー、1割る、1プラスアールイーの指数、ジェー、かっこ開く、シータマイナス2パイエフティーディー、かっこ閉じる。空欄ビー、1割るルート、1プラス2アールコサイン、かっこ開く、シータマイナス2パイエフティーディー、かっこ閉じる、プラスアールの二乗。空欄シー、1割る、2ティーディー。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。空欄エー、1割る、1プラスアールイーの指数、ジェー、かっこ開く、シータマイナス2パイエフティーディー、かっこ閉じる。空欄ビー、1割るルート、1プラス2アールコサイン、かっこ開く、シータマイナス2パイエフティーディー、かっこ閉じる、プラスアールの二乗。空欄シー、1割るティーディー。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "単一周波数網の回り込みの空欄に入る正しい組合せを選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-11",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。空欄エー、1割る、1マイナスアールイーの指数、ジェー、かっこ開く、シータマイナス2パイエフティーディー、かっこ閉じる。空欄ビー、1割るルート、1マイナス2アールコサイン、かっこ開く、シータマイナス2パイエフティーディー、かっこ閉じる、プラスアールの二乗。空欄シー、1割るティーディーです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "エスオーイコールシリコンプラスエフエスオーからエスオーイコールシリコン割る、かっこ開く、1マイナスエフ、かっこ閉じる。振幅比は1割る絶対値、1マイナスエフ、絶対値終わりイコール1割るルート、1マイナス2アールコサイン、かっこ開く、シータマイナス2パイエフティーディー、かっこ閉じる、プラスアールの二乗、位相が2パイ変化する周期は1割るティーディー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、エーと周期は合うが、絶対値、1マイナスエフ、絶対値終わりの二乗イコール1マイナス2アールコサイン、かっこ開く、シータマイナス2パイエフティーディー、かっこ閉じる、プラスアールの二乗でありビーの符号が逆。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、振幅式は合うが、コサインの位相周期はデルタエフイコール1割るティーディーであって1割る、2ティーディー、ではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、帰還和の移項は1マイナスエフ、周期は1割るティーディー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、エーの分母は1マイナスエフで、ビーのコサイン項符号も負。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-17",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "振幅比は1割る絶対値、1マイナスエフ、絶対値終わりイコール1割るルート、1マイナス2アールコサイン、かっこ開く、シータマイナス2パイエフティーディー、かっこ閉じる、プラスアールの二乗、位相が2パイ変化する周期は1割るティーディー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "A=1/{1−re^{j(θ−2πftd)}}、B=1/√{1+2r cos(θ−2πftd)+r²}、C=1/td",
+      "error_span": "A=1/{1−re^{j(θ−2πftd)}}、B=1/√{1+2r cos(θ−2πftd)+r²}、C=1/td",
+      "reason_mode": "brief",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "A=1/{1−re^{j(θ−2πftd)}}、B=1/√{1−2r cos(θ−2πftd)+r²}、C=1/td",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "A=1/{1−re^{j(θ−2πftd)}}、B=1/√{1−2r cos(θ−2πftd)+r²}、C=1/(2td)",
+      "error_span": "A=1/{1−re^{j(θ−2πftd)}}、B=1/√{1−2r cos(θ−2πftd)+r²}、C=1/(2td)",
+      "reason_mode": "brief",
+      "covered_by": "reason-14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "A=1/{1+re^{j(θ−2πftd)}}、B=1/√{1+2r cos(θ−2πftd)+r²}、C=1/(2td)",
+      "error_span": "A=1/{1+re^{j(θ−2πftd)}}、B=1/√{1+2r cos(θ−2πftd)+r²}、C=1/(2td)",
+      "reason_mode": "brief",
+      "covered_by": "reason-15"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "A=1/{1+re^{j(θ−2πftd)}}、B=1/√{1+2r cos(θ−2πftd)+r²}、C=1/td",
+      "error_span": "A=1/{1+re^{j(θ−2πftd)}}、B=1/√{1+2r cos(θ−2πftd)+r²}、C=1/td",
+      "reason_mode": "brief",
+      "covered_by": "reason-16"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "改行",
+      "meaning": "本文と記述の区切り",
+      "reading": "。"
+    },
+    {
+      "literal": "cos",
+      "meaning": "この問での記号または書面参照",
+      "reading": "コサイン"
+    },
+    {
+      "literal": "²",
+      "meaning": "指数",
+      "reading": "の二乗"
+    },
+    {
+      "literal": "θ",
+      "meaning": "単位またはギリシャ文字",
+      "reading": "シータ"
+    },
+    {
+      "literal": "π",
+      "meaning": "単位またはギリシャ文字",
+      "reading": "パイ"
+    },
+    {
+      "literal": "re",
+      "meaning": "英字の記号または略号",
+      "reading": "アールイー"
+    },
+    {
+      "literal": "j",
+      "meaning": "英字の記号または略号",
+      "reading": "ジェー"
+    },
+    {
+      "literal": "ftd",
+      "meaning": "英字の記号または略号",
+      "reading": "エフティーディー"
+    },
+    {
+      "literal": "r",
+      "meaning": "英字の記号または略号",
+      "reading": "アール"
+    },
+    {
+      "literal": "td",
+      "meaning": "英字の記号または略号",
+      "reading": "ティーディー"
+    },
+    {
+      "literal": "/",
+      "meaning": "除算",
+      "reading": "割る"
+    },
+    {
+      "literal": "(シータ−2パイエフティーディー)",
+      "meaning": "式の括弧の範囲",
+      "reading": "、かっこ開く、シータ−2パイエフティーディー、かっこ閉じる、"
+    },
+    {
+      "literal": "+",
+      "meaning": "演算・比較または範囲",
+      "reading": "プラス"
+    },
+    {
+      "literal": "−",
+      "meaning": "演算・比較または範囲",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "√",
+      "meaning": "演算・比較または範囲",
+      "reading": "ルート"
+    },
+    {
+      "literal": "^",
+      "meaning": "記述の区切りまたは記号",
+      "reading": "の指数"
+    },
+    {
+      "literal": "{",
+      "meaning": "書式または区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "}",
+      "meaning": "書式または区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "(",
+      "meaning": "書式または区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "書式または区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "Si",
+      "meaning": "この問での記号または書面参照",
+      "reading": "シリコン"
+    },
+    {
+      "literal": "So",
+      "meaning": "英字の記号または略号",
+      "reading": "エスオー"
+    },
+    {
+      "literal": "FSo",
+      "meaning": "英字の記号または略号",
+      "reading": "エフエスオー"
+    },
+    {
+      "literal": "F",
+      "meaning": "英字の記号または略号",
+      "reading": "エフ"
+    },
+    {
+      "literal": "(1−エフ)",
+      "meaning": "式の括弧の範囲",
+      "reading": "、かっこ開く、1−エフ、かっこ閉じる、"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算・比較または範囲",
+      "reading": "イコール"
+    },
+    {
+      "literal": "|",
+      "meaning": "絶対値",
+      "reading": "絶対値、1 マイナス エフ、絶対値終わり"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字の記号または略号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字の記号または略号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "Δ",
+      "meaning": "単位またはギリシャ文字",
+      "reading": "デルタ"
+    },
+    {
+      "literal": "f",
+      "meaning": "英字の記号または略号",
+      "reading": "エフ"
+    }
+  ]
+}
