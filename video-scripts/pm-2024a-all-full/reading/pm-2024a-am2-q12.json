@@ -1,0 +1,315 @@
+{
+  "question_id": "pm-2024a-am2-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_pm_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_pm_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "新しく編成するプロジェクトチームの開発要員投入計画に基づいて PC をレンタルで調達する。調達の条件を満たすレンタル費用の最低金額は何千円か。",
+    "conditions": [
+      "PCのレンタル契約は月初日から月末日までの1か月単位であって、日割りによる精算は行わない。",
+      "PC1台のレンタル料金は月額5千円である。",
+      "台数にかかわらず、レンタルPCの受入れ時のセットアップに2週間、返却時のデータ消去に1週間を要し、この期間はレンタル期間に含める。",
+      "セットアップとデータ消去は、プロジェクトチームの開発要員とは別の要員が行う。",
+      "開発要員は月初日に着任し、月末日に離任する。",
+      "開発要員の役割にかかわらず、共通仕様のPCを1人が1台使用する。",
+      "レンタル期間中にPCを他の開発要員に引き渡す場合、データ消去、セットアップ及び引渡しの期間は不要である。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "350"
+      },
+      {
+        "label_official": "イ",
+        "text": "470"
+      },
+      {
+        "label_official": "ウ",
+        "text": "480"
+      },
+      {
+        "label_official": "エ",
+        "text": "500"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "調達の条件を満たすレンタル費用の最低金額は何千円か。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am2.q12.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。パソコンのレンタル費用。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2.q12.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "新しく編成するプロジェクトチームの開発要員投入計画に基づいて パソコン をレンタルで調達する。調達の条件を満たすレンタル費用の最低金額は何千円か。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "am2.q12.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "パソコンのレンタル契約は月初日から月末日までの1か月単位であって、日割りによる精算は行わない。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "am2.q12.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "パソコン1台のレンタル料金は月額5千円である。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "am2.q12.05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "台数にかかわらず、レンタルパソコンの受入れ時のセットアップに2週間、返却時のデータ消去に1週間を要し、この期間はレンタル期間に含める。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "am2.q12.06",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "セットアップとデータ消去は、プロジェクトチームの開発要員とは別の要員が行う。",
+      "transform_codes": [],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "am2.q12.07",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "開発要員は月初日に着任し、月末日に離任する。",
+      "transform_codes": [],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "am2.q12.08",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "開発要員の役割にかかわらず、共通仕様のパソコンを1人が1台使用する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "am2.q12.09",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "レンタル期間中にパソコンを他の開発要員に引き渡す場合、データ消去、セットアップ及び引渡しの期間は不要である。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "am2.q12.10",
+      "role": "figure_overview",
+      "source_ref": "fig-1",
+      "say": "開発要員の投入計画です。設計者は2月から11月まで、順に2人、4人、4人、4人、2人、2人、2人、2人、2人、2人です。プログラマは4月から11月まで、順に3人、3人、5人、5人、3人、3人、2人、2人です。テスタは6月から9月まで、順に4人、4人、4人、6人です。これら以外の月は各職種とも0人です。合計は1月から、0人、2人、4人、7人、7人、11人、11人、9人、11人、4人、4人、0人です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2.q12.11",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。350。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "am2.q12.12",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。470。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "am2.q12.13",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。480。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "am2.q12.14",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。500。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "am2.q12.15",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "調達の条件を満たすレンタル費用の最低金額は何千円か。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2.q12.16",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解は、イ。470。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2.q12.17",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、470という内容でした。1台につき月額5千円です。準備は2週間、消去は1週間で、いずれも前後の月に必要です。各月で、前の月、当月、次の月の必要台数の最大を取ります。8月に余る2台は9月まで借り続けます。そのまま引き渡せるので、前後の月に追加の台数はいりません。合計94台月に、5千円を掛けて470千円です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2.q12.18",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "パソコンの使用開始月の前月にはセットアップ、使用終了月の翌月には消去が必要です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "not_selected",
+      "judgement_span": "350",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am2.q12.17"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "470",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2.q12.17"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "not_selected",
+      "judgement_span": "480",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am2.q12.17"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "not_selected",
+      "judgement_span": "500",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am2.q12.17"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "開発要員の投入計画です。設計者は2月から11月まで、順に2人、4人、4人、4人、2人、2人、2人、2人、2人、2人です。プログラマは4月から11月まで、順に3人、3人、5人、5人、3人、3人、2人、2人です。テスタは6月から9月まで、順に4人、4人、4人、6人です。これら以外の月は各職種とも0人です。合計は1月から、0人、2人、4人、7人、7人、11人、11人、9人、11人、4人、4人、0人です。"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/pm-2024a-am2-q12.webp"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "am2.q12.17",
+      "kind": "calc",
+      "title": "パソコンのレンタル費用",
+      "rows": [
+        [
+          "1〜6月の台数",
+          "2・4・7・7・11・11"
+        ],
+        [
+          "7〜12月の台数",
+          "11・11・11・11・4・4"
+        ],
+        [
+          "延べ台数",
+          "94台月"
+        ],
+        [
+          "総額",
+          "94 × 5千円 ＝ 470千円"
+        ]
+      ],
+      "pinned_numbers": [
+        "1台につき月額5千円",
+        "準備 2週間",
+        "消去 1週間"
+      ],
+      "progressive": true
+    }
+  ]
+}

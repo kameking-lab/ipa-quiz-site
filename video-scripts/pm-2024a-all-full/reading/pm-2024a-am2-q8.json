@@ -1,0 +1,242 @@
+{
+  "question_id": "pm-2024a-am2-q8",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_pm_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_pm_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "EVM を採用しているプロジェクトにおいて、ある時点のCPIが1.0を下回っていた場合の対処として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "実コストが予算コストを下回っているので、CPI に基づいて完成時総コストを下方修正する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "実コストをCPIで割った値を使って、完成時総コストを見積もり、これを予想値とする。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "超過コストの原因を明確にし、コスト効率を向上させるための対策に取り組むとともに、CPIの値を監視する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "プロジェクトの完成時にはCPIが1.0となることを利用して、CPIが1.0となる完成時期を予測し、スケジュールを見直す。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "コスト効率と対処について、適切なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am2.q8.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。コスト効率と対処。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2.q8.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "EVM を採用しているプロジェクトにおいて、ある時点のCPIが1.0を下回っていた場合の対処として、適切なものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "am2.q8.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。実コストが予算コストを下回っているので、CPI に基づいて完成時総コストを下方修正する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "am2.q8.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。実コストをCPIで割った値を使って、完成時総コストを見積もり、これを予想値とする。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "am2.q8.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。超過コストの原因を明確にし、コスト効率を向上させるための対策に取り組むとともに、CPIの値を監視する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "am2.q8.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。プロジェクトの完成時にはCPIが1.0となることを利用して、CPIが1.0となる完成時期を予測し、スケジュールを見直す。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "am2.q8.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "コスト効率と対処について、適切なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2.q8.08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解は、ウ。超過コストの原因を明確にし、コスト効率を向上させるための対策に取り組むとともに、CPIの値を監視する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2.q8.09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、超過コストの原因を明確にし、コスト効率を向上させるための対策に取り組むとともに、CPIの値を監視するという内容でした。正しいです。CPIが1未満なら、得た出来高より多くのコストを使っています。超過の原因を把握して効率の改善策を実施し、その後のCPIを監視することが、現状に応じた管理行動です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2.q8.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、実コストが予算コストを下回っているので、CPI に基づいて完成時総コストを下方修正するという内容でした。誤りです。CPIはEVをACで割ったコスト効率です。1未満なら出来高に対して実コストが大きい状態なので、費用が予算を下回っていると判断して完成時コストを下げる説明は逆です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2.q8.11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、実コストをCPIで割った値を使って、完成時総コストを見積もり、これを予想値とするという内容でした。誤りです。現在までの実コストをCPIで割っても、残作業を含む完成時総コストの見積りにはなりません。今後も同じ効率を仮定する場合は、完成時総予算とコスト効率の関係を使って見積もります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2.q8.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、プロジェクトの完成時にはCPIが1.0となることを利用して、CPIが1.0となる完成時期を予測し、スケジュールを見直すという内容でした。誤りです。完成したときにCPIが必ず1になるわけではありません。完成時にも費用超過や節約はあり得るため、CPIが1になる時点を納期とみなしてスケジュールを組み直すことはできません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2.q8.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "EVMにおいてCPI、コスト効率指標、が1.0を下回るということは、実績コストが予算、出来高、を超過している状態を意味します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "実コストが予算コストを下回っているので、CPI に基づいて完成時総コストを下方修正する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2.q8.10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "実コストをCPIで割った値を使って、完成時総コストを見積もり、これを予想値とする",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2.q8.11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "超過コストの原因を明確にし、コスト効率を向上させるための対策に取り組むとともに、CPIの値を監視する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2.q8.09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "プロジェクトの完成時にはCPIが1.0となることを利用して、CPIが1.0となる完成時期を予測し、スケジュールを見直す",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2.q8.12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "am2.q8.09",
+        "am2.q8.10",
+        "am2.q8.11",
+        "am2.q8.12"
+      ],
+      "kind": "compare",
+      "title": "コスト効率と対処",
+      "rows": [
+        [
+          "ア 実コストが予算コストを下回っているので",
+          "誤りです"
+        ],
+        [
+          "イ 実コストをCPIで割った値を使って",
+          "誤りです"
+        ],
+        [
+          "ウ 超過コストの原因を明確にし",
+          "正しいです"
+        ],
+        [
+          "エ プロジェクトの完成時にはCPIが1.0となることを利用して",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "am2.q8.10": 0,
+        "am2.q8.11": 1,
+        "am2.q8.09": 2,
+        "am2.q8.12": 3
+      }
+    }
+  ]
+}

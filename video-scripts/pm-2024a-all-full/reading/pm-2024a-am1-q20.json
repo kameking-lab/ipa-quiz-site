@@ -1,0 +1,203 @@
+{
+  "question_id": "pm-2024a-am1-q20",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "サービスマネジメントにおいて、中断したサービスを復旧させるときの目標を定めた指標に、RTO(目標復旧時間),RPO(目標復旧時点) 及び RLO (目標復旧レベル)がある。RTOとRLOとを定めた例として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "サービスが中断する3時間前の時点の状態にデータを復旧し、利用者の50%以上にサービスを提供できるようにする。"
+      },
+      {
+        "label_official": "イ",
+        "text": "サービスが中断する直前の状態にデータを復旧し、当日のサービス終了時刻を,サービスが中断していた時間だけ延長する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "サービスの中断から1時間以内に、中断する1時間前の時点の状態にデータを復旧する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "サービスの中断から1日以内に、中断したサービスのうちの重要なサービスに限定してサービスを復旧する。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "RTOとRLOとを定めた例として、適切なものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am1.q20.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。サービス復旧の目標。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1.q20.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "サービスマネジメントにおいて、中断したサービスを復旧させるときの目標を定めた指標に、RTO、目標復旧時間、、RPO、目標復旧時点、 及び RLO 、目標復旧レベル、がある。RTOとRLOとを定めた例として、適切なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1.q20.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。サービスが中断する3時間前の時点の状態にデータを復旧し、利用者の50パーセント以上にサービスを提供できるようにする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "am1.q20.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。サービスが中断する直前の状態にデータを復旧し、当日のサービス終了時刻を、サービスが中断していた時間だけ延長する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "am1.q20.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。サービスの中断から1時間以内に、中断する1時間前の時点の状態にデータを復旧する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "am1.q20.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。サービスの中断から1日以内に、中断したサービスのうちの重要なサービスに限定してサービスを復旧する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "am1.q20.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "RTOとRLOとを定めた例として、適切なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1.q20.08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解は、エ。サービスの中断から1日以内に、中断したサービスのうちの重要なサービスに限定してサービスを復旧する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am1.q20.09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、サービスの中断から1日以内に、中断したサービスのうちの重要なサービスに限定してサービスを復旧するという内容でした。RTOは中断から復旧までに許容する時間、RLOは復旧させるサービスの範囲や処理能力などの水準です。エでは中断から1日以内がRTO、重要なサービスに限定がRLOに当たるので正解です。RPOはどの時点のデータまで戻すかを示し、中断する何時間前などと表します。アはRPOとRLO、ウはRTOとRPOの組合せです。イの中断直前へのデータ復旧はRPOですが、営業時間の延長は復旧時間や復旧レベルそのものの目標ではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am1.q20.10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "RTOは中断から復旧までに許容する時間、RLOは復旧させるサービスの範囲や処理能力などの水準です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "サービスが中断する3時間前の時点の状態にデータを復旧し、利用者の50%以上にサービスを提供できるようにする",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am1.q20.09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "サービスが中断する直前の状態にデータを復旧し、当日のサービス終了時刻を,サービスが中断していた時間だけ延長する",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am1.q20.09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "サービスの中断から1時間以内に、中断する1時間前の時点の状態にデータを復旧する",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am1.q20.09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "サービスの中断から1日以内に、中断したサービスのうちの重要なサービスに限定してサービスを復旧する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am1.q20.09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(目標復旧時間)",
+      "meaning": "、目標復旧時間、",
+      "reading": "、目標復旧時間、"
+    },
+    {
+      "literal": "(目標復旧時点)",
+      "meaning": "、目標復旧時点、",
+      "reading": "、目標復旧時点、"
+    },
+    {
+      "literal": "(目標復旧レベル)",
+      "meaning": "、目標復旧レベル、",
+      "reading": "、目標復旧レベル、"
+    },
+    {
+      "literal": "%",
+      "meaning": "パーセント",
+      "reading": "パーセント"
+    }
+  ]
+}

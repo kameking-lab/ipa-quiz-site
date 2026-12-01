@@ -1,0 +1,215 @@
+{
+  "question_id": "pm-2024a-am1-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "式A+B×Cの逆ポーランド表記法による表現として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "+×CBA"
+      },
+      {
+        "label_official": "イ",
+        "text": "×+ABC"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ABC×+"
+      },
+      {
+        "label_official": "エ",
+        "text": "CBA+×"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "式A+B×Cの逆ポーランド表記法による表現として、適切なものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am1.q2.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。数式の表記法。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1.q2.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "式エー足す、ビー掛けるシーの逆ポーランド表記法による表現として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1.q2.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。足す掛けるCBA。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "am1.q2.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。掛ける足すABC。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "am1.q2.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。エー、ビー、シー、掛け算、足し算。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "am1.q2.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。CBA足す掛ける。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "am1.q2.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "式エー足す、ビー掛けるシーの逆ポーランド表記法による表現として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1.q2.08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解は、ウ。エー、ビー、シー、掛け算、足し算。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am1.q2.09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、エー、ビー、シー、掛け算、足し算という内容でした。逆ポーランド表記法、後置記法、では、演算子をオペランドの後に記述します。式エー足す、ビー掛けるシーは、まずビー掛けるシーを計算し、その結果にエーを加算するという優先順位に従うため、ビーとシーの積はBC掛けるとなり、その結果とエーの和はエー、ビー、シー、掛け算、足し算となります。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am1.q2.10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "逆ポーランド表記法、後置記法、では、演算子をオペランドの後に記述します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "+×CBA",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am1.q2.09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "×+ABC",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am1.q2.09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "ABC×+",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am1.q2.09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "CBA+×",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am1.q2.09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A+B×C",
+      "meaning": "エー足す、ビー掛けるシー",
+      "reading": "エー足す、ビー掛けるシー"
+    },
+    {
+      "literal": "+",
+      "meaning": "足す",
+      "reading": "足す"
+    },
+    {
+      "literal": "×",
+      "meaning": "掛ける",
+      "reading": "掛ける"
+    },
+    {
+      "literal": "ABC×+",
+      "meaning": "エー、ビー、シー、掛け算、足し算",
+      "reading": "エー、ビー、シー、掛け算、足し算"
+    }
+  ]
+}

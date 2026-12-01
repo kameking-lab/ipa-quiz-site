@@ -1,0 +1,241 @@
+{
+  "question_id": "pm-2024a-am2-q5",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_pm_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_pm_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "あるプロジェクトの作業が図のとおり計画されているとき、最短日数で終了するためには、作業Hはプロジェクトの開始から遅くとも何日経過した後に開始しなければならないか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "12"
+      },
+      {
+        "label_official": "イ",
+        "text": "14"
+      },
+      {
+        "label_official": "ウ",
+        "text": "18"
+      },
+      {
+        "label_official": "エ",
+        "text": "21"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "最短で終えるには、作業Hは遅くとも開始から何日後に始めますか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am2.q5.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。作業の開始時期。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2.q5.02",
+      "role": "figure_notice",
+      "source_ref": "fig-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "am2.q5.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "あるプロジェクトの作業が図のとおり計画されているとき、最短日数で終了するためには、作業エイチはプロジェクトの開始から遅くとも何日経過した後に開始しなければならないか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2.q5.04",
+      "role": "figure_overview",
+      "source_ref": "fig-1",
+      "say": "開始から作業エー、ビー、シーに分かれます。日数は順に8日、5日、12日です。エーの後は、10日のディーと8日のエフに分かれます。ビーの後は9日のイーです。ディーとイーが終わると、12日のジーを始められます。作業エイチは、シー、ディー、イーが終わってから始めます。エイチは5日、続くアイは4日です。エフ、ジー、アイがすべて終われば完了です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2.q5.05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。12。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "am2.q5.06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。14。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "am2.q5.07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。18。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "am2.q5.08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。21。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "am2.q5.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "最短で終えるには、作業エイチは遅くとも開始から何日後に始めますか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2.q5.10",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解は、エ。21。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2.q5.11",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、21という内容でした。作業エーは8日、ディーは10日、ジーは12日です。この経路が最長で、合計30日です。エイチは5日、続くアイは4日なので、合計9日かかります。30日から9日を引くと、エイチは開始から21日後までに始めれば間に合います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2.q5.12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "最長の経路はエーから次へ、ディーから次へ、ジーで、8足す10足す12イコール30日です。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "not_selected",
+      "judgement_span": "12",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am2.q5.11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "not_selected",
+      "judgement_span": "14",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am2.q5.11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "not_selected",
+      "judgement_span": "18",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am2.q5.11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "21",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2.q5.11"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "開始から作業エー、ビー、シーに分かれます。日数は順に8日、5日、12日です。エーの後は、10日のディーと8日のエフに分かれます。ビーの後は9日のイーです。ディーとイーが終わると、12日のジーを始められます。作業エイチは、シー、ディー、イーが終わってから始めます。エイチは5日、続くアイは4日です。エフ、ジー、アイがすべて終われば完了です。"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/pm-2024a-am2-q5.webp"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "am2.q5.11",
+      "kind": "calc",
+      "title": "作業の開始時期",
+      "rows": [
+        [
+          "全体の最短日数",
+          "8 + 10 + 12 ＝ 30日"
+        ],
+        [
+          "H以降の日数",
+          "5 + 4 ＝ 9日"
+        ],
+        [
+          "Hを始める最も遅い時点",
+          "30 − 9 ＝ 開始から21日後"
+        ]
+      ],
+      "pinned_numbers": [
+        "A 8日",
+        "D 10日",
+        "G 12日",
+        "H 5日",
+        "I 4日"
+      ],
+      "progressive": true
+    }
+  ]
+}

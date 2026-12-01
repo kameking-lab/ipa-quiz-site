@@ -1,0 +1,180 @@
+{
+  "question_id": "pm-2024a-am1-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "AIにおける教師あり学習での交差検証に関する記述はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "過学習を防ぐために、回帰モデルに複雑さを表すペナルティ項を加え、訓練データへ過剰に適合しないようにモデルを調整する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "学習の精度を高めるために、複数の異なるアルゴリズムのモデルで学習し、学習の結果は組み合わせて評価する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "学習モデルの汎化性能を高めるために、単一のモデルで関連する複数の課題を学習することによって、課題間に共通する要因を獲得する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "学習モデルの汎化性能を評価するために、データを複数のグループに分割し、一部を学習に残りを評価に使い、順にグループを入れ替えて学習と評価を繰り返す。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "AIにおける教師あり学習での交差検証に関する記述はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am1.q1.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。教師あり学習の評価。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1.q1.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーアイにおける教師あり学習での交差検証に関する記述はどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1.q1.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。過学習を防ぐために、回帰モデルに複雑さを表すペナルティ項を加え、訓練データへ過剰に適合しないようにモデルを調整する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "am1.q1.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。学習の精度を高めるために、複数の異なるアルゴリズムのモデルで学習し、学習の結果は組み合わせて評価する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "am1.q1.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。学習モデルの汎化性能を高めるために、単一のモデルで関連する複数の課題を学習することによって、課題間に共通する要因を獲得する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "am1.q1.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。学習モデルの汎化性能を評価するために、データを複数のグループに分割し、一部を学習に残りを評価に使い、順にグループを入れ替えて学習と評価を繰り返す。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "am1.q1.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エーアイにおける教師あり学習での交差検証に関する記述はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1.q1.08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解は、エ。学習モデルの汎化性能を評価するために、データを複数のグループに分割し、一部を学習に残りを評価に使い、順にグループを入れ替えて学習と評価を繰り返す。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am1.q1.09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、学習モデルの汎化性能を評価するために、データを複数のグループに分割し、一部を学習に残りを評価に使い、順にグループを入れ替えて学習と評価を繰り返すという内容でした。交差検証は、データを複数のグループに分割し、学習用と評価用の役割を入れ替えながら学習、評価を繰り返す方法です。特定の一回の分割に評価が左右されにくくなり、未知データに対する汎化性能の推定に使えるため、エが正解です。アは複雑さへのペナルティを加える正則化、イは複数モデルを組み合わせるアンサンブル学習、ウは関連する課題を同時に学ぶマルチタスク学習です。交差検証そのものが学習モデルの出力を多数決で統合する方式なのではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am1.q1.10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "交差検証は、データを複数のグループに分割し、学習用と評価用の役割を入れ替えながら学習、評価を繰り返す方法です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "not_selected",
+      "judgement_span": "過学習を防ぐために、回帰モデルに複雑さを表すペナルティ項を加え、訓練データへ過剰に適合しないようにモデルを調整する",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am1.q1.09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "not_selected",
+      "judgement_span": "学習の精度を高めるために、複数の異なるアルゴリズムのモデルで学習し、学習の結果は組み合わせて評価する",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am1.q1.09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "not_selected",
+      "judgement_span": "学習モデルの汎化性能を高めるために、単一のモデルで関連する複数の課題を学習することによって、課題間に共通する要因を獲得する",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am1.q1.09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "学習モデルの汎化性能を評価するために、データを複数のグループに分割し、一部を学習に残りを評価に使い、順にグループを入れ替えて学習と評価を繰り返す",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am1.q1.09"
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "question_id": "pm-2024a-am1-q5",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "Webアプリケーションサーバの信頼性に関する記述のうち、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "コールドスタンバイ構成で稼働しているサーバに障害が発生した場合、サービスは中断しないが、トランザクションは継続できない。"
+      },
+      {
+        "label_official": "イ",
+        "text": "コールドスタンバイ構成で稼働しているサーバに障害が発生した場合、サービスは中断するが、トランザクションは継続できる。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "セッションを共有しないクラスタ構成で1台のサーバに障害が発生した場合、サービスは継続できないが、トランザクションは継続できる。"
+      },
+      {
+        "label_official": "エ",
+        "text": "セッションを共有するクラスタ構成で1台のサーバに障害が発生した場合、サービス及びトランザクションは継続できる。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "Webアプリケーションサーバの信頼性に関する記述のうち、適切なものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am1.q5.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。サーバの信頼性。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1.q5.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ウェブアプリケーションサーバの信頼性に関する記述のうち、適切なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1.q5.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。コールドスタンバイ構成で稼働しているサーバに障害が発生した場合、サービスは中断しないが、トランザクションは継続できない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "am1.q5.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。コールドスタンバイ構成で稼働しているサーバに障害が発生した場合、サービスは中断するが、トランザクションは継続できる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "am1.q5.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。セッションを共有しないクラスタ構成で1台のサーバに障害が発生した場合、サービスは継続できないが、トランザクションは継続できる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "am1.q5.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。セッションを共有するクラスタ構成で1台のサーバに障害が発生した場合、サービス及びトランザクションは継続できる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "am1.q5.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ウェブアプリケーションサーバの信頼性に関する記述のうち、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1.q5.08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解は、エ。セッションを共有するクラスタ構成で1台のサーバに障害が発生した場合、サービス及びトランザクションは継続できる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am1.q5.09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、セッションを共有するクラスタ構成で1台のサーバに障害が発生した場合、サービス及びトランザクションは継続できるという内容でした。セッションを共有するクラスタ構成では、複数のサーバが互いにセッション情報を共有、管理しているため、たとえ1台のサーバに障害が発生しても、残りの健全なサーバが処理を引き継ぐことができます。これにより、サービスの中断を防ぎ、進行中のトランザクションも継続して処理することが可能です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am1.q5.10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "セッションを共有するクラスタ構成では、複数のサーバが互いにセッション情報を共有、管理しているため、たとえ1台のサーバに障害が発生しても、残りの健全なサーバが処理を引き継ぐことができます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "コールドスタンバイ構成で稼働しているサーバに障害が発生した場合、サービスは中断しないが、トランザクションは継続できない",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am1.q5.09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "コールドスタンバイ構成で稼働しているサーバに障害が発生した場合、サービスは中断するが、トランザクションは継続できる",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am1.q5.09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "セッションを共有しないクラスタ構成で1台のサーバに障害が発生した場合、サービスは継続できないが、トランザクションは継続できる",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am1.q5.09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "セッションを共有するクラスタ構成で1台のサーバに障害が発生した場合、サービス及びトランザクションは継続できる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am1.q5.09"
+    }
+  ]
+}

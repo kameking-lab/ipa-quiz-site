@@ -1,0 +1,261 @@
+{
+  "question_id": "pm-2024a-am2-q25",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_pm_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_pm_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "公開された実証コード (PoC: Proof of Concept) を使って、インターネットからWeb サーバを狙う攻撃がある。こういった攻撃に自社の Web サーバが侵害される被害を未然に防ぐ対策として、最も効果があるものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "JIS Q 27001:2023 で規定される“人的管理策”にのっとり、自社の Web サーバについての秘密情報を持ち出すおそれがない人物か、職員採用時に厳格な適格性検査を行う。"
+      },
+      {
+        "label_official": "イ",
+        "text": "SNS サイトやダークウェブを巡回し、自社の Web サーバについて秘密として管理している情報が売買されていないことを確認する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "自社の Web サーバで使用しているソフトウェアの脆弱性情報を確認し、ワークアラウンドの実施又は脆弱性修正プログラムの適用を行う。"
+      },
+      {
+        "label_official": "エ",
+        "text": "ファイアウォールを用いて外部との通信を記録し、自社の Web サーバから不審な宛先への通信が発生していないか調査する。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "こういった攻撃に自社の Web サーバが侵害される被害を未然に防ぐ対策として、最も効果があるものはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am2.q25.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問25。ウェブサーバの防御。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2.q25.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "公開された実証コード 、PoC、Proof of Concept、 を使って、インターネットからウェブ サーバを狙う攻撃がある。こういった攻撃に自社の ウェブ サーバが侵害される被害を未然に防ぐ対策として、最も効果があるものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2.q25.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。JIS キュー 27001、2023 で規定される人的管理策にのっとり、自社の ウェブ サーバについての秘密情報を持ち出すおそれがない人物か、職員採用時に厳格な適格性検査を行う。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "am2.q25.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。SNS サイトやダークウェブを巡回し、自社の ウェブ サーバについて秘密として管理している情報が売買されていないことを確認する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "am2.q25.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。自社の ウェブ サーバで使用しているソフトウェアの脆弱性情報を確認し、ワークアラウンドの実施又は脆弱性修正プログラムの適用を行う。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "am2.q25.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ファイアウォールを用いて外部との通信を記録し、自社の ウェブ サーバから不審な宛先への通信が発生していないか調査する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "am2.q25.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "こういった攻撃に自社の ウェブ サーバが侵害される被害を未然に防ぐ対策として、最も効果があるものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2.q25.08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解は、ウ。自社の ウェブ サーバで使用しているソフトウェアの脆弱性情報を確認し、ワークアラウンドの実施又は脆弱性修正プログラムの適用を行う。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2.q25.09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、自社の ウェブ サーバで使用しているソフトウェアの脆弱性情報を確認し、ワークアラウンドの実施又は脆弱性修正プログラムの適用を行うという内容でした。正しいです。公開された実証コードで狙える弱点を残さないことが、侵害を未然に防ぐ直接の対策です。対象ソフトウェアの脆弱性情報を確認し、修正プログラムや回避策によって攻撃の成立を防ぎます。出題当時の脆弱性対策の文脈に基づきます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2.q25.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、JIS キュー 27001、2023 で規定される人的管理策にのっとりという内容でした。誤りです。採用時の適格性検査は内部からの情報持出しなどへの対策です。公開された実証コードで外部から脆弱性を突く攻撃には、その脆弱性を修正する方が直接的です。出題当時のJIS キュー 27001、2023の文脈に基づきます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2.q25.11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、SNS サイトやダークウェブを巡回し、自社の ウェブ サーバについて秘密として管理している情報が売買されていないことを確認するという内容でした。誤りです。実証コードは公開された脆弱性の情報を利用する場合があり、自社の秘密情報の売買を確認するだけでは防げません。ウェブサーバのソフトウェアに弱点が残っているかを確認し、対処する必要があります。出題当時の脆弱性対策の文脈に基づきます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2.q25.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、ファイアウォールを用いて外部との通信を記録し、自社の ウェブ サーバから不審な宛先への通信が発生していないか調査するという内容でした。誤りです。外向きの不審な通信の調査は、侵害後の兆候を見つけるのに役立ちます。しかし、外部から脆弱性を悪用されること自体を未然に防ぐには、攻撃対象の弱点を修正、回避する方が直接的です。出題当時の脆弱性対策の文脈に基づきます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2.q25.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "公開された実証コード、PoC、を用いた攻撃は、ウェブサーバで使用されるソフトウェアの既知の脆弱性を悪用することが一般的です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "not_selected",
+      "judgement_span": "JIS Q 27001:2023 で規定される“人的管理策”にのっとり",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2.q25.10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "not_selected",
+      "judgement_span": "SNS サイトやダークウェブを巡回し、自社の Web サーバについて秘密として管理している情報が売買されていないことを確認する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2.q25.11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "自社の Web サーバで使用しているソフトウェアの脆弱性情報を確認し、ワークアラウンドの実施又は脆弱性修正プログラムの適用を行う",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2.q25.09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "not_selected",
+      "judgement_span": "ファイアウォールを用いて外部との通信を記録し、自社の Web サーバから不審な宛先への通信が発生していないか調査する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2.q25.12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(PoC、Proof of Concept)",
+      "meaning": "、PoC、Proof of Concept、",
+      "reading": "、PoC、Proof of Concept、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "am2.q25.09",
+        "am2.q25.10",
+        "am2.q25.11",
+        "am2.q25.12"
+      ],
+      "kind": "compare",
+      "title": "ウェブサーバの防御",
+      "rows": [
+        [
+          "ア JIS Q 27001:2023 で規定される“人的管理策”に",
+          "誤りです"
+        ],
+        [
+          "イ SNS サイトやダークウェブを巡回し",
+          "誤りです"
+        ],
+        [
+          "ウ 自社の Web サーバで使用しているソフトウェアの脆弱性情報を",
+          "正しいです"
+        ],
+        [
+          "エ ファイアウォールを用いて外部との通信を記録し",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "am2.q25.10": 0,
+        "am2.q25.11": 1,
+        "am2.q25.09": 2,
+        "am2.q25.12": 3
+      }
+    }
+  ]
+}

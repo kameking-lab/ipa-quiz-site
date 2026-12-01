@@ -1,0 +1,175 @@
+{
+  "question_id": "pm-2024a-am1-q15",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "DNSキャッシュポイズニング攻撃に対して有効な対策はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "DNSサーバにおいて、侵入したマルウェアをリアルタイムに隔離する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "DNS問合せに使用するDNSヘッダー内のIDを固定せずにランダムに変更する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "DNS問合せに使用する送信元ポート番号を53番に固定する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "外部からのDNS問合せに対しては、宛先ポート番号53のものだけに応答する。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "DNSキャッシュポイズニング攻撃に対して有効な対策はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am1.q15.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。DNSの安全対策。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1.q15.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "DNSキャッシュポイズニング攻撃に対して有効な対策はどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "am1.q15.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。DNSサーバにおいて、侵入したマルウェアをリアルタイムに隔離する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "am1.q15.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。DNS問合せに使用するDNSヘッダー内のIDを固定せずにランダムに変更する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "am1.q15.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。DNS問合せに使用する送信元ポート番号を53番に固定する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "am1.q15.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。外部からのDNS問合せに対しては、宛先ポート番号53のものだけに応答する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "am1.q15.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "DNSキャッシュポイズニング攻撃に対して有効な対策はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1.q15.08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解は、イ。DNS問合せに使用するDNSヘッダー内のIDを固定せずにランダムに変更する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am1.q15.09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、DNS問合せに使用するDNSヘッダー内のIDを固定せずにランダムに変更するという内容でした。DNSキャッシュポイズニング攻撃は、DNSサーバのキャッシュに偽のDNS情報を注入し、不正なサイトへ誘導するものです。攻撃者はDNSヘッダー内のIDや送信元ポート番号を推測して偽の応答を注入しようとするため、これらの値を予測不可能なようにランダムに変更することで、攻撃の成功を困難にできます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am1.q15.10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "DNSキャッシュポイズニング攻撃は、DNSサーバのキャッシュに偽のDNS情報を注入し、不正なサイトへ誘導するものです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "not_selected",
+      "judgement_span": "DNSサーバにおいて、侵入したマルウェアをリアルタイムに隔離する",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am1.q15.09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "DNS問合せに使用するDNSヘッダー内のIDを固定せずにランダムに変更する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am1.q15.09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "not_selected",
+      "judgement_span": "DNS問合せに使用する送信元ポート番号を53番に固定する",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am1.q15.09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "not_selected",
+      "judgement_span": "外部からのDNS問合せに対しては、宛先ポート番号53のものだけに応答する",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am1.q15.09"
+    }
+  ]
+}
