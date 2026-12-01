@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。懸崖鉢とスイレンです。",
+      "say": "正解はイ。懸崖鉢とスイレンの組み合わせです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -123,7 +123,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "懸崖仕立て向きの鉢と水生植物のスイレンを組み合わせている点が不適切です。",
+      "say": "イは、懸崖鉢にスイレンを合わせました。懸崖鉢は枝が鉢より下に垂れる仕立てなどに使います。スイレンは水に育つ植物なので、この用途とは違います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。輪型鉢と和物は適切な対応です。",
+      "say": "ロは、輪型鉢と和物の組み合わせでした。この設問では輪型鉢を和風の植栽に使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。蘭鉢とラン類は用途が合っています。",
+      "say": "ハの蘭鉢は、ランを育てるための鉢です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。プランターで花苗を植える組合せは適切です。",
+      "say": "ニのプランターは、花の苗をまとめて植える用途にも使えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "植物の形と、栽培に必要な水や空間に合う鉢を選びます。",
+      "say": "鉢は植物の育つ場所や、枝をどんな形に仕立てるかに合わせて選びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -184,7 +184,7 @@
       "verdict": "incorrect",
       "judgement_span": "輪型鉢 ― 和物",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -200,7 +200,7 @@
       "verdict": "incorrect",
       "judgement_span": "プランター ― 花苗",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -214,6 +214,27 @@
       "literal": "―",
       "meaning": "組合せの区切り",
       "reading": "と"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "鉢と用途",
+      "rows": [
+        [
+          "懸崖鉢",
+          "鉢より下に枝が垂れる仕立て"
+        ],
+        [
+          "蘭鉢",
+          "ランを植える"
+        ],
+        [
+          "プランター",
+          "花苗などを植える"
+        ]
+      ]
     }
   ]
 }

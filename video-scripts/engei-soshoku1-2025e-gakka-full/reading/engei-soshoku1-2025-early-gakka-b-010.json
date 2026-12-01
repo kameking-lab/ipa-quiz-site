@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。質的短日植物です。",
+      "say": "正解はイ。短い日長が開花に必要なのは、質的短日植物です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -123,7 +123,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "短日が開花に不可欠という定義に合います。",
+      "say": "イの質的短日植物は、日長が決められた時間以下にならないと開花しません。日長は一日の明るい時間の長さです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。長日を必須とする分類なので逆です。",
+      "say": "ロの質的長日植物は、長い日長が開花の条件です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。短日で開花が促進される分類で、必須条件とする本問とは異なります。",
+      "say": "ハの量的短日植物は、日が短いと開花が促されますが、短日が必須ではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。長日で開花が促進される分類です。",
+      "say": "ニの量的長日植物は、日が長いと開花が促される分類です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "短日が開花に不可欠な場合と、短日で開花しやすくなる場合を区別します。",
+      "say": "短日か長日かと、その日長が必須か開花を早めるだけかの2つで分類します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "量的短日植物",
       "error_span": "量的短日植物",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -209,6 +209,31 @@
       "literal": "B群 10",
       "meaning": "公式問題用紙の群と問番号",
       "reading": "ビー群10番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "日長と開花の分類",
+      "rows": [
+        [
+          "質的短日",
+          "短日が必須"
+        ],
+        [
+          "質的長日",
+          "長日が必須"
+        ],
+        [
+          "量的短日",
+          "短日で開花が促進"
+        ],
+        [
+          "量的長日",
+          "長日で開花が促進"
+        ]
+      ]
     }
   ]
 }

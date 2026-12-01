@@ -117,7 +117,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。窒素、りん酸、カリウムの順に、成分がパーセントで表示されている、という記述です。",
+      "say": "正解はイ。肥料の数字は、窒素、りん酸、カリウムの順に割合を示します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "肥料成分の表示は、窒素、りん酸、カリウムの順です。この表示では、それぞれ十、十、八パーセントを表します。",
+      "say": "イは、窒素、りん酸、カリウムの順でした。例の数字は左から10、10、8です。したがって窒素が10パーセント、りん酸が10パーセント、カリウムが8パーセントです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -138,7 +138,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "肥料袋の三つの数字は、成分の順番と百分率を一緒に確認します。",
+      "say": "数字そのものを読む前に、左からどの成分を表すかを確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,6 +194,27 @@
       "literal": "％",
       "meaning": "百分率",
       "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "肥料表示の3つの数字",
+      "rows": [
+        [
+          "左",
+          "窒素10%"
+        ],
+        [
+          "中央",
+          "りん酸10%"
+        ],
+        [
+          "右",
+          "カリウム8%"
+        ]
+      ]
     }
   ]
 }

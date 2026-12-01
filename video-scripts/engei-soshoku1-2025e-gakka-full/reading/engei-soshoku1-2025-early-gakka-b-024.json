@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。エルイーディーです。",
+      "say": "正解はニ。エルイーディーは照明用で、温室の冷房には使いません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -123,7 +123,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "エルイーディーは冷房設備ではありません。",
+      "say": "ニのエルイーディーは光を出す部品です。植物に光を当てる照明であり、温室を冷やす設備ではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。ヒートポンプは冷房に利用できます。",
+      "say": "イのヒートポンプは熱を移動させて、温室を冷やすことができます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。細霧による気化冷却に利用します。",
+      "say": "ロの細霧ノズルは細かな水滴を出します。水が蒸発すると周りから熱を奪います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。換気による熱の排出に利用します。",
+      "say": "ハの換気扇は、室内の熱い空気を外に出します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "温室の設備は、温度を下げるものと光を補うものを用途で区別します。",
+      "say": "温室の冷房設備かどうかは、空気を冷やすか、熱を外に出すかで見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -184,7 +184,7 @@
       "verdict": "incorrect",
       "judgement_span": "細霧ノズル",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -214,6 +214,31 @@
       "literal": "LED",
       "meaning": "用語の表記または略号",
       "reading": "エルイーディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "温室設備の働き",
+      "rows": [
+        [
+          "ヒートポンプ",
+          "熱を移動"
+        ],
+        [
+          "細霧ノズル",
+          "水の蒸発で冷やす"
+        ],
+        [
+          "換気扇",
+          "熱い空気を外へ"
+        ],
+        [
+          "LED",
+          "照明"
+        ]
+      ]
     }
   ]
 }
