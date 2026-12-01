@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は2番。雇用動向調査です。",
+      "say": "正解は2番。転職前後の賃金変動を公表するのは雇用動向調査です。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -134,7 +134,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": null,
-      "say": "2番。雇用動向調査が入離職・移動の実態や転職前後の賃金変動を扱う。",
+      "say": "2番の雇用動向調査は、就職や離職による労働力の動きを調べます。移る前と後の賃金も比較します。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": null,
-      "say": "1番。賃金構造基本統計調査は賃金の構造や水準を把握するもので、設問の労働力移動を主目的とする調査ではありません。",
+      "say": "1番の賃金構造基本統計調査は、職種や年齢などで賃金の水準を把握します。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -156,7 +156,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": null,
-      "say": "3番。就労条件総合調査は労働時間制度や賃金制度などの労働条件を扱う。",
+      "say": "3番の就労条件総合調査は、労働時間や賃金の制度を扱います。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -167,7 +167,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": null,
-      "say": "4番。毎月勤労統計調査は月々の給与、労働時間、雇用などの変動を扱う。",
+      "say": "4番の毎月勤労統計調査は、月々の給与、労働時間、雇用などの変化を扱います。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -178,7 +178,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": null,
-      "say": "5番。職業安定業務統計は求人・求職などの職業紹介業務の状況を扱う。",
+      "say": "5番の職業安定業務統計は、求人、求職など職業紹介の状況を扱います。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -189,7 +189,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "調査の名称は、誰のどのような動きを調べるかと結びつけましょう。",
+      "say": "賃金だけでなく、転職前と後を比べる調査名を選びます。",
       "transform_codes": [
         "format"
       ],
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "賃金構造基本統計調査",
       "error_span": "賃金構造基本統計調査",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -218,7 +218,7 @@
       "verdict": "incorrect",
       "judgement_span": "就労条件総合調査",
       "error_span": "就労条件総合調査",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -226,7 +226,7 @@
       "verdict": "incorrect",
       "judgement_span": "毎月勤労統計調査",
       "error_span": "毎月勤労統計調査",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -234,7 +234,7 @@
       "verdict": "incorrect",
       "judgement_span": "職業安定業務統計",
       "error_span": "職業安定業務統計",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -242,6 +242,38 @@
     {
       "claim": "雇用動向調査の目的と転職入職者の賃金変動。",
       "source": "https://www.mhlw.go.jp/toukei/list/9-23-1.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-2",
+        "reason-1",
+        "reason-3",
+        "reason-4",
+        "reason-5"
+      ],
+      "kind": "term_list",
+      "title": "雇用と賃金の主な調査",
+      "rows": [
+        [
+          "雇用動向",
+          "入離職・転職前後の賃金"
+        ],
+        [
+          "賃金構造",
+          "年齢や職種などで見た賃金"
+        ],
+        [
+          "就労条件",
+          "労働時間や賃金の制度"
+        ],
+        [
+          "毎月勤労",
+          "月ごとの給与・労働時間・雇用"
+        ]
+      ],
+      "caption": "転職の前後を追うのは雇用動向調査"
     }
   ]
 }

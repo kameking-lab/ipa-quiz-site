@@ -133,7 +133,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は3番。行動をうまくできるかを結果予期、結果が何かを効力予期とする記述です。",
+      "say": "正解は3番。効力予期と結果予期の意味が逆です。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": null,
-      "say": "3番。遂行できるという見込みが効力予期、行動の結果の見込みが結果予期であり、設問は逆です。",
+      "say": "3番は、行動をできる見込みと、その結果の見込みを入れ替えています。できそうかが効力予期、やると何が起こりそうかが結果予期です。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -155,7 +155,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": null,
-      "say": "1番。本人が次第に自分の力で行動するよう支えるという方向は適切です。",
+      "say": "1番の自分で行動できるようにする支援は、本人が主役となる方向です。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -166,7 +166,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": null,
-      "say": "2番。自己モニタリングを身に付けることは、行動のセルフコントロールに役立つ。",
+      "say": "2番の自己モニタリングは、行動を自分で観察し、調整に役立てる方法です。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -177,7 +177,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": null,
-      "say": "4番。できた行動へ自分で報酬を与えるという自己強化の説明は適切です。",
+      "say": "4番の自己強化は、できた行動に自分で報いを与え、続きやすくする方法です。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -188,7 +188,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": null,
-      "say": "5番。本人の結果の捉え方を確認し、必要なフィードバックを行うことは適切です。",
+      "say": "5番のフィードバックは、結果を本人がどう捉えたかを確かめてから伝えます。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -199,7 +199,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "自分が行動できるかと、行動がどんな結果を生むかは別の見通しです。",
+      "say": "行動できそうかと、その行動で望む結果が出そうかを別々に考えます。",
       "transform_codes": [
         "format"
       ],
@@ -212,7 +212,7 @@
       "verdict": "incorrect",
       "judgement_span": "方策の実行の段階より、クライエントはキャリアコンサルタントから少しずつ離れ、 自身の力による行動を開始していく。",
       "error_span": "方策の実行の段階より、クライエントはキャリアコンサルタントから少しずつ離れ、 自身の力による行動を開始していく。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -220,7 +220,7 @@
       "verdict": "incorrect",
       "judgement_span": "自律的行動のためのセルフコントロールには、自己モニタリングを習得しておくこ とが効果的である。",
       "error_span": "自律的行動のためのセルフコントロールには、自己モニタリングを習得しておくこ とが効果的である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -236,7 +236,7 @@
       "verdict": "incorrect",
       "judgement_span": "目指す行動を獲得する際の自己強化とは、行動がうまくできたときに、その行動に 対して、自分をほめたたえたり、予め決めたほうびを得るというやり方である。",
       "error_span": "目指す行動を獲得する際の自己強化とは、行動がうまくできたときに、その行動に 対して、自分をほめたたえたり、予め決めたほうびを得るというやり方である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -244,8 +244,26 @@
       "verdict": "incorrect",
       "judgement_span": "キャリアコンサルタントは、結果に対するクライエントの判断が適切に下されてい るかを確認し、フィードバックを行う。",
       "error_span": "キャリアコンサルタントは、結果に対するクライエントの判断が適切に下されてい るかを確認し、フィードバックを行う。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-3",
+      "kind": "compare",
+      "title": "行動に関する2つの予期",
+      "rows": [
+        [
+          "効力予期",
+          "その行動を自分にできそうか"
+        ],
+        [
+          "結果予期",
+          "その行動で望む結果が出そうか"
+        ]
+      ],
+      "caption": "「できるか」と「何が起きるか」"
     }
   ]
 }

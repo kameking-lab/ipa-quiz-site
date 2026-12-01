@@ -179,7 +179,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は3番。退職者とつながりを作り、再入社を促すアルムナイ採用の説明です。",
+      "say": "正解は3番。退職した社員に戻ってきてもらうアルムナイ採用です。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -190,7 +190,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": null,
-      "say": "3番。退職者を卒業生としてネットワーク化し、再入社を促すというアルムナイ採用の説明は適切です。",
+      "say": "3番のアルムナイは卒業生という意味です。会社を去った社員と関係を保ち、別の職場で得た経験を持って戻る機会を作ります。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -201,7 +201,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": null,
-      "say": "1番。静かな退職は在職しながら仕事への関与を必要最小限にとどめる働き方を指し、長期休職後の退職ではありません。",
+      "say": "1番の静かな退職では会社を辞めず、仕事への関与を必要な範囲にとどめます。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -212,7 +212,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": null,
-      "say": "2番。ギグワークは単発の仕事などを請け負う働き方であり、株式公開を目指す共同起業ではありません。",
+      "say": "2番のギグワークは単発の仕事を個別に請け負う働き方です。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -223,7 +223,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": null,
-      "say": "4番。オワハラは就職活動を終えるよう学生へ圧力をかける行為であり、過小な業務の要求ではありません。",
+      "say": "4番のオワハラは、就職活動をやめるよう学生に圧力をかけることです。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -234,7 +234,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": null,
-      "say": "5番。退職代行は本人の退職意思を伝えるなどのサービスであり、本人が手続不能な場合だけに限らない。",
+      "say": "5番の退職代行は退職の意思を伝えるなどのサービスで、本人が手続きできない場合に限りません。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -245,7 +245,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "採用や働き方の用語は、誰が何をするかに着目すると整理できます。",
+      "say": "人を採り直す仕組みと、働く人の行動を表す言葉を分けます。",
       "transform_codes": [
         "format"
       ],
@@ -258,7 +258,7 @@
       "verdict": "incorrect",
       "judgement_span": "「静かな退職」とは、従業員が出産や育児、介護、あるいは病気などで長期間休職 した後、復職せず、そのまま退職してしまうことを意味している。",
       "error_span": "「静かな退職」とは、従業員が出産や育児、介護、あるいは病気などで長期間休職 した後、復職せず、そのまま退職してしまうことを意味している。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -266,7 +266,7 @@
       "verdict": "incorrect",
       "judgement_span": "「ギグワーク」とは、志の合う者で事業を立ち上げ、やがて株式公開を目指す働き 方を意味している。",
       "error_span": "「ギグワーク」とは、志の合う者で事業を立ち上げ、やがて株式公開を目指す働き 方を意味している。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -282,7 +282,7 @@
       "verdict": "incorrect",
       "judgement_span": "「オワハラ」とは、業務上の合理性なく、能力や経験とかけ離れた程度の低い仕事 を命じたり、仕事を与えないことを意味している。",
       "error_span": "「オワハラ」とは、業務上の合理性なく、能力や経験とかけ離れた程度の低い仕事 を命じたり、仕事を与えないことを意味している。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -290,8 +290,40 @@
       "verdict": "incorrect",
       "judgement_span": "「退職代行サービス」とは、失踪や孤独死などにより労働者本人が退職手続を行え なくなった場合に、本人に成り代わって実施するサービスを意味している。",
       "error_span": "「退職代行サービス」とは、失踪や孤独死などにより労働者本人が退職手続を行え なくなった場合に、本人に成り代わって実施するサービスを意味している。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-3",
+        "reason-1",
+        "reason-2",
+        "reason-4",
+        "reason-5"
+      ],
+      "kind": "term_list",
+      "title": "働き方と採用の用語",
+      "rows": [
+        [
+          "アルムナイ採用",
+          "退職者の再入社"
+        ],
+        [
+          "静かな退職",
+          "在職したまま関与を必要な範囲に絞る"
+        ],
+        [
+          "ギグワーク",
+          "単発の仕事を請け負う"
+        ],
+        [
+          "オワハラ",
+          "就職活動の終了を迫る"
+        ]
+      ],
+      "caption": "用語が指す行動を確認"
     }
   ]
 }

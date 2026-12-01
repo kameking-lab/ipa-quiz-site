@@ -134,7 +134,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は1番。正社員を確保できないためという理由が、賃金の節約のためという理由を上回るという記述です。",
+      "say": "正解は1番。全体では正社員を確保できない理由が、賃金の節約より多く挙がりました。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": null,
-      "say": "1番。全体では正社員を確保できないという理由が、賃金の節約より多く、調査結果に一致する。",
+      "say": "1番は正社員以外の人を雇う理由の比較です。全体では、正社員を集めにくいことの方が多く選ばれました。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -156,7 +156,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": null,
-      "say": "2番。契約社員では専門的業務への対応の方が多く、比較の向きが逆です。",
+      "say": "2番の契約社員では、専門業務への対応の方が多く挙がります。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -167,7 +167,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": null,
-      "say": "3番。嘱託社員では高年齢者の再雇用対策の方が多く、賃金節約を上位とする比較は逆です。",
+      "say": "3番の嘱託社員では、賃金節約より高年齢者の再雇用への対応が多い結果です。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -178,7 +178,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": null,
-      "say": "4番。パートでは日・週の繁閑への対応の方が多く、正社員を重要業務へ特化させる理由を上位とはしない。",
+      "say": "4番のパートでは、正社員を重要業務に集中させることより、日や週の忙しさの差への対応が多い結果です。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -189,7 +189,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": null,
-      "say": "5番。派遣では正社員確保の困難の方が多く、臨時・季節的変化への対応を上位とする比較は逆です。",
+      "say": "5番の派遣では、一時的・季節的な変化への対応より、正社員の確保が難しいことが多く挙がります。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -200,7 +200,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "正社員以外全体の結果と、就業形態ごとの理由を分けて比べます。",
+      "say": "全体の結果と、雇用形態ごとの結果を区別します。",
       "transform_codes": [
         "format"
       ],
@@ -221,7 +221,7 @@
       "verdict": "incorrect",
       "judgement_span": "「契約社員(専門職)を活用する理由」(複数回答)については、「専門的業務に 対応するため」よりも「正社員を確保できないため」の方が多い。",
       "error_span": "「契約社員(専門職)を活用する理由」(複数回答)については、「専門的業務に 対応するため」よりも「正社員を確保できないため」の方が多い。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -229,7 +229,7 @@
       "verdict": "incorrect",
       "judgement_span": "「嘱託社員(再雇用者)を活用する理由」(複数回答)については、「高年齢者の 再雇用対策のため」よりも「賃金の節約のため」の方が多い。",
       "error_span": "「嘱託社員(再雇用者)を活用する理由」(複数回答)については、「高年齢者の 再雇用対策のため」よりも「賃金の節約のため」の方が多い。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -237,7 +237,7 @@
       "verdict": "incorrect",
       "judgement_span": "「パートタイム労働者を活用する理由」(複数回答)については、「1 日、週の中 の仕事の繁閑に対応するため」よりも「正社員を重要業務に特化させるため」の方が 多い。",
       "error_span": "「パートタイム労働者を活用する理由」(複数回答)については、「1 日、週の中 の仕事の繁閑に対応するため」よりも「正社員を重要業務に特化させるため」の方が 多い。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -245,7 +245,7 @@
       "verdict": "incorrect",
       "judgement_span": "「派遣労働者を活用する理由」(複数回答)については、「正社員を確保できない ため」よりも「臨時・季節的業務量の変化に対応するため」の方が多い。",
       "error_span": "「派遣労働者を活用する理由」(複数回答)については、「正社員を確保できない ため」よりも「臨時・季節的業務量の変化に対応するため」の方が多い。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -253,6 +253,38 @@
     {
       "claim": "就業形態別の労働者活用の理由。",
       "source": "https://www.mhlw.go.jp/toukei/itiran/roudou/koyou/keitai/24/dl/gaikyo.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4",
+        "reason-5"
+      ],
+      "kind": "compare",
+      "title": "雇用形態と採用理由",
+      "rows": [
+        [
+          "全体",
+          "正社員の確保難が賃金節約より多い"
+        ],
+        [
+          "契約社員",
+          "専門的業務への対応"
+        ],
+        [
+          "嘱託社員",
+          "高年齢者の再雇用への対応"
+        ],
+        [
+          "パート",
+          "日や週の忙しさの差に対応"
+        ]
+      ],
+      "caption": "雇用形態ごとに集計を見る"
     }
   ]
 }

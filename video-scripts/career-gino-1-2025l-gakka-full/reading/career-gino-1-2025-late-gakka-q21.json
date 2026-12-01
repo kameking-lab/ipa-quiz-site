@@ -134,7 +134,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は4番。神経症性障害やストレス関連障害も労災認定の対象に含まれるという記述です。",
+      "say": "正解は4番。神経症性障害やストレス関連障害も、認定の対象になり得ます。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -145,7 +145,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": null,
-      "say": "4番。神経症性障害やストレス関連障害も、対象となる精神障害に含まれます。",
+      "say": "4番は認定基準が扱う病気の範囲です。ストレスなどに関係する精神障害も含まれ、病気と仕事上の負担との関係を確認します。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -156,7 +156,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": null,
-      "say": "1番。原則的な評価期間は発病前おおむね6か月であり、3か月ではありません。",
+      "say": "1番は発病前3か月を評価期間としました。原則はおおむね6か月です。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -167,7 +167,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": null,
-      "say": "2番。本人の主観だけで判断せず、出来事や状況を客観的・総合的に評価する。",
+      "say": "2番は本人がどう感じたかに偏った説明です。出来事と状況を客観的に評価します。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -178,7 +178,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": null,
-      "say": "3番。長時間労働と他の出来事を合わせた評価があり、時間数だけに限定しない。",
+      "say": "3番の長時間労働は、時間の長さと、ほかの出来事を合わせて評価する場合があります。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -189,7 +189,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": null,
-      "say": "5番。継続するハラスメント等は開始時からの行為を評価する場合があり、6か月以内だけに限定しない。",
+      "say": "5番は継続するハラスメントを6か月以内に限りました。開始時からの行為も評価する場合があります。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -200,7 +200,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "対象となる障害の範囲と、個別に認定されるための条件を区別します。",
+      "say": "対象の病気、原則の評価期間、長く続く出来事の扱いを確認します。",
       "transform_codes": [
         "format"
       ],
@@ -229,7 +229,7 @@
       "verdict": "incorrect",
       "judgement_span": "恒常的な長時間労働がある場合、その時間数のみで心理的負荷の強度が判断され、 他の出来事との総合評価は行われない。",
       "error_span": "恒常的な長時間労働がある場合、その時間数のみで心理的負荷の強度が判断され、 他の出来事との総合評価は行われない。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -253,6 +253,38 @@
     {
       "claim": "心理的負荷による精神障害の認定基準。",
       "source": "https://www.mhlw.go.jp/stf/newpage_34888.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-4",
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-5"
+      ],
+      "kind": "table",
+      "title": "心理的負荷の認定基準",
+      "rows": [
+        [
+          "対象",
+          "神経症性障害やストレス関連障害も含む"
+        ],
+        [
+          "期間",
+          "原則、発病前おおむね6か月"
+        ],
+        [
+          "評価",
+          "労働時間と他の出来事を合わせる場合あり"
+        ],
+        [
+          "継続する行為",
+          "開始時から評価する場合あり"
+        ]
+      ],
+      "caption": "本人の感じ方だけでは判断しない"
     }
   ]
 }

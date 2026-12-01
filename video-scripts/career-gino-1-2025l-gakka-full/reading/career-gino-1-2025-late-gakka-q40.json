@@ -133,7 +133,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は3番。ブイピーアイ職業興味検査が6つの興味領域と5つの傾向尺度を示すという記述です。",
+      "say": "正解は3番。ブイピーアイには6つの興味領域と5つの傾向尺度があります。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": null,
-      "say": "3番。六つの興味領域と五つの傾向尺度をプロフィールで示すというブイピーアイの説明は適切です。",
+      "say": "3番のブイピーアイは、どんな職業に興味があるかを調べます。6領域への興味の強さと、5つの傾向が結果に示されます。",
       "transform_codes": [
         "number_unit",
         "label",
@@ -156,7 +156,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": null,
-      "say": "1番。オービーカードは職業や自己について対話するツールで、本格的なアセスメントのための検査とは区別する。",
+      "say": "1番のオービーカードは、職業について話し、自分の考えを整理する道具です。検査とは使い方が違います。",
       "transform_codes": [
         "number_unit",
         "label",
@@ -168,7 +168,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": null,
-      "say": "2番。ブイアールティーの六つの興味領域はホランドの枠組みに基づき、クランボルツではありません。",
+      "say": "2番のブイアールティーの興味領域はホランドの理論が根拠です。",
       "transform_codes": [
         "number_unit",
         "label",
@@ -180,7 +180,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": null,
-      "say": "4番。キャリア・シミュレーションがイーシー・エムシー両コースに設定されるとする説明は適切でない。",
+      "say": "4番はキャリア・シミュレーションが両コースにあるとしました。コースごとに機能が異なります。",
       "transform_codes": [
         "number_unit",
         "label",
@@ -192,7 +192,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": null,
-      "say": "5番。ジーエーティービーは標準化された手順に従う必要があり、用紙の向きを任意に変える説明は適切でない。",
+      "say": "5番のジーエーティービーは、検査の条件をそろえるため、用紙の向きも所定の手順に従います。",
       "transform_codes": [
         "number_unit",
         "label",
@@ -204,7 +204,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "興味を測る検査と、能力や適性を測る検査は目的が異なります。",
+      "say": "道具の名前に加え、何を測るかと、やり方を変えられるかを確認します。",
       "transform_codes": [
         "format"
       ],
@@ -225,7 +225,7 @@
       "verdict": "incorrect",
       "judgement_span": "職業レディネス・テスト[第3 版](VRT)は、クランボルツ(Krumboltz, J. D. ) の理論に基づく6 つの興味領域に対する興味の程度と自信度がプロフィールで表示さ れる。",
       "error_span": "職業レディネス・テスト[第3 版](VRT)は、クランボルツ(Krumboltz, J. D. ) の理論に基づく6 つの興味領域に対する興味の程度と自信度がプロフィールで表示さ れる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -249,7 +249,7 @@
       "verdict": "incorrect",
       "judgement_span": "厚生労働省編一般職業適性検査[進路指導・職業指導用](GATB)の「円打点検査」 や「記号記入検査」では、受検者が書きやすいように検査用紙の向きを変えることが 可能である。",
       "error_span": "厚生労働省編一般職業適性検査[進路指導・職業指導用](GATB)の「円打点検査」 や「記号記入検査」では、受検者が書きやすいように検査用紙の向きを変えることが 可能である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -298,6 +298,38 @@
     {
       "claim": "興味を測る検査と、能力や適性を測る検査は目的が異なります。",
       "source": "https://www.jil.go.jp/institute/seika/ohby/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-3",
+        "reason-1",
+        "reason-2",
+        "reason-4",
+        "reason-5"
+      ],
+      "kind": "table",
+      "title": "職業を考えるための道具",
+      "rows": [
+        [
+          "VPI",
+          "6つの興味領域と5つの傾向尺度"
+        ],
+        [
+          "OHBYカード",
+          "職業について話す道具"
+        ],
+        [
+          "VRT",
+          "ホランドの興味領域が基礎"
+        ],
+        [
+          "GATB",
+          "標準化した手順で実施"
+        ]
+      ],
+      "caption": "対話の道具と検査を区別"
     }
   ]
 }

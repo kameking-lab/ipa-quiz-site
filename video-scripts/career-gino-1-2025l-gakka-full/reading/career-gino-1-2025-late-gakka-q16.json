@@ -133,7 +133,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は4番。副業・兼業の合算だけで月80時間を超えても、面接指導の対象とならないという記述です。",
+      "say": "正解は4番。複数の職場を合わせただけで、医師の面接指導の基準を超えたとは扱いません。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -144,7 +144,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": null,
-      "say": "4番。各事業場の要件判断と労働時間の合算を区別した取扱いとして、公式正答は。4番、です。",
+      "say": "4番は副業との合計で月80時間を超える場合です。面接指導の基準は、各職場の時間で判定します。それぞれの職場で基準を超える場合は別です。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -155,7 +155,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": null,
-      "say": "1番。承諾がない副業をあらゆる場合に懲戒対象とする一律の扱いは適切でない。",
+      "say": "1番は事前の承諾がない副業を常に懲戒としました。事情を問わず一律に処分できるとは限りません。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -166,7 +166,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": null,
-      "say": "2番。適用される労働時間を通算して法定時間外労働となる場合、割増賃金の問題も生じます。",
+      "say": "2番は時間を合算して法定時間外になっても割増賃金がないという文です。合算の対象なら割増が必要になる場合があります。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -177,7 +177,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": null,
-      "say": "3番。健康保険・厚生年金の加入要件を、勤務先をまたいだ週20時間の合算だけで決める説明は適切でない。",
+      "say": "3番の健康保険と厚生年金は、2か所の所定時間を足して週20時間に届くだけで加入とはなりません。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -188,7 +188,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": null,
-      "say": "5番。副業・兼業者にも適用される労働時間規制があり、一律に及ばないとする説明は誤りです。",
+      "say": "5番は副業には1日や週の労働時間規制が及ばないとしました。労働者として働くと適用される規制があります。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -199,7 +199,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "労働安全衛生法の面接指導は、事業場ごとの労働時間で要件を判断します。",
+      "say": "面接指導、社会保険、割増賃金は、時間をどう数えるかが異なります。",
       "transform_codes": [
         "format"
       ],
@@ -228,7 +228,7 @@
       "verdict": "incorrect",
       "judgement_span": "本業・副業先の週所定労働時間の合算によって週20 時間以上となる場合、健康保 険法・厚生年金保険法上の被保険者として取り扱わなければならない。",
       "error_span": "本業・副業先の週所定労働時間の合算によって週20 時間以上となる場合、健康保 険法・厚生年金保険法上の被保険者として取り扱わなければならない。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -259,6 +259,34 @@
     {
       "claim": "副業・兼業時の健康管理と事業場ごとの面接指導の判断。",
       "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000192188.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-4",
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-5"
+      ],
+      "kind": "compare",
+      "title": "副業・兼業の時間の扱い",
+      "rows": [
+        [
+          "医師の面接指導",
+          "事業場ごとに要件を判断"
+        ],
+        [
+          "法定時間外・割増賃金",
+          "適用対象の労働時間を通算する場合あり"
+        ],
+        [
+          "健康保険・厚生年金",
+          "勤務先ごとの加入要件を確認"
+        ]
+      ],
+      "caption": "全制度で同じ集計をしない"
     }
   ]
 }
