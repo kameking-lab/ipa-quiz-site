@@ -1,0 +1,401 @@
+{
+  "question_id": "denken3-2024-upper-machinery-q11",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.shiken.or.jp/chief/upload/20240818_ch_third_q03.pdf",
+    "answer_url": "https://www.shiken.or.jp/chief/upload/20240818_ch_third_a01.pdf",
+    "official_question_label": "問11",
+    "attribution": "出典：令和6年度上期第三種電気主任技術者試験 機械科目 問11。問題文・選択肢を読みやすく整形。"
+  },
+  "original": {
+    "prompt": "巻上機によって質量1200kgの物体を0.3m/sの一定速度で巻き上げているときの電動機出力[kW]の値として、最も近いものを次の(1)〜(5)のうちから一つ選べ。ただし，機械効率は98%，重力加速度は9.8m/s²，ロープの質量及び加速に要する動力については考慮しないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "3.4"
+      },
+      {
+        "label_official": "2",
+        "text": "3.5"
+      },
+      {
+        "label_official": "3",
+        "text": "3.6"
+      },
+      {
+        "label_official": "4",
+        "text": "3.7"
+      },
+      {
+        "label_official": "5",
+        "text": "3.8"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "機械について、当てはまる値を1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q11.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。機械。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q11.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "巻上機によって質量1200キログラムの物体を0.3メートル毎秒の一定速度で巻き上げているときの電動機出力、キロワット、の値として、最も近いものを次の、1、から、5、のうちから一つ選べ。ただし、機械効率は98パーセント、重力加速度は9.8メートル毎秒の2乗、ロープの質量及び加速に要する動力については考慮しないものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.choice1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。3.4。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q11.choice2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。3.5。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q11.choice3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。3.6。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q11.choice4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。3.7。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q11.choice5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。3.8。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q11.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "機械について、当てはまる値を1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。3.6。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q11.numbers",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "計算に使う条件の数字は、1200キログラム、0.3メートル、98パーセント、9.8メートルです。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax",
+        "label",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.reason3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、3.6、という内容でした。物体を一定速度で巻き上げるのに必要な仕事率、負荷側の出力、は、重力に逆らって持ち上げる力 エム・ジー と速度 ブイ の積で求められる。負荷動力 ピー、添字エル イコール エム かける ジー かける ブイ イコール1200キログラム かける9.8メートル毎秒の2乗 かける0.3メートル毎秒 イコール3528ワット イコール3.528キロワット。機械効率が98パーセントであるため、電動機出力、巻上機の機械部分への入力、はこの負荷動力を効率で割った値となる。電動機出力 ピー イコール ピー、添字エル 割る イータ イコール3.528キロワット 割る0.98イコール3.6キロワット。したがって、最も近い値は、3、3.6キロワットである。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q11.reason1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、3.4、という内容でした。3.4キロワットは必要な荷重側出力3.528キロワットより小さい。機械効率98パーセントの電動機出力は荷重側出力より大きい3.6キロワットでなければならない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q11.reason2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、3.5、という内容でした。3.5キロワットは機械効率を考慮せず荷重側出力エム・ジー・ブイイコール3.528キロワットをそのまま丸めた値に近い。電動機出力は効率0.98で割り3.6キロワットとなる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q11.reason4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、3.7、という内容でした。3.7キロワットは荷重側出力3.528キロワットを効率0.98で二重に割った3.528割る0.98の2乗およそ等しい3.67キロワットに近い。機械効率は一度だけ適用し、正しくは3.6キロワット。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q11.reason5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、3.8、という内容でした。3.8キロワットは正しい計算3.528割る0.98イコール3.6キロワットより0.2キロワット大きい。与えられた機械効率98パーセントからは導かれない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q11.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "物体を一定速度で巻き上げるのに必要な仕事率、負荷側の出力、は、重力に逆らって持ち上げる力 エム・ジー と速度 ブイ の積で求められる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "3.4",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q11.reason1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "3.5",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q11.reason2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "3.6",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q11.reason3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "3.7",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q11.reason4"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "3.8",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q11.reason5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q11.reason3",
+      "kind": "calc",
+      "title": "機械",
+      "rows": [
+        [
+          "手順1",
+          "機械効率が98%であるため、電動機出力(巻上機の機械部分への入力)はこの負荷動力を効率で割った値となる"
+        ],
+        [
+          "手順2",
+          "電動機出力 P = P_L / η = 3.528 kW / 0.98 = 3.6 kW"
+        ]
+      ],
+      "progressive": true,
+      "caption": "物体を一定速度で巻き上げるのに必要な仕事率(負荷側の出力)は、重力に逆らって持ち上げる力 m…",
+      "pinned_numbers": [
+        "1200kg",
+        "0.3m",
+        "98%",
+        "9.8m"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "²",
+      "meaning": "指数",
+      "reading": "の2乗"
+    },
+    {
+      "literal": "kg",
+      "meaning": "単位",
+      "reading": "キログラム"
+    },
+    {
+      "literal": "m/s",
+      "meaning": "単位",
+      "reading": "メートル毎秒"
+    },
+    {
+      "literal": "%",
+      "meaning": "単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "kW",
+      "meaning": "単位",
+      "reading": "キロワット"
+    },
+    {
+      "literal": "〜",
+      "meaning": "演算、単位または原文記号",
+      "reading": "から"
+    },
+    {
+      "literal": "m",
+      "meaning": "欧字・略語",
+      "reading": "エム"
+    },
+    {
+      "literal": "W",
+      "meaning": "単位",
+      "reading": "ワット"
+    },
+    {
+      "literal": "mg",
+      "meaning": "欧字・略語",
+      "reading": "エム・ジー"
+    },
+    {
+      "literal": "v",
+      "meaning": "欧字・略語",
+      "reading": "ブイ"
+    },
+    {
+      "literal": "P",
+      "meaning": "欧字・略語",
+      "reading": "ピー"
+    },
+    {
+      "literal": "L",
+      "meaning": "欧字・略語",
+      "reading": "エル"
+    },
+    {
+      "literal": "g",
+      "meaning": "欧字・略語",
+      "reading": "ジー"
+    },
+    {
+      "literal": "η",
+      "meaning": "演算、単位または原文記号",
+      "reading": "イータ"
+    },
+    {
+      "literal": "×",
+      "meaning": "演算、単位または原文記号",
+      "reading": "かける"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算、単位または原文記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "/",
+      "meaning": "演算、単位または原文記号",
+      "reading": "割る"
+    },
+    {
+      "literal": "_",
+      "meaning": "演算、単位または原文記号",
+      "reading": "、添字"
+    },
+    {
+      "literal": "mgv",
+      "meaning": "欧字・略語",
+      "reading": "エム・ジー・ブイ"
+    },
+    {
+      "literal": "≈",
+      "meaning": "演算、単位または原文記号",
+      "reading": "およそ等しい"
+    }
+  ]
+}
