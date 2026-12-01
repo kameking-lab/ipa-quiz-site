@@ -110,7 +110,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はアの選択肢。先物取引では、最終取引日までの間に決済不能となるリスクが存在するため、証拠金が必要とされるという記述です。",
+      "say": "正解はア。先物取引では、決済できなくなる場合に備えて証拠金が必要です。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "先物は取引所で標準化されても決済までの信用リスクがあり、証拠金を差し入れる。",
+      "say": "アは、将来の売買を今約束する先物の取引で、お金の受け渡しができない場合に備えるという内容です。証拠金は、その約束が守れないときの損失に備えて、あらかじめ預けるお金です。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -128,7 +128,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イの選択肢は、先物の数量・限月などは取引所で標準化され、当事者が任意に決める先渡とは異なります。",
+      "say": "イは、先物取引の条件を当事者が自由に決めるとしています。先物の数量などの条件は取引所で標準化されています。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -136,7 +136,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウの選択肢は、限月は主に先物取引で受渡し・決済の対象となる月を指します。開始月ではありません。",
+      "say": "ウは、取引を始める月を限月としています。限月は、主に先物で取引の期限や受渡し、決済の対象を示す月です。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -144,7 +144,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エの選択肢は、先渡は通常相対取引で、当事者が条件を決める。取引所取引ではありません。",
+      "say": "エは、先渡取引を取引所で行うので条件は決まっているとしています。先渡は、通常は売る側と買う側で条件を決めます。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -152,7 +152,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "先渡と先物では、取引の標準化や証拠金の仕組みが異なります。",
+      "say": "先物は取引所の標準化された条件で取引し、先渡は当事者間で条件を決めるのが一般的です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "先渡取引では、取引開始日が含まれる月を限月という。",
       "error_span": "先渡取引では、取引開始日が含まれる月を限月という。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -187,8 +187,25 @@
       "verdict": "incorrect",
       "judgement_span": "先渡取引では、取引所取引なので価格以外の諸条件は決定済みである。",
       "error_span": "先渡取引では、取引所取引なので価格以外の諸条件は決定済みである。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "compare",
+      "title": "将来の取引を約束する方式",
+      "rows": [
+        [
+          "先物",
+          "取引所の標準化された条件と証拠金"
+        ],
+        [
+          "先渡",
+          "通常は当事者間で取引条件を決める"
+        ]
+      ]
     }
   ]
 }

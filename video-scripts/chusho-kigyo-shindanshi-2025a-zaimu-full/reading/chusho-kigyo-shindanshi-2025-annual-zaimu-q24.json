@@ -107,7 +107,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエの選択肢。通常の通貨スワップ取引では、異なる通貨の元本および金利が交換されるという記述です。",
+      "say": "正解はエ。通常の通貨スワップでは、異なる通貨の元本と金利を交換します。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "通常の通貨スワップは異なる通貨の元本と金利を交換する。",
+      "say": "エは、例えば円とドルのように、通貨の違う資金を取り替える契約です。元本は、利息を計算するもとになる金額です。通常の通貨スワップでは、通貨の異なる元本と、それに対する利息を交換します。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アの選択肢は、金利スワップは異なる変動金利の交換もあり得るため、一律の否定は誤り。",
+      "say": "アは、金利や通貨のスワップに、変動金利同士を交換する取引はないとしています。異なる指標に連動する変動金利を交換する場合もあります。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -133,7 +133,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イの選択肢は、通貨スワップには異なる通貨建ての金利のみを交換する形態もあり得る。",
+      "say": "イは、通貨スワップに金利だけを交換する形はないとしています。条件によっては異なる通貨の利息だけを交換する形もあります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウの選択肢は、通常の金利スワップでは元本は想定元本として計算に使い、元本交換は行わない。",
+      "say": "ウは、通常の金利スワップで、始めと終わりに元本を交換するとしています。元本は利息を計算する基準で、その額自体は交換しません。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -149,7 +149,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "通貨スワップでは、異なる通貨の資金を交換する点に着目します。",
+      "say": "金利スワップでは利息の条件を取り替え、通常の通貨スワップでは異なる通貨の資金も取り替えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -176,7 +176,7 @@
       "verdict": "incorrect",
       "judgement_span": "通常の金利スワップ取引では、取引開始日と取引終了日に元本が交換される。",
       "error_span": "通常の金利スワップ取引では、取引開始日と取引終了日に元本が交換される。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -186,6 +186,23 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-9"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "compare",
+      "title": "通常のスワップで交換するもの",
+      "rows": [
+        [
+          "金利スワップ",
+          "利息を交換、元本は計算の基準"
+        ],
+        [
+          "通貨スワップ",
+          "異なる通貨の元本と利息を交換"
+        ]
+      ]
     }
   ]
 }

@@ -109,7 +109,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウの選択肢。仕入債務の増加額は、当期純利益に加算されるという記述です。",
+      "say": "正解はウ。仕入債務の増加額を、当期純利益に加えます。",
       "transform_codes": [
         "label"
       ],
@@ -119,7 +119,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "仕入債務の増加は現金支出を遅らせるため、純利益に加算してエフシーエフを求める。",
+      "say": "ウは、仕入先にまだ払っていない額が増える場合です。純利益には、仕入れの費用が既に反映されていても、実際にはまだ払っていないことがあります。使える現金を求めるときは、その未払いの増加分を足します。",
       "transform_codes": [
         "label"
       ],
@@ -129,7 +129,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アの選択肢は、売上債権の増加は現金回収を伴わない利益を意味するため、純利益から減算する。",
+      "say": "アは、売ったがまだ受け取っていない額の増加を足すとしています。利益には入っていても現金が入っていないので、引きます。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -137,7 +137,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イの選択肢は、減価償却費は非現金費用なので純利益に加算する。",
+      "say": "イは、減価償却費を引くとしています。償却費はその時点で現金を出す費用ではなく、利益に足し戻します。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -145,7 +145,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エの選択肢は、設備投資は現金流出であり、エフシーエフ計算では減算する。",
+      "say": "エは、機械などへの投資額を足すとしています。設備の購入には現金を使うので、引きます。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "運転資本が増加すると必要資金は増え、逆に仕入債務だけが増えると必要資金は減ります。",
+      "say": "利益を現金の増減に直すときは、記録上の費用や売上と、実際にお金が動いた時点を照らします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "設備投資額は、当期純利益に加算される。",
       "error_span": "設備投資額は、当期純利益に加算される。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -199,6 +199,36 @@
       "literal": "FCF",
       "meaning": "略語または識別子",
       "reading": "エフシーエフ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-9",
+        "reason-10",
+        "reason-11",
+        "reason-12"
+      ],
+      "kind": "table",
+      "title": "純利益から現金の流れへ",
+      "rows": [
+        [
+          "仕入債務の増加",
+          "加える"
+        ],
+        [
+          "売上債権の増加",
+          "差し引く"
+        ],
+        [
+          "減価償却費",
+          "足し戻す"
+        ],
+        [
+          "設備投資額",
+          "差し引く"
+        ]
+      ]
     }
   ]
 }

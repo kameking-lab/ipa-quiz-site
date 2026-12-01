@@ -109,7 +109,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウの選択肢。のれん償却です。",
+      "say": "正解はウ。のれん償却です。",
       "transform_codes": [
         "label"
       ],
@@ -119,7 +119,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "のれん償却は通常、販売費及び一般管理費として営業損益に含める。",
+      "say": "ウは、買収で生じたのれんを、毎期の費用にする処理です。のれんは、会社のブランドや顧客との関係など、買収した会社の個別の資産に分けきれない価値を表します。通常の償却は、販売費及び一般管理費として営業損益に入ります。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -127,7 +127,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アの選択肢は、国庫補助金受贈益は通常、営業損益の区分に含まれない。",
+      "say": "アの国庫補助金受贈益は、国から受けた補助などによる利益です。通常の営業の利益には入りません。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -135,7 +135,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イの選択肢は、支払利息は営業外費用。",
+      "say": "イの支払利息は、資金を借りた費用なので、営業外費用に当たります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -143,7 +143,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エの選択肢は、有価証券利息は営業外収益。",
+      "say": "エの有価証券利息は、証券から受け取る利息なので、一般に営業外収益です。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -151,7 +151,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "のれんの通常の償却は、営業損益の区分に含まれます。",
+      "say": "損益計算書では、通常の営業活動に入る費用か、資金調達や運用から生じる項目かを見ます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -188,6 +188,31 @@
       "error_span": "有価証券利息",
       "reason_mode": "brief",
       "covered_by": "reason-12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-9",
+        "reason-11",
+        "reason-12"
+      ],
+      "kind": "table",
+      "title": "損益計算書の表示区分",
+      "rows": [
+        [
+          "のれん償却",
+          "通常は販売費・一般管理費"
+        ],
+        [
+          "支払利息",
+          "営業外費用"
+        ],
+        [
+          "有価証券利息",
+          "営業外収益"
+        ]
+      ]
     }
   ]
 }
