@@ -1,0 +1,291 @@
+{
+  "question_id": "es-2023a-am2-q11",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_es_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_es_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "表のインターバルタイマーを用いて約20 ミリ秒ごとにタイマー割込みを発生させたい。16ビットタイマーコンペアレジスタに設定する値は10進数で幾つか。ここで、システムクロックは 32 MHzとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "1"
+      },
+      {
+        "label_official": "イ",
+        "text": "19"
+      },
+      {
+        "label_official": "ウ",
+        "text": "1,999"
+      },
+      {
+        "label_official": "エ",
+        "text": "19,999"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "当てはまるものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。ハードウェア設計。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "表のインターバルタイマーを用いて約20 ミリ秒ごとにタイマー割込みを発生させたい。16ビットタイマーコンペアレジスタに設定する値は10進数で幾つか。ここで、システムクロックは 32 MHzとする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "figure1",
+      "say": "タイマークロックは、システムクロックを32で割った周波数です。16ビットのタイマーカウンターはクロックが立ち上がるごとに1増え、初期化の指示があると0になります。比較用の16ビットのレジスタは、設定値とカウンターの値が一致したとき、タイマー割込みを発生させ、カウンターに初期化を指示します。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、19。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、1,999。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、19,999。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "当てはまるものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。19,999です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "計算の条件を確認します。システムクロック32 MHz、32分周、約20ミリ秒、16ビットです。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「19,999」という内容でした。32MHzを32分周すると1MHzなので、20ミリ秒は20,000カウントに相当します。カウンターは0も数えるため、比較値は19,999です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「1」という内容でした。タイマークロックは分周後も1MHzあり、1カウントは1マイクロ秒です。0から1までの2カウントでは20ミリ秒に届きません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「19」という内容でした。設定値19は0から数えて20カウントで、約20マイクロ秒です。ミリ秒をマイクロ秒に換算するときには1,000倍する必要があります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「1,999」という内容でした。設定値1,999では約2,000マイクロ秒、すなわち2ミリ秒で割込みが起きます。20ミリ秒を作るには約10倍のカウントが必要です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "表ではタイマーへの入力クロックがシステムクロックの32分の1です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "19,999",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "1",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "19",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "1,999",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "calc",
+      "title": "ハードウェア設計",
+      "rows": [
+        [
+          "タイマークロック",
+          "32 MHz ÷ 32 ＝ 1 MHz"
+        ],
+        [
+          "1カウント",
+          "1マイクロ秒"
+        ],
+        [
+          "20ミリ秒",
+          "20,000カウント"
+        ],
+        [
+          "0から数える",
+          "20,000 − 1 ＝ 19,999"
+        ]
+      ],
+      "pinned_numbers": [
+        "システムクロック32 MHz",
+        "32分周",
+        "約20ミリ秒",
+        "16ビット"
+      ],
+      "caption": "条件から答えを求める"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/es-2023a-am2-q11.png"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "タイマークロックは、システムクロックを32で割った周波数です。16ビットのタイマーカウンターはクロックが立ち上がるごとに1増え、初期化の指示があると0になります。比較用の16ビットのレジスタは、設定値とカウンターの値が一致したとき、タイマー割込みを発生させ、カウンターに初期化を指示します。"
+    }
+  ]
+}

@@ -1,0 +1,299 @@
+{
+  "question_id": "es-2023a-am2-q16",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_es_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_es_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "外部から侵入されたサーバ及びそのサーバに接続されていた記憶媒体を調査対象としてデジタルフォレンジックスを行うことになった。このとき、稼働状態にある調査対象のサーバ、記憶媒体などから表に示すa~dを証拠として保全する。保全の順序のうち、揮発性の観点から最も適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "a → c → d → b"
+      },
+      {
+        "label_official": "イ",
+        "text": "b → c → a → d"
+      },
+      {
+        "label_official": "ウ",
+        "text": "c → a → d → b"
+      },
+      {
+        "label_official": "エ",
+        "text": "d → c → a → b"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "保全の順序のうち、揮発性の観点から最も適切なものはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。安全性設計。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "外部から侵入されたサーバおよびそのサーバに接続されていた記憶媒体を調査対象としてデジタルフォレンジックスを行うことになった。このとき、稼働状態にある調査対象のサーバ、記憶媒体などから表に示すエーからディーを証拠として保全する。保全の順序のうち、揮発性の観点から最も適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "figure1",
+      "say": "エーは遠隔のログサーバに記録された、調査対象サーバのアクセスログです。ビーは調査対象サーバに入っていた会計ソフトのインストール用シーディー。シーは調査対象サーバのハードディスクにある表計算ファイル。ディーは調査対象サーバのルーティングテーブルの状態です。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、エー 、次に、 シー 、次に、 ディー 、次に、 ビー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、ビー 、次に、 シー 、次に、 エー 、次に、 ディー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、シー 、次に、 エー 、次に、 ディー 、次に、 ビー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、ディー 、次に、 シー 、次に、 エー 、次に、 ビー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "保全の順序のうち、揮発性の観点から最も適切なものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。ディー 、次に、 シー 、次に、 エー 、次に、 ビーです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「ディー 、次に、 シー 、次に、 エー 、次に、 ビー」という内容でした。稼働中のルーティング情報ディー、侵入先ディスク上のシー、遠隔サーバのログエー、内容が固定されたシーディーのビーの順で、失われやすいものから保全します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「エー 、次に、 シー 、次に、 ディー 、次に、 ビー」という内容でした。別のログサーバにあるエーを最初に採ると、稼働中に変化するディーの確保が後回しになります。表の証拠の中では、まずディーを保全します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「ビー 、次に、 シー 、次に、 エー 、次に、 ディー」という内容でした。ビーのインストール用シーディーは内容が固定された媒体であり、この中で最初に確保する理由はありません。ルーティングテーブルの状態ディーを先に採ります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「シー 、次に、 エー 、次に、 ディー 、次に、 ビー」という内容でした。シーは侵入先サーバのファイルで、遠隔にあるエーより先に確保します。ただし、シーよりも揮発しやすい稼働中のルーティングテーブルディーが先です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "証拠保全では、電源断や稼働継続によって失われやすい情報から確保します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "d → c → a → b",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "a → c → d → b",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "b → c → a → d",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "c → a → d → b",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "meaning": "から",
+      "reading": "から"
+    },
+    {
+      "literal": "a",
+      "meaning": "エー",
+      "reading": "エー"
+    },
+    {
+      "literal": "d",
+      "meaning": "ディー",
+      "reading": "ディー"
+    },
+    {
+      "literal": "→",
+      "meaning": "、次に、",
+      "reading": "、次に、"
+    },
+    {
+      "literal": "c",
+      "meaning": "シー",
+      "reading": "シー"
+    },
+    {
+      "literal": "b",
+      "meaning": "ビー",
+      "reading": "ビー"
+    },
+    {
+      "literal": "CD",
+      "meaning": "シーディー",
+      "reading": "シーディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "安全性設計",
+      "rows": [
+        [
+          "判断のポイント",
+          "侵入先ディスク上のc、遠隔サーバのログa、内容が固定されたCDのbの順で、失われやすいものから保全します"
+        ]
+      ],
+      "caption": "侵入先ディスク上のc、遠隔サーバのログa、内容が固定されたCDのbの順で、失われやすいものから保全します"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/es-2023a-am2-q16.png"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "エーは遠隔のログサーバに記録された、調査対象サーバのアクセスログです。ビーは調査対象サーバに入っていた会計ソフトのインストール用シーディー。シーは調査対象サーバのハードディスクにある表計算ファイル。ディーは調査対象サーバのルーティングテーブルの状態です。"
+    }
+  ]
+}

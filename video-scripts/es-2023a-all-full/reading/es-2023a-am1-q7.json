@@ -1,0 +1,296 @@
+{
+  "question_id": "es-2023a-am1-q7",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "真理値表に示す3入力多数決回路はどれか。\n〔真理値表：ABC→Y〕000→0、001→0、010→0、011→1、100→0、101→1、110→1、111→1。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "AB、BC、ACをそれぞれANDで求め、その3出力をORする回路。"
+      },
+      {
+        "label_official": "イ",
+        "text": "A XOR B、B XOR C、A XOR Cの3出力をORする回路。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "A OR B、B OR C、A OR Cの3出力のANDを取り、最後に否定する回路。"
+      },
+      {
+        "label_official": "エ",
+        "text": "A XOR B、B XOR C、A XOR Cの3出力のANDを取り、最後に否定する回路。"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "真理値表に示す3入力多数決回路はどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。基礎理論。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "真理値表に示す3入力多数決回路はどれか。 〔真理値表、エービーシー、次に、ワイ〕000、次に、0、001、次に、0、010、次に、0、011、次に、1、100、次に、0、101、次に、1、110、次に、1、111、次に、1。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "3つの入力と1つの出力の対応表に、4種類の候補回路が添えられています。表の値と回路のつながりを読みます。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、エービー、ビーシー、エーシーをそれぞれと論理積を取るで求め、その3出力をと論理和を取るする回路。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、エー と排他的論理和を取る ビー、ビー と排他的論理和を取る シー、エー と排他的論理和を取る シーの3出力をと論理和を取るする回路。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、エー と論理和を取る ビー、ビー と論理和を取る シー、エー と論理和を取る シーの3出力のと論理積を取るを取り、最後に否定する回路。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、エー と排他的論理和を取る ビー、ビー と排他的論理和を取る シー、エー と排他的論理和を取る シーの3出力のと論理積を取るを取り、最後に否定する回路。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "真理値表に示す3入力多数決回路はどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。エービー、ビーシー、エーシーをそれぞれと論理積を取るで求め、その3出力をと論理和を取るする回路です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「エービー、ビーシー、エーシーをそれぞれと論理積を取るで求め、その3出力をと論理和を取るする回路」という内容でした。3入力の多数決では、エー、ビー、シーのうち少なくとも2個が1のとき出力が1になります。エーとビー、ビーとシー、エーとシーの各組をと論理積を取るし、その結果をと論理和を取るすればよいので、ワイイコールエービー足すビーシー足すエーシーです。この構成を持つアが正解です。イは各組のと排他的論理和を取るをと論理和を取るするため、例えば100でも1、111では0となり表と合いません。ウは各組のと論理和を取るを全てと論理積を取るした結果の否定で、多数決の逆になります。エは3組のと排他的論理和を取るのと論理積を取るを否定する構成で、111でも000でも1となるため不適切です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "3入力の多数決では、エー、ビー、シーのうち少なくとも2個が1のとき出力が1になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "AB、BC、ACをそれぞれANDで求め、その3出力をORする回路。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "A XOR B、B XOR C、A XOR Cの3出力をORする回路。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "A OR B、B OR C、A OR Cの3出力のANDを取り、最後に否定する回路。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "A XOR B、B XOR C、A XOR Cの3出力のANDを取り、最後に否定する回路。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "→",
+      "meaning": "、次に、",
+      "reading": "、次に、"
+    },
+    {
+      "literal": "ABC",
+      "meaning": "エービーシー",
+      "reading": "エービーシー"
+    },
+    {
+      "literal": "Y",
+      "meaning": "ワイ",
+      "reading": "ワイ"
+    },
+    {
+      "literal": "AB",
+      "meaning": "エービー",
+      "reading": "エービー"
+    },
+    {
+      "literal": "BC",
+      "meaning": "ビーシー",
+      "reading": "ビーシー"
+    },
+    {
+      "literal": "AC",
+      "meaning": "エーシー",
+      "reading": "エーシー"
+    },
+    {
+      "literal": "A",
+      "meaning": "エー",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "ビー",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "シー",
+      "reading": "シー"
+    },
+    {
+      "literal": "＋",
+      "meaning": "足す",
+      "reading": "足す"
+    },
+    {
+      "literal": "＝",
+      "meaning": "イコール",
+      "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "compare",
+      "title": "基礎理論",
+      "rows": [
+        [
+          "判断のポイント",
+          "3入力の多数決では、A・B・Cのうち少なくとも2個が1のとき出力が1になります"
+        ]
+      ],
+      "caption": "3入力の多数決では、A・B・Cのうち少なくとも2個が1のとき出力が1になります"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/es-2023a-am1-q7.png"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "3つの入力と1つの出力の対応表に、4種類の候補回路が添えられています。表の値と回路のつながりを読みます。"
+    }
+  ]
+}

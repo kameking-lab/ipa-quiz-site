@@ -1,0 +1,284 @@
+{
+  "question_id": "es-2023a-am2-q17",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_es_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_es_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "デザインパターンの中のストラテジパターンを用いて、帳票出力のクラスを図のとおりに設計した。適切な説明はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "クライアントは、使用したいフォーマットに対応する、帳票出力ストラテジクラスのサブクラスを意識せずに利用できる。"
+      },
+      {
+        "label_official": "イ",
+        "text": "新規フォーマット用のアルゴリズムの追加が容易である。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "帳票出力ストラテジクラスの中で、どのフォーマットで帳票を出力するかの振り分けを行っている。"
+      },
+      {
+        "label_official": "エ",
+        "text": "帳票出力のアルゴリズムは、コンテキストクラスの中に記述する。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "適切な説明はどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。組込みシステム。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "デザインパターンの中のストラテジパターンを用いて、帳票出力のクラスを図のとおりに設計した。適切な説明はどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "帳票を出す処理を、コンテキストが帳票出力ストラテジに頼む構成です。ピーディーエフ用とエイチティーエムエル用のクラスが、共通の帳票出力の操作を持ちます。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、クライアントは、使用したいフォーマットに対応する、帳票出力ストラテジクラスのサブクラスを意識せずに利用できる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、新規フォーマット用のアルゴリズムの追加が容易である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、帳票出力ストラテジクラスの中で、どのフォーマットで帳票を出力するかの振り分けを行っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、帳票出力のアルゴリズムは、コンテキストクラスの中に記述する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "適切な説明はどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。新規フォーマット用のアルゴリズムの追加が容易であるです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「新規フォーマット用のアルゴリズムの追加が容易である」という内容でした。ピーディーエフ用とエイチティーエムエル用は同じ帳票出力インタフェースを持つ別クラスです。新形式を追加するときも、共通インタフェースを実装するクラスを追加できます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「クライアントは、使用したいフォーマットに対応する、帳票出力ストラテジクラスのサブクラスを意識せずに利用できる」という内容でした。コンテキストは共通の帳票出力を呼べますが、図の構成でピーディーエフやエイチティーエムエルを指定して使うには、対応する具体的なストラテジを選ぶ必要があります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「帳票出力ストラテジクラスの中で、どのフォーマットで帳票を出力するかの振り分けを行っている」という内容でした。基底クラスは帳票出力の共通インタフェースを示しています。どの出力処理が動くかは、コンテキストに設定した具体クラスで決まります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「帳票出力のアルゴリズムは、コンテキストクラスの中に記述する」という内容でした。コンテキストは設定されたストラテジに帳票出力を任せます。ピーディーエフ用とエイチティーエムエル用の出力処理をそれぞれの具体クラスに置くことで、処理を差し替えられます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ストラテジパターンは、処理のアルゴリズムを共通インタフェースを持つ別クラスへ分離し、差し替えられるようにする設計です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "新規フォーマット用のアルゴリズムの追加が容易である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "クライアントは、使用したいフォーマットに対応する、帳票出力ストラテジクラスのサブクラスを意識せずに利用できる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "帳票出力ストラテジクラスの中で、どのフォーマットで帳票を出力するかの振り分けを行っている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "帳票出力のアルゴリズムは、コンテキストクラスの中に記述する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "PDF",
+      "meaning": "ピーディーエフ",
+      "reading": "ピーディーエフ"
+    },
+    {
+      "literal": "HTML",
+      "meaning": "エイチティーエムエル",
+      "reading": "エイチティーエムエル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "compare",
+      "title": "組込みシステム",
+      "rows": [
+        [
+          "判断のポイント",
+          "PDF用とHTML用は同じ帳票出力インタフェースを持つ別クラスです"
+        ]
+      ],
+      "caption": "PDF用とHTML用は同じ帳票出力インタフェースを持つ別クラスです"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/es-2023a-am2-q17.png"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "帳票を出す処理を、コンテキストが帳票出力ストラテジに頼む構成です。ピーディーエフ用とエイチティーエムエル用のクラスが、共通の帳票出力の操作を持ちます。"
+    }
+  ]
+}

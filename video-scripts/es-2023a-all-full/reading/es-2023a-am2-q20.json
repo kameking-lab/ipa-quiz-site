@@ -1,0 +1,253 @@
+{
+  "question_id": "es-2023a-am2-q20",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_es_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_es_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "A社が設計及び製造に関する知的財産権を保有する半導体IP(A社半導体 IP)を、B 社がライセンス導入し、B社はその半導体製品の設計、製造及び販売を計画している。A社半導体 IP の使用許諾契約書で、製品設計に必要不可欠な範囲でだけ知的財産権が許諾されているとき、B社が使用許諾違反となるおそれがあるのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "A社から包括的に製造に関する知的財産権が許諾されている、B社でないファウンドリー会社で、当該半導体製品を製造したとき"
+      },
+      {
+        "label_official": "イ",
+        "text": "A社に当該半導体製品設計を開発委託したとき"
+      },
+      {
+        "label_official": "ウ",
+        "text": "B社で、当該半導体製品を設計したとき"
+      },
+      {
+        "label_official": "エ",
+        "text": "B社で、当該半導体製品を量産したとき"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "当てはまるものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。組込みシステム。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エー社が設計および製造に関する知的財産権を保有する半導体アイピー、エー社半導体 アイピー、を、ビー 社がライセンス導入し、ビー社はその半導体製品の設計、製造および販売を計画している。エー社半導体 アイピー の使用許諾契約書で、製品設計に必要不可欠な範囲でだけ知的財産権が許諾されているとき、ビー社が使用許諾違反となるおそれがあるのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、エー社から包括的に製造に関する知的財産権が許諾されている、ビー社でないファウンドリー会社で、当該半導体製品を製造したとき。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、エー社に当該半導体製品設計を開発委託したとき。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、ビー社で、当該半導体製品を設計したとき。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、ビー社で、当該半導体製品を量産したとき。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "当てはまるものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。ビー社で、当該半導体製品を量産したときです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「ビー社で、当該半導体製品を量産したとき」という内容でした。ビー社への許諾は製品設計に必要な範囲だけです。量産は製造に関する権利の利用となり、その範囲を超えるため、別途の許諾がないと契約違反のおそれがあります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「エー社から包括的に製造に関する知的財産権が許諾されている、ビー社でないファウンドリー会社で、当該半導体製品を製造したとき」という内容でした。製造先はエー社から包括的に製造の権利を許諾されているという条件があります。ビー社に量産権限がない点とは異なり、その製造先の許諾範囲で扱えます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「エー社に当該半導体製品設計を開発委託したとき」という内容でした。エー社自身へ設計を委託する選択肢であり、ビー社が製造の権利まで取得したとみなして行使するものではありません。設計限定の許諾から量産へ広げる行為と異なります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「ビー社で、当該半導体製品を設計したとき」という内容でした。ビー社が製品設計を行うことは、設計に必要な範囲で許諾された権利の利用に当たります。契約が設計に限定されている点と、この行為は矛盾しません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "「製品設計に必要不可欠な範囲でだけ知的財産権が許諾されている」という契約は、エー社アイピーを使って半導体を設計することのみが許諾されていることを示唆します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "B社で、当該半導体製品を量産したとき",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "A社から包括的に製造に関する知的財産権が許諾されている、B社でないファウンドリー会社で、当該半導体製品を製造したとき",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "A社に当該半導体製品設計を開発委託したとき",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "B社で、当該半導体製品を設計したとき",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "エー",
+      "reading": "エー"
+    },
+    {
+      "literal": "IP",
+      "meaning": "アイピー",
+      "reading": "アイピー"
+    },
+    {
+      "literal": "B",
+      "meaning": "ビー",
+      "reading": "ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "組込みシステム",
+      "rows": [
+        [
+          "判断のポイント",
+          "Ｂ社への許諾は製品設計に必要な範囲だけです"
+        ]
+      ],
+      "caption": "Ｂ社への許諾は製品設計に必要な範囲だけです"
+    }
+  ]
+}
