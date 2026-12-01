@@ -138,7 +138,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[②]",
-      "say": "正解は2番。アブラナ科、キャベツ、ハクサイ、ダイコンです。",
+      "say": "正解は二番。キャベツ、ハクサイ、ダイコンをアブラナ科とする組み合わせです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -150,7 +150,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "キャベツ、ハクサイ、ダイコンはすべてアブラナ科です。",
+      "say": "科は、植物を共通する特徴でまとめた分類です。二番では葉を食べるキャベツとハクサイに、根を食べるダイコンも入り、三つともアブラナ科です。食べる部分は分類の基準ではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -160,7 +160,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "カボチャが不一致。カボチャはウリ科であり、トマトとジャガイモはナス科です。",
+      "say": "一番のトマトとジャガイモはナス科です。混じっているカボチャはウリ科です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "ブロッコリーが不一致。アブラナ科です。ゴボウとシュンギクはキク科。",
+      "say": "三番はゴボウとシュンギクがキク科で、ブロッコリーはアブラナ科です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,7 +180,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "レタスが不一致。キク科です。ニンジンとミツバはセリ科。",
+      "say": "四番はニンジンとミツバがセリ科で、レタスはキク科です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -190,7 +190,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "ピーマンが不一致。ナス科です。キュウリとスイカはウリ科。",
+      "say": "五番のキュウリとスイカはウリ科です。ピーマンはトマトと同じナス科です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -200,7 +200,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[②]",
-      "say": "食べる部位が似ていても、植物分類上は別の科の場合があります。",
+      "say": "野菜の科は、根を食べるか葉を食べるかでは決まらず、植物自体の特徴で決まります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -211,10 +211,10 @@
     {
       "choice_label": "①",
       "verdict": "incorrect",
-      "judgement_span": "ナス科：カボチャ・トマト・ジャガイモ",
-      "error_span": "ナス科：カボチャ・トマト・ジャガイモ",
-      "reason_mode": "brief",
-      "covered_by": null
+      "judgement_span": "カボチャ",
+      "error_span": "カボチャ",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
     },
     {
       "choice_label": "②",
@@ -222,31 +222,31 @@
       "judgement_span": "アブラナ科：キャベツ,ハクサイ,ダイコン",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "reason-2"
     },
     {
       "choice_label": "③",
       "verdict": "incorrect",
-      "judgement_span": "キク科：ゴボウ,ブロッコリー,シュンギク",
-      "error_span": "キク科：ゴボウ,ブロッコリー,シュンギク",
-      "reason_mode": "brief",
-      "covered_by": null
+      "judgement_span": "ブロッコリー",
+      "error_span": "ブロッコリー",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
     },
     {
       "choice_label": "④",
       "verdict": "incorrect",
-      "judgement_span": "セリ科：レタス,ニンジン、ミツバ",
-      "error_span": "セリ科：レタス,ニンジン、ミツバ",
-      "reason_mode": "brief",
-      "covered_by": null
+      "judgement_span": "レタス",
+      "error_span": "レタス",
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
     },
     {
       "choice_label": "⑤",
       "verdict": "incorrect",
-      "judgement_span": "ウリ科：ピーマン,キュウリ,スイカ",
-      "error_span": "ウリ科：ピーマン,キュウリ,スイカ",
-      "reason_mode": "brief",
-      "covered_by": null
+      "judgement_span": "ピーマン",
+      "error_span": "ピーマン",
+      "reason_mode": "detailed",
+      "covered_by": "reason-5"
     }
   ],
   "symbols": [
@@ -269,6 +269,32 @@
     {
       "claim": "日本技術士会 公式正答",
       "source": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf#page=14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-2",
+      "kind": "table",
+      "title": "野菜の科を見分ける",
+      "rows": [
+        [
+          "アブラナ科",
+          "キャベツ・ハクサイ・ダイコン・ブロッコリー"
+        ],
+        [
+          "ナス科",
+          "トマト・ジャガイモ・ピーマン"
+        ],
+        [
+          "キク科",
+          "ゴボウ・シュンギク・レタス"
+        ],
+        [
+          "ウリ科",
+          "キュウリ・スイカ・カボチャ"
+        ]
+      ],
+      "caption": "選択肢に混ざった別の科を確認"
     }
   ]
 }
