@@ -1,0 +1,394 @@
+{
+  "question_id": "kokka-sogo-dai-2025-annual-kiso-q14",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016296.pdf",
+    "answer_url": "https://www.jinji.go.jp/content/000016296.pdf#page=39"
+  },
+  "original": {
+    "prompt": "東西と南北に延びる道路が十字形に交差しており、各道路沿いに1から12までの建物がある。このうち6軒では、喫茶店、寿司店、書店、生花店、文具店、和菓子店が1店ずつあり、AからFの6人がそれぞれ、これらのいずれか1店を営んでいる。次のことが分かっているとき、確実にいえるのはどれか。",
+    "conditions": [
+      "1の真向かいとは7のことをいい、4の真向かいとは2又は10のことをいい、4の隣とは5又は6のことをいう。",
+      "Aの店の真向かいの建物の西隣に文具店がある。",
+      "Bの店はAの店の隣で、東側のみ道路に面しており、Bの店の真向かいの建物の南隣に寿司店がある。",
+      "書店と文具店は隣どうしであり、書店の真向かいにDの店がある。",
+      "Cの店は喫茶店の南隣の建物の真向かいで、東側は道路に面している。",
+      "和菓子店はEの店の真向かいで、東側は道路に面している。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Aの店は4で、生花店である。"
+      },
+      {
+        "label_official": "2",
+        "text": "Bの店は6で、書店である。"
+      },
+      {
+        "label_official": "3",
+        "text": "Dの店は10で、和菓子店である。"
+      },
+      {
+        "label_official": "4",
+        "text": "Eの店は8で、寿司店である。"
+      },
+      {
+        "label_official": "5",
+        "text": "Fの店は7で、喫茶店である。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "十字路と店の配置について、確実にいえるものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q14.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。十字路と店の配置。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.figure_notice01",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q14.prompt02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "東西と南北に延びる道路が十字形に交差しており、各道路沿いに1から12までの建物がある。このうち6軒では、喫茶店、寿司店、書店、生花店、文具店、和菓子店が1店ずつあり、エーからエフの6人がそれぞれ、これらのいずれか1店を営んでいる。次のことが分かっているとき、確実にいえるのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.condition03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "1の真向かいとは7のことをいい、4の真向かいとは2又は10のことをいい、4の隣とは5又は6のことをいう。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.condition04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "エーの店の真向かいの建物の西隣に文具店がある。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.condition05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "ビーの店はエーの店の隣で、東側のみ道路に面しており、ビーの店の真向かいの建物の南隣に寿司店がある。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.condition06",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "書店と文具店は隣どうしであり、書店の真向かいにディーの店がある。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.condition07",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "シーの店は喫茶店の南隣の建物の真向かいで、東側は道路に面している。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.condition08",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "和菓子店はイーの店の真向かいで、東側は道路に面している。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.figure_overview09",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "十字路に面した建物は、北西、北東、南西、南東に3軒ずつあります。北西は北に1、下に西から3と2。北東は北に7、下に西から8と9。南西は上に西から5と4、その南に6。南東は上に西から10と11、その南に12です。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.choice10",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーの店は4で、生花店である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q14.choice11",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ビーの店は6で、書店である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q14.choice12",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ディーの店は10で、和菓子店である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q14.choice13",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。イーの店は8で、寿司店である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q14.choice14",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エフの店は7で、喫茶店である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q14.ask15",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "十字路と店の配置について、確実にいえるものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.reveal16",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。イーの店は8で、寿司店である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q14.reason17",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は『イーの店は8で、寿司店である』という内容でした。ビーの向かい7の南が8で、そこにイーの寿司店がある。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q14.reason18",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は『エーの店は4で、生花店である』という内容でした。エーは2で、店は和菓子店。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q14.reason19",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は『ビーの店は6で、書店である』という内容でした。ビーは1で、店は喫茶店。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q14.reason20",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は『ディーの店は10で、和菓子店である』という内容でした。ディーは10だが、生花店である。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q14.reason21",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は『エフの店は7で、喫茶店である』という内容でした。エフは5で、店は文具店。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q14.summary22",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ビーの向かい7の南が8で、そこにイーの寿司店がある。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Aの店は4で、生花店である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q14.reason18"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "Bの店は6で、書店である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q14.reason19"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "Dの店は10で、和菓子店である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q14.reason20"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "Eの店は8で、寿司店である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q14.reason17"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "Fの店は7で、喫茶店である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q14.reason21"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/kokka-sogo-dai/2025-kiso/q14-1.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q14.reason17"
+      ],
+      "kind": "compare",
+      "title": "十字路と店の配置",
+      "rows": [
+        [
+          "話題",
+          "十字路と店の配置"
+        ],
+        [
+          "判断の根拠",
+          "ビーの向かい7の南が8で、そこにイーの寿司店がある"
+        ]
+      ],
+      "progressive": false,
+      "caption": "十字路と店の配置"
+    }
+  ]
+}
