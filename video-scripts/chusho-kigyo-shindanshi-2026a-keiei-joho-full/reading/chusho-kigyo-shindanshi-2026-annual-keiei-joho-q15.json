@@ -129,7 +129,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。回帰、リグレッション、テストとは、プログラムを修正した場合、修正していない他の部分に影響が現れていないかどうかを確認するテストのことであるという選択肢です。",
+      "say": "正解はイ。修正によって、すでに動いていた機能に問題が出ていないか確かめる回帰テストです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +140,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "回帰テストは、プログラムを変更したとき、その影響で既存機能に不具合が出ていないかを確認するテストです。",
+      "say": "イは、直していない機能に修正の影響がないか確認する話でした。回帰テストでは、変更前に動いていた機能を、変更のあとでもう一度試します。例えば、商品の検索を直したあと、商品の注文も今までどおりできるか確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "エースラッシュビーテストは2案の成果比較。",
+      "say": "アは、設定値の組み合わせを網羅する話でした。エービーテストは、ページのデザインなど二つの案を試し、どちらの結果がよいか比較します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -161,7 +161,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "これは境界値分析の説明。同値分割は同等の振る舞いをする値を群に分ける。",
+      "say": "ウは、処理が変わる値のすぐ前後を調べる話でした。これは境界値分析です。同値分割では、同じ結果になると見込む値をまとめ、その代表を選びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -171,7 +171,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "これは決定表テスト。ブランチテストは分岐の実行を確認する。",
+      "say": "エは、条件と出力を表にして確かめる話でした。ブランチテストは、プログラムが条件によって別れる道を通って、各分岐が動くか確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -181,7 +181,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "これはブラックボックステスト。ホワイトボックスは内部構造を見る。",
+      "say": "オは、外から入力と出力だけを確かめる話でした。それはブラックボックステストです。ホワイトボックステストでは、内部の処理の流れを見て試し方を決めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -191,7 +191,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "変更した部分以外も含めて、これまで動いていた機能を再確認します。",
+      "say": "回帰テストは、変更した機能だけでなく、以前から動いていた機能の確認にも使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -202,15 +202,15 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "A/B テストとは、2 つのパラメータ間の組み合わせを網羅して行うテストのことである。",
-      "error_span": "A/B テストとは、2 つのパラメータ間の組み合わせを網羅して行うテストのことである。",
-      "reason_mode": "brief",
+      "judgement_span": "パラメータ間の組み合わせを網羅",
+      "error_span": "パラメータ間の組み合わせを網羅",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "イ",
       "verdict": "correct",
-      "judgement_span": "回帰（リグレッション）テストとは、プログラムを修正した場合、修正していない他の部分に影響が現れていないかどうかを確認するテストのことである。",
+      "judgement_span": "修正していない他の部分に影響",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
@@ -218,25 +218,25 @@
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "同値分割法とは、テスト対象の仕様の中で示される値を境にして処理内容が変わる場合に、境界付近の値でテストケースを作成する方法のことである。",
-      "error_span": "同値分割法とは、テスト対象の仕様の中で示される値を境にして処理内容が変わる場合に、境界付近の値でテストケースを作成する方法のことである。",
+      "judgement_span": "境界付近の値でテストケースを作成",
+      "error_span": "境界付近の値でテストケースを作成",
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "ブランチテストとは、入力条件の組み合わせと対応する出力結果を決定表に整理して行うテストのことである。",
-      "error_span": "ブランチテストとは、入力条件の組み合わせと対応する出力結果を決定表に整理して行うテストのことである。",
-      "reason_mode": "brief",
+      "judgement_span": "決定表に整理",
+      "error_span": "決定表に整理",
+      "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "オ",
       "verdict": "incorrect",
-      "judgement_span": "ホワイトボックステストとは、プログラムの内部構造やコードを考慮せず、外部からの入力と出力だけに着目して行うテストのことである。",
-      "error_span": "ホワイトボックステストとは、プログラムの内部構造やコードを考慮せず、外部からの入力と出力だけに着目して行うテストのことである。",
-      "reason_mode": "brief",
+      "judgement_span": "内部構造やコードを考慮せず",
+      "error_span": "内部構造やコードを考慮せず",
+      "reason_mode": "detailed",
       "covered_by": "reason-14"
     }
   ],
@@ -270,6 +270,37 @@
       "literal": ")",
       "meaning": "括りまたは引用の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-10",
+        "reason-12",
+        "reason-13",
+        "reason-14"
+      ],
+      "kind": "compare",
+      "title": "ソフトウェアのテスト方法",
+      "rows": [
+        [
+          "回帰",
+          "修正後も既存機能が動く"
+        ],
+        [
+          "境界値分析",
+          "処理が変わる値の周辺"
+        ],
+        [
+          "ブランチ",
+          "内部の各分岐を実行"
+        ],
+        [
+          "ホワイトボックス",
+          "内部構造を見て設計"
+        ]
+      ],
+      "caption": "テストの目的で区別"
     }
   ]
 }

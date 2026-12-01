@@ -128,7 +128,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。保守性、Serviceability、とは、メンテナンスや障害からの復旧のしやすさのことをいうという選択肢です。",
+      "say": "正解はウ。保守性は、点検や修理、障害からの復旧のしやすさです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "サービスアビリティーは保守性のことです。メンテナンスを行いやすいか、障害が起きたときに復旧しやすいかを見る指標です。",
+      "say": "ウは、手入れと復旧がしやすいほど保守性が高いという話でした。ラシスは、システムの使いやすい状態を支える性質を五つに分けます。例えば故障箇所が見つけやすければ、修理を早く始められて保守性が上がります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アールエー エスアイエスのReliabilityは故障しにくさ。",
+      "say": "アは、データの抜けや食い違いが起きにくいという話でした。これはデータに関する完全性です。信頼性は、システムが故障しにくいことです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -159,7 +159,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "Availabilityは稼働可能な状態の割合。",
+      "say": "イは、データが増えたときに容量を増やしやすいという話でした。可用性は、必要な時間にどれくらい使えるかを表します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -169,7 +169,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "Integrityはデータの完全性、整合性。",
+      "say": "エは、機器の障害が起こりにくいという話でした。これは信頼性です。完全性は、記録が欠けたり食い違ったりしないことです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -179,7 +179,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "Securityは不正アクセス等への安全性。",
+      "say": "オは、使えるはずの時間に対して、実際に使えた時間の割合でした。その割合が表すのは可用性です。安全性は不正利用などから守られることです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -189,7 +189,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "故障しにくさと、故障した後の復旧しやすさは異なる評価項目です。",
+      "say": "故障しにくさが信頼性、必要なときの使いやすさが可用性、直しやすさが保守性です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -200,23 +200,23 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "信頼性（Reliability）とは、誤操作や障害などによるデータの喪失や不整合の起こりにくさのことをいう。",
-      "error_span": "信頼性（Reliability）とは、誤操作や障害などによるデータの喪失や不整合の起こりにくさのことをいう。",
-      "reason_mode": "brief",
+      "judgement_span": "データの喪失や不整合",
+      "error_span": "データの喪失や不整合",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "可用性（Availability）とは、データ量の変動に対する拡張のしやすさのことをいう。",
-      "error_span": "可用性（Availability）とは、データ量の変動に対する拡張のしやすさのことをいう。",
-      "reason_mode": "brief",
+      "judgement_span": "拡張のしやすさ",
+      "error_span": "拡張のしやすさ",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "ウ",
       "verdict": "correct",
-      "judgement_span": "保守性（Serviceability）とは、メンテナンスや障害からの復旧のしやすさのことをいう。",
+      "judgement_span": "メンテナンスや障害からの復旧のしやすさ",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
@@ -224,17 +224,17 @@
     {
       "choice_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "完全性（Integrity）とは、機器の故障など、障害発生の起こりにくさのことをいう。",
-      "error_span": "完全性（Integrity）とは、機器の故障など、障害発生の起こりにくさのことをいう。",
-      "reason_mode": "brief",
+      "judgement_span": "障害発生の起こりにくさ",
+      "error_span": "障害発生の起こりにくさ",
+      "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "オ",
       "verdict": "incorrect",
-      "judgement_span": "安全性（Security）とは、システムの稼働が期待される時間に対する実際の稼働時間の割合のことをいう。",
-      "error_span": "安全性（Security）とは、システムの稼働が期待される時間に対する実際の稼働時間の割合のことをいう。",
-      "reason_mode": "brief",
+      "judgement_span": "実際の稼働時間の割合",
+      "error_span": "実際の稼働時間の割合",
+      "reason_mode": "detailed",
       "covered_by": "reason-14"
     }
   ],
@@ -258,6 +258,37 @@
       "literal": "・",
       "meaning": "原文の区切りまたは記号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-10",
+        "reason-11",
+        "reason-12",
+        "reason-13"
+      ],
+      "kind": "term_list",
+      "title": "RASISの主要な区別",
+      "rows": [
+        [
+          "保守性",
+          "点検・復旧しやすい"
+        ],
+        [
+          "信頼性",
+          "故障しにくい"
+        ],
+        [
+          "可用性",
+          "必要なときに使える"
+        ],
+        [
+          "完全性",
+          "データに欠けや矛盾がない"
+        ]
+      ],
+      "caption": "何を維持する指標か"
     }
   ]
 }

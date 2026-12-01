@@ -129,7 +129,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。スマートコントラクトとは、契約または合意の条件が満たされると契約内容を自動的に実行、記録する、ブロックチェーン上に保存されたプログラムのことであるという選択肢です。",
+      "say": "正解はウ。条件が満たされると処理を実行する、スマートコントラクトです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,17 +140,27 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "スマートコントラクトはブロックチェーンに記録されたプログラムです。定められた条件が満たされたとき、その条件に対応する処理を自動で実行して記録します。",
+      "say": "ウは、合意した条件がそろったときに処理を実行して記録する話でした。スマートコントラクトは、ブロックチェーンという複数の機器で共有する記録に置かれたプログラムです。決めておいた条件に応じて、自動で状態を更新します。",
       "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": "ウ"
     },
     {
+      "id": "rev13-reason-2",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア",
+      "say": "アは、人が集まって交流できる仮想空間の話でした。ディーエーオーは空間ではなく、参加者が共通のルールで運営に関わる組織の仕組みです。"
+    },
+    {
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "サイバーフィジカルシステムは現実世界のデータとサイバー空間の分析を連携する。",
+      "say": "イは、通信の物理的な部分で暗号を使う話でした。サイバーフィジカルシステムは、現実のセンサー情報を分析し、現実の機械の制御などに戻す仕組みです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -160,7 +170,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "位置推定と地図作成はエスエルエー エム。",
+      "say": "エは、移動する機械が地図を作りながら自分の場所を推定する話でした。この技術をスラムといいます。デジタルツインは、現実のものや状態をデジタル側に再現する考え方です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +180,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "ブロックチェーンは分散型台帳。",
+      "say": "オは、台帳を一つのサーバで管理する話でした。ブロックチェーンでは、複数の機器で取引などの記録を共有します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,7 +190,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "契約などに定められた条件を、処理を実行するための条件として使います。",
+      "say": "スマートコントラクトの特徴は、共有された記録上で、合意した条件に従って処理が進むことです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -191,23 +201,23 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "DAO とは、ユーザ間でコミュニケーションが可能な、インターネットを通じてアクセスできる、仮想的なデジタル空間のことである。",
-      "error_span": "DAO とは、ユーザ間でコミュニケーションが可能な、インターネットを通じてアクセスできる、仮想的なデジタル空間のことである。",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-10"
+      "judgement_span": "仮想的なデジタル空間",
+      "error_span": "仮想的なデジタル空間",
+      "reason_mode": "detailed",
+      "covered_by": "rev13-reason-2"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "サイバーフィジカルシステムとは、サイバー攻撃を防ぐための物理レイヤ暗号技術を用いたシステムのことである。",
-      "error_span": "サイバーフィジカルシステムとは、サイバー攻撃を防ぐための物理レイヤ暗号技術を用いたシステムのことである。",
+      "judgement_span": "物理レイヤ暗号技術",
+      "error_span": "物理レイヤ暗号技術",
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "ウ",
       "verdict": "correct",
-      "judgement_span": "スマートコントラクトとは、契約または合意の条件が満たされると契約内容を自動的に実行・記録する、ブロックチェーン上に保存されたプログラムのことである。",
+      "judgement_span": "契約内容を自動的に実行・記録",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
@@ -215,17 +225,17 @@
     {
       "choice_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "デジタルツインとは、ロボットなどの移動体が移動しながら自分の位置を推定し、同時に周囲の環境地図を作成する技術のことである。",
-      "error_span": "デジタルツインとは、ロボットなどの移動体が移動しながら自分の位置を推定し、同時に周囲の環境地図を作成する技術のことである。",
-      "reason_mode": "brief",
+      "judgement_span": "位置を推定し、同時に周囲の環境地図",
+      "error_span": "位置を推定し、同時に周囲の環境地図",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "オ",
       "verdict": "incorrect",
-      "judgement_span": "ブロックチェーンとは、現実世界のデータの整合性を維持する台帳を、1 つのサーバで一元的に管理する技術のことである。",
-      "error_span": "ブロックチェーンとは、現実世界のデータの整合性を維持する台帳を、1 つのサーバで一元的に管理する技術のことである。",
-      "reason_mode": "brief",
+      "judgement_span": "1 つのサーバで一元的に管理",
+      "error_span": "1 つのサーバで一元的に管理",
+      "reason_mode": "detailed",
       "covered_by": "reason-13"
     }
   ],
@@ -244,6 +254,27 @@
       "literal": "SLAM",
       "meaning": "英字または略称",
       "reading": "エス エル エー エム"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-10",
+        "reason-13"
+      ],
+      "kind": "compare",
+      "title": "記録と自動実行の役割",
+      "rows": [
+        [
+          "ブロックチェーン",
+          "複数の機器で記録を共有"
+        ],
+        [
+          "スマートコントラクト",
+          "条件に応じて処理・記録を更新"
+        ]
+      ],
+      "caption": "スマートコントラクトは処理を担う"
     }
   ]
 }

@@ -129,7 +129,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。DDoS 攻撃とは、標的のサーバやネットワークに対して、複数のコンピュータから大量のリクエストを集中させて過負荷状態にし、正常なサービスの継続を妨害する攻撃であるという選択肢です。",
+      "say": "正解はア。多数の機器からの通信でサービスが使いづらくなる、分散型サービス妨害です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +140,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "分散型サービス妨害攻撃では、負荷の原因となる通信が複数の送信元から来る点が特徴です。サービスの処理能力を超える負荷によって、正規の利用者が使いにくくなります。",
+      "say": "アは、多くの機器からの通信で、通常の利用が妨げられる話でした。お店の窓口が受け付けられる客の数には限りがあります。同じように、通信を処理できる量を上回ると、普段の利用者がサービスを使いにくくなります。通信元が分散している点が、ディーディーオーエスの特徴です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,17 +150,27 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記述はバックドアで中間者攻撃ではない。",
+      "say": "イは、通常の本人確認を避ける入口があるという話でした。これはバックドアの説明です。中間者攻撃では、通信の間に入り込まれて、内容を読まれたり変えられたりします。",
       "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": "イ"
     },
     {
+      "id": "rev13-reason-3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ",
+      "say": "ウは、取引先などを経由して影響が広がる話でした。これは供給網を通じた攻撃の説明です。バックドアは、正規の入口とは別の隠れた入口を指します。"
+    },
+    {
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "未知の脆弱性を突くのはゼロデイ攻撃。",
+      "say": "エは、まだ修正のない弱点を狙う話でした。これはゼロデイ攻撃です。バッファオーバーランは、データ用に確保した領域をデータがはみ出す状態です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +180,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "暗号化と身代金要求はランサムウェア。",
+      "say": "オは、ファイルが読めなくなり、元に戻すための金銭を要求される話でした。これはランサムウェアの説明です。フィッシングは、偽の連絡やサイトで相手をだまし、情報を入力させます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,7 +190,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "サービスを使えなくする狙いと、送信元が分散している点を確認します。",
+      "say": "通信の出どころが多数で、処理が追いつかずサービスが使いづらくなるのが分散型サービス妨害です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -191,7 +201,7 @@
     {
       "choice_label": "ア",
       "verdict": "correct",
-      "judgement_span": "DDoS 攻撃とは、標的のサーバやネットワークに対して、複数のコンピュータから大量のリクエストを集中させて過負荷状態にし、正常なサービスの継続を妨害する攻撃である。",
+      "judgement_span": "複数のコンピュータから大量のリクエスト",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
@@ -199,34 +209,65 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "中間者攻撃とは、悪意のあるコードがソフトウェア内に埋め込まれ、通常の認証手順を迂回してシステムやネットワークにアクセスできるようにする攻撃である。",
-      "error_span": "中間者攻撃とは、悪意のあるコードがソフトウェア内に埋め込まれ、通常の認証手順を迂回してシステムやネットワークにアクセスできるようにする攻撃である。",
-      "reason_mode": "brief",
+      "judgement_span": "通常の認証手順を迂回",
+      "error_span": "通常の認証手順を迂回",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "バックドアとは、標的とする企業ではなく取引先などを狙い、そこを踏み台にして攻撃を行うことである。",
-      "error_span": "バックドアとは、標的とする企業ではなく取引先などを狙い、そこを踏み台にして攻撃を行うことである。",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-10"
+      "judgement_span": "取引先などを狙い",
+      "error_span": "取引先などを狙い",
+      "reason_mode": "detailed",
+      "covered_by": "rev13-reason-3"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "バッファオーバーランとは、修正パッチが存在しない未知の脆ぜい弱じゃく性を突く攻撃である。",
-      "error_span": "バッファオーバーランとは、修正パッチが存在しない未知の脆ぜい弱じゃく性を突く攻撃である。",
-      "reason_mode": "brief",
+      "judgement_span": "修正パッチが存在しない未知の",
+      "error_span": "修正パッチが存在しない未知の",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "オ",
       "verdict": "incorrect",
-      "judgement_span": "フィッシングとは、他人のコンピュータのファイルを暗号化することで正常にアクセスできない状態にし、元に戻すために身代金の支払いが要求される攻撃である。",
-      "error_span": "フィッシングとは、他人のコンピュータのファイルを暗号化することで正常にアクセスできない状態にし、元に戻すために身代金の支払いが要求される攻撃である。",
-      "reason_mode": "brief",
+      "judgement_span": "身代金の支払いが要求",
+      "error_span": "身代金の支払いが要求",
+      "reason_mode": "detailed",
       "covered_by": "reason-13"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-10",
+        "reason-11",
+        "reason-12",
+        "reason-13"
+      ],
+      "kind": "term_list",
+      "title": "サイバー攻撃の区別",
+      "rows": [
+        [
+          "DDoS",
+          "分散した通信でサービスが過負荷"
+        ],
+        [
+          "中間者攻撃",
+          "通信を盗み見・改変される"
+        ],
+        [
+          "ゼロデイ",
+          "修正が用意される前の弱点を狙う"
+        ],
+        [
+          "ランサムウェア",
+          "データを使えなくして身代金を要求"
+        ]
+      ],
+      "caption": "何が起きるかで見分ける"
     }
   ]
 }

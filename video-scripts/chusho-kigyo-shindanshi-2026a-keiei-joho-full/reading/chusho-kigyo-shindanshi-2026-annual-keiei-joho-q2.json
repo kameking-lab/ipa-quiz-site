@@ -133,7 +133,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[オ]",
-      "say": "正解はオ。アールエー アイディー 10 は、ミラーリングとストライピングを組み合わせた方式で、信頼性の向上と高速化の両方を実現できるという選択肢です。",
+      "say": "正解はオ。レイド十は、同じデータの複製と、データを分ける方法を組み合わせます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -145,7 +145,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "レイド10は、同じデータを持つようにするミラーリングと、データを分けて並行に読み書きするストライピングを組み合わせます。",
+      "say": "オは、ミラーリングとストライピングの組み合わせでした。ミラーリングでは同じデータを別のディスクにも残します。ストライピングではデータを分け、複数のディスクで同時に読み書きします。レイド十は両方の利点を使います。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -156,7 +156,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "レイド0はストライピングです。読み書きを分散しますが、同じデータの複製は持ちません。",
+      "say": "アは、レイドゼロが同じデータを複製するという話でした。レイドゼロはデータを分けて読み書きを速めます。複製を持たないため、一台の故障でデータの一部が失われます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -167,7 +167,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "レイド1はミラーリングで、最小では二台で構成できます。",
+      "say": "イは、レイド一には最低三台必要という話でした。二台に同じものを書くだけでも、片方の故障に備えられます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -178,7 +178,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "複数のディスクにデータを分けて高速化する説明は、レイド0のストライピングです。",
+      "say": "ウは、レイド一がデータを分けて高速化するという話でした。レイド一で優先するのは、同じデータを別のディスクに残すことです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -189,7 +189,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "レイド5は分散させたパリティで一台分の故障に対応します。二台の同時故障への対応はレイド6の特徴です。",
+      "say": "エは、レイド五で二台が同時に故障しても復元できるという話でした。レイド五は、復元用の情報を使って一台分を補えます。二台分を補える方式の例はレイド六です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -200,7 +200,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[オ]",
-      "say": "ミラーリングは複製、ストライピングは分散です。",
+      "say": "レイド十は、複製で故障に備え、分散した読み書きで速度を上げます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -211,39 +211,39 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "RAID 0 は、ミラーリングと呼ばれる方式で、複数のディスクに同じ内容を書き込み、信頼性を向上させる。",
-      "error_span": "RAID 0 は、ミラーリングと呼ばれる方式で、複数のディスクに同じ内容を書き込み、信頼性を向上させる。",
+      "judgement_span": "RAID 0 は、ミラーリング",
+      "error_span": "RAID 0 は、ミラーリング",
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "RAID 1 は、最低3 台のディスクで構成され、そのうち1 台が故障してもリアルタイムにデータの復元ができる。",
-      "error_span": "RAID 1 は、最低3 台のディスクで構成され、そのうち1 台が故障してもリアルタイムにデータの復元ができる。",
-      "reason_mode": "brief",
+      "judgement_span": "最低3 台",
+      "error_span": "最低3 台",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "RAID 1 は、ストライピングと呼ばれる方式で、データをブロック単位で複数のディスクに分散することで、アクセスを高速化する。",
-      "error_span": "RAID 1 は、ストライピングと呼ばれる方式で、データをブロック単位で複数のディスクに分散することで、アクセスを高速化する。",
+      "judgement_span": "RAID 1 は、ストライピング",
+      "error_span": "RAID 1 は、ストライピング",
       "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "RAID 5 は、パリティ付きストライピングと呼ばれる方式で、ディスクが2 台同時に故障してもリアルタイムにデータの復元ができる。",
-      "error_span": "RAID 5 は、パリティ付きストライピングと呼ばれる方式で、ディスクが2 台同時に故障してもリアルタイムにデータの復元ができる。",
+      "judgement_span": "2 台同時に故障",
+      "error_span": "2 台同時に故障",
       "reason_mode": "detailed",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "オ",
       "verdict": "correct",
-      "judgement_span": "RAID 10 は、ミラーリングとストライピングを組み合わせた方式で、信頼性の向上と高速化の両方を実現できる。",
+      "judgement_span": "ミラーリングとストライピングを組み合わせた",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
@@ -264,6 +264,38 @@
       "literal": "RAID",
       "meaning": "英字または略称",
       "reading": "アール エー アイ ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-10",
+        "reason-11",
+        "reason-12",
+        "reason-13",
+        "reason-14"
+      ],
+      "kind": "compare",
+      "title": "RAIDの方式と役割",
+      "rows": [
+        [
+          "RAID 0",
+          "分散して読み書き"
+        ],
+        [
+          "RAID 1",
+          "同じ内容を複製"
+        ],
+        [
+          "RAID 5",
+          "1台の故障分を復元"
+        ],
+        [
+          "RAID 10",
+          "複製と分散を組み合わせる"
+        ]
+      ],
+      "caption": "データの置き方で判断"
     }
   ]
 }

@@ -115,7 +115,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。入力データ又はプロンプトに含まれるバイアスへの配慮です。",
+      "say": "正解はエ。エーアイに渡すデータや指示文に、偏りがないか確かめることです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,7 +126,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "利用者は、システムに入力するデータやプロンプトを選びます。公平性のため、そこに不当な偏りが含まれないかを確認することが、利用者の立場での重要な事項です。",
+      "say": "エは、入力データやプロンプトの偏りに気を付ける話でした。プロンプトは、エーアイに渡す指示文です。使う人が特定の集団だけを例に入れると、結果もその集団に偏ることがあります。利用者はまず、自分が何を入力するかを確認できます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "システム構成、データのバイアスは主に提供者の設計段階で扱う。",
+      "say": "アは、サービスの作りや、サービスに含まれるデータの偏りへの配慮でした。提供する側が、サービスに組み込むものを選ぶときに関係します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "モデル、アルゴリズムのバイアスは主に開発者が扱う。",
+      "say": "イは、モデルの計算手順などに含まれる偏りへの配慮でした。モデルを作る開発者が、学習や判断の仕組みを設計するときに関係します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "セキュリティ対策は公平性の項目への直接の回答ではない。",
+      "say": "ウは、情報を守る仕組みを入れる話でした。問われている公平性では、人や集団の背景によって不当に扱いが変わらないかに注目します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,7 +166,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "ガイドラインでは、開発、提供、利用の各段階で扱うデータや仕組みに応じて責任を捉えます。",
+      "say": "公平性のために利用者が確かめるのは、自分が渡すデータや指示が特定の集団に偏っていないかです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -177,31 +177,31 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "AI システム・サービスの構成及びデータに含まれるバイアスへの配慮",
-      "error_span": "AI システム・サービスの構成及びデータに含まれるバイアスへの配慮",
-      "reason_mode": "brief",
+      "judgement_span": "AI システム・サービスの構成",
+      "error_span": "AI システム・サービスの構成",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "AI モデルのアルゴリズム等に含まれるバイアスへの配慮",
-      "error_span": "AI モデルのアルゴリズム等に含まれるバイアスへの配慮",
-      "reason_mode": "brief",
+      "judgement_span": "AI モデルのアルゴリズム",
+      "error_span": "AI モデルのアルゴリズム",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "セキュリティ対策のための仕組みの導入",
-      "error_span": "セキュリティ対策のための仕組みの導入",
-      "reason_mode": "brief",
+      "judgement_span": "セキュリティ対策のための仕組み",
+      "error_span": "セキュリティ対策のための仕組み",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "エ",
       "verdict": "correct",
-      "judgement_span": "入力データ又はプロンプトに含まれるバイアスへの配慮",
+      "judgement_span": "入力データ又はプロンプトに含まれるバイアス",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
@@ -248,6 +248,32 @@
     {
       "claim": "AI利用者に向けた公平性の指針",
       "source": "https://www.meti.go.jp/press/2025/03/20260331004/20260331004.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-11"
+      ],
+      "kind": "table",
+      "title": "AIの公平性と役割",
+      "rows": [
+        [
+          "開発者",
+          "モデルの計算手順など"
+        ],
+        [
+          "提供者",
+          "サービスの構成と組み込むデータ"
+        ],
+        [
+          "利用者",
+          "入力データ・指示文"
+        ]
+      ],
+      "caption": "各立場で何を選ぶか"
     }
   ]
 }
