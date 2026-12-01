@@ -42,7 +42,7 @@
       "id": "title-1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問20。ある会社で。",
+      "say": "問20。予備回線の信頼度。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -71,7 +71,7 @@
       "id": "choice-4",
       "role": "choice",
       "source_ref": "choices[イ]",
-      "say": "イ、1ひく、エーかけるビー。",
+      "say": "イ、1から、エーとビーを掛けた値を引く。",
       "transform_codes": [
         "label"
       ],
@@ -81,7 +81,7 @@
       "id": "choice-5",
       "role": "choice",
       "source_ref": "choices[ウ]",
-      "say": "ウ、1ひく、かっこ1ひくエーかっこ閉じ、かける、かっこ1ひくビーかっこ閉じ。",
+      "say": "ウ、1から、1ひくエーと、1ひくビーを掛けた値を引く。",
       "transform_codes": [
         "label"
       ],
@@ -91,7 +91,7 @@
       "id": "choice-6",
       "role": "choice",
       "source_ref": "choices[エ]",
-      "say": "エ、かっこ1ひくエーかっこ閉じ、かける、かっこ1ひくビーかっこ閉じ。",
+      "say": "エ、1ひくエーと、1ひくビーを掛ける。",
       "transform_codes": [
         "label"
       ],
@@ -119,7 +119,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。1ひく、かっこ1ひくエーかっこ閉じ、かける、かっこ1ひくビーかっこ閉じ。",
+      "say": "正解はウ。1から、1ひくエーと、1ひくビーを掛けた値を引く式です。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、1ひくかっこ、1ひくa、かっこ閉じかける、1ひくb、という内容でした。",
+      "say": "ウは、1から、1ひくエーと、1ひくビーを掛けた値を引く式でした。",
       "transform_codes": [
         "format",
         "formula"
@@ -148,7 +148,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "少なくとも片方が使えれば通信できます。そこで、両方が使えない場合を先に考えます。各回線が使えない確率は、1ひくエーと1ひくビーです。2つの故障が独立なら、この2つを掛けます。全体の1から、両方使えない確率を引けば求められます。",
+      "say": "少なくとも片方が使えれば、通信できます。まず両方が使えない場合を考えます。元の回線が使えない確率は1ひくエーです。新しい回線が使えない確率は1ひくビーです。片方の故障がもう片方に影響しない前提で、この2つの確率を掛けます。全体の1からその値を引くと、通信できる確率になります。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -156,7 +156,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、aばつ、bという内容でした。",
+      "say": "アは、エーとビーを掛ける式でした。",
       "transform_codes": [
         "format",
         "formula"
@@ -167,7 +167,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "aかけるbは、両回線がともに使えることを必要とする直列系の式です。予備回線として片方で足りる条件に合いません。",
+      "say": "エーとビーを掛けると、両方が使える確率になります。片方だけが使える場合も、通信できることを考えます。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -175,7 +175,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、1ひくaばつ、bという内容でした。",
+      "say": "イは、1からエーとビーを掛けた値を引く式でした。",
       "transform_codes": [
         "format",
         "formula"
@@ -186,7 +186,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "1ひくaかけるbは、両方が使える事象の余事象です。少なくとも一方が使える確率ではありません。",
+      "say": "この式は、少なくとも片方が使えない確率です。両方使える場合を全体から引いています。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -194,7 +194,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは、かっこ、1ひくa、かっこ閉じかける、1ひくb、という内容でした。",
+      "say": "エは、1ひくエーと、1ひくビーを掛ける式でした。",
       "transform_codes": [
         "format",
         "formula"
@@ -205,7 +205,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "1ひくa、1ひくb、は両方が故障する確率です。求める信頼度はこれを1から引きます。",
+      "say": "この式は、元の回線も新しい回線も故障する確率です。通信できる確率は、その確率を1から引いて求めます。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -213,7 +213,7 @@
       "id": "reason-19",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "オは、かっこ、aばつ、b、かっこ閉じの二乗という内容でした。",
+      "say": "オは、エーとビーを掛けた値の二乗でした。",
       "transform_codes": [
         "format",
         "formula"
@@ -224,7 +224,7 @@
       "id": "reason-20",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "両回線の成功確率の積をさらに二乗しても、片方が使えればよい条件を表せません。",
+      "say": "両方が使える確率をもう一度掛けても、どちらか片方だけが使える場合を数えられません。",
       "transform_codes": [],
       "choice_label": "オ"
     },
@@ -232,7 +232,7 @@
       "id": "summary-21",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "並列の信頼度は、全体から両方が故障する確率を引いて求めます。",
+      "say": "片方で通信できるなら、両方の故障が重なる確率を全体から引きます。",
       "transform_codes": [],
       "choice_label": "ウ"
     }
@@ -297,37 +297,27 @@
   "symbols": [
     {
       "literal": "≦",
-      "meaning": "式・単位・公表ラベルの読み",
+      "meaning": "範囲の上限を含む",
       "reading": "以下"
     },
     {
-      "literal": "(1 - a)",
-      "meaning": "演算の範囲",
-      "reading": "かっこ、1 - a、かっこ閉じ"
-    },
-    {
-      "literal": " - ",
+      "literal": "−",
       "meaning": "式の差",
-      "reading": "ひく"
+      "reading": "引く"
     },
     {
       "literal": "×",
-      "meaning": "式・単位・公表ラベルの読み",
-      "reading": "かける"
+      "meaning": "式の乗算",
+      "reading": "掛ける"
     },
     {
-      "literal": "×",
-      "meaning": "真偽のラベル",
-      "reading": "ばつ"
-    },
-    {
-      "literal": "(a × b)",
+      "literal": "( )",
       "meaning": "演算の範囲",
-      "reading": "かっこ、a × b、かっこ閉じ"
+      "reading": "かっこを開く、かっこを閉じる"
     },
     {
       "literal": "²",
-      "meaning": "式・単位・公表ラベルの読み",
+      "meaning": "2乗",
       "reading": "の二乗"
     }
   ],
@@ -339,7 +329,7 @@
         "reason-12"
       ],
       "kind": "calc",
-      "title": "ある会社で",
+      "title": "予備回線の信頼度",
       "rows": [
         [
           "各回線が使えない確率",
@@ -355,7 +345,7 @@
         ]
       ],
       "progressive": true,
-      "caption": "条件と求める値を順に確認",
+      "caption": "両方の回線が使えない場合を先に求める",
       "pinned_numbers": [
         "旧回線 a：0〜1",
         "新回線 b：0〜1"
