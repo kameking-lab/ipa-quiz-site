@@ -1,0 +1,146 @@
+{
+  "question_id": "webdesign2-2026-round1-gakka-q3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.webdesign.gr.jp/img/2026/06/R08-1-2_gakka_open.pdf",
+    "answer_url": "https://www.webdesign.gr.jp/img/2026/06/R08-1-2_gakka_open.pdf"
+  },
+  "original": {
+    "prompt": "正しいものは1、間違っているものは2を選びなさい。\n\nSSH でウェブサーバをリモート操作する際、パスワード認証のみを用いると、総当たり攻撃等により認証を突破 される可能性があるため、公開鍵認証の利用が推奨される。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "正しい"
+      },
+      {
+        "label_official": "2",
+        "text": "間違っている"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "記述が正しい場合は1番、間違っている場合は2番を選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q3.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。SSHの認証。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "正しいものは1、間違っているものは2を選びなさい。エス エス エイチ でウェブサーバをリモート操作する際、パスワード認証のみを用いると、総当たり攻撃等により認証を突破される可能性があるため、公開鍵認証の利用が推奨される。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q3.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。間違っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q3.c05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "記述が正しい場合は1番、間違っている場合は2番を選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.c06",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番、正しいです。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q3.c07",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "記述は、エス エス エイチ でウェブサーバをリモート操作する際、パスワード認証のみを用いると、総当たり攻撃等により認証を突破される可能性があるため、公開鍵認証の利用が推奨される。正しい判断です。公開鍵認証では対応する秘密鍵の保有が必要になります。推測可能なパスワードだけに依存する認証と比べ、総当たりへの対策になります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q3.c08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "公開鍵認証では対応する秘密鍵の保有が必要になります。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "正しい",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "間違っている",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q3.c07"
+    }
+  ]
+}
