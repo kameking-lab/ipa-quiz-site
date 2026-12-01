@@ -1,0 +1,342 @@
+{
+  "question_id": "fe-2026cbt-kamoku-a-q7",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/rcu1hd0000012qj6-att/2026r08_fe_kamoku_a_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/rcu1hd0000012qj6-att/2026r08_fe_kamoku_a_ans.pdf",
+    "attribution": "出典：IPA公開過去問題。公式PDFと照合し，問題文・選択肢をテキストで掲載。上線の否定は¬，プログラムの空欄は角括弧で表記。図表は必要箇所のみ原本から掲載。解説は当サイト独自作成。"
+  },
+  "original": {
+    "prompt": "次のSQL文によって定義され，値が格納されている“商品”表に対して，制約違反で実行エラーとなるSQL文はどれか。\n〔SQL文〕\n```sql\nCREATE TABLE 商品\n(商品コード CHAR(4) PRIMARY KEY, 商品名 VARCHAR(21),\n 仕入先コード CHAR(4), 仕入単価 INT, 在庫数 INT)\n```\n〔商品〕\n商品コード | 商品名 | 仕入先コード | 仕入単価 | 在庫数\n---|---|---|---|---\nA111 | テレビ | S001 | 75,000 | 0\nA222 | デジタルカメラ | S002 | 50,000 | 50\nA333 | DVDプレーヤ | NULL | NULL | NULL\nA444 | 洗濯機 | S004 | 45,000 | 20",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "DELETE FROM 商品 WHERE 仕入先コード IS NULL"
+      },
+      {
+        "label_official": "イ",
+        "text": "INSERT INTO 商品 VALUES ('A555', '空気清浄機', 'S005', 60000, 50)"
+      },
+      {
+        "label_official": "ウ",
+        "text": "UPDATE 商品 SET 商品コード = 'A666' WHERE 商品コード = 'A444'"
+      },
+      {
+        "label_official": "エ",
+        "text": "UPDATE 商品 SET 商品コード = 'A777' WHERE 在庫数 >= 20"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "次のSQL文によって定義され，値が格納されている“商品”表に対して，制約違反で実行エラーとなるSQL文はどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "科目エー、問7。商品表の制約。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のエスキューエル文によって定義され、値が格納されている商品表に対して、制約違反で実行エラーとなるエスキューエル文はどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "表の定義です。クリエイト、テーブル、商品。列は、商品コードがキャラ、長さ4、プライマリーキー。商品名がバーキャラ、長さ21。仕入先コードがキャラ、長さ4。仕入単価がイント。在庫数がイントです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "商品表です。各行は、商品コード、商品名、仕入先コード、仕入単価、在庫数の順に読みます。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-4",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーいちいちいち、テレビ、エスぜろぜろいち、75000、0。エーににに、デジタルカメラ、エスぜろぜろに、50000、50。エーさんさんさん、ディーブイディープレーヤ、ヌル、ヌル、ヌル。エーよんよんよん、洗濯機、エスぜろぜろよん、45000、20。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。デリート、フロム、商品、ウェア、仕入先コード、イズ、ヌル。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。インサート、イントゥ、商品、バリューズ。値は列の順に、文字列エーごごご、文字列、空気清浄機、文字列エスぜろぜろご、60000、50。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。アップデート、商品、セット、商品コード、イコール、文字列エーろくろくろく。ウェア、商品コード、イコール、文字列エーよんよんよん。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。アップデート、商品、セット、商品コード、イコール、文字列エーなななな。ウェア、在庫数が20以上。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "次のエスキューエル文によって定義され、値が格納されている商品表に対して、制約違反で実行エラーとなるエスキューエル文はどれか。",
+      "transform_codes": [
+        "label",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。在庫数が20以上の行の商品コードを、同じエーななななに変更する文です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "商品コードには主キーが設定されているため、値の重複は許されません。在庫数が20以上なのは、50のデジタルカメラと20の洗濯機です。この2行の商品コードを同じ値に更新すると、主キーが重複してエラーになります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは仕入先コードがヌルの行の削除です。仕入先コードには主キーなどの制約が定義されておらず、この削除は主キーの重複を起こしません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは未使用の商品コードで新しい行を追加します。主キーの重複はありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは一つの行の商品コードを未使用の値へ変更します。複数の行を同じ値にするエとの違いです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "主キーの更新では、更新対象の行数と更新後の重複を確認します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "DELETE FROM 商品 WHERE 仕入先コード IS NULL",
+      "error_span": "DELETE FROM 商品 WHERE 仕入先コード IS NULL",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-2"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "INSERT INTO 商品 VALUES ('A555', '空気清浄機', 'S005', 60000, 50)",
+      "error_span": "INSERT INTO 商品 VALUES ('A555', '空気清浄機', 'S005', 60000, 50)",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-3"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "UPDATE 商品 SET 商品コード = 'A666' WHERE 商品コード = 'A444'",
+      "error_span": "UPDATE 商品 SET 商品コード = 'A666' WHERE 商品コード = 'A444'",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-4"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "UPDATE 商品 SET 商品コード = 'A777' WHERE 在庫数 >= 20",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-1"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "|",
+      "meaning": "表の列の区切り",
+      "reading": "列名の順に読む"
+    },
+    {
+      "literal": "---",
+      "meaning": "表の見出しの罫線",
+      "reading": "行の区切り"
+    },
+    {
+      "literal": "```",
+      "meaning": "コードブロックの区切り",
+      "reading": "プログラムです、又はプログラムの終わり"
+    },
+    {
+      "literal": "NULL",
+      "meaning": "原文の変数名、名称又は略語",
+      "reading": "ヌル"
+    },
+    {
+      "literal": "DVD",
+      "meaning": "原文の変数名、名称又は略語",
+      "reading": "ディーブイディー"
+    },
+    {
+      "literal": "SQL",
+      "meaning": "原文の変数名、名称又は略語",
+      "reading": "エスキューエル"
+    },
+    {
+      "literal": "A",
+      "meaning": "原文の変数名、名称又は略語",
+      "reading": "エー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "45秒以内を想定。表や数値は本文で全て読む。",
+      "description": "商品の列定義と4行のデータです。"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "問題文・条件・選択肢を根拠とした判断及び計算",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/rcu1hd0000012qj6-att/2026r08_fe_kamoku_a_qs.pdf"
+    },
+    {
+      "claim": "公式正答のラベル",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/rcu1hd0000012qj6-att/2026r08_fe_kamoku_a_ans.pdf"
+    },
+    {
+      "claim": "解説に追加した用語・定義又は権利の取扱い",
+      "source": "https://www.postgresql.org/docs/current/ddl-constraints.html"
+    }
+  ]
+}

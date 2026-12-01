@@ -1,0 +1,306 @@
+{
+  "question_id": "fe-2026cbt-kamoku-b-q1",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/rcu1hd0000012qj6-att/2026r08_fe_kamoku_b_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/rcu1hd0000012qj6-att/2026r08_fe_kamoku_b_ans.pdf",
+    "attribution": "出典：IPA公開過去問題。公式PDFと照合し，問題文・選択肢をテキストで掲載。上線の否定は¬，プログラムの空欄は角括弧で表記。図表は必要箇所のみ原本から掲載。解説は当サイト独自作成。"
+  },
+  "original": {
+    "prompt": "次のプログラム中の[空欄]に入れる正しい答えを，解答群の中から選べ。\nここで，配列の要素番号は1 から始まる。\n次のプログラムは，整数型の配列data の末尾の要素の値を先頭の要素に移動する。\nこの際，末尾以外の各要素の値は，一つずつ後ろの要素に移動する。\n〔プログラム〕\n```text\n整数型の配列: data ← {1, 2, 3, 4, 5, 6, 7, 8, 9}\n整数型: top, i\n整数型: len ← dataの要素数\n top ← data[len]\n for (i を [空欄])\n   data[i] ← data[i － 1]\n endfor\n data[1] ← top\n```",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "2からlen－1まで1ずつ増やす"
+      },
+      {
+        "label_official": "イ",
+        "text": "2からlenまで1ずつ増やす"
+      },
+      {
+        "label_official": "ウ",
+        "text": "len－1から2まで1ずつ減らす"
+      },
+      {
+        "label_official": "エ",
+        "text": "lenから2まで1ずつ減らす"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "次のプログラム中の[空欄]に入れる正しい答えを，解答群の中から選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "科目ビー、問1。配列の要素移動。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のプログラム中の空欄に入れる正しい答えを、解答群の中から選べ。ここで、配列の要素番号は1から始まる。次のプログラムは、整数型の配列データの末尾の要素の値を先頭の要素に移動する。この際、末尾以外の各要素の値は、一つずつ後ろの要素に移動する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "プログラムです。整数型の配列、データに、1、2、3、4、5、6、7、8、9を、この順に格納する。整数型の変数、トップとアイを宣言する。整数型の変数、レンに、データの要素数を代入する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "トップに、データの要素番号レンの値を代入する。アイを空欄の指定どおりに変化させ、次を繰り返す。データの要素番号アイに、データの要素番号、アイ引く1、の値を代入する。繰返しはここまで。データの要素番号1に、トップを代入する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。2からレン、引く、1まで1ずつ増やす。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。2からレンまで1ずつ増やす。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。レン、引く、1から2まで1ずつ減らす。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。レンから2まで1ずつ減らす。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "次のプログラム中の空欄に入れる正しい答えを、解答群の中から選べ。",
+      "transform_codes": [
+        "label",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。レンから2まで1ずつ減らす手順です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "移動元の値を残すため、後ろから順に代入します。最初に末尾をトップへ退避し、要素番号レンから2まで、一つ前の値をコピーします。最後に先頭へトップを置けば、元の値を失わずに移動できます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "配列を後ろへずらすときは、末尾側から代入します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "2からlen－1まで1ずつ増やす",
+      "error_span": "2からlen－1まで1ずつ増やす",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "2からlenまで1ずつ増やす",
+      "error_span": "2からlenまで1ずつ増やす",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "len－1から2まで1ずつ減らす",
+      "error_span": "len－1から2まで1ずつ減らす",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "lenから2まで1ずつ減らす",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-1"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "－",
+      "meaning": "減算",
+      "reading": "引く"
+    },
+    {
+      "literal": "←",
+      "meaning": "代入",
+      "reading": "左辺に右辺を代入する"
+    },
+    {
+      "literal": "[空欄]",
+      "meaning": "未記入の式又は制御指定",
+      "reading": "空欄"
+    },
+    {
+      "literal": "[",
+      "meaning": "配列の添字の開始",
+      "reading": "の要素番号"
+    },
+    {
+      "literal": "]",
+      "meaning": "配列の添字の終了",
+      "reading": "の要素"
+    },
+    {
+      "literal": "{",
+      "meaning": "配列の値の並びの開始",
+      "reading": "順に"
+    },
+    {
+      "literal": "}",
+      "meaning": "配列の値の並びの終わり",
+      "reading": "並びの終わり"
+    },
+    {
+      "literal": "```",
+      "meaning": "コードブロックの区切り",
+      "reading": "プログラムです、又はプログラムの終わり"
+    },
+    {
+      "literal": "data",
+      "meaning": "原文の変数名、名称又は略語",
+      "reading": "データ"
+    },
+    {
+      "literal": "top",
+      "meaning": "原文の変数名、名称又は略語",
+      "reading": "トップ"
+    },
+    {
+      "literal": "len",
+      "meaning": "原文の変数名、名称又は略語",
+      "reading": "レン"
+    },
+    {
+      "literal": "i",
+      "meaning": "原文の変数名、名称又は略語",
+      "reading": "アイ"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "問題文・条件・選択肢を根拠とした判断及び計算",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/rcu1hd0000012qj6-att/2026r08_fe_kamoku_b_qs.pdf"
+    },
+    {
+      "claim": "公式正答のラベル",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/rcu1hd0000012qj6-att/2026r08_fe_kamoku_b_ans.pdf"
+    }
+  ]
+}
