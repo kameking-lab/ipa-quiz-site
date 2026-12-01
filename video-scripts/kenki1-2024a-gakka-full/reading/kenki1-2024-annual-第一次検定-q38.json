@@ -1,0 +1,372 @@
+{
+  "question_id": "kenki1-2024-annual-第一次検定-q38",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://jcmanet-shiken.jp/shiken/wp-content/uploads/2024/06/20281c558245fc412cfc2e8a89b5ebe1.pdf#page=14",
+    "answer_url": "https://jcmanet-shiken.jp/shiken/wp-content/uploads/2024/06/9e5b8213dfad9e2088c9643259493051.pdf"
+  },
+  "original": {
+    "prompt": "下記の条件で、モータグレーダ1台で路盤材料を敷きならす場合の運転1時間当たりの作業面積として次のうち、適切なものはどれか。",
+    "conditions": [
+      "平均作業速度：4 km/h",
+      "ブレードによる作業幅（ブレードの有効幅）：3 m",
+      "敷ならし仕上がり厚：20 cm",
+      "作業効率：0.6",
+      "敷ならし作業回数：4回"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "360 m²/h"
+      },
+      {
+        "label_official": "2",
+        "text": "1,000 m²/h"
+      },
+      {
+        "label_official": "3",
+        "text": "1,800 m²/h"
+      },
+      {
+        "label_official": "4",
+        "text": "3,600 m²/h"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "路盤の敷ならし面積について、適切なものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問38。路盤の敷ならし面積。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "平均作業速度は、4キロメートル毎時。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ブレードによる作業幅、ブレードの有効幅、は、3メートル。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "敷ならし仕上がり厚は、20センチメートル。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "作業効率は、0.6。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "敷ならし作業回数は、4回。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "今の条件で、モータグレーダ1台で路盤材料を敷きならす場合の運転1時間当たりの作業面積として次のうち、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。360平方メートル毎時。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。1000平方メートル毎時。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。1800平方メートル毎時。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。3600平方メートル毎時。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "路盤の敷ならし面積について、適切なものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。1800平方メートル毎時。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-basics",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "敷ならしは、道路の材料を平らに広げる作業です。厚さを掛けるかは、面積と体積のどちらを求めるかで決まります。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の内容を振り返ります。1800平方メートル毎時。条件は毎時4キロメートル、幅3メートル、厚さ20センチメートル、効率0.6、敷ならし4回です。速度を毎時4000メートルに直します。幅3と効率0.6を掛けると毎時7200平方メートル。1か所を4回通るので、4で割って毎時1800平方メートルになります。面積を問われたので厚さは掛けません。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の内容を振り返ります。360平方メートル毎時。360という値は正しい毎時面積1800平方メートルに厚さ0.20メートルを乗じた体積に相当する。問われているのは面積です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の内容を振り返ります。1000平方メートル毎時。幅と速度を掛け、作業効率で補正して必要な作業回数で割ります。1000平方メートル毎時はその計算結果と一致しない。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の内容を振り返ります。3600平方メートル毎時。4回通過して1回分の仕上がり面積となります。作業回数を2回として計算した3600平方メートル毎時は適切でない。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "面積は長さと幅で出し、同じ場所を通る回数で割ります。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "360 m²/h",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "1,000 m²/h",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-2"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "1,800 m²/h",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-3"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "3,600 m²/h",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-4"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-3",
+      "kind": "calc",
+      "title": "路盤の敷ならし面積",
+      "rows": [
+        [
+          "速度の換算",
+          "4 km/h ＝ 4,000 m/h"
+        ],
+        [
+          "1回分の処理面積",
+          "4,000 × 3 × 0.6 ＝ 7,200 m²/h"
+        ],
+        [
+          "仕上がり面積",
+          "7,200 ÷ 4 ＝ 1,800 m²/h"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "速度4 km/h",
+        "作業幅3 m",
+        "厚さ20 cm",
+        "作業効率0.6",
+        "施工4回"
+      ],
+      "caption": "条件の数を単位ごとにそろえる"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "km/h",
+      "meaning": "速度",
+      "reading": "キロメートル毎時"
+    },
+    {
+      "literal": "m",
+      "meaning": "長さ",
+      "reading": "メートル"
+    },
+    {
+      "literal": "cm",
+      "meaning": "長さ",
+      "reading": "センチメートル"
+    },
+    {
+      "literal": "m2/h",
+      "meaning": "毎時の面積",
+      "reading": "平方メートル毎時"
+    },
+    {
+      "literal": "m2",
+      "meaning": "面積",
+      "reading": "平方メートル"
+    }
+  ]
+}

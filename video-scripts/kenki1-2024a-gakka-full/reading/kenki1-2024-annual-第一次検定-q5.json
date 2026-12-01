@@ -1,0 +1,309 @@
+{
+  "question_id": "kenki1-2024-annual-第一次検定-q5",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://jcmanet-shiken.jp/shiken/wp-content/uploads/2024/06/20281c558245fc412cfc2e8a89b5ebe1.pdf#page=3",
+    "answer_url": "https://jcmanet-shiken.jp/shiken/wp-content/uploads/2024/06/9e5b8213dfad9e2088c9643259493051.pdf"
+  },
+  "original": {
+    "prompt": "土量変化率に関する記述として次のうち、適切でないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "土量変化率がL＝1.2、C＝0.8の土により100 m³の盛土を施工する場合、ほぐした土の必要量は150 m³である。"
+      },
+      {
+        "label_official": "2",
+        "text": "土量変化率C は、土の配分計画の立案に用いられ、締め固めた土量を地山の土量で除して求められる。"
+      },
+      {
+        "label_official": "3",
+        "text": "土量変化率L は、土の運搬計画の立案に用いられ、ほぐした土量を締め固めた土量で除して求められる。"
+      },
+      {
+        "label_official": "4",
+        "text": "一般に、硬岩や中硬岩等のように締め固めても大きな空隙が残る土質材料では、土量変化率C は1を超える。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "土量変化率について、適切でないものはどれか。1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。土量変化率。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "土量変化率に関する記述として次のうち、適切でないものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。土量変化率がエルイコール1.2、シーイコール0.8の土により100立方メートルの盛土を施工する場合、ほぐした土の必要量は150立方メートルである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。土量変化率シーは、土の配分計画の立案に用いられ、締め固めた土量を地山の土量で除して求められる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。土量変化率エルは、土の運搬計画の立案に用いられ、ほぐした土量を締め固めた土量で除して求められる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。一般に、硬岩や中硬岩等のように締め固めても大きな空隙が残る土質材料では、土量変化率シーは1を超える。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "土量変化率について、適切でないものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。土量変化率エルは、土の運搬計画の立案に用いられ、ほぐした土量を締め固めた土量で除して求められる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-basics",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "地山土量は、土を掘る前の体積です。土はほぐしたり締め固めたりすると、粒のすき間が変わり、体積も変わります。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の内容を振り返ります。土量変化率エルは、土の運搬計画の立案に用いられ、ほぐした土量を締め固めた土量で除して求められる。条件は締め固めた土が100立方メートル、エルは1.2、シーは0.8です。地山は掘る前の土です。100を0.8で割って地山の125立方メートルを求めます。そこに1.2を掛けると、ほぐした土は150立方メートルです。エルの分母も、締め固めた土量ではなく地山土量です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の内容を振り返ります。土量変化率がエルイコール1.2、シーイコール0.8の土により100立方メートルの盛土を施工する場合、ほぐした土の必要量は150立方メートルです。締固め土量100立方メートルから地山土量に戻すと100割る0.8イコール125立方メートルであり、ほぐした土量は125かける1.2イコール150立方メートルとなります。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の内容を振り返ります。土量変化率シーは、土の配分計画の立案に用いられ、締め固めた土量を地山の土量で除して求められる。シーは締固め後の体積を地山での体積で割った値であり、切土・盛土の配分計画に利用する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の内容を振り返ります。一般に、硬岩や中硬岩等のように締め固めても大きな空隙が残る土質材料では、土量変化率シーは1を超える。岩塊間に大きな空隙が残る硬岩・中硬岩等では、締固め後の体積が地山土量を超えてシーが1を超えることがあります。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "エルもシーも、基準になるのは掘る前の土量です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "土量変化率がL＝1.2、C＝0.8の土により100 m³の盛土を施工する場合、ほぐした土の必要量は150 m³である",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "土量変化率C は、土の配分計画の立案に用いられ、締め固めた土量を地山の土量で除して求められる",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-2"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "土量変化率L は、土の運搬計画の立案に用いられ、ほぐした土量を締め固めた土量で除して求められる",
+      "error_span": "土量変化率L は、土の運搬計画の立案に用いられ、ほぐした土量を締め固めた土量で除して求められる",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-3"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "一般に、硬岩や中硬岩等のように締め固めても大きな空隙が残る土質材料では、土量変化率C は1を超える",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-4"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-3",
+      "kind": "calc",
+      "title": "土量変化率",
+      "rows": [
+        [
+          "地山に戻す",
+          "100 ÷ 0.8 ＝ 125 m³"
+        ],
+        [
+          "ほぐした量",
+          "125 × 1.2 ＝ 150 m³"
+        ],
+        [
+          "LとCの分母",
+          "どちらも地山土量"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "締固め後100 m³",
+        "L＝1.2",
+        "C＝0.8"
+      ],
+      "caption": "条件の数を単位ごとにそろえる"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m3",
+      "meaning": "体積",
+      "reading": "立方メートル"
+    },
+    {
+      "literal": "=",
+      "meaning": "等式",
+      "reading": "イコール"
+    },
+    {
+      "literal": "L",
+      "meaning": "原文の英字",
+      "reading": "エル"
+    },
+    {
+      "literal": "C",
+      "meaning": "原文の英字",
+      "reading": "シー"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "かける"
+    },
+    {
+      "literal": "÷",
+      "meaning": "除算",
+      "reading": "割る"
+    }
+  ]
+}
