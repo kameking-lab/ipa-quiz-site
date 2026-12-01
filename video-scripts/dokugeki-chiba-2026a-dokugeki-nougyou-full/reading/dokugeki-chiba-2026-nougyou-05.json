@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。アは製造業、イは五年、ウは販売業、エは六年です。",
+      "say": "正解は2番。製造業と輸入業は5年ごと、販売業は6年ごとに更新します。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "アは、製造業。前段は製造業又は輸入業の登録について定めている。イは、五年。製造業、輸入業は5年ごとに更新が必要です。ウは、販売業。後段は販売業の登録についての規定です。エは、六年。",
+      "say": "「製造業、5年、販売業、6年」です。登録を更新するとは、期間が終わる前に有効な状態を続ける手続きをすることです。製造業と輸入業は同じ5年で、販売業は6年です。3年とする組や、製造業と販売業を入れ替えた組は合いません。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "販売業は6年ごとに登録の更新が必要です。",
+      "say": "同じ5年の組は製造業と輸入業です。販売業の更新は6年ごとです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -156,9 +156,9 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "製造業  三年  販売業  五年",
-      "error_span": "製造業  三年  販売業  五年",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "三年",
+      "error_span": "三年",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -166,31 +166,31 @@
       "verdict": "correct",
       "judgement_span": "製造業  五年  販売業  六年",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "製造業  三年  販売業  六年",
-      "error_span": "製造業  三年  販売業  六年",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "三年",
+      "error_span": "三年",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "販売業  三年  製造業  五年",
-      "error_span": "販売業  三年  製造業  五年",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "販売業",
+      "error_span": "販売業",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "販売業  五年  製造業  六年",
-      "error_span": "販売業  五年  製造業  六年",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "販売業",
+      "error_span": "販売業",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     }
   ],
@@ -224,6 +224,24 @@
         "https://laws.e-gov.go.jp/law/330CO0000000261",
         "https://laws.e-gov.go.jp/law/326M50000100004"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "業種ごとの登録の更新",
+      "caption": "期間が過ぎると登録の効力を失う",
+      "rows": [
+        [
+          "製造業・輸入業",
+          "5年ごと"
+        ],
+        [
+          "販売業",
+          "6年ごと"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

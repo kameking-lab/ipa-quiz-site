@@ -141,7 +141,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。273ケルビンです。",
+      "say": "正解は4番。大気圧で氷がとける温度は摂氏0度で、約273ケルビンです。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "大気圧下の水の融点は摂氏0度です。",
+      "say": "273ケルビンです。条件は、大気圧で氷が水になる温度です。摂氏では0度です。ケルビンは、摂氏の値に約273を加えて表せるので、摂氏0度は約273ケルビンです。373ケルビンは、この圧力で水が沸騰する温度に近い値です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -159,7 +159,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "摂氏から絶対温度に直すと273.15ケルビンなので、選択肢では273ケルビンが該当します。",
+      "say": "摂氏とケルビンは、温度差の大きさが同じで、目盛りの0の位置が異なります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -169,24 +169,24 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "－196K",
-      "error_span": "－196K",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "－78K",
-      "error_span": "－78K",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "173K",
-      "error_span": "173K",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -194,15 +194,15 @@
       "verdict": "correct",
       "judgement_span": "273K",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "373K",
-      "error_span": "373K",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     }
   ],
@@ -246,6 +246,30 @@
       "literal": "=",
       "meaning": "記号の読み",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "氷の融点をケルビンに換算",
+      "caption": "大気圧での融点は0℃",
+      "rows": [
+        [
+          "0℃から換算",
+          "0 + 273.15 = 273.15 K"
+        ],
+        [
+          "選択肢の値に丸める",
+          "273 K"
+        ]
+      ],
+      "pinned_numbers": [
+        "0℃（水の融点）",
+        "1.01 × 10⁵ Pa",
+        "273.15（換算で加える値）"
+      ],
+      "progressive": true,
+      "after_segment": "reason-10"
     }
   ]
 }

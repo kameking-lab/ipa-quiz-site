@@ -141,7 +141,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。396グラムです。",
+      "say": "正解は5番。炭素原子を数えると二酸化炭素は9モルで、質量は396グラムです。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "完全燃焼ではプロパン1モルから二酸化炭素が3モルできます。プロパン3モルから生じる二酸化炭素は9モルです。",
+      "say": "396グラムです。条件はプロパン3モルで、炭素の原子量は12、酸素は16です。プロパン1分子の炭素は3個です。完全に燃えると、炭素1個ずつが二酸化炭素1分子になるので、プロパン3モルから二酸化炭素9モルができます。二酸化炭素1モルは、12に16の2倍を足した44グラムです。9に44を掛けると396グラムになります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -159,7 +159,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "二酸化炭素1モルは44グラムなので、9かける44で396グラムです。",
+      "say": "完全燃焼ではプロパンの炭素がすべて二酸化炭素へ移ります。炭素の数から先に求めます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -169,32 +169,32 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "88g",
-      "error_span": "88g",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "132g",
-      "error_span": "132g",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "176g",
-      "error_span": "176g",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "264g",
-      "error_span": "264g",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -202,7 +202,7 @@
       "verdict": "correct",
       "judgement_span": "396g",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     }
   ],
@@ -266,6 +266,34 @@
       "literal": "×",
       "meaning": "記号の読み",
       "reading": "かける"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "プロパンから生じる二酸化炭素",
+      "caption": "炭素原子の数から二酸化炭素の量を求める",
+      "rows": [
+        [
+          "CO₂の物質量",
+          "3 mol × 3 = 9 mol"
+        ],
+        [
+          "CO₂のモル質量",
+          "12 + 16 × 2 = 44 g/mol"
+        ],
+        [
+          "CO₂の質量",
+          "9 mol × 44 g/mol = 396 g"
+        ]
+      ],
+      "pinned_numbers": [
+        "3 mol（プロパン）",
+        "C = 12",
+        "O = 16"
+      ],
+      "progressive": true,
+      "after_segment": "reason-10"
     }
   ]
 }

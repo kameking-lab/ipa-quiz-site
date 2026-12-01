@@ -131,7 +131,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。アは誤り、イは正しい、ウは正しい、という記述です。",
+      "say": "正解は4番。イとウは合っています。アの式は硫酸ナトリウムではなく、硝酸ナトリウムを表します。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "アは誤。硫酸ナトリウムの組成式はエヌエー2エスオー4であり、エヌエーエヌオー3は硝酸ナトリウムです。イは正。シーユーの2乗プラスにオーエイチマイナスが2個結合するので、水酸化銅、ローマ数字の2、はシーユー、オーエイチ、2です。ウは正。",
+      "say": "アは誤、イとウは正です。アの式は硝酸イオンを含む硝酸ナトリウムです。硫酸イオンはマイナス2なので、プラス1のナトリウムが2個要ります。イの銅とウのバリウムはどちらもプラス2です。マイナス1の水酸化物イオンがそれぞれ2個でつり合います。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -149,7 +149,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "ビー、エーの2乗プラスにオーエイチマイナスが2個結合するので、水酸化バリウムはビー、エー、オーエイチ、2です。",
+      "say": "名前にある陰イオンを式から探し、正負の電気量がつり合うように個数を確かめます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -158,25 +158,25 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "正  誤  正",
-      "error_span": "正  誤  正",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "正",
+      "error_span": "正",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "正  誤  誤",
-      "error_span": "正  誤  誤",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "正",
+      "error_span": "正",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "正  正  誤",
-      "error_span": "正  正  誤",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "正",
+      "error_span": "正",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -184,15 +184,15 @@
       "verdict": "correct",
       "judgement_span": "誤  正  正",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "誤  誤  正",
-      "error_span": "誤  誤  正",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "誤",
+      "error_span": "誤",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     }
   ],
@@ -261,6 +261,28 @@
       "literal": "Ba",
       "meaning": "略語・元素記号の読み",
       "reading": "ビー、エー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "物質名と組成式を照合",
+      "caption": "式の中に名前に対応するイオンを探す",
+      "rows": [
+        [
+          "硫酸ナトリウム",
+          "Na₂SO₄"
+        ],
+        [
+          "水酸化銅（Ⅱ）",
+          "Cu(OH)₂"
+        ],
+        [
+          "水酸化バリウム",
+          "Ba(OH)₂"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

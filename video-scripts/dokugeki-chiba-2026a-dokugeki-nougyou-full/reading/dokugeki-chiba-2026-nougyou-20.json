@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。アは誤り、イは正しい、ウは正しい、という記述です。",
+      "say": "正解は4番。他の物と分けて保管します。鍵を掛けられない貯蔵場所は柵で囲み、陳列場所には施錠設備が要ります。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "アは誤。施錠できる場合にも毒劇物と他の物との区分は必要です。イは正。性質上かぎをかけられない貯蔵場所には、その周囲に堅固なさくを設ける。ウは正。",
+      "say": "アは誤、イとウは正です。アは鍵があれば他の物と混ぜて置けるとしますが、毒物や劇物は区分します。イのように場所の性質上、鍵を掛けられない場合は、丈夫な柵で囲みます。ウの陳列場所にも鍵を掛ける設備が必要です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "陳列場所にはかぎをかける設備が必要です。",
+      "say": "区分と施錠はどちらも必要です。貯蔵場所の性質上、鍵を掛けられないときは柵を使います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -156,25 +156,25 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "正  正  正",
-      "error_span": "正  正  正",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "正",
+      "error_span": "正",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "正  正  誤",
-      "error_span": "正  正  誤",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "正",
+      "error_span": "正",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "正  誤  正",
-      "error_span": "正  誤  正",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "正",
+      "error_span": "正",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -182,15 +182,15 @@
       "verdict": "correct",
       "judgement_span": "誤  正  正",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "誤  誤  誤",
-      "error_span": "誤  誤  誤",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "誤",
+      "error_span": "誤",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     }
   ],
@@ -202,6 +202,28 @@
         "https://laws.e-gov.go.jp/law/330CO0000000261",
         "https://laws.e-gov.go.jp/law/326M50000100004"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "貯蔵と陳列の設備",
+      "caption": "分けて置くことと、入れないようにすることの両方が必要",
+      "rows": [
+        [
+          "貯蔵の原則",
+          "他の物と区分し、施錠できる設備"
+        ],
+        [
+          "施錠できない貯蔵場所",
+          "周囲に堅固な柵"
+        ],
+        [
+          "陳列場所",
+          "施錠できる設備"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

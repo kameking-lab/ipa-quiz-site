@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。アは正しい、イは誤り、ウは誤りです。",
+      "say": "正解は4番。隣り合う製造所と店舗の例外は正しく、事前届出と自己就任の禁止は誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "アは正。同一営業者の製造所と店舗が隣接するときは、一人の責任者で足りる例外がある。イは誤。責任者変更の届出は変更後30日以内であり、事前届出ではない。ウは誤。",
+      "say": "アだけが正しいです。製造所と店舗が隣接していれば、条件を満たして責任者が1人で足ります。イは変更前に届けるとしますが、期限は変更後30日以内です。ウも誤りです。営業者自身でも資格や条件を満たせば、取扱責任者になれます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "資格等の要件を満たす営業者自身を責任者とすることもできる。",
+      "say": "取扱責任者は施設ごとが原則です。隣接する施設の例外と、変更後30日以内の届出を押さえます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -156,25 +156,25 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "正  正  正",
-      "error_span": "正  正  正",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "正",
+      "error_span": "正",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "誤  正  正",
-      "error_span": "誤  正  正",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "誤",
+      "error_span": "誤",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "誤  誤  正",
-      "error_span": "誤  誤  正",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "誤",
+      "error_span": "誤",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -182,15 +182,15 @@
       "verdict": "correct",
       "judgement_span": "正  誤  誤",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "誤  正  誤",
-      "error_span": "誤  正  誤",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "誤",
+      "error_span": "誤",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     }
   ],
@@ -202,6 +202,28 @@
         "https://laws.e-gov.go.jp/law/330CO0000000261",
         "https://laws.e-gov.go.jp/law/326M50000100004"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "毒物劇物取扱責任者の扱い",
+      "caption": "人員と届出の条件を分ける",
+      "rows": [
+        [
+          "施設が隣接する場合",
+          "条件を満たせば1人で可"
+        ],
+        [
+          "責任者を変更",
+          "変更後30日以内に届出"
+        ],
+        [
+          "営業者本人",
+          "資格などを満たせば就任可"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

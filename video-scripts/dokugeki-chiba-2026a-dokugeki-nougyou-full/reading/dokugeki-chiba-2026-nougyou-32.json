@@ -131,7 +131,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。記述ア、記述ウです。",
+      "say": "正解は2番。電子の受け渡しは同時に起こり、水に含まれる水素の酸化数はプラス1です。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "アは正。電子の授受では相手がいるため酸化と還元は同時に起こる。イは誤。還元剤は相手を還元し、自身が酸化される。記述は向きが逆です。ウは正。水中の水素の酸化数はプラス1です。エは誤。",
+      "say": "アとウです。アは、電子を渡す酸化と、受け取る還元が同時に起こるので正しいです。ウの水では、酸素がマイナス2で、水素2個はそれぞれプラス1です。イの還元剤は相手に電子を渡します。相手を還元し、自分は酸化されます。エのクロムは、カリウム2個が計プラス2、酸素7個が計マイナス14です。全体をゼロにするにはクロム2個でプラス12、1個でプラス6です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -149,7 +149,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "ケー2シーアール2オー7では2、プラス1、プラス2エックスプラス7、マイナス2、イコール0よりシー、アールはプラス6で、プラス5ではない。",
+      "say": "電子を受け取る側と渡す側を分け、酸化数は化合物全体の合計から確かめます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -158,9 +158,9 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "（ア・イ）",
-      "error_span": "（ア・イ）",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "イ",
+      "error_span": "イ",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -168,31 +168,31 @@
       "verdict": "correct",
       "judgement_span": "（ア・ウ）",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "（イ・ウ）",
-      "error_span": "（イ・ウ）",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "イ",
+      "error_span": "イ",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "（イ・エ）",
-      "error_span": "（イ・エ）",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "イ",
+      "error_span": "イ",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "（ウ・エ）",
-      "error_span": "（ウ・エ）",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "ウ",
+      "error_span": "ウ",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     }
   ],
@@ -236,6 +236,35 @@
       "literal": "=",
       "meaning": "記号の読み",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "クロムの酸化数を確かめる",
+      "caption": "化合物全体の酸化数の合計は0",
+      "rows": [
+        [
+          "カリウム2個",
+          "2 × (+1) = +2"
+        ],
+        [
+          "酸素7個",
+          "7 × (−2) = −14"
+        ],
+        [
+          "クロム2個",
+          "+12、1個当たり+6"
+        ]
+      ],
+      "pinned_numbers": [
+        "K：2個、+1",
+        "O：7個、−2",
+        "Cr：2個",
+        "合計：0"
+      ],
+      "progressive": true,
+      "after_segment": "reason-10"
     }
   ]
 }

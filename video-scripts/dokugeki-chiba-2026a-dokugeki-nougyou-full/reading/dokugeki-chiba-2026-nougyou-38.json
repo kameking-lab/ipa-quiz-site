@@ -141,7 +141,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。2.24リットルです。",
+      "say": "正解は2番。標準状態の1モルは約22.4リットルです。0.1モルならその10分の1です。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "標準状態の気体1モルは約22.4リットルなので、0.1モルでは約2.24リットルとなる。",
+      "say": "2.24リットルです。条件は窒素0.1モル、温度は摂氏0度、圧力は約1気圧です。この標準状態では、1モルの気体は約22.4リットルを占めます。22.4に0.1を掛けると、2.24リットルになります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -159,7 +159,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "標準状態の窒素の体積は、設問の条件と各記述を照らし合わせて判断します。",
+      "say": "温度と圧力を変えずに気体の量を10分の1にすると、体積も10分の1になります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -169,8 +169,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "1.12L",
-      "error_span": "1.12L",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -178,31 +178,31 @@
       "verdict": "correct",
       "judgement_span": "2.24L",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "11.2L",
-      "error_span": "11.2L",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "22.4L",
-      "error_span": "22.4L",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "28.0L",
-      "error_span": "28.0L",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     }
   ],
@@ -246,6 +246,31 @@
       "literal": "/",
       "meaning": "記号の読み",
       "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "標準状態で窒素の体積を求める",
+      "caption": "同じ温度・圧力では体積はモル数に比例",
+      "rows": [
+        [
+          "気体1 molの体積",
+          "約22.4 L"
+        ],
+        [
+          "窒素0.1 molの体積",
+          "22.4 L × 0.1 = 2.24 L"
+        ]
+      ],
+      "pinned_numbers": [
+        "0.1 mol（窒素）",
+        "0℃",
+        "1.01 × 10⁵ Pa",
+        "22.4 L/mol"
+      ],
+      "progressive": true,
+      "after_segment": "reason-10"
     }
   ]
 }

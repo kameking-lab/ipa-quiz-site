@@ -131,7 +131,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エー、エルです。",
+      "say": "正解は1番。3つの殻の電子を足すと13個です。原子番号13はアルミニウムです。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "電子はケー殻に2個、エル殻に8個、エム殻に3個です。合計13個で、中性原子の原子番号は13です。",
+      "say": "アルミニウムです。電子殻は、原子の中心の周りで電子が入る層です。条件は内側から2個、8個、3個です。合計すると13個です。電気的に中性の原子では、電子と陽子が同じ数です。陽子の数を示す原子番号13を周期表で探します。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。エヌ、イーの電子数は10で、電子配置は2,8となる。",
+      "say": "2番のネオンは原子番号10です。電子は2個と8個で、エム殻に電子はありません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。エヌ、エーの電子数は11で、電子配置は2,8,1となる。",
+      "say": "3番のナトリウムは原子番号11です。エム殻の電子は1個です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -165,7 +165,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。エイチの電子数は1で、ケー殻だけに電子をもつ。",
+      "say": "4番の水素の原子番号は1です。電子はケー殻の1個だけです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -173,7 +173,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。ケーの電子数は19で、2,8,8,1の配置となり、2,8,3ではない。",
+      "say": "5番のカリウムは原子番号19です。電子はエム殻より外側にも入ります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -181,7 +181,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "原子番号13のアルミニウムの元素記号がエー、エルです。",
+      "say": "電気的に中性の原子では、電子の数と原子番号が同じになります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -192,14 +192,14 @@
       "verdict": "correct",
       "judgement_span": "Al",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "Ne",
-      "error_span": "Ne",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-11"
     },
@@ -207,7 +207,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "Na",
-      "error_span": "Na",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-12"
     },
@@ -215,7 +215,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "H",
-      "error_span": "H",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-13"
     },
@@ -223,7 +223,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "K",
-      "error_span": "K",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-14"
     }
@@ -273,6 +273,30 @@
       "literal": "+",
       "meaning": "記号の読み",
       "reading": "プラス"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "電子配置から元素を求める",
+      "caption": "中性原子の電子数は陽子数と同じ",
+      "rows": [
+        [
+          "3つの殻の合計",
+          "2 + 8 + 3 = 13個"
+        ],
+        [
+          "原子番号13",
+          "Al（アルミニウム）"
+        ]
+      ],
+      "pinned_numbers": [
+        "K殻 2個",
+        "L殻 8個",
+        "M殻 3個"
+      ],
+      "progressive": true,
+      "after_segment": "reason-10"
     }
   ]
 }

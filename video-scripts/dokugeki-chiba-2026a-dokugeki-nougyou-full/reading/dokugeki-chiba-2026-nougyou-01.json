@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。アは保健衛生上、イは医薬品、ウは医薬部外品です。",
+      "say": "正解は3番。条文の目的は保健衛生です。毒物の定義からは医薬品と医薬部外品を除きます。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "アは、保健衛生上。第一条の目的は保健衛生上の見地からの取締であり、公衆衛生上という印刷語ではない。イは、医薬品。医薬品は毒劇法の毒物の定義から除外される。ウは、医薬部外品。医薬部外品も除外される。",
+      "say": "「保健衛生上、医薬品、医薬部外品」の組合せです。保健衛生は、人の健康を守るための衛生のことです。第1条はこの観点から取り締まると定めます。第2条では、別表第1の物でも、医薬品と医薬部外品はこの法律の毒物の区分から外します。劇薬や飲食物という語に置き換えると条文の区分が変わります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "劇薬や飲食物と入れ替えることはできない。",
+      "say": "目的を表す語と、毒物の定義から除く2つの区分を押さえます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -156,17 +156,17 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "公衆衛生上  医薬品  医薬部外品",
-      "error_span": "公衆衛生上  医薬品  医薬部外品",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "公衆衛生上",
+      "error_span": "公衆衛生上",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "公衆衛生上  劇薬   飲食物",
-      "error_span": "公衆衛生上  劇薬   飲食物",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "公衆衛生上",
+      "error_span": "公衆衛生上",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -174,23 +174,23 @@
       "verdict": "correct",
       "judgement_span": "保健衛生上  医薬品  医薬部外品",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "保健衛生上  劇薬   医薬部外品",
-      "error_span": "保健衛生上  劇薬   医薬部外品",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "劇薬",
+      "error_span": "劇薬",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "保健衛生上  医薬品  飲食物",
-      "error_span": "保健衛生上  医薬品  飲食物",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "飲食物",
+      "error_span": "飲食物",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     }
   ],
@@ -219,6 +219,24 @@
         "https://laws.e-gov.go.jp/law/330CO0000000261",
         "https://laws.e-gov.go.jp/law/326M50000100004"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "毒物及び劇物取締法の目的と定義",
+      "caption": "第1条と第2条を分けて覚える",
+      "rows": [
+        [
+          "第1条の目的",
+          "保健衛生上の見地から取り締まる"
+        ],
+        [
+          "第2条の定義から除くもの",
+          "医薬品・医薬部外品"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

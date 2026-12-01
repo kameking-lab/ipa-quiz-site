@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。アはその都度、イは数量、ウは職業です。",
+      "say": "正解は4番。取引のその都度、品目の数量と相手の職業などを書面に残します。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "アは、その都度。他の営業者への販売、授与記録はその都度作成する。イは、数量。品目の名称とともに記録するのは数量であって製造番号ではない。ウは、職業。個人の譲受人については氏名、職業、住所を記載する。",
+      "say": "「その都度、数量、職業」です。譲受人とは、物を受け取る側の人です。他の営業者へ売ったり渡したりしたら、取引ごとに名称、数量、年月日を記録します。相手が個人なら氏名、職業、住所も書きます。製造番号や年齢は、この空欄に入る項目ではありません。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "年齢という空欄ではない。",
+      "say": "取引のたびに、どの物をいくつ、いつ、誰へ渡したかが分かるようにします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -156,25 +156,25 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "遅滞なく  製造番号  職業",
-      "error_span": "遅滞なく  製造番号  職業",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "遅滞なく",
+      "error_span": "遅滞なく",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "その都度  製造番号  年齢",
-      "error_span": "その都度  製造番号  年齢",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "製造番号",
+      "error_span": "製造番号",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "遅滞なく  数量    職業",
-      "error_span": "遅滞なく  数量    職業",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "遅滞なく",
+      "error_span": "遅滞なく",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -182,15 +182,15 @@
       "verdict": "correct",
       "judgement_span": "その都度  数量    職業",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "遅滞なく  製造番号  年齢",
-      "error_span": "遅滞なく  製造番号  年齢",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "遅滞なく",
+      "error_span": "遅滞なく",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     }
   ],
@@ -219,6 +219,28 @@
         "https://laws.e-gov.go.jp/law/330CO0000000261",
         "https://laws.e-gov.go.jp/law/326M50000100004"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "営業者同士の取引で残す記録",
+      "caption": "販売・授与のその都度、書面にする",
+      "rows": [
+        [
+          "物の情報",
+          "名称・数量"
+        ],
+        [
+          "取引の日",
+          "年月日"
+        ],
+        [
+          "個人の譲受人",
+          "氏名・職業・住所"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

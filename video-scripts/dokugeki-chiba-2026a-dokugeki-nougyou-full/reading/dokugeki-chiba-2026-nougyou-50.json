@@ -131,7 +131,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。植物成長調整剤です。",
+      "say": "正解は1番。クロルメコートは、植物が伸びすぎないように成長を調整します。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "クロルメコートは植物の伸長を調整する植物成長調整剤です。",
+      "say": "植物成長調整剤です。植物には、茎が伸びるのを助けるホルモンがあります。クロルメコートはその働きに関係する経路を抑え、伸びすぎを防ぐ目的で使われます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。ダイファシノンは抗凝血作用を利用する殺鼠剤です。",
+      "say": "2番の殺鼠剤は、ねずみを防除するための薬剤です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。アバメクチンは昆虫等に作用する薬剤で、本問では殺虫剤の用途に対応する。",
+      "say": "3番の殺虫剤は、虫などの害を減らすために使います。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -165,7 +165,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。トリシクラゾールは稲の病害防除等に用いる殺菌剤です。",
+      "say": "4番の殺菌剤は、植物の病気の原因となる菌などを抑えます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -173,7 +173,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。エンドタールは除草剤であり、植物を枯らす用途に対応する。",
+      "say": "5番の除草剤は植物に作用しますが、対象の雑草を枯らすことが目的です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -181,7 +181,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "クロルメコートの用途は、設問の条件と各記述を照らし合わせて判断します。",
+      "say": "植物に作用しても、枯らす用途と、伸び方を調整する用途は異なります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -192,14 +192,14 @@
       "verdict": "correct",
       "judgement_span": "植物成長調整剤",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "殺鼠\n剤",
-      "error_span": "殺鼠\n剤",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-11"
     },
@@ -207,7 +207,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "殺虫剤",
-      "error_span": "殺虫剤",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-12"
     },
@@ -215,7 +215,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "殺菌剤",
-      "error_span": "殺菌剤",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-13"
     },
@@ -223,9 +223,27 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "除草剤",
-      "error_span": "除草剤",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-14"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "植物に作用する薬剤の用途",
+      "caption": "育ち方の調整と雑草の除去を区別する",
+      "rows": [
+        [
+          "クロルメコート",
+          "植物成長調整剤"
+        ],
+        [
+          "除草剤",
+          "不要な植物を取り除く"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

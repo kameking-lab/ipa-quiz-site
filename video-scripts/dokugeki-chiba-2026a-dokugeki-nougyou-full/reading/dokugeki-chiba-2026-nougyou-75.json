@@ -131,7 +131,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。血液中でメトヘモグロビンを生成しです。",
+      "say": "正解は5番。クロルピクリンについて、この設問が挙げる血液への影響はメトヘモグロビンの生成です。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "本問ではクロルピクリンによるメトヘモグロビン生成を選ぶ。",
+      "say": "「血液中でメトヘモグロビンを生成し」です。ヘモグロビンは、赤血球にあって酸素を運ぶ物質です。中の鉄が酸化されるとメトヘモグロビンになり、酸素を運びにくくなります。設問はこれをクロルピクリンによる障害として挙げています。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。皮膚を褐色に染めるのは沃素等の特徴であり、この空欄の公式対応ではない。",
+      "say": "1番の皮膚を褐色に染める記述は、皮膚表面の見た目の変化です。この空欄は血液への作用に当たります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。ティーシーエーサイクルの遮断はモノフルオロ酢酸系の毒性で問われる機序で、この空欄の公式対応ではない。",
+      "say": "2番のクエン酸回路の遮断は、細胞がエネルギーを取り出す反応への影響です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -165,7 +165,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。ビタミンケー拮抗による出血は抗凝血性殺鼠剤の機序で、クロルピクリンとは区別する。",
+      "say": "3番のビタミンケーの働きを妨げる作用は、血を固まりにくくします。酸素を運ぶ働きへの影響とは異なります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -173,7 +173,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。凍結壊死は液化ガス等の急冷作用を説明するが、クロルピクリンのこの毒性の記述ではない。",
+      "say": "4番の凍結壊死は、低温で皮膚や粘膜が凍って傷つくことです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -181,7 +181,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "赤血球の酸素運搬が妨げられる機序に対応する。",
+      "say": "メトヘモグロビンが増えると、血液が酸素を運ぶ力が低下します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -191,7 +191,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "皮膚に触れると褐色に染め",
-      "error_span": "皮膚に触れると褐色に染め",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-11"
     },
@@ -199,15 +199,15 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "クエン酸回路（ＴＣＡサイクル）を遮断し",
-      "error_span": "クエン酸回路（ＴＣＡサイクル）を遮断し",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ビタミンＫ拮\n抗作用により血液凝固が阻害され",
-      "error_span": "ビタミンＫ拮\n抗作用により血液凝固が阻害され",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-13"
     },
@@ -215,7 +215,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "皮膚・粘膜に凍結壊死を起こし",
-      "error_span": "皮膚・粘膜に凍結壊死を起こし",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-14"
     },
@@ -224,7 +224,7 @@
       "verdict": "correct",
       "judgement_span": "血液中でメトヘモグロビンを生成し",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     }
   ],
@@ -266,6 +266,28 @@
       "source": [
         "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/dokugeki_kisei_haiki_00001.html"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "メトヘモグロビンと酸素の運搬",
+      "caption": "血液の中で酸素を運ぶ仕組みに注目",
+      "rows": [
+        [
+          "ヘモグロビン",
+          "赤血球にあり酸素を運ぶ"
+        ],
+        [
+          "鉄が酸化される",
+          "メトヘモグロビンになる"
+        ],
+        [
+          "増えたとき",
+          "血液が酸素を運びにくくなる"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

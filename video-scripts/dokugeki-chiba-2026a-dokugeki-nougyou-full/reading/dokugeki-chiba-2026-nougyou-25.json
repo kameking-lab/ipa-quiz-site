@@ -141,7 +141,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。0.01パーセントです。",
+      "say": "正解は3番。100ピーピーエムは、百分率にすると0.01パーセントです。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ピーピーエムは百万分の一を表す単位です。100ピーピーエムは100を100万で割った0.0001です。",
+      "say": "0.01パーセントです。条件は100ピーピーエムです。ピーピーエムは100万分のいくつかを示します。まず100を100万で割ると、全体に対する割合は0.0001です。百分率では100分のいくつかを示すので、その値に100を掛けて0.01パーセントです。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -159,7 +159,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "これを100倍して百分率に直すと0.01パーセントです。",
+      "say": "ピーピーエムは100万分のいくつ、パーセントは100分のいくつかを表します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -169,16 +169,16 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "0.0001%",
-      "error_span": "0.0001%",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "0.001%",
-      "error_span": "0.001%",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -186,23 +186,23 @@
       "verdict": "correct",
       "judgement_span": "0.01%",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "0.1%",
-      "error_span": "0.1%",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "1%",
-      "error_span": "1%",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     }
   ],
@@ -226,6 +226,30 @@
       "literal": "=",
       "meaning": "記号の読み",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "ppmを百分率に直す",
+      "caption": "同じ割合を100分のいくつかで表す",
+      "rows": [
+        [
+          "全体に対する割合",
+          "100 ÷ 1,000,000 = 0.0001"
+        ],
+        [
+          "百分率",
+          "0.0001 × 100 = 0.01％"
+        ]
+      ],
+      "pinned_numbers": [
+        "100 ppm",
+        "1 ppm = 1/1,000,000",
+        "1％ = 1/100"
+      ],
+      "progressive": true,
+      "after_segment": "reason-10"
     }
   ]
 }

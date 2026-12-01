@@ -131,7 +131,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。アは保健所、イは警察署、ウは消防機関です。",
+      "say": "正解は5番。漏出などの届出先は保健所、警察署、消防機関で、盗難や紛失は警察署です。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "アは、保健所。漏出等で多数人等への危害のおそれがあるときの通報先の一つが保健所です。イは、警察署。警察署は漏出等の通報先であり、盗難、紛失時の届出先でもある。ウは、消防機関。漏出等の通報先は保健所、警察署、消防機関のいずれかである。",
+      "say": "保健所、警察署、消防機関です。漏れて多くの人などに被害が出るおそれがあれば、このいずれかへすぐに届けます。事故の応急措置も必要です。盗まれたりなくしたりした場合の届出先は警察署です。2か所で同じ語を使うイに警察署が入ります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -149,7 +149,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "医療機関や市町村とは規定されていない。",
+      "say": "事故と盗難・紛失で届出先が異なります。両方に共通するのは警察署です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -158,9 +158,9 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "警察署  保健所  医療機関",
-      "error_span": "警察署  保健所  医療機関",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "警察署",
+      "error_span": "警察署",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -168,23 +168,23 @@
       "verdict": "incorrect",
       "judgement_span": "保健所  警察署  市町村（特別区を含む。）",
       "error_span": "保健所  警察署  市町村（特別区を含む。）",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "警察署  保健所  消防機関",
-      "error_span": "警察署  保健所  消防機関",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "警察署",
+      "error_span": "警察署",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "保健所  警察署  医療機関",
-      "error_span": "保健所  警察署  医療機関",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "医療機関",
+      "error_span": "医療機関",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -192,7 +192,7 @@
       "verdict": "correct",
       "judgement_span": "保健所  警察署  消防機関",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     }
   ],
@@ -221,6 +221,24 @@
         "https://laws.e-gov.go.jp/law/330CO0000000261",
         "https://laws.e-gov.go.jp/law/326M50000100004"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "漏出事故と盗難・紛失の届出先",
+      "caption": "警察署はどちらにも共通する",
+      "rows": [
+        [
+          "漏出などで危害のおそれ",
+          "保健所・警察署・消防機関のいずれか"
+        ],
+        [
+          "盗難・紛失",
+          "警察署"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

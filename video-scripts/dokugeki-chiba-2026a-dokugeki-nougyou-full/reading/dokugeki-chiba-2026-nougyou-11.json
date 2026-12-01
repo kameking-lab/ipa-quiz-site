@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。アは正しい、イは誤り、ウは誤りです。",
+      "say": "正解は5番。押印か署名は必要です。15歳への交付と、書面の保存期間を3年とする記述は誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "アは正。営業者以外への譲渡手続の書面には、譲受人の押印又は署名が必要です。イは誤。18歳未満の者には交付できないので、15歳への販売は認められない。ウは誤。",
+      "say": "アは正、イとウは誤です。アの書面には、受け取る人の押印か署名を求めます。イの15歳は、渡してはならない18歳未満に入ります。ウは書面を3年保存としていますが、保存期間は販売や授与の日から5年です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "書面の保存期間は販売又は授与の日から5年間であり、3年間ではない。",
+      "say": "営業者以外へ渡す場合は、相手の確認と書面の保存期間を押さえます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -156,33 +156,33 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "正    正    誤",
-      "error_span": "正    正    誤",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "正",
+      "error_span": "正",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "誤    誤    正",
-      "error_span": "誤    誤    正",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "誤",
+      "error_span": "誤",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "誤    誤    誤",
-      "error_span": "誤    誤    誤",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "誤",
+      "error_span": "誤",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "誤    正    正",
-      "error_span": "誤    正    正",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "誤",
+      "error_span": "誤",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -190,7 +190,7 @@
       "verdict": "correct",
       "judgement_span": "正    誤    誤",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     }
   ],
@@ -202,6 +202,28 @@
         "https://laws.e-gov.go.jp/law/330CO0000000261",
         "https://laws.e-gov.go.jp/law/326M50000100004"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "譲渡の書面と相手の年齢",
+      "caption": "アだけが規定に合う",
+      "rows": [
+        [
+          "ア・営業者以外に譲渡",
+          "押印または署名を確認"
+        ],
+        [
+          "イ・15歳の人",
+          "18歳未満なので交付できない"
+        ],
+        [
+          "ウ・保存期間",
+          "取引の日から5年"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

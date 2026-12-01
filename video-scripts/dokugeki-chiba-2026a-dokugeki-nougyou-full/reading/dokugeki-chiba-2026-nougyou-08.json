@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。記述ア、記述エです。",
+      "say": "正解は2番。届出が必要なのは、アの電気めっきとエの金属熱処理です。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "アは正。シアン化ナトリウムを使用する電気めっき事業は業務上取扱者の届出対象です。イは誤。クレゾールを使う清掃事業はこの届出対象の事業に含まれない。ウは誤。ねずみ駆除について届出対象となるのは無機シアン化合物を使う事業であり、亜砒酸ナトリウム使用という記述ではない。エは正。",
+      "say": "アとエです。アはシアン化ナトリウムを使う電気めっきです。エはシアン化カリウムを使う金属熱処理です。どちらも指定の事業と物質の組合せです。イのクレゾールを使う清掃、ウの亜ヒ酸ナトリウムを使うねずみ駆除は、この規定の組合せに該当しません。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "シアン化カリウムを使用する金属熱処理事業は届出対象です。",
+      "say": "業務上取扱者の届出は、事業の種類と使う物質の両方から判断します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -156,9 +156,9 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "（ア・イ）",
-      "error_span": "（ア・イ）",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "イ",
+      "error_span": "イ",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -166,31 +166,31 @@
       "verdict": "correct",
       "judgement_span": "（ア・エ）",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "（イ・ウ）",
-      "error_span": "（イ・ウ）",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "イ",
+      "error_span": "イ",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "（イ・エ）",
-      "error_span": "（イ・エ）",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "イ",
+      "error_span": "イ",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "（ウ・エ）",
-      "error_span": "（ウ・エ）",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "ウ",
+      "error_span": "ウ",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     }
   ],
@@ -202,6 +202,24 @@
         "https://laws.e-gov.go.jp/law/330CO0000000261",
         "https://laws.e-gov.go.jp/law/326M50000100004"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "届出対象の事業と物質",
+      "caption": "事業の名前だけで決めない",
+      "rows": [
+        [
+          "ア・電気めっき",
+          "シアン化ナトリウムを使用"
+        ],
+        [
+          "エ・金属熱処理",
+          "シアン化カリウムを使用"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

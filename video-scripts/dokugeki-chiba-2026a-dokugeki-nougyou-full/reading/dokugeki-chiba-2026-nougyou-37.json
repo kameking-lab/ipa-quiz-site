@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。アは誤り、イは正しい、ウは正しい、という記述です。",
+      "say": "正解は3番。濃度は反応の速さに影響します。触媒と活性化エネルギーの説明は正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "アは誤。多くの反応では濃度が変わると分子の衝突頻度等が変わり、反応速度も変わるため、影響しないという断定は誤りである。イは正。触媒は別の反応経路を提供して速度に影響し、反応全体の前後では再生される。ウは正。",
+      "say": "アは誤り、イとウは正しいです。アは濃度の影響がないとしますが、粒が多いと衝突が増え、反応の速さが変わります。イの触媒は、少量でも速さを変え、反応の前後で全体として消費されません。ウの活性化エネルギーは、反応へ進むのに越える必要があるエネルギーです。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "活性化エネルギーは反応物から活性化状態へ至るための最小のエネルギーです。",
+      "say": "衝突の起きやすさと、ぶつかった粒が反応に進むためのエネルギーを区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -156,17 +156,17 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "誤  正  誤",
-      "error_span": "誤  正  誤",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "誤",
+      "error_span": "誤",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "誤  誤  正",
-      "error_span": "誤  誤  正",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "誤",
+      "error_span": "誤",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -174,24 +174,46 @@
       "verdict": "correct",
       "judgement_span": "誤  正  正",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "正  誤  誤",
-      "error_span": "正  誤  誤",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "正",
+      "error_span": "正",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "正  正  正",
-      "error_span": "正  正  正",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "正",
+      "error_span": "正",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "term_list",
+      "title": "反応の速さを考える言葉",
+      "caption": "衝突と反応に必要なエネルギーを分ける",
+      "rows": [
+        [
+          "濃度",
+          "粒の多さが衝突の頻度に影響する"
+        ],
+        [
+          "触媒",
+          "前後で消費されず、反応速度を変える"
+        ],
+        [
+          "活性化エネルギー",
+          "反応に進むために必要なエネルギー"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }
