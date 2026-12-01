@@ -1,0 +1,294 @@
+{
+  "question_id": "kokka-ippan-dai-2024-annual-senmon-digital-q08",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000007500.pdf#page=5",
+    "answer_url": "https://www.jinji.go.jp/content/000007500.pdf#page=38"
+  },
+  "original": {
+    "prompt": "二つの工場A、Bで製造された製品には、それぞれある確率で不良品が混入している。Aの製品が6割、Bの製品が4割を占める大量の製品の中から1個取り出したとき、それが不良品である確率は1.2%であり、また、その不良品がAの製品である確率は75%であることが分かっている。このとき、それぞれの工場で製造された製品に不良品が混入している確率の組合せとして正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "A：0.75%、B：1.00%"
+      },
+      {
+        "label_official": "2",
+        "text": "A：0.75%、B：1.50%"
+      },
+      {
+        "label_official": "3",
+        "text": "A：1.50%、B：0.75%"
+      },
+      {
+        "label_official": "4",
+        "text": "A：1.50%、B：1.00%"
+      },
+      {
+        "label_official": "5",
+        "text": "A：3.00%、B：1.50%"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "工場別の不良率の正しい組合せを1つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q8.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。工場別の不良率。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.prompt01",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "二つの工場エー、ビーで製造された製品には、それぞれある確率で不良品が混入している。エーの製品が6割、ビーの製品が4割を占める大量の製品の中から1個取り出したとき、それが不良品である確率は1.2、パーセント、であり、また、その不良品がエーの製品である確率は75、パーセント、であることが分かっている。このとき、それぞれの工場で製造された製品に不良品が混入している確率の組合せとして正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "notation"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.choice02",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エー、0.75、パーセント、ビー、1.00、パーセント。",
+      "transform_codes": [
+        "label",
+        "format",
+        "notation"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q8.choice03",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エー、0.75、パーセント、ビー、1.50、パーセント。",
+      "transform_codes": [
+        "label",
+        "format",
+        "notation"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q8.choice04",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エー、1.50、パーセント、ビー、0.75、パーセント。",
+      "transform_codes": [
+        "label",
+        "format",
+        "notation"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q8.choice05",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エー、1.50、パーセント、ビー、1.00、パーセント。",
+      "transform_codes": [
+        "label",
+        "format",
+        "notation"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q8.choice06",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エー、3.00、パーセント、ビー、1.50、パーセント。",
+      "transform_codes": [
+        "label",
+        "format",
+        "notation"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q8.ask07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "工場別の不良率の正しい組合せを1つ選びなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.reveal08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。エー、1.50、パーセント、ビー、0.75、パーセント。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q8.reason09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件付き確率は、条件に当てはまるものだけに絞った割合です。この問では、製品全体を工場別に分けて不良品の割合を数えます。この問題の条件は、生産割合 エー 60、パーセント、ビー 40、パーセント。全体の不良率 1.2、パーセント。不良品中の エー 75、パーセント。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q8.reason10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は『エー、1.50、パーセント、ビー、0.75、パーセント』という内容でした。エー製の不良品は全製品の1.2、パーセント、かける、0.75、イコール、0.90、パーセント、ビー製の不良品は1.2、パーセント、かける、0.25、イコール、0.30、パーセント、です。それぞれエーの割合0.60、ビーの割合0.40で割ると、1.50、パーセント、と0.75、パーセント、になる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q8.reason11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は『エー、0.75、パーセント、ビー、1.00、パーセント』という内容でした。不良品全体の75、パーセント、がエー製なので、エー製かつ不良品となる割合は0.90、パーセント、になります。これをエー製品の全体に占める割合60、パーセント、で割ると、エーの不良率は1.50、パーセント、である。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q8.reason12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は『エー、0.75、パーセント、ビー、1.50、パーセント』という内容でした。示された不良率を製品の比率で加重すると、全体の不良率は0.60、かける、0.75、パーセント、プラス、0.40、かける、1.50、パーセント、イコール、1.05、パーセント、となります。条件の1.2、パーセント、と合わない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q8.reason13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は『エー、1.50、パーセント、ビー、1.00、パーセント』という内容でした。エーは妥当です。ビー製かつ不良品の割合は全体で0.30、パーセント、なので、ビー製品内では0.30、パーセント、割る、0.40、イコール、0.75、パーセント、となる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q8.reason14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は『エー、3.00、パーセント、ビー、1.50、パーセント』という内容でした。エーの不良率が3.00、パーセント、なら、エー製の不良品だけで全製品の1.80、パーセント、を占める。全ての不良品を含めた割合が1.2、パーセント、という条件に反する。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q8.summary15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "まとめ。ビーの不良率は、1.2、パーセント、かける、0.25、割る、0.40、イコール、0.75、パーセント、です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "A：0.75%、B：1.00%",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q8.reason11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "A：0.75%、B：1.50%",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q8.reason12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "A：1.50%、B：0.75%",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q8.reason10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "A：1.50%、B：1.00%",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q8.reason13"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "A：3.00%、B：1.50%",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q8.reason14"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q8.reason09",
+        "q8.reason10"
+      ],
+      "kind": "calc",
+      "title": "工場別の不良率",
+      "rows": [
+        [
+          "Aの不良率",
+          "1.2% × 0.75 ÷ 0.60 = 1.50%"
+        ],
+        [
+          "Bの不良率",
+          "1.2% × 0.25 ÷ 0.40 = 0.75%"
+        ]
+      ],
+      "progressive": false,
+      "caption": "工場別の不良率",
+      "pinned_numbers": [
+        "生産割合 A 60%、B 40%",
+        "全体の不良率 1.2%",
+        "不良品中の A 75%"
+      ]
+    }
+  ]
+}
