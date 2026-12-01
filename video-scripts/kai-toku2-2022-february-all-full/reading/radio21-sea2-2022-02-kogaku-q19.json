@@ -1,0 +1,259 @@
+{
+  "question_id": "radio21-sea2-2022-02-kogaku-q19",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kakomon-ai.jp/exam-library/nichimu/kai-toku2/2022-02/kai-toku-2-kogaku.pdf",
+    "answer_url": "https://www.kakomon-ai.jp/exam-library/nichimu/kai-toku2/2022-02/kai-toku-2-kogaku-kaito.pdf"
+  },
+  "original": {
+    "prompt": "図は、振幅が120〔V〕の搬送波とそれを単一正弦波で振幅変調した波形をオシロスコープで測定したものである。変調度が70〔%〕のとき、Aの値は幾らになるか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "84〔V〕"
+      },
+      {
+        "label_official": "2",
+        "text": "102〔V〕"
+      },
+      {
+        "label_official": "3",
+        "text": "168〔V〕"
+      },
+      {
+        "label_official": "4",
+        "text": "204〔V〕"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "変調度70パーセントのとき、最大振幅エーは幾らですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問19。振幅変調の波形。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "03-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図は、振幅が120ボルトの搬送波とそれを単一正弦波で振幅変調した波形をオシロスコープで測定したものである。変調度が70パーセントのとき、エーの値は幾らになるか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "04-figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "横軸が時間、縦軸が振幅の波形です。左に振幅120ボルトの搬送波があります。右は振幅が周期的に変わり、中心線からいちばん高い山までがエーです。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。84ボルト。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。102ボルト。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "07-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。168ボルト。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "08-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。204ボルト。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "09-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "変調度70パーセントのとき、最大振幅エーは幾らですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "10-reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。204ボルト。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、204ボルトという内容でした。条件はもとの波の振幅120ボルト、変調度70パーセントです。最大のところでは、もとの振幅にその70パーセント分が足されます。120の0.7倍は84。120たす84で204ボルトです。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "12-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "包絡線の最大振幅は、増えた分だけでなく、もとの振幅も足します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "84〔V〕",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "102〔V〕",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "168〔V〕",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "204〔V〕",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11-reason"
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/kai-toku2/2022-february-q19.png"
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "横軸が時間、縦軸が振幅の波形です。左に振幅120ボルトの搬送波があります。右は振幅が周期的に変わり、中心線からいちばん高い山までがエーです。"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/images/questions/kai-toku2/2022-february-q19.png"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式選択肢のラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢のラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢のラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢のラベル",
+      "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "11-reason",
+        "12-summary"
+      ],
+      "kind": "calc",
+      "title": "最大振幅の計算",
+      "rows": [
+        [
+          "増加分",
+          "120 V × 0.70 ＝ 84 V"
+        ],
+        [
+          "最大振幅",
+          "120 V ＋ 84 V ＝ 204 V"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "120 V",
+        "70％"
+      ]
+    }
+  ]
+}

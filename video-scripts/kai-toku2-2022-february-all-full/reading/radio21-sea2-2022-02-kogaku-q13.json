@@ -1,0 +1,263 @@
+{
+  "question_id": "radio21-sea2-2022-02-kogaku-q13",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kakomon-ai.jp/exam-library/nichimu/kai-toku2/2022-02/kai-toku-2-kogaku.pdf",
+    "answer_url": "https://www.kakomon-ai.jp/exam-library/nichimu/kai-toku2/2022-02/kai-toku-2-kogaku-kaito.pdf"
+  },
+  "original": {
+    "prompt": "図に示す回路の端子ab間の合成抵抗の値として、正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "2〔kΩ〕"
+      },
+      {
+        "label_official": "2",
+        "text": "3〔kΩ〕"
+      },
+      {
+        "label_official": "3",
+        "text": "4〔kΩ〕"
+      },
+      {
+        "label_official": "4",
+        "text": "5〔kΩ〕"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "端子エーとビーの間の合成抵抗として正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問13。抵抗の並列接続。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "03-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図に示す回路の端子エーとビー間の合成抵抗の値として、正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "04-figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "端子エーと端子ビーの間に、上下2本の枝があります。上の枝が20キロオーム、下の枝が5キロオームの抵抗で、両端が同じ端子につながっています。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。2キロオーム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。3キロオーム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "07-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。4キロオーム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "08-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。5キロオーム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "09-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "端子エーとビーの間の合成抵抗として正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "10-reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。4キロオーム。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、4キロオームという内容でした。条件は並列につながった20キロオームと5キロオームです。並列では電流の道が分かれます。抵抗2個なら積を和で割ります。20かける5は100、20たす5は25です。100を25で割ると4キロオームです。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "12-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "並列の合成抵抗は、もとの小さい方の抵抗より小さくなります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "2〔kΩ〕",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "3〔kΩ〕",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "4〔kΩ〕",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "5〔kΩ〕",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "11-reason"
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/kai-toku2/2022-february-q13.png"
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "端子エーと端子ビーの間に、上下2本の枝があります。上の枝が20キロオーム、下の枝が5キロオームの抵抗で、両端が同じ端子につながっています。"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/images/questions/kai-toku2/2022-february-q13.png"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式選択肢のラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢のラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢のラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢のラベル",
+      "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "11-reason",
+        "12-summary"
+      ],
+      "kind": "calc",
+      "title": "並列抵抗の計算",
+      "rows": [
+        [
+          "積",
+          "20 × 5 ＝ 100"
+        ],
+        [
+          "和",
+          "20 ＋ 5 ＝ 25"
+        ],
+        [
+          "合成抵抗",
+          "100 ÷ 25 ＝ 4 kΩ"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "20 kΩ",
+        "5 kΩ"
+      ]
+    }
+  ]
+}
