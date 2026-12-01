@@ -1,0 +1,339 @@
+{
+  "question_id": "kokka-ippan-dai-2024-annual-kiso-q13",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000007497.pdf#page=19",
+    "answer_url": "https://www.jinji.go.jp/content/000007497.pdf#page=36"
+  },
+  "original": {
+    "prompt": "ある会社の本社では、今年の4月に支社からA～Eの5人の社員が転勤してきた。次のことが分かっているとき、確実にいえるのはどれか。",
+    "conditions": [
+      "・A～Eの所属は、総務課が2人、営業課が2人、経理課が1人である。そのうち、Bは営業課所属であり、Cは総務課所属である。また、Aは経理課所属ではない。",
+      "・A～Eの年齢は、20代が2人、30代が3人である。そのうち、A、Dは30代である。また、20代の者どうし又は30代の者どうしで同じ課に所属することはない。",
+      "・A～Eの学歴は、大学卒が3人、大学院卒が2人である。そのうち、A、Cは大学卒である。また、同じ学歴の者が同じ課に所属することはない。",
+      "・A～Eのうち、30代の者の中に大学院卒が1人だけいる。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Aの所属は総務課である。"
+      },
+      {
+        "label_official": "2",
+        "text": "Bは30代である。"
+      },
+      {
+        "label_official": "3",
+        "text": "Eは大学卒である。"
+      },
+      {
+        "label_official": "4",
+        "text": "A～Eのうち、経理課所属の者は20代である。"
+      },
+      {
+        "label_official": "5",
+        "text": "A～Eのうち、経理課所属の者は大学卒である。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "人員配置と属性について、条件に合うものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q13.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。人員配置と属性。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.prompt01",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある会社の本社では、今年の4月に支社からエーからイーまでの5人の社員が転勤してきた。次のことが分かっているとき、確実にいえるのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.condition02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エーからイーまでの所属は、総務課が2人、営業課が2人、経理課が1人である。そのうち、ビーは営業課所属であり、シーは総務課所属である。また、エーは経理課所属ではない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.condition03",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "エーからイーまでの年齢は、20代が2人、30代が3人である。そのうち、エー、ディーは30代である。また、20代の者どうし又は30代の者どうしで同じ課に所属することはない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.condition04",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "エーからイーまでの学歴は、大学卒が3人、大学院卒が2人である。そのうち、エー、シーは大学卒である。また、同じ学歴の者が同じ課に所属することはない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.condition05",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "エーからイーまでのうち、30代の者の中に大学院卒が1人だけいる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.choice06",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーの所属は総務課である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q13.choice07",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ビーは30代である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q13.choice08",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。イーは大学卒である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q13.choice09",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エーからイーまでのうち、経理課所属の者は20代である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q13.choice10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エーからイーまでのうち、経理課所属の者は大学卒である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q13.ask11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "人員配置と属性について、条件に合うものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.reveal12",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。エーからイーまでのうち、経理課所属の者は大学卒である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q13.reason13",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は『エーからイーまでのうち、経理課所属の者は大学卒である』という内容でした。営業課と総務課はそれぞれ大学卒と大学院卒が1人ずつで、大学院卒はこの2人で尽きる。残り1人の経理課は大学卒である。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q13.reason14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は『エーの所属は総務課である』という内容でした。エー、シーはいずれも大学卒なので、シーが所属する総務課にエーは入れない。経理課でもないためエーは営業課である。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q13.reason15",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は『ビーは30代である』という内容でした。ビーは30代のエーと同じ営業課なので、同じ年代が同じ課に入れない条件より20代になる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q13.reason16",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は『イーは大学卒である』という内容でした。イーが総務課の大学院卒でディーが経理課の大学卒でも全条件を満たす。この場合のイーは30代で、30代の大学院卒はイーだけである。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q13.reason17",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は『エーからイーまでのうち、経理課所属の者は20代である』という内容でした。営業課と総務課にはそれぞれ20代と30代が1人ずつ入り、その2課で20代の2人は全員入る。残る経理課は30代である。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q13.summary18",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "残り1人の経理課は大学卒である。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Aの所属は総務課である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q13.reason14"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "Bは30代である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q13.reason15"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "Eは大学卒である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q13.reason16"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "A～Eのうち、経理課所属の者は20代である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q13.reason17"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "A～Eのうち、経理課所属の者は大学卒である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q13.reason13"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q13.reason13"
+      ],
+      "kind": "compare",
+      "title": "人員配置と属性",
+      "rows": [
+        [
+          "話題",
+          "人員配置と属性"
+        ],
+        [
+          "判断の根拠",
+          "残り1人の経理課は大学卒である"
+        ]
+      ],
+      "progressive": false,
+      "caption": "人員配置と属性"
+    }
+  ]
+}
