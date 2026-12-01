@@ -1,0 +1,257 @@
+{
+  "question_id": "kenchikushi1-2026-annual-houki-q28",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/1k-2026-1st-gakka3.pdf#page=17",
+    "answer_url": "https://www.jaeic.or.jp/.assets/1k-2026-1st-gokakukijun.pdf",
+    "attribution": "出典：公益財団法人建築技術教育普及センター 令和8年一級建築士試験 学科Ⅲ（法規）No.28（問題・最終正答）。解説は独自作成。",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "以下の条件に該当する建築物の新築に係る設計に際して、｢階段｣に係る建築基準法その他の法令の規定の適用に関する設計者の判断として、次の記述のうち、誤っているものはどれか。",
+    "conditions": [
+      "用途：物品販売業を営む店舗（各階に売場を有するもの）",
+      "階数：地上７階建て",
+      "延べ面積：2,000 m²"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "不特定かつ多数の者による移動の円滑化を図るため、階段を｢回り階段｣とはせずに、手すりを設け、踏面の表面を滑りにくい材料で仕上げ、段鼻は突き出さずに視覚的に認知しやすい色とし、踊場の部分には点状ブロックを敷設することとした。"
+      },
+      {
+        "label_official": "2",
+        "text": "避難上の安全性を確保するため、避難経路となる屋内の直通階段を、｢特別避難階段｣に適合する階段として、２か所に設置することとした。"
+      },
+      {
+        "label_official": "3",
+        "text": "消火上の有効性を確保するため、連結送水管の放水口を、階段室において、消防隊が有効に消火活動を行うことができる位置に設けることとした。"
+      },
+      {
+        "label_official": "4",
+        "text": "日常の安全性を確保するため、階段において、高さ４ｍ以内ごとに踊場を設けることとした。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "建築基準法その他の法令上、誤っているものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問28。店舗の階段と法令。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "以下の条件に該当する建築物の新築に係る設計に際して、｢階段｣に係る建築基準法その他の法令の規定の適用に関する設計者の判断として、次の記述のうち、誤っているものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "用途、物品販売業を営む店舗、各階に売場を有するもの。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "階数、地上7階建て。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "延べ面積、2000平方メートル。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、不特定かつ多数の者による移動の円滑化を図るため、階段を｢回り階段｣とはせずに、手すりを設け、踏面の表面を滑りにくい材料で仕上げ、段鼻は突き出さずに視覚的に認知しやすい色とし、踊場の部分には点状ブロックを敷設することとした。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、避難上の安全性を確保するため、避難経路となる屋内の直通階段を、｢特別避難階段｣に適合する階段として、2か所に設置することとした。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、消火上の有効性を確保するため、連結送水管の放水口を、階段室において、消防隊が有効に消火活動を行うことができる位置に設けることとした。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、日常の安全性を確保するため、階段において、高さ4メートル以内ごとに踊場を設けることとした。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法その他の法令上、誤っているものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。日常の安全性を確保するため、階段において、高さ4メートル以内ごとに踊場を設けることとした。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "店舗の客用階段では高さ3メートル以内ごとに踊場を設ける必要がある。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、不特定多数が利用する階段について、回り階段の回避、手すり、滑りにくい踏面、識別しやすい段鼻、所定の点状ブロック等は移動等円滑化基準に沿う措置である。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、五階以上に売場を有する店舗の直通階段には特別避難階段の規定があり、二か所の屋内直通階段をこれに適合させる計画は適切である。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、連結送水管の放水口は、階段室又はその付近など消防隊が有効に消火活動できる位置に設ける。避難経路であることだけで放水口の設置を避けるものではない。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "一般の階段の4メートルの規定だけでは足りない。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "不特定かつ多数の者による移動の円滑化を図るため、階段を｢回り階段｣とはせずに、手すりを設け、踏面の表面を滑りにくい材料で仕上げ、段鼻は突き出さずに視覚的に認知しやすい色とし、踊場の部分には点状ブロックを敷設することとした。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "避難上の安全性を確保するため、避難経路となる屋内の直通階段を、｢特別避難階段｣に適合する階段として、２か所に設置することとした。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "消火上の有効性を確保するため、連結送水管の放水口を、階段室において、消防隊が有効に消火活動を行うことができる位置に設けることとした。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "日常の安全性を確保するため、階段において、高さ４ｍ以内ごとに踊場を設けることとした。",
+      "error_span": "日常の安全性を確保するため、階段において、高さ４ｍ以内ごとに踊場を設けることとした",
+      "reason_mode": "brief",
+      "covered_by": "reason-main"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "2000 m²",
+      "meaning": "数値・単位",
+      "reading": "2000平方メートル"
+    },
+    {
+      "literal": "4m",
+      "meaning": "数値・単位",
+      "reading": "4メートル"
+    },
+    {
+      "literal": "3m",
+      "meaning": "数値・単位",
+      "reading": "3メートル"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "解説の判断に用いる法令・制度等の参照資料",
+      "source": "https://laws.e-gov.go.jp/law/325AC0000000201"
+    }
+  ]
+}

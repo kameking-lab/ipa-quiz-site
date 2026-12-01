@@ -1,0 +1,219 @@
+{
+  "question_id": "rigaku-ryohoshi-2026-annual-pm-q50",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-08b_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-08seitou.pdf",
+    "attribution": "出典：厚生労働省「第61回理学療法士国家試験」午後 問50（問題・正答）。解説は独自作成です。"
+  },
+  "original": {
+    "prompt": "前向き臨床研究における倫理で正しいのはどれか。2 つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "研究実施後に同意を得る。"
+      },
+      {
+        "label_official": "2",
+        "text": "データは共用パソコンで保管する。"
+      },
+      {
+        "label_official": "3",
+        "text": "リスクに対する説明は不要である。"
+      },
+      {
+        "label_official": "4",
+        "text": "事前に取得するデータについて説明する。"
+      },
+      {
+        "label_official": "5",
+        "text": "対象者は研究を途中で中止しても不利益はない。"
+      }
+    ],
+    "answer_official_label": [
+      "4",
+      "5"
+    ]
+  },
+  "ask": {
+    "text": "前向き臨床研究における倫理で正しいのはどれか。2つ選べ。",
+    "direction": "correct",
+    "selection": "all",
+    "required_selections": 2
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問50。前向き臨床研究の倫理。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "前向き臨床研究における倫理で正しいのはどれか。2つ選べ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、研究実施後に同意を得る。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、データは共用パソコンで保管する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、リスクに対する説明は不要である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、事前に取得するデータについて説明する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、対象者は研究を途中で中止しても不利益はない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "前向き臨床研究における倫理で正しいのはどれか。2つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。事前に取得するデータについて説明する。5番。対象者は研究を途中で中止しても不利益はない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "研究倫理の基本はインフォームド・コンセントである。研究の目的、方法、取得するデータ、予測されるリスクや利益を事前に説明し、自由意思で同意を得る。同意は撤回でき、撤回しても不利益を受けない。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、同意は研究開始前に得る。実施後の同意は事後承諾にすぎず、倫理的に認められない。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、共用パソコンでは情報漏えいの危険がある。データはパスワードや施錠などで適切に管理し、アクセスを制限する。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、起こりうるリスクや不利益は、同意取得時の説明の必須項目である。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "個人情報は適切に管理する。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "研究実施後に同意を得る。",
+      "error_span": "研究実施後に同意を得る",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "データは共用パソコンで保管する。",
+      "error_span": "データは共用パソコンで保管する",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "リスクに対する説明は不要である。",
+      "error_span": "リスクに対する説明は不要である",
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "事前に取得するデータについて説明する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "対象者は研究を途中で中止しても不利益はない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    }
+  ]
+}

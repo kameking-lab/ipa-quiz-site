@@ -1,0 +1,234 @@
+{
+  "question_id": "shinryo-hoshasengishi-2026-annual-pm-q84",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06b_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06seitou.pdf",
+    "attribution": "出典：厚生労働省「第78回診療放射線技師国家試験」午後 問84（問題・正答）。解説は独自作成です。"
+  },
+  "original": {
+    "prompt": "X 線撮影において患者の被ばく低減に効果があるのはどれか。ただし、他の条件は一定とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "mAs 値を上げる。"
+      },
+      {
+        "label_official": "2",
+        "text": "管電圧を低くする。"
+      },
+      {
+        "label_official": "3",
+        "text": "グリッドを使用する。"
+      },
+      {
+        "label_official": "4",
+        "text": "付加フィルタを使用する。"
+      },
+      {
+        "label_official": "5",
+        "text": "X 線管焦点から被検者までの距離を短くする。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "エックス線撮影において患者の被ばく低減に効果があるのはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問84。撮影時の被ばく低減。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エックス線撮影において患者の被ばく低減に効果があるのはどれか。ただし、他の条件は一定とする。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、mAs 値を上げる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、管電圧を低くする。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、グリッドを使用する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、付加フィルタを使用する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、エックス線管焦点から被検者までの距離を短くする。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エックス線撮影において患者の被ばく低減に効果があるのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。付加フィルタを使用する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "付加フィルタは画像形成への寄与が小さく皮膚で吸収されやすい低エネルギーエックス線を除去するため、入射皮膚線量の低減に有効である。公式正答は4である。管電圧を下げた場合はエックス線出力と透過率の両方が変わるため、線量指標や画質補償条件を定めずに、必ず線量が増える、と一般化することはできない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、ほかの条件を一定にしてmAsを上げると照射するエックス線量が増え、患者の被ばくは増える。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、誤りとして扱う。低kV化は透過力を下げるもので、低エネルギー成分を除去する方法ではない。画質を保つための条件調整や評価する線量を含めて判断が必要であり、低kV化だけを被ばく低減の一般的手段とはしない。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、グリッドは散乱線を除去して画質を改善するが一次線も吸収する。患者へ入る線量を減らす部材ではなく、通常は受像量を保つため照射量の増加を要する。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、ほかの条件を一定にして焦点から患者までの距離を短くすると、距離の逆二乗則によって入射線量は増える。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "低エネルギー成分を選択的に除く付加フィルタと区別して理解する。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "mAs 値を上げる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "管電圧を低くする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "グリッドを使用する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "付加フィルタを使用する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "X 線管焦点から被検者までの距離を短くする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-5"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "X",
+      "meaning": "ラベルまたは略号",
+      "reading": "エックス"
+    }
+  ]
+}

@@ -1,0 +1,262 @@
+{
+  "question_id": "rinsho-kensagishi-2026-annual-am-q44",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-07a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-07seitou.pdf",
+    "attribution": "出典：厚生労働省『第72回臨床検査技師国家試験』午前 問44（問題・正答）。解説は独自作成です。"
+  },
+  "original": {
+    "prompt": "空腹時血清中総コレステロール250 mg/dL、トリグリセライド150 mg/dL、HDL-コレステロール50 mg/dL のとき、Friedewald の計算式から求めたLDL-コレステロール値［mg/dL］はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "50"
+      },
+      {
+        "label_official": "2",
+        "text": "100"
+      },
+      {
+        "label_official": "3",
+        "text": "170"
+      },
+      {
+        "label_official": "4",
+        "text": "200"
+      },
+      {
+        "label_official": "5",
+        "text": "230"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "コレステロールの計算について、該当するものはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問44。コレステロールの計算。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "空腹時血清中総コレステロール250ミリグラム毎デシリットル、トリグリセライド150ミリグラム毎デシリットル、エイチディーエル、コレステロール50ミリグラム毎デシリットルのとき、フリーデワルドの計算式から求めたエルディーエル、コレステロール値、ミリグラム毎デシリットル、はどれか。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、50。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、100。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、170。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、200。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、230。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "コレステロールの計算について、該当するものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。170。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "正解は170ミリグラム毎デシリットルです。フリーデワルドの計算式では、エルディーエルコレステロールを総コレステロール、エイチディーエルコレステロール、トリグリセライド、5で求めます。本問では250、マイナス、50、マイナス、5分の150、イコール、170ミリグラム毎デシリットルです。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "本問では250、マイナス、50、マイナス、5分の150、イコール、170ミリグラム毎デシリットルです。",
+      "transform_codes": [
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "50",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "100",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "170",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "200",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "230",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Friedewald",
+      "meaning": "ラベルまたは略号",
+      "reading": "フリーデワルド"
+    },
+    {
+      "literal": "250 mg/dL",
+      "meaning": "数値・単位",
+      "reading": "250ミリグラム毎デシリットル"
+    },
+    {
+      "literal": "150 mg/dL",
+      "meaning": "数値・単位",
+      "reading": "150ミリグラム毎デシリットル"
+    },
+    {
+      "literal": "50 mg/dL",
+      "meaning": "数値・単位",
+      "reading": "50ミリグラム毎デシリットル"
+    },
+    {
+      "literal": "mg/dL",
+      "meaning": "数値・単位",
+      "reading": "ミリグラム毎デシリットル"
+    },
+    {
+      "literal": "-",
+      "meaning": "ラベルまたは略号",
+      "reading": "、"
+    },
+    {
+      "literal": "HDL",
+      "meaning": "ラベルまたは略号",
+      "reading": "エイチディーエル"
+    },
+    {
+      "literal": "LDL",
+      "meaning": "ラベルまたは略号",
+      "reading": "エルディーエル"
+    },
+    {
+      "literal": "170 mg/dL",
+      "meaning": "数値・単位",
+      "reading": "170ミリグラム毎デシリットル"
+    },
+    {
+      "literal": "150/5",
+      "meaning": "式または演算",
+      "reading": "5分の150"
+    },
+    {
+      "literal": "/",
+      "meaning": "区切りまたは記号",
+      "reading": "、"
+    },
+    {
+      "literal": "=",
+      "meaning": "式または演算",
+      "reading": "、イコール、"
+    }
+  ]
+}

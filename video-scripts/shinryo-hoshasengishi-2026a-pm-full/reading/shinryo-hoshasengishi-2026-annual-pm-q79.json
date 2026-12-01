@@ -1,0 +1,250 @@
+{
+  "question_id": "shinryo-hoshasengishi-2026-annual-pm-q79",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06b_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06seitou.pdf",
+    "attribution": "出典：厚生労働省「第78回診療放射線技師国家試験」午後 問79（問題・正答）。解説は独自作成です。"
+  },
+  "original": {
+    "prompt": "歯科用X 線装置で正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "口内法撮影用X 線装置は可動絞り装置がついている。"
+      },
+      {
+        "label_official": "2",
+        "text": "口内法撮影用X 線装置のX 線管は回転陽極管である。"
+      },
+      {
+        "label_official": "3",
+        "text": "歯科用コーンビームCT 装置は視野サイズの変更ができない。"
+      },
+      {
+        "label_official": "4",
+        "text": "パノラマX 線撮影装置は歯列弓に合わせた画像を取得できる。"
+      },
+      {
+        "label_official": "5",
+        "text": "歯科用コーンビームCT 装置は全身用CT 装置に比べ被ばく量が多い。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "歯科用エックス線装置で正しいのはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問79。歯科用エックス線装置。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "歯科用エックス線装置で正しいのはどれか。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、口内法撮影用エックス線装置は可動絞り装置がついている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、口内法撮影用エックス線装置のエックス線管は回転陽極管である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、歯科用コーンビームシーティー 装置は視野サイズの変更ができない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、パノラマエックス線撮影装置は歯列弓に合わせた画像を取得できる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、歯科用コーンビームシーティー 装置は全身用シーティー 装置に比べ被ばく量が多い。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "歯科用エックス線装置で正しいのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。パノラマエックス線撮影装置は歯列弓に合わせた画像を取得できる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "パノラマエックス線撮影はエックス線管と受像器を回転させ、歯列弓に沿った断層領域の画像を取得する。口内法撮影用装置は通常、固定陽極管と固定した照射野を規定する構造を用いる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、口内法撮影用装置は通常、照射筒などで規定した固定の照射野を用い、一般撮影装置のような可動絞りを標準構成とする説明ではない。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、口内法撮影用装置のエックス線管は通常固定陽極であり、回転陽極ではない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、歯科用コーンビームシーティーには目的に応じてエフオーブイを選択できる装置がある。視野サイズを変更できないと一律にするのは誤りである。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、限局した歯科領域の撮影では一般に全身用シーティーより線量を抑えられる。実際の被ばく量はエフオーブイや撮影条件に依存し、常に多いとはいえない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "歯科用コーンビームシーティーでは装置に応じて視野を選択でき、限局した撮影条件では全身用シーティーより低い線量で撮影できる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "口内法撮影用X 線装置は可動絞り装置がついている。",
+      "error_span": "口内法撮影用X 線装置は可動絞り装置がついている",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "口内法撮影用X 線装置のX 線管は回転陽極管である。",
+      "error_span": "口内法撮影用X 線装置のX 線管は回転陽極管である",
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "歯科用コーンビームCT 装置は視野サイズの変更ができない。",
+      "error_span": "歯科用コーンビームCT 装置は視野サイズの変更ができない",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "パノラマX 線撮影装置は歯列弓に合わせた画像を取得できる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "歯科用コーンビームCT 装置は全身用CT 装置に比べ被ばく量が多い。",
+      "error_span": "歯科用コーンビームCT 装置は全身用CT 装置に比べ被ばく量が多い",
+      "reason_mode": "detailed",
+      "covered_by": "reason-5"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "X",
+      "meaning": "ラベルまたは略号",
+      "reading": "エックス"
+    },
+    {
+      "literal": "CT",
+      "meaning": "ラベルまたは略号",
+      "reading": "シーティー"
+    },
+    {
+      "literal": "FOV",
+      "meaning": "ラベルまたは略号",
+      "reading": "エフオーブイ"
+    }
+  ]
+}

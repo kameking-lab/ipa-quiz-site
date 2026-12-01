@@ -1,0 +1,278 @@
+{
+  "question_id": "rinsho-kensagishi-2026-annual-am-q87",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-07a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-07seitou.pdf",
+    "attribution": "出典：厚生労働省『第72回臨床検査技師国家試験』午前 問87（問題・正答）。解説は独自作成です。"
+  },
+  "original": {
+    "prompt": "ABO 血液型検査で正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ウラ検査はスライド法で行う。"
+      },
+      {
+        "label_official": "2",
+        "text": "ウラ検査は37 ℃で反応させる。"
+      },
+      {
+        "label_official": "3",
+        "text": "オモテ検査の試薬は2 滴滴下する。"
+      },
+      {
+        "label_official": "4",
+        "text": "ウラ検査は血漿（血清）を2 滴滴下する。"
+      },
+      {
+        "label_official": "5",
+        "text": "オモテ検査の試験管法は10％赤血球浮遊液を作製する。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "エービーオー 血液型検査で正しいのはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問87。血液型検査。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エービーオー 血液型検査で正しいのはどれか。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、ウラ検査はスライド法で行う。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、ウラ検査は37度で反応させる。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、オモテ検査の試薬は2滴滴下する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、ウラ検査は血漿、血清、を2滴滴下する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、オモテ検査の試験管法は10パーセント赤血球浮遊液を作製する。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エービーオー 血液型検査で正しいのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。ウラ検査は血漿、血清、を2滴滴下する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "正解はウラ検査で血漿、血清、を2滴滴下するという記述です。本問では標準的な試験管法の条件を整理します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、本問で整理する標準的なウラ検査は試験管法です。スライド法を標準手順とする記述は選びません。試薬別の別法が存在することとは区別します。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、エービーオーのウラ検査は通常、室温条件で反応を判定します。抗体検査の加温条件と混同して、一律に37度とする記述は適切ではありません。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、標準的な試験管法のオモテ検査では、抗エー・抗ビー試薬は各1滴として整理します。患者血漿を加えるウラ検査の2滴と混同しません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、標準的なオモテ検査の試験管法では3、から、5パーセントの赤血球浮遊液を用います。本問の10パーセントという条件とは異なります。",
+      "transform_codes": [
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "オモテ検査では患者の赤血球を、ウラ検査では血漿や血清中の抗体を調べるため、検体と試薬の量を混同しないことが大切です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ウラ検査はスライド法で行う。",
+      "error_span": "ウラ検査はスライド法で行う",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ウラ検査は37 ℃で反応させる。",
+      "error_span": "ウラ検査は37 ℃で反応させる",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "オモテ検査の試薬は2 滴滴下する。",
+      "error_span": "オモテ検査の試薬は2 滴滴下する",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "ウラ検査は血漿（血清）を2 滴滴下する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "オモテ検査の試験管法は10％赤血球浮遊液を作製する。",
+      "error_span": "オモテ検査の試験管法は10％赤血球浮遊液を作製する",
+      "reason_mode": "detailed",
+      "covered_by": "reason-5"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ABO",
+      "meaning": "ラベルまたは略号",
+      "reading": "エービーオー"
+    },
+    {
+      "literal": "37 ℃",
+      "meaning": "数値・単位",
+      "reading": "37度"
+    },
+    {
+      "literal": "10％",
+      "meaning": "数値・単位",
+      "reading": "10パーセント"
+    },
+    {
+      "literal": "37℃",
+      "meaning": "数値・単位",
+      "reading": "37度"
+    },
+    {
+      "literal": "A",
+      "meaning": "ラベルまたは略号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "ラベルまたは略号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "5％",
+      "meaning": "数値・単位",
+      "reading": "5パーセント"
+    },
+    {
+      "literal": "～",
+      "meaning": "式または演算",
+      "reading": "、から、"
+    }
+  ]
+}

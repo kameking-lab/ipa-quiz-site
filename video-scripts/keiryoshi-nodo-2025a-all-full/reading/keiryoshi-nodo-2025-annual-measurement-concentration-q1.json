@@ -1,0 +1,327 @@
+{
+  "question_id": "keiryoshi-nodo-2025-annual-measurement-concentration-q1",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/00_download/3_R07kannou.pdf",
+    "answer_url": "https://www.meti.go.jp/information/license/data/pdf/c251215aj.pdf",
+    "attribution": "出典：経済産業省 第76回計量士国家試験 環濃 問1（問題・訂正版正答）。テキスト化・図の切り出しは過去問AI、解説は独自作成。"
+  },
+  "original": {
+    "prompt": "以下の表は、「JIS K 0122 イオン電極測定方法通則」に記載されたイオン電極の種類の例を示している。表中の（ア）～（ウ）に入る電極の種類の組合せとして、正しいものを一つ選べ。\n\n|電極の種類|電極の形式|応答こう配*|測定pH範囲|\n|---|---|---|---|\n|（ア）|固体膜電極|−25～−30|13～14|\n|（イ）|固体膜電極（単結晶）|−50～−60|5～8|\n|（ウ）|液体膜電極|50～60|4～8|\n\n* 応答こう配はmV/10倍濃度変化（25 ℃）で表した値である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "CN⁻／F⁻／NO₃⁻"
+      },
+      {
+        "label_official": "2",
+        "text": "Na⁺／Cl⁻／NH₄⁺"
+      },
+      {
+        "label_official": "3",
+        "text": "CN⁻／S²⁻／Ca²⁺"
+      },
+      {
+        "label_official": "4",
+        "text": "S²⁻／Na⁺／NO₃⁻"
+      },
+      {
+        "label_official": "5",
+        "text": "S²⁻／F⁻／NH₄⁺"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "イオン電極の種類の空欄に入る、正しい組合せを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。イオン電極の種類。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "以下の表は、ジスケー ゼロいちにに、イオン電極測定方法通則に記載されたイオン電極の種類の例です。表にある空欄アから空欄ウに入る電極の種類の組合せとして、正しいものを一つ選べ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "表の列は電極の種類、電極の形式、応答こう配、測定ピーエイチ範囲です。空欄アは固体膜電極で、こう配はマイナス25からマイナス30、測定ピーエイチは13から14。空欄イは単結晶の固体膜電極で、こう配はマイナス50からマイナス60、ピーエイチは5から8。空欄ウは液体膜電極で、こう配は50から60、ピーエイチは4から8。応答こう配の単位は、25度で濃度が10倍変化するときのミリボルトです。",
+      "transform_codes": [
+        "figure",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、空欄ア、シアン化物イオン。空欄イ、フッ化物イオン。空欄ウ、硝酸イオン。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、空欄ア、ナトリウムイオン。空欄イ、塩化物イオン。空欄ウ、アンモニウムイオン。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、空欄ア、シアン化物イオン。空欄イ、硫化物イオン。空欄ウ、カルシウム二価陽イオン。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、空欄ア、硫化物イオン。空欄イ、ナトリウムイオン。空欄ウ、硝酸イオン。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、空欄ア、硫化物イオン。空欄イ、フッ化物イオン。空欄ウ、アンモニウムイオン。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "イオン電極の種類の空欄に入る、正しい組合せを一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。空欄ア、硫化物イオン。空欄イ、フッ化物イオン。空欄ウ、アンモニウムイオン。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "二価陰イオン硫化物イオンは約、マイナス、30ミリボルト、フッ化物イオンは約、マイナス、59ミリボルト、アンモニウムイオンは約、プラス、59ミリボルトの応答となる。",
+      "transform_codes": [
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、シアン化物イオンは一価陰イオンで約、マイナス、59ミリボルトの応答となり、アの約、マイナス、30ミリボルトに合わない。",
+      "transform_codes": [
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、ナトリウムイオンは陽イオンで、アの負の応答に合わない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、アは二価陰イオン、イは一価陰イオンであり、この並びは合わない。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、ナトリウムイオンは正の応答で、イの負の応答と合わない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "二価陰イオン硫化物イオンは約、マイナス、30ミリボルト、フッ化物イオンは約、マイナス、59ミリボルト、アンモニウムイオンは約、プラス、59ミリボルトの応答となる。",
+      "transform_codes": [
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "CN⁻／F⁻／NO₃⁻",
+      "error_span": "CN⁻／F⁻／NO₃⁻",
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "Na⁺／Cl⁻／NH₄⁺",
+      "error_span": "Na⁺／Cl⁻／NH₄⁺",
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "CN⁻／S²⁻／Ca²⁺",
+      "error_span": "CN⁻／S²⁻／Ca²⁺",
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "S²⁻／Na⁺／NO₃⁻",
+      "error_span": "S²⁻／Na⁺／NO₃⁻",
+      "reason_mode": "brief",
+      "covered_by": "reason-4"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "S²⁻／F⁻／NH₄⁺",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "NO₃⁻",
+      "meaning": "ラベルまたは略号",
+      "reading": "硝酸イオン"
+    },
+    {
+      "literal": "CN⁻",
+      "meaning": "ラベルまたは略号",
+      "reading": "シアン化物イオン"
+    },
+    {
+      "literal": "F⁻",
+      "meaning": "ラベルまたは略号",
+      "reading": "フッ化物イオン"
+    },
+    {
+      "literal": "NH₄⁺",
+      "meaning": "ラベルまたは略号",
+      "reading": "アンモニウムイオン"
+    },
+    {
+      "literal": "Na⁺",
+      "meaning": "ラベルまたは略号",
+      "reading": "ナトリウムイオン"
+    },
+    {
+      "literal": "Cl⁻",
+      "meaning": "ラベルまたは略号",
+      "reading": "塩化物イオン"
+    },
+    {
+      "literal": "Ca²⁺",
+      "meaning": "式または演算",
+      "reading": "カルシウム二価陽イオン"
+    },
+    {
+      "literal": "S²⁻",
+      "meaning": "式または演算",
+      "reading": "硫化物イオン"
+    },
+    {
+      "literal": "30 mV",
+      "meaning": "数値・単位",
+      "reading": "30ミリボルト"
+    },
+    {
+      "literal": "59 mV",
+      "meaning": "数値・単位",
+      "reading": "59ミリボルト"
+    },
+    {
+      "literal": "−",
+      "meaning": "式または演算",
+      "reading": "、マイナス、"
+    },
+    {
+      "literal": "+",
+      "meaning": "式または演算",
+      "reading": "、プラス、"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "",
+      "source_images": [
+        "/images/questions/keiryoshi/kanno-q1.png"
+      ]
+    }
+  ]
+}

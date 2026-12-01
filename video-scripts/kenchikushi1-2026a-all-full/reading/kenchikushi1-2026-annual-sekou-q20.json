@@ -1,0 +1,238 @@
+{
+  "question_id": "kenchikushi1-2026-annual-sekou-q20",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/1k-2026-1st-gakka4_5.pdf#page=25",
+    "answer_url": "https://www.jaeic.or.jp/.assets/1k-2026-1st-gokakukijun.pdf",
+    "attribution": "出典：公益財団法人建築技術教育普及センター 令和8年一級建築士試験 学科Ⅴ（施工）No.20（問題・最終正答）。解説は独自作成。",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "設備工事に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "給水管を埋め戻すに当たり、土被り150 mm程度の深さに埋設表示用アルミテープを埋設した。"
+      },
+      {
+        "label_official": "2",
+        "text": "配管工事におけるスリーブの径は、保温材の厚さを含む管の外径よりも40 mm程度大きなものとした。"
+      },
+      {
+        "label_official": "3",
+        "text": "屋外の雨水排水管と汚水排水管とを接続させるに当たり、臭気の侵入を防ぐため、雨水排水系統にトラップますを設置した。"
+      },
+      {
+        "label_official": "4",
+        "text": "消防用水の設置場所は、消防ポンプ自動車が３mまで接近できる位置とした。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "設備工事に関する次の記述のうち、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。設備工事。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "設備工事に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、給水管を埋め戻すに当たり、土被り150ミリメートル程度の深さに埋設表示用アルミテープを埋設した。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、配管工事におけるスリーブの径は、保温材の厚さを含む管の外径よりも40ミリメートル程度大きなものとした。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、屋外の雨水排水管と汚水排水管とを接続させるに当たり、臭気の侵入を防ぐため、雨水排水系統にトラップますを設置した。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、消防用水の設置場所は、消防ポンプ自動車が3メートルまで接近できる位置とした。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "設備工事に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。消防用水の設置場所は、消防ポンプ自動車が3メートルまで接近できる位置とした。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "消防用水は消防ポンプ自動車が2メートル以内に接近できる位置等の条件が必要である。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、埋設配管を掘削で損傷しないよう、所定の浅い位置に埋設表示用テープを敷設する。土被り150ミリメートル程度の位置とする設問は適切である。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、スリーブは管の外径だけでなく保温材の厚さと施工余裕を見込み、保温を含む外径より40ミリメートル程度大きくする。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、屋外で雨水管を汚水管に接続する場合は、汚水系統の臭気が雨水側へ侵入しないようトラップます等で封水を確保する。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "3メートルまでしか近づけない計画では基準を満たさない。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "給水管を埋め戻すに当たり、土被り150 mm程度の深さに埋設表示用アルミテープを埋設した。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "配管工事におけるスリーブの径は、保温材の厚さを含む管の外径よりも40 mm程度大きなものとした。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "屋外の雨水排水管と汚水排水管とを接続させるに当たり、臭気の侵入を防ぐため、雨水排水系統にトラップますを設置した。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "消防用水の設置場所は、消防ポンプ自動車が３mまで接近できる位置とした。",
+      "error_span": "消防用水の設置場所は、消防ポンプ自動車が３mまで接近できる位置とした",
+      "reason_mode": "brief",
+      "covered_by": "reason-main"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "150 mm",
+      "meaning": "数値・単位",
+      "reading": "150ミリメートル"
+    },
+    {
+      "literal": "40 mm",
+      "meaning": "数値・単位",
+      "reading": "40ミリメートル"
+    },
+    {
+      "literal": "3m",
+      "meaning": "数値・単位",
+      "reading": "3メートル"
+    },
+    {
+      "literal": "2m",
+      "meaning": "数値・単位",
+      "reading": "2メートル"
+    },
+    {
+      "literal": "150mm",
+      "meaning": "数値・単位",
+      "reading": "150ミリメートル"
+    },
+    {
+      "literal": "40mm",
+      "meaning": "数値・単位",
+      "reading": "40ミリメートル"
+    }
+  ]
+}

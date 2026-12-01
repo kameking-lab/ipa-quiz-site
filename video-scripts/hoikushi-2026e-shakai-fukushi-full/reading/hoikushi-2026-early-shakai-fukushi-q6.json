@@ -1,0 +1,271 @@
+{
+  "question_id": "hoikushi-2026-early-shakai-fukushi-q6",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.hoyokyo.or.jp/08AP5-1.pdf",
+    "answer_url": "https://www.hoyokyo.or.jp/exam/pasttest/08-1.html",
+    "law_reference_date": "2026-04-18"
+  },
+  "original": {
+    "prompt": "次の任用資格名と配置される児童福祉施設の組み合わせとして、適切なものを○、不適切なものを×とした場合の正しい組み合わせを1つ選びなさい。\n〈任用資格名〉／〈児童福祉施設〉\nＡ　児童心理司　―　児童心理治療施設\nＢ　児童の遊びを指導する者（児童厚生員）　―　児童遊園\nＣ　児童生活支援員　―　児童養護施設\nＤ　少年を指導する職員（少年指導員）　―　児童自立支援施設",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Ａ○ Ｂ○ Ｃ○ Ｄ○"
+      },
+      {
+        "label_official": "2",
+        "text": "Ａ○ Ｂ○ Ｃ○ Ｄ×"
+      },
+      {
+        "label_official": "3",
+        "text": "Ａ○ Ｂ× Ｃ× Ｄ×"
+      },
+      {
+        "label_official": "4",
+        "text": "Ａ× Ｂ○ Ｃ× Ｄ×"
+      },
+      {
+        "label_official": "5",
+        "text": "Ａ× Ｂ× Ｃ× Ｄ○"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "任用資格名と児童福祉施設の組み合わせについて、適切をまる、不適切をばつとして正しい組み合わせを1つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。児童福祉施設と任用資格。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の任用資格名と配置される児童福祉施設の組み合わせとして、適切なものをまる、不適切なものをばつとした場合の正しい組み合わせを1つ選びなさい。任用資格名、児童福祉施設。エー、児童心理司、と、児童心理治療施設。ビー、児童の遊びを指導する者、児童厚生員、と、児童遊園。シー、児童生活支援員、と、児童養護施設。ディー、少年を指導する職員、少年指導員、と、児童自立支援施設。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、エー、まる、ビー、まる、シー、まる、ディー、まる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、エー、まる、ビー、まる、シー、まる、ディー、ばつ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、エー、まる、ビー、ばつ、シー、ばつ、ディー、ばつ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、エー、ばつ、ビー、まる、シー、ばつ、ディー、ばつ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、エー、ばつ、ビー、ばつ、シー、ばつ、ディー、まる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "任用資格名と児童福祉施設の組み合わせについて、適切をまる、不適切をばつとして正しい組み合わせを1つ選びなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。エー、ばつ、ビー、まる、シー、ばつ、ディー、ばつ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "正解です。エーはばつです。児童心理司は児童相談所の職員です。ビーはまるです。児童遊園などの児童厚生施設には、児童の遊びを指導する者、児童厚生員、が置かれます。シーはばつです。児童生活支援員は児童自立支援施設の職員で、児童養護施設の生活支援を担うのは主に児童指導員や保育士です。ディーはばつです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、エーからディーまでをすべてまるとしている点が誤りです。エー、児童心理司は児童相談所に置かれる職員です、児童心理治療施設で心理療法を担うのは心理療法担当職員。シー、児童生活支援員は児童自立支援施設に置かれる職員です。ディー、少年を指導する職員、少年指導員、は母子生活支援施設に置かれる職員です。したがってエー・シー・ディーはばつです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、エー・シーをまるとしている点が誤りです。児童心理司は児童相談所の職員、児童生活支援員は児童自立支援施設の職員です。ディーをばつとしている点は正しいです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、エーをまる、ビーをばつとしている点が誤りです。児童心理司は児童相談所の職員です。一方、児童遊園などの児童厚生施設には、児童の遊びを指導する者、が置かれるので、ビーはまるです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、ビーをばつ、ディーをまるとしている点が誤りです。児童厚生施設には、児童の遊びを指導する者、が置かれるので、ビーはまるです。少年を指導する職員は児童自立支援施設ではなく母子生活支援施設に置かれるので、ディーはばつです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "少年を指導する職員は母子生活支援施設の職員で、児童自立支援施設には児童自立支援専門員などが置かれます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Ａ○ Ｂ○ Ｃ○ Ｄ○",
+      "error_span": "Ａ○ Ｂ○ Ｃ○ Ｄ○",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "Ａ○ Ｂ○ Ｃ○ Ｄ×",
+      "error_span": "Ａ○ Ｂ○ Ｃ○ Ｄ×",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "Ａ○ Ｂ× Ｃ× Ｄ×",
+      "error_span": "Ａ○ Ｂ× Ｃ× Ｄ×",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "Ａ× Ｂ○ Ｃ× Ｄ×",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "Ａ× Ｂ× Ｃ× Ｄ○",
+      "error_span": "Ａ× Ｂ× Ｃ× Ｄ○",
+      "reason_mode": "detailed",
+      "covered_by": "reason-5"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "／",
+      "meaning": "区切りまたは記号",
+      "reading": "、"
+    },
+    {
+      "literal": "A",
+      "meaning": "ラベルまたは略号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "ラベルまたは略号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "ラベルまたは略号",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "ラベルまたは略号",
+      "reading": "ディー"
+    },
+    {
+      "literal": "○",
+      "meaning": "ラベルまたは略号",
+      "reading": "まる"
+    },
+    {
+      "literal": "A〜D",
+      "meaning": "ラベルまたは略号",
+      "reading": "エーからディーまで"
+    }
+  ]
+}

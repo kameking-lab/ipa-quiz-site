@@ -1,0 +1,220 @@
+{
+  "question_id": "rinsho-kensagishi-2026-annual-am-q23",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-07a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-07seitou.pdf",
+    "attribution": "出典：厚生労働省『第72回臨床検査技師国家試験』午前 問23（問題・正答）。解説は独自作成です。"
+  },
+  "original": {
+    "prompt": "換気で正しいのはどれか。2 つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "換気は内呼吸である。"
+      },
+      {
+        "label_official": "2",
+        "text": "肺胞換気量とPaCO2 は反比例する。"
+      },
+      {
+        "label_official": "3",
+        "text": "無意識下の換気は小脳で調節される。"
+      },
+      {
+        "label_official": "4",
+        "text": "末梢化学受容器は酸素の低下を検出する。"
+      },
+      {
+        "label_official": "5",
+        "text": "一回換気量と呼吸数の積で肺胞換気量になる。"
+      }
+    ],
+    "answer_official_label": [
+      "2",
+      "4"
+    ]
+  },
+  "ask": {
+    "text": "換気で正しいのはどれか。2つ選べ。",
+    "direction": "correct",
+    "selection": "all",
+    "required_selections": 2
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。換気。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "換気で正しいのはどれか。2つ選べ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、換気は内呼吸である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、肺胞換気量とPaCO2は反比例する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、無意識下の換気は小脳で調節される。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、末梢化学受容器は酸素の低下を検出する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、一回換気量と呼吸数の積で肺胞換気量になる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "換気で正しいのはどれか。2つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。肺胞換気量とPaCO2は反比例する。4番。末梢化学受容器は酸素の低下を検出する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "正解は肺胞換気量とPaCO2の反比例、末梢化学受容器による酸素低下の検出です。二酸化炭素産生量などが一定なら、肺胞換気量が増えるほどPaCO2は低下します。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、換気は肺へ空気を出し入れする過程です。血液と組織の間でガスを交換する内呼吸とは区別します。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、呼吸の自動的な調節には延髄や橋などの脳幹が関与します。小脳を主な呼吸中枢とする記述は適切ではありません。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、一回換気量と呼吸数の積は分時換気量です。肺胞換気量では、各呼吸でガス交換に関与しない死腔の分を差し引きます。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "肺胞換気量は死腔を差し引いた換気量であり、分時換気量と区別します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "換気は内呼吸である。",
+      "error_span": "換気は内呼吸である",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "肺胞換気量とPaCO2 は反比例する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "無意識下の換気は小脳で調節される。",
+      "error_span": "無意識下の換気は小脳で調節される",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "末梢化学受容器は酸素の低下を検出する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "一回換気量と呼吸数の積で肺胞換気量になる。",
+      "error_span": "一回換気量と呼吸数の積で肺胞換気量になる",
+      "reason_mode": "detailed",
+      "covered_by": "reason-5"
+    }
+  ]
+}
