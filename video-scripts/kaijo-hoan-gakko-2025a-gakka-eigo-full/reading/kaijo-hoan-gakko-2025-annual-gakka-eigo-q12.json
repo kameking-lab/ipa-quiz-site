@@ -1,0 +1,288 @@
+{
+  "question_id": "kaijo-hoan-gakko-2025-annual-gakka-eigo-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016379.pdf#page=14",
+    "answer_url": "https://www.jinji.go.jp/content/000016379.pdf#page=17"
+  },
+  "original": {
+    "prompt": "次のア～カは、枠内の発言に続く二人が交互に行った発言を並べ替えたものである。ア～カの文を会話として意味が通るように並べたとき、2番目と5番目に来るものの組合せとして最も妥当なのはどれか。\n\n［I’m really enjoying this magic show. I love magic.］\n\nア：Wow! How did he do that?\nイ：Well, tell me after the show. I want to see a lot more magic tricks first.\nウ：And now he closes the doors of the box ... and she disappears!\nエ：Me too. Oh, here comes the magician again with his lovely assistant.\nオ：I know the secret of this classic trick. I can explain everything.\nカ：Yeah! He’s putting her into the box.",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ア、カ"
+      },
+      {
+        "label_official": "2",
+        "text": "イ、ウ"
+      },
+      {
+        "label_official": "3",
+        "text": "エ、ア"
+      },
+      {
+        "label_official": "4",
+        "text": "オ、ウ"
+      },
+      {
+        "label_official": "5",
+        "text": "カ、オ"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "会話の2番目と5番目の発言の最も妥当な組合せはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問12。手品を見ながらの会話。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のアからカは、冒頭の発言に続く2人が交互に行った発言を並べ替えたものです。会話として意味が通るように並べたとき、2番目と5番目に来るものの組合せとして最も妥当なのはどれか。冒頭。I’m really enjoying this magic show. I love magic. ア。Wow! How did he do that? イ。Well, tell me after the show. I want to see a lot more magic tricks first. ウ。And now he closes the doors of the box, and she disappears! エ。Me too. Oh, here comes the magician again with his lovely assistant. オ。I know the secret of this classic trick. I can explain everything. カ。Yeah! He’s putting her into the box.。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。2番目はア、5番目はカ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。2番目はイ、5番目はウ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。2番目はエ、5番目はア。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。2番目はオ、5番目はウ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "07-choice",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。2番目はカ、5番目はオ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "08-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "会話の2番目と5番目の発言の最も妥当な組合せはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "09-reveal",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。2番目はカ、5番目はオ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、2番目はカ、5番目はオという内容でした。最初に、エが手品は楽しいという話に同意します。次のカで助手が箱に入ります。ウで戸を閉めて助手が消え、アが驚きます。5番目のオで、仕掛けを説明できると申し出ます。最後にイが、終演後に聞きたいと答えます。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、2番目はア、5番目はカという内容でした。アは助手が消えた後の驚きなので、箱に入れた直後の2番目には来ない。カは箱に入れたことを述べるため、助手が消える前に来る。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、2番目はイ、5番目はウという内容でした。イは種明かしを申し出た相手に終演後に話すよう求める発言なので、最後に来る。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "13-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、2番目はエ、5番目はアという内容でした。エは冒頭のI love magicにMe tooで同意する発言なので、1番目である。アは助手が消えた直後の4番目に入る。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "14-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、2番目はオ、5番目はウという内容でした。オはアのどうやったの？に答える発言なので、消失を描写したウより後に来る。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "15-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "助手が消える前後と、種を説明する側と聞く側の順序が手がかりです。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ア、カ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "イ、ウ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "エ、ア",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "13-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "オ、ウ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "14-reason"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "カ、オ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式選択肢のラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢のラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢のラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢のラベル",
+      "reading": "4番"
+    },
+    {
+      "literal": "5",
+      "meaning": "公式選択肢のラベル",
+      "reading": "5番"
+    },
+    {
+      "literal": "～",
+      "reading": "から",
+      "meaning": "数値の範囲"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "10-reason",
+        "15-summary"
+      ],
+      "kind": "table",
+      "title": "手品を見ながらの会話",
+      "rows": [
+        [
+          "1〜2番目",
+          "エ 同意、カ 助手が箱に入る"
+        ],
+        [
+          "3〜4番目",
+          "ウ 助手が消える、ア 驚く"
+        ],
+        [
+          "5〜6番目",
+          "オ 説明を申し出る、イ 終演後に聞く"
+        ]
+      ]
+    }
+  ]
+}
