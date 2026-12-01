@@ -1,0 +1,241 @@
+{
+  "question_id": "denshi-kiki-kumitate2-2025-early-gakka-b-018",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B36-%E9%9B%BB%E5%AD%90%E6%A9%9F%E5%99%A8%E7%B5%84%E7%AB%8B%E3%81%A6%EF%BC%88%E9%9B%BB%E5%AD%90%E6%A9%9F%E5%99%A8%E7%B5%84%E7%AB%8B%E3%81%A6%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=7",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B36-%E9%9B%BB%E5%AD%90%E6%A9%9F%E5%99%A8%E7%B5%84%E7%AB%8B%E3%81%A6%EF%BC%88%E9%9B%BB%E5%AD%90%E6%A9%9F%E5%99%A8%E7%B5%84%E7%AB%8B%E3%81%A6%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "増幅器の入力に5 mVを加えたとき、0.5 Vの出力電圧が得られた。増幅器の電圧利得として、正しいものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "20 dB"
+      },
+      {
+        "label_official": "ロ",
+        "text": "40 dB"
+      },
+      {
+        "label_official": "ハ",
+        "text": "60 dB"
+      },
+      {
+        "label_official": "ニ",
+        "text": "80 dB"
+      }
+    ],
+    "answer_official_label": "ロ"
+  },
+  "ask": {
+    "text": "増幅器の電圧利得として、正しいものはどれか。1つ選びます。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問43。増幅器の電圧利得。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "増幅器の入力に5ミリボルトを加えたとき、0.5ボルトの出力電圧が得られた。増幅器の電圧利得として、正しいものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。20デシベル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "04",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。40デシベル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "05",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。60デシベル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "06",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。80デシベル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "増幅器の電圧利得として、正しいものはどれか。1つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08",
+      "role": "reveal",
+      "source_ref": "choices[ロ]",
+      "say": "正解はロ。40デシベルです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "09",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "入力の5ミリボルトは0.005ボルトなので、出力の0.5ボルトを入力電圧で割ると、電圧比は100です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。20デシベルは電圧比10倍に対応しますが、この問題では100倍です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "11",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。60デシベルは電圧比1000倍に対応し、問題の比より大きい値です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "12",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。80デシベルは電圧比10000倍に対応し、問題の比より大きい値です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "13",
+      "role": "summary",
+      "source_ref": "choices[ロ]",
+      "say": "100の常用対数は2で、それに20を掛けると40デシベルになります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "20 dB",
+      "error_span": "20 dB",
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "correct",
+      "judgement_span": "40 dB",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "60 dB",
+      "error_span": "60 dB",
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "80 dB",
+      "error_span": "80 dB",
+      "reason_mode": "brief",
+      "covered_by": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mV",
+      "meaning": "単位",
+      "reading": "ミリボルト"
+    },
+    {
+      "literal": "V",
+      "meaning": "単位",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "dB",
+      "meaning": "単位",
+      "reading": "デシベル"
+    }
+  ]
+}
