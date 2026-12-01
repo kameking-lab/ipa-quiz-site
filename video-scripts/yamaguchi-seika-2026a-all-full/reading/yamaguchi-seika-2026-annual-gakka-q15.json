@@ -1,0 +1,194 @@
+{
+  "question_id": "yamaguchi-seika-2026-annual-gakka-q15",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.yamaguchi.lg.jp/uploaded/attachment/247841.pdf#page=7",
+    "answer_url": "https://www.pref.yamaguchi.lg.jp/uploaded/attachment/247841.pdf#page=27",
+    "law_reference_date": "2026-08-08"
+  },
+  "original": {
+    "prompt": "味の種類と呈味物質の代表例に関する次の組合せのうち、誤っているものを一つ選びなさい。味の種類 呈味物質",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "甘味 － グリチルリチン"
+      },
+      {
+        "label_official": "2",
+        "text": "酸味 － グルタミン酸ナトリウム"
+      },
+      {
+        "label_official": "3",
+        "text": "苦味 － ククルビタシン類"
+      },
+      {
+        "label_official": "4",
+        "text": "うま味 － イノシン酸"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "味の種類と呈味物質の代表例に関する次の組合せのうち、誤っているものを一つ選びなさい。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。味と呈味物質。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "味の種類と呈味物質の代表例に関する次の組合せのうち、誤っているものを一つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。味の種類は甘味。呈味物質はグリチルリチン。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。味の種類は酸味。呈味物質はグルタミン酸ナトリウム。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。味の種類は苦味。呈味物質はククルビタシン類。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。味の種類はうま味。呈味物質はイノシン酸。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "味の種類と呈味物質の代表例に関する次の組合せのうち、誤っているものを一つ選びなさい。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": [
+        "choices[2]"
+      ],
+      "say": "正解は2番です。味の種類は酸味。呈味物質はグルタミン酸ナトリウム。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "グルタミン酸ナトリウムは酸味ではなくうま味を呈します。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "グリチルリチンは甘味を呈します。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "ククルビタシン類は苦味成分です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "イノシン酸はかつお節などのうま味成分です。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "呈味物質は、物質の名前と実際に感じる味を組にして覚えます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "甘味 － グリチルリチン",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "酸味 － グルタミン酸ナトリウム",
+      "error_span": "酸味 － グルタミン酸ナトリウム",
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "苦味 － ククルビタシン類",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "うま味 － イノシン酸",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ]
+}
