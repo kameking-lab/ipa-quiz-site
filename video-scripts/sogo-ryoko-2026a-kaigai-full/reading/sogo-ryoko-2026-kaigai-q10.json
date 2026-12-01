@@ -159,8 +159,10 @@
       "id": "reason-c",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。焼失した旅券について、本人が病気で届け出られない場合です。2親等以内の親族が、本人に代わって届け出ることができます。",
-      "transform_codes": [],
+      "say": "シーは「旅券を焼失した場合、当該旅券の名義人が病気のため自ら届け出ることが困難であると認められるときには、当該名義人の2親等以内の親族は、その旨の届出を行うことができる」でした。焼失した旅券について、本人が病気で届け出られない場合です。2親等以内の親族が、本人に代わって届け出ることができます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
       "choice_label": "c"
     },
     {
@@ -175,7 +177,7 @@
   "explanations": [
     {
       "choice_label": "a",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "国内において発行された旅券については、旅券の発給を申請した者が、当該旅券の発行の日から 3 か月以内に当該旅券を受領せず、その 3 か月を経過したとき、当該旅券は失効する。",
       "error_span": "国内において発行された旅券については、旅券の発給を申請した者が、当該旅券の発行の日から 3 か月以内に当該旅券を受領せず、その 3 か月を経過したとき、当該旅券は失効する。",
       "reason_mode": "detailed",
@@ -185,7 +187,7 @@
     },
     {
       "choice_label": "b",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "旅券の名義人が有効な旅券を返納して、新たに旅券の発給を申請した場合、当該返納された旅券に代わる旅券の交付があったとき、当該返納された旅券は失効する。",
       "error_span": null,
       "reason_mode": "brief",
@@ -195,7 +197,7 @@
     },
     {
       "choice_label": "c",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "旅券を焼失した場合、当該旅券の名義人が病気のため自ら届け出ることが困難であると認められるときには、当該名義人の 2 親等以内の親族は、その旨の届出を行うことができる。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -205,7 +207,7 @@
     },
     {
       "choice_label": "d",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "旅券の名義人が外国に住所又は居所を定めて 3 か月以上滞在しようとするときは、遅滞なく、当該住所又は居所を管轄する領事官（当該住所又は居所を管轄する領事官がない場合には、最寄りの領事官）に対し、書面手続又は電子手続により届け出なければならない。",
       "error_span": null,
       "reason_mode": "detailed",
