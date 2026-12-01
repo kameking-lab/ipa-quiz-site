@@ -1,0 +1,176 @@
+{
+  "question_id": "kikai-hozen3-2025-round1-gakka-024",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kikaihozenshi.jp/pdf/2025/2025_3kyu_kikai_mondai_1.pdf#page=4",
+    "answer_url": "https://www.kikaihozenshi.jp/pdf/2025/2025_3kyu_kikai_kaitou_1.pdf"
+  },
+  "original": {
+    "prompt": "一般的に、空気圧は油圧と比べ、小型で大きな出力を得ることができる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "記述の内容は正しいですか、誤っていますか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q24.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。機械系保全法。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "一般的に、空気圧は油圧と比べ、小型で大きな出力を得ることができる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q24.04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q24.05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "記述の内容は正しいですか、誤っていますか。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.06",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。記述は誤りです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q24.07",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "記述は、一般的に、空気圧は油圧と比べ、小型で大きな出力を得ることができる、という内容でした。一般に、大きな力を小型の機器で得る用途には油圧が適します。空気圧は油圧に比べて通常の使用圧力が低く、同じ力を得るには受圧面積を大きくする必要があります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q24.08",
+      "role": "summary",
+      "source_ref": "choices[×]",
+      "say": "空気圧は油圧に比べて通常の使用圧力が低く、同じ力を得るには受圧面積を大きくする必要があります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "×"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "正しい（○）",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q24.07"
+      ]
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "誤り（×）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q24.07"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "「",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "書式",
+      "reading": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q24.07",
+      "kind": "compare",
+      "title": "機械系保全法",
+      "rows": [
+        [
+          "記述のポイント",
+          "一般的に、空気圧は油圧と比べ、小型で大きな出力を得ることができる"
+        ],
+        [
+          "判断の根拠",
+          "一般に、大きな力を小型の機器で得る用途には油圧が適します"
+        ]
+      ]
+    }
+  ]
+}
