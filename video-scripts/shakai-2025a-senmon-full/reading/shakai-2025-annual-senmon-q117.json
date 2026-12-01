@@ -205,7 +205,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は3番。怒鳴った回数をグラフで可視化することです。もう一つは4番。セルフアンカード・レイティング・スケールで気分の落ち込みを把握することです。",
+      "say": "正解は3番と4番。本人の行動と気持ちを、同じ基準で繰り返し測ります。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -216,7 +216,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": null,
-      "say": "3番。標的行動である怒鳴った回数を継続的に数えてグラフ化すれば、ベースライン期と介入期を視覚的に比べられる。単一事例実験計画法の典型的な測定・分析方法です。",
+      "say": "3番はシーさんが怒鳴った回数をグラフにする案です。同じ間隔で数えると、取り組む前と後を比べられます。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -227,7 +227,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": null,
-      "say": "4番。セルフアンカード・レイティング・スケールは、本人が自分で基準を定めて主観的な状態を点数化する尺度です。落ち込みの程度を繰り返し測定でき、単一事例実験計画法に適する。",
+      "say": "4番のセルフアンカード・レイティング・スケールでは、本人が決めた基準で落ち込みを点数にします。繰り返し測れる方法です。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -238,7 +238,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": null,
-      "say": "1番。観察しているのはディーさんの表情で、介入の標的であるシーさん自身の行動や状態ではありません。怒鳴られた場面を一度記録するだけでは、繰り返し測定して変化を比べるという設計にも当たらない。",
+      "say": "1番のディーさんの表情は、今回の対象であるシーさんの行動や気持ちそのものではありません。",
       "transform_codes": [
         "number_unit",
         "label",
@@ -250,7 +250,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": null,
-      "say": "2番。他の入所者へのインタビューは、第三者からの情報収集によるアセスメントです。クライエント本人の標的行動を時系列で繰り返し測定する単一事例実験計画法とは異なる。",
+      "say": "2番の他の母親への聞き取りは情報収集で、本人の状態を繰り返し測る方法ではありません。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -261,7 +261,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": null,
-      "say": "5番。観察対象がディーさんで、取組後だけの記録なので、介入前、ベースラインとの比較ができません。シーさんの標的行動の変化を評価する設計になっていない。",
+      "say": "5番はディーさんの取組後だけを記録します。開始前と比較できません。",
       "transform_codes": [
         "number_unit",
         "label",
@@ -273,7 +273,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "介入の効果は、対象とする行動や気分を継続して測定して判断します。",
+      "say": "同じ人の同じ指標を、取組の前後で繰り返し記録します。",
       "transform_codes": [
         "format"
       ],
@@ -286,7 +286,7 @@
       "verdict": "incorrect",
       "judgement_span": "Ｃさんに怒鳴られたときのＤさんの表情を観察し，記録した。",
       "error_span": "Ｃさんに怒鳴られたときのＤさんの表情を観察し，記録した。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -294,7 +294,7 @@
       "verdict": "incorrect",
       "judgement_span": "入所している他の母親にインタビューを行い，Ｃさんの課題を把握した。",
       "error_span": "入所している他の母親にインタビューを行い，Ｃさんの課題を把握した。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -342,6 +342,35 @@
       "literal": "D",
       "meaning": "英字ラベル",
       "reading": "ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-3",
+        "reason-4",
+        "reason-1",
+        "reason-2",
+        "reason-5"
+      ],
+      "kind": "steps",
+      "title": "単一事例で変化を確かめる",
+      "rows": [
+        [
+          "対象",
+          "シーさんの行動・状態"
+        ],
+        [
+          "測るもの",
+          "怒鳴った回数、落ち込みの点数"
+        ],
+        [
+          "比較",
+          "取組前と取組後を繰り返し測る"
+        ]
+      ],
+      "caption": "同じ指標で時系列に比べる",
+      "progressive": true
     }
   ]
 }

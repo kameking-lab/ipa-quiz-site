@@ -137,7 +137,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は1番。特定非営利活動法人には理事が3名以上必要であることです。もう一つは4番。社会福祉連携推進法人の目的と一般社団法人という法人形態です。",
+      "say": "正解は1番と4番。特定非営利活動法人の理事数と、社会福祉連携推進法人の目的です。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -148,7 +148,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": null,
-      "say": "1番。特定非営利活動促進法では、役員として理事3人以上と監事1人以上を置くことが定められている。設立時に3名以上の理事が必要とする記述は適切。",
+      "say": "1番は特定非営利活動法人の理事が3人以上という文です。役員には監事も1人以上必要です。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -159,7 +159,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": null,
-      "say": "4番。社会福祉連携推進法人は、社会福祉法人などが参加する一般社団法人を所轄庁が認定する制度です。業務連携の推進や社会福祉法人の経営基盤強化を目的とするため適切。",
+      "say": "4番の社会福祉連携推進法人は、事業者間の協力を進める一般社団法人を認定する仕組みです。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -170,7 +170,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": null,
-      "say": "2番。一般社団法人は、法令に反しない限り事業内容に制限がなく、公益的活動の実施は要件ではありません。公益目的事業の実施が求められるのは公益認定を受けた公益社団法人です。",
+      "say": "2番の一般社団法人は、公益の活動を行うことを一律には求められません。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -181,7 +181,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": null,
-      "say": "3番。公益財団法人は、まず一般財団法人として設立し、その後に行政庁から公益認定を受けて公益財団法人となります。設立当初から公益財団法人として設立することはできません。",
+      "say": "3番の公益財団法人は、一般財団法人を設立し、その後に公益認定を受けます。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -192,7 +192,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": null,
-      "say": "5番。社会医療法人は、救急医療・災害医療・へき地医療・周産期医療・小児救急医療などの救急医療等確保事業を行う医療法人が認定されます。社会福祉事業の実施が認定要件ではありません。",
+      "say": "5番の社会医療法人では、救急医療などを確保する取組が認定に関わります。社会福祉事業をすれば認定されるわけではありません。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -203,7 +203,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "法人ごとに、設立要件と事業の目的を確認しましょう。",
+      "say": "法人の種類ごとに、設立時の要件と、後で受ける認定を分けて確認します。",
       "transform_codes": [
         "format"
       ],
@@ -224,7 +224,7 @@
       "verdict": "incorrect",
       "judgement_span": "一般社団法人は，法人の事業として公益的活動を実施する必要がある。",
       "error_span": "一般社団法人は，法人の事業として公益的活動を実施する必要がある。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -232,7 +232,7 @@
       "verdict": "incorrect",
       "judgement_span": "公益財団法人は，設立の当初から公益財団法人として設立することができる。",
       "error_span": "公益財団法人は，設立の当初から公益財団法人として設立することができる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -240,7 +240,7 @@
       "verdict": "correct",
       "judgement_span": "社会福祉連携推進法人は，社会福祉に係る業務の連携を推進し，社会福祉法人の経営基盤の強化に資すること等を目的に設立する一般社団法人である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -260,6 +260,38 @@
     {
       "claim": "社会福祉連携推進法人の制度。",
       "source": "https://laws.e-gov.go.jp/law/326AC0000000045"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-4",
+        "reason-2",
+        "reason-3",
+        "reason-5"
+      ],
+      "kind": "table",
+      "title": "法人の設立と認定",
+      "rows": [
+        [
+          "NPO法人",
+          "理事3人以上・監事1人以上"
+        ],
+        [
+          "社会福祉連携推進法人",
+          "業務の連携を進める一般社団法人を認定"
+        ],
+        [
+          "公益財団法人",
+          "一般財団法人として設立後に公益認定"
+        ],
+        [
+          "社会医療法人",
+          "救急医療などの確保に関わる要件"
+        ]
+      ],
+      "caption": "設立に必要な条件と認定を分ける"
     }
   ]
 }

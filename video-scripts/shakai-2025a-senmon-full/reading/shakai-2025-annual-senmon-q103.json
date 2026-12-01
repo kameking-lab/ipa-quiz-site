@@ -133,7 +133,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は1番。年齢調整死亡率は減少傾向にある、という記述です。",
+      "say": "正解は1番。悪性新生物の年齢調整死亡率は、長期的に下がっています。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -144,7 +144,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": null,
-      "say": "1番。高齢化の影響を補正した年齢調整死亡率は、医療の進歩や喫煙率の低下などにより、2000年以降長期的に低下傾向にある。",
+      "say": "1番は年齢構成の影響をそろえて比べた死亡率です。高齢の人の割合の違いを調整すると、2000年以降の長期傾向は低下です。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -155,7 +155,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": null,
-      "say": "2番。粗死亡率は人口の年齢構成の影響を直接受けます。高齢化に伴って悪性新生物による粗死亡率は上昇傾向にあり、減少していない。",
+      "say": "2番の粗死亡率は年齢構成を調整しません。高齢化の影響も含むため、同じ下がり方にはなりません。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -166,7 +166,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": null,
-      "say": "3番。年齢調整罹患率は、検診の普及による発見の増加などもあり、2000年以降は横ばいから増加の傾向で推移しており、減少傾向とはいえない。",
+      "say": "3番の年齢調整罹患率は、新たに病気になった人の割合です。設問の期間全体を減少とはいえません。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -177,7 +177,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": null,
-      "say": "4番。粗罹患率は高齢化の影響を大きく受けるため、罹患者数とともに増加傾向にある。",
+      "say": "4番の粗罹患率は年齢調整なしの罹患率で、高齢化の影響を受けて増加傾向です。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -188,7 +188,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": null,
-      "say": "5番。悪性新生物は1981年、昭和56年、以降、日本人の死因の第1位であり続けている。第2位ではありません。",
+      "say": "5番は死因別で第2位としました。この設問の悪性新生物は第1位です。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -199,7 +199,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "年齢調整した指標は、人口の年齢構成の影響をそろえて比較できます。",
+      "say": "死亡と発症、年齢調整ありとなしを、それぞれ区別します。",
       "transform_codes": [
         "format"
       ],
@@ -236,7 +236,7 @@
       "verdict": "incorrect",
       "judgement_span": "粗罹患率は減少傾向にある。",
       "error_span": "粗罹患率は減少傾向にある。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -246,6 +246,38 @@
       "error_span": "主な死因別にみた死亡率では第2位である。",
       "reason_mode": "detailed",
       "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4",
+        "reason-5"
+      ],
+      "kind": "compare",
+      "title": "がんの統計の読み方",
+      "rows": [
+        [
+          "死亡率",
+          "死亡した人を数える"
+        ],
+        [
+          "罹患率",
+          "新たに病気になった人を数える"
+        ],
+        [
+          "粗率",
+          "年齢構成の影響を受ける"
+        ],
+        [
+          "年齢調整死亡率",
+          "2000年以降は長期的に減少"
+        ]
+      ],
+      "caption": "何を数え、何を調整したか"
     }
   ]
 }

@@ -134,7 +134,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は4番。教育支援資金では世帯内で連帯借受人を立てた場合に連帯保証人が不要であることです。",
+      "say": "正解は4番。教育支援資金は世帯内で連帯借受人を立て、連帯保証人は不要です。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -145,7 +145,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": null,
-      "say": "4番。教育支援資金は連帯保証人を必要としない。その代わりに世帯内で連帯借受人を立てる仕組み、就学する本人が借受人となる場合は世帯主などが連帯借受人になっている。",
+      "say": "4番の連帯借受人は本人と一緒に返済の責任を負う人です。教育支援資金では世帯内にこの人を立てます。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -156,7 +156,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": null,
-      "say": "1番。申し込みは市町村社会福祉協議会を窓口として行う。民生委員は相談支援などで協力するが、民生委員を介すことは申し込みの要件ではありません。",
+      "say": "1番の民生委員を介した申込みは必須ではなく、市町村社会福祉協議会が窓口です。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -167,7 +167,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": null,
-      "say": "2番。総合支援資金は、原則として生活困窮者自立相談支援事業による支援を受けることが貸付の要件とされています。ハローワークでの求職活動が要件なのではありません。",
+      "say": "2番の総合支援資金は、自立相談支援を受けることが原則です。ハローワークでの求職を一律に要件としません。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -178,7 +178,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": null,
-      "say": "3番。緊急小口資金は、緊急かつ一時的に生計の維持が困難になった場合の少額貸付であり、貸付限度額は10万円です。50万円ではありません。",
+      "say": "3番の緊急小口資金は50万円という文です。通常の貸付限度額は10万円です。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -189,7 +189,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": null,
-      "say": "5番。不動産担保型生活資金は、居住用不動産を担保にして生活資金を貸し付けるもので、65歳以上の高齢者世帯を対象としています。若年のひとり親世帯は対象外です。",
+      "say": "5番の不動産担保型は高齢者世帯を対象とする制度です。40歳未満の親の世帯は、この条件に入りません。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -200,7 +200,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "教育支援資金では、連帯借受人と連帯保証人を区別して覚えましょう。",
+      "say": "貸付制度は、目的別に窓口、借受人、限度額を確認します。",
       "transform_codes": [
         "format"
       ],
@@ -213,7 +213,7 @@
       "verdict": "incorrect",
       "judgement_span": "借入れの申し込みは，民生委員を介して行うことが要件とされている。",
       "error_span": "借入れの申し込みは，民生委員を介して行うことが要件とされている。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -253,6 +253,38 @@
     {
       "claim": "教育支援資金や緊急小口資金など、資金の種類別の貸付要件。",
       "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/seikatsuhogo/seikatsu-fukushi-shikin1/index.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-4",
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-5"
+      ],
+      "kind": "compare",
+      "title": "生活福祉資金の区分",
+      "rows": [
+        [
+          "教育支援資金",
+          "世帯内に連帯借受人を立てる"
+        ],
+        [
+          "総合支援資金",
+          "自立相談支援を受けるのが原則"
+        ],
+        [
+          "緊急小口資金",
+          "通常の限度額は10万円"
+        ],
+        [
+          "不動産担保型生活資金",
+          "高齢者世帯向け"
+        ]
+      ],
+      "caption": "申込窓口は市町村社会福祉協議会"
     }
   ]
 }

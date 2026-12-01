@@ -163,7 +163,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は3番。避難所などで生活課題をスクリーニングすることです。もう一つは5番。情報や在宅等の巡回から要配慮者を把握することです。",
+      "say": "正解は3番と5番。避難所と在宅の両方で、福祉の支援が必要な人を見つけます。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -174,7 +174,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": null,
-      "say": "3番。避難所で被災者の生活課題をスクリーニングし、福祉的支援が必要な人を見極めることは、ディーワットの中核的な活動です。派遣直後に社会福祉士が主となって行う活動として適切。",
+      "say": "3番のスクリーニングは、生活の困り事を短く確認して、支援を急ぐ人を見分けることです。",
       "transform_codes": [
         "number_unit",
         "label",
@@ -186,7 +186,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": null,
-      "say": "5番。避難所に来ていない在宅避難者も含め、情報収集や巡回で要配慮者を把握することは、支援の漏れを防ぐディーワットの重要な役割であり適切。",
+      "say": "5番の在宅などの巡回は、避難所に来ない要配慮者にも支援を届けるために行います。",
       "transform_codes": [
         "number_unit",
         "label",
@@ -198,7 +198,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": null,
-      "say": "1番。避難所の衛生管理、感染症対策などは、保健師などの保健医療分野のチームが中心に担う。福祉専門職チームであるディーワットの社会福祉士が主となる活動ではありません。",
+      "say": "1番の衛生管理は、主に保健医療のチームが担当します。",
       "transform_codes": [
         "number_unit",
         "label",
@@ -210,7 +210,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": null,
-      "say": "2番。生活不活発病対策のプログラムの実施は、リハビリテーション専門職などの保健医療チームが中心となります。派遣直後のディーワットは、まずニーズの把握とつなぎを優先する段階です。",
+      "say": "2番の生活不活発病対策は、動かない生活で体の機能が落ちることを防ぐ活動で、主にリハビリなどの専門職が担います。",
       "transform_codes": [
         "number_unit",
         "label",
@@ -222,7 +222,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": null,
-      "say": "4番。ビーシーピー、事業継続計画の再検討は、各事業者や社会福祉協議会が自組織の運営として平時・復旧期に行うものです。避難所に入った直後のディーワットが主となる活動ではありません。",
+      "say": "4番のビーシーピーの見直しは、組織が災害時も事業を続ける計画の確認です。派遣直後の主な活動ではありません。",
       "transform_codes": [
         "number_unit",
         "label",
@@ -234,7 +234,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "派遣直後は、避難所の外も含めて、福祉的な支援が必要な人を見つけます。",
+      "say": "派遣直後の社会福祉士は、生活上の必要を見つけて支援につなぎます。",
       "transform_codes": [
         "format"
       ],
@@ -247,7 +247,7 @@
       "verdict": "incorrect",
       "judgement_span": "避難所等を巡回し衛生管理を行う。",
       "error_span": "避難所等を巡回し衛生管理を行う。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -255,7 +255,7 @@
       "verdict": "incorrect",
       "judgement_span": "生活不活病対策のためのプログラムを実施する。",
       "error_span": "生活不活病対策のためのプログラムを実施する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -263,7 +263,7 @@
       "verdict": "correct",
       "judgement_span": "避難所等において，被災した住民の生活課題のスクリーニングを行う。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -279,7 +279,7 @@
       "verdict": "correct",
       "judgement_span": "被災地において報告される情報や在宅等の巡回を通じて要配慮者の把握を行う。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -303,6 +303,35 @@
       "literal": "BCP",
       "meaning": "略語",
       "reading": "ビーシーピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-3",
+        "reason-5",
+        "reason-1",
+        "reason-2",
+        "reason-4"
+      ],
+      "kind": "steps",
+      "title": "派遣直後の福祉チーム",
+      "rows": [
+        [
+          "避難所",
+          "困り事を短く確認する"
+        ],
+        [
+          "在宅など",
+          "情報収集や巡回で把握する"
+        ],
+        [
+          "連携",
+          "必要な支援につなぐ"
+        ]
+      ],
+      "caption": "避難所に来ない人も含める",
+      "progressive": true
     }
   ]
 }

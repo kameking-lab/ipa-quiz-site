@@ -134,7 +134,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は4番。包括払いでは診療内容の透明性が失われやすいという記述です。",
+      "say": "正解は4番。包括払いでは、どの診療を行ったかが請求から見えにくくなります。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -145,7 +145,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": null,
-      "say": "4番。包括払いでは、個々の検査や投薬などが請求内容に表れにくいため、どのような診療が行われたのかが外部から見えにくく、透明性が失われやすい。",
+      "say": "4番の包括払いは、一定の範囲の診療にまとめて額を付ける方式です。請求額だけから個別の検査や薬を追いにくくなります。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -156,7 +156,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": null,
-      "say": "1番。出来高払いは、診療行為ごとに報酬が増えるため、過剰な診療を招きやすい。必要な診療を手控えさせやすいのは包括払いです。",
+      "say": "1番の出来高払いでは、行った診療ごとに報酬が付きます。手控えより、診療が増えすぎる懸念があります。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -167,7 +167,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": null,
-      "say": "2番。出来高払いは、個々の診療行為を積み上げて評価するため、医師の裁量が比較的尊重されやすい。裁量が制約されやすいのは包括払いの特徴です。",
+      "say": "2番の出来高払いは、医師の裁量を狭めるという説明が合いません。診療内容を積み上げて評価します。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -178,7 +178,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": null,
-      "say": "3番。包括払いは、一定額の報酬の中で診療を行うため、過少な診療を招きやすい。過剰な診療を招きやすいのは出来高払いです。",
+      "say": "3番の包括払いには過剰診療が起こりやすいという文は、むしろ一定額で診療を抑える懸念があります。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -189,7 +189,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": null,
-      "say": "5番。ディーピーシー、診断群分類による包括評価は、2003年に特定機能病院から導入され、その後対象病院は拡大し、増加傾向で推移してきた。減少傾向ではありません。",
+      "say": "5番のディーピーシー対象病院は、導入以来、全体として対象が広がってきました。",
       "transform_codes": [
         "number_unit",
         "label",
@@ -201,7 +201,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "支払いをまとめると、請求から個々の診療内容を把握しにくくなります。",
+      "say": "診療の1つずつに報酬を払うか、まとめて払うかを起点に考えます。",
       "transform_codes": [
         "format"
       ],
@@ -230,7 +230,7 @@
       "verdict": "incorrect",
       "judgement_span": "包括払い方式では，過剰な診療を誘発させる可能性がある。",
       "error_span": "包括払い方式では，過剰な診療を誘発させる可能性がある。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -246,7 +246,7 @@
       "verdict": "incorrect",
       "judgement_span": "医療費適正化対策に伴い，ＤＰＣ対象病院数は減少傾向にある。",
       "error_span": "医療費適正化対策に伴い，ＤＰＣ対象病院数は減少傾向にある。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -255,6 +255,34 @@
       "literal": "DPC",
       "meaning": "略語",
       "reading": "ディーピーシー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-4",
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-5"
+      ],
+      "kind": "compare",
+      "title": "診療報酬の払い方",
+      "rows": [
+        [
+          "出来高払い",
+          "診療行為ごとに積み上げる"
+        ],
+        [
+          "包括払い",
+          "決まった範囲をまとめて支払う"
+        ],
+        [
+          "包括払いの課題",
+          "個々の診療が請求から見えにくい"
+        ]
+      ],
+      "caption": "報酬を計算する単位の違い"
     }
   ]
 }
