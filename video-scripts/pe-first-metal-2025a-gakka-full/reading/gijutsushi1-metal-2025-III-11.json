@@ -1,0 +1,272 @@
+{
+  "question_id": "gijutsushi1-metal-2025-III-11",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.engineer.or.jp/c_topics/011/attached/attach_11457_9.pdf",
+    "answer_url": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf#page=9"
+  },
+  "original": {
+    "prompt": "降伏応力と結晶粒径がホール・ペッチの関係にあり、摩擦応力が50 MPa、ホール・ペッチ係数が60×10⁴ Pa√mである金属材料の降伏応力を、結晶粒の微細化だけで300 MPaにする場合の、最も近い結晶粒径の値はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "①",
+        "text": "0.174 μm"
+      },
+      {
+        "label_official": "②",
+        "text": "2.94 μm"
+      },
+      {
+        "label_official": "③",
+        "text": "5.76 μm"
+      },
+      {
+        "label_official": "④",
+        "text": "417 μm"
+      },
+      {
+        "label_official": "⑤",
+        "text": "2.40 mm"
+      }
+    ],
+    "answer_official_label": "③"
+  },
+  "ask": {
+    "text": "降伏応力と結晶粒径。最も近い結晶粒径の値はどれか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。降伏応力と結晶粒径。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "降伏応力と結晶粒径がホール、ペッチの関係にあり、摩擦応力が50メガパスカル、ホール、ペッチ係数が60かける10の4乗 パスカルかけるメートルの平方根である金属材料の降伏応力を、結晶粒の微細化だけで300メガパスカルにする場合の、最も近い結晶粒径の値はどれか。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[①]",
+      "say": "1番。0.174マイクロメートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "①"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[②]",
+      "say": "2番。2.94マイクロメートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[③]",
+      "say": "3番。5.76マイクロメートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[④]",
+      "say": "4番。417マイクロメートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "④"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[⑤]",
+      "say": "5番。2.40ミリメートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "⑤"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "降伏応力と結晶粒径。最も近い結晶粒径の値はどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[③]",
+      "say": "正解は3番。5.76マイクロメートルの肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "reason-correct",
+      "role": "reason",
+      "source_ref": "choices[③]",
+      "say": "まず目標の降伏応力300メガパスカルから、摩擦応力50メガパスカルを引くと、250メガパスカルです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "reason-correct-2",
+      "role": "reason",
+      "source_ref": "choices[③]",
+      "say": "ホール、ペッチ係数の60万を、その250メガパスカルをパスカルに換算した2億5000万で割り、2乗します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "reason-correct-3",
+      "role": "reason",
+      "source_ref": "choices[③]",
+      "say": "結果は5.76かける10のマイナス6乗メートル、つまり5.76マイクロメートルです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[③]",
+      "say": "ホール、ペッチの関係では、粒径の平方根の逆数に応じて降伏応力が増加します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "③"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "①",
+      "verdict": "incorrect",
+      "judgement_span": "0.174 μm",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-correct"
+    },
+    {
+      "choice_label": "②",
+      "verdict": "incorrect",
+      "judgement_span": "2.94 μm",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-correct"
+    },
+    {
+      "choice_label": "③",
+      "verdict": "correct",
+      "judgement_span": "5.76 μm",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-correct"
+    },
+    {
+      "choice_label": "④",
+      "verdict": "incorrect",
+      "judgement_span": "417 μm",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-correct"
+    },
+    {
+      "choice_label": "⑤",
+      "verdict": "incorrect",
+      "judgement_span": "2.40 mm",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-correct"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Pa√m",
+      "meaning": "原文の式・単位・略語の読み",
+      "reading": "パスカルかけるメートルの平方根"
+    },
+    {
+      "literal": "MPa",
+      "meaning": "単位",
+      "reading": "メガパスカル"
+    },
+    {
+      "literal": "⁴",
+      "meaning": "指数",
+      "reading": "の4乗"
+    },
+    {
+      "literal": "×",
+      "meaning": "演算・関係・単位の記号",
+      "reading": "かける"
+    },
+    {
+      "literal": "μm",
+      "meaning": "単位",
+      "reading": "マイクロメートル"
+    },
+    {
+      "literal": "mm",
+      "meaning": "単位",
+      "reading": "ミリメートル"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "formula",
+      "audio_mode": "full"
+    }
+  ]
+}
