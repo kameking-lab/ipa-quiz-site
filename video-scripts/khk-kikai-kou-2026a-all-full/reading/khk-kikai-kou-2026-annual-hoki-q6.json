@@ -156,7 +156,7 @@
       "id": "10",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。ロです。",
+      "say": "正解は2番。一般継目なし容器の再検査期間を述べるロです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -167,7 +167,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "記述ロ。一般継目なし容器の再検査期間は容器の区分に応じて定まり、設問の容器では製造後の経過年数で変わりません。",
+      "say": "2番のロは、一般継目なし容器の再検査期間が製造後の年数とは関係なく定まる、でした。継目なし容器は、溶接でつないだ継ぎ目がない容器です。再検査の期間は、該当する容器の区分で調べます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -178,7 +178,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "記述イ。液化塩素の充塡質量は、容器内容積ブイと定数シーからジーはブイをシーで割った値で求める。設問のジーはピーに、ブイをシーで割った値を掛けたものは最高充塡圧力ピーを余分に乗じている。",
+      "say": "1番のイは、液化塩素の質量の式に最高充塡圧力を掛ける、でした。容器保安規則では、内容積を定数で割るのがこの計算です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -189,7 +189,7 @@
       "id": "13",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "記述ハ。アセチレン容器の赤色塗装は必要だが、爆の文字表示はアセチレンに求める表示ではありません。ガスの性質ごとの文字表示と容器の塗色を区別する。",
+      "say": "5番に含まれるハは、アセチレン容器を赤く塗り、「爆」の文字も出す記述でした。赤色と、性質を表す文字は別の定めです。このガスに「爆」を表示するという部分が誤りです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -200,7 +200,7 @@
       "id": "14",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "容器の種類ごとに、再検査の期間と表示の規定を確認します。",
+      "say": "再検査の間隔、充塡の量、容器の表示は、それぞれ該当する容器とガスの区分で調べます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -212,7 +212,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "イ",
-      "error_span": "イ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "12"
     },
@@ -228,23 +228,23 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ",
-      "error_span": "イ、ロ",
-      "reason_mode": "detailed",
-      "covered_by": "12"
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "イ、ハ",
-      "error_span": "イ、ハ",
-      "reason_mode": "detailed",
-      "covered_by": "12"
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "11"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ロ、ハ",
-      "error_span": "ロ、ハ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "13"
     }
@@ -312,5 +312,30 @@
       "claim": "施設、設備、容器又は事業に関する保安規則の細目。",
       "source": "https://laws.e-gov.go.jp/law/341M50000400050"
     }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "容器保安規則で見る項目",
+      "rows": [
+        [
+          "再検査",
+          "一般継目なし容器は区分で確認"
+        ],
+        [
+          "液化塩素の充塡質量",
+          "内容積 ÷ 定数"
+        ],
+        [
+          "アセチレンの表示",
+          "赤色塗装と性質の文字は別の定め"
+        ]
+      ],
+      "caption": "検査、充塡、表示を分けて確認",
+      "after_segment": "11"
+    }
+  ],
+  "imageUrls": [
+    "/questions/khk-kikai-kou/2026-EX-q6-formula.png"
   ]
 }

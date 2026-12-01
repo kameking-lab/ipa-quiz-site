@@ -164,7 +164,7 @@
       "id": "11",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は五番。記述ロ。ハです。",
+      "say": "正解は5番。保安検査の届出と、代理者の扱いを述べるロとハです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "記述ロ。指定保安検査機関の保安検査を受け、その旨を届け出た場合は、知事等の保安検査を重ねて受ける必要がありません。記述ハ。保安技術管理者本人の選任は届出の対象だが、その代理者の選任には同じ届出の定めはありません。代理者について届出を準用する役職の範囲に注意する。",
+      "say": "5番はロとハでした。ロでは、指定保安検査機関で保安検査を受け、その旨を届け出れば、知事などによる保安検査を重ねる必要はありません。ハの保安技術管理者を選んだときは届出の対象です。その人の代理者の選任には、同じ届出は求められていません。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -186,7 +186,7 @@
       "id": "13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "記述イ。定期自主検査では検査を実施し記録を保存するが、その都度検査結果を知事等へ届け出る制度ではありません。保安検査の届出と混同しない。",
+      "say": "3番が含むイは、定期自主検査の結果を毎回届ける、でした。定期自主検査は事業者が実施し、その結果を記録して保存します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -197,7 +197,7 @@
       "id": "14",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "検査を行う機関と、選任の届出が必要な役職を確認します。",
+      "say": "指定機関で受ける保安検査と、事業者自身の定期自主検査は、届出と記録の扱いを分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -209,7 +209,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ロ",
-      "error_span": "ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "12"
     },
@@ -217,7 +217,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ハ",
-      "error_span": "ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "12"
     },
@@ -225,7 +225,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ",
-      "error_span": "イ、ロ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "13"
     },
@@ -233,9 +233,9 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "イ、ハ",
-      "error_span": "イ、ハ",
-      "reason_mode": "detailed",
-      "covered_by": "13"
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "12"
     },
     {
       "choice_label": "5",
@@ -289,5 +289,26 @@
       "claim": "施設、設備、容器又は事業に関する保安規則の細目。",
       "source": "https://laws.e-gov.go.jp/law/361M50000400088"
     }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "保安検査と定期自主検査",
+      "rows": [
+        [
+          "指定機関による保安検査",
+          "受検した旨を届け出る"
+        ],
+        [
+          "定期自主検査",
+          "事業者が結果を記録して保存"
+        ]
+      ],
+      "caption": "誰が検査し何をするかを確認",
+      "after_segment": "12"
+    }
+  ],
+  "imageUrls": [
+    "/questions/khk-kikai-kou/2026-EX-shared-1.png"
   ]
 }

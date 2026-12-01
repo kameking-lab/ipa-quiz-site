@@ -135,7 +135,7 @@
       "id": "9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。記述ロ。ハです。",
+      "say": "正解は2番。締切り時の始動と、往復ポンプの脈動を述べるロとハです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "記述ロ。軸流ポンプは締切り時の軸動力が大きくなるため、対策なしに締切り起動、停止を行わない。遠心ポンプとの動力特性の違いに注意する。記述ハ。往復動により周期的に吐出し量が変化する。シリンダ数の増加は脈動を低減し、アキュムレータも圧力変動を緩和するために用いられる。",
+      "say": "2番はロとハでした。ロの締切りは、吐出し側を閉じた状態です。低い揚程の遠心ポンプでは始動や停止が可能ですが、軸流ポンプはこのときに大きな動力が必要です。対策がなければ締切りで始動や停止を行いません。ハの往復ポンプは、ピストンの動きで流れる量が周期的に変わります。これが脈動です。シリンダを増やしたり、圧力変動を吸収する装置を付けたりして抑えます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -157,7 +157,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "記述イ。回転数を下げることや吸込み管径を大きくすることは吸込み側の余裕を改善するが、吸込み液面を下げると吸込揚程が増え、キャビテーション防止には逆効果となります。",
+      "say": "1番に含まれるイは、吸い込む液面を下げても泡の発生を防げる、でした。液面が下がれば吸込み口の圧力が低くなりやすく、泡を生じるキャビテーションの防止には逆効果です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -168,7 +168,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "記述ニ。一般に粘度上昇による効率低下の影響は遠心ポンプで大きい。往復ポンプより遠心ポンプの低下が小さいとする記述は逆です。",
+      "say": "3番に含まれるニは、液が粘るときの効率低下が遠心ポンプのほうが小さい、という説明でした。一般には遠心ポンプのほうがその影響を強く受けます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -179,7 +179,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "軸流ポンプと遠心ポンプでは、締切り時の軸動力の特性が異なります。",
+      "say": "ポンプの種類によって、弁を閉じたときの動力や、流れの揺れ方が違います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -191,7 +191,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ",
-      "error_span": "イ、ロ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "11"
     },
@@ -207,7 +207,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ハ、ニ",
-      "error_span": "ハ、ニ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "12"
     },
@@ -215,17 +215,17 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ、ニ",
-      "error_span": "イ、ロ、ニ",
-      "reason_mode": "detailed",
-      "covered_by": "11"
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "イ、ハ、ニ",
-      "error_span": "イ、ハ、ニ",
-      "reason_mode": "detailed",
-      "covered_by": "11"
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10"
     }
   ],
   "symbols": [
@@ -253,6 +253,24 @@
       "literal": "5",
       "meaning": "公式選択肢のラベル",
       "reading": "五番"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "ポンプの種類ごとの注意点",
+      "rows": [
+        [
+          "軸流ポンプ",
+          "締切りでは動力が大きくなる"
+        ],
+        [
+          "往復ポンプ",
+          "吐出し量の脈動を抑える"
+        ]
+      ],
+      "caption": "締切り時の動力と流量の変化を比べる",
+      "after_segment": "10"
     }
   ]
 }

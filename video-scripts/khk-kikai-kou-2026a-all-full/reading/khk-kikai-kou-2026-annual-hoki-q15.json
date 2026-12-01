@@ -164,7 +164,7 @@
       "id": "11",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。記述イ。ハです。",
+      "say": "正解は3番。酸素貯槽との距離と、停電時の備えを述べるイとハです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "記述イ。可燃性ガスであるアセチレンの高圧ガス設備は、液化酸素貯槽に対して所定の距離を要するが、液化窒素貯槽に同じ離隔を要求する規定ではありません。記述ハ。夜間に製造をしない事業所でも、必要な保安装置の機能を停電等で失わないための措置は必要です。操業時間だけで不要にはならない。",
+      "say": "3番はイとハでした。イのアセチレンは燃えるガスです。液化酸素の貯槽との間には、法令で定める距離を取ります。窒素は酸素と性質が違うので、この基準で同じ距離を要求されるわけではありません。ハは、夜に製造しなくても停電時の安全を保つという話です。製造を止めても設備にガスが残るので、必要な保安装置を維持します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -186,7 +186,7 @@
       "id": "13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "記述ロ。水等の安全な液体を用いる耐圧試験は、設問の配管では常用圧力の一点五倍以上が基準です。一点二五倍は気体を用いる場合の基準と混同しています。",
+      "say": "4番に含まれるロは、水で耐圧試験をするとき、常用圧力の一点二五倍を使う、でした。設問の液体を使う試験は一点五倍以上です。一点二五倍は気体を用いる場合の条件です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -197,7 +197,7 @@
       "id": "14",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "離隔距離の定めと、停電のときに保安装置の機能を守る措置を確認します。",
+      "say": "離隔距離はガスの種類で、耐圧試験の倍率は試験に使う液体か気体かで決まります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -209,7 +209,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "イ",
-      "error_span": "イ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "12"
     },
@@ -217,7 +217,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ハ",
-      "error_span": "ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "12"
     },
@@ -233,7 +233,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ロ、ハ",
-      "error_span": "ロ、ハ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "13"
     },
@@ -241,9 +241,9 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ、ハ",
-      "error_span": "イ、ロ、ハ",
-      "reason_mode": "detailed",
-      "covered_by": "13"
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "12"
     }
   ],
   "figures": [
@@ -289,5 +289,26 @@
       "claim": "施設、設備、容器又は事業に関する保安規則の細目。",
       "source": "https://laws.e-gov.go.jp/law/341M50000400053"
     }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "耐圧試験に使う媒体と倍率",
+      "rows": [
+        [
+          "水などの安全な液体",
+          "1.5倍以上"
+        ],
+        [
+          "気体",
+          "1.25倍以上"
+        ]
+      ],
+      "caption": "倍率は常用圧力を基準にする",
+      "after_segment": "12"
+    }
+  ],
+  "imageUrls": [
+    "/questions/khk-kikai-kou/2026-EX-shared-2.png"
   ]
 }

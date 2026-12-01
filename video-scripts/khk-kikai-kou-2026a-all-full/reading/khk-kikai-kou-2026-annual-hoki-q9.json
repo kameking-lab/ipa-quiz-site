@@ -164,7 +164,7 @@
       "id": "11",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。記述イ。ロです。",
+      "say": "正解は3番。緊急遮断と、送り出しを止める際の連絡を述べるイとロです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "記述イ。特殊反応設備では、内部反応監視装置の設置と緊急時の遮断措置を別々に確保する。監視装置があっても遮断措置は省略できません。記述ロ。異常を警報する装置を設けていても、導管による送出しを停止する際の関連事業所への連絡は必要です。",
+      "say": "3番はイとロでした。イの内部反応監視装置は、反応の異常を見つける装置です。見つけた後、設備を安全かつ速やかに切り離す遮断も用意します。ロの警報は異常を知らせます。ガスの送り出しを止める場合は、受け取る事業所などにも別に連絡します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -186,7 +186,7 @@
       "id": "13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "記述ハ。隣接貯槽との距離は、貯槽の直径等による基準及び防火、消火上の措置の条件で決まる。一律一メートルとして扱うことはできません。",
+      "say": "4番に含まれるハは、防火や消火の措置をすれば貯槽間の距離は一律一メートル以上、でした。必要な距離は、貯槽の大きさなどの条件も使って決めます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -197,7 +197,7 @@
       "id": "14",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "監視、遮断、関係事業所への連絡にはそれぞれ役割があります。",
+      "say": "異常を見つける装置、設備を止める手段、関係者に伝える手続きには、それぞれ役割があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -209,7 +209,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "イ",
-      "error_span": "イ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "12"
     },
@@ -217,7 +217,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ロ",
-      "error_span": "ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "12"
     },
@@ -233,7 +233,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "イ、ハ",
-      "error_span": "イ、ハ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "13"
     },
@@ -241,9 +241,9 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ、ハ",
-      "error_span": "イ、ロ、ハ",
-      "reason_mode": "detailed",
-      "covered_by": "13"
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "12"
     }
   ],
   "figures": [
@@ -289,5 +289,31 @@
       "claim": "施設、設備、容器又は事業に関する保安規則の細目。",
       "source": "https://laws.e-gov.go.jp/law/361M50000400088"
     }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "異常時に必要な3つの機能",
+      "rows": [
+        [
+          "監視・警報",
+          "異常に気づく"
+        ],
+        [
+          "遮断",
+          "危険な設備を速やかに切り離す"
+        ],
+        [
+          "連絡",
+          "送出しを止める前に関係先へ知らせる"
+        ]
+      ],
+      "caption": "監視や警報があっても遮断や連絡は必要",
+      "progressive": true,
+      "after_segment": "12"
+    }
+  ],
+  "imageUrls": [
+    "/questions/khk-kikai-kou/2026-EX-shared-1.png"
   ]
 }

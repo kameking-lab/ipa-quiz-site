@@ -135,7 +135,7 @@
       "id": "9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は五番。記述イ。ハ、ニです。",
+      "say": "正解は5番。鋼の腐食、クロムの効果、電気防食を述べるイ、ハ、ニです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "記述イ。設問の常温の酸性水溶液では、炭素鋼とオーステナイト系ステンレス鋼で耐食性が異なります。ステンレス鋼は不動態皮膜により腐食が抑えられる。記述ハ。クロム等の添加は保護性の酸化皮膜形成に寄与し、クロムモリブデン鋼の耐酸化性を高めます。設問はクロム増加に伴う効果を述べている。記述ニ。電気防食は炭素鋼をカソード側にして腐食を抑える方法で、流電陽極法と外部電源法があります。土中、水中で電流が流れる条件が利用されます。",
+      "say": "5番はイ、ハ、ニでした。イは、酸性の水溶液で炭素鋼とステンレス鋼の腐食しやすさが違う話です。ステンレス鋼には、表面を守る薄い膜ができます。ハは、クロムを増やすと高温で酸化しにくくなる、でした。クロムが保護する膜を作るためです。ニの電気防食は、鋼を電気的にカソード側にして、鋼が溶け出す反応を抑える方法です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -157,7 +157,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "記述ロ。異種金属接触腐食では、腐食電位の低い側がアノードとなって優先的に腐食する。設問は腐食が促進される極を逆にしています。",
+      "say": "1番に含まれるロは、異なる金属を接触させたときに腐食する側を述べています。腐食電位が低い側がアノードとなり、先に金属が溶け出します。設問はその側を逆にしています。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -168,7 +168,7 @@
       "id": "12",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "表面の保護皮膜や、金属の電気化学的な状態が腐食に関わります。",
+      "say": "腐食を抑えるには、表面にできる膜と、どちらの金属が溶けやすいかが手がかりになります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,7 +180,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ",
-      "error_span": "イ、ロ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "11"
     },
@@ -188,15 +188,15 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ロ、ニ",
-      "error_span": "ロ、ニ",
-      "reason_mode": "detailed",
-      "covered_by": "11"
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ハ、ニ",
-      "error_span": "ハ、ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "10"
     },
@@ -204,9 +204,9 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ、ハ",
-      "error_span": "イ、ロ、ハ",
-      "reason_mode": "detailed",
-      "covered_by": "11"
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10"
     },
     {
       "choice_label": "5",
@@ -247,6 +247,24 @@
       "literal": "5",
       "meaning": "公式選択肢のラベル",
       "reading": "五番"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "鋼の腐食を抑える仕組み",
+      "rows": [
+        [
+          "保護皮膜",
+          "表面を薄い膜が守る"
+        ],
+        [
+          "電気防食",
+          "守る鋼をカソード側にする"
+        ]
+      ],
+      "caption": "金属が溶け出す反応を抑える",
+      "after_segment": "10"
     }
   ]
 }

@@ -135,7 +135,7 @@
       "id": "9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。記述イ。ロ、ハです。",
+      "say": "正解は4番。ロールオーバ、温度検出、局部過熱を述べるイ、ロ、ハです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "記述イ。エルエヌジーが上下に成層すると、熱の侵入等による密度の変化で急激な混合が起こり、多量の蒸発ガスを発生させるロールオーバにつながることがあります。記述ロ。三個の検出端のうち二個が異常を示したときに作動させるツーアウトオブスリー方式は、検出系を冗長化する方法です。記述ハ。反応器の不均一な反応や加熱管の局部的な伝熱不良はホットスポットを生じさせ、局所過熱と強度低下による損傷につながる。",
+      "say": "4番はイ、ロ、ハでした。イは、液化天然ガスが二層になった貯槽の話です。温度で層の密度が変わると、急に混ざって大量のガスが出ることがあります。これがロールオーバです。ロは、三つのセンサーのうち二つで異常を捉える仕組みです。一つの誤った値だけで判断しないようにします。ハは、加熱や反応が一か所に偏り、局部的に高温になる話です。ここをホットスポットといい、材料が弱くなることがあります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -157,7 +157,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "記述ニ。軽度の液漏れがウィーピング、激しい液降下がダンピングであり、設問は名称を逆にしています。蒸気量不足で液を支えきれない現象です。",
+      "say": "1番に含まれるニは、段にたまる液が下に落ちるときの呼び名を逆にしました。軽い液漏れをウィーピング、激しい液の落下をダンピングと呼びます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -168,7 +168,7 @@
       "id": "12",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "局所的な温度上昇や液体の成層など、異常のきっかけを監視します。",
+      "say": "運転中の異常では、層の混合、温度の判定、温度が高い場所、液が落ちる程度をそれぞれ観察します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,7 +180,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "イ、ニ",
-      "error_span": "イ、ニ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "11"
     },
@@ -188,7 +188,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ロ、ハ",
-      "error_span": "ロ、ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "10"
     },
@@ -196,9 +196,9 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ハ、ニ",
-      "error_span": "ハ、ニ",
-      "reason_mode": "detailed",
-      "covered_by": "11"
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10"
     },
     {
       "choice_label": "4",
@@ -212,9 +212,9 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ、ニ",
-      "error_span": "イ、ロ、ニ",
-      "reason_mode": "detailed",
-      "covered_by": "11"
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10"
     }
   ],
   "symbols": [
@@ -247,6 +247,32 @@
       "literal": "5",
       "meaning": "公式選択肢のラベル",
       "reading": "五番"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "運転中にみる異常と対策",
+      "rows": [
+        [
+          "LNG貯槽",
+          "密度差の変化で層が急に混ざる"
+        ],
+        [
+          "温度の検出",
+          "3つのうち2つで異常判定"
+        ],
+        [
+          "ホットスポット",
+          "局部過熱で材料が弱くなる"
+        ],
+        [
+          "棚段塔",
+          "液漏れが軽いとウィーピング、激しいとダンピング"
+        ]
+      ],
+      "caption": "設備ごとに変化の兆候を捉える",
+      "after_segment": "10"
     }
   ]
 }

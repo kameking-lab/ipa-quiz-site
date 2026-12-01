@@ -164,7 +164,7 @@
       "id": "11",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は一番。イです。",
+      "say": "正解は1番。重要な箇所にインターロックを設けるイです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "記述イ。製造するガス、温度、圧力及び設備の態様に応じ、保安上重要な箇所にはインターロックを設けます。異常時の連動保護が必要です。",
+      "say": "1番のイは、保安上重要な箇所にインターロックを設ける、でした。インターロックは、異常を検知したときに設備が連動して、安全を保つ仕組みです。扱うガスや運転条件、設備の構成に合わせて設けます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -186,7 +186,7 @@
       "id": "13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "記述ハ。導管の標識は、地盤面下に埋設した場合に限って必要になるものではありません。ガスの種類や異常時の連絡先等を見やすく表示する。",
+      "say": "2番のハは、導管が地面の下にある場合だけ標識が必要、でした。地下に埋めているかどうかだけで標識の要否は決まりません。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -197,7 +197,7 @@
       "id": "14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "記述ロ。適切な防消火設備の設置だけでなく、その作動に必要な数量の水を常時保有することも要求されます。",
+      "say": "3番に含まれるロは、防消火設備を設けても必要な水の常時保有の定めがない、でした。すぐ作動できるよう、必要な量の水も常に備えます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -208,7 +208,7 @@
       "id": "15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "設備の種類ごとに、インターロックや防消火設備、導管の表示を確認します。",
+      "say": "設備には、異常を抑える連動機構と、火災時にすぐ使える備えを用意します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -228,7 +228,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ハ",
-      "error_span": "ハ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "13"
     },
@@ -236,7 +236,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ",
-      "error_span": "イ、ロ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "14"
     },
@@ -244,17 +244,17 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "イ、ハ",
-      "error_span": "イ、ハ",
-      "reason_mode": "detailed",
-      "covered_by": "13"
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "12"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ロ、ハ",
-      "error_span": "ロ、ハ",
-      "reason_mode": "detailed",
-      "covered_by": "14"
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "12"
     }
   ],
   "figures": [
@@ -300,5 +300,30 @@
       "claim": "施設、設備、容器又は事業に関する保安規則の細目。",
       "source": "https://laws.e-gov.go.jp/law/361M50000400088"
     }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "コンビナート設備の安全対策",
+      "rows": [
+        [
+          "製造設備",
+          "重要な所にインターロック"
+        ],
+        [
+          "防消火設備",
+          "必要な水を常時確保"
+        ],
+        [
+          "導管",
+          "ガスの種類や連絡先などを表示"
+        ]
+      ],
+      "caption": "異常時に安全を保つ仕組みを用意する",
+      "after_segment": "12"
+    }
+  ],
+  "imageUrls": [
+    "/questions/khk-kikai-kou/2026-EX-shared-1.png"
   ]
 }

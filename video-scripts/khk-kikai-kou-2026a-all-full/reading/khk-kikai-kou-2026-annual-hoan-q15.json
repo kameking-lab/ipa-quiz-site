@@ -135,7 +135,7 @@
       "id": "9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は五番。記述イ。ハ、ニです。",
+      "say": "正解は5番。透過試験、浸透探傷、弾性波による検査を述べるイ、ハ、ニです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "記述イ。差圧測定は流れの抵抗増大を捉え、放射線透過試験は内部状態の確認に利用できるため、閉塞や作動不良の診断に役立つ。記述ハ。染色法、蛍光法はいずれも、表面開口欠陥への浸透、余剰液の除去、現像、観察という工程で指示模様を調べる。記述ニ。エーイー試験は、変形やき裂の進展等に伴って材料から発生する弾性波を受動的に検出し、欠陥の変化を調べる非破壊試験です。",
+      "say": "5番はイ、ハ、ニでした。イの配管の詰まりは、前後の圧力差で気づくほか、放射線で中の様子を透かして調べられます。ハの浸透探傷は、表面に開いた傷に液を入れ、余分な液を落としてから、傷の跡を見やすくします。ニのアコースティック・エミッション試験は、材料に力が加わって傷が広がるときなどに出る振動を、センサーで拾います。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -157,7 +157,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "記述ロ。渦電流探傷は導体の傷や肉厚等の変化を検出でき、熱交換器チューブの局部減肉にも用いられる。用いられないとする点が誤りです。",
+      "say": "1番に含まれるロは、渦電流を使う検査では熱交換器の管が薄くなった箇所を調べない、としました。電気を通す管では、傷や厚さの変化に伴う電流の変化を検出できます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -168,7 +168,7 @@
       "id": "12",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "差圧、浸透液、弾性波など、調べる異常に合う方法を選びます。",
+      "say": "検査方法は、中を透かす、表面の傷に液を入れる、材料から出る振動を拾うなど、調べたい異常に合わせます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,7 +180,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ",
-      "error_span": "イ、ロ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "11"
     },
@@ -188,15 +188,15 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ロ、ニ",
-      "error_span": "ロ、ニ",
-      "reason_mode": "detailed",
-      "covered_by": "11"
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ハ、ニ",
-      "error_span": "ハ、ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "10"
     },
@@ -204,9 +204,9 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ、ハ",
-      "error_span": "イ、ロ、ハ",
-      "reason_mode": "detailed",
-      "covered_by": "11"
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10"
     },
     {
       "choice_label": "5",
@@ -242,6 +242,32 @@
       "literal": "5",
       "meaning": "公式選択肢のラベル",
       "reading": "五番"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "設備を壊さず調べる方法",
+      "rows": [
+        [
+          "放射線透過",
+          "配管の中を透かす"
+        ],
+        [
+          "浸透探傷",
+          "表面に開いた傷に液を入れる"
+        ],
+        [
+          "AE試験",
+          "傷の変化で出る振動を拾う"
+        ],
+        [
+          "渦電流探傷",
+          "管の傷や厚さによる電流の変化を捉える"
+        ]
+      ],
+      "caption": "何を測って異常を見つけるか",
+      "after_segment": "10"
     }
   ]
 }

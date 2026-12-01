@@ -135,7 +135,7 @@
       "id": "9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は五番。記述ロ。ハ、ニです。",
+      "say": "正解は5番。検査用の弁、破裂板、ばね式安全弁を述べるロ、ハ、ニです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "記述ロ。検査用バイパス弁を通常時に開けたままでは緊急遮断を迂回してしまう。通常運転時には確実に閉止しておく。記述ハ。破裂板は作動させると再使用できないため、同一製作ロットの試験片による試験等で作動圧力を確認する。記述ニ。ばね式安全弁は流体圧力による開弁力とばねの閉弁力の釣合いを利用し、過圧時に放出し、圧力低下後に再閉止する。",
+      "say": "5番はロ、ハ、ニでした。ロのバイパス弁は、遮断弁を通らずに流れる道を作る弁です。検査に使う場合も通常時は閉じます。ハの破裂板は、圧力が高くなると壊れて中身を逃がす板です。同じ作り方をした一組から所定の数を試験します。ニのばね式安全弁は、圧力が上がり、流体が押す力がばねに勝つと開きます。圧力が下がるとばねの力で閉じます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -157,7 +157,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "記述イ。緊急遮断装置の架台を貯槽と別基礎にすると、地震時の相対変位で接続部を損傷するおそれがあります。単に別基礎にすれば安全とはいえない。",
+      "say": "1番に含まれるイは、緊急遮断装置の台を貯槽と別の基礎にする、でした。地震で台と貯槽が別々に動くと、つなぎ目に無理な力がかかるおそれがあります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -168,7 +168,7 @@
       "id": "12",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "緊急遮断、破裂板、安全弁はそれぞれ作動の仕方が異なります。",
+      "say": "緊急時に流れを止める装置と、余分な圧力を逃がす装置はいずれも確実に働く構造が必要です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,7 +180,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ",
-      "error_span": "イ、ロ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "11"
     },
@@ -188,15 +188,15 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "イ、ハ",
-      "error_span": "イ、ハ",
-      "reason_mode": "detailed",
-      "covered_by": "11"
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ロ、ニ",
-      "error_span": "ロ、ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "10"
     },
@@ -204,9 +204,9 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "イ、ハ、ニ",
-      "error_span": "イ、ハ、ニ",
-      "reason_mode": "detailed",
-      "covered_by": "11"
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10"
     },
     {
       "choice_label": "5",
@@ -242,6 +242,24 @@
       "literal": "5",
       "meaning": "公式選択肢のラベル",
       "reading": "五番"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "過圧を防ぐ2つの装置",
+      "rows": [
+        [
+          "破裂板",
+          "圧力で板が壊れ、再使用できない"
+        ],
+        [
+          "ばね式安全弁",
+          "圧力が下がるとばねで閉じる"
+        ]
+      ],
+      "caption": "作動した後の違いを見る",
+      "after_segment": "10"
     }
   ]
 }

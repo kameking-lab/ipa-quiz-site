@@ -135,7 +135,7 @@
       "id": "9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。記述ハ。ニです。",
+      "say": "正解は3番。改良保全と時間基準保全を述べるハとニです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "記述ハ。改良保全は性能、健全性、保全性の向上を目指すため、修理作業の改善にとどまらず、機器の改良提案や再設計も含み得る。記述ニ。ティービーエムはあらかじめ定めた周期で交換、修理する方式です。周期が短すぎる過剰整備と、長すぎる故障リスクの両方を検討する。",
+      "say": "3番はハとニでした。ハの改良保全は、壊れにくさや直しやすさを高めるため、設備そのものを改善する方法です。必要なら設計も見直します。ニの時間基準保全は、決めた周期で部品を交換したり直したりします。周期を短くし過ぎれば余計な整備が増え、長くし過ぎれば故障が増えます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -157,7 +157,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "記述イ。塗装や広範囲で進行の遅い腐食でも、再塗装、更新の長期計画を立てることがあります。いかなる場合も状態監視だけで管理するとはいえない。",
+      "say": "1番に含まれるイは、塗装やゆっくり進む腐食でも状態監視だけを行う、でした。範囲や費用に応じて、再塗装や更新を長期で計画することもあります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -168,7 +168,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "記述ロ。槽内作業では可燃性ガスの除去を十分な安全余裕をもって確認する必要があります。爆発下限界以下だけでは限界濃度そのものも含み、入槽の安全確認として十分ではありません。",
+      "say": "2番に含まれるロは、槽内の濃度が爆発下限界以下であれば作業へ進む、でした。爆発下限界は、火炎が広がる濃さの下限です。その値以下という確認だけでは、槽に入る安全性を確かめたことになりません。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -179,7 +179,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "改良保全と、定められた周期で行う保全を区別します。",
+      "say": "設備を保つ方法は、時間で交換するか、状態を監視するか、設備自体を改善するかを区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -191,7 +191,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "イ、ニ",
-      "error_span": "イ、ニ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "11"
     },
@@ -199,7 +199,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ロ、ハ",
-      "error_span": "ロ、ハ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "12"
     },
@@ -215,17 +215,17 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ、ハ",
-      "error_span": "イ、ロ、ハ",
-      "reason_mode": "detailed",
-      "covered_by": "11"
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ、ニ",
-      "error_span": "イ、ロ、ニ",
-      "reason_mode": "detailed",
-      "covered_by": "11"
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10"
     }
   ],
   "symbols": [
@@ -273,6 +273,28 @@
       "literal": "5",
       "meaning": "公式選択肢のラベル",
       "reading": "五番"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "設備を長く安全に使う保全方法",
+      "rows": [
+        [
+          "改良保全 CM",
+          "設備そのものを改善"
+        ],
+        [
+          "時間基準保全 TBM",
+          "予定の周期で交換や修理"
+        ],
+        [
+          "状態監視",
+          "設備の状態を見て判断"
+        ]
+      ],
+      "caption": "何を基準に手を入れるかを比べる",
+      "after_segment": "10"
     }
   ]
 }
