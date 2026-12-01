@@ -1,0 +1,299 @@
+{
+  "question_id": "sagyo-ryohoshi-2021-annual-pm-q32",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-09b_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-09seitou.pdf"
+  },
+  "original": {
+    "prompt": "切断部位と義手の組合せで正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "上腕骨頸部切断　―　上腕義手"
+      },
+      {
+        "label_official": "2",
+        "text": "上腕骨70％残存での切断　―　肘義手"
+      },
+      {
+        "label_official": "3",
+        "text": "橈尺骨35％残存での切断　―　前腕義手"
+      },
+      {
+        "label_official": "4",
+        "text": "手関節離断　―　手部義手"
+      },
+      {
+        "label_official": "5",
+        "text": "手根骨レベルの離断　―　指義手"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "切断部位と義手の組合せで正しいのはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q32.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問32。身体機能と動作。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q32.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "切断部位と義手の組合せで正しいのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q32.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。上腕骨頸部切断 、 上腕義手。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q32.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。上腕骨70パーセント残存での切断 、 肘義手。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q32.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。橈尺骨35パーセント残存での切断 、 前腕義手。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q32.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。手関節離断 、 手部義手。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q32.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。手根骨レベルの離断 、 指義手。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q32.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "切断部位と義手の組合せで正しいのはどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q32.09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は、3番。橈尺骨35パーセント残存での切断 、 前腕義手です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q32.10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、橈尺骨35パーセント残存での切断 、 前腕義手という内容でした。橈尺骨が一部残り、切断部位は前腕です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q32.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、上腕骨頸部切断 、 上腕義手という内容でした。肩に近い上腕骨頸部での切断では、肩部を含む義手の適応を検討します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q32.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、上腕骨70パーセント残存での切断 、 肘義手という内容でした。上腕骨が70パーセント残っていても、上腕の途中での切断であり肘離断とは異なります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q32.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、手関節離断 、 手部義手という内容でした。手関節での離断には手関節離断用義手が該当します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q32.14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、手根骨レベルの離断 、 指義手という内容でした。手根骨レベルでは手部が失われており、指の部分欠損とは異なります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q32.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "橈尺骨が一部残り、切断部位は前腕です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "上腕骨頸部切断　―　上腕義手",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q32.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "上腕骨70％残存での切断　―　肘義手",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q32.12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "橈尺骨35％残存での切断　―　前腕義手",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q32.10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "手関節離断　―　手部義手",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q32.13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "手根骨レベルの離断　―　指義手",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q32.14"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題時点の公式資料",
+      "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp220421-08_09.html"
+    },
+    {
+      "claim": "出題時点の公式資料",
+      "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-09b_01.pdf#page=25"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q32.10",
+        "q32.11",
+        "q32.12",
+        "q32.13"
+      ],
+      "kind": "compare",
+      "title": "身体機能と動作",
+      "rows": [
+        [
+          "3番",
+          "橈尺骨が一部残り、切断部位は前腕です"
+        ],
+        [
+          "1番",
+          "肩に近い上腕骨頸部での切断では、肩部を含む義手の適応を検討します"
+        ],
+        [
+          "2番",
+          "上腕骨が70パーセント残っていても、上腕の途中での切断であり肘離断とは異なります"
+        ],
+        [
+          "4番",
+          "手関節での離断には手関節離断用義手が該当します"
+        ]
+      ],
+      "active": {
+        "q32.10": 0,
+        "q32.11": 1,
+        "q32.12": 2,
+        "q32.13": 3
+      }
+    }
+  ]
+}
