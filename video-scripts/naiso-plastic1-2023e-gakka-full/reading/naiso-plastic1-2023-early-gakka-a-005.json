@@ -104,7 +104,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつ。片側の屋根の勾配は5分の1です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "片側の屋根の上がりは1メートルで、その水平距離は5メートルです。1を5で割るので、勾配は5分の1になります。",
+      "say": "条件は、軒から棟までの高さの差が1メートルで、片側の水平距離が5メートルです。屋根の勾配は、上がる高さを、その間の水平距離で割ります。1を5で割るので5分の1です。左右を合わせた10メートルは、片側の斜面の水平距離ではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "屋根勾配の分母には、屋根全体の幅ではなく、片側の水平距離を使います。",
+      "say": "勾配の計算には、同じ片側の斜面で取った高さと水平距離を使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -136,15 +136,15 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "次図の屋根勾配は、1/10勾配である。",
-      "error_span": "次図の屋根勾配は、1/10勾配である。",
+      "judgement_span": "1/10勾配",
+      "error_span": "1/10勾配",
       "reason_mode": "omitted_trivial",
       "covered_by": "s09"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "次図の屋根勾配は、1/10勾配である。",
+      "judgement_span": "1/10勾配",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s09"
@@ -178,6 +178,33 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "calc",
+      "title": "片側の屋根の勾配",
+      "rows": [
+        [
+          "高さの差",
+          "1 m"
+        ],
+        [
+          "片側の水平距離",
+          "5 m"
+        ],
+        [
+          "勾配",
+          "1 m ÷ 5 m ＝ 1/5"
+        ]
+      ],
+      "pinned_numbers": [
+        "上がり 1 m",
+        "片側の水平距離 5 m",
+        "屋根全体の幅 10 m"
+      ],
+      "progressive": true
     }
   ]
 }

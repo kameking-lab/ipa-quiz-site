@@ -126,7 +126,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。2.5です。",
+      "say": "正解はニ。下地材を打ち付ける釘は、原則として板厚の2.5倍以上です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -137,7 +137,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "釘の長さは原則として板厚の2.5倍以上です。",
+      "say": "ニの「2.5倍以上」が仕様書の基準です。釘は打ち付ける板を通り、下の材に十分入ることで留まります。板の厚さだけの釘では、下の材に届く部分が足りません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -147,7 +147,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。1.5倍は設問の下限ではありません。",
+      "say": "ロの「1.5倍」では、設問の2.5倍以上の条件に達しません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -157,7 +157,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。2.0倍は設問の下限ではありません。",
+      "say": "ハの「2.0倍」も下限に届きません。イの1.0倍も、板と同じ長さです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -167,7 +167,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "釘の長さの下限は、打ち付ける板の厚さを基準に求めます。",
+      "say": "釘は板を通る分と、下に食い込んで固定する分を合わせた長さにします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -196,7 +196,7 @@
       "verdict": "incorrect",
       "judgement_span": "2.0",
       "error_span": "2.0",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
@@ -204,7 +204,7 @@
       "verdict": "correct",
       "judgement_span": "2.5",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     }
   ],
@@ -219,6 +219,23 @@
     {
       "claim": "木下地に用いる釘の長さの判定に用いた規定または規格。",
       "source": "https://www.mlit.go.jp/gobuild/gobuild_tk2_000017.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "下地板を留める釘",
+      "rows": [
+        [
+          "基準",
+          "打ち付ける板の厚さ"
+        ],
+        [
+          "釘の長さ",
+          "原則として板厚の2.5倍以上"
+        ]
+      ]
     }
   ]
 }

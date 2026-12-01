@@ -127,7 +127,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。2.1です。",
+      "say": "正解はロ。居室の天井の高さは2.1メートル以上です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "居室の天井高さの下限は2.1メートルです。",
+      "say": "ロの「2.1」が法令の最低の高さです。居室は、人が暮らしたり仕事をしたりと、続けて使う部屋です。この高さは室内を使うための基準です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -148,7 +148,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。1.8メートルは設問の下限を満たしません。",
+      "say": "イの「1.8メートル」は2.1メートルに届きません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -158,7 +158,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。下限の数値は2.4メートルではありません。",
+      "say": "ハの「2.4メートル」は基準を満たせますが、最低の数字ではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -168,7 +168,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。下限の数値は2.8メートルではありません。",
+      "say": "ニの「2.8メートル」も基準より高く、法令が示す下限の数字ではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -178,7 +178,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "居室の天井高さは、法令で定められた下限を確認します。",
+      "say": "居室の天井で問う数値は、法令の最低である2.1メートルです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -199,7 +199,7 @@
       "verdict": "correct",
       "judgement_span": "2.1",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -235,6 +235,23 @@
     {
       "claim": "居室の天井高さの判定に用いた規定または規格。",
       "source": "https://laws.e-gov.go.jp/law/325AC0000000201"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "居室の天井の下限",
+      "rows": [
+        [
+          "規定",
+          "2.1 m以上"
+        ],
+        [
+          "境界",
+          "2.1 mちょうども含む"
+        ]
+      ]
     }
   ]
 }
