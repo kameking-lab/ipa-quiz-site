@@ -1,0 +1,313 @@
+{
+  "question_id": "chosashi-2025-am-q5",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.moj.go.jp/content/001450010.pdf",
+    "answer_url": "https://www.moj.go.jp/content/001450015.pdf"
+  },
+  "original": {
+    "prompt": "基準点測量において、既知点Ａから新点Ｂへの視通を確保することができなかったため、新点Ｂの偏心点Ｃを設け、読み上げる観測結果を得た。この場合の既知点Ａから新点Ｂの距離Ｓの値として最も近いものは、後記1 から5までのうち、どれか。\n　　　　ただし、φは偏心角、Ｔは零方向から既知点Ａまでの水平角であり、既知点Ａから偏心点Ｃの距離Ｓダッシュ及び偏心距離ｅは基準面上の距離に補正されているものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "97.02ｍ"
+      },
+      {
+        "label_official": "2",
+        "text": "97.04ｍ"
+      },
+      {
+        "label_official": "3",
+        "text": "97.06ｍ"
+      },
+      {
+        "label_official": "4",
+        "text": "97.08ｍ"
+      },
+      {
+        "label_official": "5",
+        "text": "97.10ｍ"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "既知点エーから新点ビーまでの距離として最も近いものはどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。基準点測量の偏心。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "基準点測量において、既知点エーから新点ビーへの視通を確保することができなかったため、新点ビーの偏心点シーを設け、読み上げる観測結果を得た。この場合の既知点エーから新点ビーの距離エスの値として最も近いものは、後記1から5までのうち、どれか。ただし、ファイは偏心角、ティーは零方向から既知点エーまでの水平角であり、既知点エーから偏心点シーの距離エスダッシュ及び偏心距離イーは基準面上の距離に補正されているものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "既知点エー、新点ビー、偏心点シーが三角形を作ります。零方向を起点として、シーからエーへの方向とシーからビーへの方向の水平角が与えられています。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "condition",
+      "source_ref": "figure-2",
+      "say": "観測結果。エスダッシュは100メートル。イーは10メートル。ティーは300度0分0秒。ファイは230度0分0秒です。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。97.02メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。97.04メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。97.06メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。97.08メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。97.10メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "既知点エーから新点ビーまでの距離として最も近いものはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s12",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。97.04メートル。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "零方向を基準に測った300度と230度の差から、点シーでの二辺の角は70度です。余弦定理を使います。100の二乗と10の二乗の和から、2かける100かける10かける70度の余弦を引きます。その結果の平方根は約97.0359です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s14",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "偏心点を頂点とする三角形で、既知の二辺とその間の角から距離を求めます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "97.02ｍ",
+      "error_span": "97.02ｍ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "97.04ｍ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "97.06ｍ",
+      "error_span": "97.06ｍ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "97.08ｍ",
+      "error_span": "97.08ｍ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "97.10ｍ",
+      "error_span": "97.10ｍ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "シー"
+    },
+    {
+      "literal": "S",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "エス"
+    },
+    {
+      "literal": "T",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "ティー"
+    },
+    {
+      "literal": "e",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "イー"
+    },
+    {
+      "literal": "φ",
+      "meaning": "式・単位・順序などの記号",
+      "reading": "ファイ"
+    },
+    {
+      "literal": "97.02m",
+      "meaning": "値と計量単位",
+      "reading": "97.02メートル"
+    },
+    {
+      "literal": "97.04m",
+      "meaning": "値と計量単位",
+      "reading": "97.04メートル"
+    },
+    {
+      "literal": "97.06m",
+      "meaning": "値と計量単位",
+      "reading": "97.06メートル"
+    },
+    {
+      "literal": "97.08m",
+      "meaning": "値と計量単位",
+      "reading": "97.08メートル"
+    },
+    {
+      "literal": "97.10m",
+      "meaning": "値と計量単位",
+      "reading": "97.10メートル"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    },
+    {
+      "id": "figure-2",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "設問の判定に使用する公式参照資料",
+      "source": "https://www.gsi.go.jp/gijyutukanri/gijyutukanri41018.html"
+    }
+  ]
+}

@@ -1,0 +1,328 @@
+{
+  "question_id": "chosashi-2025-am-q9",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.moj.go.jp/content/001450010.pdf",
+    "answer_url": "https://www.moj.go.jp/content/001450015.pdf"
+  },
+  "original": {
+    "prompt": "測量の概略図の直線ＥＦを平行移動させ、新たに直線ＡＤとの交点をＥダッシュ点、直線ＢＣとの交点をＦダッシュ点とした場合において、Ａ点、Ｂ点、Ｆダッシュ点、Ｅダッシュ点及びＡ点を順次直線で結んだ区画の面積が50.00㎡となるとき、Ｂ点からＦダッシュ点までの距離として最も近いものは、後記1 から5 までのうち、どれか。\n　　　　ただし、観測結果の表は現地を観測した結果である。また、Ｅ点はＡ点とＤ点を結ぶ直線上の点、Ｆ点はＢ点とＣ点を結ぶ直線上の点であり、直線ＥＦは直線ＡＤと直交する。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "5.358ｍ"
+      },
+      {
+        "label_official": "2",
+        "text": "5.524ｍ"
+      },
+      {
+        "label_official": "3",
+        "text": "5.533ｍ"
+      },
+      {
+        "label_official": "4",
+        "text": "5.546ｍ"
+      },
+      {
+        "label_official": "5",
+        "text": "5.550ｍ"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "面積が50.00平方メートルになるとき、ビー点からエフダッシュ点までの距離はどれに最も近いですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。区画の面積と辺長。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "測量の概略図の直線イーエフを平行移動させ、新たに直線エーディーとの交点をイーダッシュ点、直線ビーシーとの交点をエフダッシュ点とした場合において、エー点、ビー点、エフダッシュ点、イーダッシュ点及びエー点を順次直線で結んだ区画の面積が50.00平方メートルとなるとき、ビー点からエフダッシュ点までの距離として最も近いものは、後記1から5までのうち、どれか。ただし、観測結果の表は現地を観測した結果である。また、イー点はエー点とディー点を結ぶ直線上の点、エフ点はビー点とシー点を結ぶ直線上の点であり、直線イーエフは直線エーディーと直交する。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "エーからディーの方向と、エーからビーの方向は直角です。エーとディーを結ぶ辺の上にイー、ビーとシーを結ぶ辺の上にエフがあります。直線イーエフを平行移動し、イーダッシュとエフダッシュを結ぶ新しい境界を作ります。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "condition",
+      "source_ref": "figure-2",
+      "say": "点エーを頂点とする角ディーエービーは90度0分です。直線エービーは10.00メートル、エーイーは8.00メートル、イーエフは8.00メートル、エーディーは12.00メートルです。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。5.358メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。5.524メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。5.533メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。5.546メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。5.550メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "面積が50.00平方メートルになるとき、ビー点からエフダッシュ点までの距離はどれに最も近いですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s12",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。5.524メートル。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "点エーからエフダッシュ側の線までの高さが8メートルのとき、幅は10メートルから8メートルに減ります。高さをエイチとすると、幅は10からエイチの4分の1を引いた値です。台形の面積を計算し、10エイチからエイチの二乗の8分の1を引いた値を50とおくと、エイチは約5.359です。高さ12メートルまで伸ばすと横の差は3メートルで、斜辺は153の平方根です。この斜辺に5.359を12で割った比をかけると、約5.524メートルです。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s14",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "面積から求めた垂直方向の高さを、辺ビーシーに沿う距離に換算します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "5.358ｍ",
+      "error_span": "5.358ｍ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "5.524ｍ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "5.533ｍ",
+      "error_span": "5.533ｍ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "5.546ｍ",
+      "error_span": "5.546ｍ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "5.550ｍ",
+      "error_span": "5.550ｍ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "50.00m2",
+      "meaning": "値と計量単位",
+      "reading": "50.00平方メートル"
+    },
+    {
+      "literal": "EF",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "イーエフ"
+    },
+    {
+      "literal": "AD",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "エーディー"
+    },
+    {
+      "literal": "E",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "イー"
+    },
+    {
+      "literal": "BC",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "ビーシー"
+    },
+    {
+      "literal": "F",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "エフ"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "D",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "ディー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "シー"
+    },
+    {
+      "literal": "5.358m",
+      "meaning": "値と計量単位",
+      "reading": "5.358メートル"
+    },
+    {
+      "literal": "5.524m",
+      "meaning": "値と計量単位",
+      "reading": "5.524メートル"
+    },
+    {
+      "literal": "5.533m",
+      "meaning": "値と計量単位",
+      "reading": "5.533メートル"
+    },
+    {
+      "literal": "5.546m",
+      "meaning": "値と計量単位",
+      "reading": "5.546メートル"
+    },
+    {
+      "literal": "5.550m",
+      "meaning": "値と計量単位",
+      "reading": "5.550メートル"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    },
+    {
+      "id": "figure-2",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "設問の判定に使用する公式参照資料",
+      "source": "https://www.gsi.go.jp/gijyutukanri/gijyutukanri41018.html"
+    }
+  ]
+}

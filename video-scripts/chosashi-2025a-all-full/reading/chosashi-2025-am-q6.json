@@ -1,0 +1,277 @@
+{
+  "question_id": "chosashi-2025-am-q6",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.moj.go.jp/content/001450010.pdf",
+    "answer_url": "https://www.moj.go.jp/content/001450015.pdf"
+  },
+  "original": {
+    "prompt": "Ａ点を起点として順次Ｂ点、Ｃ点、Ｄ点、Ｅ点、Ｆ点及びＡ点について、閉合多角測量が行われ、Ａ点からＦ点までの各点間距離とＦ点におけるＡ点までの方向角の観測結果を得た。この場合において、各測線の調整量をコンパス法によって求めたとき、調整後のＥ点の座標値として正しいものは、後記1 から5 までのうち、どれか。\n　　　　ただし、北はＸ軸の正方向に一致し、測量図に記載されている各点の座標値は、調整前の座標値である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Ｘ110.40ｍ、Ｙ170.72ｍ"
+      },
+      {
+        "label_official": "2",
+        "text": "Ｘ110.42ｍ、Ｙ170.74ｍ"
+      },
+      {
+        "label_official": "3",
+        "text": "Ｘ110.46ｍ、Ｙ170.78ｍ"
+      },
+      {
+        "label_official": "4",
+        "text": "Ｘ110.48ｍ、Ｙ170.80ｍ"
+      },
+      {
+        "label_official": "5",
+        "text": "Ｘ110.50ｍ、Ｙ170.82ｍ"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "コンパス法で調整したイー点の座標値として正しいものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。閉合多角測量の座標。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エー点を起点として順次ビー点、シー点、ディー点、イー点、エフ点及びエー点について、閉合多角測量が行われ、エー点からエフ点までの各点間距離とエフ点におけるエー点までの方向角の観測結果を得た。この場合において、各測線の調整量をコンパス法によって求めたとき、調整後のイー点の座標値として正しいものは、後記1から5までのうち、どれか。ただし、北はエックス軸の正方向に一致し、測量図に記載されている各点の座標値は、調整前の座標値である。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "六つの点エー、ビー、シー、ディー、イー、エフを順に結び、エフからエーに戻る閉合多角形です。辺ごとの距離と、最後の辺の方向角が与えられています。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "condition",
+      "source_ref": "figure-2",
+      "say": "座標の単位はメートルで、エックス、ワイの順に読みます。エーは115.00と135.00。ビーは135.22と148.64。シーは143.06と169.38。ディーは128.94と176.52。イーは110.44と170.76。エフは103.88と149.22です。測線の距離は、エーからビーが24.39、ビーからシーが22.17、シーからディーが15.82、ディーからイーが19.38、イーからエフが22.52、エフからエーが18.06メートルです。エフからエーへの方向角は307度45分29秒です。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エックス座標は110.40メートル、ワイ座標は170.72メートルです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エックス座標は110.42メートル、ワイ座標は170.74メートルです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エックス座標は110.46メートル、ワイ座標は170.78メートルです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エックス座標は110.48メートル、ワイ座標は170.80メートルです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エックス座標は110.50メートル、ワイ座標は170.82メートルです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "コンパス法で調整したイー点の座標値として正しいものはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s12",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。エックス座標は110.48メートル、ワイ座標は170.80メートルです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "全測線の距離は合計122.34メートルです。エフ点の座標から、エフからエーまでの距離と方向角で計算すると、エーのエックス座標は約114.93865、ワイ座標は約134.94170です。エーの既知座標との差は、エックス方向が約マイナス0.06135、ワイ方向が約マイナス0.05830メートルです。イーまでの累計距離81.76を総延長122.34で割った割合を使い、閉合差と逆向きに補正します。イーにはエックス方向に約0.04100、ワイ方向に約0.03896を加えます。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "コンパス法では測線の距離に応じて閉合差を配分します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Ｘ110.40ｍ、Ｙ170.72ｍ",
+      "error_span": "Ｘ110.40ｍ、Ｙ170.72ｍ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "Ｘ110.42ｍ、Ｙ170.74ｍ",
+      "error_span": "Ｘ110.42ｍ、Ｙ170.74ｍ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "Ｘ110.46ｍ、Ｙ170.78ｍ",
+      "error_span": "Ｘ110.46ｍ、Ｙ170.78ｍ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "Ｘ110.48ｍ、Ｙ170.80ｍ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "Ｘ110.50ｍ、Ｙ170.82ｍ",
+      "error_span": "Ｘ110.50ｍ、Ｙ170.82ｍ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "ディー"
+    },
+    {
+      "literal": "E",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "イー"
+    },
+    {
+      "literal": "F",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "エフ"
+    },
+    {
+      "literal": "X",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "エックス"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    },
+    {
+      "id": "figure-2",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "設問の判定に使用する公式参照資料",
+      "source": "https://www.gsi.go.jp/gijyutukanri/gijyutukanri41018.html"
+    }
+  ]
+}

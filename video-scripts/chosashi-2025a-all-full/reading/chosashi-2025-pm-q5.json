@@ -1,0 +1,255 @@
+{
+  "question_id": "chosashi-2025-pm-q5",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.moj.go.jp/content/001450011.pdf",
+    "answer_url": "https://www.moj.go.jp/content/001450015.pdf",
+    "law_reference_date": "2025-04-01"
+  },
+  "original": {
+    "prompt": "次のアからオまでの登記記録等の情報のうち、保存期間が永久と定められているものの組合せは、後記1から5までのうち、どれか。\nア　土地に関する閉鎖登記記録\nイ　閉鎖した建物所在図\nウ　建物の合併の登記の申請情報\nエ　筆界特定書に記載された情報\nオ　閉鎖した地積測量図",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "アウ"
+      },
+      {
+        "label_official": "2",
+        "text": "アオ"
+      },
+      {
+        "label_official": "3",
+        "text": "イウ"
+      },
+      {
+        "label_official": "4",
+        "text": "イエ"
+      },
+      {
+        "label_official": "5",
+        "text": "エオ"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "登記記録等のうち、保存期間が永久と定められているものの組合せはどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。保存期間。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のアからオまでの登記記録等の情報のうち、保存期間が永久と定められているものの組合せは、後記1から5までのうち、どれか。ア。土地に関する閉鎖登記記録。イ。閉鎖した建物所在図。ウ。建物の合併の登記の申請情報。エ。筆界特定書に記載された情報。オ。閉鎖した地積測量図。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。アとウ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。アとオ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。イとウ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。イとエ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エとオ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "登記記録等のうち、保存期間が永久と定められているものの組合せはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。イとエです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "記述イは正しい記述です。不動産登記規則28条3号は、閉鎖したものを含む建物所在図を永久保存とします。記述エは正しい記述です。不動産登記規則235条1項1号は、筆界特定書に記載された情報を永久保存とします。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "記述アは誤りです。不動産登記規則28条4号は、土地の閉鎖登記記録を閉鎖日から50年間保存すると定める。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "記述ウは誤りです。不動産登記規則28条9号は、建物合併のような表示登記の申請情報を受付日から30年間保存すると定める。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "記述オは誤りです。不動産登記規則28条13号は、閉鎖した地積測量図を閉鎖日から30年間保存すると定める。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s14",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "保存期間は情報の種類ごとに異なり、閉鎖した図面でも取扱いを分けて判断します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "アウ",
+      "error_span": "アウ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "アオ",
+      "error_span": "アオ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "イウ",
+      "error_span": "イウ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "イエ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "エオ",
+      "error_span": "エオ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ア　",
+      "meaning": "問題文中の記述ラベル",
+      "reading": "ア。"
+    },
+    {
+      "literal": "イ　",
+      "meaning": "問題文中の記述ラベル",
+      "reading": "イ。"
+    },
+    {
+      "literal": "ウ　",
+      "meaning": "問題文中の記述ラベル",
+      "reading": "ウ。"
+    },
+    {
+      "literal": "エ　",
+      "meaning": "問題文中の記述ラベル",
+      "reading": "エ。"
+    },
+    {
+      "literal": "オ　",
+      "meaning": "問題文中の記述ラベル",
+      "reading": "オ。"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "設問の判定に使用する公式参照資料",
+      "source": "https://laws.e-gov.go.jp/law/417M60000010018?occasion_date=20250401"
+    }
+  ]
+}
