@@ -91,7 +91,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しい。",
+      "say": "正解はまる。設問の架設通路では、勾配を30度以下にします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -102,7 +102,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "架設通路の勾配は原則として30度以下とする。",
+      "say": "設問は、高さが2メートル以上で、手掛けや階段を付けていない架設通路です。架設通路は、工事中に作業する人が通る仮の通路です。勾配は原則30度以下です。階段を設けた場合などの例外は、設問の条件には当てはまりません。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -114,7 +114,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[○]",
-      "say": "階段等に関する例外の条件がない本問では、この原則に従う。",
+      "say": "法令で角度を読むときは、上限と、その上限を超えられる条件を分けて確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "choice_label": "×",
       "verdict": "incorrect",
       "judgement_span": "誤り（×）",
-      "error_span": "誤り（×）",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     }
@@ -153,8 +153,30 @@
   ],
   "evidence": [
     {
-      "claim": "架設通路の勾配は原則として30度以下とする。階段等に関する例外の条件がない本問では、この原則に従う。",
-      "source": "https://www.mhlw.go.jp/web/t_doc?dataId=74003000&dataType=0&pageNo=9"
+      "claim": "架設通路の勾配を定める労働安全衛生規則第552条",
+      "source": "https://laws.e-gov.go.jp/law/347M50002000032"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "架設通路の勾配の条件",
+      "rows": [
+        [
+          "設問の条件",
+          "高さ2 m以上。手掛けや階段を設けていない"
+        ],
+        [
+          "勾配の原則",
+          "30°以下"
+        ],
+        [
+          "例外",
+          "階段を設けるなどの条件に該当する場合"
+        ]
+      ],
+      "caption": "設問の通路に例外は当てはまらない"
     }
   ]
 }
