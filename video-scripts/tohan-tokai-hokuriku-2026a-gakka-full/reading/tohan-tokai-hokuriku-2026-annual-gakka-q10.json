@@ -172,7 +172,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エーは誤り、ビーは正しい、シーは正しい、ディーは誤りです。",
+      "say": "正解は1番。ビーの成分を絞る考え方と、シーのアルコールに関する注意が正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「エーは誤り、ビーは正しい、シーは正しい、ディーは誤り」の組み合わせでした。相互作用は、薬や食品を組み合わせたときに効き方などが変わることです。エーでは「薬の相互作用は排泄の過程では起こらない」と述べていました。吸収・分布・代謝に加えて排泄の過程でも相互作用が起こり得る。記述ビー。必要な成分に絞ると相互作用による副作用のリスクを減らせる。記述シー。主に肝臓で代謝されるアルコールは医薬品の代謝に影響し得る。",
+      "say": "1番は「エーは誤り、ビーは正しい、シーは正しい、ディーは誤り」の組み合わせでした。相互作用は、薬や食品を組み合わせたときに効き方などが変わることです。エーの相互作用は、薬が吸収されたり分解されたりする途中に加え、体の外へ出る途中でも起こります。ビーのように、症状が明らかなら必要な成分に絞ります。シーのアルコールは主に肝臓で処理され、薬の分解に影響する場合があります。ディーは、食品と薬で成分が重なって、摂り過ぎになる場合を見落としています。",
       "transform_codes": [
         "label",
         "format"
@@ -193,7 +193,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "ディーでは「同じ成分を含む食品を薬と合わせても取りすぎにはならない」と述べていました。同じ成分を含む薬と食品を併用すると、カフェインなどの過剰摂取が起こり得る。",
+      "say": "飲み合わせは薬どうしに限られず、食品や飲酒の影響も確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -212,32 +212,32 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ａ正",
-      "error_span": "ａ正",
+      "judgement_span": "ａ正　ｂ誤　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ｃ誤",
-      "error_span": "ｃ誤",
+      "judgement_span": "ａ誤　ｂ正　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ａ正",
-      "error_span": "ａ正",
+      "judgement_span": "ａ正　ｂ誤　ｃ正　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ａ正",
-      "error_span": "ａ正",
+      "judgement_span": "ａ正　ｂ正　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -282,24 +282,21 @@
   ],
   "visuals": [
     {
-      "after_segment": [
-        "reason-14",
-        "summary-15"
-      ],
+      "after_segment": "reason-14",
       "kind": "table",
-      "title": "飲み合わせと相互作用",
+      "title": "相互作用と重複を避けるために",
       "rows": [
         [
-          "体内",
-          "吸収・分布・代謝・排泄で起こり得る"
+          "起こる過程",
+          "吸収・分布・代謝・排泄など"
         ],
         [
-          "アルコール",
-          "肝臓での代謝に影響"
+          "症状が明らか",
+          "必要な成分に絞る"
         ],
         [
-          "同じ成分の薬と食品",
-          "合計が過剰になることがある"
+          "薬以外も確認",
+          "飲酒・食品・健康食品"
         ]
       ]
     }
