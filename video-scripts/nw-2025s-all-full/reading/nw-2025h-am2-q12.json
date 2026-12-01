@@ -134,7 +134,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。アイピーブイシックスアドレスの重複を検出する使い方です。",
+      "say": "正解はア。同じリンクで、アイピーブイシックスのアドレスが重複しないか確かめます。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -146,7 +146,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "近隣探索の仕組みは、同じリンク上に同じアイピーブイシックスアドレスを使うノードがいないか、重複を検出するためにも使われます。",
+      "say": "アは、ほかの機器と同じアドレスを使っていないかの検出、でした。近隣探索とは、同じ区間につながる相手について調べる仕組みです。新しいアドレスを使い始める前に、すでに使っている相手がいないか確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イのパスエムティーユー探索には、アイシーエムピーブイシックスのパケットトゥービッグというエラーメッセージを使います。近隣探索メッセージとは種類が異なります。",
+      "say": "イは、相手まで送れるパケットの最大サイズの調査、でした。途中で大き過ぎると分かったときのエラー通知を使います。これは近隣探索とは別の種類の通知です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウのディーエイチシーピーブイシックスサーバの発見は、ディーエイチシーピーブイシックスのメッセージで行います。",
+      "say": "ウは、アドレスを割り当てるサーバーを探す、でした。ディーエイチシーピーブイシックス自身のやり取りで探します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エのリンクローカルアドレス用プレフィックスは規定されており、近隣探索で取得するものではありません。",
+      "say": "エは、同じ区間だけで使うアドレスの先頭を取得する、でした。その先頭部分は規格で決まっています。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -190,7 +190,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "近隣探索は、アドレスの重複検出にも使います。",
+      "say": "アドレスの重複は、同じ区間の相手を調べる近隣探索で検出できます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -224,7 +224,7 @@
       "verdict": "incorrect",
       "judgement_span": "ステートフルアドレス構成で使用する DHCPv6 サーバのアドレスを取得するのに使われる。",
       "error_span": "ステートフルアドレス構成で使用する DHCPv6 サーバのアドレスを取得するのに使われる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-3"
       ]
@@ -234,7 +234,7 @@
       "verdict": "incorrect",
       "judgement_span": "リンクローカルアドレスのプレフィックスを取得するのに使われる。",
       "error_span": "リンクローカルアドレスのプレフィックスを取得するのに使われる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-4"
       ]
@@ -292,6 +292,33 @@
     {
       "claim": "解説で補足した用語・仕様・判断基準",
       "source": "https://www.rfc-editor.org/rfc/rfc4443.html#section-3.2"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "term_list",
+      "title": "IPv6で区別する仕組み",
+      "rows": [
+        [
+          "近隣探索",
+          "同じリンクでアドレス重複などを確認"
+        ],
+        [
+          "パケットサイズの調査",
+          "大き過ぎるパケットへのエラー通知"
+        ],
+        [
+          "DHCPv6",
+          "アドレスを割り当てる仕組み"
+        ]
+      ],
+      "caption": "リンクとは、ルーターを経由せずに通信できる区間"
     }
   ]
 }

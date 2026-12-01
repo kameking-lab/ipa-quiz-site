@@ -134,7 +134,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。ソフトウェアについての脆弱性管理です。",
+      "say": "正解はイ。ソフトウェアに含まれる部品の脆弱性を管理する用途です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -146,7 +146,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "エスボムは、ソフトウェアに含まれる部品とバージョンなどを管理する一覧です。どの部品が含まれるか分かれば、脆弱性情報と照らし合わせ、対策が必要な箇所を探せます。",
+      "say": "イは、ソフトウェアの脆弱性管理でした。脆弱性とは、安全を損なう弱点です。エスボムは、製品にどんなソフトウェア部品と版が入っているかの一覧です。部品の弱点が公表されたとき、自分の製品にその版が含まれるかを確認できます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アの利用者アカウントの管理は、ソフトウェアの構成部品を把握する管理とは対象が異なります。",
+      "say": "アは、利用者のアカウントをまとめて管理する、でした。扱っているのは、誰が使えるかを決める情報です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウのソースコードの版やアクセス権の管理は、バージョン管理やアクセス制御の仕組みが担当します。",
+      "say": "ウは、プログラムの版の管理や、誰が書き換えられるかの制御でした。エスボムの一覧で追うのは、どの部品の版を製品が含むかです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エスボムは部品の把握に役立ちますが、エのバックアップやマルウェア混入防止そのものを実施する仕組みではありません。",
+      "say": "エは、プログラムの控えを作り、不正なプログラムが入るのを防ぐ、でした。部品の一覧は、混入を直接止めたり、元に戻すための控えを作ったりする仕組みではありません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -190,7 +190,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "エスボムの構成部品情報は、脆弱性の影響範囲を調べるのに役立ちます。",
+      "say": "ソフトウェアの部品表を弱点の情報と照らし合わせると、影響を受ける製品を調べられます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -204,7 +204,7 @@
       "verdict": "incorrect",
       "judgement_span": "ソフトウェアでの利用者認証に用いるアカウントの一元管理",
       "error_span": "ソフトウェアでの利用者認証に用いるアカウントの一元管理",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-2"
       ]
@@ -234,7 +234,7 @@
       "verdict": "incorrect",
       "judgement_span": "ソフトウェアのソースコードのバックアップとマルウェア混入防止",
       "error_span": "ソフトウェアのソースコードのバックアップとマルウェア混入防止",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-4"
       ]
@@ -260,6 +260,33 @@
     {
       "claim": "主催団体が公表した正答。正本データと異なる2問はcheck.jsonに記録。",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_ans.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "steps",
+      "title": "SBOMで脆弱性の影響を調べる",
+      "rows": [
+        [
+          "把握",
+          "製品に含まれる部品と版を一覧にする"
+        ],
+        [
+          "照合",
+          "公開された脆弱性情報を部品・版と照らす"
+        ],
+        [
+          "判断",
+          "製品で影響を受ける部品を確認する"
+        ]
+      ],
+      "caption": "一覧から影響する製品を調べる"
     }
   ]
 }

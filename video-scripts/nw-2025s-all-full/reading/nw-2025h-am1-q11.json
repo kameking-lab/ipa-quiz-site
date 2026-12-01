@@ -134,7 +134,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。ピーオーイーです。",
+      "say": "正解はイ。通信に使うランケーブルで電力も送る、ピーオーイーです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -146,7 +146,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ピーオーイーは、イーサネットの通信ケーブルを通して電力も供給する仕組みです。アクセスポイントやアイピー電話機への給電という条件に合います。",
+      "say": "イは、ピーオーイーでした。イーサネットは、ネットワークの機器をケーブルなどでつなぐ仕組みです。ピーオーイーなら、通信のケーブル1本で、無線の接続点などへ電力も送れます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アのピーエルシーは、電力線を通信路に使う技術です。ランケーブルでの給電とは、ケーブルの用途が異なります。",
+      "say": "アはピーエルシーでした。こちらは電気を送る電力線を使って通信も行います。元になるケーブルの役割が違います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウのユーピーエスは、停電時などに電力を供給する無停電電源装置です。",
+      "say": "ウはユーピーエスでした。停電しても機器が動き続けられるよう、電気を供給する装置です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エのユーエスビーは、周辺機器などの接続規格で、設問のランケーブルによる給電には該当しません。",
+      "say": "エはユーエスビーでした。コンピューターと周辺機器などをつなぐ規格です。設問はネットワークのランケーブルを使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -190,7 +190,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "通信するランケーブルで給電も行う仕組みは、ピーオーイーです。",
+      "say": "ピーオーイーは、ネットワークの通信ケーブルで、機器へ電気も送ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -234,7 +234,7 @@
       "verdict": "incorrect",
       "judgement_span": "USB",
       "error_span": "USB",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-4"
       ]
@@ -280,6 +280,33 @@
     {
       "claim": "主催団体が公表した正答。正本データと異なる2問はcheck.jsonに記録。",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_ans.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "1本の線を通信と電力に使う仕組み",
+      "rows": [
+        [
+          "PoE",
+          "通信のLANケーブルで電力も送る"
+        ],
+        [
+          "PLC",
+          "電気を供給する電力線で通信も行う"
+        ],
+        [
+          "UPS",
+          "停電時などに電気を供給する装置"
+        ]
+      ],
+      "caption": "どのケーブルを使うかで区別する"
     }
   ]
 }

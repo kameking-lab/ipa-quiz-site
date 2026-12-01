@@ -134,7 +134,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。パケットインです。",
+      "say": "正解はウ。パケットインは、受け取ったパケットをスイッチから通知します。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -146,7 +146,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "パケットインは、スイッチが受信したパケットをコントローラーへ通知するメッセージです。送信方向がスイッチからコントローラーという点が決め手です。",
+      "say": "ウは、パケットインでした。スイッチはデータを中継する機器で、コントローラーは中継のルールを指示する役です。スイッチが受信したパケットをコントローラーに知らせるとき、パケットインを使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アのエコーは、接続の到達性などを確認するために使います。",
+      "say": "アは、エコーでした。互いにつながっているか確かめるための呼び掛けと返事です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イのフローモッドは、コントローラーからスイッチのフローエントリーを追加、変更、削除するためのメッセージです。",
+      "say": "イは、フローモッドでした。コントローラーがスイッチに中継のルールを追加したり変えたりします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エのパケットアウトは、コントローラーからスイッチへパケットの送出を指示するメッセージで、方向が逆です。",
+      "say": "エは、パケットアウトでした。コントローラーからスイッチにパケットを送り出すよう指示します。パケットインとは指示の向きが逆です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -190,7 +190,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "スイッチからコントローラーへの受信パケット通知は、パケットインです。",
+      "say": "パケットインの向きは、受信したスイッチからコントローラーです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -204,7 +204,7 @@
       "verdict": "incorrect",
       "judgement_span": "Echo",
       "error_span": "Echo",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-2"
       ]
@@ -284,6 +284,37 @@
     {
       "claim": "解説で補足した用語・仕様・判断基準",
       "source": "https://opennetworking.org/wp-content/uploads/2014/10/openflow-switch-v1.3.5.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "OpenFlowメッセージの向き",
+      "rows": [
+        [
+          "Packet-In",
+          "スイッチ → コントローラーへ受信を通知"
+        ],
+        [
+          "Packet-Out",
+          "コントローラー → スイッチへ送出を指示"
+        ],
+        [
+          "Flow-Mod",
+          "コントローラー → スイッチへルールの変更を指示"
+        ],
+        [
+          "Echo",
+          "互いの接続を確認"
+        ]
+      ],
+      "caption": "メッセージの種類は、向きと目的の両方で見分ける"
     }
   ]
 }

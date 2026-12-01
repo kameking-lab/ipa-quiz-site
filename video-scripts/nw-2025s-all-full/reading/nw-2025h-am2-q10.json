@@ -134,7 +134,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。リップです。",
+      "say": "正解はエ。リップは、経路情報の交換にユーディーピーを使います。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -146,7 +146,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "リップは、経路情報を交換する際にユーディーピーを使います。経路制御の目的と、その情報を運ぶプロトコルを分けて考えます。",
+      "say": "エは、リップでした。経路情報は、ある宛先へ向かうときに、次にどの機器に渡すかを決める手掛かりです。リップは機器同士でその情報をやり取りするために、ユーディーピーを使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アのビージーピーは、ティーシーピーで経路情報を交換します。",
+      "say": "アは、ビージーピーでした。経路情報を交換しますが、使うのは接続を確立するティーシーピーです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イのオーエスピーエフは、ティーシーピーやユーディーピーを使わず、アイピーで直接運びます。",
+      "say": "イは、オーエスピーエフでした。経路情報を交換しますが、アイピーの中に直接入れて届けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウのラープは、マックアドレスを基にアイピーアドレスを得るためのプロトコルで、経路情報を交換するルーティングプロトコルではありません。",
+      "say": "ウは、ラープでした。機器のマックアドレスからアイピーアドレスを調べる方式です。何台もの機器を経由する道順を決める役割とは別です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -190,7 +190,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "経路情報の交換にユーディーピーを使うのは、リップです。",
+      "say": "経路を決める役割と、その情報を何に載せて運ぶかを分けて考えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -224,7 +224,7 @@
       "verdict": "incorrect",
       "judgement_span": "RARP",
       "error_span": "RARP",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-4"
       ]
@@ -301,6 +301,37 @@
     {
       "claim": "解説で補足した用語・仕様・判断基準",
       "source": "https://www.rfc-editor.org/rfc/rfc903.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "経路情報を何で運ぶか",
+      "rows": [
+        [
+          "RIP",
+          "UDP"
+        ],
+        [
+          "BGP",
+          "TCP"
+        ],
+        [
+          "OSPF",
+          "IPに直接載せる"
+        ],
+        [
+          "RARP",
+          "経路交換ではなく、アドレスを調べる"
+        ]
+      ],
+      "caption": "経路の情報をUDPで交換するのはRIP"
     }
   ]
 }

@@ -134,7 +134,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。データの生成から利活用までのプロセスと一連のコントロールを確認する方法です。",
+      "say": "正解はウ。データが生まれて使われるまでを順に追い、各段階の確認の仕組みを見ます。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -146,7 +146,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ウォークスルー法では、データが生まれてから利用されるまでの業務の流れを追い、一連のコントロールも確認します。流れを通して確かめるウが該当します。",
+      "say": "ウは、データが生まれてから、入力、処理、出力、利用までを見る、でした。監査でいうコントロールは、思い違いや不正を防ぐために途中に入れた確認などです。ウォークスルーでは、例として一つの取引を追い、各段階で確認が働いているかを調べます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、資料や文書の内容を調べる文書点検です。",
+      "say": "アは、機密データの保管に関する文書を入手して点検する、でした。資料を見て事実を裏付ける方法です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、関係者に口頭で質問し回答を得る、インタビューによる確認です。",
+      "say": "イは、担当する人に口頭で問い合わせる、でした。これは、運用の担当者から説明を聞く方法です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは、テストデータを実際に処理させ、期待する出力と比べる方法です。",
+      "say": "エは、テストのデータでプログラムを動かし、結果が予想どおりかを見る、でした。プログラムの動作を検査しています。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -190,7 +190,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ウォークスルー法は、データと統制の流れを一連のプロセスとして追います。",
+      "say": "ウォークスルーは、一連の仕事を始めから終わりまでたどり、途中の確認のしかたを確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -204,7 +204,7 @@
       "verdict": "incorrect",
       "judgement_span": "機密データの保管状況に関する資料及び文書類を入手し、内容を点検する。",
       "error_span": "機密データの保管状況に関する資料及び文書類を入手し、内容を点検する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-2"
       ]
@@ -214,7 +214,7 @@
       "verdict": "incorrect",
       "judgement_span": "システムの運用状況について、関係者に口頭で問い合わせ、回答を入手する。",
       "error_span": "システムの運用状況について、関係者に口頭で問い合わせ、回答を入手する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-3"
       ]
@@ -248,6 +248,33 @@
     {
       "claim": "主催団体が公表した正答。正本データと異なる2問はcheck.jsonに記録。",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_ans.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "steps",
+      "title": "ウォークスルーで取引をたどる",
+      "rows": [
+        [
+          "生成・入力",
+          "データが生まれ、入力される"
+        ],
+        [
+          "処理・出力",
+          "データが処理され、結果が出る"
+        ],
+        [
+          "利活用",
+          "結果を実際に使う"
+        ]
+      ],
+      "caption": "各段階に組み込まれたコントロールも確認"
     }
   ]
 }

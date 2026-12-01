@@ -134,7 +134,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。送信元を標的に偽装し、多数のディーエヌエスサーバの応答を標的へ集中させる攻撃です。",
+      "say": "正解はウ。第三者の応答が一か所に集中するサービス妨害です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -146,7 +146,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ディーアールドスでは、送信元を標的のアドレスに偽装して別のサーバへ要求を送り、その応答を標的へ集中させます。ディーエヌエスサーバを反射役として利用するウが該当します。",
+      "say": "ウは、第三者のサーバーから来る応答でサービスが妨害される、でした。こうした応答が大量に届くと、正規の利用者の通信が通りにくくなります。対応時は、通信事業者と協力して流入を抑えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、対策が提供される前の脆弱性を悪用する、ゼロデイ攻撃に該当します。",
+      "say": "アは、対策がまだ提供されていない弱点を突かれる、でした。ゼロデイという呼び方は、対策が間に合わない時期に着目しています。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、接続要求を繰り返して資源を使わせる、シンフラッド攻撃です。",
+      "say": "イは、接続の処理で空きがなくなる、でした。着目するのは、他のサーバーの応答ではなく、対象自身が接続を受け付ける際の負荷です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは、長時間の通信によって接続を占有する低速なサービス妨害で、第三者からの反射を使う説明ではありません。",
+      "say": "エは、接続が長時間占有される、でした。接続の空きが減る仕組みで、第三者の応答が集中する場合とは区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -190,7 +190,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ディーアールドスは、送信元の偽装と第三者サーバからの反射応答が特徴です。",
+      "say": "ディーアールドスを見分ける手掛かりは、第三者の応答が集中することです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -204,7 +204,7 @@
       "verdict": "incorrect",
       "judgement_span": "サーバの可用性を脅かす脆弱性が発見されてから対策が提供されるまでの間に、その脆弱性を攻撃者が悪用することによって、標的のサーバのリソースを枯渇させ、利用を妨害する。",
       "error_span": "サーバの可用性を脅かす脆弱性が発見されてから対策が提供されるまでの間に、その脆弱性を攻撃者が悪用することによって、標的のサーバのリソースを枯渇させ、利用を妨害する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-2"
       ]
@@ -214,7 +214,7 @@
       "verdict": "incorrect",
       "judgement_span": "最初の接続要求 (SYN) パケットを繰り返し送信することによって、標的のサーバの利用可能なメモリを枯渇させ、利用を妨害する。",
       "error_span": "最初の接続要求 (SYN) パケットを繰り返し送信することによって、標的のサーバの利用可能なメモリを枯渇させ、利用を妨害する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-3"
       ]
@@ -234,7 +234,7 @@
       "verdict": "incorrect",
       "judgement_span": "多数の HTTP リクエストを長期間掛けて送信し続けることによって、標的の Web サーバのセッションを占有し、利用を妨害する。",
       "error_span": "多数の HTTP リクエストを長期間掛けて送信し続けることによって、標的の Web サーバのセッションを占有し、利用を妨害する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-4"
       ]
@@ -279,6 +279,33 @@
     {
       "claim": "解説で補足した用語・仕様・判断基準",
       "source": "https://www.rfc-editor.org/rfc/rfc5358.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "サービス妨害を見分ける手掛かり",
+      "rows": [
+        [
+          "DRDoS",
+          "第三者からの応答が集中する"
+        ],
+        [
+          "ゼロデイ",
+          "対策が提供される前の脆弱性"
+        ],
+        [
+          "接続資源の枯渇",
+          "接続の処理や占有が負荷になる"
+        ]
+      ],
+      "caption": "対策は観測された通信と負荷に合わせて選ぶ"
     }
   ]
 }

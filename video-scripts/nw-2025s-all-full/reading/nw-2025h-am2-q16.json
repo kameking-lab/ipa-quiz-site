@@ -134,7 +134,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。個人認証用証明書はアイシーカードにも格納でき、利用するピーシーを特定の1台に限定する必要はないという記述です。",
+      "say": "正解はウ。アイシーカードに個人認証用の証明書を入れて使えます。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -146,7 +146,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "個人認証に使う証明書と対応する秘密鍵は、アイシーカードなどの媒体で管理できます。対応する環境があれば別のピーシーでも利用でき、特定の1台に限定する必要はありません。",
+      "say": "ウは、証明書をアイシーカードに入れ、特定のパソコンに縛られず使える、でした。個人認証は、通信相手が本人だと確かめることです。証明書とそれに対応する秘密鍵を安全に管理できるカードなら、対応する環境で使えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、サーバ証明書にアイピーアドレスが必須としていますが、ドメイン名でサーバを識別する証明書も使われます。アイピーアドレスの変更だけで必ず再取得が必要になるわけではありません。",
+      "say": "アは、サーバー証明書にアイピーアドレスが必須、でした。ウェブサイトの名前を使う証明書もあります。この場合、名前が同じなら、住所に当たるアイピーアドレスの変更だけで取り直す必要はありません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イの鍵長を128ビット未満で任意に指定するという説明は異なります。使用する暗号方式に応じた鍵長で通信します。",
+      "say": "イは、共通鍵を128ビット未満で自由に決める、でした。鍵の長さは、通信で選ぶ暗号方式が定めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エの利用者登録は必須ではありません。利用者の事前登録なしに閲覧できるウェブサイトでも、ティーエルエスを利用できます。",
+      "say": "エは、事前の利用者登録が必須、でした。登録を求めない公開サイトでも、ティーエルエスで通信を保護できます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -190,7 +190,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "個人認証の証明書は、カードなどで管理すれば特定のピーシーに固定せず利用できます。",
+      "say": "ティーエルエスの証明書は、サーバーや利用者が誰かを確かめるために使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -214,7 +214,7 @@
       "verdict": "incorrect",
       "judgement_span": "TLS で使用する共通鍵の長さは,128ビット未満で任意に指定する。",
       "error_span": "TLS で使用する共通鍵の長さは,128ビット未満で任意に指定する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-3"
       ]
@@ -234,7 +234,7 @@
       "verdict": "incorrect",
       "judgement_span": "TLS は Web サーバと特定の利用者が通信するためのプロトコルであり, Web サーバへの事前の利用者登録が不可欠である。",
       "error_span": "TLS は Web サーバと特定の利用者が通信するためのプロトコルであり, Web サーバへの事前の利用者登録が不可欠である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-4"
       ]
@@ -283,6 +283,33 @@
     {
       "claim": "解説で補足した用語・仕様・判断基準",
       "source": "https://www.rfc-editor.org/rfc/rfc5280.html#section-4.2.1.6"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "TLSの証明書と鍵",
+      "rows": [
+        [
+          "サーバー証明書",
+          "ドメイン名などで通信先を確認"
+        ],
+        [
+          "個人認証用証明書",
+          "条件がそろえばICカードで持ち運べる"
+        ],
+        [
+          "暗号化する鍵",
+          "使う暗号方式が長さを定める"
+        ]
+      ],
+      "caption": "サーバーの本人確認と利用者の本人確認を区別する"
     }
   ]
 }

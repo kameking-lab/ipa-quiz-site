@@ -134,7 +134,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。100メートルです。",
+      "say": "正解はイ。最大で100メートルです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -146,7 +146,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "設問で指定されたテンジーベースティーとカテゴリ6エーの組合せでは、最大ケーブル長は100メートルです。方式だけでなく、ケーブルカテゴリまで組み合わせて判断します。",
+      "say": "イは、100メートルでした。この長さは、テンジーベースティーでカテゴリ6エーのケーブルを使うという、問題の組合せで決まります。アの55メートル、ウの200メートル、エの500メートルは、この組合せの規格上の最大長と一致しません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "テンジーベースティーでカテゴリ6エーを使う場合は、最大100メートルです。",
+      "say": "ケーブルの最大長は、通信方式とケーブルのカテゴリを組にして確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "verdict": "incorrect",
       "judgement_span": "55m",
       "error_span": "55m",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-1"
       ]
@@ -191,7 +191,7 @@
       "verdict": "incorrect",
       "judgement_span": "200m",
       "error_span": "200m",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-1"
       ]
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "500m",
       "error_span": "500m",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-1"
       ]
@@ -257,6 +257,29 @@
     {
       "claim": "主催団体が公表した正答。正本データと異なる2問はcheck.jsonに記録。",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_nw_am2_ans.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "10GBASE-Tとカテゴリ6A",
+      "rows": [
+        [
+          "規格",
+          "IEEE 802.3-2022"
+        ],
+        [
+          "最大ケーブル長",
+          "100 m"
+        ]
+      ],
+      "caption": "設問のケーブルと方式の組合せ",
+      "pinned_numbers": [
+        "カテゴリ 6A",
+        "最大 100 m"
+      ],
+      "progressive": true
     }
   ]
 }

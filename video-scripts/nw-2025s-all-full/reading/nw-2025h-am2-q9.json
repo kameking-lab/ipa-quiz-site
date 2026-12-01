@@ -134,7 +134,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。リンク確立フェーズの後に認証プロトコルを実行することができるという記述です。",
+      "say": "正解はエ。回線をつないだ後、必要に応じて認証できます。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -146,7 +146,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ピーピーピーでは、まずリンクを確立し、その後、必要に応じて認証を行うことができます。リンク確立の後に認証プロトコルを実行できる、というエが適切です。",
+      "say": "エは、リンクを確立した後に認証できる、でした。ピーピーピーは、二つの機器を直接つないでデータをやり取りする約束です。まず通信条件を決め、続いて必要なら相手を認証します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アの専用線では使用できないという制限はありません。ピーピーピーは二点間のリンクで利用できます。",
+      "say": "アは、専用線では使えない、でした。二点を直接つなぐ専用線でもピーピーピーは使えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イの半二重専用という説明は異なります。ピーピーピーは全二重のリンクで使われます。",
+      "say": "イは、半二重専用、でした。半二重は、片側ずつ交代で送る方法です。ピーピーピーは、両方向へ同時に送れる全二重のリンクで使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウの非同期式だけに限定する説明は異なります。同期と非同期のリンクを扱えます。",
+      "say": "ウは、非同期式のプロトコル、でした。ビットを送る拍子を合わせる同期式と、送るまとまりごとに区切る非同期式の両方を扱います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -190,7 +190,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ピーピーピーでは、リンク確立の後に認証を行えます。",
+      "say": "ピーピーピーは、二点間のリンクを確立してから認証に進みます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -263,6 +263,33 @@
     {
       "claim": "解説で補足した用語・仕様・判断基準",
       "source": "https://www.rfc-editor.org/rfc/rfc1662.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "steps",
+      "title": "PPPで通信を始める",
+      "rows": [
+        [
+          "リンク確立",
+          "二点間で通信条件を合わせる"
+        ],
+        [
+          "認証",
+          "必要な場合に相手を確認"
+        ],
+        [
+          "通信開始",
+          "ネットワーク層の設定を済ませて送受信"
+        ]
+      ],
+      "caption": "認証はリンク確立の次で、設定により省略できる"
     }
   ]
 }

@@ -134,7 +134,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。エラーログ取得機能です。",
+      "say": "正解はア。エラーログで原因の調査が速くなります。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -146,7 +146,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "エラーログがあれば、障害の発生箇所や状況を調べやすくなります。原因特定を速めて復旧作業を短縮できるので、平均修復時間を短くするのに役立ちます。",
+      "say": "アは、エラーの記録を取る機能、でした。記録を読むと、いつどこで故障したかを絞れます。調査が速ければ復旧までの時間が短くなり、エムティーティーアール、つまり平均修復時間を下げられます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イのビット誤り訂正は、誤りが故障として表面化するのを防ぐ側の機能です。",
+      "say": "イは、記憶装置でビットの誤りを直す、でした。誤りが故障として現れるのを防ぐ働きがあります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウの命令再試行は、一時的な誤りから処理を回復させ、動作の継続に役立ちます。",
+      "say": "ウは、命令の実行をやり直す、でした。一時的に失敗しても処理を続けられる場合があるので、故障が表に出にくくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エの予防保全は、故障が起きる前に保守して故障を防ぐための活動です。",
+      "say": "エは、予防保全でした。機器が壊れる前に点検や交換をするので、故障から次の故障までの間隔を延ばすのに役立ちます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -190,7 +190,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "障害が起きた後の調査と復旧を速める機能は、平均修復時間の短縮につながります。",
+      "say": "エムティービーエフは故障まで動く時間、エムティーティーアールは故障してから直す時間です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -214,7 +214,7 @@
       "verdict": "incorrect",
       "judgement_span": "記憶装置のビット誤り訂正機能",
       "error_span": "記憶装置のビット誤り訂正機能",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-2"
       ]
@@ -224,7 +224,7 @@
       "verdict": "incorrect",
       "judgement_span": "命令再試行機能",
       "error_span": "命令再試行機能",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-3"
       ]
@@ -260,6 +260,29 @@
     {
       "claim": "主催団体が公表した正答。正本データと異なる2問はcheck.jsonに記録。",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_nw_am2_ans.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "timeline",
+      "title": "故障の前と後で見る指標",
+      "rows": [
+        [
+          "MTBF",
+          "故障と故障の間の動作時間。点検や誤り訂正などで延ばす"
+        ],
+        [
+          "MTTR",
+          "故障から復旧までの時間。ログで調査を速める"
+        ]
+      ],
+      "caption": "エラーログは故障の後の原因調査に役立つ"
     }
   ]
 }

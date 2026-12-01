@@ -149,7 +149,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。1418オクテットです。",
+      "say": "正解はイ。基本フレームは1418オクテットです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -161,7 +161,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "指定された範囲は宛先アドレスからエフシーエスまでです。宛先6、送信元6、長さ又はタイプ2、データ1400、エフシーエス4オクテットを足すと、1418オクテットになります。プリアンブルなどは、この設問の範囲に含めません。",
+      "say": "条件は、データが1400オクテットで、数えるのは宛先から誤り確認用のエフシーエスまでです。オクテットは8ビットをひとまとめにした単位です。宛先6、送信元6、長さか種類の欄2、末尾のエフシーエス4を足すと、データ以外は18です。1400に18を足すので、イの1418オクテットです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "フレーム長は、設問が指定する先頭と末尾を確かめて計算します。",
+      "say": "数える区間を先に確かめると、データの前後に足す部分が決まります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -257,6 +257,34 @@
     {
       "claim": "主催団体が公表した正答。正本データと異なる2問はcheck.jsonに記録。",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_nw_am2_ans.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "基本フレームの長さ",
+      "rows": [
+        [
+          "アドレス",
+          "宛先6 ＋ 送信元6"
+        ],
+        [
+          "種類の欄と末尾",
+          "2 ＋ FCS 4"
+        ],
+        [
+          "データを足す",
+          "1400 ＋ 18 ＝ 1418オクテット"
+        ]
+      ],
+      "caption": "指定された宛先アドレスからFCSまでを数える",
+      "pinned_numbers": [
+        "データ 1400オクテット",
+        "宛先～FCS",
+        "1オクテット ＝ 8ビット"
+      ],
+      "progressive": true
     }
   ]
 }

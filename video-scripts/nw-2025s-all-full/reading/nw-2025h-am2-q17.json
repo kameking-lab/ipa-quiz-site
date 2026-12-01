@@ -134,7 +134,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。漏れる電磁波を傍受する攻撃と、電磁波を遮蔽する対策です。",
+      "say": "正解はイ。機器から漏れる電磁波を遮る対策です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -146,7 +146,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "テンペスト攻撃は、機器から漏れる電磁波を傍受して表示内容などを推定する攻撃です。漏れる電磁波を遮蔽する対策を組み合わせたイが適切です。",
+      "say": "イは、機器から漏れる電磁波を通じて表示内容が知られる危険と、その電磁波を遮る対策、でした。通信回線の安全を確保していても、機器からの漏えいは別に対策します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは通信内容の改ざんと、その検知の対策です。",
+      "say": "アは、通信データを書き換えられたことを署名で見つける、でした。ここで守る対象は通信データの中身です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウはマクロマルウェアへの対策で、漏えい電磁波を防ぐものではありません。",
+      "say": "ウは、マクロで動く悪意あるプログラムを対策ソフトで防ぐ、でした。マクロは操作を自動化する小さなプログラムです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは無線通信の盗聴への対策です。通信を暗号化しても、ディスプレイなどから漏れる電磁波への対策にはそのまま置き換えられません。",
+      "say": "エは、無線通信の中身を暗号で保護する、でした。ディスプレイなどの機器から出る電磁波には、機器側の遮蔽で対策します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -190,7 +190,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "意図した通信以外の漏えい電磁波を狙う攻撃には、物理的な遮蔽で対処します。",
+      "say": "テンペスト対策では、通信そのものに加え、機器から出る電磁波による情報漏えいを防ぎます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -204,7 +204,7 @@
       "verdict": "incorrect",
       "judgement_span": "通信路の途中でパケットの内容を改ざんする攻撃であり、その対策としては、デジタル署名を利用して改ざんを検知する。",
       "error_span": "通信路の途中でパケットの内容を改ざんする攻撃であり、その対策としては、デジタル署名を利用して改ざんを検知する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-2"
       ]
@@ -224,7 +224,7 @@
       "verdict": "incorrect",
       "judgement_span": "マクロマルウェアを使う攻撃であり、その対策としては、マルウェア対策ソフトを導入し、最新のマルウェア定義ファイルを適用する。",
       "error_span": "マクロマルウェアを使う攻撃であり、その対策としては、マルウェア対策ソフトを導入し、最新のマルウェア定義ファイルを適用する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-3"
       ]
@@ -255,6 +255,37 @@
     {
       "claim": "主催団体が公表した正答。正本データと異なる2問はcheck.jsonに記録。",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_nw_am2_ans.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "対策と守る場所",
+      "rows": [
+        [
+          "機器の電磁波漏れ",
+          "電磁波を遮る"
+        ],
+        [
+          "通信中の改ざん",
+          "デジタル署名などで検知"
+        ],
+        [
+          "無線通信の内容",
+          "暗号化で保護"
+        ],
+        [
+          "マクロマルウェア",
+          "マルウェア対策を適用"
+        ]
+      ],
+      "caption": "情報が漏れる場所に合わせて対策を選ぶ"
     }
   ]
 }

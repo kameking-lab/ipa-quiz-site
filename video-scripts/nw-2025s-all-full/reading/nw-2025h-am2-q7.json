@@ -134,7 +134,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。アイピーヘッダーのプロトコル番号です。",
+      "say": "正解はア。アイピーの先頭にあるプロトコル番号で確認できます。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -146,7 +146,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "アイピーブイフォーのプロトコル番号は、アイピーの中で運ぶデータのプロトコルを示します。そのため、アイシーエムピーかどうかはアイピーヘッダーで判断できます。",
+      "say": "アは、アイピーヘッダーのプロトコル番号、でした。ヘッダーは、データの先頭に付く名札です。アイピーブイフォーでは、その名札に中身の種類を書く欄があり、アイシーエムピーかどうかが分かります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イのイーサタイプは、イーサネットフレームで運ぶデータがアイピーかどうかなどを示す情報で、その中身がアイシーエムピーかまでは示しません。",
+      "say": "イは、マックヘッダーのイーサタイプ、でした。これはイーサネットが運ぶ中身を表します。まずアイピーブイフォーと分かる段階で、その先にアイシーエムピーが入るかは別の欄で調べます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウのティーシーピーのフラグは接続制御などに使います。アイシーエムピーのデータをティーシーピーヘッダーで識別するものではありません。",
+      "say": "ウは、ティーシーピーのコントロールフラグ、でした。接続を始めたり終えたりするための印で、ティーシーピーの通信で使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エの宛先ポート番号は、ユーディーピーの通信相手のアプリケーションを区別する情報です。",
+      "say": "エは、ユーディーピーの宛先ポート番号、でした。これは、受け取るアプリを振り分ける番号です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -190,7 +190,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "どのヘッダーを見るかは、何の中に入ったデータを識別したいかで決めます。",
+      "say": "アイピーパケットの中身の種類は、アイピーヘッダーにあるプロトコル番号で分かります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -224,7 +224,7 @@
       "verdict": "incorrect",
       "judgement_span": "TCP ヘッダーのコントロールフラグ",
       "error_span": "TCP ヘッダーのコントロールフラグ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-3"
       ]
@@ -234,7 +234,7 @@
       "verdict": "incorrect",
       "judgement_span": "UDP ヘッダーの宛先ポート番号",
       "error_span": "UDP ヘッダーの宛先ポート番号",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-4"
       ]
@@ -289,6 +289,33 @@
     {
       "claim": "解説で補足した用語・仕様・判断基準",
       "source": "https://www.rfc-editor.org/rfc/rfc791.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "table",
+      "title": "ヘッダーの欄が示すこと",
+      "rows": [
+        [
+          "IP プロトコル番号",
+          "IPが運ぶデータの種類"
+        ],
+        [
+          "イーサタイプ",
+          "イーサネットが運ぶデータの種類"
+        ],
+        [
+          "TCPフラグ・UDPポート",
+          "接続制御・アプリの振り分け"
+        ]
+      ],
+      "caption": "ICMPかどうかを示すのは、IPのヘッダー"
     }
   ]
 }

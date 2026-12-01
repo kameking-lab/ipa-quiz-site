@@ -14,6 +14,7 @@ import subprocess
 import unicodedata
 
 HERE = pathlib.Path(__file__).resolve().parent
+BASELINE = 'b8dec90a0f5a4827b7d5310843a4f2707a8fa932'
 REPO = HERE.parents[1]
 ROLES = set('title figure_notice prompt condition figure_overview choice ask reveal reason summary recap opening_note cta'.split())
 TRANSFORMS = set('format label number_unit formula figure oral_reference oral_syntax'.split())
@@ -47,6 +48,7 @@ def main():
         questions.update({q['id']: q for q in json.loads(text[text.index('[\n'):text.rindex(']') + 1])})
     cloud = json.loads(git_show(manifest['brief_revision'], 'ops/video/cloud-units.json'))
     unit = next(u for u in cloud['@kakomon-ai'] if u['unitId'] == 'nw-2025s-all-full')
+    held = {q['question_id']: q for q in manifest['held']}
     results = []
     global_failures = []
     if manifest['unitId'] != unit['unitId'] or manifest['channel'] != unit['channelHandle']:
@@ -63,7 +65,8 @@ def main():
     if actual & excluded:
         global_failures.append('除外指定の問題を収録している')
     for qid in unit['questionIds']:
-        failures, warnings = [], []
+        failures = []
+        warnings = [w['detail'] for w in manifest.get('original_reading_warnings', []) if w['question_id'] == qid]
         def require(ok, message):
             if not ok:
                 failures.append(message)
@@ -153,10 +156,51 @@ def main():
                 require(exp['reason_mode'] in ['detailed', 'brief', 'omitted_trivial'], lab + ': reason_mode不正')
                 require(bool(exp['covered_by']) and all(any(s['id'] == target and s['role'] == 'reason' for s in segments) for target in exp['covered_by']), lab + ': 解説との対応が不正')
             official = OFFICIAL[q['session']][q['qNumber']]
-            require(q['answer'] == official, 'K-5 入力不一致: data/questions=' + q['answer'] + ' / IPA公式解答=' + official + '。データ保持の指定に従い書換えず、当該問の合成を止める。')
+            if qid in held:
+                require(q['answer'] == held[qid]['data_label'] and official == held[qid]['official_label']
+                        and q['answer'] != official and bool(held[qid]['reason']), '保留理由又は正答ラベルが不一致')
+            else:
+                require(q['answer'] == official, 'K-5 問題データとIPA公式正答のラベルが不一致')
+
             if q['answer'] == official:
                 require(reveals[0]['say'].startswith('正解は' + official + '。'), '正解ラベルの発話不一致')
-            results.append({'question_id': qid, 'status': 'FAIL' if failures else 'PASS', 'checks': {'required_fields': True, 'source_refs_prompt_and_all_choices': True, 'no_raw_symbols_in_say': True, 'data_answer_label_match': original['answer_official_label'] == q['answer'], 'official_answer_label_match': q['answer'] == official}, 'failures': failures, 'warnings': warnings, 'sha256': hashlib.sha256(path.read_bytes()).hexdigest()})
+
+            prior = json.loads(git_show(BASELINE, path.resolve().relative_to(REPO).as_posix()))
+            editable_roles = {'reveal', 'reason', 'summary'}
+            def protected(doc):
+                return {key: (
+                    [dict(seg, say=None) if seg['role'] in editable_roles else seg for seg in value]
+                    if key == 'segments' else value
+                ) for key, value in doc.items()
+                    if key not in {'explanations', 'visuals', 'imageUrls', 'original_pages'}}
+            if qid in held:
+                require(data == prior, '保留問の台本が変更された')
+            else:
+                require(protected(data) == protected(prior), '正答発表前の読み上げか元データが変更された')
+                require(all(a['say'] != b['say'] for a,b in zip(segments, prior['segments'])
+                            if a['role'] in editable_roles), '未改稿の正解発表・解説がある')
+            if len(data['ask']['text']) > 60:
+                warnings.append('問い直しが60字を超えるため、元の発話を保持。')
+            images = q.get('imageUrls') or []
+            require(data.get('imageUrls', []) == images and
+                    all((REPO / 'public' / url.lstrip('/')).is_file() for url in images),
+                    '現存の原図と画像参照が不一致')
+            if q['session'] == 'am1' and q['qNumber'] == 15:
+                require(any(f['kind'] == 'figure' and (folder / f['path']).is_file()
+                            for f in data.get('original_pages', [])), '公式の図が欠落')
+            eligible = {seg['id'] for seg in segments if seg['role'] in {'reason', 'summary', 'recap'}}
+            used = set()
+            visuals = data.get('visuals', [])
+            for v in visuals:
+                targets = v['after_segment'] if isinstance(v['after_segment'], list) else [v['after_segment']]
+                require(bool(targets) and set(targets) <= eligible and not used.intersection(targets), '解説スライドの参照先不正')
+                used.update(targets)
+                rows = v['rows']
+                require(1 <= len(rows) <= 4 and all(len(row) >= 2 and all(row) for row in rows), '解説スライドの行の構成不正')
+            pins = {'am1': {1, 3, 4, 5, 6, 7, 18, 20, 29}, 'am2': {2, 3}}
+            if qid not in held and q['qNumber'] in pins[q['session']]:
+                require(any(v.get('pinned_numbers') for v in visuals), '計算に使用する値の固定表示なし')
+            results.append({'question_id': qid, 'status': 'FAIL' if failures else 'HELD' if qid in held else 'PASS', 'checks': {'required_fields': True, 'source_refs_prompt_and_all_choices': True, 'no_raw_symbols_in_say': True, 'data_answer_label_match': original['answer_official_label'] == q['answer'], 'official_answer_label_match': q['answer'] == official}, 'failures': failures, 'warnings': warnings, 'sha256': hashlib.sha256(path.read_bytes()).hexdigest()})
         except (OSError, ValueError, KeyError, TypeError, IndexError) as err:
             results.append({'question_id': qid, 'status': 'FAIL', 'failures': failures + [type(err).__name__ + ': ' + str(err)], 'warnings': warnings})
     # Check flags report their actual categories, including failures in malformed inputs.
@@ -167,10 +211,12 @@ def main():
             result['checks']['source_refs_prompt_and_all_choices'] = not any('source_ref' in e or '本文を読む' in e or '全肢' in e or '選択肢' in e and '発話' in e for e in failures)
             result['checks']['no_raw_symbols_in_say'] = not any('未変換記号' in e for e in failures)
     passed = sum(r['status'] == 'PASS' for r in results)
-    report = {'unitId': unit['unitId'], 'checked_at': datetime.datetime.now(datetime.timezone.utc).isoformat(), 'source_revision': revision, 'brief_revision': manifest['brief_revision'], 'status': 'PASS' if passed == len(results) and not global_failures else 'FAIL', 'scope': '台本JSONの機械検査。参照の網羅は内容の意味的一致を保証しない。音声合成・かなquery・ASR・動画・別モデル査読は未実施。', 'summary': {'expected_questions': len(expected), 'checked_questions': len(results), 'passed_questions': passed, 'failed_questions': len(results)-passed, 'global_failures': len(global_failures), 'warnings': sum(len(r['warnings']) for r in results)}, 'global_failures': global_failures, 'official_answer_verification': {'source': unit['answerUrlsFromData'], 'pdf_sha256': OFFICIAL_PDF_SHA256}, 'reading_notes': manifest.get('reading_notes', []), 'results': results}
+    failed = sum(r['status'] == 'FAIL' for r in results)
+    held_count = sum(r['status'] == 'HELD' for r in results)
+    report = {'revision_baseline': BASELINE, 'held': manifest['held'], 'unitId': unit['unitId'], 'checked_at': datetime.datetime.now(datetime.timezone.utc).isoformat(), 'source_revision': revision, 'brief_revision': manifest['brief_revision'], 'status': 'FAIL' if failed or global_failures else 'PASS_WITH_HELD' if held_count else 'PASS', 'scope': '台本JSONの機械検査。参照の網羅は内容の意味的一致を保証しない。音声合成・かなquery・ASR・動画・別モデル査読は未実施。', 'summary': {'expected_questions': len(expected), 'checked_questions': len(results), 'passed_questions': passed, 'failed_questions': failed, 'held_questions': held_count, 'global_failures': len(global_failures), 'warnings': sum(len(r['warnings']) for r in results)}, 'global_failures': global_failures, 'official_answer_verification': {'source': unit['answerUrlsFromData'], 'pdf_sha256': OFFICIAL_PDF_SHA256}, 'reading_notes': manifest.get('reading_notes', []), 'results': results}
     (folder / 'check.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
     print(json.dumps({'status': report['status'], **report['summary']}, ensure_ascii=False))
-    return 0 if report['status'] == 'PASS' else 1
+    return 1 if failed or global_failures else 0
 
 if __name__ == '__main__':
     raise SystemExit(main())

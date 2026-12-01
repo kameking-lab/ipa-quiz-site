@@ -134,7 +134,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。本番とほぼ同じ構成でリリース前の最終テストを行う環境です。",
+      "say": "正解はエ。本番に近い構成で、公開前の最終確認に使う環境です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -146,7 +146,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ステージング環境は、本番に近い構成で、リリース直前の最終確認を行うための環境です。構成の違いで本番だけ問題が起きることを減らす目的があります。",
+      "say": "エは、本番とほぼ同じ構成で最終テストをする、でした。ステージング環境が本番に似ていると、開発中には見えなかった設定や機器の違いによる問題を、公開前に見つけやすくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、開発中に動作確認やデバッグを行う開発環境です。",
+      "say": "アは、変更するたびにプログラムを動かして修正を確かめる、でした。これは開発中に使う環境です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、一般の利用者に試してもらうベータテストの環境です。",
+      "say": "イは、一般の利用者にベータ版を試してもらう、でした。使ってもらって意見や不具合の報告を集めるテストです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、内部と外部の間に設ける境界ネットワークの構成で、リリース前テストのための環境という意味ではありません。",
+      "say": "ウは、内部と外部の間に境界用のネットワークを置く、でした。これは通信を分けて保護するための構成です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -190,7 +190,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ステージングは、本番に近い構成で最終テストをする環境です。",
+      "say": "ステージング環境では、本番に近い条件をそろえて最後の動作確認をします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -215,7 +215,7 @@
       "verdict": "incorrect",
       "judgement_span": "開発者がプログラムを変更するたびに、サーバにプログラムを直接デプロイして動作を確認し、デバッグするための環境",
       "error_span": "開発者がプログラムを変更するたびに、サーバにプログラムを直接デプロイして動作を確認し、デバッグするための環境",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-2"
       ]
@@ -225,7 +225,7 @@
       "verdict": "incorrect",
       "judgement_span": "システムのベータ版を広く一般の利用者に公開してテストを実施してもらうことによって、問題点やバグを報告してもらう環境",
       "error_span": "システムのベータ版を広く一般の利用者に公開してテストを実施してもらうことによって、問題点やバグを報告してもらう環境",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-3"
       ]
@@ -235,7 +235,7 @@
       "verdict": "incorrect",
       "judgement_span": "保護するネットワークと外部ネットワークとの間に境界ネットワーク (DMZ)を設置して、セキュリティを高めたネットワーク環境",
       "error_span": "保護するネットワークと外部ネットワークとの間に境界ネットワーク (DMZ)を設置して、セキュリティを高めたネットワーク環境",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-4"
       ]
@@ -266,6 +266,33 @@
     {
       "claim": "主催団体が公表した正答。正本データと異なる2問はcheck.jsonに記録。",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_nw_am2_ans.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "timeline",
+      "title": "開発から公開まで",
+      "rows": [
+        [
+          "開発環境",
+          "変更の動作確認・デバッグ"
+        ],
+        [
+          "ステージング",
+          "本番に近い構成で最終テスト"
+        ],
+        [
+          "本番環境",
+          "利用者へのサービス提供"
+        ]
+      ],
+      "caption": "ステージングの役割は、本番に近い状態での公開前の確認"
     }
   ]
 }

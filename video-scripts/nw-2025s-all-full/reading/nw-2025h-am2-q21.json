@@ -134,7 +134,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。管理下の動的アイピーアドレスから管理外の25番ポートへの直接通信を遮断する対策です。",
+      "say": "正解はイ。利用者の端末から外部のメールサーバーへの直接の送信を制限します。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -146,7 +146,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "オーピー25ビーは、プロバイダーの利用者が、外部のメールサーバへ25番ポートで直接送信する通信を遮断する対策です。動的アドレスから管理外のネットワークへの送信を止めるイが該当します。",
+      "say": "イは、プロバイダーの管理下で一時的に割り当てたアドレスから、管理外の25番ポートへ直接つなぐ通信を止める、でした。25番はメールサーバー同士がメールを届けるときなどに使う入口です。利用者に、指定の送信経路を使ってもらうのが狙いです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、外部からの通信内容をシグネチャで判定する対策で、管理下から外へ向かう通信をポートで制限する方式とは異なります。",
+      "say": "アは、外から届く通信の中身で迷惑メールらしさを判断する、でした。オーピー25ビーが見ているのは、利用者側から外へ直接送る通信です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、逆引きの可否を判断材料にする方式です。",
+      "say": "ウは、送信元のアイピーアドレスから名前を調べられるかで選別する、でした。その確認を逆引きと呼びます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは、不正中継できるサーバかどうかを判断材料にする方式です。",
+      "say": "エは、不正にメールを中継できるサーバーからの通信を止める、でした。相手のサーバーの設定を基準にする対策です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -190,7 +190,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "オーピー25ビーは、管理下の利用者から外部への25番ポートの直接通信を制限します。",
+      "say": "オーピー25ビーでは、出ていく通信の向きと、外部の25番ポートへの直接接続が手掛かりです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -224,7 +224,7 @@
       "verdict": "incorrect",
       "judgement_span": "電子メール送信元のメールサーバについて DNSの逆引きができない場合,そのメールサーバからTCP ポート番号 25への通信を遮断する。",
       "error_span": "電子メール送信元のメールサーバについて DNSの逆引きができない場合,そのメールサーバからTCP ポート番号 25への通信を遮断する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-3"
       ]
@@ -234,7 +234,7 @@
       "verdict": "incorrect",
       "judgement_span": "電子メール不正中継の脆弱性をもつメールサーバから TCP ポート番号 25への通信を遮断する。",
       "error_span": "電子メール不正中継の脆弱性をもつメールサーバから TCP ポート番号 25への通信を遮断する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-4"
       ]
@@ -279,6 +279,33 @@
     {
       "claim": "解説で補足した用語・仕様・判断基準",
       "source": "https://www.rfc-editor.org/rfc/rfc5068.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "steps",
+      "title": "OP25Bが止める通信",
+      "rows": [
+        [
+          "送信元",
+          "ISP管理下の動的IPアドレス"
+        ],
+        [
+          "接続先",
+          "ISP管理外のTCP 25番ポート"
+        ],
+        [
+          "判定",
+          "利用者から外部への直接接続を遮断"
+        ]
+      ],
+      "caption": "メール本文の判定や送信元の逆引きとは別の仕組み"
     }
   ]
 }

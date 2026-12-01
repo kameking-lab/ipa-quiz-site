@@ -134,7 +134,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。パッシブです。",
+      "say": "正解はウ。パッシブを指定するコマンドです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -146,7 +146,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "パッシブコマンドを送ると、サーバがデータ転送用の接続を待ち受け、その接続先をクライアントに知らせます。クライアント側からデータ接続を開始するための指定なので、ウです。",
+      "say": "ウは、パッシブでした。この場合、サーバーがデータ転送用の入口を用意して、その番号をクライアントに返します。クライアントは教わった入口につなぎます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アのアカウントは、アカウント情報を指定するコマンドです。",
+      "say": "アは、アカウントでした。接続先の入口を尋ねる用途ではなく、アカウントの情報を渡す用途です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イのモードは、データの転送モードを指定するコマンドです。",
+      "say": "イは、モードでした。データをどのように区切って転送するかを指定します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エのポートは、クライアント側の待受け先をサーバに通知し、サーバ側からデータ接続するための指定です。",
+      "say": "エは、ポートでした。この場合は、クライアントが用意した入口をサーバーに知らせます。つなぎに行くのはサーバー側です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -190,7 +190,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "クライアントからデータ接続を開始する場合は、パッシブモードのコマンドを使います。",
+      "say": "パッシブではサーバーに入口を用意してもらい、クライアントからデータ用の接続を始めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -204,7 +204,7 @@
       "verdict": "incorrect",
       "judgement_span": "ACCT",
       "error_span": "ACCT",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-2"
       ]
@@ -214,7 +214,7 @@
       "verdict": "incorrect",
       "judgement_span": "MODE",
       "error_span": "MODE",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-3"
       ]
@@ -279,6 +279,33 @@
     {
       "claim": "解説で補足した用語・仕様・判断基準",
       "source": "https://www.rfc-editor.org/rfc/rfc959.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "FTPのデータ転送用接続",
+      "rows": [
+        [
+          "PASV",
+          "サーバーが待ち受け、クライアントがつなぐ"
+        ],
+        [
+          "PORT",
+          "クライアントが待ち受け、サーバーがつなぐ"
+        ],
+        [
+          "ACCT・MODE",
+          "アカウントの情報・転送モード"
+        ]
+      ],
+      "caption": "コマンド用の接続と、データを転送する接続を区別する"
     }
   ]
 }

@@ -149,7 +149,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。ライトスルーではキャッシュと主記憶の両方へ同時に書き込むという特徴です。",
+      "say": "正解はイ。ライトスルーは、キャッシュと主記憶の両方へ書き込みます。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -161,7 +161,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ライトスルーは、キャッシュへの書込みを主記憶にも反映します。このため、書き込んだ内容が主記憶にも保たれるというイが適切です。",
+      "say": "イは、キャッシュへの書込みを同時に主記憶にも反映する、でした。キャッシュは、近くに置いて素早く取り出せる小さな記憶です。同じデータを主記憶にも書くので、書き換えた値を両方で保てます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アのキャッシュだけへ書く動作は、ライトバック方式の特徴です。",
+      "say": "アは、ライトスルーでキャッシュだけへ書く、でした。キャッシュへ先に書き、主記憶への反映を後に回すのはライトバックです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、両方へ同時に書くというライトスルーの動作を、ライトバックと取り違えています。",
+      "say": "ウは、ライトバックで両方へ同時に書く、でした。両方を更新するのはライトスルーの動きです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは、書戻しが不要としていますが、ライトバックでは変更済みのデータを追い出す際、主記憶への書戻しが必要です。",
+      "say": "エは、ライトバックでデータを追い出す際、書き戻す必要がない、でした。書換え済みのデータは、追い出す前に主記憶へ戻します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -205,7 +205,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ライトスルーは主記憶にも書き、ライトバックは変更済みの内容を後で書き戻します。",
+      "say": "二つの方式は、主記憶をその都度更新するか、後で更新するかで分けられます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -239,7 +239,7 @@
       "verdict": "incorrect",
       "judgement_span": "ライトバック方式では、データをキャッシュメモリと主記憶の両方に同時に書き込むので、速度が遅い。",
       "error_span": "ライトバック方式では、データをキャッシュメモリと主記憶の両方に同時に書き込むので、速度が遅い。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-3"
       ]
@@ -263,6 +263,29 @@
     {
       "claim": "主催団体が公表した正答。正本データと異なる2問はcheck.jsonに記録。",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_nw_am2_ans.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "書込みを主記憶へ反映する時期",
+      "rows": [
+        [
+          "ライトスルー",
+          "書込みごとにキャッシュと主記憶へ反映"
+        ],
+        [
+          "ライトバック",
+          "まずキャッシュへ書き、変更した値は後で主記憶へ反映"
+        ]
+      ],
+      "caption": "ライトバックで変更済みのデータを追い出すときは書き戻す"
     }
   ]
 }

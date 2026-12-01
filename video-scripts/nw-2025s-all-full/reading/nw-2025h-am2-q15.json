@@ -134,7 +134,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。802.11エヌが2.4ギガヘルツ帯と5ギガヘルツ帯、802.11エーシーが5ギガヘルツ帯という組合せです。",
+      "say": "正解はウ。エヌは2.4と5、エーシーは5ギガヘルツ帯です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -146,7 +146,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "アイトリプルイー802.11エヌは、2.4ギガヘルツ帯と5ギガヘルツ帯で使われます。802.11エーシーは5ギガヘルツ帯です。この組合せを示すウが適切です。",
+      "say": "ウは、802.11エヌが2.4と5ギガヘルツ、802.11エーシーが5ギガヘルツ、でした。周波数帯とは電波の周波数をまとめた範囲です。アはエヌの5ギガヘルツが抜け、イはエーシーを2.4としています。エはエヌの2.4が抜け、エーシーに2.4を加えています。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "802.11エヌは2.4と5ギガヘルツ、802.11エーシーは5ギガヘルツです。",
+      "say": "二つの周波数帯に対応するのはエヌで、エーシーの周波数帯は5ギガヘルツです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "verdict": "incorrect",
       "judgement_span": "IEEE 802.11n: 2.4 GHz帯, IEEE 802.11ac: 5 GHz帯",
       "error_span": "IEEE 802.11n: 2.4 GHz帯, IEEE 802.11ac: 5 GHz帯",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-1"
       ]
@@ -181,7 +181,7 @@
       "verdict": "incorrect",
       "judgement_span": "IEEE 802.11n: 2.4 GHz帯,5 GHz帯, IEEE 802.11ac: 2.4 GHz帯",
       "error_span": "IEEE 802.11n: 2.4 GHz帯,5 GHz帯, IEEE 802.11ac: 2.4 GHz帯",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-1"
       ]
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "IEEE 802.11n: 5 GHz帯, IEEE 802.11ac: 2.4 GHz帯,5 GHz帯",
       "error_span": "IEEE 802.11n: 5 GHz帯, IEEE 802.11ac: 2.4 GHz帯,5 GHz帯",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-1"
       ]
@@ -247,6 +247,24 @@
     {
       "claim": "主催団体が公表した正答。正本データと異なる2問はcheck.jsonに記録。",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_nw_am2_ans.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "国内で使う無線LANの周波数帯",
+      "rows": [
+        [
+          "IEEE 802.11n",
+          "2.4 GHz帯・5 GHz帯"
+        ],
+        [
+          "IEEE 802.11ac",
+          "5 GHz帯"
+        ]
+      ],
+      "caption": "両方の規格を一組にして選ぶ"
     }
   ]
 }

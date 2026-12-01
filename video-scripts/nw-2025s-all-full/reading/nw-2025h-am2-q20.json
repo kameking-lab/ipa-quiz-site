@@ -134,7 +134,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。リソースレコードのデジタル署名を利用した正当性と完全性の検証です。",
+      "say": "正解はイ。名前解決の情報が正当な発行元から来ており、書き換えられていないか確かめます。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -146,7 +146,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ディーエヌエスセックでは、リソースレコードに付けられたデジタル署名を検証します。これにより、データの正当な出所と完全性を確かめられます。",
+      "say": "イは、リソースレコードをデジタル署名で確かめる、でした。リソースレコードは、サイトの名前に対応するアイピーアドレスなどを記録した情報です。署名が有効なら、正当な発行元の情報で途中の書換えがないと判断できます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アの再帰的問合せを広く受け付ける設定は、応答データを署名で検証する機能とは異なります。",
+      "say": "アは、問い合わせを受け付ける送信元を増やす、でした。サーバーの受付範囲を変える設定で、受け取った情報の確認とは別です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、サーバを二重化して可用性を高める対策です。",
+      "say": "ウは、サーバーを二重にして名前を引けるようにする、でした。一方が止まっても応答できるようにする対策です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは、共有する鍵を使ってディーエヌエスの更新要求などを認証する仕組みの説明で、応答のリソースレコードをデジタル署名で検証する機能とは異なります。",
+      "say": "エは、共通鍵で更新を依頼した相手を確認する、でした。誰が情報の更新を頼めるかの確認と、配られた情報の署名の確認を区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -190,7 +190,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ディーエヌエスセックは、署名によって名前解決のデータを検証します。",
+      "say": "ディーエヌエスセックは、名前を調べた結果の出所と、書換えの有無を署名で確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -204,7 +204,7 @@
       "verdict": "incorrect",
       "judgement_span": "DNS キャッシュサーバの設定によって、再帰的な問合せを受け付ける送信元の範囲が最大になるようにする。",
       "error_span": "DNS キャッシュサーバの設定によって、再帰的な問合せを受け付ける送信元の範囲が最大になるようにする。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-2"
       ]
@@ -224,7 +224,7 @@
       "verdict": "incorrect",
       "judgement_span": "ISPなどに設置されたセカンダリ DNS サーバを利用して権威 DNS サーバを二重化することによって、名前解決の可用性を高める。",
       "error_span": "ISPなどに設置されたセカンダリ DNS サーバを利用して権威 DNS サーバを二重化することによって、名前解決の可用性を高める。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-3"
       ]
@@ -268,6 +268,37 @@
     {
       "claim": "解説で補足した用語・仕様・判断基準",
       "source": "https://www.rfc-editor.org/rfc/rfc8945.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "DNSに関する対策の役割",
+      "rows": [
+        [
+          "DNSSEC",
+          "応答データの発行元と完全性を検証"
+        ],
+        [
+          "受付範囲",
+          "問い合わせを受け付ける相手を設定"
+        ],
+        [
+          "セカンダリDNS",
+          "サーバー停止時にも応答を続ける"
+        ],
+        [
+          "更新要求の認証",
+          "更新を要求できる相手を確認"
+        ]
+      ],
+      "caption": "DNSSECで検証するのは配布された応答データ"
     }
   ]
 }
