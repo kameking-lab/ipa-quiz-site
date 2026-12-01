@@ -1,0 +1,865 @@
+{
+  "question_id": "denken2-2023-primary-power-q04",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.shiken.or.jp/chief/upload/20230819_ch_second_q02.pdf",
+    "answer_url": "https://www.shiken.or.jp/chief/upload/20230819_ch_second_a01.pdf"
+  },
+  "original": {
+    "prompt": "次の文章は，電力系統の短絡容量と，この計算に関係するインピーダンスに関する記述である。文中の □ に当てはまる最も適切なものを解答群の中から選べ。",
+    "conditions": [
+      "地点 S の短絡容量 W_S [MV･A]は，同地点の単位法の基準電圧(定格電圧)を V_S[kV]，3 相短絡電流を I_S [kA]とするとき，次式で定義される。",
+      "W_S = √3 V_S × I_S",
+      "上式は，短絡地点 S 空欄1 正相インピーダンスの大きさを Z_S [p.u.]，単位法の系統基準容量を W_base [MV･A]とするとき，次式で記述できる。",
+      "W_S = 空欄2",
+      "Z_S は，複数母線系統では，一般に 空欄3 の駆動点インピーダンス要素として得られる。この Z_S は，系統規模が大きく，また系統が 空欄4 であるほど小さいため，そうした系統では短絡容量は大きくなる。これらの特徴から，短絡容量の大小はその地点近傍の 空欄5 能力を表す目安としても用いられる。"
+    ],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "から系統を見た"
+      },
+      {
+        "label_official": "ロ",
+        "text": "W_base / Z_S"
+      },
+      {
+        "label_official": "ハ",
+        "text": "樹枝状"
+      },
+      {
+        "label_official": "ニ",
+        "text": "電圧維持"
+      },
+      {
+        "label_official": "ホ",
+        "text": "W_base / (√3 Z_S)"
+      },
+      {
+        "label_official": "ヘ",
+        "text": "ノードインピーダンス行列"
+      },
+      {
+        "label_official": "ト",
+        "text": "に接続する"
+      },
+      {
+        "label_official": "チ",
+        "text": "ヤコビ行列"
+      },
+      {
+        "label_official": "リ",
+        "text": "と発電機母線間の"
+      },
+      {
+        "label_official": "ヌ",
+        "text": "電力変動抑制"
+      },
+      {
+        "label_official": "ル",
+        "text": "放射状"
+      },
+      {
+        "label_official": "ヲ",
+        "text": "発電電力制御"
+      },
+      {
+        "label_official": "ワ",
+        "text": "短絡特性行列"
+      },
+      {
+        "label_official": "カ",
+        "text": "√3 W_base / Z_S"
+      },
+      {
+        "label_official": "ヨ",
+        "text": "メッシュ状"
+      }
+    ],
+    "answer_official_label": {
+      "1": "イ",
+      "2": "ロ",
+      "3": "ヘ",
+      "4": "ヨ",
+      "5": "ニ"
+    }
+  },
+  "ask": {
+    "text": "短絡容量と正相インピーダンスについて、各空欄に最も適したものを1つずつ選んでください。",
+    "direction": "correct",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。短絡容量と正相インピーダンス。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の文章は、電力系統の短絡容量と、この計算に関係するインピーダンスに関する記述である。文中の空欄に当てはまる最も適切なものを解答群の中から選べ。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ]
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "地点エスの短絡容量ダブリューの添字エス、かっこ、エムブイ、かっこ閉じ、･エーかっこ閉じは、同地点の単位法の基準電圧、かっこ、かっこ閉じ、定格電圧かっこ閉じをブイの添字エスキロボルト、3相短絡電流をアイの添字エスキロアンペアとするとき、次式で定義される。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ダブリューの添字エス、イコール、√3ボルトの添字エス、かける、アイの添字エス。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "上式は、短絡地点エス空欄1正相インピーダンスの大きさをゼットの添字エス、かっこ、ピー.ユー.、かっこ閉じ、単位法の系統基準容量をダブリューの添字ビーエーエスイー、かっこ、エムブイ、かっこ閉じ、･エーかっこ閉じとするとき、次式で記述できる。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "condition-6",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "ダブリューの添字エス、イコール、空欄2。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "condition-7",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "ゼットの添字エスは、複数母線系統では、一般に空欄3の駆動点インピーダンス要素として得られる。このゼットの添字エスは、系統規模が大きく、また系統が空欄4であるほど小さいため、そうした系統では短絡容量は大きくなる。これらの特徴から、短絡容量の大小はその地点近傍の空欄5能力を表す目安としても用いられる。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。から系統を見た。",
+      "choice_label": "イ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。分子が、ダブリューの添字ビーエーエスイー、分母が、ゼットの添字エス、の分数。",
+      "choice_label": "ロ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-10",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。樹枝状。",
+      "choice_label": "ハ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-11",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。電圧維持。",
+      "choice_label": "ニ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-12",
+      "role": "choice",
+      "source_ref": "choices[ホ]",
+      "say": "ホ。分子が、ダブリューの添字ビーエーエスイー、分母が、かっこ、平方根、3、平方根の終わり、ゼットの添字エス、かっこ閉じ、の分数。",
+      "choice_label": "ホ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-13",
+      "role": "choice",
+      "source_ref": "choices[ヘ]",
+      "say": "ヘ。ノードインピーダンス行列。",
+      "choice_label": "ヘ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-14",
+      "role": "choice",
+      "source_ref": "choices[ト]",
+      "say": "ト。に接続する。",
+      "choice_label": "ト",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-15",
+      "role": "choice",
+      "source_ref": "choices[チ]",
+      "say": "チ。ヤコビ行列。",
+      "choice_label": "チ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-16",
+      "role": "choice",
+      "source_ref": "choices[リ]",
+      "say": "リ。と発電機母線間の。",
+      "choice_label": "リ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-17",
+      "role": "choice",
+      "source_ref": "choices[ヌ]",
+      "say": "ヌ。電力変動抑制。",
+      "choice_label": "ヌ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-18",
+      "role": "choice",
+      "source_ref": "choices[ル]",
+      "say": "ル。放射状。",
+      "choice_label": "ル",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-19",
+      "role": "choice",
+      "source_ref": "choices[ヲ]",
+      "say": "ヲ。発電電力制御。",
+      "choice_label": "ヲ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-20",
+      "role": "choice",
+      "source_ref": "choices[ワ]",
+      "say": "ワ。短絡特性行列。",
+      "choice_label": "ワ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-21",
+      "role": "choice",
+      "source_ref": "choices[カ]",
+      "say": "カ。√3ワット分子が、の添字ビーエーエスイー、分母が、ゼットの添字エス、の分数。",
+      "choice_label": "カ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-22",
+      "role": "choice",
+      "source_ref": "choices[ヨ]",
+      "say": "ヨ。メッシュ状。",
+      "choice_label": "ヨ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "ask-23",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "短絡容量と正相インピーダンスについて、各空欄に最も適したものを1つずつ選んでください。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "reveal-24",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "空欄1の正解はイです。から系統を見たです。",
+      "choice_label": "イ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 1
+    },
+    {
+      "id": "reveal-25",
+      "role": "reveal",
+      "source_ref": "choices[ロ]",
+      "say": "空欄2の正解はロです。分子が、ダブリューの添字ビーエーエスイー、分母が、ゼットの添字エス、の分数です。",
+      "choice_label": "ロ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 2
+    },
+    {
+      "id": "reveal-26",
+      "role": "reveal",
+      "source_ref": "choices[ヘ]",
+      "say": "空欄3の正解はヘです。ノードインピーダンス行列です。",
+      "choice_label": "ヘ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 3
+    },
+    {
+      "id": "reveal-27",
+      "role": "reveal",
+      "source_ref": "choices[ヨ]",
+      "say": "空欄4の正解はヨです。メッシュ状です。",
+      "choice_label": "ヨ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 4
+    },
+    {
+      "id": "reveal-28",
+      "role": "reveal",
+      "source_ref": "choices[ニ]",
+      "say": "空欄5の正解はニです。電圧維持です。",
+      "choice_label": "ニ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 5
+    },
+    {
+      "id": "reason-29",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "空欄1のイは、「から系統を見た」という内容でした。故障点を端子とする等価回路を考える。故障点エスの電圧、電流を結び付けるには、エスから電源側の系統を見た等価正相インピーダンスを使う。特定の発電機母線との一経路に限らない。",
+      "choice_label": "イ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 1
+    },
+    {
+      "id": "reason-30",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "空欄2のロは、「分子が、ダブリューの添字ビーエーエスイー、分母が、ゼットの添字エス、の分数」という内容でした。短絡電流の単位法表示から容量へ戻す。単位法で故障前電圧を基準電圧とすると、短絡電流は分子が、1、分母が、ゼットの添字エスピー.ユー.、の分数。基準容量を掛けて、短絡容量は分子が、ダブリューの添字ビーエーエスイー、分母が、ゼットの添字エス、の分数となる。",
+      "choice_label": "ロ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 2
+    },
+    {
+      "id": "reason-31",
+      "role": "reason",
+      "source_ref": "choices[ヘ]",
+      "say": "空欄3のヘは、「ノードインピーダンス行列」という内容でした。駆動点インピーダンスは行列の対角要素に当たる。ノードインピーダンス行列の対角成分が、その母線の駆動点インピーダンスを表す。故障点エスに対応する対角成分からゼットの添字エスを求める。",
+      "choice_label": "ヘ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 3
+    },
+    {
+      "id": "reason-32",
+      "role": "reason",
+      "source_ref": "choices[ヨ]",
+      "say": "空欄4のヨは、「メッシュ状」という内容でした。並列経路の多さと等価インピーダンスの関係を使う。メッシュ状の系統には並列の電流経路が複数あるため、故障点から見た等価インピーダンスが小さくなりやすい。",
+      "choice_label": "ヨ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 4
+    },
+    {
+      "id": "reason-33",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "空欄5のニは、「電圧維持」という内容でした。大きな電流変化に対する電圧の変化を考える。故障点近くの等価インピーダンスが小さい系統は、電流変化に対して電圧が変わりにくい。短絡容量は、この電圧維持能力の目安となる。",
+      "choice_label": "ニ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 5
+    },
+    {
+      "id": "summary-34",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "大きな電流変化に対する電圧の変化を考える。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "oral_reference"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "から系統を見た",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-29"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "correct",
+      "judgement_span": "W_base / Z_S",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-30"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "樹枝状",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-29"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "correct",
+      "judgement_span": "電圧維持",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-33"
+    },
+    {
+      "choice_label": "ホ",
+      "verdict": "incorrect",
+      "judgement_span": "W_base / (√3 Z_S)",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-29"
+    },
+    {
+      "choice_label": "ヘ",
+      "verdict": "correct",
+      "judgement_span": "ノードインピーダンス行列",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-31"
+    },
+    {
+      "choice_label": "ト",
+      "verdict": "incorrect",
+      "judgement_span": "に接続する",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-29"
+    },
+    {
+      "choice_label": "チ",
+      "verdict": "incorrect",
+      "judgement_span": "ヤコビ行列",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-29"
+    },
+    {
+      "choice_label": "リ",
+      "verdict": "incorrect",
+      "judgement_span": "と発電機母線間の",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-29"
+    },
+    {
+      "choice_label": "ヌ",
+      "verdict": "incorrect",
+      "judgement_span": "電力変動抑制",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-29"
+    },
+    {
+      "choice_label": "ル",
+      "verdict": "incorrect",
+      "judgement_span": "放射状",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-29"
+    },
+    {
+      "choice_label": "ヲ",
+      "verdict": "incorrect",
+      "judgement_span": "発電電力制御",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-29"
+    },
+    {
+      "choice_label": "ワ",
+      "verdict": "incorrect",
+      "judgement_span": "短絡特性行列",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-29"
+    },
+    {
+      "choice_label": "カ",
+      "verdict": "incorrect",
+      "judgement_span": "√3 W_base / Z_S",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-29"
+    },
+    {
+      "choice_label": "ヨ",
+      "verdict": "correct",
+      "judgement_span": "メッシュ状",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-32"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-29",
+        "r",
+        "e",
+        "a",
+        "s",
+        "o",
+        "n",
+        "-",
+        "3",
+        "0"
+      ],
+      "kind": "term_list",
+      "title": "短絡容量と正相インピーダンス",
+      "rows": [
+        [
+          "答え",
+          "から系統を見た"
+        ],
+        [
+          "根拠",
+          "故障点を端子とする等価回路を考える"
+        ],
+        [
+          "答え",
+          "W_base / Z_S"
+        ],
+        [
+          "根拠",
+          "短絡電流の単位法表示から容量へ戻す"
+        ]
+      ]
+    },
+    {
+      "after_segment": [
+        "reason-31",
+        "r",
+        "e",
+        "a",
+        "s",
+        "o",
+        "n",
+        "-",
+        "3",
+        "2"
+      ],
+      "kind": "term_list",
+      "title": "短絡容量と正相インピーダンス",
+      "rows": [
+        [
+          "答え",
+          "ノードインピーダンス行列"
+        ],
+        [
+          "根拠",
+          "駆動点インピーダンスは行列の対角要素に当たる"
+        ],
+        [
+          "答え",
+          "メッシュ状"
+        ],
+        [
+          "根拠",
+          "並列経路の多さと等価インピーダンスの関係を使う"
+        ]
+      ]
+    },
+    {
+      "after_segment": [
+        "reason-33"
+      ],
+      "kind": "term_list",
+      "title": "空欄5の考え方",
+      "rows": [
+        [
+          "答え",
+          "電圧維持"
+        ],
+        [
+          "根拠",
+          "大きな電流変化に対する電圧の変化を考える"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": ",",
+      "meaning": "数式、略語または変数",
+      "reading": "、"
+    },
+    {
+      "literal": "[kV]",
+      "meaning": "単位または数式の読み",
+      "reading": "キロボルト"
+    },
+    {
+      "literal": "[kA]",
+      "meaning": "単位または数式の読み",
+      "reading": "キロアンペア"
+    },
+    {
+      "literal": "S",
+      "meaning": "数式、略語または変数",
+      "reading": "エス"
+    },
+    {
+      "literal": "W_S [MV",
+      "meaning": "数式、略語または変数",
+      "reading": "ダブリューの添字エス、かっこ、エムブイ、かっこ閉じ、"
+    },
+    {
+      "literal": "A]",
+      "meaning": "数式、略語または変数",
+      "reading": "エーかっこ閉じ"
+    },
+    {
+      "literal": "(",
+      "meaning": "数式、略語または変数",
+      "reading": "、かっこ、、かっこ閉じ、"
+    },
+    {
+      "literal": ")",
+      "meaning": "数式、略語または変数",
+      "reading": "かっこ閉じ"
+    },
+    {
+      "literal": "V_S",
+      "meaning": "数式、略語または変数",
+      "reading": "ブイの添字エス"
+    },
+    {
+      "literal": ",3",
+      "meaning": "数式、略語または変数",
+      "reading": "、3"
+    },
+    {
+      "literal": "I_S",
+      "meaning": "数式、略語または変数",
+      "reading": "アイの添字エス"
+    },
+    {
+      "literal": "3 V",
+      "meaning": "単位または数式の読み",
+      "reading": "3ボルト"
+    },
+    {
+      "literal": "W_S = √",
+      "meaning": "数式、略語または変数",
+      "reading": "ダブリューの添字エス、イコール、√"
+    },
+    {
+      "literal": "_S × I_S",
+      "meaning": "数式、略語または変数",
+      "reading": "の添字エス、かける、アイの添字エス"
+    },
+    {
+      "literal": "Z_S [p.u.],",
+      "meaning": "数式、略語または変数",
+      "reading": "ゼットの添字エス、かっこ、ピー.ユー.、かっこ閉じ、、"
+    },
+    {
+      "literal": "W_base [MV",
+      "meaning": "数式、略語または変数",
+      "reading": "ダブリューの添字ビーエーエスイー、かっこ、エムブイ、かっこ閉じ、"
+    },
+    {
+      "literal": "W_S =",
+      "meaning": "数式、略語または変数",
+      "reading": "ダブリューの添字エス、イコール、"
+    },
+    {
+      "literal": "Z_S",
+      "meaning": "数式、略語または変数",
+      "reading": "ゼットの添字エス"
+    },
+    {
+      "literal": "W_base / Z_S",
+      "meaning": "数式、略語または変数",
+      "reading": "分子が、ダブリューの添字ビーエーエスイー、分母が、ゼットの添字エス、の分数"
+    },
+    {
+      "literal": "W_base / (√3 Z_S)",
+      "meaning": "数式、略語または変数",
+      "reading": "分子が、ダブリューの添字ビーエーエスイー、分母が、かっこ、平方根、3、平方根の終わり、ゼットの添字エス、かっこ閉じ、の分数"
+    },
+    {
+      "literal": "3 W",
+      "meaning": "単位または数式の読み",
+      "reading": "3ワット"
+    },
+    {
+      "literal": "_base / Z_S",
+      "meaning": "数式、略語または変数",
+      "reading": "分子が、の添字ビーエーエスイー、分母が、ゼットの添字エス、の分数"
+    },
+    {
+      "literal": "1/Z_S p.u.",
+      "meaning": "数式、略語または変数",
+      "reading": "分子が、1、分母が、ゼットの添字エスピー.ユー.、の分数"
+    },
+    {
+      "literal": "W_base/Z_S",
+      "meaning": "数式、略語または変数",
+      "reading": "分子が、ダブリューの添字ビーエーエスイー、分母が、ゼットの添字エス、の分数"
+    }
+  ]
+}
