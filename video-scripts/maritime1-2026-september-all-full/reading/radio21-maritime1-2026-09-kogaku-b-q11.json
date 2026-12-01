@@ -6,35 +6,35 @@
     "answer_url": "https://www.kakomon-ai.jp/exam-library/nichimu/maritime1/2026-09/kaijyo-tu-1-kogaku-b-kaito.pdf"
   },
   "original": {
-    "prompt": "公式原紙の無線工学B A11 を画像で確認して答える。",
+    "prompt": "使用する電波の波長ラムダメートルに比べて大きなアンテナ直径、ディー下付き1及びディー下付き2、単位はメートルを持つ二つの開口面アンテナの利得や指向性を測定する場合の、最小測定距離アールメートルを求める。ディー下付き1が0.7メートル、ディー下付き2が0.3メートル、測定周波数が30ギガヘルツのとき、アールに最も近いものを選べ。ただし、アール下付き1は両アンテナ間の最大通路長、通路差デルタアールは、アール下付き1からアールを引いた値で、近似的に、ディー下付き1とディー下付き2の和を二乗し、8かけるアールで割った値、メートルとする。デルタアールがラムダを16で割った値、メートル以下のとき、適切な測定ができるものとする。",
     "conditions": [],
     "choices": [
       {
         "label_official": "1",
-        "text": "135 m"
+        "text": "135メートル"
       },
       {
         "label_official": "2",
-        "text": "200 m"
+        "text": "200メートル"
       },
       {
         "label_official": "3",
-        "text": "270 m"
+        "text": "270メートル"
       },
       {
         "label_official": "4",
-        "text": "400 m"
+        "text": "400メートル"
       },
       {
         "label_official": "5",
-        "text": "540 m"
+        "text": "540メートル"
       }
     ],
     "answer_official_label": "2"
   },
   "ask": {
-    "text": "公式原紙の無線工学ビー、エー11を画像で確認して答える。",
-    "direction": "other",
+    "text": "二つの開口面アンテナの利得や指向性を測定する最小距離として、最も近いのはどれですか。",
+    "direction": "correct",
     "selection": "one"
   },
   "segments": [
@@ -42,7 +42,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-b-q11-01",
       "role": "title",
       "source_ref": null,
-      "say": "問11。無線工学B。",
+      "say": "問11。開口面アンテナの測定距離。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -51,20 +51,40 @@
     },
     {
       "id": "radio21-maritime1-2026-09-kogaku-b-q11-02",
+      "role": "figure_notice",
+      "source_ref": null,
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "radio21-maritime1-2026-09-kogaku-b-q11-03",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "公式原紙の無線工学ビー、エー11を画像で確認して答える。",
+      "say": "使用する電波の波長ラムダメートルに比べて大きなアンテナ直径、ディー下付き1及びディー下付き2、単位はメートルを持つ二つの開口面アンテナの利得や指向性を測定する場合の、最小測定距離アールメートルを求める。ディー下付き1が0.7メートル、ディー下付き2が0.3メートル、測定周波数が30ギガヘルツのとき、アールに最も近いものを選べ。ただし、アール下付き1は両アンテナ間の最大通路長、通路差デルタアールは、アール下付き1からアールを引いた値で、近似的に、ディー下付き1とディー下付き2の和を二乗し、8かけるアールで割った値、メートルとする。デルタアールがラムダを16で割った値、メートル以下のとき、適切な測定ができるものとする。",
       "transform_codes": [
         "format",
         "oral_syntax",
         "oral_reference",
-        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "radio21-maritime1-2026-09-kogaku-b-q11-04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "二つのアンテナの中心を結ぶ線の長さをアール、アンテナ1の端からアンテナ2の反対側の端までの斜めの線をアール下付き1としています。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
         "number_unit"
       ],
       "choice_label": null
     },
     {
-      "id": "radio21-maritime1-2026-09-kogaku-b-q11-03",
+      "id": "radio21-maritime1-2026-09-kogaku-b-q11-05",
       "role": "choice",
       "source_ref": "choices[1]",
       "say": "1番。135メートル。",
@@ -76,7 +96,7 @@
       "choice_label": "1"
     },
     {
-      "id": "radio21-maritime1-2026-09-kogaku-b-q11-04",
+      "id": "radio21-maritime1-2026-09-kogaku-b-q11-06",
       "role": "choice",
       "source_ref": "choices[2]",
       "say": "2番。200メートル。",
@@ -88,7 +108,7 @@
       "choice_label": "2"
     },
     {
-      "id": "radio21-maritime1-2026-09-kogaku-b-q11-05",
+      "id": "radio21-maritime1-2026-09-kogaku-b-q11-07",
       "role": "choice",
       "source_ref": "choices[3]",
       "say": "3番。270メートル。",
@@ -100,7 +120,7 @@
       "choice_label": "3"
     },
     {
-      "id": "radio21-maritime1-2026-09-kogaku-b-q11-06",
+      "id": "radio21-maritime1-2026-09-kogaku-b-q11-08",
       "role": "choice",
       "source_ref": "choices[4]",
       "say": "4番。400メートル。",
@@ -112,7 +132,7 @@
       "choice_label": "4"
     },
     {
-      "id": "radio21-maritime1-2026-09-kogaku-b-q11-07",
+      "id": "radio21-maritime1-2026-09-kogaku-b-q11-09",
       "role": "choice",
       "source_ref": "choices[5]",
       "say": "5番。540メートル。",
@@ -124,23 +144,21 @@
       "choice_label": "5"
     },
     {
-      "id": "radio21-maritime1-2026-09-kogaku-b-q11-08",
+      "id": "radio21-maritime1-2026-09-kogaku-b-q11-10",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "公式原紙の無線工学ビー、エー11を画像で確認して答える。",
+      "say": "二つの開口面アンテナの利得や指向性を測定する最小距離として、最も近いのはどれですか。",
       "transform_codes": [
         "oral_syntax",
-        "oral_reference",
-        "label",
-        "number_unit"
+        "oral_reference"
       ],
       "choice_label": null
     },
     {
-      "id": "radio21-maritime1-2026-09-kogaku-b-q11-09",
+      "id": "radio21-maritime1-2026-09-kogaku-b-q11-11",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。200エムです。",
+      "say": "正解は2番。200メートルです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -149,24 +167,22 @@
       "choice_label": "2"
     },
     {
-      "id": "radio21-maritime1-2026-09-kogaku-b-q11-10",
+      "id": "radio21-maritime1-2026-09-kogaku-b-q11-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ラムダイコール0.01メートル、Δアールイコール、ディー下付き1たすディー下付き2、2乗、8アール、以下ラムダ、16。",
+      "say": "30ギガヘルツの波長は0.01メートルです。二つの直径を足すと1メートルなので、通路差は1を8アールで割った値です。この値が波長の16分の1以下になる条件を解きます。",
       "transform_codes": [
         "format",
         "oral_syntax",
-        "label",
-        "number_unit",
-        "formula"
+        "number_unit"
       ],
       "choice_label": "2"
     },
     {
-      "id": "radio21-maritime1-2026-09-kogaku-b-q11-11",
+      "id": "radio21-maritime1-2026-09-kogaku-b-q11-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。135エムは指定条件による計算値200エムと一致しない。ラムダイコール0.01メートル、Δアールイコール、ディー下付き1たすディー下付き2、2乗、8アール、以下ラムダ、16。ゆえにアール以上2、ディー下付き1たすディー下付き2、2乗、ラムダイコール200メートル。",
+      "say": "1番。135メートルは指定条件による計算値200メートルと一致しない。ラムダイコール0.01メートル、Δアールイコール、ディー下付き1たすディー下付き2、2乗、8アール、以下ラムダ、16。ゆえにアール以上2、ディー下付き1たすディー下付き2、2乗、ラムダイコール200メートル。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -177,10 +193,10 @@
       "choice_label": "1"
     },
     {
-      "id": "radio21-maritime1-2026-09-kogaku-b-q11-12",
+      "id": "radio21-maritime1-2026-09-kogaku-b-q11-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。270エムは指定条件による計算値200エムと一致しない。ラムダイコール0.01メートル、Δアールイコール、ディー下付き1たすディー下付き2、2乗、8アール、以下ラムダ、16。ゆえにアール以上2、ディー下付き1たすディー下付き2、2乗、ラムダイコール200メートル。",
+      "say": "3番。270メートルは指定条件による計算値200メートルと一致しない。ラムダイコール0.01メートル、Δアールイコール、ディー下付き1たすディー下付き2、2乗、8アール、以下ラムダ、16。ゆえにアール以上2、ディー下付き1たすディー下付き2、2乗、ラムダイコール200メートル。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -191,10 +207,10 @@
       "choice_label": "3"
     },
     {
-      "id": "radio21-maritime1-2026-09-kogaku-b-q11-13",
+      "id": "radio21-maritime1-2026-09-kogaku-b-q11-15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。400エムは指定条件による計算値200エムと一致しない。ラムダイコール0.01メートル、Δアールイコール、ディー下付き1たすディー下付き2、2乗、8アール、以下ラムダ、16。ゆえにアール以上2、ディー下付き1たすディー下付き2、2乗、ラムダイコール200メートル。",
+      "say": "4番。400メートルは指定条件による計算値200メートルと一致しない。ラムダイコール0.01メートル、Δアールイコール、ディー下付き1たすディー下付き2、2乗、8アール、以下ラムダ、16。ゆえにアール以上2、ディー下付き1たすディー下付き2、2乗、ラムダイコール200メートル。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -205,10 +221,10 @@
       "choice_label": "4"
     },
     {
-      "id": "radio21-maritime1-2026-09-kogaku-b-q11-14",
+      "id": "radio21-maritime1-2026-09-kogaku-b-q11-16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。540エムは指定条件による計算値200エムと一致しない。ラムダイコール0.01メートル、Δアールイコール、ディー下付き1たすディー下付き2、2乗、8アール、以下ラムダ、16。ゆえにアール以上2、ディー下付き1たすディー下付き2、2乗、ラムダイコール200メートル。",
+      "say": "5番。540メートルは指定条件による計算値200メートルと一致しない。ラムダイコール0.01メートル、Δアールイコール、ディー下付き1たすディー下付き2、2乗、8アール、以下ラムダ、16。ゆえにアール以上2、ディー下付き1たすディー下付き2、2乗、ラムダイコール200メートル。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -219,14 +235,13 @@
       "choice_label": "5"
     },
     {
-      "id": "radio21-maritime1-2026-09-kogaku-b-q11-15",
+      "id": "radio21-maritime1-2026-09-kogaku-b-q11-17",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "ゆえにアール以上2、ディー下付き1たすディー下付き2、2乗、ラムダイコール200メートル。",
+      "say": "アールは直径の和の二乗の2倍を波長で割った値以上です。したがって最小値は200メートルです。",
       "transform_codes": [
         "format",
         "oral_syntax",
-        "label",
         "number_unit",
         "formula"
       ],
@@ -237,60 +252,45 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "135 m",
-      "error_span": "135 m",
-      "reason_mode": "detailed",
-      "covered_by": "radio21-maritime1-2026-09-kogaku-b-q11-11"
-    },
-    {
-      "choice_label": "2",
-      "verdict": "correct",
-      "judgement_span": "200 m",
-      "error_span": null,
-      "reason_mode": "detailed",
-      "covered_by": "radio21-maritime1-2026-09-kogaku-b-q11-10"
-    },
-    {
-      "choice_label": "3",
-      "verdict": "incorrect",
-      "judgement_span": "270 m",
-      "error_span": "270 m",
-      "reason_mode": "detailed",
-      "covered_by": "radio21-maritime1-2026-09-kogaku-b-q11-12"
-    },
-    {
-      "choice_label": "4",
-      "verdict": "incorrect",
-      "judgement_span": "400 m",
-      "error_span": "400 m",
+      "judgement_span": "135メートル",
+      "error_span": "135メートル",
       "reason_mode": "detailed",
       "covered_by": "radio21-maritime1-2026-09-kogaku-b-q11-13"
     },
     {
-      "choice_label": "5",
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "200メートル",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "radio21-maritime1-2026-09-kogaku-b-q11-12"
+    },
+    {
+      "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "540 m",
-      "error_span": "540 m",
+      "judgement_span": "270メートル",
+      "error_span": "270メートル",
       "reason_mode": "detailed",
       "covered_by": "radio21-maritime1-2026-09-kogaku-b-q11-14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "400メートル",
+      "error_span": "400メートル",
+      "reason_mode": "detailed",
+      "covered_by": "radio21-maritime1-2026-09-kogaku-b-q11-15"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "540メートル",
+      "error_span": "540メートル",
+      "reason_mode": "detailed",
+      "covered_by": "radio21-maritime1-2026-09-kogaku-b-q11-16"
     }
   ],
   "symbols": [
-    {
-      "literal": "B",
-      "meaning": "単位、略語、または原文の変数・ラベル",
-      "reading": "ビー"
-    },
-    {
-      "literal": "A",
-      "meaning": "単位、略語、または原文の変数・ラベル",
-      "reading": "エー"
-    },
-    {
-      "literal": "m",
-      "meaning": "数値に続く単位",
-      "reading": "メートル"
-    },
     {
       "literal": "²",
       "meaning": "べき指数",
@@ -305,6 +305,11 @@
       "literal": "₂",
       "meaning": "添字",
       "reading": "下付き2"
+    },
+    {
+      "literal": "m",
+      "meaning": "数値に続く単位",
+      "reading": "メートル"
     },
     {
       "literal": "λ",
@@ -350,6 +355,14 @@
       "literal": "/",
       "meaning": "並列表記の区切り",
       "reading": "、"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
     }
   ]
 }
