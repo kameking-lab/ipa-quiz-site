@@ -1,0 +1,232 @@
+{
+  "question_id": "mankan-2021-annual-gakka-q21",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mankan.org/pdf/R3_shiken.pdf#page=15",
+    "answer_url": "https://www.mankan.org/pdf/R03_answer.pdf",
+    "law_reference_date": "2021-04-01"
+  },
+  "original": {
+    "prompt": "建築基準法（昭和25年法律第201号）に関する次の記述のうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "準防火地域内にある共同住宅で、外壁が耐火構造のものについては、その外壁を隣地境界線に接して設けることができる。"
+      },
+      {
+        "label_official": "2",
+        "text": "高さ25m の共同住宅について、周囲の状況によって安全上支障がない場合は、避雷設備を設ける必要はない。"
+      },
+      {
+        "label_official": "3",
+        "text": "共同住宅の住戸から地上に通ずる廊下及び階段で、採光上有効に直接外気に開放されていないものには、非常用の照明装置を設けなければならないが、共同住宅の住戸に非常用の照明装置を設ける必要はない。"
+      },
+      {
+        "label_official": "4",
+        "text": "延べ面積が250㎡ の２階建て共同住宅の敷地内には、屋外に設ける避難階段から道又は公園、広場その他の空地に通ずる通路を設けなければならず、当該通路の幅員は0.9m 確保すればよい。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "避難通路・非常用照明について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q21.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。避難通路・非常用照明。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築基準法、昭和25年法律第201号、に関する次の記述のうち、誤っているものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。準防火地域内にある共同住宅で、外壁が耐火構造のものについては、その外壁を隣地境界線に接して設けることができる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q21.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。高さ25メートル の共同住宅について、周囲の状況によって安全上支障がない場合は、避雷設備を設ける必要はない。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q21.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。共同住宅の住戸から地上に通ずる廊下及び階段で、採光上有効に直接外気に開放されていないものには、非常用の照明装置を設けなければならないが、共同住宅の住戸に非常用の照明装置を設ける必要はない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q21.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。延べ面積が250平方メートル の2階建て共同住宅の敷地内には、屋外に設ける避難階段から道又は公園、広場その他の空地に通ずる通路を設けなければならず、当該通路の幅員は0.9メートル 確保すればよい。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q21.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "避難通路・非常用照明について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。「延べ面積が250平方メートル の2階建て共同住宅の敷地内には、屋外に設ける避難階段から道又は公園、広場その他の空地に通ずる通路を設けなければならず」です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q21.09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「延べ面積が250平方メートル の2階建て共同住宅の敷地内には、屋外に設ける避難階段から道又は公園」という内容でした。屋外避難階段から道路等につながる敷地内通路の幅は、建築基準法施行令128条の要件を確認する。床面積250平方メートルは、小規模な建築物に適用される幅員の特例の対象外となります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q21.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「準防火地域内にある共同住宅で、外壁が耐火構造のものについては、その外壁を隣地境界線に接して設けることができる」という内容でした。準防火地域内で外壁が耐火構造なら、外壁を隣地境界線に接して設けられる、建築基準法63条。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q21.11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「高さ25メートル の共同住宅について、周囲の状況によって安全上支障がない場合は、避雷設備を設ける必要はない」という内容でした。20メートルを超える建築物は有効な避雷設備を設けるのが原則で、周囲の状況から安全上支障がない場合に例外がある、33条。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q21.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「共同住宅の住戸から地上に通ずる廊下及び階段で、採光上有効に直接外気に開放されていないものには、非常用の照明装置を設けなければならないが」という内容でした。共同住宅の住戸は非常用照明の設置対象から除かれる。住戸から地上に至る廊下・階段には、設問の採光条件では設置が必要になる、施行令126条の4。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q21.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "床面積250平方メートルは、小規模な建築物に適用される幅員の特例の対象外となります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "準防火地域内にある共同住宅で、外壁が耐火構造のものについては、その外壁を隣地境界線に接して設けることができる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q21.10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "高さ25m の共同住宅について、周囲の状況によって安全上支障がない場合は、避雷設備を設ける必要はない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q21.11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "共同住宅の住戸から地上に通ずる廊下及び階段で、採光上有効に直接外気に開放されていないものには、非常用の照明装置を設けなければならないが、共同住宅の住戸に非常用の照明装置を設ける必要はない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q21.12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "延べ面積が250㎡ の２階建て共同住宅の敷地内には、屋外に設ける避難階段から道又は公園、広場その他の空地に通ずる通路を設けなければならず、当該通路の幅員は0.9m 確保すればよい。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q21.09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m",
+      "meaning": "数値の単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "m2",
+      "meaning": "数値の単位",
+      "reading": "平方メートル"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "避難通路・非常用照明の解説根拠",
+      "source": "https://laws.e-gov.go.jp/api/2/law_data/325AC0000000201?asof=2021-04-01&law_full_text_format=xml"
+    },
+    {
+      "claim": "避難通路・非常用照明の解説根拠",
+      "source": "https://laws.e-gov.go.jp/api/2/law_data/325CO0000000338?asof=2021-04-01&law_full_text_format=xml"
+    }
+  ]
+}
