@@ -127,7 +127,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[④]",
-      "say": "正解は4番。小径のワークロールを用いた場合、板の噛み込みが改善され、大きな圧下量を小さな圧延荷重で与えることが可能になるの肢です。",
+      "say": "正解は4番。小径のロールほど板をかみ込みやすく、大きく押しつぶせるとした四番です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "不適切なのは小径で噛込みが改善し大きな圧下量。",
+      "say": "四番は、小さいロールにすれば板が入りやすく、一度で大きく薄くできるとします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -148,7 +148,7 @@
       "id": "reason-correct-2",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "概略デルタhmaxはおよそミューの2乗アールなので、摩擦係数が同じならロール径が小さいほど許容圧下量は小さい。",
+      "say": "摩擦の条件が同じなら、ロールの半径が小さいほど、引き込める範囲での厚さの減らし方は小さくなります。",
       "transform_codes": [
         "oral_syntax",
         "formula",
@@ -160,7 +160,7 @@
       "id": "reason-correct-3",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "荷重低減効果と噛込み能力を混同しない。",
+      "say": "薄くするための荷重を減らす効果と、板をロールの間へ引き込む能力は別です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "1番。四段圧延機は小径ワークロールを大径バックアップロールで支え、曲げたわみを抑えながら荷重を低減する。",
+      "say": "一番は、実際に板に触れる小さなロールを大きなロールで支え、曲がりを抑える四段圧延機です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -181,7 +181,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "2番。接触部の弾性扁平化によりロール表面は平たくなり、有効曲率半径は無負荷時より大きくなる。",
+      "say": "二番は、ロールの当たる所が力で平たくなり、曲がりが緩く見えるようになる説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -192,7 +192,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "3番。前方張力、後方張力を加えると必要な圧延圧力が低下する。張力の上限や破断には注意が必要。",
+      "say": "三番は、板の前後を引っ張ることで、押しつぶすときに必要な圧力が下がる説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -203,7 +203,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "5番。幅方向の圧下、伸び分布が不均一だと余った長さが座屈し、端伸びの耳波や中伸びの中波が生じる。",
+      "say": "五番は、板の端と真ん中で伸び方が違うと、長さが余った所に波が出る説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -214,7 +214,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[④]",
-      "say": "噛込みを改善して大圧下できるとする4番が不適切。",
+      "say": "小径のロールは荷重を抑える一方、同じ摩擦で一度に減らせる板厚には制約があります。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -253,7 +253,7 @@
       "judgement_span": "小径のワークロールを用いた場合、板の噛み込みが改善され、大きな圧下量を小さな圧延荷重で与えることが可能になる。",
       "error_span": "小径のワークロールを用いた場合、板の噛み込みが改善され、大きな圧下量を小さな圧延荷重で与えることが可能になる。",
       "reason_mode": "detailed",
-      "covered_by": "reason-correct"
+      "covered_by": "reason-correct-2"
     },
     {
       "choice_label": "⑤",
@@ -294,6 +294,31 @@
       "literal": "④",
       "meaning": "選択肢の番号",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-correct",
+        "reason-correct-2",
+        "reason-correct-3"
+      ],
+      "kind": "compare",
+      "title": "圧延の荷重とかみ込み",
+      "rows": [
+        [
+          "小径ロール",
+          "荷重を抑えやすい"
+        ],
+        [
+          "同じ摩擦条件",
+          "小径ほど最大圧下量が小さい"
+        ],
+        [
+          "幅で伸びが異なる",
+          "波ができる"
+        ]
+      ]
     }
   ]
 }

@@ -128,7 +128,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[④]",
-      "say": "正解は4番。ダイスと引抜き材の間の摩擦係数が大きい場合は、最適ダイス角は小さくなるの肢です。",
+      "say": "正解は4番。引抜きの摩擦が大きいほど、最適なダイス角が小さいとした四番です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "不適切なのは摩擦係数増大で最適角が小さくなる。",
+      "say": "四番は、材料を通す金型と材料の摩擦が強いと、入口の角度はより小さいほうがよいとします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -149,7 +149,7 @@
       "id": "reason-correct-2",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "小角では接触長が増えて摩擦仕事が大きいため、摩擦が増すと最適角は一般に大角側へ移る。",
+      "say": "小さい角度だと、材料が金型に触れる区間が長くなります。摩擦が増えると、最適な角度は一般に大きい側へ移ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -159,7 +159,7 @@
       "id": "reason-correct-3",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "大角で増す余剰変形仕事との釣合いで決まる。",
+      "say": "逆に角度が大きすぎると不均一な変形も増えるため、必要な力が小さくなるつり合いで決めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -169,7 +169,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "1番。空引きは内面を工具で直接拘束しないため肉厚を精密制御しにくい。プラグ引きは内外面を工具で規制し、肉厚、仕上げ精度を高める。",
+      "say": "一番は、管の中にも道具を入れると、外側と内側を押さえられ、壁の厚さを整えやすい説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -180,7 +180,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "2番。浮きプラグは力の釣合いで位置を保つため長い支持棒を要せず、長尺管の連続加工に向く。",
+      "say": "二番は、内部の浮きプラグが力のつり合いで位置を保つので、長い支持棒なしで長い管に使える説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -191,7 +191,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "3番。引抜き仕事は理想的な断面減少の塑性仕事に加え、摩擦と不均一な流れによる余剰変形の仕事を含む。",
+      "say": "三番は、断面を小さくする仕事のほか、摩擦と不均一な変形のための仕事も必要という説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -202,7 +202,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "5番。入口側の背張力はダイスへの接触圧やスラストを低下させる方向に作用する。出口の引抜き張力そのものが必ず下がるという意味ではない。",
+      "say": "五番は、材料の入口側を引いておくことで、金型に押し付ける力などが弱まる説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -213,7 +213,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[④]",
-      "say": "小さくなるとする4番が不適切。",
+      "say": "摩擦で失う力と、形を急に変えるために使う力の両方を下げる角度を考えます。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -252,7 +252,7 @@
       "judgement_span": "引抜きダイスのダイス角(円錐角)には引抜き荷重を最小化する最適ダイス角が存在する。ダイスと引抜き材の間の摩擦係数が大きい場合は、最適ダイス角は小さくなる。",
       "error_span": "引抜きダイスのダイス角(円錐角)には引抜き荷重を最小化する最適ダイス角が存在する。ダイスと引抜き材の間の摩擦係数が大きい場合は、最適ダイス角は小さくなる。",
       "reason_mode": "detailed",
-      "covered_by": "reason-correct"
+      "covered_by": "reason-correct-2"
     },
     {
       "choice_label": "⑤",
@@ -273,6 +273,31 @@
       "literal": "④",
       "meaning": "選択肢の番号",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-correct",
+        "reason-correct-2",
+        "reason-correct-3"
+      ],
+      "kind": "compare",
+      "title": "引抜き金型の角度",
+      "rows": [
+        [
+          "角度が小さい",
+          "接触区間が長い"
+        ],
+        [
+          "角度が大きすぎる",
+          "変形が不均一"
+        ],
+        [
+          "最適角",
+          "両方の影響のつり合い"
+        ]
+      ]
     }
   ]
 }

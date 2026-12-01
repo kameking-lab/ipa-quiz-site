@@ -127,7 +127,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[④]",
-      "say": "正解は4番。二次精錬において溶鋼中の窒素は、一般にアルミニウムやシリコンなどの合金元素を加えて除去されるの肢です。",
+      "say": "正解は4番。溶けた鋼の窒素を、アルミニウムやシリコンを加えて除く、とした四番です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "不適切なのは窒素をエー エル、エス アイ添加で一般に除去。",
+      "say": "四番は、二次精錬で窒素を取り除く主な方法に、合金元素の添加を挙げます。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -149,7 +149,7 @@
       "id": "reason-correct-2",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "エー エル、エス アイは主に脱酸剤であり、脱窒は低い窒素分圧や気液界面での反応などを利用する。",
+      "say": "アルミニウムやシリコンは、主に酸素を除く脱酸に使います。窒素を減らすときは、溶けた鋼の周りの窒素の圧力を下げるなどします。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -160,7 +160,7 @@
       "id": "reason-correct-3",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "窒化物形成と溶鋼からの窒素除去を混同しない。",
+      "say": "窒素と結ぶ固体ができることと、鋼から窒素が出ていくことは別です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "1番。低い酸素活量は脱硫に有利で、炭素の多い溶銑の段階で効率よく脱硫できる。低温であることだけで脱硫不能とはならない。",
+      "say": "一番は、酸素の影響が小さい溶銑の段階で、硫黄を除きやすい説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -181,7 +181,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "2番。脱リンは低温側で有利であり、炭素との相互作用によるリンの活量上昇も溶銑予備処理の利点となる。",
+      "say": "二番は、リンを除く処理が低い温度側で有利で、炭素が存在することも関わる説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -192,7 +192,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "3番。希薄溶液ではジーベルツ則により溶存水素量は水素分圧の平方根に比例する。真空処理で分圧を下げると脱水素が進む。",
+      "say": "三番は、溶けている水素の量が、水素の圧力の平方根と関係し、圧力を低くすると水素を除きやすい説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -203,7 +203,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "5番。精錬スラグの塩基性酸化物としてシー エー オーはエム ジー オーより強い塩基性を示す。塩基性は脱硫、脱リン等の平衡を考えるうえで重要。",
+      "say": "五番は、精錬のスラグでは、酸化カルシウムのほうが酸化マグネシウムより強い塩基性を示すという説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -214,7 +214,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[④]",
-      "say": "エー エル、エス アイ添加の代表的役割は脱酸であり、窒素を一般的に除去する操作とする4番は不適切。",
+      "say": "除きたい元素によって、加える物や、溶けた鋼の周りの条件が変わります。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -253,7 +253,7 @@
       "judgement_span": "二次精錬において溶鋼中の窒素は、一般にアルミニウムやシリコンなどの合金元素を加えて除去される。",
       "error_span": "二次精錬において溶鋼中の窒素は、一般にアルミニウムやシリコンなどの合金元素を加えて除去される。",
       "reason_mode": "detailed",
-      "covered_by": "reason-correct"
+      "covered_by": "reason-correct-2"
     },
     {
       "choice_label": "⑤",
@@ -289,6 +289,31 @@
       "literal": "④",
       "meaning": "選択肢の番号",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-correct",
+        "reason-correct-2",
+        "reason-correct-3"
+      ],
+      "kind": "compare",
+      "title": "精錬で除く元素",
+      "rows": [
+        [
+          "酸素",
+          "アルミニウムなどを用いる"
+        ],
+        [
+          "窒素",
+          "窒素の分圧などを調整"
+        ],
+        [
+          "水素",
+          "真空処理で減らす"
+        ]
+      ]
     }
   ]
 }
