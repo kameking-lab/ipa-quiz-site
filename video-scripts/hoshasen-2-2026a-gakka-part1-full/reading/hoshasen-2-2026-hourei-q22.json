@@ -201,7 +201,7 @@
       "id": "s17",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エー、シー、ディーのみです。",
+      "say": "正解は3番。法人の合併などに伴う地位の承継で正しいのは、エー、シー、ディーです。",
       "transform_codes": [
         "label"
       ],
@@ -211,7 +211,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エー、正しい。許可使用者の合併承継には原子力規制委員会の認可が必要。ビー、誤り。",
+      "say": "3番の組です。許可使用者の設問の合併には原子力規制委員会の認可が必要です。表示付認証機器の届出使用者については届出に係る機器全部を引き継ぐ分割、届出販売業者については設問の合併が、地位の承継に該当します。",
       "transform_codes": [
         "format",
         "label"
@@ -222,7 +222,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。届出に係る全ての表示付認証機器を承継する場合に地位の承継が可能。正しいディーが不足します。",
+      "say": "1番は、機器をすべて引き継ぐ場合と許可使用者の合併は合いますが、届出使用者の貯蔵施設だけで地位を承継できるとするビーを含みます。",
       "transform_codes": [
         "label"
       ],
@@ -232,7 +232,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。届出販売業者の合併による地位承継の規定に合う。正しいシーが不足します。",
+      "say": "2番は、正しいエーとディーにビーを加え、届出に係る機器をすべて引き継ぐシーが抜けています。",
       "transform_codes": [
         "label"
       ],
@@ -242,7 +242,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ディー、正しい。正しいエーが不足します。",
+      "say": "4番は、許可使用者の地位を認可を受けて承継するエーが抜けています。",
       "transform_codes": [
         "format",
         "label"
@@ -253,7 +253,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。誤った組合せ。シー、正しい。",
+      "say": "5番は、届出使用者の地位を貯蔵施設を引き継ぐだけで承継できるとするビーも含めています。通常の届出使用者について、その条件の分割を挙げる規定ではありません。",
       "transform_codes": [
         "format",
         "label"
@@ -264,7 +264,7 @@
       "id": "s23",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "届出使用者の分割承継では、当該届出に係る放射性同位元素と貯蔵施設の承継が必要で、施設だけでは足りない。",
+      "say": "承継とは、法人が変わっても許可や届出による地位を引き継ぐことです。使用や販売の区分を見て判断します。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -275,7 +275,7 @@
       "verdict": "incorrect",
       "judgement_span": "ABCのみ",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s19"
     },
     {
@@ -283,7 +283,7 @@
       "verdict": "incorrect",
       "judgement_span": "ABDのみ",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s20"
     },
     {
@@ -299,7 +299,7 @@
       "verdict": "incorrect",
       "judgement_span": "BCDのみ",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s21"
     },
     {
@@ -376,6 +376,38 @@
       "literal": "C",
       "meaning": "英字・変数",
       "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s18",
+        "s19",
+        "s20",
+        "s21",
+        "s22",
+        "s23"
+      ],
+      "kind": "compare",
+      "title": "法人の合併・分割と地位の承継",
+      "rows": [
+        [
+          "A：許可使用者",
+          "設問の合併について認可を受けて承継"
+        ],
+        [
+          "B：通常の届出使用者",
+          "貯蔵施設のみの分割を根拠とする記述は誤り"
+        ],
+        [
+          "C：認証機器届出使用者",
+          "届出に係る機器すべてを引き継ぐ分割"
+        ],
+        [
+          "D：届出販売業者",
+          "設問の合併により承継"
+        ]
+      ]
     }
   ]
 }

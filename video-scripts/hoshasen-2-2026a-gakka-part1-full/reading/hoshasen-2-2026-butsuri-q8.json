@@ -127,7 +127,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。平方リットル・エム・ティーのマイナス1乗です。",
+      "say": "正解は3番。プランク定数の次元は、長さの2乗、質量、時間の逆数の積です。",
       "transform_codes": [
         "formula",
         "label",
@@ -139,7 +139,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "イーイコールエイチニュー、空欄イーイコールエム、エルの2乗ティーのマイナス2乗、ニュー、イコールティーのマイナス1乗なので、エイチ、イコールエム、エルの2乗ティーのマイナス1乗。",
+      "say": "3番の式です。次元とは、物理量の単位を長さ、質量、時間の何乗かで表すことです。光のエネルギーはプランク定数と振動数の積です。エネルギーの次元を、毎秒の振動数で割ると、時間の指数はマイナス2からマイナス1になります。",
       "transform_codes": [
         "formula",
         "label"
@@ -150,7 +150,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。エネルギーはエム、エルの2乗ティーのマイナス2乗であり、質量の指数はマイナス2ではありません。",
+      "say": "1番は質量をマイナス2乗にしています。エネルギーから質量の1乗を引き継ぎます。",
       "transform_codes": [
         "formula",
         "label"
@@ -161,7 +161,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。プランク定数エイチイコールイー割るニューなので質量の指数はプラス1です。",
+      "say": "2番の時間は合いますが、質量が逆数になっています。振動数で割っても質量の指数は変わりません。",
       "transform_codes": [
         "formula",
         "label"
@@ -172,7 +172,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。これはエネルギーの次元であり、時間を1回掛ける必要があります。",
+      "say": "4番は時間がマイナス2乗なので、エネルギーの次元です。振動数で割ると時間が1つ掛かります。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。長さと時間の指数が異なる。エイチはエネルギーかける時間です。",
+      "say": "5番は長さと時間がどちらも1乗です。長さの指数はエネルギーの式から2を引き継ぎます。時間の指数はマイナス1です。",
       "transform_codes": [
         "formula",
         "label"
@@ -193,7 +193,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "単位ジュール・秒からも確認できます。",
+      "say": "振動数で割ると、次元では時間を1回掛けたのと同じになります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "L²・M⁻²・T⁻²",
       "error_span": "L²・M⁻²・T⁻²",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -214,7 +214,7 @@
       "verdict": "incorrect",
       "judgement_span": "L²・M⁻¹・T⁻¹",
       "error_span": "L²・M⁻¹・T⁻¹",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
@@ -230,7 +230,7 @@
       "verdict": "incorrect",
       "judgement_span": "L²・M・T⁻²",
       "error_span": "L²・M・T⁻²",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s13"
     },
     {
@@ -347,6 +347,43 @@
       "literal": "J・s",
       "meaning": "単位とその指数",
       "reading": "ジュール・秒"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "calc",
+      "title": "プランク定数 h の次元",
+      "rows": [
+        [
+          "関係式",
+          "E = hν"
+        ],
+        [
+          "エネルギー E",
+          "L² · M · T⁻²"
+        ],
+        [
+          "振動数 ν",
+          "T⁻¹"
+        ],
+        [
+          "h = E/ν",
+          "L² · M · T⁻¹"
+        ]
+      ],
+      "pinned_numbers": [
+        "振動数は1秒当たり",
+        "エネルギーの時間指数−2"
+      ],
+      "progressive": true
     }
   ]
 }

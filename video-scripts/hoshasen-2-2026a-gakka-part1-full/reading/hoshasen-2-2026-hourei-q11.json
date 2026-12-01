@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エー、ビーのみです。",
+      "say": "正解は2番。特定設計認証の対象は、煙感知器と熱粒子化式センサーです。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エー、煙感知器は特定設計認証の対象として定められる。ビー、熱粒子化式センサーは特定設計認証の対象として定められる。シー、エアロゾル中和器は設問の特定設計認証対象の列挙に含まれない。",
+      "say": "2番のエーとビーです。設問の線量率の条件を満たす場合、煙感知器と熱粒子化式センサーは、特定設計認証の対象として種類が挙げられています。",
       "transform_codes": [
         "format",
         "label"
@@ -157,7 +157,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。誤った組合せ。",
+      "say": "1番はエアロゾル中和器を加えています。その機器はこの特定設計認証の対象として列挙されていません。",
       "transform_codes": [
         "label"
       ],
@@ -167,7 +167,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。正しいビーが不足します。",
+      "say": "3番は、煙感知器とガスクロマトグラフ用の電子捕獲型検出器の組です。後者はこの列挙に含まれず、ビーの熱粒子化式センサーが該当します。",
       "transform_codes": [
         "label"
       ],
@@ -177,7 +177,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。正しいエー・ビーが不足します。",
+      "say": "4番のエアロゾル中和器と電子捕獲型検出器は、どちらもこの列挙にありません。",
       "transform_codes": [
         "label"
       ],
@@ -187,7 +187,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。正しいエーが不足します。",
+      "say": "5番には熱粒子化式センサーが入っています。加えるのは中和器や検出器ではなく、煙感知器です。",
       "transform_codes": [
         "label"
       ],
@@ -197,7 +197,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "ディー、イー、シー、ディーは設計認証の例だが、特定設計認証の対象とは区別します。",
+      "say": "放射線量の条件を満たすだけで判定せず、機器の種類が規則の対象に入るかも見ます。",
       "transform_codes": [
         "format",
         "formula",
@@ -212,7 +212,7 @@
       "verdict": "incorrect",
       "judgement_span": "ABCのみ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s13"
     },
     {
@@ -228,7 +228,7 @@
       "verdict": "incorrect",
       "judgement_span": "ADのみ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s14"
     },
     {
@@ -244,7 +244,7 @@
       "verdict": "incorrect",
       "judgement_span": "BCDのみ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s16"
     }
   ],
@@ -318,6 +318,34 @@
       "literal": "ECD",
       "meaning": "英字・変数",
       "reading": "イー、シー、ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16",
+        "s17"
+      ],
+      "kind": "compare",
+      "title": "特定設計認証の対象機器",
+      "rows": [
+        [
+          "A：対象",
+          "煙感知器"
+        ],
+        [
+          "B：対象",
+          "熱粒子化式センサー"
+        ],
+        [
+          "C・D",
+          "設問の特定設計認証の列挙にない"
+        ]
+      ]
     }
   ]
 }

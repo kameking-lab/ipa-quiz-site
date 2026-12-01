@@ -169,7 +169,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。シー、ディーのみです。",
+      "say": "正解は4番。健康診断の方法で正しいのは、シーとディーです。",
       "transform_codes": [
         "label"
       ],
@@ -179,7 +179,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エー、誤り。初回の被ばく歴の問診は必須で、医師の必要判断だけを条件としない。ビー、誤り。",
+      "say": "4番の組です。管理区域に入った後の定期健康診断では、眼と皮膚の検査は医師が必要と認める場合に行います。",
       "transform_codes": [
         "format",
         "label"
@@ -190,7 +190,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。定期健康診断の眼の検査等は医師が必要と認める場合に行う。正しいディーが不足します。",
+      "say": "1番は、初回の被ばく歴についての問診と、血色素量や血球数などの血液検査を、医師が必要と認める場合に限るとしています。初回にはどちらも必要です。",
       "transform_codes": [
         "label"
       ],
@@ -200,7 +200,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。誤った組合せ。正しいシー・ディーが不足します。",
+      "say": "2番は、初めて入る前の問診と血液検査を挙げています。この2つを任意とする説明が違います。",
       "transform_codes": [
         "label"
       ],
@@ -210,7 +210,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。定期健康診断では医師が必要と認める場合に皮膚の検査等を行う。正しいシーが不足します。",
+      "say": "3番はディーの定期の皮膚検査が正しいですが、エーの初回の被ばく歴の問診には医師の判断を条件にしません。",
       "transform_codes": [
         "label"
       ],
@@ -220,7 +220,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。シー、正しい。ディー、正しい。",
+      "say": "5番は定期の眼と皮膚の扱いは合いますが、初回の血液検査を条件付きとするビーが違います。",
       "transform_codes": [
         "format",
         "label"
@@ -231,7 +231,7 @@
       "id": "s20",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "初回は血液検査を原則として実施し、定期検査の省略規定と混同しません。",
+      "say": "初めて入る前の健康診断と、入った後に繰り返す健康診断では、医師の判断で実施する項目が異なります。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -258,7 +258,7 @@
       "verdict": "incorrect",
       "judgement_span": "ADのみ",
       "error_span": "ADのみ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s18"
     },
     {
@@ -274,7 +274,7 @@
       "verdict": "incorrect",
       "judgement_span": "BCDのみ",
       "error_span": "BCDのみ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s19"
     }
   ],
@@ -343,6 +343,30 @@
       "literal": "C",
       "meaning": "英字・変数",
       "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19",
+        "s20"
+      ],
+      "kind": "compare",
+      "title": "放射線業務従事者の初回・定期の健康診断",
+      "rows": [
+        [
+          "A・B：初めて立ち入る前",
+          "被ばく歴の問診と設問の血液検査を行う"
+        ],
+        [
+          "C・D：立入後の定期",
+          "眼・皮膚は医師が必要と認める場合に行う"
+        ]
+      ]
     }
   ]
 }

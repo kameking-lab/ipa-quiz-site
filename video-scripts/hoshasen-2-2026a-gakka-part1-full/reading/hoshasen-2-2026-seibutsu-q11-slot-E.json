@@ -247,7 +247,7 @@
       "id": "s19",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。生じたコロニーの数を播種した細胞の数で割った値です。",
+      "say": "正解は1番。コロニー形成効率は、生じたコロニー数をまいた細胞数で割ります。",
       "transform_codes": [
         "label"
       ],
@@ -257,7 +257,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "コロニー形成効率は形成コロニー数を播種細胞数で割った値。",
+      "say": "1番の、コロニー数をまいた細胞数で割る計算です。コロニーは、1個から増えた細胞の集まりです。最初に何個まき、そのうち何個が増えて集まりを作れたかを求めます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -265,7 +265,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ピーイーの分子と分母が逆転している。",
+      "say": "2番はまいた細胞数をコロニー数で割っています。成功した割合を求めるので、逆です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -276,7 +276,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。照射群割る非照射群というエスエフの定義の逆数。",
+      "say": "3番は照射していない細胞と照射した細胞を比較します。ここでは1つの群の形成効率を聞きます。",
       "transform_codes": [
         "formula",
         "label",
@@ -288,7 +288,7 @@
       "id": "s23",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。照射群のピーイーを対照群のピーイーで規格化するエスエフの定義。",
+      "say": "4番の照射群から非照射群への割り算は、照射の影響を見る細胞生存率です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -299,7 +299,7 @@
       "id": "s24",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。ピーイーの差は生存率を表す比ではありません。",
+      "say": "5番は対照群の効率から照射群を引きます。群の間の差は形成効率の定義ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -310,7 +310,7 @@
       "id": "s25",
       "role": "reason",
       "source_ref": "choices[6]",
-      "say": "6番。照射群から対照群を引く差はエスエフではありません。",
+      "say": "6番も2群を引き算しており、集まりを作れた細胞の割合ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -321,7 +321,7 @@
       "id": "s26",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "空欄イーは、生じたコロニーの数を播種した細胞の数で割った値です。",
+      "say": "1つの群で集まりができた割合を先に出します。照射群と対照群を比べるのは次の段階です。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -340,7 +340,7 @@
       "verdict": "incorrect",
       "judgement_span": "播種した細胞の数を生じたコロニーの数で割った値",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s21"
     },
     {
@@ -348,7 +348,7 @@
       "verdict": "incorrect",
       "judgement_span": "放射線を照射していない細胞のP.E.を放射線を照射した細胞のP.E.で割った値",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s22"
     },
     {
@@ -356,7 +356,7 @@
       "verdict": "incorrect",
       "judgement_span": "放射線を照射した細胞のP.E.を放射線を照射していない細胞のP.E.で割った値",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s23"
     },
     {
@@ -364,7 +364,7 @@
       "verdict": "incorrect",
       "judgement_span": "放射線を照射していない細胞のP.E.から放射線を照射した細胞のP.E.を引いた値",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s24"
     },
     {
@@ -471,6 +471,35 @@
       "literal": "/",
       "meaning": "式・化学式の記号",
       "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s20",
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26"
+      ],
+      "kind": "compare",
+      "title": "コロニー形成効率 P.E. の求め方",
+      "rows": [
+        [
+          "分子",
+          "できたコロニーの数"
+        ],
+        [
+          "分母",
+          "最初にまいた細胞の数"
+        ],
+        [
+          "意味",
+          "増殖してコロニーを作れた割合"
+        ]
+      ]
     }
   ]
 }

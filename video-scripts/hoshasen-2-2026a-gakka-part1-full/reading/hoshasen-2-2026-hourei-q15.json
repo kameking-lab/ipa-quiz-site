@@ -157,7 +157,7 @@
       "id": "s13",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エー、シー、ディーのみです。",
+      "say": "正解は3番。保管の基準に当てはまるのは、エー、シー、ディーです。",
       "transform_codes": [
         "label"
       ],
@@ -167,7 +167,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エー、正しい。貯蔵箱の持ち去り等を防止する措置が必要。ビー、誤り。",
+      "say": "3番の組です。線源を保管中の貯蔵箱を勝手に持ち運べないようにします。施設の貯蔵能力を守り、防護上の注意事項を目につきやすく掲示することも必要です。",
       "transform_codes": [
         "format",
         "label"
@@ -178,7 +178,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。届け出た又は許可された貯蔵能力の範囲内で保管する。正しいディーが不足します。",
+      "say": "1番は能力を守るシーを含みますが、掲示のディーがありません。また、温度範囲で破損しないというビーは保管基準の記載とは違います。",
       "transform_codes": [
         "label"
       ],
@@ -188,7 +188,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。保管上必要な注意事項を見やすい場所に掲示する。正しいシーが不足します。",
+      "say": "2番には持ち運び防止と掲示があります。温度のビーの代わりに、施設の貯蔵能力を守るシーが入ります。",
       "transform_codes": [
         "label"
       ],
@@ -198,7 +198,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ディー、正しい。正しいエーが不足します。",
+      "say": "4番は能力と掲示は正しいですが、持ち運びを防ぐエーも基準に含まれます。",
       "transform_codes": [
         "format",
         "label"
@@ -209,7 +209,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。誤った組合せ。シー、正しい。",
+      "say": "5番は温度のビーまで含めています。条文では、貯蔵箱についてエーの持ち運び防止を求めています。",
       "transform_codes": [
         "format",
         "label"
@@ -220,7 +220,7 @@
       "id": "s19",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "この温度範囲における健全性の文言は容器に関する基準であり、貯蔵箱の保管基準として示した文言ではありません。",
+      "say": "保管している間の運用として、持ち運び、数量、掲示の3点を確認します。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -255,7 +255,7 @@
       "verdict": "incorrect",
       "judgement_span": "BCDのみ",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s17"
     },
     {
@@ -332,6 +332,34 @@
       "literal": "C",
       "meaning": "英字・変数",
       "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19"
+      ],
+      "kind": "compare",
+      "title": "貯蔵施設で守る保管の基準",
+      "rows": [
+        [
+          "A：貯蔵箱",
+          "保管中の無断持ち運びを防ぐ"
+        ],
+        [
+          "C：貯蔵能力",
+          "施設で認められた能力を超えない"
+        ],
+        [
+          "D：注意事項",
+          "目につきやすい場所に掲示"
+        ]
+      ]
     }
   ]
 }

@@ -262,7 +262,7 @@
       "id": "s21",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。どちらも約100パーセントです。",
+      "say": "正解は5番。2本のガンマ線は、どちらも壊変当たり約100パーセント出ます。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -273,7 +273,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "2本のガンマ線はカスケードで、各線の放出率がほぼ100パーセント。",
+      "say": "5番のどちらも約100パーセントです。ニッケル60の核は、ほとんどの壊変の後に2つの段を続けて下がります。1段ずつ光が出るので、どちらも壊変1回につきほぼ1本です。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -284,7 +284,7 @@
       "id": "s23",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。各ガンマ線の放出率は約100パーセントで50パーセントではありません。",
+      "say": "1番のどちらも約50パーセントは、どちらか1本だけを同程度に出すと考えた場合です。実際はほぼ毎回2本です。",
       "transform_codes": [
         "formula",
         "label",
@@ -296,7 +296,7 @@
       "id": "s24",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。2本を択一の分岐と見なす割合ではありません。",
+      "say": "2番の15パーセントと85パーセントは、別々に分かれる割合を足して100と考えています。この2本は続けて出ます。",
       "transform_codes": [
         "label"
       ],
@@ -306,7 +306,7 @@
       "id": "s25",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。約85パーセントは本問のコバルト60の放出率ではありません。",
+      "say": "3番のどちらも約85パーセントでは、両方の線の放出率を低く見積もっています。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -317,7 +317,7 @@
       "id": "s26",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "空欄ディーは、どちらも約100パーセントです。",
+      "say": "別々の経路を選ぶのでなく、同じ経路の2段でそれぞれ光が出ます。",
       "transform_codes": [],
       "choice_label": "5"
     }
@@ -328,7 +328,7 @@
       "verdict": "incorrect",
       "judgement_span": "どちらも約50%",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s23"
     },
     {
@@ -336,7 +336,7 @@
       "verdict": "incorrect",
       "judgement_span": "それぞれ約15%及び約85%",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s24"
     },
     {
@@ -482,6 +482,33 @@
       "literal": "[K]",
       "meaning": "識別記号",
       "reading": "空欄ケー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26"
+      ],
+      "kind": "compare",
+      "title": "Ni-60の核から連続して出るγ線",
+      "rows": [
+        [
+          "高い準位から",
+          "約1.17 MeVを放出"
+        ],
+        [
+          "次の段から",
+          "約1.33 MeVを放出"
+        ],
+        [
+          "壊変当たりの放出率",
+          "2本とも約100%"
+        ]
+      ]
     }
   ]
 }

@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。ラムダ・ティーイコール自然対数2です。",
+      "say": "正解は1番。壊変定数と半減期の積は、2の自然対数です。",
       "transform_codes": [
         "formula",
         "label"
@@ -135,7 +135,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "指数減衰エヌイコールエヌ、添字0、イーの、括弧、マイナスラムダティー、括弧閉じ、乗から半減期ティーイコール自然対数2割るラムダ、平均寿命タウイコール1割るラムダ。",
+      "say": "1番の式です。壊変定数は核が壊変する速さを表します。半減期が過ぎると核の残りは半分です。指数の式でこの割合を半分と置き、逆の演算となる自然対数を取ると、壊変定数と半減期の積が2の自然対数となります。",
       "transform_codes": [
         "formula"
       ],
@@ -145,7 +145,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ティータウは時間の2乗で、無次元の自然対数2と等しくならない。",
+      "say": "2番の半減期と平均寿命を掛けると時間の2乗になり、単位のない自然対数とは等しくなりません。",
       "transform_codes": [
         "formula",
         "label"
@@ -156,7 +156,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。平均寿命はタウイコール1割るラムダなのでラムダタウイコール1です。",
+      "say": "3番の壊変定数と平均寿命の積は1です。平均寿命は壊変定数の逆数です。",
       "transform_codes": [
         "formula",
         "label"
@@ -167,7 +167,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ラムダイコール括弧、自然対数2、括弧閉じ割るティーであり、係数自然対数2が必要。",
+      "say": "4番は壊変定数を半減期の逆数としています。その逆数に2の自然対数を掛けた値が壊変定数です。",
       "transform_codes": [
         "formula",
         "label"
@@ -178,7 +178,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。タウイコールティー割る自然対数2であり、時間の逆数ではありません。",
+      "say": "5番は平均寿命が半減期の逆数としています。平均寿命は時間で、逆時間の単位ではありません。",
       "transform_codes": [
         "formula",
         "label"
@@ -189,7 +189,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "したがってラムダティーイコール自然対数2、ラムダタウイコール1です。",
+      "say": "半分に減るまでの時間と、1つの核が壊変するまでの平均時間を区別します。",
       "transform_codes": [
         "formula"
       ],
@@ -218,7 +218,7 @@
       "verdict": "incorrect",
       "judgement_span": "λ・τ=ln2",
       "error_span": "λ・τ=ln2",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
@@ -226,7 +226,7 @@
       "verdict": "incorrect",
       "judgement_span": "λ=T⁻¹",
       "error_span": "λ=T⁻¹",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s13"
     },
     {
@@ -234,7 +234,7 @@
       "verdict": "incorrect",
       "judgement_span": "τ=T⁻¹",
       "error_span": "τ=T⁻¹",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s14"
     }
   ],
@@ -298,6 +298,43 @@
       "literal": "/",
       "meaning": "式・化学式の記号",
       "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "calc",
+      "title": "壊変定数、半減期、平均寿命",
+      "rows": [
+        [
+          "半減期で残る割合",
+          "e⁻λᵀ = 1/2"
+        ],
+        [
+          "両辺の自然対数",
+          "−λT = −ln 2"
+        ],
+        [
+          "半減期 T",
+          "λT = ln 2"
+        ],
+        [
+          "平均寿命 τ",
+          "λτ = 1"
+        ]
+      ],
+      "pinned_numbers": [
+        "半減期Tで残る割合1/2",
+        "自然対数 ln 2 ≈ 0.693"
+      ],
+      "progressive": true
     }
   ]
 }

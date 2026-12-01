@@ -308,7 +308,7 @@
       "id": "s28",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。1年です。",
+      "say": "正解は3番。放射能が320から10キロベクレルになるのは、約1年後です。",
       "transform_codes": [
         "label"
       ],
@@ -318,7 +318,7 @@
       "id": "s29",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "320キロベクレルから10キロベクレルは5半減期で、71日かける5イコール355日、約1年。",
+      "say": "3番の1年です。半減期は71日です。320から160、80、40、20、10と、半分に5回なります。71日に5を掛けると355日で、約1年です。",
       "transform_codes": [
         "format",
         "formula",
@@ -330,7 +330,7 @@
       "id": "s30",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。約90日では約1.3半減期。",
+      "say": "1番の3か月は約90日で、半分になる回数がまだ5回に届きません。",
       "transform_codes": [
         "label"
       ],
@@ -340,7 +340,7 @@
       "id": "s31",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。約180日では約2.5半減期。",
+      "say": "2番の6か月も約180日で、71日を5回分より短くなります。",
       "transform_codes": [
         "label"
       ],
@@ -350,7 +350,7 @@
       "id": "s32",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。約1.5年は5半減期より長い。",
+      "say": "4番の1年半は355日より長く、その時点では10より少なくなります。",
       "transform_codes": [
         "label"
       ],
@@ -360,7 +360,7 @@
       "id": "s33",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。約2年は5半減期より長い。",
+      "say": "5番の2年は、半減期が10回ほど過ぎる期間です。",
       "transform_codes": [
         "label"
       ],
@@ -370,7 +370,7 @@
       "id": "s34",
       "role": "reason",
       "source_ref": "choices[6]",
-      "say": "6番。約5年は5半減期より大幅に長い。",
+      "say": "6番の5年は、5回半減するための約1年を大きく超えます。",
       "transform_codes": [
         "label"
       ],
@@ -380,7 +380,7 @@
       "id": "s35",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "空欄アは、1年です。",
+      "say": "放射能の比が32分の1なので、2の5乗を手がかりに、半減期を5回分と数えます。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -568,6 +568,40 @@
       "literal": "×",
       "meaning": "式・化学式の記号",
       "reading": "かける"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s29",
+        "s30",
+        "s31",
+        "s32",
+        "s33",
+        "s34",
+        "s35"
+      ],
+      "kind": "calc",
+      "title": "コバルト58の半減期の計算",
+      "rows": [
+        [
+          "放射能の比",
+          "10/320 = 1/32"
+        ],
+        [
+          "半減の回数",
+          "(1/2)⁵ = 1/32"
+        ],
+        [
+          "経過日数",
+          "71 × 5 = 355日。約1年"
+        ]
+      ],
+      "pinned_numbers": [
+        "半減期71日",
+        "初め320 kBq、後10 kBq"
+      ],
+      "progressive": true
     }
   ]
 }

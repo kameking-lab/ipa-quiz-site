@@ -138,7 +138,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。エー割る中括弧、0.693割る括弧、ティーかける60、括弧閉じ、中括弧閉じ割るエヌ、添字エーかけるエムです。",
+      "say": "正解は4番。放射能と半減期から質量を求める正答は、半減期に60を掛けて秒に直す式です。",
       "transform_codes": [
         "formula",
         "label"
@@ -149,7 +149,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エーイコールラムダエヌ、エヌイコール括弧、質量割るエム、括弧閉じエヌ、添字エーより質量イコールエーエム割る括弧、ラムダエヌ添字エー、括弧閉じ。",
+      "say": "4番です。半減期はティー分で、放射能エーは1秒当たりの壊変数です。ティーに60を掛けて秒にし、0.693をその値で割って壊変定数を求めます。放射能を壊変定数で割ると原子の個数です。その個数を1モルに含まれる個数で割り、1モル当たりの質量を掛けます。",
       "transform_codes": [
         "format",
         "formula"
@@ -160,7 +160,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。壊変定数は0.693割るティー、添字エスイーシーオーエヌディーエスで、0.693かけるティーではない。モル質量も最後に掛ける。",
+      "say": "1番は0.693に半減期を掛けています。壊変定数は0.693を秒で表した半減期で割った値です。",
       "transform_codes": [
         "formula",
         "label"
@@ -171,7 +171,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。モル換算は正しいが、ベクレルは毎秒なのでティー分を秒へ換算する必要があります。",
+      "say": "2番は壊変定数を出す半減期を分のままにしています。ベクレルの毎秒に合わせ、秒で計算します。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -182,7 +182,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。分を秒にするには60を掛けるので、ティー割る60ではありません。",
+      "say": "3番は半減期を60で割っています。1分は60秒なので、分を秒にするなら60を掛けます。",
       "transform_codes": [
         "formula",
         "label"
@@ -193,7 +193,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。時間の換算は正しいが、物質量から質量へはエムを掛け、割らない。",
+      "say": "5番は時間を秒にする所まで合っています。原子の個数をアボガドロ数で割ってモルにしたら、モル質量は掛けます。",
       "transform_codes": [
         "label"
       ],
@@ -203,7 +203,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "ベクレルの秒単位に合わせ、半減期ティー分は60ティー秒とします。",
+      "say": "放射能から原子の個数、モル、グラムの順に直すと、最後にどの値を掛けるかが分かります。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -233,7 +233,7 @@
       "verdict": "incorrect",
       "judgement_span": "A÷{0.693÷(T÷60)}÷N_A×M",
       "error_span": "A÷{0.693÷(T÷60)}÷N_A×M",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s14"
     },
     {
@@ -249,7 +249,7 @@
       "verdict": "incorrect",
       "judgement_span": "A÷{0.693÷(T×60)}÷N_A÷M",
       "error_span": "A÷{0.693÷(T×60)}÷N_A÷M",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s15"
     }
   ],
@@ -333,6 +333,43 @@
       "literal": "T_seconds",
       "meaning": "式・化学式の記号",
       "reading": "ティー、添字エスイーシーオーエヌディーエス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "calc",
+      "title": "放射能と半減期から質量への換算",
+      "rows": [
+        [
+          "半減期を秒へ",
+          "T × 60 s"
+        ],
+        [
+          "壊変定数",
+          "λ = 0.693/(T × 60)"
+        ],
+        [
+          "原子の個数と物質量",
+          "N = A/λ、物質量 = N/N_A"
+        ],
+        [
+          "質量",
+          "A ÷ {0.693/(T × 60)} ÷ N_A × M"
+        ]
+      ],
+      "pinned_numbers": [
+        "AはBq：1秒当たりの壊変数",
+        "半減期T分、モル質量M g/mol"
+      ],
+      "progressive": true
     }
   ]
 }

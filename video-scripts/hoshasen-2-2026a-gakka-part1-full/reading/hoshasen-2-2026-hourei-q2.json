@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ビー、ディーのみです。",
+      "say": "正解は4番。許可と届出の説明が正しいのは、ビーとディーです。",
       "transform_codes": [
         "label"
       ],
@@ -169,7 +169,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エー、誤り。販売業は数量によらず許可ではなく届出による。ビー、正しい。",
+      "say": "4番の組です。ビーは、設問の密封線源を使用し、1個の量が下限数量の1000倍を超えるため、使用の許可が必要です。ディーは、下限数量を超え1000倍以下なので、使用の前に届け出ます。",
       "transform_codes": [
         "format",
         "label"
@@ -180,7 +180,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。下限数量超から1、000倍以下の密封線源の使用はあらかじめ届出が必要。正しいビーが不足します。",
+      "say": "1番は、販売を許可とするエーと、特定認証機器の使用に届出が必要とするシーを含みます。どちらも手続きが違います。",
       "transform_codes": [
         "format",
         "label",
@@ -192,7 +192,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。誤った組合せ。正しいディーが不足します。",
+      "say": "2番は、正しいビーを含みますが、エーの販売業については数量を理由に許可とはしません。",
       "transform_codes": [
         "label"
       ],
@@ -202,7 +202,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。表示付認証機器と区別する。正しいビー・ディーが不足します。",
+      "say": "3番は、普通の表示付認証機器の30日以内の届出を、表示付特定認証機器にも当てはめている点が違います。",
       "transform_codes": [
         "label"
       ],
@@ -212,7 +212,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。表示付特定認証機器を認証条件どおりに使用する場合は使用届出を要しない。ディー、正しい。",
+      "say": "5番は、ビーとディーにシーを加えています。表示付特定認証機器を認証条件に従って使う場合は、その使用について届出は要りません。",
       "transform_codes": [
         "format",
         "label"
@@ -223,7 +223,7 @@
       "id": "s19",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "密封線源の使用許可は原則として下限数量の1、000倍を超えるものが対象。",
+      "say": "何をするか、線源はどの区分かを先に読み取り、許可と届出を判断します。",
       "transform_codes": [
         "format"
       ],
@@ -244,7 +244,7 @@
       "verdict": "incorrect",
       "judgement_span": "ABのみ",
       "error_span": "ABのみ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s16"
     },
     {
@@ -252,7 +252,7 @@
       "verdict": "incorrect",
       "judgement_span": "ACのみ",
       "error_span": "ACのみ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s17"
     },
     {
@@ -337,6 +337,38 @@
       "literal": "D",
       "meaning": "英字・変数",
       "reading": "ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19"
+      ],
+      "kind": "compare",
+      "title": "使用と販売の許可・届出を区別",
+      "rows": [
+        [
+          "A：業として販売",
+          "許可とする記述は誤り"
+        ],
+        [
+          "B：設問の密封線源の使用",
+          "下限数量の1,000倍超で許可"
+        ],
+        [
+          "C：表示付特定認証機器",
+          "認証条件どおりの使用に届出は不要"
+        ],
+        [
+          "D：設問の密封線源の使用",
+          "下限数量超～1,000倍以下は事前届出"
+        ]
+      ]
     }
   ]
 }

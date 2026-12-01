@@ -213,7 +213,7 @@
       "id": "s16",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ゼット、エヌ、エス括弧、エー、ジー、括弧閉じシンチレーションです。",
+      "say": "正解は2番。直接測定のアルファ線用に、銀を加えた硫化亜鉛のシンチレーション式を使います。",
       "transform_codes": [
         "formula",
         "label"
@@ -224,7 +224,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "アメリシウム241のアルファ汚染の直接測定にはゼット、エヌ、エス括弧、エー、ジー、括弧閉じ式を用います。",
+      "say": "2番です。アルファ線が入ると検出材が光り、その光を電気信号にします。アルファ線に感度があり、測りたい汚染がないときの計数が少ない方式です。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -235,7 +235,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ジーエム管はアルファ線専用測定での低バックグラウンドという指定に一致しません。",
+      "say": "1番のジーエム管には窓が薄い機種もありますが、設問で求める背景の少ないアルファ線用の方式は硫化亜鉛式です。",
       "transform_codes": [
         "formula",
         "label",
@@ -247,7 +247,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ビー、エフ、添字3、は中性子用の検出器。",
+      "say": "3番の三フッ化ホウ素を使う比例計数管は、中性子を捉える方式です。",
       "transform_codes": [
         "formula",
         "label"
@@ -258,7 +258,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ヨウ化ナトリウム括弧、ティー、エル、括弧閉じは主にガンマ線検出用。",
+      "say": "4番のヨウ化ナトリウム式は、主にガンマ線の測定に使われます。",
       "transform_codes": [
         "formula",
         "label",
@@ -270,7 +270,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。ジー、イーは主に光子エネルギー分析に用いる。",
+      "say": "5番のゲルマニウム半導体は、光子のエネルギーを分けて調べる測定に使われます。",
       "transform_codes": [
         "formula",
         "label"
@@ -281,7 +281,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "choices[6]",
-      "say": "6番。電離箱はこのアルファ表面汚染計数用の指定解答ではありません。",
+      "say": "6番の電離箱は電離による電流を測る方式です。設問で求めるアルファ線の表面汚染用の計数器とは用途が異なります。",
       "transform_codes": [
         "formula",
         "label"
@@ -292,7 +292,7 @@
       "id": "s23",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "空欄エムは、ゼット、エヌ、エス括弧、エー、ジー、括弧閉じシンチレーションです。",
+      "say": "作業台に残る汚染を直接調べるときは、汚染から出るアルファ線を捉える検出器を選びます。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -303,7 +303,7 @@
       "verdict": "incorrect",
       "judgement_span": "GM管",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s18"
     },
     {
@@ -343,7 +343,7 @@
       "verdict": "incorrect",
       "judgement_span": "電離箱",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s22"
     }
   ],
@@ -462,6 +462,35 @@
       "literal": "γ",
       "meaning": "式・化学式の記号",
       "reading": "ガンマ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s17",
+        "s18",
+        "s19",
+        "s20",
+        "s21",
+        "s22",
+        "s23"
+      ],
+      "kind": "compare",
+      "title": "Am-241による表面汚染の直接測定",
+      "rows": [
+        [
+          "測る線",
+          "α線"
+        ],
+        [
+          "検出材",
+          "ZnS(Ag)：銀を加えた硫化亜鉛"
+        ],
+        [
+          "検出のしくみ",
+          "α線を受けたときの発光を数える"
+        ]
+      ]
     }
   ]
 }

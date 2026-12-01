@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エー、ビーのみです。",
+      "say": "正解は2番。主任者に定期講習を受けさせる者として該当するのは、エーとビーです。",
       "transform_codes": [
         "label"
       ],
@@ -138,7 +138,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エー、許可使用者は選任した主任者に定期講習を受けさせる義務がある。ビー、認証機器以外の密封線源も扱う賃貸業者は定期講習の対象。シー、表示付認証機器のみの届出使用者にはこの主任者定期講習義務はありません。",
+      "say": "2番の組です。密封線源を使う許可使用者と、認証機器だけでなく密封線源も扱う設問の届出賃貸業者が、定期講習の対象です。",
       "transform_codes": [
         "format",
         "label"
@@ -149,7 +149,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。誤った組合せ。",
+      "say": "1番は表示付認証機器の届出使用者のシーを含めています。この区分には、問題の主任者の定期講習義務はありません。",
       "transform_codes": [
         "label"
       ],
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。正しいビーが不足します。",
+      "say": "3番は機器だけを販売するディーを含み、密封線源も賃貸するビーが抜けています。",
       "transform_codes": [
         "label"
       ],
@@ -169,7 +169,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。正しいエー・ビーが不足します。",
+      "say": "4番のシーとディーは、いずれも表示付認証機器だけの扱いです。設問の定期講習義務の対象には含まれません。",
       "transform_codes": [
         "label"
       ],
@@ -179,7 +179,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。正しいエーが不足します。",
+      "say": "5番は、定期講習の対象である許可使用者のエーがなく、シーとディーが入っています。",
       "transform_codes": [
         "label"
       ],
@@ -189,7 +189,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "ディー、表示付認証機器のみの販売業者には当該義務の除外があります。",
+      "say": "許可を受けて線源を使うか、届出の事業で認証機器以外も扱うか、事業の区分を読んで判断します。",
       "transform_codes": [
         "format",
         "label"
@@ -203,7 +203,7 @@
       "verdict": "incorrect",
       "judgement_span": "ABCのみ",
       "error_span": "ABCのみ",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
@@ -227,7 +227,7 @@
       "verdict": "incorrect",
       "judgement_span": "CDのみ",
       "error_span": "CDのみ",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s14"
     },
     {
@@ -304,6 +304,30 @@
       "literal": "D",
       "meaning": "英字・変数",
       "reading": "ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "compare",
+      "title": "放射線取扱主任者の定期講習",
+      "rows": [
+        [
+          "A・B：対象",
+          "設問の許可使用者、密封線源も扱う届出賃貸業者"
+        ],
+        [
+          "C・D：対象外",
+          "設問の表示付認証機器届出使用者、同機器のみの販売業者"
+        ]
+      ]
     }
   ]
 }

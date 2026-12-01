@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エー、ビー、シーのみです。",
+      "say": "正解は1番。示された管理区域の標識のうち、定めがあるのはエー、ビー、シーです。",
       "transform_codes": [
         "label"
       ],
@@ -166,7 +166,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エー、使用施設に係る管理区域の標識として定められる。ビー、貯蔵施設に係る管理区域の標識として定められる。シー、放射性同位元素使用場所に係る管理区域の標識として定められる。",
+      "say": "1番の組です。標識の表には、使用施設の管理区域、貯蔵施設の管理区域、それに放射性同位元素使用場所の管理区域の3つがあります。",
       "transform_codes": [
         "format",
         "label"
@@ -177,7 +177,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。誤った組合せ。正しいシーが不足します。",
+      "say": "2番は、放射性同位元素使用場所のシーが抜け、管理区域の名称として表にないディーが入っています。",
       "transform_codes": [
         "label"
       ],
@@ -187,7 +187,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。正しいビーが不足します。",
+      "say": "3番には使用施設と使用場所がありますが、貯蔵施設のビーも法定の標識です。",
       "transform_codes": [
         "label"
       ],
@@ -197,7 +197,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。正しいエーが不足します。",
+      "say": "4番は、法定の使用施設のエーが抜けています。保管場所を入れたディーは、この標識の表の区分にありません。",
       "transform_codes": [
         "label"
       ],
@@ -207,7 +207,7 @@
       "id": "s18",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "ディー、放射性同位元素保管場所という管理区域標識の組合せは規定のものではありません。",
+      "say": "立入りを制限する文言が同じでも、管理区域の後に書かれる施設や場所の名を確認します。",
       "transform_codes": [
         "format",
         "label"
@@ -229,7 +229,7 @@
       "verdict": "incorrect",
       "judgement_span": "ABDのみ",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s15"
     },
     {
@@ -245,7 +245,7 @@
       "verdict": "incorrect",
       "judgement_span": "BCDのみ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s17"
     },
     {
@@ -330,6 +330,37 @@
       "literal": "ABCD",
       "meaning": "識別記号",
       "reading": "エー、ビー、シー、ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18"
+      ],
+      "kind": "compare",
+      "title": "法定の管理区域の標識",
+      "rows": [
+        [
+          "A",
+          "使用施設"
+        ],
+        [
+          "B",
+          "貯蔵施設"
+        ],
+        [
+          "C",
+          "放射性同位元素使用場所"
+        ],
+        [
+          "D",
+          "「放射性同位元素保管場所」はこの区分にない"
+        ]
+      ]
     }
   ]
 }

@@ -247,7 +247,7 @@
       "id": "s19",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。放射線を照射した細胞のピーイーを放射線を照射していない細胞のピーイーで割った値です。",
+      "say": "正解は4番。細胞生存率は、照射した群の効率を、照射しない群の効率で割ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -258,7 +258,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エスエフは照射群ピーイーを非照射対照群ピーイーで割って求める。",
+      "say": "4番の照射群を対照群で割る式です。放射線を当てなくても、すべての細胞がコロニーを作るとは限りません。その元の効率を基準にして、照射により増えられる細胞の割合がどう変わったかを測ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -268,7 +268,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。形成コロニー数割る播種細胞数がピーイーの定義。",
+      "say": "1番はコロニー数をまいた細胞数で割ります。これだけでは1つの群の形成効率です。",
       "transform_codes": [
         "formula",
         "label",
@@ -280,7 +280,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ピーイーの分子と分母が逆転している。",
+      "say": "2番はその分子と分母が逆です。対照群との比較にもなっていません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -291,7 +291,7 @@
       "id": "s23",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。照射群割る非照射群というエスエフの定義の逆数。",
+      "say": "3番は対照群の効率を照射群で割り、逆の比になります。",
       "transform_codes": [
         "formula",
         "label",
@@ -303,7 +303,7 @@
       "id": "s24",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。ピーイーの差は生存率を表す比ではありません。",
+      "say": "5番は照射群と対照群の差です。比で求めるので引き算はしません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -314,7 +314,7 @@
       "id": "s25",
       "role": "reason",
       "source_ref": "choices[6]",
-      "say": "6番。照射群から対照群を引く差はエスエフではありません。",
+      "say": "6番も差を求めています。基準の対照群で割る操作が必要です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -325,7 +325,7 @@
       "id": "s26",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "空欄エフは、放射線を照射した細胞のピーイーを放射線を照射していない細胞のピーイーで割った値です。",
+      "say": "対照群で普通に形成できる割合を1とし、照射した群の割合をその値で割って評価します。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -336,7 +336,7 @@
       "verdict": "incorrect",
       "judgement_span": "生じたコロニーの数を播種した細胞の数で割った値",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s21"
     },
     {
@@ -344,7 +344,7 @@
       "verdict": "incorrect",
       "judgement_span": "播種した細胞の数を生じたコロニーの数で割った値",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s22"
     },
     {
@@ -368,7 +368,7 @@
       "verdict": "incorrect",
       "judgement_span": "放射線を照射していない細胞のP.E.から放射線を照射した細胞のP.E.を引いた値",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s24"
     },
     {
@@ -376,7 +376,7 @@
       "verdict": "incorrect",
       "judgement_span": "放射線を照射した細胞のP.E.から放射線を照射していない細胞のP.E.を引いた値",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s25"
     }
   ],
@@ -475,6 +475,35 @@
       "literal": "/",
       "meaning": "式・化学式の記号",
       "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s20",
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26"
+      ],
+      "kind": "compare",
+      "title": "細胞生存率 S.F. の求め方",
+      "rows": [
+        [
+          "初めに計算",
+          "照射群と非照射群のP.E."
+        ],
+        [
+          "基準",
+          "非照射群の形成効率"
+        ],
+        [
+          "生存率",
+          "照射群のP.E. ÷ 非照射群のP.E."
+        ]
+      ]
     }
   ]
 }

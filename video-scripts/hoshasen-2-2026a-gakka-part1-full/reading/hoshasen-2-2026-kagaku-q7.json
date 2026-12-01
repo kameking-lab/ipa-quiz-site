@@ -135,7 +135,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。アメリシウム241より小さいセシウム137より小さいコバルト60です。",
+      "say": "正解は4番。代表的なガンマ線が低い順は、アメリシウム241、セシウム137、コバルト60です。",
       "transform_codes": [
         "format",
         "formula",
@@ -148,7 +148,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "校正線源の代表的ガンマ線エネルギーはアメリシウム241約59.5キロ電子ボルト、セシウム137約662キロ電子ボルト、コバルト60約1173・1332キロ電子ボルト。",
+      "say": "4番の順です。アメリシウム241は約59.5キロ電子ボルトです。セシウム137に伴うものは約662です。コバルト60に伴う2本は約1173と1332なので、どちらもセシウム137より高くなります。",
       "transform_codes": [
         "format",
         "formula",
@@ -160,7 +160,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。アメリシウム241約59.5キロ電子ボルトを最後にしており順序が誤り。",
+      "say": "1番は、3つの中で最も低いアメリシウム241を最後にしています。",
       "transform_codes": [
         "format",
         "label",
@@ -172,7 +172,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。コバルト60の約1173・1332キロ電子ボルトはセシウム137約662キロ電子ボルトより高い。",
+      "say": "2番では、1173以上のコバルト60が、662のセシウム137より前になっています。",
       "transform_codes": [
         "format",
         "label",
@@ -184,7 +184,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。アメリシウム241をセシウム137より高くしている点が誤り。",
+      "say": "3番は、59.5のアメリシウム241と、662のセシウム137の順が逆です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -195,7 +195,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。主なガンマ線の高い側から並べた逆順になっている。",
+      "say": "5番は、高いコバルト60から始めて、最も低いアメリシウム241で終わる降順です。",
       "transform_codes": [
         "formula",
         "label"
@@ -206,7 +206,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "核種の原子番号ではなく遷移エネルギーを比較します。",
+      "say": "単位をキロ電子ボルトにそろえ、コバルト60の2本ともセシウム137の値より大きいことを確かめます。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -225,7 +225,7 @@
       "verdict": "incorrect",
       "judgement_span": "²⁴¹Am＜⁶⁰Co＜¹³⁷Cs",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -283,6 +283,34 @@
       "literal": "keV",
       "meaning": "物理量の単位",
       "reading": "キロ電子ボルト"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "校正用線源の代表的なγ線エネルギー",
+      "rows": [
+        [
+          "Am-241",
+          "約59.5 keV"
+        ],
+        [
+          "Cs-137",
+          "約662 keV"
+        ],
+        [
+          "Co-60",
+          "約1,173 keVと1,332 keV"
+        ]
+      ]
     }
   ]
 }

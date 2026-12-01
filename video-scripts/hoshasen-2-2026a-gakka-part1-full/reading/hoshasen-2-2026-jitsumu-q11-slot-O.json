@@ -182,7 +182,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。アルファです。",
+      "say": "正解は1番。2つの汚染検査で数える放射線は、アルファ線です。",
       "transform_codes": [
         "formula",
         "label"
@@ -193,7 +193,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "アメリシウム241の主たる壊変放射線であるアルファ線を測定します。",
+      "say": "1番のアルファ線です。アメリシウム241の壊変で、陽子2つと中性子2つがまとまって飛び出します。この粒を検出し、汚染の有無を調べます。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -204,7 +204,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。アメリシウム241はベータ壊変核種ではありません。",
+      "say": "2番のベータ線は電子などです。設問の核種の主な壊変で数える粒とは違います。",
       "transform_codes": [
         "formula",
         "label",
@@ -216,7 +216,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ガンマ線は放出されるが本問のゼット、エヌ、エス括弧、エー、ジー、括弧閉じの汚染測定対象ではありません。",
+      "say": "3番のガンマ線も出ますが、この汚染検査で選んだ検出器が数える対象はアルファ線です。",
       "transform_codes": [
         "formula",
         "label"
@@ -227,7 +227,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。特性エックス線は本問のアルファ汚染計数の対象ではありません。",
+      "say": "4番の特性エックス線は、電子殻間のエネルギー差で出る光です。この測定で選ぶ粒ではありません。",
       "transform_codes": [
         "formula",
         "label"
@@ -238,7 +238,7 @@
       "id": "s19",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "空欄オーは、アルファです。",
+      "say": "線源から複数種類の放射線が出る場合は、測定目的と検出器に合う種類を選びます。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -257,7 +257,7 @@
       "verdict": "incorrect",
       "judgement_span": "β",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s16"
     },
     {
@@ -265,7 +265,7 @@
       "verdict": "incorrect",
       "judgement_span": "γ",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s17"
     },
     {
@@ -273,7 +273,7 @@
       "verdict": "incorrect",
       "judgement_span": "特性X",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s18"
     }
   ],
@@ -372,6 +372,33 @@
       "literal": "Ag",
       "meaning": "英字・変数",
       "reading": "エー、ジー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19"
+      ],
+      "kind": "compare",
+      "title": "Am-241の汚染検査で数える粒",
+      "rows": [
+        [
+          "2つの方法",
+          "直接測定とスミア法"
+        ],
+        [
+          "検出対象",
+          "α線"
+        ],
+        [
+          "粒子",
+          "陽子2個と中性子2個"
+        ]
+      ]
     }
   ]
 }

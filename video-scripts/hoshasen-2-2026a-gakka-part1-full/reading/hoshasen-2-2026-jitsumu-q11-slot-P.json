@@ -179,7 +179,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。数です。",
+      "say": "正解は1番。このアルファ線用測定器では、背景は多くても毎分数カウント程度です。",
       "transform_codes": [
         "label"
       ],
@@ -189,7 +189,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "アルファ用ゼット、エヌ、エス括弧、エー、ジー、括弧閉じの背景は通常多くても数シー、ピー、エム程度と低い。",
+      "say": "1番の数、です。背景は測りたい汚染がなくても数えられる信号です。アルファ線用の硫化亜鉛式では通常その数が少なく、設問の毎分5400カウントに比べて十分小さいため、計算から省いています。",
       "transform_codes": [
         "format",
         "formula"
@@ -200,7 +200,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。数値十数を、アルファ用ゼット、エヌ、エス括弧、エー、ジー、括弧閉じサーベイメータの低い背景計数率、通常多くても数シー、ピー、エム程度という設問条件に照らして比較します。",
+      "say": "2番の十数カウントは、設問がこの測定器について示す数カウントより多い値です。",
       "transform_codes": [
         "format",
         "formula",
@@ -212,7 +212,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。数値数十を、アルファ用ゼット、エヌ、エス括弧、エー、ジー、括弧閉じサーベイメータの低い背景計数率、通常多くても数シー、ピー、エム程度という設問条件に照らして比較します。",
+      "say": "3番の数十カウントも、設問で見込む背景より一桁ほど大きい値です。",
       "transform_codes": [
         "format",
         "formula",
@@ -224,7 +224,7 @@
       "id": "s18",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "空欄ピーは、数です。",
+      "say": "背景の測定値と試料の計数を比べ、小さくて影響がないという設問の前提を確認します。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -243,7 +243,7 @@
       "verdict": "incorrect",
       "judgement_span": "十数",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s16"
     },
     {
@@ -251,7 +251,7 @@
       "verdict": "incorrect",
       "judgement_span": "数十",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s17"
     },
     {
@@ -343,6 +343,32 @@
       "literal": "α",
       "meaning": "式・化学式の記号",
       "reading": "アルファ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s15",
+        "s16",
+        "s17",
+        "s18"
+      ],
+      "kind": "compare",
+      "title": "アルファ線測定器の背景計数",
+      "rows": [
+        [
+          "背景計数",
+          "汚染試料がなくても出る計数"
+        ],
+        [
+          "通常の目安",
+          "多くても数 cpm"
+        ],
+        [
+          "試料の計数",
+          "5,400 cpm"
+        ]
+      ]
     }
   ]
 }

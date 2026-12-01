@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ビーとディーです。",
+      "say": "正解は4番。第2種の免状で選任できるのは、ビーとディーです。",
       "transform_codes": [
         "label"
       ],
@@ -138,7 +138,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エー、誤り。非密封線源の許可使用者には原則として第1種免状が必要。ビー、正しい。",
+      "say": "4番の組です。届出販売業者と届出賃貸業者では、第2種免状を持つ人を主任者として選任できます。この問いでは非密封線源のものを扱う販売業者のビーも該当します。",
       "transform_codes": [
         "format",
         "label"
@@ -149,7 +149,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。誤った組合せ。正しいディーが不足します。",
+      "say": "1番はビーに加えて、非密封線源を自ら使用する許可使用者のエーを含めています。エーの区分は原則として第1種です。",
       "transform_codes": [
         "label"
       ],
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。密封線源でも10テラベクレルの許可使用は第2種免状で担当できる数量範囲を超える。正しいビー・ディーが不足します。",
+      "say": "2番のエーとシーは、どちらも設問の条件では原則として第1種です。シーは密封線源でも、10テラベクレルが第2種で担当できる範囲に当たりません。",
       "transform_codes": [
         "format",
         "label",
@@ -171,7 +171,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。シー、誤り。",
+      "say": "3番は販売業のビーが合っていますが、10テラベクレルを使用するシーはこの免状の範囲ではありません。",
       "transform_codes": [
         "format",
         "label"
@@ -182,7 +182,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。賃貸業者の主任者として第2種免状の者を選任できる。正しいビーが不足します。",
+      "say": "5番は賃貸業のディーが正しいですが、シーの許可使用の区分は当てはまりません。",
       "transform_codes": [
         "label"
       ],
@@ -192,7 +192,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "販売業者の主任者として第2種免状の者を選任できます。",
+      "say": "業として販売または賃貸する場合と、許可を受けてみずから使用する場合で免状の区分が異なります。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -235,7 +235,7 @@
       "verdict": "incorrect",
       "judgement_span": "CとD",
       "error_span": "CとD",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s15"
     }
   ],
@@ -284,6 +284,30 @@
       "literal": "TBq",
       "meaning": "物理量の単位",
       "reading": "テラベクレル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "compare",
+      "title": "第2種免状での主任者の選任",
+      "rows": [
+        [
+          "A・C",
+          "設問の許可使用者には原則として第1種"
+        ],
+        [
+          "B・D",
+          "届出販売業者と届出賃貸業者は第2種で選任可"
+        ]
+      ]
     }
   ]
 }

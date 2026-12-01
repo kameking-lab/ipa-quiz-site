@@ -281,7 +281,7 @@
       "id": "s23",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。警報付個人線量計です。",
+      "say": "正解は3番。計画外の被ばくに早く気づくため、警報付き個人線量計を着けます。",
       "transform_codes": [
         "label"
       ],
@@ -291,7 +291,7 @@
       "id": "s24",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "計画外被ばくの早期把握には警報付個人線量計を着用します。",
+      "say": "3番の警報付き個人線量計です。作業者が受けた線量や線量率を測り、設定した値に達すると音などで知らせます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -299,7 +299,7 @@
       "id": "s25",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。防護衣は汚染防護等に用い、線量の警報機能はありません。",
+      "say": "1番の防護衣は汚染が体に付くのを防ぐ目的などで着ます。測って警報を発する器具ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -309,7 +309,7 @@
       "id": "s26",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。半面マスクは吸入防護用で外部ガンマ線量を知らせない。",
+      "say": "2番の半面マスクは汚染物を吸い込まないための器具です。外からくるガンマ線の線量は表示しません。",
       "transform_codes": [
         "formula",
         "label"
@@ -320,7 +320,7 @@
       "id": "s27",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。防護眼鏡は個人線量の警報を行わない。",
+      "say": "4番の眼鏡は目を守る器具です。個人線量を測って知らせる機能はありません。",
       "transform_codes": [
         "label"
       ],
@@ -330,7 +330,7 @@
       "id": "s28",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "空欄エルは、警報付個人線量計です。",
+      "say": "場所を調べるサーベイメータに加え、作業者自身が受ける線量を警報付きの計器で確認します。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -341,7 +341,7 @@
       "verdict": "incorrect",
       "judgement_span": "防護衣",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s25"
     },
     {
@@ -349,7 +349,7 @@
       "verdict": "incorrect",
       "judgement_span": "半面マスク",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s26"
     },
     {
@@ -365,7 +365,7 @@
       "verdict": "incorrect",
       "judgement_span": "放射線防護用眼鏡",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s27"
     }
   ],
@@ -459,6 +459,29 @@
       "literal": "[L]",
       "meaning": "識別記号",
       "reading": "空欄エル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s24",
+        "s25",
+        "s26",
+        "s27",
+        "s28"
+      ],
+      "kind": "compare",
+      "title": "個人の外部被ばくを早く把握する機器",
+      "rows": [
+        [
+          "着用する機器",
+          "警報付き個人線量計"
+        ],
+        [
+          "警報のきっかけ",
+          "線量や線量率が設定値に達する"
+        ]
+      ]
     }
   ]
 }

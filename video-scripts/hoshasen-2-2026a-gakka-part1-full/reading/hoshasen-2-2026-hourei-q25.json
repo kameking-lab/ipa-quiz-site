@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。エー、ビー、シー、ディーすべてです。",
+      "say": "正解は5番。盗取などの届出義務について、エーからディーまですべて対象です。",
       "transform_codes": [
         "label"
       ],
@@ -138,7 +138,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "エー、表示付認証機器の使用者にも盗取等の届出義務がある。ビー、届出使用者は所持する放射性同位元素の盗取等を届け出る。シー、運搬受託者も所持中の事故について届出義務の対象となります。",
+      "say": "5番のすべてです。使用者、運搬を委託された者、賃貸業者のうち、設問にある4つの立場は、所持する放射性同位元素について盗取や所在不明などが生じれば、遅滞なく警察官又は海上保安官に届け出ます。",
       "transform_codes": [
         "format",
         "label"
@@ -149,7 +149,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。誤った組合せ。正しいディーが不足します。",
+      "say": "1番はディーが抜けています。届出賃貸業者が持っていた物の所在が分からなくなった場合も該当します。",
       "transform_codes": [
         "label"
       ],
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。正しいシーが不足します。",
+      "say": "2番にはシーがありません。表示付認証機器使用者から運搬を受託し、その物を持っている者も対象です。",
       "transform_codes": [
         "label"
       ],
@@ -169,7 +169,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。正しいビーが不足します。",
+      "say": "3番はビーが不足しています。届出使用者も、所持する放射性同位元素の事故を届け出ます。",
       "transform_codes": [
         "label"
       ],
@@ -179,7 +179,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。正しいエーが不足します。",
+      "say": "4番はエーを含んでいません。表示付認証機器使用者にもこの届出の義務があります。",
       "transform_codes": [
         "label"
       ],
@@ -189,7 +189,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "ディー、届出賃貸業者も所持中の事故を届け出なければならない。",
+      "say": "届け先と、誰が所持している物についての事故かを確認します。",
       "transform_codes": [
         "format",
         "label"
@@ -211,7 +211,7 @@
       "verdict": "incorrect",
       "judgement_span": "ABDのみ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s13"
     },
     {
@@ -219,7 +219,7 @@
       "verdict": "incorrect",
       "judgement_span": "ACDのみ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s14"
     },
     {
@@ -227,7 +227,7 @@
       "verdict": "incorrect",
       "judgement_span": "BCDのみ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s15"
     },
     {
@@ -304,6 +304,34 @@
       "literal": "D",
       "meaning": "英字・変数",
       "reading": "ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "compare",
+      "title": "盗取や所在不明などが起きたときの届出",
+      "rows": [
+        [
+          "事由",
+          "所持する放射性同位元素の盗取、所在不明など"
+        ],
+        [
+          "対象",
+          "設問の使用者、運搬受託者、賃貸業者すべて"
+        ],
+        [
+          "届出先",
+          "遅滞なく警察官又は海上保安官"
+        ]
+      ]
     }
   ]
 }

@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エー、ビーのみです。",
+      "say": "正解は2番。30日以内に変更を届け出る事項は、エーとビーです。",
       "transform_codes": [
         "label"
       ],
@@ -138,7 +138,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エー、正しい。法第3条の3の届出事項の変更として対象となる。ビー、正しい。",
+      "say": "2番の組です。表示付認証機器の使用者は、誰が使うかを示す名前や住所と、使用の目的や方法を届け出ます。その事項が変われば、変更から30日以内に届け出ます。",
       "transform_codes": [
         "format",
         "label"
@@ -149,7 +149,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。シー、誤り。通常の使用許可施設と同じ位置・構造・設備の届出を求める制度ではありません。",
+      "say": "1番は、施設の位置、構造、設備を加えています。この機器の届出の事項に、それらの施設情報は含まれません。",
       "transform_codes": [
         "format",
         "label"
@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ここで問う表示付認証機器の変更届の法定事項ではない。正しいビーが不足します。",
+      "say": "3番は使用場所のディーを含み、使用の目的と方法のビーが抜けています。",
       "transform_codes": [
         "label"
       ],
@@ -170,7 +170,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ディー、誤り。正しいエー・ビーが不足します。",
+      "say": "4番は、施設の構造等と使用場所の組です。この問いで必要な申請者の情報と使用の目的、方法が抜けています。",
       "transform_codes": [
         "format",
         "label"
@@ -181,7 +181,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。誤った組合せ。正しいエーが不足します。",
+      "say": "5番には目的と方法がありますが、誰が使うかを示すエーが必要で、施設や場所のシーとディーは設問の変更事項に入りません。",
       "transform_codes": [
         "label"
       ],
@@ -191,7 +191,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "使用目的・方法の変更も法定の届出事項です。",
+      "say": "認証を受けた機器の届出を問うているため、使用許可申請の施設情報をそのまま当てはめないようにします。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -218,7 +218,7 @@
       "verdict": "incorrect",
       "judgement_span": "ADのみ",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -234,7 +234,7 @@
       "verdict": "incorrect",
       "judgement_span": "BCDのみ",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s15"
     }
   ],
@@ -303,6 +303,38 @@
       "literal": "D",
       "meaning": "英字・変数",
       "reading": "ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "compare",
+      "title": "表示付認証機器の変更届",
+      "rows": [
+        [
+          "A：届け出る",
+          "氏名・名称・住所など"
+        ],
+        [
+          "B：届け出る",
+          "使用の目的と方法"
+        ],
+        [
+          "C・D",
+          "施設の位置・構造・設備と使用場所は対象外"
+        ],
+        [
+          "変更の届出期限",
+          "変更の日から30日以内"
+        ]
+      ]
     }
   ]
 }

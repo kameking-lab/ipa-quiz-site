@@ -157,7 +157,7 @@
       "id": "s13",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エー、ディーのみです。",
+      "say": "正解は3番。貯蔵施設の技術基準に当てはまるのは、エーとディーです。",
       "transform_codes": [
         "label"
       ],
@@ -167,7 +167,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エー、正しい。災害で線源の保管機能が損なわれにくい場所を選ぶ基準。ビー、誤り。",
+      "say": "3番の組です。貯蔵施設は地崩れや浸水のおそれが少ない所に置きます。設ける貯蔵箱には、火に耐えられる構造が求められます。",
       "transform_codes": [
         "format",
         "label"
@@ -178,7 +178,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。耐火性容器を貯蔵室に必ず備えるという規定ではなく、貯蔵室・貯蔵箱の構造等の基準と区別する。正しいディーが不足します。",
+      "say": "1番は、柵などの位置を貯蔵施設の周辺としたビーと、貯蔵室に耐火容器を一律に置くとしたシーを含みます。",
       "transform_codes": [
         "label"
       ],
@@ -188,7 +188,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。誤った組合せ。",
+      "say": "2番は、災害のおそれが少ない場所というエーは合います。柵などで立入りを制限する基準が指すのは管理区域の境界です。",
       "transform_codes": [
         "label"
       ],
@@ -198,7 +198,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。貯蔵箱の構造に耐火性が求められる。正しいエーが不足します。",
+      "say": "4番のディーは正しいですが、耐火性を貯蔵室の容器に一律に求めるシーは違います。貯蔵箱の構造と容器を区別します。",
       "transform_codes": [
         "label"
       ],
@@ -208,7 +208,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。シー、誤り。ディー、正しい。",
+      "say": "5番は、貯蔵箱の耐火構造は合いますが、施設の設置場所に関するエーも正しく、ビーとシーは定めの文言と違います。",
       "transform_codes": [
         "format",
         "label"
@@ -219,7 +219,7 @@
       "id": "s19",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "貯蔵施設の周辺に一律にこの施設を設けるという基準ではありません。",
+      "say": "どこに設けるか、どの入れ物に耐火性が求められるか、対象を一つずつ確認します。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -230,7 +230,7 @@
       "verdict": "incorrect",
       "judgement_span": "ABCのみ",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s15"
     },
     {
@@ -238,7 +238,7 @@
       "verdict": "incorrect",
       "judgement_span": "ABのみ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s16"
     },
     {
@@ -262,7 +262,7 @@
       "verdict": "incorrect",
       "judgement_span": "BCDのみ",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s18"
     }
   ],
@@ -331,6 +331,34 @@
       "literal": "C",
       "meaning": "英字・変数",
       "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19"
+      ],
+      "kind": "compare",
+      "title": "貯蔵施設と貯蔵箱の技術基準",
+      "rows": [
+        [
+          "A：施設を設ける場所",
+          "地崩れ・浸水のおそれが少ない"
+        ],
+        [
+          "B：立入防止",
+          "管理区域の境界で考える"
+        ],
+        [
+          "C・D：耐火性",
+          "Dの貯蔵箱の構造が該当"
+        ]
+      ]
     }
   ]
 }

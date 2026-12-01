@@ -122,7 +122,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。密封線源中ではイットリウム90と永続平衡の関係にある。",
+      "say": "正解は3番。密封線源中のストロンチウム90とイットリウム90は、永続平衡の関係です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -133,7 +133,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ストロンチウム90から次にイットリウム90から次にの90乗ゼット、アールとベータマイナス壊変します。",
+      "say": "3番の永続平衡です。親のストロンチウム90の半減期は娘のイットリウム90よりずっと長いです。時間がたつと、娘ができる速さと、娘が壊変して減る速さがほぼつり合います。",
       "transform_codes": [
         "formula",
         "number_unit",
@@ -145,7 +145,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ストロンチウム90は中性子過剰でベータマイナス壊変する核種。",
+      "say": "1番は中性子が不足しているとしています。ストロンチウム90は中性子が多い側で、ベータマイナス壊変をします。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -157,7 +157,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。の90乗ゼット、アールは安定核種であり、この系列のベータマイナス壊変はそこで終わる。",
+      "say": "2番はジルコニウム90もベータマイナス壊変するとしています。ジルコニウム90は安定です。",
       "transform_codes": [
         "formula",
         "label",
@@ -169,7 +169,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。主にベータ線源として利用され、エックス線源という説明は適切ではありません。",
+      "say": "4番はエックス線源としています。この壊変の系列では、ストロンチウム90とイットリウム90がベータ線を出します。",
       "transform_codes": [
         "formula",
         "label"
@@ -180,7 +180,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。ベータ線を測るジーエム計数管や比例計数管等も利用でき、液体シンチレーション法に限らない。",
+      "say": "5番は液体シンチレーション方式が必須としていますが、ベータ線の測定にはジーエム管なども使えます。",
       "transform_codes": [
         "formula",
         "label",
@@ -192,7 +192,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "親が娘よりはるかに長寿命なため、密封されて娘核種が失われなければ永続平衡が成立します。",
+      "say": "親から娘が生まれ続けることと、娘が短い半減期で減ることがつり合うのが永続平衡です。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -203,7 +203,7 @@
       "verdict": "incorrect",
       "judgement_span": "中性子欠損核である。",
       "error_span": "中性子欠損核である。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -211,7 +211,7 @@
       "verdict": "incorrect",
       "judgement_span": "娘核種⁹⁰Yから生成した⁹⁰Zrはβ⁻壊変する。",
       "error_span": "娘核種⁹⁰Yから生成した⁹⁰Zrはβ⁻壊変する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
@@ -227,7 +227,7 @@
       "verdict": "incorrect",
       "judgement_span": "X線源として広く利用される。",
       "error_span": "X線源として広く利用される。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s13"
     },
     {
@@ -235,7 +235,7 @@
       "verdict": "incorrect",
       "judgement_span": "検出には液体シンチレーションカウンタが必要である。",
       "error_span": "検出には液体シンチレーションカウンタが必要である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -284,6 +284,34 @@
       "literal": "GM",
       "meaning": "読み方",
       "reading": "ジーエム"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "Sr-90とY-90の永続平衡",
+      "rows": [
+        [
+          "壊変の順",
+          "Sr-90 → Y-90 → 安定なZr-90"
+        ],
+        [
+          "平衡になる条件",
+          "親の半減期が娘よりずっと長い"
+        ],
+        [
+          "つり合う速さ",
+          "娘の生成と壊変"
+        ]
+      ]
     }
   ]
 }

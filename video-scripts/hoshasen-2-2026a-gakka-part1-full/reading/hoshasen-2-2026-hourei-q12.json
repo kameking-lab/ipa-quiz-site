@@ -162,7 +162,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。エー、保管割るビー、運搬割るシー、廃棄です。",
+      "say": "正解は5番。空欄は順に、保管、運搬、廃棄です。",
       "transform_codes": [
         "format",
         "formula",
@@ -174,7 +174,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "出題基準日の2026年4月1日施行法令に基づく。法第12条の6は、使用・保管・運搬に関する認証条件と、廃棄の委託義務等を記した文書の添付を求めます。",
+      "say": "5番の組です。認証条件として、機器の使用、保管、運搬の条件を書いた文書を付けます。廃棄する場合は、法律の定める相手に廃棄を委託する旨も文書に記載します。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -182,7 +182,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。提示の組合せは少なくとも1箇所が条文と異なる。",
+      "say": "1番の販売又は賃貸は、誰が文書を添える義務を負うかを述べる部分です。認証条件の列挙の中に入る語は保管です。",
       "transform_codes": [
         "label"
       ],
@@ -192,7 +192,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "エーは保管、ビーは運搬、シーは廃棄。",
+      "say": "販売側が添付する文書に、使用者が扱うときの条件と、廃棄するときの委託について書きます。",
       "transform_codes": [
         "label"
       ],
@@ -205,7 +205,7 @@
       "verdict": "incorrect",
       "judgement_span": "A：販売又は賃貸／B：運搬／C：廃棄",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s14"
     },
     {
@@ -281,6 +281,27 @@
       "literal": "/",
       "meaning": "式・化学式の記号",
       "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "表示付認証機器等に添付する文書",
+      "rows": [
+        [
+          "認証条件",
+          "使用、保管、運搬"
+        ],
+        [
+          "廃棄する場合",
+          "法定の相手に廃棄を委託する旨を記載"
+        ]
+      ]
     }
   ]
 }

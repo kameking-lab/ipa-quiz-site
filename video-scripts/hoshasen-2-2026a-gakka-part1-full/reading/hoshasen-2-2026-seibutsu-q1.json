@@ -140,7 +140,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ビーより大きいエーより大きいシーです。",
+      "say": "正解は3番。吸収線量の高い順は、医療用器具の滅菌、ウリミバエの不妊化、輸血用血液の照射です。",
       "transform_codes": [
         "format",
         "formula",
@@ -152,7 +152,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "放射線利用では目的とする生物の感受性が異なる。",
+      "say": "3番の順です。ビーの滅菌では器具に付いた微生物が増えないようにするため、高い線量を使います。エーでは虫の繁殖を抑えます。シーは輸血用血液中のリンパ球が増えるのを抑える目的で、この3例では最も低い側です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -160,7 +160,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。医療器具の滅菌はキログレイの桁であり、昆虫不妊化より高い。",
+      "say": "1番は不妊化が最大となっていますが、医療用器具を滅菌する線量がより高くなります。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -171,7 +171,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。医療器具滅菌を最小にしている点が誤りで、微生物の不活化には高い線量を用います。",
+      "say": "2番は器具の滅菌を最小としています。微生物を不活化するこの用途が3例では最大です。",
       "transform_codes": [
         "label"
       ],
@@ -181,7 +181,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。血液照射より昆虫不妊化の線量が高いので、エーとシーの順が逆。",
+      "say": "4番は血液の照射を不妊化より高く置いています。設問の順では不妊化の方が高くなります。",
       "transform_codes": [
         "label"
       ],
@@ -191,7 +191,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。血液照射はこの中で最も低い側であり、最大にはならない。",
+      "say": "5番は血液への照射を最初にしていますが、この3例では最も低い線量です。",
       "transform_codes": [
         "label"
       ],
@@ -201,7 +201,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "医療器具滅菌の高線量、昆虫の不妊化、輸血後ジー、ブイ、エイチ、ディー予防のための血液照射の順で線量が低くなる。",
+      "say": "微生物を対象とした器具の滅菌、虫の繁殖の抑制、血液中の細胞への作用と、目的によって必要な線量が変わります。",
       "transform_codes": [
         "formula"
       ],
@@ -238,7 +238,7 @@
       "verdict": "incorrect",
       "judgement_span": "B＞C＞A",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s14"
     },
     {
@@ -306,6 +306,34 @@
     {
       "claim": "放射線利用では目的とする生物の感受性が異なる",
       "source": "https://www.jrc.or.jp/mr/blood_product/safety/irradiation/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "compare",
+      "title": "放射線利用の目的と吸収線量の順",
+      "rows": [
+        [
+          "高い：B",
+          "医療用器具の滅菌"
+        ],
+        [
+          "中間：A",
+          "ウリミバエの不妊化"
+        ],
+        [
+          "低い：C",
+          "輸血用血液の照射"
+        ]
+      ]
     }
   ]
 }
