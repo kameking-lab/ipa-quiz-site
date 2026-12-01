@@ -108,7 +108,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。水準器です。",
+      "say": "正解はイ。水準器でれんがの水平と垂直を測れます。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "水準器は、個々のれんがの水平度と垂直度を確認する用途に適しています。",
+      "say": "れんが一つずつの傾きを調べるには、小さな面に当てて使える道具が必要です。イの水準器は、中の気泡の位置を見ます。水平用と垂直用を使えば、れんがの上面と側面の向きを確認できます。",
       "transform_codes": [
         "format"
       ],
@@ -128,7 +128,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。水盛りは水平の基準を扱う方法ですが、個々のれんがの水平度と垂直度の両方を測定する器具には該当しません。",
+      "say": "ハの水盛りは、水面が水平になる性質で離れた位置に同じ高さを写す方法です。れんがの側面の垂直までは調べません。",
       "transform_codes": [
         "format"
       ],
@@ -138,7 +138,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。下げ振りは垂直方向の確認に用います。水平度も同時に測定するという条件を満たす器具ではありません。",
+      "say": "ニの下げ振りは、おもりを付けた糸で鉛直を示します。横の面の水平度は測れません。ロのトランシットは主に角度や通りを測る測量器です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -146,7 +146,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "両方を測定するという設問条件に合います。",
+      "say": "目の前のれんがに当てて水平と垂直を調べるなら、水準器を選びます。",
       "transform_codes": [],
       "choice_label": "イ"
     }
@@ -190,6 +190,31 @@
       "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-9",
+        "reason-10",
+        "reason-11"
+      ],
+      "kind": "compare",
+      "title": "現場で確かめる向き",
+      "rows": [
+        [
+          "水準器",
+          "れんがの水平・垂直"
+        ],
+        [
+          "水盛り",
+          "離れた点の高さ"
+        ],
+        [
+          "下げ振り",
+          "鉛直"
+        ]
       ]
     }
   ]

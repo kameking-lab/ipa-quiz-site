@@ -78,7 +78,7 @@
       "id": "reveal-6",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。赤れんが積みの主な方法を付けとろ積みとするのは誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "reason-7",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "普通れんが積みを主に付けとろ積みで行うとする点が誤りです。",
+      "say": "とろは、れんが同士をつなぐモルタルです。問題文は、赤れんがを、れんがにとろを付けて置く方法で主に積むとしていました。赤れんがでは、先に前の段の上へモルタルを敷き、その上に次のれんがを並べる方法を使います。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -96,7 +96,7 @@
       "id": "summary-8",
       "role": "summary",
       "source_ref": "choices[×]",
-      "say": "耐火れんがの施工方法と普通れんがの施工方法を区別して判断します。",
+      "say": "モルタルを先にれんがに付けるか、下の段に敷くかが違いです。",
       "transform_codes": [],
       "choice_label": "×"
     }
@@ -105,8 +105,8 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "正しい",
-      "error_span": "正しい",
+      "judgement_span": "主に、付けとろ積み",
+      "error_span": "主に、付けとろ積み",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-7"
@@ -115,11 +115,28 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "誤り",
-      "error_span": "普通れんが(赤れんが)積みは、主に、付けとろ積みで行う。",
+      "judgement_span": "主に、付けとろ積み",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-7"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-7",
+      "kind": "compare",
+      "title": "れんがを積むときのとろ",
+      "rows": [
+        [
+          "付けとろ",
+          "れんがに付けて置く"
+        ],
+        [
+          "敷きとろ",
+          "下の段に敷いて載せる"
+        ]
       ]
     }
   ]
