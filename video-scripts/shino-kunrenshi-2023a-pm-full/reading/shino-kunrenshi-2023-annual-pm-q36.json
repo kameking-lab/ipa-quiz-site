@@ -1,0 +1,305 @@
+{
+  "question_id": "shino-kunrenshi-2023-annual-pm-q36",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-10b_01.pdf#page=16",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-10seitou.pdf"
+  },
+  "original": {
+    "prompt": "logMAR 値が ＋1.0 のとき最小視角［分］はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1"
+      },
+      {
+        "label_official": "2",
+        "text": "2"
+      },
+      {
+        "label_official": "3",
+        "text": "4"
+      },
+      {
+        "label_official": "4",
+        "text": "8"
+      },
+      {
+        "label_official": "5",
+        "text": "10"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "ログマー 値がプラス1.0 のとき最小視角、分、はどれか。1つ選べ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q36.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問36。logMAR 値が +1.0。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q36.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ログマー 値がプラス1.0 のとき最小視角、分、はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q36.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1分。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q36.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。2分。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q36.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。4分。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q36.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。8分。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q36.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。10分。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q36.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ログマー 値がプラス1.0 のとき最小視角、分、はどれか。1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q36.09",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は、5番、10分。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q36.10",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "計算の条件です。問題文の値は、1.0。logMARは最小視角MARの常用対数である。ログマーイコール1.0ならMARイコール10の1乗イコール10分となる。",
+      "transform_codes": [
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q36.11",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、10という内容でした。10の1乗イコール10分である。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q36.12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、1という内容でした。ログマーイコール0に対応する。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q36.13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、2という内容でした。ログマーイコール1.0から求める10分と一致しない。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q36.14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、4という内容でした。10の1乗とは一致しない。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q36.15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、8という内容でした。10の1乗とは一致しない。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q36.16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "logMARは最小視角MARの常用対数です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q36.12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "2",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q36.13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "4",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q36.14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "8",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q36.15"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "10",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q36.11"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q36.10"
+      ],
+      "kind": "calc",
+      "title": "logMAR 値が +1.0",
+      "rows": [
+        [
+          "手順1",
+          "logMARは最小視角MARの常用対数である"
+        ],
+        [
+          "手順2",
+          "logMAR=1.0ならMAR=10の1乗=10分となる"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "問題文の値",
+          "1.0"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "設問と解説の参照資料",
+      "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp240424-10.html"
+    }
+  ]
+}
