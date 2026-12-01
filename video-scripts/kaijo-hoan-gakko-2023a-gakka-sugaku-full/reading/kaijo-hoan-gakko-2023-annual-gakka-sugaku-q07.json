@@ -1,0 +1,337 @@
+{
+  "question_id": "kaijo-hoan-gakko-2023-annual-gakka-sugaku-q07",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000010554.pdf",
+    "answer_url": "https://www.jinji.go.jp/content/000010554.pdf"
+  },
+  "original": {
+    "prompt": "a、bは実数の定数とする。3次方程式 x³＋ax²＋6x＋b＝0 の一つの解が−1−iであるとき、他の解のうち実数の解として正しいのはどれか。ただし、iは虚数単位とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "−2"
+      },
+      {
+        "label_official": "2",
+        "text": "−√2"
+      },
+      {
+        "label_official": "3",
+        "text": "−1"
+      },
+      {
+        "label_official": "4",
+        "text": "0"
+      },
+      {
+        "label_official": "5",
+        "text": "1"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "3次方程式 x³＋ax²＋6x＋b＝0 の一つの解が−1−iであるとき、他の解のうち実数の解として正しいのはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。実係数方程式の複素根。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エー、ビーは実数の定数とする。3次方程式エックスの3乗たすaxの2乗たす6エックスたすビーイコール0の一つの解がひく1ひくアイであるとき、他の解のうち実数の解として正しいのはどれか。ただし、アイは虚数単位とする。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ひく2。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ひくルート2。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ひく1。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。0。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。1。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "3次方程式エックスの3乗たすaxの2乗たす6エックスたすビーイコール0の一つの解がひく1ひくアイであるとき、他の解のうち実数の解として正しいのはどれか。",
+      "transform_codes": [
+        "formula",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は、1番、ひく2です。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、ひく2、という内容でした。条件を整理します。複素数の解はひく1ひくアイ。エックスの係数は6。共役の解は、ひく1たすアイ。2根の和と積は、ひく2、2。残りの実数解は、2ひく2ティーイコール6から、次にティーイコールマイナス2。実係数なのでひく1たすアイも解であり、これらの和はひく2、積は2です。残る解をティーとするとエックスの係数が2ひく2ティーイコール6となるので、ティーイコールマイナス2です。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、ひくルート2、という内容でした。残る解がひくルート2なら、解の2個ずつの積の和は2たす2ルート2となる。これは与えられたエックスの係数6と一致しない。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、ひく1、という内容でした。残る解がひく1なら、他の2解との積の和は2であり、共役な2解の積を加えてもエックスの係数は4となる。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、0、という内容でした。残る解を0とすると、その解を含む積が消え、エックスの係数は共役な2解の積2になる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、1、という内容でした。残る解を1とすると、共役な2解の積2にそれらの和ひく2を加えることになり、エックスの係数は0になる。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "残る解をティーとするとエックスの係数が2ひく2ティーイコール6となるので、ティーイコールマイナス2です。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "−2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "−√2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "−1",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "0",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-4"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "1",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-5"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "³",
+      "meaning": "べき指数",
+      "reading": "の3乗"
+    },
+    {
+      "literal": "²",
+      "meaning": "べき指数",
+      "reading": "の2乗"
+    },
+    {
+      "literal": "−",
+      "meaning": "差",
+      "reading": "ひく"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算・対応を示す記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "+",
+      "meaning": "演算・対応を示す記号",
+      "reading": "たす"
+    },
+    {
+      "literal": "a",
+      "meaning": "英字ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "英字ラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "x",
+      "meaning": "英字ラベル",
+      "reading": "エックス"
+    },
+    {
+      "literal": "i",
+      "meaning": "英字ラベル",
+      "reading": "アイ"
+    },
+    {
+      "literal": "√",
+      "meaning": "式または設問内の記号",
+      "reading": "ルート"
+    },
+    {
+      "literal": "→",
+      "meaning": "演算・対応を示す記号",
+      "reading": "から、次に"
+    },
+    {
+      "literal": "t",
+      "meaning": "英字ラベル",
+      "reading": "ティー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "実係数方程式の複素根",
+      "rows": [
+        [
+          "共役の解",
+          "−1 + i"
+        ],
+        [
+          "2根の和と積",
+          "−2、2"
+        ],
+        [
+          "残りの実数解",
+          "2 − 2t = 6 → t = −2"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "複素数の解",
+          "−1 − i"
+        ],
+        [
+          "xの係数",
+          "6"
+        ]
+      ]
+    }
+  ]
+}
