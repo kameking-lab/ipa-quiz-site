@@ -1,0 +1,313 @@
+{
+  "question_id": "sagyo-ryohoshi-2022-annual-am-q9",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-09a_01.pdf#page=12",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-09seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "70 歳の男性。診断名はCOPD。mMRC 息切れスケールはグレード4 、画像所見では肺の過膨張が指摘されている。在宅酸素療法が導入されていたが、感冒を契機に入院し、入院1 週後に作業療法が開始となった。酸素安静時1 L/分、労作時2 L/分で、開始時（安静時）のバイタルサインは心拍数86/分、呼吸数22/分、SpO2 94 %、修正Borg Scale 2 であった。\n\n作業療法で最も適切なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "食事は一度に多めに摂取するように指導する。"
+      },
+      {
+        "label_official": "2",
+        "text": "IADL 指導はパンフレットのみで行う。"
+      },
+      {
+        "label_official": "3",
+        "text": "心拍数が110/分になったら中止する。"
+      },
+      {
+        "label_official": "4",
+        "text": "ADL 訓練はSpO2 85 % 以上で行う。"
+      },
+      {
+        "label_official": "5",
+        "text": "洗体動作は呼気に合わせて行う。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "作業療法で最も適切なのはどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q9.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。身体機能と動作。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "70 歳の男性。診断名はCOPD。mMRC 息切れスケールはグレード4 、画像所見では肺の過膨張が指摘されている。在宅酸素療法が導入されていたが、感冒を契機に入院し、入院1 週後に作業療法が開始となった。酸素安静時1リットル毎分、労作時2リットル毎分で、開始時、安静時、のバイタルサインは心拍数86毎分、呼吸数22毎分、SpO2 94パーセント、修正Borg Scale 2 であった。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q9.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "作業療法で最も適切なのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。食事は一度に多めに摂取するように指導する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q9.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。IADL 指導はパンフレットのみで行う。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q9.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。心拍数が110毎分になったら中止する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q9.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ADL 訓練はSpO2 85パーセント 以上で行う。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q9.08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。洗体動作は呼気に合わせて行う。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q9.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "作業療法で最も適切なのはどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.10",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は、5番。洗体動作は呼気に合わせて行うです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q9.11",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、洗体動作は呼気に合わせて行うという内容でした。労作時の呼気を洗体動作に合わせ、息こらえを避ける。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q9.12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、食事は一度に多めに摂取するように指導するという内容でした。一度に多く食べると、満腹で呼吸の負担が増しやすい。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q9.13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、IADL 指導はパンフレットのみで行うという内容でした。生活動作に合わせた練習や実演も必要で、資料のみでは動作を確認できない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q9.14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、心拍数が110毎分になったら中止するという内容でした。この数値だけで一律に中止を決める根拠は設問にない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q9.15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、ADL 訓練はSpO2 85パーセント 以上で行うという内容でした。酸素飽和度85パーセントを訓練継続の目安にするのは低すぎる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q9.16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "労作時の呼気を洗体動作に合わせ、息こらえを避ける。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "食事は一度に多めに摂取するように指導する",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q9.12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "IADL 指導はパンフレットのみで行う",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q9.13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "心拍数が110/分になったら中止する",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q9.14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ADL 訓練はSpO2 85 % 以上で行う",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q9.15"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "洗体動作は呼気に合わせて行う",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q9.11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "94 %",
+      "meaning": "数値と単位",
+      "reading": "94パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q9.11",
+        "q9.12",
+        "q9.13",
+        "q9.14"
+      ],
+      "kind": "compare",
+      "title": "身体機能と動作",
+      "rows": [
+        [
+          "5番",
+          "労作時の呼気を洗体動作に合わせ、息こらえを避ける"
+        ],
+        [
+          "1番",
+          "一度に多く食べると、満腹で呼吸の負担が増しやすい"
+        ],
+        [
+          "2番",
+          "生活動作に合わせた練習や実演も必要で、資料のみでは動作を確認できない"
+        ],
+        [
+          "3番",
+          "この数値だけで一律に中止を決める根拠は設問にない"
+        ]
+      ],
+      "active": {
+        "q9.11": 0,
+        "q9.12": 1,
+        "q9.13": 2,
+        "q9.14": 3
+      }
+    }
+  ]
+}
