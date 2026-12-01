@@ -33,8 +33,8 @@
 
 ## 残った不合格と確認事項
 
-- `biru-kan-2023a-gakka-full` の178問は、台本中の問題文・選択肢が公式問題への参照表記のため、原文未転記として不合格を記録した。公式PDFは画像形式で、そのまま本文を抽出できなかった。台本ごとの対象IDは同 unit の `check.json` に列挙した。 [午前の公式問題](https://www.jahmec.or.jp/kokka/shiken_pdf/2023/2023shiken_am.pdf) [午後の公式問題](https://www.jahmec.or.jp/kokka/shiken_pdf/2023/2023shiken_pm.pdf)
-- 上の点検数は、各問のデータ照合と機械点検の件数。全問の原典本文との逐語照合、解説の全選択肢に対する意味・中学生への伝わり方の個別査読、既存の全途中式の再計算、音声合成とスライド書き出しは未実施。機械点検で追加確認が必要と判断した箇所は `auditD.reviewCandidates` に記録した。
+- `biru-kan-2023a-gakka-full` の178問は、台本中の問題文・選択肢が公式問題への参照表記のため、原文未転記として不合格を記録した。公式PDFは画像形式だった。日本語OCRは選択肢の語句を取り違えたため、転記の確認には使えなかった。台本ごとの対象IDは同 unit の `check.json` に列挙した。 [午前の公式問題](https://www.jahmec.or.jp/kokka/shiken_pdf/2023/2023shiken_am.pdf) [午後の公式問題](https://www.jahmec.or.jp/kokka/shiken_pdf/2023/2023shiken_pm.pdf)
+- 上の点検数は、各問のデータ照合と機械点検の件数。原典と読み上げの意味の照合、各肢の解説が中学生にも伝わるかの査読、既存の途中式の再計算は一部の問に限った。音声とスライドの書き出しは実施していない。機械点検で追加確認が必要と判断した箇所は `auditD.reviewCandidates` に記録した。
 
 | 追加確認候補 | 問数 |
 | --- | ---: |
