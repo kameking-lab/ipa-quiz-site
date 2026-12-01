@@ -1,0 +1,163 @@
+{
+  "question_id": "zenkou-pc-2025-first-gakka-I-q17",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/49pc_kekka.pdf#page=23",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/49pc_kekka.pdf#page=27"
+  },
+  "original": {
+    "prompt": "容量が100MBの写真データを、伝送速度10Gbpsの光ケーブル接続で、クラウド上のファイルサーバに送信する。伝送効率を0.8とした場合、伝送に要する時間［ms］を求めよ。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "100"
+  },
+  "segments": [
+    {
+      "id": "q14.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。データベース。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "容量が100エムビーの写真データを、伝送速度10 ギガビット毎秒の光ケーブル接続で、クラウド上のファイルサーバに送信する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null,
+      "pause_after_seconds": 0.6
+    },
+    {
+      "id": "q14.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "伝送効率を0点8とした場合、伝送に要する時間［ms］を求めよ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null,
+      "pause_after_seconds": 0.6
+    },
+    {
+      "id": "q14.04",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "求められた答えを言ってください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.05",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "公式の解答は、100ミリ秒。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.06",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "答えは100ミリ秒です。写真は100メガバイト、回線は毎秒10ギガビット、効率は0点8です。実効速度は毎秒8ギガビットです。1バイトが8ビットなので、写真は800メガビットです。800を毎秒8000メガビットで割ると0点1秒になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.07",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "データ量と速度の単位をそろえて割り、秒をミリ秒に直します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "ask": {
+    "text": "求められた答えを言ってください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "visuals": [
+    {
+      "after_segment": "q14.06",
+      "kind": "calc",
+      "title": "データベース",
+      "pinned_numbers": [
+        [
+          "データ量",
+          "100 MB"
+        ],
+        [
+          "伝送速度",
+          "10 Gbps"
+        ],
+        [
+          "伝送効率",
+          "0.8"
+        ]
+      ],
+      "rows": [
+        [
+          "実効速度",
+          "10 × 0.8 = 8 Gbps"
+        ],
+        [
+          "データ量",
+          "100 × 8 = 800 Mbit"
+        ],
+        [
+          "所要時間",
+          "800 ÷ 8,000 = 0.1秒 = 100 ms"
+        ]
+      ],
+      "progressive": true,
+      "caption": "データ量と速度の単位をそろえて割り、秒をミリ秒に直します"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "＝",
+      "meaning": "等式",
+      "reading": "イコール"
+    },
+    {
+      "literal": "/",
+      "meaning": "除算",
+      "reading": "割る"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "かける"
+    }
+  ]
+}
