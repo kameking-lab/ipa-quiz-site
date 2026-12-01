@@ -162,7 +162,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。門司、もっこくです。",
+      "say": "正解は4番。対馬にある、門司海岸局の木槲です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -173,7 +173,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "対馬にある送信所の名称は、門司の木槲です。福江中は九州の西方に広がる五島列島の福江島です。",
+      "say": "4番は、門司の木槲でした。対馬は九州の北西で、朝鮮半島との間にある南北に長い島です。木槲の送信所はこの対馬にあります。福江中のある福江島は、対馬より南、九州の西にある五島列島の島です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "九州の北にある対馬と、西にある五島列島を区別します。",
+      "say": "門司海岸局のうち、木槲は対馬、福江中は五島列島の福江島です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -195,15 +195,19 @@
       "judgement_span": "門司(若山)",
       "error_span": "門司(若山)",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "門司(福江中)",
       "error_span": "門司(福江中)",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -211,7 +215,9 @@
       "judgement_span": "門司(日尾)",
       "error_span": "門司(日尾)",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -219,7 +225,9 @@
       "judgement_span": "門司(木槲)",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -274,6 +282,27 @@
     {
       "claim": "各候補が指す位置",
       "source": "data/questions/general2/two-sittings.json#radio21-general2-2026-09-tiri-q03"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general2/2026/2026-09-tiri-original-page1.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "九州の西方にある送信所",
+      "rows": [
+        [
+          "木槲",
+          "対馬"
+        ],
+        [
+          "福江中",
+          "五島列島の福江島"
+        ]
+      ],
+      "caption": "対馬と五島列島を区別"
     }
   ]
 }

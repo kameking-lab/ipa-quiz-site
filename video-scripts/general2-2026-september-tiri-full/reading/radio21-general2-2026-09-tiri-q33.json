@@ -129,7 +129,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。オスロです。",
+      "say": "正解は1番。ノルウェーの首都に当たる都市、オスロです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -140,7 +140,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ノルウェーの首都はオスロです。ストックホルムはスウェーデン、ヘルシンキはフィンランドの首都です。",
+      "say": "1番はオスロでした。ノルウェーは北欧のスカンディナビア半島の西側の国です。オスロはその南部にあります。ストックホルムはスウェーデン、ヘルシンキはフィンランドの首都です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "北欧三国の首都の対応をそれぞれ押さえます。",
+      "say": "北欧では、ノルウェーはオスロ、スウェーデンはストックホルムです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -162,23 +162,29 @@
       "judgement_span": "Oslo",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "Stockholm",
       "error_span": "Stockholm",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "Helsinki",
       "error_span": "Helsinki",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -186,7 +192,9 @@
       "judgement_span": "Brussels",
       "error_span": "Brussels",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -224,6 +232,28 @@
     {
       "claim": "各候補が指す位置",
       "source": "data/questions/general2/two-sittings.json#radio21-general2-2026-09-tiri-q33"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "北欧3か国の首都",
+      "rows": [
+        [
+          "ノルウェー",
+          "オスロ"
+        ],
+        [
+          "スウェーデン",
+          "ストックホルム"
+        ],
+        [
+          "フィンランド",
+          "ヘルシンキ"
+        ]
+      ],
+      "caption": "どの国の都市かを組にして覚える"
     }
   ]
 }

@@ -162,7 +162,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。ナホトカ、プリモルスコゴ、ラジオです。",
+      "say": "正解は1番。ロシア極東のナホトカ、プリモルスコゴ、ラジオです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -173,7 +173,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "プリモルスキー地方のナホトカは、ピョートル大帝湾の東側にあります。ノヴォロシースクはロシアでも黒海沿岸です。",
+      "say": "1番はナホトカの海岸局でした。日本海を北へたどったロシアの沿海地方に、ピョートル大帝湾があります。ナホトカはその東寄りです。ノヴォロシースクはロシアの西の黒海側なので、同じ国でも面する海が違います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "同じロシアの局でも、日本海岸か黒海岸かで大きく位置が異なります。",
+      "say": "ナホトカはロシア極東で、日本海に開く湾の東寄りにあります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -195,7 +195,9 @@
       "judgement_span": "Nakhodka, Primorskogo Radio",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -203,15 +205,19 @@
       "judgement_span": "Nevelsk Radio",
       "error_span": "Nevelsk Radio",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "Novorossiysk Radio",
       "error_span": "Novorossiysk Radio",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -219,7 +225,9 @@
       "judgement_span": "Poronaisk Radio",
       "error_span": "Poronaisk Radio",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -260,5 +268,8 @@
       "claim": "各候補が指す位置",
       "source": "data/questions/general2/two-sittings.json#radio21-general2-2026-09-tiri-q11"
     }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general2/2026/2026-09-tiri-original-page2.png"
   ]
 }

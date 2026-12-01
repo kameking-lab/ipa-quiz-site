@@ -149,7 +149,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。酒田です。",
+      "say": "正解は1番。山形県の日本海岸にある、酒田港です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -160,7 +160,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "山形県の日本海側の開港は酒田です。能代はさらに北の秋田県、新潟はさらに南の新潟県にあります。",
+      "say": "1番は酒田でした。東北の日本海側を北から南へたどると、秋田県に能代、山形県に酒田があります。さらに南の新潟県に新潟港があります。日本海側の港を、県の並びと合わせて見分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "東北と北陸の日本海岸の港は、南北の順に整理できます。",
+      "say": "日本海側では、能代より南で新潟より北に、山形県の酒田があります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -182,23 +182,29 @@
       "judgement_span": "酒田",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "能代",
       "error_span": "能代",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "新潟",
       "error_span": "新潟",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -206,7 +212,9 @@
       "judgement_span": "金沢",
       "error_span": "金沢",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "figures": [
@@ -224,6 +232,31 @@
     {
       "claim": "各候補が指す位置",
       "source": "data/questions/general2/two-sittings.json#radio21-general2-2026-09-tiri-q07"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general2/2026/2026-09-tiri-original-page1.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "本州の日本海側の港の並び",
+      "rows": [
+        [
+          "北",
+          "能代、秋田県"
+        ],
+        [
+          "中間",
+          "酒田、山形県"
+        ],
+        [
+          "南",
+          "新潟、新潟県"
+        ]
+      ],
+      "caption": "北から南へたどる"
     }
   ]
 }

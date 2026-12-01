@@ -129,7 +129,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ベルギー王国です。",
+      "say": "正解は2番。アントウェルペンがあるのは、ベルギー王国です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -140,7 +140,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "アントウェルペンはベルギーの港です。オランダの大きな港ロッテルダムとは所属国が異なります。",
+      "say": "2番はベルギーでした。アントウェルペンはベルギー北部で、川を通じて北海につながる港です。さらに北のオランダにはロッテルダムがあります。近い海に通じるので、都市と国を対にして覚えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "北海沿岸の代表的な港を、ベルギーのアントウェルペンとオランダのロッテルダムに分けます。",
+      "say": "アントウェルペンはベルギー、ロッテルダムはその北のオランダの港です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -162,7 +162,9 @@
       "judgement_span": "Kingdom of Denmark",
       "error_span": "Kingdom of Denmark",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -170,7 +172,9 @@
       "judgement_span": "Kingdom of Belgium",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -178,15 +182,19 @@
       "judgement_span": "Republic of Austria",
       "error_span": "Republic of Austria",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "Kingdom of the Netherlands",
       "error_span": "Kingdom of the Netherlands",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [

@@ -149,7 +149,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。チェジュド、チェジュ島です。",
+      "say": "正解は2番。朝鮮半島の南方にある、済州島です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -160,7 +160,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "半島の南方にある大きな島は済州島です。鬱陵島は朝鮮半島の東の日本海にあります。",
+      "say": "2番は、チェジュ島でした。朝鮮半島から南へ離れた海上にある大きな島が済州島です。ウルルン島は半島から東へ離れた日本海にあります。島を探す出発点を半島にして、南か東かを比べます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "済州島は朝鮮半島の南、鬱陵島は東です。",
+      "say": "朝鮮半島の南に済州島、東の日本海に鬱陵島があります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -182,7 +182,9 @@
       "judgement_span": "Geojedo(巨済島)",
       "error_span": "Geojedo(巨済島)",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -190,7 +192,9 @@
       "judgement_span": "Jeju-do(済州島)",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -198,15 +202,19 @@
       "judgement_span": "Uido(牛耳島)",
       "error_span": "Uido(牛耳島)",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "Ulleungdo(鬱陵島)",
       "error_span": "Ulleungdo(鬱陵島)",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -266,6 +274,27 @@
     {
       "claim": "各候補が指す位置",
       "source": "data/questions/general2/two-sittings.json#radio21-general2-2026-09-tiri-q19"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general2/2026/2026-09-tiri-original-page2.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "朝鮮半島の沖にある島",
+      "rows": [
+        [
+          "南",
+          "済州島"
+        ],
+        [
+          "東",
+          "鬱陵島、日本海"
+        ]
+      ],
+      "caption": "半島から見た方向を確認"
     }
   ]
 }

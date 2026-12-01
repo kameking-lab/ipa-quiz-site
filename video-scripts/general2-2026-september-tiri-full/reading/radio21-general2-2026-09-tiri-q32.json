@@ -129,7 +129,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。プレトリアです。",
+      "say": "正解は4番。南アフリカの行政の首都、プレトリアです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -140,7 +140,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "南アフリカは首都機能を複数都市に分け、行政はプレトリアに置きます。ヨハネスブルクは同国の商業都市です。",
+      "say": "4番はプレトリアでした。南アフリカは、国の行政、議会、司法の機能を複数の都市に置いています。設問の選択肢の中で、行政を担う首都がプレトリアです。ヨハネスブルクは同じ国の大きな商業都市です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "南アフリカの首都を問われたときは、どの首都機能かに注意します。",
+      "say": "南アフリカでは政府の行政機能がプレトリアにあります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -162,15 +162,19 @@
       "judgement_span": "Port Elizabeth",
       "error_span": "Port Elizabeth",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "Johannesburg",
       "error_span": "Johannesburg",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -178,7 +182,9 @@
       "judgement_span": "Rabat",
       "error_span": "Rabat",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -186,7 +192,9 @@
       "judgement_span": "Pretoria",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -224,6 +232,24 @@
     {
       "claim": "各候補が指す位置",
       "source": "data/questions/general2/two-sittings.json#radio21-general2-2026-09-tiri-q32"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "南アフリカの都市の役割",
+      "rows": [
+        [
+          "プレトリア",
+          "行政の首都"
+        ],
+        [
+          "ヨハネスブルク",
+          "大きな商業都市"
+        ]
+      ],
+      "caption": "行政の中心と商業都市を区別"
     }
   ]
 }

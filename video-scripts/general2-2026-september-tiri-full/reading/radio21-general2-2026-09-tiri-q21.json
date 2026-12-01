@@ -162,7 +162,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ノンタブリーです。",
+      "say": "正解は3番。タイのバンコクの北にある、ノンタブリーです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -173,7 +173,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ノンタブリーはタイのバンコクの北にあります。ダナンはベトナムの中部沿岸、ブキティマはシンガポールにあります。",
+      "say": "3番はノンタブリーでした。海岸地球局は、船と衛星を使って通信する地上の設備です。この局のあるノンタブリーは、タイのバンコクのすぐ北です。ダナンはベトナム中部の海岸、ブキティマはシンガポールにあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "タイ湾北側の地点なので、タイ中部の局を選びます。",
+      "say": "タイの局を探すときは、まずバンコクを見つけ、北にあるノンタブリーを結び付けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -194,8 +194,10 @@
       "verdict": "incorrect",
       "judgement_span": "Da Nang Radio",
       "error_span": "Da Nang Radio",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -203,7 +205,9 @@
       "judgement_span": "Awanui Radio",
       "error_span": "Awanui Radio",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -211,15 +215,19 @@
       "judgement_span": "Nonthaburi",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "Bukit Timah",
       "error_span": "Bukit Timah",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -259,6 +267,31 @@
     {
       "claim": "各候補が指す位置",
       "source": "data/questions/general2/two-sittings.json#radio21-general2-2026-09-tiri-q21"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general2/2026/2026-09-tiri-original-page3.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "東南アジアの局と国",
+      "rows": [
+        [
+          "ノンタブリー",
+          "タイ、バンコクの北"
+        ],
+        [
+          "ダナン",
+          "ベトナム中部"
+        ],
+        [
+          "ブキティマ",
+          "シンガポール"
+        ]
+      ],
+      "caption": "都市の位置を国と組にする"
     }
   ]
 }

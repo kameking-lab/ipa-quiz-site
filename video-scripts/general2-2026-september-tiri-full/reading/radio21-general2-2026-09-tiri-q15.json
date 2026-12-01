@@ -149,7 +149,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。大連です。",
+      "say": "正解は4番。遼東半島の先端近くにある、大連です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -160,7 +160,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "大連は遼東半島の先端近くです。上海は長江河口付近、三亜は海南島にあります。",
+      "say": "4番は大連でした。中国東北部から海に突き出すのが遼東半島です。大連はその先端に近く、渤海の入口近くの港です。上海はずっと南の長江の河口付近、三亜はさらに南の海南島にあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "渤海の北側へ張り出す遼東半島を目印にします。",
+      "say": "大連を、中国北部の遼東半島の先端と結び付けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -182,23 +182,29 @@
       "judgement_span": "Fuzhou",
       "error_span": "Fuzhou",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "Shanghai",
       "error_span": "Shanghai",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "Sanya",
       "error_span": "Sanya",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -206,7 +212,9 @@
       "judgement_span": "Dalian",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -247,5 +255,8 @@
       "claim": "各候補が指す位置",
       "source": "data/questions/general2/two-sittings.json#radio21-general2-2026-09-tiri-q15"
     }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general2/2026/2026-09-tiri-original-page2.png"
   ]
 }

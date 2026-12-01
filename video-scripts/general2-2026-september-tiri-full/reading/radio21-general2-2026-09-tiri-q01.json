@@ -162,7 +162,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。小樽、こんぶもりです。",
+      "say": "正解は2番。釧路近くにある、小樽海岸局の昆布森です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -173,7 +173,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "昆布森の送信所は北海道東部の釧路近くの太平洋岸です。萩ケ岡は北海道の北端に近い稚内付近です。",
+      "say": "2番は小樽、昆布森でした。海岸局の名前と、送信所の位置は別のことがあります。昆布森は北海道の東部、釧路の近くの太平洋岸です。小樽、萩ケ岡は、同じ局名でも北海道の北端に近い稚内付近です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "同じ小樽の局名でも、送信所の地名を基に選びます。",
+      "say": "局名が同じ場合は、昆布森のように送信所名を手がかりに位置を分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -194,8 +194,10 @@
       "verdict": "incorrect",
       "judgement_span": "小樽(萩ケ岡)",
       "error_span": "小樽(萩ケ岡)",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -203,7 +205,9 @@
       "judgement_span": "小樽(昆布森)",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -211,7 +215,9 @@
       "judgement_span": "小樽(笹山)",
       "error_span": "小樽(笹山)",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -219,7 +225,9 @@
       "judgement_span": "小樽(千望台)",
       "error_span": "小樽(千望台)",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -274,6 +282,27 @@
     {
       "claim": "各候補が指す位置",
       "source": "data/questions/general2/two-sittings.json#radio21-general2-2026-09-tiri-q01"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general2/2026/2026-09-tiri-original-page1.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "小樽海岸局の送信所2地点",
+      "rows": [
+        [
+          "昆布森",
+          "釧路近くの太平洋岸"
+        ],
+        [
+          "萩ケ岡",
+          "北海道北端に近い稚内付近"
+        ]
+      ],
+      "caption": "前に付く局名が同じでも位置が異なる"
     }
   ]
 }

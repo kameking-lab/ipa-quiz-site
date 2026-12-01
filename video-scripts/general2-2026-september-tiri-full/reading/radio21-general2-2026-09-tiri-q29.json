@@ -149,7 +149,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。マレー半島です。",
+      "say": "正解は3番。タイから南へ伸びる細長い部分、マレー半島です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -160,7 +160,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "タイから南へ伸びる細長い部分がマレー半島です。インドシナ半島はその付け根より北を含む大きな地域です。",
+      "say": "3番はマレー半島でした。東南アジアの大陸部から、タイを通って南へ細長くつながります。南端の沖にはシンガポールがあります。インドシナ半島と呼ぶときは、北の広い大陸側の地域も含みます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "広いインドシナ半島と、そこから南に伸びるマレー半島を分けます。",
+      "say": "マレー半島は、東南アジアの大陸部から南に伸びる細い部分です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -182,15 +182,19 @@
       "judgement_span": "Minahasa Pen.",
       "error_span": "Minahasa Pen.",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "Indochina Pen.",
       "error_span": "Indochina Pen.",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -198,7 +202,9 @@
       "judgement_span": "Malay Pen.",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -206,7 +212,9 @@
       "judgement_span": "Kathiawar Pen.",
       "error_span": "Kathiawar Pen.",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -247,5 +255,8 @@
       "claim": "各候補が指す位置",
       "source": "data/questions/general2/two-sittings.json#radio21-general2-2026-09-tiri-q29"
     }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general2/2026/2026-09-tiri-original-page3.png"
   ]
 }

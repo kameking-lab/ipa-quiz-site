@@ -149,7 +149,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。カリマタ海峡です。",
+      "say": "正解は1番。ボルネオ島の西にある、カリマタ海峡です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -160,7 +160,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ボルネオ島西側のカリマタ海峡は、ジャワ海と南シナ海側の水域をつなぎます。マラッカ海峡はスマトラ島とマレー半島の間です。",
+      "say": "1番はカリマタ海峡でした。ボルネオ島の西側で、北の南シナ海側の水域と、南のジャワ海をつなぎます。マラッカ海峡はさらに西で、スマトラ島とマレー半島の間にあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "スマトラ島から見て、北東にマラッカ海峡、さらに東にカリマタ海峡があります。",
+      "say": "カリマタ海峡はボルネオ島の西、マラッカ海峡はスマトラ島とマレー半島の間です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -182,15 +182,19 @@
       "judgement_span": "Karimata Str.",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "Str. of Malacca",
       "error_span": "Str. of Malacca",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -198,7 +202,9 @@
       "judgement_span": "Bohol Str.",
       "error_span": "Bohol Str.",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -206,7 +212,9 @@
       "judgement_span": "Torres Str.",
       "error_span": "Torres Str.",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -246,6 +254,27 @@
     {
       "claim": "各候補が指す位置",
       "source": "data/questions/general2/two-sittings.json#radio21-general2-2026-09-tiri-q30"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general2/2026/2026-09-tiri-original-page3.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "東南アジアの海峡を陸地で見分ける",
+      "rows": [
+        [
+          "カリマタ海峡",
+          "ボルネオ島西側"
+        ],
+        [
+          "マラッカ海峡",
+          "スマトラ島とマレー半島の間"
+        ]
+      ],
+      "caption": "近くにある島や半島を手がかりにする"
     }
   ]
 }

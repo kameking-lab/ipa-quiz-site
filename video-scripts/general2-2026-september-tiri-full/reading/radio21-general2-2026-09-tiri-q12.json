@@ -149,7 +149,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。インチョン、ラジオです。",
+      "say": "正解は2番。朝鮮半島の西岸にある、インチョンの海岸局です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -160,7 +160,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "インチョンはソウルに近い朝鮮半島西岸の港です。プサンは半島の南東部、カンヌンは東岸です。",
+      "say": "2番はインチョン、ラジオでした。インチョンは韓国の首都ソウルに近く、黄海に面する港です。プサンは半島の南東、カンヌンは東の日本海側にあります。ソウル近くの西岸という位置で判断します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "朝鮮半島の海岸局は、西岸と東岸を区別します。",
+      "say": "インチョンは西岸、プサンは南東、カンヌンは東岸です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -181,8 +181,10 @@
       "verdict": "incorrect",
       "judgement_span": "Kangnung Radio",
       "error_span": "Kangnung Radio",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -190,7 +192,9 @@
       "judgement_span": "Incheon Radio",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -198,15 +202,19 @@
       "judgement_span": "Mokpo Radio",
       "error_span": "Mokpo Radio",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "Pusan Radio",
       "error_span": "Pusan Radio",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -246,6 +254,31 @@
     {
       "claim": "各候補が指す位置",
       "source": "data/questions/general2/two-sittings.json#radio21-general2-2026-09-tiri-q12"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general2/2026/2026-09-tiri-original-page2.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "韓国の港の方角",
+      "rows": [
+        [
+          "インチョン",
+          "西岸、ソウル近く"
+        ],
+        [
+          "プサン",
+          "南東岸"
+        ],
+        [
+          "カンヌン",
+          "東岸"
+        ]
+      ],
+      "caption": "朝鮮半島のどちら側かを確認"
     }
   ]
 }

@@ -149,7 +149,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。ジャカルタ、ラジオ、呼出符号ピーケーエックスです。",
+      "say": "正解は1番。呼出符号がピーケーエックスの、ジャカルタの海岸局です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -160,7 +160,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ジャワ島北西岸の大きな港はジャカルタです。バリクパパンはボルネオ島東岸にあります。",
+      "say": "1番は、ジャカルタ、ラジオでした。ジャカルタはインドネシアのジャワ島の北西岸にあります。バリクパパンは同じインドネシアでも、大きなボルネオ島の東岸です。局名と呼出符号に加えて、どの島にある港かを確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "同じインドネシアの局でも、所在する島を対応させます。",
+      "say": "ピーケーエックスはジャワ島のジャカルタの局で、ボルネオ島側の局と区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -182,7 +182,9 @@
       "judgement_span": "Jakarta Radio/PKX",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -190,15 +192,19 @@
       "judgement_span": "Amboina Radio/PKE",
       "error_span": "Amboina Radio/PKE",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "Balikpapan Radio/PKN",
       "error_span": "Balikpapan Radio/PKN",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -206,7 +212,9 @@
       "judgement_span": "Fak-Fak Radio",
       "error_span": "Fak-Fak Radio",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -246,6 +254,27 @@
     {
       "claim": "各候補が指す位置",
       "source": "data/questions/general2/two-sittings.json#radio21-general2-2026-09-tiri-q22"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general2/2026/2026-09-tiri-original-page3.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "インドネシアの海岸局の位置",
+      "rows": [
+        [
+          "ジャカルタ、PKX",
+          "ジャワ島北西岸"
+        ],
+        [
+          "バリクパパン、PKN",
+          "ボルネオ島東岸"
+        ]
+      ],
+      "caption": "局が属する島を区別"
     }
   ]
 }

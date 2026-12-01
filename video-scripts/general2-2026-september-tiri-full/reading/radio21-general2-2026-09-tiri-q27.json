@@ -149,7 +149,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。マカッサルです。",
+      "say": "正解は2番。インドネシアのスラウェシ島にある、マカッサルです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -160,7 +160,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "マカッサルはインドネシアのスラウェシ島南西部にあります。ポンティアナックはボルネオ島西部、スラバヤはジャワ島東部です。",
+      "say": "2番はマカッサルでした。いくつもの半島が突き出た形をしたスラウェシ島で、南西寄りの港です。ポンティアナックはボルネオ島の西、スラバヤはジャワ島の東にあるため、島の形と位置で区別できます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "インドネシアの寄港地は、港のある島の形を手掛かりにできます。",
+      "say": "マカッサルはスラウェシ島、ポンティアナックはボルネオ島、スラバヤはジャワ島です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -181,8 +181,10 @@
       "verdict": "incorrect",
       "judgement_span": "Pontianak",
       "error_span": "Pontianak",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -190,7 +192,9 @@
       "judgement_span": "Makassar",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -198,15 +202,19 @@
       "judgement_span": "Tarakan",
       "error_span": "Tarakan",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "Surabaya",
       "error_span": "Surabaya",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -246,6 +254,31 @@
     {
       "claim": "各候補が指す位置",
       "source": "data/questions/general2/two-sittings.json#radio21-general2-2026-09-tiri-q27"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general2/2026/2026-09-tiri-original-page3.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "インドネシアの港を島で見分ける",
+      "rows": [
+        [
+          "マカッサル",
+          "スラウェシ島南西部"
+        ],
+        [
+          "ポンティアナック",
+          "ボルネオ島西部"
+        ],
+        [
+          "スラバヤ",
+          "ジャワ島東部"
+        ]
+      ],
+      "caption": "港の位置を島と方角で整理"
     }
   ]
 }

@@ -149,7 +149,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。トリンコマリーです。",
+      "say": "正解は3番。スリランカの東側にある港、トリンコマリーです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -160,7 +160,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "トリンコマリーはスリランカの東岸です。チェンナイはインド本土の東岸にあります。",
+      "say": "3番はトリンコマリーでした。インドの南の沖にあるスリランカで、東岸にある港です。チェンナイも東岸の港ですが、北にあるインド本土の東岸です。同じ東向きでも、島と大陸のどちらかを確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "インド本土の東岸と、その南にあるスリランカの東岸を区別します。",
+      "say": "トリンコマリーはスリランカ、チェンナイはインド本土の港です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -182,7 +182,9 @@
       "judgement_span": "Kandla",
       "error_span": "Kandla",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -190,7 +192,9 @@
       "judgement_span": "Klang(Port Klang)",
       "error_span": "Klang(Port Klang)",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -198,15 +202,19 @@
       "judgement_span": "Trincomalee",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "Chennai(Madras)",
       "error_span": "Chennai(Madras)",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -256,6 +264,27 @@
     {
       "claim": "各候補が指す位置",
       "source": "data/questions/general2/two-sittings.json#radio21-general2-2026-09-tiri-q25"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general2/2026/2026-09-tiri-original-page3.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "インド周辺の東岸の港",
+      "rows": [
+        [
+          "トリンコマリー",
+          "スリランカの東岸"
+        ],
+        [
+          "チェンナイ",
+          "インド本土の東岸"
+        ]
+      ],
+      "caption": "東岸でも島か大陸かが異なる"
     }
   ]
 }

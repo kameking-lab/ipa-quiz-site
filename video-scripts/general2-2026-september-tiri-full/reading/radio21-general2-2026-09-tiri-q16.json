@@ -149,7 +149,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。チンタオ、チンタオです。",
+      "say": "正解は1番。山東半島の南側の港、チンタオです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -160,7 +160,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "青島は山東半島の南岸です。寧波は浙江省、厦門は福建省の港で、さらに南にあります。",
+      "say": "1番のチンタオは、漢字では青い島と書く港です。渤海の南に伸びる山東半島の、さらに南側の海岸にあります。寧波は浙江省、厦門は福建省で、どちらも青島より南の沿岸です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "青島は山東半島の付け根寄りの南岸にあります。",
+      "say": "青島は中国沿岸の北寄りで、山東半島の南岸です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -182,23 +182,29 @@
       "judgement_span": "Qingdao(青島)",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "Ningbo(寧波)",
       "error_span": "Ningbo(寧波)",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "Xiamen(厦門)",
       "error_span": "Xiamen(厦門)",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -206,7 +212,9 @@
       "judgement_span": "Qinzhou(欽州)",
       "error_span": "Qinzhou(欽州)",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -266,6 +274,31 @@
     {
       "claim": "各候補が指す位置",
       "source": "data/questions/general2/two-sittings.json#radio21-general2-2026-09-tiri-q16"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general2/2026/2026-09-tiri-original-page2.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "中国沿岸の3つの港",
+      "rows": [
+        [
+          "青島",
+          "山東半島の南岸"
+        ],
+        [
+          "寧波",
+          "浙江省"
+        ],
+        [
+          "厦門",
+          "福建省"
+        ]
+      ],
+      "caption": "北から南へ半島や省を確認"
     }
   ]
 }

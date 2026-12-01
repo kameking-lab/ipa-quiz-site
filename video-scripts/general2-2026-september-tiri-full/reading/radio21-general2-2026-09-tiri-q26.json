@@ -149,7 +149,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。チャットグラム、チッタゴンです。",
+      "say": "正解は2番。バングラデシュにある、チャットグラム、別名チッタゴンです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -160,7 +160,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "チャットグラムは、チッタゴンとも呼ばれるバングラデシュの港です。ムンバイはインド西岸で、アラビア海に面します。",
+      "say": "2番はチャットグラムでした。インドの東にあるベンガル湾を北へ向かい、湾の北東側にあるバングラデシュの沿岸を探します。その港がチャットグラムです。ムンバイはインド西岸で、反対のアラビア海に面しています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "インド亜大陸の東側がベンガル湾、西側がアラビア海です。",
+      "say": "チャットグラムはベンガル湾、ムンバイはアラビア海に面します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -182,7 +182,9 @@
       "judgement_span": "Bintulu",
       "error_span": "Bintulu",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -190,7 +192,9 @@
       "judgement_span": "Chattogram(Chittagong)",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -198,15 +202,19 @@
       "judgement_span": "Colombo",
       "error_span": "Colombo",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "Mumbai(Bombay)",
       "error_span": "Mumbai(Bombay)",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -256,6 +264,27 @@
     {
       "claim": "各候補が指す位置",
       "source": "data/questions/general2/two-sittings.json#radio21-general2-2026-09-tiri-q26"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general2/2026/2026-09-tiri-original-page3.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "インド周辺の港と海",
+      "rows": [
+        [
+          "チャットグラム",
+          "バングラデシュ、ベンガル湾側"
+        ],
+        [
+          "ムンバイ",
+          "インド西岸、アラビア海側"
+        ]
+      ],
+      "caption": "インドの東西で海域が違う"
     }
   ]
 }

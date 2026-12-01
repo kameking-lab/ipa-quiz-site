@@ -149,7 +149,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。今治です。",
+      "say": "正解は4番。来島海峡に近い、瀬戸内海側の今治です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -160,7 +160,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "今治は四国北部の瀬戸内海沿岸で、来島海峡に近い港です。宇和島は四国西南部、水島は本州側です。",
+      "say": "4番は今治でした。四国の北岸を瀬戸内海に沿ってたどると、愛媛県の今治があります。目印は、島々の間を通る来島海峡です。宇和島は同じ愛媛県でも南西側で、水島は海を挟んだ本州側です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "同じ四国の港でも、瀬戸内海側か西南側かを確かめます。",
+      "say": "今治は四国の北岸、宇和島は四国の南西岸、水島は本州側です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -181,8 +181,10 @@
       "verdict": "incorrect",
       "judgement_span": "宇和島",
       "error_span": "宇和島",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -190,15 +192,19 @@
       "judgement_span": "坂出",
       "error_span": "坂出",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "水島",
       "error_span": "水島",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -206,7 +212,9 @@
       "judgement_span": "今治",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "figures": [
@@ -224,6 +232,31 @@
     {
       "claim": "各候補が指す位置",
       "source": "data/questions/general2/two-sittings.json#radio21-general2-2026-09-tiri-q08"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general2/2026/2026-09-tiri-original-page1.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "瀬戸内海周辺の港",
+      "rows": [
+        [
+          "今治",
+          "四国北岸、来島海峡付近"
+        ],
+        [
+          "宇和島",
+          "四国南西岸"
+        ],
+        [
+          "水島",
+          "本州側"
+        ]
+      ],
+      "caption": "海峡と港がある陸地を確認"
     }
   ]
 }

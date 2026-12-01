@@ -149,7 +149,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。チュクピョンです。",
+      "say": "正解は2番。朝鮮半島の日本海岸、チュクピョンです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -160,7 +160,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "チュクピョンは朝鮮半島の日本海側です。ピョンサンは反対の黄海側、サンダカンはボルネオ島側です。",
+      "say": "2番はチュクピョンでした。朝鮮半島の東の岸は日本海に面し、チュクピョンはその側にあります。ピョンサンは半島の反対側、黄海に面します。サンダカンは東南アジアのボルネオ島の港です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "半島の両岸の向きで、似た候補を区別できます。",
+      "say": "チュクピョンは朝鮮半島の東側、ピョンサンは西側と覚えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -181,8 +181,10 @@
       "verdict": "incorrect",
       "judgement_span": "Byeonsan",
       "error_span": "Byeonsan",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -190,7 +192,9 @@
       "judgement_span": "Jukbyeon",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -198,15 +202,19 @@
       "judgement_span": "Guangzhou",
       "error_span": "Guangzhou",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "Sandakan",
       "error_span": "Sandakan",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -246,6 +254,27 @@
     {
       "claim": "各候補が指す位置",
       "source": "data/questions/general2/two-sittings.json#radio21-general2-2026-09-tiri-q14"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general2/2026/2026-09-tiri-original-page2.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "朝鮮半島の両岸にある地点",
+      "rows": [
+        [
+          "チュクピョン",
+          "東、日本海"
+        ],
+        [
+          "ピョンサン",
+          "西、黄海"
+        ]
+      ],
+      "caption": "東西と面する海をそろえる"
     }
   ]
 }

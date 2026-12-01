@@ -162,7 +162,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。神戸、つなです。",
+      "say": "正解は2番。淡路島の東側にある、神戸海岸局の津名です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -173,7 +173,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "津名は淡路島の東岸にあります。田辺と潮岬は淡路島ではなく、紀伊半島にあります。",
+      "say": "2番は神戸、津名でした。津名は淡路島の東岸にあり、大阪湾のほうを向いています。田辺や潮岬は淡路島より南東の紀伊半島にあります。淡路島の地点か、紀伊半島の地点かを比べると区別できます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "大阪湾と瀬戸内海の間にある淡路島が手掛かりです。",
+      "say": "津名は淡路島の東側、田辺と潮岬は紀伊半島です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -195,7 +195,9 @@
       "judgement_span": "神戸(明神山)",
       "error_span": "神戸(明神山)",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -203,23 +205,29 @@
       "judgement_span": "神戸(津名)",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "神戸(田辺)",
       "error_span": "神戸(田辺)",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "神戸(潮岬)",
       "error_span": "神戸(潮岬)",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -269,6 +277,27 @@
     {
       "claim": "各候補が指す位置",
       "source": "data/questions/general2/two-sittings.json#radio21-general2-2026-09-tiri-q02"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general2/2026/2026-09-tiri-original-page1.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "神戸海岸局の送信所の位置",
+      "rows": [
+        [
+          "津名",
+          "淡路島の東岸"
+        ],
+        [
+          "田辺・潮岬",
+          "紀伊半島"
+        ]
+      ],
+      "caption": "島と半島を区別"
     }
   ]
 }

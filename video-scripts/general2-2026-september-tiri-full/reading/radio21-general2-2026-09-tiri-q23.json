@@ -149,7 +149,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ヴェラーヴァルです。",
+      "say": "正解は4番。インドのグジャラート州にある、ヴェラーヴァルです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -160,7 +160,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ヴェラーヴァルはグジャラート州の沿岸です。ペッチャブリーはタイ側にあり、インド国内の局ではありません。",
+      "say": "4番はヴェラーヴァルでした。インドの西岸はアラビア海に面しています。その北西部、グジャラート州の海岸にある局です。ペッチャブリーは東へ離れたタイの地名です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "インド半島の西岸はアラビア海に面しています。",
+      "say": "ヴェラーヴァルはインド北西部のアラビア海側です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -182,7 +182,9 @@
       "judgement_span": "Muttam Point",
       "error_span": "Muttam Point",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -190,15 +192,19 @@
       "judgement_span": "Vakalpudi",
       "error_span": "Vakalpudi",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "Phetchaburi",
       "error_span": "Phetchaburi",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -206,7 +212,9 @@
       "judgement_span": "Veraval",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -247,5 +255,8 @@
       "claim": "各候補が指す位置",
       "source": "data/questions/general2/two-sittings.json#radio21-general2-2026-09-tiri-q23"
     }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general2/2026/2026-09-tiri-original-page3.png"
   ]
 }

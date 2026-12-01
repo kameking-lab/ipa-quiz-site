@@ -149,7 +149,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ミリです。",
+      "say": "正解は4番。ボルネオ島のマレーシア側にある、ミリです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -160,7 +160,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ミリはマレーシアのサラワク州の沿岸にあります。アンボンはインドネシアのモルッカ諸島にあります。",
+      "say": "4番はミリでした。ボルネオ島は、複数の国が分かれている大きな島です。ミリは、島の北側にあるマレーシアのサラワク州の海岸にあります。アンボンはさらに東のインドネシア、モルッカ諸島の港です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ボルネオ島北部にあるマレーシアの沿岸が手掛かりです。",
+      "say": "ミリは、ボルネオ島の北側でマレーシアに属するサラワク州の港です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -182,15 +182,19 @@
       "judgement_span": "Penang",
       "error_span": "Penang",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "Ambon",
       "error_span": "Ambon",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -198,7 +202,9 @@
       "judgement_span": "Jayapura",
       "error_span": "Jayapura",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -206,7 +212,9 @@
       "judgement_span": "Miri",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -247,5 +255,8 @@
       "claim": "各候補が指す位置",
       "source": "data/questions/general2/two-sittings.json#radio21-general2-2026-09-tiri-q24"
     }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general2/2026/2026-09-tiri-original-page3.png"
   ]
 }

@@ -162,7 +162,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。鹿児島、名瀬です。",
+      "say": "正解は1番。奄美大島にある、鹿児島海岸局の名瀬です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -173,7 +173,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "名瀬は奄美大島にあります。鹿児島という海岸局名と、送信所のある島の名前を結び付けます。",
+      "say": "1番は鹿児島、名瀬でした。九州から沖縄の方へ向かう島々の途中に、奄美大島があります。名瀬はこの島の港がある地区です。鹿児島という局名を見ても、送信所まで鹿児島市にあると決めつけないようにします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "局名が鹿児島でも、送信所は九州本土に限りません。",
+      "say": "鹿児島海岸局の名瀬は、鹿児島県の奄美大島にある送信所です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -195,7 +195,9 @@
       "judgement_span": "鹿児島(名瀬)",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -203,7 +205,9 @@
       "judgement_span": "鹿児島(吉見山)",
       "error_span": "鹿児島(吉見山)",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -211,7 +215,9 @@
       "judgement_span": "鹿児島(大道)",
       "error_span": "鹿児島(大道)",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -219,7 +225,9 @@
       "judgement_span": "鹿児島(畑倉)",
       "error_span": "鹿児島(畑倉)",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -270,5 +278,8 @@
       "claim": "各候補が指す位置",
       "source": "data/questions/general2/two-sittings.json#radio21-general2-2026-09-tiri-q04"
     }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general2/2026/2026-09-tiri-original-page1.png"
   ]
 }

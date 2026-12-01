@@ -149,7 +149,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ウラジオストクです。",
+      "say": "正解は4番。ピョートル大帝湾の奥にある、ウラジオストクです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -160,7 +160,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ウラジオストクはピョートル大帝湾の奥に突き出た半島にあります。マガダンとオホーツクはオホーツク海側、ホルムスクはサハリン西岸です。",
+      "say": "4番はウラジオストクでした。日本海の北にあるピョートル大帝湾で、内側に伸びる半島に都市があります。マガダンやオホーツクは、さらに北のオホーツク海側です。ホルムスクはサハリン西岸です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ロシア極東の候補は、日本海岸、オホーツク海岸、島の西岸に分けられます。",
+      "say": "ウラジオストクは、日本海側に開くピョートル大帝湾の内側にあります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -181,24 +181,30 @@
       "verdict": "incorrect",
       "judgement_span": "Kholmsk",
       "error_span": "Kholmsk",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "Magadan",
       "error_span": "Magadan",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "Okhotsk",
       "error_span": "Okhotsk",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -206,7 +212,9 @@
       "judgement_span": "Vladivostok",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -246,6 +254,31 @@
     {
       "claim": "各候補が指す位置",
       "source": "data/questions/general2/two-sittings.json#radio21-general2-2026-09-tiri-q13"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general2/2026/2026-09-tiri-original-page2.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "ロシア極東の港と面する海",
+      "rows": [
+        [
+          "ウラジオストク",
+          "日本海側"
+        ],
+        [
+          "マガダン・オホーツク",
+          "オホーツク海側"
+        ],
+        [
+          "ホルムスク",
+          "サハリン西岸"
+        ]
+      ],
+      "caption": "日本海、オホーツク海、サハリンを分ける"
     }
   ]
 }

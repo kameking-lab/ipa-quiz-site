@@ -129,7 +129,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。モンテビデオです。",
+      "say": "正解は1番。ウルグアイの首都、モンテビデオです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -140,7 +140,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ウルグアイの首都モンテビデオは、ラプラタ川の河口北岸にあります。対岸側のブエノスアイレスはアルゼンチンです。",
+      "say": "1番はモンテビデオでした。南米南東部には、ラプラタ川と呼ばれる河口の広い水域があります。その北側がウルグアイで、モンテビデオがあります。対岸のブエノスアイレスはアルゼンチンの首都です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ラプラタ川を挟んだ二つの首都は、北側がモンテビデオです。",
+      "say": "ラプラタ川の北岸側にモンテビデオ、対岸側にブエノスアイレスがあります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -162,7 +162,9 @@
       "judgement_span": "Montevideo",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -170,7 +172,9 @@
       "judgement_span": "La Paz",
       "error_span": "La Paz",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -178,15 +182,19 @@
       "judgement_span": "Lima",
       "error_span": "Lima",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "Buenos Aires",
       "error_span": "Buenos Aires",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -224,6 +232,24 @@
     {
       "claim": "各候補が指す位置",
       "source": "data/questions/general2/two-sittings.json#radio21-general2-2026-09-tiri-q34"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "ラプラタ川に面する首都",
+      "rows": [
+        [
+          "北岸側",
+          "モンテビデオ、ウルグアイ"
+        ],
+        [
+          "南岸側",
+          "ブエノスアイレス、アルゼンチン"
+        ]
+      ],
+      "caption": "河口を挟んだ両側の国を区別"
     }
   ]
 }

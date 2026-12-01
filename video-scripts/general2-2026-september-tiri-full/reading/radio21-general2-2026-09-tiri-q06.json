@@ -162,7 +162,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。門司、のぶゆき第二です。",
+      "say": "正解は3番。下関の近くにある、門司海岸局の延行第二です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -173,7 +173,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "門司の延行第二の送信所は、本州側の下関周辺にあります。上県は対馬の北部です。",
+      "say": "3番は、門司の延行第二でした。門司と下関を分けているのが関門海峡です。延行第二は、本州側の下関付近にあります。上県は、そこから離れた対馬の北部にある地名です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "局の名称よりも、送信所が示された地図上の位置を優先します。",
+      "say": "門司と付く局名でも、延行第二の位置は関門海峡の本州側です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -195,15 +195,19 @@
       "judgement_span": "門司(雲仙)",
       "error_span": "門司(雲仙)",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "門司(上県)",
       "error_span": "門司(上県)",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -211,7 +215,9 @@
       "judgement_span": "門司(延行第二)",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -219,7 +225,9 @@
       "judgement_span": "門司(風師)",
       "error_span": "門司(風師)",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -255,5 +263,8 @@
       "claim": "各候補が指す位置",
       "source": "data/questions/general2/two-sittings.json#radio21-general2-2026-09-tiri-q06"
     }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general2/2026/2026-09-tiri-original-page1.png"
   ]
 }

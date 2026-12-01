@@ -129,7 +129,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ウェリントンです。",
+      "say": "正解は2番。ニュージーランドの首都、ウェリントンです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -140,7 +140,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ウェリントンはニュージーランド北島の南端にあります。キャンベラはオーストラリアの首都です。",
+      "say": "2番はウェリントンでした。ニュージーランドは主に北島と南島からなり、首都は北島の南端にあります。キャンベラは隣国のオーストラリアの首都なので、どちらの国かを確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ニュージーランドの首都はウェリントン、オーストラリアの首都はキャンベラです。",
+      "say": "北島の南端がウェリントン、オーストラリアの首都がキャンベラです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,8 +161,10 @@
       "verdict": "incorrect",
       "judgement_span": "Canberra",
       "error_span": "Canberra",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -170,7 +172,9 @@
       "judgement_span": "Wellington",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -178,7 +182,9 @@
       "judgement_span": "Melbourne",
       "error_span": "Melbourne",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -186,7 +192,9 @@
       "judgement_span": "Newcastle",
       "error_span": "Newcastle",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [

@@ -149,7 +149,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。黄海、黄海です。",
+      "say": "正解は4番。中国大陸と朝鮮半島の間に広がる、黄海です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -160,7 +160,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "大陸東岸と朝鮮半島の間の広い海域は黄海です。渤海はその北西で、二つの半島に囲まれた奥の海です。",
+      "say": "4番は黄海でした。朝鮮半島の西の海岸から中国大陸まで広がる海が黄海です。そこから北西へ進み、山東半島と遼東半島がつくる入口を入った奥が渤海です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "黄海から北西へ入った奥に渤海があります。",
+      "say": "朝鮮半島の西が黄海で、その北西の奥が渤海です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -182,15 +182,19 @@
       "judgement_span": "Sibuyan Sea",
       "error_span": "Sibuyan Sea",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "Bohai(渤海)",
       "error_span": "Bohai(渤海)",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -198,7 +202,9 @@
       "judgement_span": "South China Sea(南シナ海)",
       "error_span": "South China Sea(南シナ海)",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -206,7 +212,9 @@
       "judgement_span": "Yellow Sea(黄海)",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -251,6 +259,27 @@
     {
       "claim": "各候補が指す位置",
       "source": "data/questions/general2/two-sittings.json#radio21-general2-2026-09-tiri-q20"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general2/2026/2026-09-tiri-original-page2.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "中国と朝鮮半島に囲まれる海",
+      "rows": [
+        [
+          "黄海",
+          "中国大陸と朝鮮半島の間"
+        ],
+        [
+          "渤海",
+          "山東・遼東の2つの半島の奥"
+        ]
+      ],
+      "caption": "広い海域と半島に囲まれた奥の海を区別"
     }
   ]
 }

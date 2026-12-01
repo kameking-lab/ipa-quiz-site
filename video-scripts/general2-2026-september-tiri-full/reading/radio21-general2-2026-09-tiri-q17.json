@@ -149,7 +149,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。カオシュン、たかおです。",
+      "say": "正解は2番。台湾の南西にある港、カオシュン、高雄です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -160,7 +160,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "高雄は台湾の南西部です。基隆も台湾の港ですが、島の北東部にあります。",
+      "say": "2番は高雄でした。台湾を南北に見ると、高雄は南西の海岸にあります。基隆は台湾の反対側、北東部の港です。深圳や天津は、中国大陸の港で、台湾の島にはありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "台湾の寄港地では、北の基隆と南西の高雄を区別します。",
+      "say": "台湾の港では南西が高雄、北東が基隆です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -182,7 +182,9 @@
       "judgement_span": "Shenzhen(深圳)",
       "error_span": "Shenzhen(深圳)",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -190,15 +192,19 @@
       "judgement_span": "Kaohsiung(高雄)",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "Keelung(基隆)",
       "error_span": "Keelung(基隆)",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -206,7 +212,9 @@
       "judgement_span": "Tianjin(天津)",
       "error_span": "Tianjin(天津)",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -266,6 +274,27 @@
     {
       "claim": "各候補が指す位置",
       "source": "data/questions/general2/two-sittings.json#radio21-general2-2026-09-tiri-q17"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general2/2026/2026-09-tiri-original-page2.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "台湾の港を方角で見分ける",
+      "rows": [
+        [
+          "南西部",
+          "高雄"
+        ],
+        [
+          "北東部",
+          "基隆"
+        ]
+      ],
+      "caption": "同じ島でも海岸が違う"
     }
   ]
 }

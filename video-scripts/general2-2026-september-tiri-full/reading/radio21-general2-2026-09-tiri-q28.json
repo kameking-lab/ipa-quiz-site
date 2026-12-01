@@ -149,7 +149,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。アンダマン海です。",
+      "say": "正解は2番。マレー半島の西側にある、アンダマン海です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -160,7 +160,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "マレー半島の西、アンダマン諸島の東にある海域がアンダマン海です。ジャワ海はジャワ島の北側にあります。",
+      "say": "2番はアンダマン海でした。マレー半島の西へ向かうと、アンダマン諸島との間に海が広がります。ここがアンダマン海です。ジャワ海を探す場合は、インドネシアのジャワ島と、その北の島々に目を向けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "マラッカ海峡の北西側はアンダマン海につながります。",
+      "say": "アンダマン海はマレー半島の西、ジャワ海はジャワ島の北です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -182,7 +182,9 @@
       "judgement_span": "Flores Sea",
       "error_span": "Flores Sea",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -190,7 +192,9 @@
       "judgement_span": "Andaman Sea",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -198,15 +202,19 @@
       "judgement_span": "Celebes Sea",
       "error_span": "Celebes Sea",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "Java Sea",
       "error_span": "Java Sea",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -246,6 +254,27 @@
     {
       "claim": "各候補が指す位置",
       "source": "data/questions/general2/two-sittings.json#radio21-general2-2026-09-tiri-q28"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general2/2026/2026-09-tiri-original-page3.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "半島や島を基準に海を探す",
+      "rows": [
+        [
+          "アンダマン海",
+          "マレー半島の西"
+        ],
+        [
+          "ジャワ海",
+          "ジャワ島の北"
+        ]
+      ],
+      "caption": "海の隣にある陸地を確認"
     }
   ]
 }

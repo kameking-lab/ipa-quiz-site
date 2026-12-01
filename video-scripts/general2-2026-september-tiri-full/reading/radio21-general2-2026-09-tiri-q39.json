@@ -129,7 +129,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エクアドル共和国です。",
+      "say": "正解は3番。グアヤキルがあるのは、エクアドル共和国です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -140,7 +140,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "グアヤキルはエクアドルの太平洋側にある港です。エクアドルはコロンビアとペルーの間にあります。",
+      "say": "3番はエクアドルでした。南米の太平洋に面する国を北から見ると、コロンビア、エクアドル、ペルーと並びます。グアヤキルは真ん中のエクアドルにあり、太平洋に開く湾に近い港です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "コロンビアとペルーに挟まれたエクアドルの港がグアヤキルです。",
+      "say": "グアヤキルのあるエクアドルは、コロンビアとペルーの間です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -162,7 +162,9 @@
       "judgement_span": "Republic of Peru",
       "error_span": "Republic of Peru",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -170,7 +172,9 @@
       "judgement_span": "Republic of Colombia",
       "error_span": "Republic of Colombia",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -178,7 +182,9 @@
       "judgement_span": "Republic of Ecuador",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -186,7 +192,9 @@
       "judgement_span": "Republic of Nicaragua",
       "error_span": "Republic of Nicaragua",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -224,6 +232,28 @@
     {
       "claim": "各候補が指す位置",
       "source": "data/questions/general2/two-sittings.json#radio21-general2-2026-09-tiri-q39"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "南米北西岸の国の並び",
+      "rows": [
+        [
+          "北",
+          "コロンビア"
+        ],
+        [
+          "中間",
+          "エクアドル、グアヤキル"
+        ],
+        [
+          "南",
+          "ペルー"
+        ]
+      ],
+      "caption": "太平洋岸を北から南へ見る"
     }
   ]
 }

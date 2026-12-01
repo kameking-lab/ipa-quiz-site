@@ -162,7 +162,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。横浜、富津第二です。",
+      "say": "正解は3番。房総半島の東京湾側にある、横浜海岸局の富津第二です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -173,7 +173,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "富津は房総半島の東京湾側にあります。白浜は同じ房総半島でも南端に近い太平洋側です。",
+      "say": "3番は横浜、富津第二でした。東京湾の東側を形作る房総半島で、富津は内側の湾に面します。白浜は同じ半島にありますが、先端近くで外側の太平洋に面します。どちらの海に面するかが判断材料です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "房総半島の西の東京湾岸と、南の太平洋岸を分けて見ます。",
+      "say": "房総半島の富津は東京湾側で、白浜は南端に近い太平洋側です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -194,8 +194,10 @@
       "verdict": "incorrect",
       "judgement_span": "横浜(白浜)",
       "error_span": "横浜(白浜)",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -203,7 +205,9 @@
       "judgement_span": "横浜(須崎)",
       "error_span": "横浜(須崎)",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -211,7 +215,9 @@
       "judgement_span": "横浜(富津第二)",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -219,7 +225,9 @@
       "judgement_span": "横浜(武山)",
       "error_span": "横浜(武山)",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "figures": [
@@ -237,6 +245,27 @@
     {
       "claim": "各候補が指す位置",
       "source": "data/questions/general2/two-sittings.json#radio21-general2-2026-09-tiri-q05"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general2/2026/2026-09-tiri-original-page1.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "房総半島にある2つの送信所",
+      "rows": [
+        [
+          "富津第二",
+          "東京湾側"
+        ],
+        [
+          "白浜",
+          "半島の南端寄り、太平洋側"
+        ]
+      ],
+      "caption": "東京湾側と太平洋側を区別"
     }
   ]
 }

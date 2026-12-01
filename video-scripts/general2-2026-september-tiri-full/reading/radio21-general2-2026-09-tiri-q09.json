@@ -149,7 +149,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。おが半島です。",
+      "say": "正解は4番。秋田県の日本海岸に突き出る、男鹿半島です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -160,7 +160,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "男鹿半島は秋田県の日本海岸にあります。牡鹿半島は読みが似ていますが、宮城県の太平洋側です。",
+      "say": "4番は、おが半島でした。秋田県の西側で日本海へ突き出るのが男鹿半島です。おしか半島は、音が似ていますが、宮城県から太平洋に突き出ています。東北の東と西で分けると取り違えにくくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "おが半島は日本海側、おしか半島は太平洋側です。",
+      "say": "日本海へ突き出るのが秋田の男鹿、太平洋へ突き出るのが宮城の牡鹿です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -182,7 +182,9 @@
       "judgement_span": "亀田半島",
       "error_span": "亀田半島",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -190,15 +192,19 @@
       "judgement_span": "夏泊半島",
       "error_span": "夏泊半島",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "牡鹿半島",
       "error_span": "牡鹿半島",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -206,7 +212,9 @@
       "judgement_span": "男鹿半島",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -241,6 +249,27 @@
     {
       "claim": "各候補が指す位置",
       "source": "data/questions/general2/two-sittings.json#radio21-general2-2026-09-tiri-q09"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general2/2026/2026-09-tiri-original-page1.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "名前が似ている東北の半島",
+      "rows": [
+        [
+          "男鹿半島",
+          "秋田県、日本海"
+        ],
+        [
+          "牡鹿半島",
+          "宮城県、太平洋"
+        ]
+      ],
+      "caption": "東西の海で見分ける"
     }
   ]
 }

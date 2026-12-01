@@ -149,7 +149,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。シャントンバンタオ、山東半島です。",
+      "say": "正解は1番。渤海の南に突き出す、山東半島です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -160,7 +160,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "渤海の南にあるのが山東半島で、北側にあるのが遼東半島です。",
+      "say": "1番は山東半島でした。渤海は大陸の奥に入り込んだ海で、その入口を南北から半島が囲みます。南から出るのが山東半島で、北から伸びるのが遼東半島です。どちら側から海に張り出すかが目印です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "渤海の入口を挟んで、南が山東半島、北が遼東半島です。",
+      "say": "渤海の南が山東半島、北が遼東半島です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -182,7 +182,9 @@
       "judgement_span": "Shandong Bandao(山東半島)",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -190,7 +192,9 @@
       "judgement_span": "Macau Bandao(澳門半島)",
       "error_span": "Macau Bandao(澳門半島)",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -198,7 +202,9 @@
       "judgement_span": "Kowloon Bandao(九龍半島)",
       "error_span": "Kowloon Bandao(九龍半島)",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -206,7 +212,9 @@
       "judgement_span": "Liaodong Bandao(遼東半島)",
       "error_span": "Liaodong Bandao(遼東半島)",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -246,6 +254,27 @@
     {
       "claim": "各候補が指す位置",
       "source": "data/questions/general2/two-sittings.json#radio21-general2-2026-09-tiri-q18"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general2/2026/2026-09-tiri-original-page2.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "渤海の入口を囲む半島",
+      "rows": [
+        [
+          "北",
+          "遼東半島"
+        ],
+        [
+          "南",
+          "山東半島"
+        ]
+      ],
+      "caption": "海の北と南を区別"
     }
   ]
 }
