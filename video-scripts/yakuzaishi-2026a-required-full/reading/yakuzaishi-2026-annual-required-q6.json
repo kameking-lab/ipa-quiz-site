@@ -159,7 +159,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ベンゼン環にスルホ基が一つ結合した構造です。",
+      "say": "正解は2番。ベシル酸はベンゼンスルホン酸です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ベシル酸はベンゼンスルホン酸のことです。ベンゼン環にスルホ基が一つ結合しています。名前が似ているトシル酸では、ベンゼン環にもう一つ、メチル基が結合します。",
+      "say": "2番では、ベンゼン環にスルホ基が1つ付いています。5番もスルホ基がありますが、向かいにメチル基もあり、パラトルエンスルホン酸です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,7 +180,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。環にカルボキシ基があるのは安息香酸です。",
+      "say": "1番はカルボキシ基を持つ安息香酸です。スルホ基はありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -191,7 +191,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。環にヒドロキシ基があるのはフェノールです。",
+      "say": "3番はヒドロキシ基が環に直接付くフェノールです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -202,7 +202,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。カルボキシ基とメチル基がパラ位にあるのはパラトルイル酸です。",
+      "say": "4番はカルボキシ基とメチル基を持つパラトルイル酸です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -213,7 +213,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "名前が似ているトシル酸では、ベンゼン環にもう一つ、メチル基が結合します。",
+      "say": "ベンゼン環は共通です。環についている基の種類と数を読みます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -225,8 +225,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "1",
-      "error_span": "1",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -241,24 +241,24 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "3",
-      "error_span": "3",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "4",
-      "error_span": "4",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s15"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "5",
-      "error_span": "5",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     }
   ],
@@ -267,6 +267,35 @@
       "id": "fig-1",
       "kind": "diagram",
       "audio_mode": "overview"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/yakuzaishi/pharmacy-111-required-q006-foundation-original-1.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "s12",
+      "kind": "figure_marks",
+      "title": "ベシル酸の環に付いた基",
+      "rows": [
+        [
+          "2番：ベシル酸",
+          "ベンゼン環＋スルホ基 −SO₃H"
+        ],
+        [
+          "1番・4番",
+          "カルボキシ基 −COOH。4番にはメチル基もある"
+        ],
+        [
+          "3番",
+          "ヒドロキシ基 −OH"
+        ],
+        [
+          "5番",
+          "スルホ基＋メチル基。パラトルエンスルホン酸"
+        ]
+      ],
+      "caption": "環にスルホ基だけが付く構造は2番"
     }
   ]
 }

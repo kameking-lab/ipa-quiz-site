@@ -154,7 +154,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。1点5掛ける10の2乗ジェイ。",
+      "say": "正解は3番。気体が受けた仕事は約150ジュールです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "断熱なので気体が受けた仕事は内部エネルギーの増加に等しい。",
+      "say": "3番を求めます。断熱なので、外から入る熱は0です。ピストンから受けた仕事が、そのまま内部エネルギーの増加になります。温度は10度から40度へ上がったので、差は30ケルビンです。単原子の理想気体では、0点40モルと気体定数8点3と温度差30を掛け、さらに2分の3倍します。結果は149点4ジュールです。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -177,7 +177,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。断熱なので仕事は全て内部エネルギーの増加になる。単原子分子の気体の係数3スラッシュ2を入れると約150ジュールである。",
+      "say": "1番の50ジュールは小さすぎます。圧縮で入る仕事は、単原子分子の内部エネルギーを約150ジュール増やします。",
       "transform_codes": [
         "format",
         "label",
@@ -190,7 +190,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。0点40掛ける8点3掛ける30は約100ジュールになるが、単原子分子の内部エネルギーの変化にはさらに3スラッシュ2を掛ける。",
+      "say": "2番の100ジュールは、物質量と気体定数と温度差の積に近い値です。内部エネルギーの係数の2分の3倍が必要です。",
       "transform_codes": [
         "format",
         "label",
@@ -203,7 +203,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。温度差は40マイナス10イコール30ケーである。単原子分子の内部エネルギーを用いると約150ジュールで、200ジュールまでは増えない。",
+      "say": "4番の200ジュールは、温度差30ケルビンを使った値より大きくなります。",
       "transform_codes": [
         "format",
         "label",
@@ -216,7 +216,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。断熱過程では熱の出入りがないため、仕事は内部エネルギーの変化のみで求める。温度差30ケーに対して約150ジュールである。",
+      "say": "5番の250ジュールまで増えません。熱は入らず、温度上昇に対応する内部エネルギーの増加を使います。",
       "transform_codes": [
         "format",
         "label",
@@ -229,7 +229,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "単原子分子ならデルタユーイコール、3スラッシュ2、エヌアールデルタティーイコール、3スラッシュ2、掛ける0点40掛ける8点3掛ける30で、約150ジュールとなる。",
+      "say": "摂氏とケルビンは、温度そのものの値は違っても温度差では同じです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -241,16 +241,16 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "5.0×10¹ J",
-      "error_span": "5.0×10¹ J",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "1.0×10² J",
-      "error_span": "1.0×10² J",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -265,16 +265,16 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "2.0×10² J",
-      "error_span": "2.0×10² J",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "2.5×10² J",
-      "error_span": "2.5×10² J",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -383,6 +383,38 @@
       "literal": "−",
       "meaning": "符号または書式上の区切り",
       "reading": "マイナス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "calc",
+      "title": "単原子の理想気体を断熱圧縮する",
+      "rows": [
+        [
+          "熱の出入り",
+          "断熱なのでQ=0。外からの仕事W=ΔU"
+        ],
+        [
+          "温度変化",
+          "40−10=30 K"
+        ],
+        [
+          "内部エネルギー",
+          "ΔU=(3/2)×0.40×8.3×30=149.4 J"
+        ],
+        [
+          "有効数字に合わせる",
+          "約1.5×10² J"
+        ]
+      ],
+      "caption": "圧縮で気体が受けた仕事を正として扱う",
+      "pinned_numbers": [
+        "0.40 mol、10℃ → 40℃",
+        "気体定数8.3 J/(mol·K)",
+        "単原子・断熱"
+      ],
+      "progressive": true
     }
   ]
 }

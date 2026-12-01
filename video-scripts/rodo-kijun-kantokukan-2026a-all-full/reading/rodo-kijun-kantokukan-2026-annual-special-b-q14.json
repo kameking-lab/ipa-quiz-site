@@ -154,7 +154,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。5分のパイ。",
+      "say": "正解は2番。体積は5分のパイです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ワイ軸からの外半径は1マイナスワイの2乗、内半径は1マイナスワイなので、断面積はパイ、2ワイマイナス3ワイの2乗プラスワイの4乗、になる。",
+      "say": "2番では高さごとに輪切りにします。ワイが0から1の間で、外半径は1引くワイの2乗、内半径は1引くワイです。両方を2乗して引き、パイを掛けます。展開すると、2ワイとマイナス3ワイの2乗と、ワイの4乗です。0から1の積分では最初の2項が打ち消し合い、5分のパイが残ります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -177,7 +177,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。高さワイにおける外半径は1マイナスワイの2乗、内半径は1マイナスワイである。この二つの円の面積差を積分するとパイスラッシュ5である。",
+      "say": "1番の6分のパイにはなりません。2ワイを積分した1と、マイナス3ワイの2乗を積分したマイナス1が消え、ワイの4乗の積分だけが残ります。",
       "transform_codes": [
         "format",
         "label",
@@ -190,7 +190,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。回転すると中心側には穴ができる断面がある。外半径の円の面積から内半径の円の面積を引き、0から1まで積分する。",
+      "say": "3番の3分のパイは積分と合いません。この断面では中心側に穴があるので、内側の円を差し引きます。",
       "transform_codes": [
         "format",
         "label",
@@ -203,7 +203,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。高さごとの断面は円環なので、パイ、1マイナスワイの2乗、の2乗、1マイナスワイ、の2乗、を積分する。この式では2ワイとマイナス3ワイの2乗の積分が打ち消し合い、パイスラッシュ5だけが残る。",
+      "say": "4番は外半径だけで作る円盤の積分に当たります。内半径の円の体積、3分のパイを除きます。",
       "transform_codes": [
         "format",
         "label",
@@ -216,7 +216,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。回転体の体積を出すには外側の回転でできる部分から内側を除く。二つの半径をワイで表し、積分した差はパイスラッシュ5である。",
+      "say": "5番の3分の2パイにするには、輪切りの円環の面積を大きく取りすぎています。外と内の半径をそれぞれ2乗します。",
       "transform_codes": [
         "format",
         "label",
@@ -229,7 +229,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "ワイイコール0から1まで積分するとパイスラッシュ5となる。",
+      "say": "回転軸から外の曲線までと内の直線までの距離を、高さごとに求めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -241,8 +241,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "π/6",
-      "error_span": "π/6",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -257,24 +257,24 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "π/3",
-      "error_span": "π/3",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "8π/15",
-      "error_span": "8π/15",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "2π/3",
-      "error_span": "2π/3",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -363,6 +363,38 @@
       "literal": "(1マイナスワイ)",
       "meaning": "式または注記の範囲",
       "reading": "、1マイナスワイ、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "calc",
+      "title": "y軸の回転体を円環に分ける",
+      "rows": [
+        [
+          "高さyの半径",
+          "外：1−y²、内：1−y"
+        ],
+        [
+          "断面積",
+          "π[(1−y²)²−(1−y)²]"
+        ],
+        [
+          "積分する式",
+          "π(2y−3y²+y⁴)"
+        ],
+        [
+          "0から1までの体積",
+          "π(1−1+1/5)=π/5"
+        ]
+      ],
+      "caption": "断面の円環は外の円から内の円を引く",
+      "pinned_numbers": [
+        "曲線 y=√(1−x)",
+        "直線 y=1−x",
+        "0 ≤ y ≤ 1、回転軸はy軸"
+      ],
+      "progressive": true
     }
   ]
 }

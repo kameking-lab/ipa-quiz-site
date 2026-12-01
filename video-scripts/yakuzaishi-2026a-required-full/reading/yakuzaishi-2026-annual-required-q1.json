@@ -133,7 +133,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。クロロホルムです。",
+      "say": "正解は5番のクロロホルムです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -144,7 +144,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "水相が上層にあるので、有機溶媒の密度は水より大きいと分かります。クロロホルムは1ミリリットル当たり約1点48グラムで、水の約1グラムより大きい溶媒です。相が分かれれば、有機相が下層に来ます。",
+      "say": "5番のクロロホルムは、1ミリリットルで約1点5グラムです。水は同じ体積で約1グラムなので、分かれたときクロロホルムが下です。1番のエーテル、2番のオクタノール、3番のヘキサン、4番のトルエンは、どれも水より密度が小さいです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -154,7 +154,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "相が分かれれば、有機相が下層に来ます。",
+      "say": "別々の層になった液体は、同じ体積で重い方が下になります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,32 +166,32 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ジエチルエーテル",
-      "error_span": "ジエチルエーテル",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "1-オクタノール",
-      "error_span": "1-オクタノール",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "n-ヘキサン",
-      "error_span": "n-ヘキサン",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "トルエン",
-      "error_span": "トルエン",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -213,6 +213,28 @@
       "literal": "℃",
       "meaning": "温度の単位",
       "reading": "度シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "分かれた水相と有機相の上下",
+      "rows": [
+        [
+          "問題の条件",
+          "水100 mL、有機溶媒100 mLが2層に分離"
+        ],
+        [
+          "水が上に来た",
+          "有機溶媒は水より密度が大きい"
+        ],
+        [
+          "クロロホルム",
+          "密度は約1.5 g/mL。水の約1 g/mLより大きい"
+        ]
+      ],
+      "caption": "溶け合わない液体の層の順番は密度で決まる"
     }
   ]
 }

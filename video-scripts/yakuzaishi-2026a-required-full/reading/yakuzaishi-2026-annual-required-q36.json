@@ -129,7 +129,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エロビキシバットです。",
+      "say": "正解は3番。エロビキシバットは胆汁酸の再吸収を抑えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +140,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エロビキシバットは、回腸末端の胆汁酸トランスポーターを阻害します。胆汁酸の再吸収が減って大腸管腔内の胆汁酸が増えると、水分分泌と大腸の運動が促されます。",
+      "say": "3番は小腸の終わりにある胆汁酸の取り込み口をふさぎます。吸収されずに大腸に届く胆汁酸が増え、水分の分泌と腸の動きを促します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。ルビプロストンは小腸上皮のシーエルシー2クロライドチャネルを活性化して腸液の分泌を促します。胆汁酸トランスポーターの阻害薬ではありません。",
+      "say": "1番のルビプロストンは、小腸で塩化物イオンが通る経路を開き、腸液を増やします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。リナクロチドはグアニル酸シクラーゼシー受容体の作動薬で、腸液の分泌を増やします。胆汁酸トランスポーターは阻害しません。",
+      "say": "2番のリナクロチドは、グアニル酸シクラーゼシー受容体への作用で腸液を増やします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。トリメブチンは消化管運動調律薬で、オピオイド受容体などに作用します。胆汁酸トランスポーターは阻害しません。",
+      "say": "4番のトリメブチンは、消化管の運動を調節します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。ラモセトロンは5-エイチティーの添字3受容体拮抗薬で、下痢型の過敏性腸症候群に用います。便秘改善薬ではなく、胆汁酸トランスポーター阻害薬でもありません。",
+      "say": "5番のラモセトロンは、セロトニン5エイチティー3受容体を遮断し、下痢型の過敏性腸症候群に使われます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "胆汁酸の再吸収が減って大腸管腔内の胆汁酸が増えると、水分分泌と大腸の運動が促されます。",
+      "say": "大腸に届く胆汁酸を増やすには、小腸から胆汁酸が体に戻るのを抑えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -206,16 +206,16 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ルビプロストン",
-      "error_span": "ルビプロストン",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "リナクロチド",
-      "error_span": "リナクロチド",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -230,17 +230,43 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "トリメブチン",
-      "error_span": "トリメブチン",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ラモセトロン",
-      "error_span": "ラモセトロン",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "便秘薬が働く場所を区別する",
+      "rows": [
+        [
+          "エロビキシバット",
+          "回腸末端の胆汁酸トランスポーターを阻害"
+        ],
+        [
+          "大腸で起きる変化",
+          "胆汁酸が増え、水分分泌と腸の運動が増える"
+        ],
+        [
+          "ルビプロストン・リナクロチド",
+          "Cl⁻チャネル・グアニル酸シクラーゼC受容体に作用"
+        ],
+        [
+          "トリメブチン・ラモセトロン",
+          "運動調節・5-HT₃受容体遮断"
+        ]
+      ],
+      "caption": "胆汁酸の再吸収を抑える位置は小腸末端"
     }
   ]
 }

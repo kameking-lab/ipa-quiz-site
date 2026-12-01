@@ -139,7 +139,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。電位依存性ナトリウムイオンチャネルの遮断です。",
+      "say": "正解は1番。リドカインは電位依存性ナトリウムチャネルを遮断します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -150,7 +150,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "リドカインは神経細胞膜の電位依存性ナトリウムイオンチャネルを遮断し、活動電位の発生と伝導を抑えて局所麻酔作用を示します。",
+      "say": "1番では、神経にナトリウムイオンが流れ込めなくなります。痛みの信号を運ぶ活動電位を作りにくくなり、信号が伝わりにくくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -160,7 +160,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。カルシウムイオンチャネル遮断は、リドカインの局所麻酔作用の主機序ではありません。",
+      "say": "2番のカルシウムチャネルを遮断する薬には、血管や心臓に作用するものがあります。局所麻酔の主な作用点はナトリウムです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。カリウムイオンチャネルの活性化ではなく、ナトリウムイオンチャネルの遮断によります。",
+      "say": "3番はカリウムが通る経路を開く説明です。リドカインはナトリウムの入口を閉じます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -182,7 +182,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。エイチ1受容体の遮断は抗ヒスタミン作用の機序で、局所麻酔作用とは異なります。",
+      "say": "4番は抗ヒスタミン薬が作用するエイチ1受容体です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -193,7 +193,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。ミュー受容体の刺激はモルヒネなどオピオイド鎮痛薬の機序です。",
+      "say": "5番はモルヒネなどが刺激するミュー受容体です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -204,7 +204,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "リドカインは神経細胞膜の電位依存性ナトリウムイオンチャネルを遮断し、活動電位の発生と伝導を抑えて局所麻酔作用を示します。",
+      "say": "痛みを運ぶ神経で、電気信号の発生と伝導を抑えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -224,32 +224,32 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "電位依存性 Ca2+ チャネルの遮断",
-      "error_span": "電位依存性 Ca2+ チャネルの遮断",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "電位依存性 K+ チャネルの活性化",
-      "error_span": "電位依存性 K+ チャネルの活性化",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ヒスタミン H1 受容体の遮断",
-      "error_span": "ヒスタミン H1 受容体の遮断",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "オピオイド μ 受容体の刺激",
-      "error_span": "オピオイド μ 受容体の刺激",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -258,6 +258,28 @@
       "literal": "+",
       "meaning": "加算",
       "reading": "足す"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "リドカインで痛みの信号が途切れる仕組み",
+      "rows": [
+        [
+          "作用点",
+          "電位依存性Na⁺チャネルを遮断"
+        ],
+        [
+          "神経に起きる変化",
+          "Na⁺の流入が減り、活動電位の発生・伝導を抑える"
+        ],
+        [
+          "他の薬の作用点",
+          "抗ヒスタミン薬はH₁受容体、モルヒネはμ受容体"
+        ]
+      ],
+      "caption": "神経の信号が伝わりにくくなることで局所麻酔が起きる"
     }
   ]
 }

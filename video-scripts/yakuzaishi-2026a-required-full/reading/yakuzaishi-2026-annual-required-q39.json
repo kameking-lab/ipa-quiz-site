@@ -130,7 +130,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。アシクロビルです。",
+      "say": "正解は1番。アシクロビルはウイルスのディーエヌエーポリメラーゼを阻害します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -141,7 +141,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "アシクロビルは感染細胞内でリン酸化され、活性を持つ三リン酸体になります。この活性体がウイルスのディーエヌエーポリメラーゼを阻害し、ウイルスの増殖を抑制します。",
+      "say": "1番は、感染した細胞の中でリン酸が付いて活性体になります。活性体はウイルスがディーエヌエーを複製する酵素を抑え、増殖を抑えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -151,7 +151,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。ラルテグラビルはエイチアイブイのインテグラーゼ阻害薬です。ディーエヌエーポリメラーゼを阻害する薬ではないため誤りです。",
+      "say": "2番のラルテグラビルは、エイチアイブイのインテグラーゼを阻害する薬です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -162,7 +162,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。レジパスビルはシー型肝炎ウイルスのエヌエス5エー阻害薬です。ディーエヌエーポリメラーゼを阻害する薬ではないため誤りです。",
+      "say": "3番のレジパスビルは、シー型肝炎の治療薬で、エヌエス5エーに作用します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。アマンタジンはエー型インフルエンザウイルスのエム2タンパク質に作用し、脱殻を阻害します。ディーエヌエーポリメラーゼを阻害する薬ではないため誤りです。",
+      "say": "4番のアマンタジンは、エー型インフルエンザウイルスの脱殻に関わる部分に作用します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -184,7 +184,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。ソホスブビルはシー型肝炎ウイルスのエヌエス5ビー・アールエヌエーポリメラーゼを阻害します。標的はディーエヌエーポリメラーゼではなくアールエヌエーポリメラーゼであるため誤りです。",
+      "say": "5番のソホスブビルは、シー型肝炎ウイルスのアールエヌエーポリメラーゼを阻害します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -195,7 +195,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "この活性体がウイルスのディーエヌエーポリメラーゼを阻害し、ウイルスの増殖を抑制します。",
+      "say": "薬が活性体になる条件と、どの酵素を止めるかの両方を確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -215,33 +215,59 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ラルテグラビル",
-      "error_span": "ラルテグラビル",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "レジパスビル",
-      "error_span": "レジパスビル",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "アマンタジン",
-      "error_span": "アマンタジン",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ソホスブビル",
-      "error_span": "ソホスブビル",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "抗ウイルス薬の標的を区別する",
+      "rows": [
+        [
+          "アシクロビル",
+          "リン酸化された活性体がウイルスDNAポリメラーゼを阻害"
+        ],
+        [
+          "ラルテグラビル",
+          "HIVインテグラーゼを阻害"
+        ],
+        [
+          "C型肝炎の治療薬",
+          "レジパスビルはNS5A、ソホスブビルはRNAポリメラーゼに作用"
+        ],
+        [
+          "アマンタジン",
+          "A型インフルエンザウイルスの脱殻に関わる"
+        ]
+      ],
+      "caption": "設問の標的はDNAを複製する酵素"
     }
   ]
 }

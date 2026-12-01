@@ -160,7 +160,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。右下がりの直線です。",
+      "say": "正解は1番。横軸に沿って一定の割合で下がる直線です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "アレニウスの式の両辺で自然対数を取ると、自然対数ケーは、自然対数エーから、活性化エネルギーを気体定数と絶対温度の積で割った値を引いた式になります。横軸の絶対温度の逆数に対して直線になり、傾きは負です。",
+      "say": "1番では、横軸は絶対温度の逆数です。式の対数を取ると、その逆数にマイナスの係数を掛ける形になります。2番は傾きが正、3番は0です。4番と5番は、位置によって傾きが変わる曲線です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -181,7 +181,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "横軸の絶対温度の逆数に対して直線になり、傾きは負です。",
+      "say": "温度そのものを横軸にした場合と、温度の逆数を横軸にした場合を区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -201,32 +201,32 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "2",
-      "error_span": "2",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "3",
-      "error_span": "3",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "4",
-      "error_span": "4",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "5",
-      "error_span": "5",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     }
   ],
@@ -242,6 +242,35 @@
       "literal": "=",
       "meaning": "等式",
       "reading": "イコール"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/yakuzaishi/pharmacy-111-required-q003-original.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "s12",
+      "kind": "figure_marks",
+      "title": "アレニウスプロットの軸と傾き",
+      "rows": [
+        [
+          "横軸",
+          "絶対温度の逆数 1/T"
+        ],
+        [
+          "縦軸",
+          "反応速度定数の自然対数 ln k"
+        ],
+        [
+          "変形した式",
+          "ln k = ln A − (Eₐ/R)(1/T)"
+        ],
+        [
+          "形",
+          "傾き−Eₐ/Rの右下がりの直線。図の1番"
+        ]
+      ],
+      "caption": "逆数が増える方向へ見ると、ln kは直線的に下がる"
     }
   ]
 }

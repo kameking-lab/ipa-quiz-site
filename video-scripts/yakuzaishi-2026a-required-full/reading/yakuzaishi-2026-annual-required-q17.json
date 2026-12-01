@@ -129,7 +129,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。先天性甲状腺機能低下症です。",
+      "say": "正解は1番の先天性甲状腺機能低下症です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +140,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "設問が指定する期間の新生児マススクリーニングでは、選択肢の中で先天性甲状腺機能低下症の陽性者発見率が最も高くなっています。",
+      "say": "1番は、2019年から2023年までの5年間で陽性者発見率が最も高い疾患です。2番のメープルシロップ尿症、3番のフェニルケトン尿症、4番のガラクトース血症、5番の先天性副腎過形成症は、同じ期間で1番より低いです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "設問が指定する期間の新生児マススクリーニングでは、選択肢の中で先天性甲状腺機能低下症の陽性者発見率が最も高くなっています。",
+      "say": "検査対象の中での順位なので、調査の期間と陽性者発見率という指標をそろえます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,32 +170,32 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "メープルシロップ尿症",
-      "error_span": "メープルシロップ尿症",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "フェニルケトン尿症",
-      "error_span": "フェニルケトン尿症",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ガラクトース血症",
-      "error_span": "ガラクトース血症",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "先天性副腎過形成症",
-      "error_span": "先天性副腎過形成症",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     }
   ],
@@ -204,6 +204,28 @@
       "literal": "〜",
       "meaning": "範囲",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "2019〜2023年の新生児マススクリーニング",
+      "rows": [
+        [
+          "比較する指標",
+          "新生児の集団検査における陽性者発見率"
+        ],
+        [
+          "選択肢中で最高",
+          "先天性甲状腺機能低下症"
+        ],
+        [
+          "比較の範囲",
+          "同じ5年間における他の4対象疾患"
+        ]
+      ],
+      "caption": "試験が指定した期間の集計を使う"
     }
   ]
 }

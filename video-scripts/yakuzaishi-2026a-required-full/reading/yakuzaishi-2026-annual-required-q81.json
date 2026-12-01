@@ -129,7 +129,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。パクリタキセル注射液です。",
+      "say": "正解は2番のパクリタキセル注射液です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +140,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "パクリタキセルは、調製時に曝露対策が必要な抗悪性腫瘍薬です。安全キャビネットを用いて、調製者や周辺環境への曝露を抑えます。",
+      "say": "2番は抗がん薬です。調製するときに薬の飛沫などへ作業者がさらされないよう、安全キャビネットで扱うことが推奨されます。1番は胃酸の分泌を抑える薬、3番は血圧を上げる薬です。4番はオピオイド鎮痛薬で、5番は抗菌薬です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "安全キャビネットを用いて、調製者や周辺環境への曝露を抑えます。",
+      "say": "この問いの安全キャビネットは、調製中に薬が外へ広がることを防ぐために使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -162,8 +162,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ファモチジン注射液",
-      "error_span": "ファモチジン注射液",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -178,25 +178,47 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ノルアドレナリン注射液",
-      "error_span": "ノルアドレナリン注射液",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "フェンタニルクエン酸塩注射液",
-      "error_span": "フェンタニルクエン酸塩注射液",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "注射用ドリペネム",
-      "error_span": "注射用ドリペネム",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "抗がん薬を調製するときの曝露対策",
+      "rows": [
+        [
+          "2番のパクリタキセル",
+          "細胞に作用する抗悪性腫瘍薬"
+        ],
+        [
+          "安全キャビネットの目的",
+          "調製者や周囲への飛沫などの曝露を抑える"
+        ],
+        [
+          "比較する点",
+          "注射液であることに加え、薬への曝露対策が特に必要かを見る"
+        ]
+      ],
+      "caption": "対象は有害な薬に調製者や周囲がさらされること"
     }
   ]
 }

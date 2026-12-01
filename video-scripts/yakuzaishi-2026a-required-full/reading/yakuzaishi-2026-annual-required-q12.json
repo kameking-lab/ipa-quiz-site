@@ -138,7 +138,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。グルコース6リン酸です。",
+      "say": "正解は2番のグルコース6リン酸です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ペントースリン酸回路の酸化的段階の最初に、グルコース6リン酸が酸化されます。同時に、エヌエーディーピープラスが還元され、エヌエーディーピーエイチが生じます。",
+      "say": "2番はペントースリン酸回路の入口です。グルコース6リン酸から電子が渡り、エヌエーディーピープラスがエヌエーディーピーエイチに変わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -159,7 +159,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。グルコース1リン酸はグリコーゲンの分解産物などで、ホスホグルコムターゼによりグルコース6リン酸に変換されます。この化合物自体はエヌエーディーピーエイチ産生反応の基質ではありません。",
+      "say": "1番はグルコース1リン酸です。まずリン酸の位置が変わり、6リン酸の形になってから反応します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。フルクトース6リン酸は、非酸化的段階や解糖系で関わる中間体で、エヌエーディーピーエイチを生じる反応の基質ではありません。",
+      "say": "3番はフルクトース6リン酸です。回路の炭素の組み替えにも関わりますが、ここで問われる酸化反応の出発物質ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -181,7 +181,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。グリセルアルデヒド3リン酸は非酸化的段階や解糖系の中間体です。解糖系での酸化ではエヌエーディーエイチが生じ、エヌエーディーピーエイチは生じません。",
+      "say": "4番はグリセルアルデヒド3リン酸です。解糖系で酸化されるときはエヌエーディーエイチを作ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -192,7 +192,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。ホスホエノールピルビン酸は解糖系の終盤の中間体で、ピルビン酸キナーゼの基質です。エヌエーディーピーエイチを生じる反応には関与しません。",
+      "say": "5番のホスホエノールピルビン酸は解糖系の終わりに近い物質です。ピルビン酸に変わる反応ではエーティーピーができます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -203,7 +203,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "同時に、エヌエーディーピープラスが還元され、エヌエーディーピーエイチが生じます。",
+      "say": "ペントースリン酸回路の酸化段階では、ほかの反応に電子を渡すためのエヌエーディーピーエイチを作ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -215,8 +215,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "グルコース 1-リン酸",
-      "error_span": "グルコース 1-リン酸",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -231,25 +231,47 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "フルクトース 6-リン酸",
-      "error_span": "フルクトース 6-リン酸",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "グリセルアルデヒド 3-リン酸",
-      "error_span": "グリセルアルデヒド 3-リン酸",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ホスホエノールピルビン酸",
-      "error_span": "ホスホエノールピルビン酸",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "ペントースリン酸回路で電子を渡す基質",
+      "rows": [
+        [
+          "酸化段階の入口",
+          "グルコース6-リン酸"
+        ],
+        [
+          "電子を受け取る相手",
+          "NADP⁺がNADPHになる"
+        ],
+        [
+          "解糖系との区別",
+          "グリセルアルデヒド3-リン酸の酸化ではNADHを作る"
+        ]
+      ],
+      "caption": "リン酸が付いた炭素の番号まで読む"
     }
   ]
 }
