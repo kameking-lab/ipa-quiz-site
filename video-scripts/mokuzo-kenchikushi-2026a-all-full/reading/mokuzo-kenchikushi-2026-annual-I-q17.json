@@ -1,0 +1,301 @@
+{
+  "question_id": "mokuzo-kenchikushi-2026-annual-I-q17",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/R8_mk_1_2.pdf",
+    "answer_url": "https://www.jaeic.or.jp/.assets/R08_mk_gokakukizyun.pdf",
+    "paper_page": 6,
+    "question_path": "data/qualification-staging/kenchikushi2/mokuzo-2026-I.ts",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "車椅子使用者に配慮した一戸建て住宅の計画に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "洗面化粧台のカウンターの高さを床面から750mmとし、カウンターの下部には造作棚を設けなかった。"
+      },
+      {
+        "label_official": "2",
+        "text": "居室の出入口の前後は段差を避け、内法寸法で1,400mm×1,400mmのスペースを確保した。"
+      },
+      {
+        "label_official": "3",
+        "text": "駐車スペースの幅は乗降を考慮して、3,500mmとした。"
+      },
+      {
+        "label_official": "4",
+        "text": "浴室の床面からの浴槽の縁の高さを、車椅子座面の高さに合わせた。"
+      },
+      {
+        "label_official": "5",
+        "text": "玄関ポーチへのスロープは、勾配を1/10とした。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "車椅子使用者に配慮した一戸建て住宅の計画について、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。車椅子使用者に配慮した住宅。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "車椅子使用者に配慮した一戸建て住宅の計画に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、洗面化粧台のカウンターの高さを床面から750ミリメートルとし、カウンターの下部には造作棚を設けなかった。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、居室の出入口の前後は段差を避け、内法寸法で1400ミリメートルかける1400ミリメートルのスペースを確保した。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、駐車スペースの幅は乗降を考慮して、3500ミリメートルとした。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、浴室の床面からの浴槽の縁の高さを、車椅子座面の高さに合わせた。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、玄関ポーチへのスロープは、勾配を10分の1とした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "車椅子使用者に配慮した一戸建て住宅の計画について、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。玄関ポーチへのスロープは、勾配を10分の1とした。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "玄関ポーチのスロープ10分の1は車椅子利用には急。原則12分の1以下、屋外ではさらに緩い15分の1程度等を目安に、安全に利用できる勾配とする。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。高さ750ミリメートルで下部に棚を設けない洗面台は、車椅子の膝、足先を入れやすい計画である。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。出入口前後の段差を避け、1400ミリメートル角の空間を確保すると車椅子の方向転換や扉の操作をしやすい。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。幅3500ミリメートルの駐車区画は車椅子で乗降する側方スペースを含めた計画として妥当。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。浴槽縁を車椅子座面と同程度の高さにそろえると、腰掛けて移乗しやすくなる。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[5]",
+      "say": "玄関ポーチのスロープ10分の1は車椅子利用には急。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "洗面化粧台のカウンターの高さを床面から750mmとし、カウンターの下部には造作棚を設けなかった。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "居室の出入口の前後は段差を避け、内法寸法で1,400mm×1,400mmのスペースを確保した。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "駐車スペースの幅は乗降を考慮して、3,500mmとした。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "浴室の床面からの浴槽の縁の高さを、車椅子座面の高さに合わせた。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-14"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "玄関ポーチへのスロープは、勾配を1/10とした。",
+      "error_span": "玄関ポーチへのスロープは、勾配を1/10とした。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mm",
+      "meaning": "測定単位",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "かける"
+    },
+    {
+      "literal": "1/10",
+      "meaning": "分子と分母を持つ分数",
+      "reading": "10分の1"
+    },
+    {
+      "literal": "1/12",
+      "meaning": "分子と分母を持つ分数",
+      "reading": "12分の1"
+    },
+    {
+      "literal": "1/15",
+      "meaning": "分子と分母を持つ分数",
+      "reading": "15分の1"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "玄関ポーチのスロープ1/10は車椅子利用には急。原則1/12以下、屋外ではさらに緩い1/15程度等を目安に、安全に利用できる勾配とする。",
+      "source": "https://www.mlit.go.jp/jutakukentiku/house/content/001751893.pdf"
+    }
+  ]
+}

@@ -1,0 +1,296 @@
+{
+  "question_id": "mokuzo-kenchikushi-2026-annual-III-q17",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/R8_mk_3_4.pdf",
+    "answer_url": "https://www.jaeic.or.jp/.assets/R08_mk_gokakukizyun.pdf",
+    "paper_page": 10,
+    "question_path": "data/qualification-staging/kenchikushi2/mokuzo-2026-III.ts",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "木造軸組工法による2階建ての建築物の構造計画に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "軸組に方づえを設けて水平力に抵抗させることとしたので、柱が先行破壊しないことを確認した。"
+      },
+      {
+        "label_official": "2",
+        "text": "用途が物置の小屋裏の床面積が、その小屋裏が存する階の床面積の1/4であったので、壁量計算用の床面積を算定するに当たり、その小屋裏の面積を考慮した。"
+      },
+      {
+        "label_official": "3",
+        "text": "2階に吹抜けを有する建築物において、2階の壁量計算用の床面積を算定するに当たり、床面積に吹抜け部分の面積を加算した。"
+      },
+      {
+        "label_official": "4",
+        "text": "敷地が軟弱な地盤であったので、建築物に配置する耐力壁の量を減らした。"
+      },
+      {
+        "label_official": "5",
+        "text": "横架材の上端の相互間の垂直距離が3.5m、柱間の距離が910mmであったので、断面寸法が3cm×9cmの木材の筋かいを入れた軸組の倍率を、1.5よりも小さい値とした。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "木造軸組工法による2階建ての建築物の構造計画について、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。木造軸組の構造計画。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "木造軸組工法による2階建ての建築物の構造計画に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、軸組に方づえを設けて水平力に抵抗させることとしたので、柱が先行破壊しないことを確認した。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、用途が物置の小屋裏の床面積が、その小屋裏が存する階の床面積の4分の1であったので、壁量計算用の床面積を算定するに当たり、その小屋裏の面積を考慮した。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、2階に吹抜けを有する建築物において、2階の壁量計算用の床面積を算定するに当たり、床面積に吹抜け部分の面積を加算した。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、敷地が軟弱な地盤であったので、建築物に配置する耐力壁の量を減らした。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、横架材の上端の相互間の垂直距離が3.5メートル、柱間の距離が910ミリメートルであったので、断面寸法が3センチメートルかける9センチメートルの木材の筋かいを入れた軸組の倍率を、1.5よりも小さい値とした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "木造軸組工法による2階建ての建築物の構造計画について、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。敷地が軟弱な地盤であったので、建築物に配置する耐力壁の量を減らした。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "軟弱地盤では地震時の影響を考慮し必要壁量を増す等の対策が必要。耐力壁の量を減らす4は逆。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。方づえは柱へ曲げ等を生じさせるため、水平力に抵抗させる場合は柱の先行破壊を防ぐ検討が必要。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。物置用小屋裏が階床面積の4分の1ある場合、その荷重等を無視せず、所定の方法で壁量計算用面積へ反映する。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。吹抜けも外周等から水平力を受けるため、所定の壁量算定では吹抜け面積を床面積へ加えて扱う。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。高い軸組に細長い筋かいを配置する条件では、所定の高さ等に応じて倍率を低減し、通常1.5倍より小さくする。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "軟弱地盤では地震時の影響を考慮し必要壁量を増す等の対策が必要。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "軸組に方づえを設けて水平力に抵抗させることとしたので、柱が先行破壊しないことを確認した。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "用途が物置の小屋裏の床面積が、その小屋裏が存する階の床面積の1/4であったので、壁量計算用の床面積を算定するに当たり、その小屋裏の面積を考慮した。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "2階に吹抜けを有する建築物において、2階の壁量計算用の床面積を算定するに当たり、床面積に吹抜け部分の面積を加算した。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "敷地が軟弱な地盤であったので、建築物に配置する耐力壁の量を減らした。",
+      "error_span": "敷地が軟弱な地盤であったので、建築物に配置する耐力壁の量を減らした。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "横架材の上端の相互間の垂直距離が3.5m、柱間の距離が910mmであったので、断面寸法が3cm×9cmの木材の筋かいを入れた軸組の倍率を、1.5よりも小さい値とした。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1/4",
+      "meaning": "分子と分母を持つ分数",
+      "reading": "4分の1"
+    },
+    {
+      "literal": "m",
+      "meaning": "測定単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "mm",
+      "meaning": "測定単位",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "cm",
+      "meaning": "測定単位",
+      "reading": "センチメートル"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "かける"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "軟弱地盤では地震時の影響を考慮し必要壁量を増す等の対策が必要。耐力壁の量を減らす4は逆。",
+      "source": "https://laws.e-gov.go.jp/law/325CO0000000338_20251201_507CO0000000377"
+    }
+  ]
+}

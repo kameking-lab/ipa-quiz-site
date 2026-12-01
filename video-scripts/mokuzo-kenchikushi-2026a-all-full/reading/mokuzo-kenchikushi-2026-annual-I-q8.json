@@ -1,0 +1,290 @@
+{
+  "question_id": "mokuzo-kenchikushi-2026-annual-I-q8",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/R8_mk_1_2.pdf",
+    "answer_url": "https://www.jaeic.or.jp/.assets/R08_mk_gokakukizyun.pdf",
+    "paper_page": 4,
+    "question_path": "data/qualification-staging/kenchikushi2/mokuzo-2026-I.ts",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "一戸建て住宅の計画に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ウォークインクローゼットを、寝室から使用できるように配置した。"
+      },
+      {
+        "label_official": "2",
+        "text": "家事を効率的に行うために、ユーティリティルームを洗面脱衣室に隣接して設けた。"
+      },
+      {
+        "label_official": "3",
+        "text": "調理をしながら家族と会話できるように、LDKにアイランド型キッチンを設けた。"
+      },
+      {
+        "label_official": "4",
+        "text": "動線の合理化・単純化を図るために、水まわりを分散配置するコア住宅とした。"
+      },
+      {
+        "label_official": "5",
+        "text": "SOHO(SmallOffice/HomeOffice)として、自宅で仕事をするために、ワークスペースを設けた。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "一戸建て住宅の計画について、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。一戸建て住宅の計画。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "一戸建て住宅の計画に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、ウォークインクローゼットを、寝室から使用できるように配置した。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、家事を効率的に行うために、ユーティリティルームを洗面脱衣室に隣接して設けた。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、調理をしながら家族と会話できるように、エルディーケーにアイランド型キッチンを設けた。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、動線の合理化、単純化を図るために、水まわりを分散配置するコア住宅とした。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、エスオーエイチオー、エスエムエーエルエルオーエフエフアイシーイー割るエイチオーエムイーオーエフエフアイシーイー、として、自宅で仕事をするために、ワークスペースを設けた。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "一戸建て住宅の計画について、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。動線の合理化、単純化を図るために、水まわりを分散配置するコア住宅とした。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "コア住宅は水まわりや設備をまとまった核へ集中し、配管、動線等を合理化する。分散配置とする4が誤り。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。ウォークインクローゼットを寝室に接して設けると、着替えや衣類収納の動線を短くまとめられる。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。ユーティリティを洗面脱衣室に隣接させる配置は、洗濯等の家事動線を効率化する。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。アイランド型キッチンは室内へ向けて作業しやすく、調理中も家族と会話する計画に適する。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。エスオーエイチオーは小規模な事務所や自宅での執務を意味し、自宅内に仕事用スペースを設ける計画は妥当。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "コア住宅は水まわりや設備をまとまった核へ集中し、配管、動線等を合理化する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ウォークインクローゼットを、寝室から使用できるように配置した。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "家事を効率的に行うために、ユーティリティルームを洗面脱衣室に隣接して設けた。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "調理をしながら家族と会話できるように、LDKにアイランド型キッチンを設けた。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "動線の合理化・単純化を図るために、水まわりを分散配置するコア住宅とした。",
+      "error_span": "動線の合理化・単純化を図るために、水まわりを分散配置するコア住宅とした。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "SOHO(SmallOffice/HomeOffice)として、自宅で仕事をするために、ワークスペースを設けた。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "LDK",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エルディーケー"
+    },
+    {
+      "literal": "/",
+      "meaning": "商",
+      "reading": "割る"
+    },
+    {
+      "literal": "SOHO",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エスオーエイチオー"
+    },
+    {
+      "literal": "SmallOffice",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エスエムエーエルエルオーエフエフアイシーイー"
+    },
+    {
+      "literal": "HomeOffice",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エイチオーエムイーオーエフエフアイシーイー"
+    }
+  ]
+}

@@ -1,0 +1,288 @@
+{
+  "question_id": "mokuzo-kenchikushi-2026-annual-IV-q18",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/R8_mk_3_4.pdf",
+    "answer_url": "https://www.jaeic.or.jp/.assets/R08_mk_gokakukizyun.pdf",
+    "paper_page": 24,
+    "question_path": "data/qualification-staging/kenchikushi2/mokuzo-2026-IV.ts",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "木造住宅における防水工事及び屋根工事に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "バルコニーの排水勾配は、防水下地面で1/50とした。"
+      },
+      {
+        "label_official": "2",
+        "text": "金属板一文字葺において、葺板の周囲四辺のはぜは一重とし、下はぜを18mm、上はぜを15mmとした。"
+      },
+      {
+        "label_official": "3",
+        "text": "屋根断熱の工事において、断熱材の屋外側に通気層を設けた。"
+      },
+      {
+        "label_official": "4",
+        "text": "庇の下葺に用いるアスファルトルーフィングの壁面との取合い部において、その壁面に沿って250mm以上、かつ、雨押え上端より50mm以上立ち上げた。"
+      },
+      {
+        "label_official": "5",
+        "text": "屋根の下葺に用いるアスファルトルーフィングにおいて、左右(長手方向)の重ね幅を100mmとした。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "木造住宅における防水工事及び屋根工事について、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。防水工事と屋根工事。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "木造住宅における防水工事及び屋根工事に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、バルコニーの排水勾配は、防水下地面で50分の1とした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、金属板一文字葺において、葺板の周囲四辺のはぜは一重とし、下はぜを18ミリメートル、上はぜを15ミリメートルとした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、屋根断熱の工事において、断熱材の屋外側に通気層を設けた。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、ひさしの下葺に用いるアスファルトルーフィングの壁面との取合い部において、その壁面に沿って250ミリメートル以上、かつ、雨押え上端より50ミリメートル以上立ち上げた。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、屋根の下葺に用いるアスファルトルーフィングにおいて、左右、長手方向、の重ね幅を100ミリメートルとした。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "木造住宅における防水工事及び屋根工事について、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。屋根の下葺に用いるアスファルトルーフィングにおいて、左右、長手方向、の重ね幅を100ミリメートルとした。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "屋根下葺ルーフィングの長手方向の重ねは200ミリメートル以上。100ミリメートルは上下方向の重ねとの混同。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。バルコニー防水下地の排水勾配50分の1は、水を滞留させず排水するための標準的な勾配。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。一文字葺では所定の下はぜ18ミリメートル、上はぜ15ミリメートルを設けて、周囲四辺を一重はぜで組む。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。屋根断熱では断熱材の外側に通気層を確保し、湿気、熱を排出して結露等を抑える。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。壁取合いは壁面に250ミリメートル以上、かつ雨押え上端より50ミリメートル以上立ち上げ、防水の連続性を確保する。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[5]",
+      "say": "屋根下葺ルーフィングの長手方向の重ねは200ミリメートル以上。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "バルコニーの排水勾配は、防水下地面で1/50とした。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "金属板一文字葺において、葺板の周囲四辺のはぜは一重とし、下はぜを18mm、上はぜを15mmとした。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "屋根断熱の工事において、断熱材の屋外側に通気層を設けた。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "かつ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "屋根の下葺に用いるアスファルトルーフィングにおいて、左右(長手方向)の重ね幅を100mmとした。",
+      "error_span": "屋根の下葺に用いるアスファルトルーフィングにおいて、左右(長手方向)の重ね幅を100mmとした。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1/50",
+      "meaning": "分子と分母を持つ分数",
+      "reading": "50分の1"
+    },
+    {
+      "literal": "mm",
+      "meaning": "測定単位",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "庇",
+      "meaning": "原典のルビ",
+      "reading": "ひさし"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "屋根下葺ルーフィングの長手方向の重ねは200 mm以上。100 mmは上下方向の重ねとの混同。",
+      "source": "https://www.mlit.go.jp/gobuild/content/001888816.pdf"
+    }
+  ]
+}

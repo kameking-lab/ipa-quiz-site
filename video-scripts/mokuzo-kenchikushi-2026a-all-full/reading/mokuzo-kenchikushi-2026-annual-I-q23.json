@@ -1,0 +1,311 @@
+{
+  "question_id": "mokuzo-kenchikushi-2026-annual-I-q23",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/R8_mk_1_2.pdf",
+    "answer_url": "https://www.jaeic.or.jp/.assets/R08_mk_gokakukizyun.pdf",
+    "paper_page": 8,
+    "question_path": "data/qualification-staging/kenchikushi2/mokuzo-2026-I.ts",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "電気・防災設備に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "住宅の屋内電路の対地電圧は、原則として、150V以下でなければならない。"
+      },
+      {
+        "label_official": "2",
+        "text": "廊下や階段等の照明を2箇所のスイッチで点灯・消灯できるようにする場合、3路スイッチが用いられる。"
+      },
+      {
+        "label_official": "3",
+        "text": "電気設備において、単相2線式の配線は、100Vと200Vの2種類の電圧を併用することができる。"
+      },
+      {
+        "label_official": "4",
+        "text": "電灯・コンセント用の分岐回路は、1回路20Aとする場合、100V回路では1回路に接続される負荷容量を1,600W以下とする。"
+      },
+      {
+        "label_official": "5",
+        "text": "住宅用防災警報器を壁面に設置する場合、その中心は天井から下方15cm以上、50cm以内の位置に取り付ける。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "電気、防災設備について、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。電気と防災設備。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "電気、防災設備に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、住宅の屋内電路の対地電圧は、原則として、150ボルト以下でなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、廊下や階段等の照明を2箇所のスイッチで点灯、消灯できるようにする場合、3路スイッチが用いられる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、電気設備において、単相2線式の配線は、100ボルトと200ボルトの2種類の電圧を併用することができる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、電灯、コンセント用の分岐回路は、1回路20アンペアとする場合、100ボルト回路では1回路に接続される負荷容量を1600ワット以下とする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、住宅用防災警報器を壁面に設置する場合、その中心は天井から下方15センチメートル以上、50センチメートル以内の位置に取り付ける。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "電気、防災設備について、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。電気設備において、単相2線式の配線は、100ボルトと200ボルトの2種類の電圧を併用することができる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "単相2線式では一つの電圧を使用する。100ボルトと200ボルトを併用できるのは通常単相3線式である。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。住宅屋内電路の対地電圧は原則150ボルト以下とする。線間電圧と対地電圧を区別する。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。3路スイッチを二つ用いることで、階段の上下等の2箇所から同じ照明を点灯、消灯できる。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。100ボルト、20アンペア回路に対する80パーセントの負荷目安は100かける20かける0.8イコール1600ワットであり、記述は妥当。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。住宅用警報器を壁付けする場合、中心を天井下15から50センチメートルの範囲に取り付ける。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "単相2線式では一つの電圧を使用する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "住宅の屋内電路の対地電圧は、原則として、150V以下でなければならない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "廊下や階段等の照明を2箇所のスイッチで点灯・消灯できるようにする場合、3路スイッチが用いられる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "電気設備において、単相2線式の配線は、100Vと200Vの2種類の電圧を併用することができる。",
+      "error_span": "電気設備において、単相2線式の配線は、100Vと200Vの2種類の電圧を併用することができる。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "電灯・コンセント用の分岐回路は、1回路20Aとする場合、100V回路では1回路に接続される負荷容量を1,600W以下とする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "住宅用防災警報器を壁面に設置する場合、その中心は天井から下方15cm以上、50cm以内の位置に取り付ける。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "V",
+      "meaning": "測定単位",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "A",
+      "meaning": "測定単位",
+      "reading": "アンペア"
+    },
+    {
+      "literal": "W",
+      "meaning": "測定単位",
+      "reading": "ワット"
+    },
+    {
+      "literal": "cm",
+      "meaning": "測定単位",
+      "reading": "センチメートル"
+    },
+    {
+      "literal": "%",
+      "meaning": "測定単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "かける"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "～",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    }
+  ]
+}

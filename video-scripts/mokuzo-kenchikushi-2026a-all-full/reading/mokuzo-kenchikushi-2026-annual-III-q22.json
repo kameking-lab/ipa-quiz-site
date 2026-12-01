@@ -1,0 +1,268 @@
+{
+  "question_id": "mokuzo-kenchikushi-2026-annual-III-q22",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/R8_mk_3_4.pdf",
+    "answer_url": "https://www.jaeic.or.jp/.assets/R08_mk_gokakukizyun.pdf",
+    "paper_page": 12,
+    "question_path": "data/qualification-staging/kenchikushi2/mokuzo-2026-III.ts",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "木造建築物の防腐・防蟻等に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "外壁をモルタル塗り仕上げとする場合の軸組の腐朽防止には、外壁通気構法が有効である。"
+      },
+      {
+        "label_official": "2",
+        "text": "接合金物の腐食による強度低下を防止するためには、溶融亜鉛めっき等の防錆処理を施した金物を使用する。"
+      },
+      {
+        "label_official": "3",
+        "text": "木材腐朽菌は、水分がなくても十分に繁殖する。"
+      },
+      {
+        "label_official": "4",
+        "text": "イエシロアリは、乾燥した木材であっても食するので、建築物の小屋組のような上部の構造材にも被害が及ぶことがある。"
+      },
+      {
+        "label_official": "5",
+        "text": "加圧式防腐処理木材を現場で切断加工した場合、切断面については再度防腐処理を行う必要がある。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "木造建築物の防腐、防蟻等について、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。木造建築物の防腐と防蟻等。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "木造建築物の防腐、防蟻等に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、外壁をモルタル塗り仕上げとする場合の軸組の腐朽防止には、外壁通気構法が有効である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、接合金物の腐食による強度低下を防止するためには、溶融亜鉛めっき等の防せい処理を施した金物を使用する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、木材腐朽菌は、水分がなくても十分に繁殖する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、イエシロアリは、乾燥した木材であっても食するので、建築物の小屋組のような上部の構造材にも被害が及ぶことがある。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、加圧式防腐処理木材を現場で切断加工した場合、切断面については再度防腐処理を行う必要がある。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "木造建築物の防腐、防蟻等について、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。木材腐朽菌は、水分がなくても十分に繁殖する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "木材腐朽菌の繁殖には水分が必要。水分がなくても繁殖するという3が誤り。乾燥と通気で腐朽しにくい環境を作る。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。外壁通気構法は壁内の湿気を排出し、モルタル外壁の軸組の腐朽リスクを下げる。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。溶融亜鉛めっき等の防せい処理をした金物を使うと、腐食による断面減少、接合耐力低下を抑えられる。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。イエシロアリは水分を運ぶ等により上部材にも被害を及ぼすため、乾いて見える小屋組も無条件に安全ではない。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。現場切断で未処理部が露出するため、切断面へ所定の防腐処理を追加する必要がある。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "木材腐朽菌の繁殖には水分が必要。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "外壁をモルタル塗り仕上げとする場合の軸組の腐朽防止には、外壁通気構法が有効である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "接合金物の腐食による強度低下を防止するためには、溶融亜鉛めっき等の防錆処理を施した金物を使用する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "木材腐朽菌は、水分がなくても十分に繁殖する。",
+      "error_span": "木材腐朽菌は、水分がなくても十分に繁殖する。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "イエシロアリは",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "加圧式防腐処理木材を現場で切断加工した場合、切断面については再度防腐処理を行う必要がある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "錆",
+      "meaning": "原典のルビ",
+      "reading": "せい"
+    }
+  ]
+}

@@ -1,0 +1,274 @@
+{
+  "question_id": "mokuzo-kenchikushi-2026-annual-IV-q1",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/R8_mk_3_4.pdf",
+    "answer_url": "https://www.jaeic.or.jp/.assets/R08_mk_gokakukizyun.pdf",
+    "paper_page": 14,
+    "question_path": "data/qualification-staging/kenchikushi2/mokuzo-2026-IV.ts",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "工事現場の安全確保に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "軒の高さが3mの木造平家建て住宅の構造部材の組立て作業であったので、作業主任者を選任しなかった。"
+      },
+      {
+        "label_official": "2",
+        "text": "単管足場における建地の間隔については、桁行方向1.8m、はり間方向1.5mとした。"
+      },
+      {
+        "label_official": "3",
+        "text": "高さが2mの作業場所であったので、墜落制止用器具を安全に取り付けるための設備を設けた。"
+      },
+      {
+        "label_official": "4",
+        "text": "架設通路の勾配が15度を超えたので、踏桟を設けた。"
+      },
+      {
+        "label_official": "5",
+        "text": "高さが3mの作業場所から不要な資材を投下するに当たり、資材が飛散するおそれがなかったので、投下設備を設けなかった。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "工事現場の安全確保について、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。工事現場の安全確保。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "工事現場の安全確保に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、軒の高さが3メートルの木造平家建て住宅の構造部材の組立て作業であったので、作業主任者を選任しなかった。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、単管足場における建地の間隔については、桁行方向1.8メートル、はり間方向1.5メートルとした。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、高さが2メートルの作業場所であったので、墜落制止用器具を安全に取り付けるための設備を設けた。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、架設通路の勾配が15度を超えたので、踏桟を設けた。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、高さが3メートルの作業場所から不要な資材を投下するに当たり、資材が飛散するおそれがなかったので、投下設備を設けなかった。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "工事現場の安全確保について、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。高さが3メートルの作業場所から不要な資材を投下するに当たり、資材が飛散するおそれがなかったので、投下設備を設けなかった。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "高さ3メートル以上の場所から物体を投下する場合は、投下設備を設ける等の危険防止措置が必要。飛散しないという理由だけで省略できない。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。木造建築物の組立て等作業主任者は軒高5メートル以上等の対象作業で選任する。軒高3メートルの本問はその選任対象ではない。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。単管足場の建地間隔は桁行1.85メートル以下、梁間1.5メートル以下で、1.8メートル及び1.5メートルは上限以内。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。高さ2メートル以上で墜落のおそれがある作業では、墜落防止措置や墜落制止用器具の取付け設備等を設ける。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。架設通路の勾配が15度を超える場合は踏桟等の滑り止めを設け、安全な通行を確保する。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[5]",
+      "say": "高さ3メートル以上の場所から物体を投下する場合は、投下設備を設ける等の危険防止措置が必要。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "軒の高さが3mの木造平家建て住宅の構造部材の組立て作業であったので、作業主任者を選任しなかった。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "単管足場における建地の間隔については、桁行方向1.8m、はり間方向1.5mとした。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "高さが2mの作業場所であったので、墜落制止用器具を安全に取り付けるための設備を設けた。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "架設通路の勾配が15度を超えたので、踏桟を設けた。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "高さが3mの作業場所から不要な資材を投下するに当たり、資材が飛散するおそれがなかったので、投下設備を設けなかった。",
+      "error_span": "高さが3mの作業場所から不要な資材を投下するに当たり、資材が飛散するおそれがなかったので、投下設備を設けなかった。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m",
+      "meaning": "測定単位",
+      "reading": "メートル"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "高さ3 m以上の場所から物体を投下する場合は、投下設備を設ける等の危険防止措置が必要。飛散しないという理由だけで省略できない。",
+      "source": "https://www.mhlw.go.jp/web/t_doc?dataId=74003000&dataType=0&pageNo=10"
+    }
+  ]
+}
