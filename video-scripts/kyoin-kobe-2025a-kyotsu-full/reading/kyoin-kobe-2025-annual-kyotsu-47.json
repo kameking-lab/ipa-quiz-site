@@ -1,0 +1,263 @@
+{
+  "question_id": "kyoin-kobe-2025-annual-kyotsu-47",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.city.kobe.lg.jp/documents/80454/01ippannkyouyou.pdf",
+    "answer_url": "https://www.city.kobe.lg.jp/documents/80454/01ippannkyouyoukaitou.pdf"
+  },
+  "original": {
+    "prompt": "Ａ、Ｂの２人が、じゃんけんで10回勝負をした。Ａは、グーを１回、チョキを６回、パーを３回出した。Ｂは、グーを３回、チョキを４回、パーを３回出した。あいこには一度もならなかった。Ａは、何勝したか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "２勝"
+      },
+      {
+        "label_official": "2",
+        "text": "４勝"
+      },
+      {
+        "label_official": "3",
+        "text": "６勝"
+      },
+      {
+        "label_official": "4",
+        "text": "８勝"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "あいこが一度もない10回のじゃんけんで、エーは何勝しましたか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q47.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問47。じゃんけんの勝敗。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q47.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エー、ビーの2人が、じゃんけんで10回勝負をした。エーは、グーを1回、チョキを6回、パーを3回出した。ビーは、グーを3回、チョキを4回、パーを3回出した。あいこには一度もならなかった。エーは、何勝したか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q47.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。2勝。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q47.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。4勝。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q47.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。6勝。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q47.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。8勝。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q47.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "あいこが一度もない10回のじゃんけんで、エーは何勝しましたか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q47.08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。4勝。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q47.09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の内容は、4勝です。条件は10回であいこがありません。エーのチョキは6回。ビーはグー3回、パー3回です。エーがチョキなら、ビーはグーかパーなので、その6回を全て使います。エーはパーに勝って3勝です。残りではビーはチョキを出し、エーのグー1回だけが勝ちます。合わせて4勝です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q47.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の内容は、2勝です。エーがチョキを出した6回のうち、ビーは3回パーを出している。その時点でエーには少なくとも3勝ある。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q47.11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の内容は、6勝です。エーのチョキ6回のうちビーのグーに3回負ける。エーのパー3回もビーのチョキに負けるため、6勝にはならない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q47.12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の内容は、8勝です。エーのチョキはビーのグーに3回負けるため、10回中8勝することはできない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q47.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "合わせて4勝です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "２勝",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q47.10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "４勝",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q47.09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "６勝",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q47.11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "８勝",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q47.12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q47.09",
+      "kind": "calc",
+      "title": "じゃんけんの勝敗",
+      "rows": [
+        [
+          "Aがチョキの6回",
+          "Bのグー3、パー3。Aの3勝"
+        ],
+        [
+          "残りの4回",
+          "Bはすべてチョキ。Aのグー1回が勝ち"
+        ],
+        [
+          "Aの勝ち",
+          "3 ＋ 1 ＝ 4勝"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "勝負",
+          "10回"
+        ],
+        [
+          "Aの手",
+          "グー1、チョキ6、パー3"
+        ],
+        [
+          "Bの手",
+          "グー3、チョキ4、パー3"
+        ],
+        [
+          "あいこ",
+          "0回"
+        ]
+      ]
+    }
+  ]
+}

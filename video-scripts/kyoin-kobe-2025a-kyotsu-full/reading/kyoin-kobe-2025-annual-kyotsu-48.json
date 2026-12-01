@@ -1,0 +1,270 @@
+{
+  "question_id": "kyoin-kobe-2025-annual-kyotsu-48",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.city.kobe.lg.jp/documents/80454/01ippannkyouyou.pdf",
+    "answer_url": "https://www.city.kobe.lg.jp/documents/80454/01ippannkyouyoukaitou.pdf"
+  },
+  "original": {
+    "prompt": "Ａ～Ｇの７人の小学生が順不同で縦に１列に並んでいる。ＡとＦとの間には４人がいて、ＧとＦとの間には１人が、Ｄから１人おいて前にＣが並んでいた。次のどの条件が加わると７人の並び方が確定するといえるか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Ａのすぐ後ろはＤである。"
+      },
+      {
+        "label_official": "2",
+        "text": "Ｂの前後はＤとＧである。"
+      },
+      {
+        "label_official": "3",
+        "text": "Ｃは先頭である。"
+      },
+      {
+        "label_official": "4",
+        "text": "ＤはＡより後方である。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "7人の並び順について、当てはまるものを一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q48.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問48。7人の並び順。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q48.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーからジーの7人の小学生が順不同で縦に1列に並んでいる。エーとエフとの間には4人がいて、ジーとエフとの間には1人が、ディーから1人おいて前にシーが並んでいた。次のどの条件が加わると7人の並び方が確定するといえるか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q48.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーのすぐ後ろはディーである。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q48.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ビーの前後はディーとジーである。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q48.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。シーは先頭である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q48.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ディーはエーより後方である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q48.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "7人の並び順について、当てはまるものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q48.08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。ビーの前後はディーとジーである。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q48.09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番では、ビーの前後はディーとジーであると述べていました。エーとエフの位置の差を5、ジーとエフの差を2、シーとディーの差を前後つきで2として絞り込む。ビーがディーとジーに挟まれる配置は、先頭からCADBGEFの一通りになります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q48.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番では、エーのすぐ後ろはディーであると述べていました。エーの直後をディーとしても、先頭からCADBGEFとCADEGBFの二通りが条件を満たす。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q48.11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番では、シーは先頭であると述べていました。シーを先頭としても、先頭からCADBGEFとCFDGBEAのように条件を満たす配置が複数ある。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q48.12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番では、ディーはエーより後方であると述べていました。ディーがエーより後ろでも、先頭からABCGDFEとCADBGEFがともに条件を満たす。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q48.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ビーがディーとジーに挟まれる配置は、先頭からCADBGEFの一通りになります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Ａのすぐ後ろはＤである",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q48.10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "Ｂの前後はＤとＧである",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q48.09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "Ｃは先頭である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q48.11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ＤはＡより後方である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q48.12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "G",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "ジー"
+    },
+    {
+      "literal": "F",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "エフ"
+    },
+    {
+      "literal": "D",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "ディー"
+    },
+    {
+      "literal": "C",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "シー"
+    },
+    {
+      "literal": "B",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q48.09",
+        "q48.13"
+      ],
+      "kind": "compare",
+      "title": "7人の並び順",
+      "rows": [
+        [
+          "判断のポイント",
+          "AとFの位置の差を5"
+        ],
+        [
+          "該当する選択肢",
+          "2番 Bの前後はDとGである"
+        ]
+      ]
+    }
+  ]
+}

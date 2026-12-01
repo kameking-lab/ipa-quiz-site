@@ -1,0 +1,270 @@
+{
+  "question_id": "kyoin-kobe-2025-annual-kyotsu-32",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.city.kobe.lg.jp/documents/80454/01ippannkyouyou.pdf",
+    "answer_url": "https://www.city.kobe.lg.jp/documents/80454/01ippannkyouyoukaitou.pdf"
+  },
+  "original": {
+    "prompt": "測定値とは、ある量の大きさを知るために、計器で測定して得られた値のことであり、測定値と真の値とはくいちがうこともある。測定値が4.30cmのとき、真の値の範囲として適切なものを選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "4.21cm以上4.39cm未満"
+      },
+      {
+        "label_official": "2",
+        "text": "4.25cm以上4.35cm未満"
+      },
+      {
+        "label_official": "3",
+        "text": "4.295cm以上4.305cm未満"
+      },
+      {
+        "label_official": "4",
+        "text": "4.2995cm以上4.3005cm未満"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "測定値が4.30センチメートルのとき、真の値の範囲を選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q32.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問32。測定値と真の値の範囲。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q32.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "測定値とは、ある量の大きさを知るために、計器で測定して得られた値のことであり、測定値と真の値とはくいちがうこともある。測定値が4.30センチメートルのとき、真の値の範囲として適切なものを選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q32.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。4.21センチメートル以上4.39センチメートル未満。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q32.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。4.25センチメートル以上4.35センチメートル未満。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q32.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。4.295センチメートル以上4.305センチメートル未満。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q32.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。4.2995センチメートル以上4.3005センチメートル未満。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q32.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "測定値が4.30センチメートルのとき、真の値の範囲を選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q32.08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。4.295センチメートル以上4.305センチメートル未満。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q32.09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の内容は、4.295センチメートル以上4.305センチメートル未満です。条件は測定値が4.30センチメートルです。最後の桁は0.01の位です。その半分は0.005です。4.295は四捨五入すると4.30になるので含みます。4.305は4.31になるので含みません。よって4.295以上、4.305未満です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q32.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の内容は、4.21センチメートル以上4.39センチメートル未満です。4.21センチメートルは小数第2位まで丸めても4.21センチメートルのままであり、4.30センチメートルにはならない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q32.11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の内容は、4.25センチメートル以上4.35センチメートル未満です。この範囲は小数第1位まで丸めると4.3センチメートルになる範囲であり、4.30センチメートルの精度より広い。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q32.12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の内容は、4.2995センチメートル以上4.3005センチメートル未満です。この区間は小数第3位まで丸めて4.300センチメートルになる区間で、測定値4.30センチメートルに対して狭すぎる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q32.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "よって4.295以上、4.305未満です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "4.21cm以上4.39cm未満",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q32.10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "4.25cm以上4.35cm未満",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q32.11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "4.295cm以上4.305cm未満",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q32.09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "4.2995cm以上4.3005cm未満",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q32.12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "cm",
+      "meaning": "数値の単位",
+      "reading": "センチメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q32.09",
+      "kind": "calc",
+      "title": "測定値と真の値の範囲",
+      "rows": [
+        [
+          "最後の桁の半分",
+          "0.005 cm"
+        ],
+        [
+          "下の境界",
+          "4.30 − 0.005 ＝ 4.295 cm"
+        ],
+        [
+          "上の境界",
+          "4.30 ＋ 0.005 ＝ 4.305 cm"
+        ],
+        [
+          "真の値",
+          "4.295 cm以上、4.305 cm未満"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "測定値",
+          "4.30 cm"
+        ],
+        [
+          "最後の桁",
+          "0.01 cm"
+        ]
+      ]
+    }
+  ]
+}

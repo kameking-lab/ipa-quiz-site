@@ -1,0 +1,212 @@
+{
+  "question_id": "kyoin-kobe-2025-annual-kyotsu-24",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.city.kobe.lg.jp/documents/80454/01ippannkyouyou.pdf",
+    "answer_url": "https://www.city.kobe.lg.jp/documents/80454/01ippannkyouyoukaitou.pdf"
+  },
+  "original": {
+    "prompt": "ある品物を定価の２割引きで何個か買い、1280円支払った。また、同じ品物を定価の３割引きで先ほどの場合より１個多く買うとすれば1400円になる。この品物を定価の１割引きで６個買うといくらになるか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1860円"
+      },
+      {
+        "label_official": "2",
+        "text": "1960円"
+      },
+      {
+        "label_official": "3",
+        "text": "2060円"
+      },
+      {
+        "label_official": "4",
+        "text": "2160円"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "定価の1割引きで6個買ったときの金額を選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q24.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。割引率と購入額。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある品物を定価の2割引きで何個か買い、1280円支払った。また、同じ品物を定価の3割引きで先ほどの場合より1個多く買うとすれば1400円になる。この品物を定価の1割引きで6個買うといくらになるか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q24.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1860円。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q24.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。1960円。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q24.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。2060円。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q24.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。2160円。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q24.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "定価の1割引きで6個買ったときの金額を選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。2160円。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q24.09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の内容は、2160円です。条件は、2割引きの合計が1280円、3割引きで1個増やすと1400円です。割引前に戻すため、それぞれ0.8と0.7で割ります。定価の合計は1600円と2000円です。個数が1個だけ違うので、差の400円が1個の定価です。400円の9割を6個分足すと2160円です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q24.10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "400円の9割を6個分足すと2160円です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1860円",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q24.09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "1960円",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q24.09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "2060円",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q24.09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "2160円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q24.09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q24.09",
+      "kind": "calc",
+      "title": "割引率と購入額",
+      "rows": [
+        [
+          "定価での合計",
+          "1,280 ÷ 0.8 ＝ 1,600円、1,400 ÷ 0.7 ＝ 2,000円"
+        ],
+        [
+          "1個の定価",
+          "2,000 − 1,600 ＝ 400円"
+        ],
+        [
+          "1割引きで6個",
+          "400 × 0.9 × 6 ＝ 2,160円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "2割引き",
+          "1,280円"
+        ],
+        [
+          "3割引きで1個増",
+          "1,400円"
+        ],
+        [
+          "求める数",
+          "1割引きで6個"
+        ]
+      ]
+    }
+  ]
+}
