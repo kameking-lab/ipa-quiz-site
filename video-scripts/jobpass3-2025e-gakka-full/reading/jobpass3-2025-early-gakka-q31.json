@@ -1,0 +1,255 @@
+{
+  "question_id": "jobpass3-2025-early-gakka-q31",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_07first-3.pdf#page=19",
+    "answer_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_07first-ans.pdf"
+  },
+  "original": {
+    "prompt": "（1）＜資料１＞から、カテゴリー別の売上高と購入客数の推移に関する記述の正誤の組み合わせとして、適切なものを選択肢から選べ。 ａ．2022 年の売上高は、ゴルフが全体の２割を占めている。 ｂ．2022 年と2024 年を比較すると、テニスと野球の売上高の増加額は同じである。 ｃ．2022 年から2024 年にかけて、すべてのカテゴリーの売上高が毎年増加している。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "正正誤"
+      },
+      {
+        "label_official": "イ",
+        "text": "正誤誤"
+      },
+      {
+        "label_official": "ウ",
+        "text": "誤誤正"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "カテゴリー別の売上高と購入客数の推移について、当てはまる組合せはどれですか。",
+    "direction": "correct",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問31。カテゴリー別の売上高と購入客数の推移。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "1、より小さい資料1より大きいから、カテゴリー別の売上高と購入客数の推移に関する記述の正誤の組み合わせとして、適切なものを選択肢から選べ。 エー．2022 年の売上高は、ゴルフが全体の2割を占めている。 ビー．2022 年と2024 年を比較すると、テニスと野球の売上高の増加額は同じである。 シー．2022 年から2024 年にかけて、すべてのカテゴリーの売上高が毎年増加している。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "売上高、購入客数およびアンケート集計の資料。問題7、1、の原本。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。正正誤。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。正誤誤。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。誤誤正。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "カテゴリー別の売上高と購入客数の推移について、当てはまる組合せはどれですか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ、正誤誤です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「正誤誤」という内容でした。資料1でゴルフの2022年の売上構成比を求めます。各カテゴリーの増加額と年ごとの推移も照合すると、エーだけが正しい組合せです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「正正誤」という内容でした。この肢は売上高の推移について本文、原資料が示す条件と一致しません。資料1でゴルフの2022年の売上構成比を求めます。各カテゴリーの増加額と年ごとの推移も照合すると、エーだけが正しい組合せです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「誤誤正」という内容でした。この肢は売上高の推移について本文、原資料が示す条件と一致しません。資料1でゴルフの2022年の売上構成比を求めます。各カテゴリーの増加額と年ごとの推移も照合すると、エーだけが正しい組合せです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "正誤誤",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "正正誤",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "誤誤正",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-2",
+        "reason-1",
+        "reason-3"
+      ],
+      "kind": "compare",
+      "title": "カテゴリー別の売上高と購入客数の推移",
+      "rows": [
+        [
+          "正誤誤",
+          "資料１でゴルフの2022年の売上構成比を求めます"
+        ],
+        [
+          "正正誤",
+          "この肢は売上高の推移について本文・原資料が示す条件と一致しません"
+        ],
+        [
+          "誤誤正",
+          "この肢は売上高の推移について本文・原資料が示す条件と一致しません"
+        ]
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "売上高・購入客数およびアンケート集計の資料。問題7（1）の原本",
+      "imageUrls": [
+        "/questions/plan7/jobpass3-2025-early-gakka/source-table.webp",
+        "/questions/plan7/jobpass3-2025-early-gakka/q31-original.webp"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "/questions/plan7/jobpass3-2025-early-gakka/source-table.webp",
+    "/questions/plan7/jobpass3-2025-early-gakka/q31-original.webp"
+  ]
+}

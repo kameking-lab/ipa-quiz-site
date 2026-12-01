@@ -1,0 +1,245 @@
+{
+  "question_id": "jobpass3-2025-early-gakka-q20",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_07first-3.pdf#page=9",
+    "answer_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_07first-ans.pdf"
+  },
+  "original": {
+    "prompt": "（5）自社商品の売上高の表をまとめるさいの順番として、適切なものを選択肢から選べ。 ①\t 過去の販売実績データを収集し、店舗別、商品別、月ごとの売上データを表計算ソフトに入力ができる状態にした。 ②\t 販売促進に力を入れている商品の販売動向把握のために、店舗別、季節別の売上を分析することにした。 ③\t 集計したデータを分析し、売上が好調な地域の特徴や、季節別の売上の傾向などをレポートにまとめて販売戦略に生かした。 ④\t データの不足や誤りがないかを確認しながら表計算ソフトで編集し、店舗別、商品別売上の月ごとの推移が分かる形式にまとめた。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "③→①→②→④"
+      },
+      {
+        "label_official": "イ",
+        "text": "②→③→①→④"
+      },
+      {
+        "label_official": "ウ",
+        "text": "②→①→④→③"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "（5）自社商品の売上高の表について、条件に合う選択肢を1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。（5）自社商品の売上高の表。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "5、自社商品の売上高の表をまとめるさいの順番として、適切なものを選択肢から選べ。 番号1。 過去の販売実績データを収集し、店舗別、商品別、月ごとの売上データを表計算ソフトに入力ができる状態にした。 番号2。 販売促進に力を入れている商品の販売動向把握のために、店舗別、季節別の売上を分析することにした。 番号3。 集計したデータを分析し、売上が好調な地域の特徴や、季節別の売上の傾向などをレポートにまとめて販売戦略に生かした。 番号4。 データの不足や誤りがないかを確認しながら表計算ソフトで編集し、店舗別、商品別売上の月ごとの推移が分かる形式にまとめた。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "問題4、5、の原本。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。番号3、から、次に、番号1、から、次に、番号2、から、次に、番号4。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。番号2、から、次に、番号3、から、次に、番号1、から、次に、番号4。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。番号2、から、次に、番号1、から、次に、番号4、から、次に、番号3。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "5、自社商品の売上高の表について、条件に合う選択肢を1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ、番号2、から、次に、番号1、から、次に、番号4、から、次に、番号3、です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「番号2、から、次に、番号1、から、次に、番号4、から、次に、番号3、」という内容でした。まず分析の目的を決め、データを集めて入力、編集します。集計が整った段階で分析し、結果をレポートにします。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「番号3、から、次に、番号1、から、次に、番号2、から、次に、番号4、」という内容でした。この肢は売上データの集計順序について本文、原資料が示す条件と一致しません。まず分析の目的を決め、データを集めて入力、編集します。集計が整った段階で分析し、結果をレポートにします。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「番号2、から、次に、番号3、から、次に、番号1、から、次に、番号4、」という内容でした。この肢は売上データの集計順序について本文、原資料が示す条件と一致しません。まず分析の目的を決め、データを集めて入力、編集します。集計が整った段階で分析し、結果をレポートにします。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "②→①→④→③",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "③→①→②→④",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "②→③→①→④",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-3",
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "table",
+      "title": "（5）自社商品の売上高の表",
+      "rows": [
+        [
+          "②→①→④→③",
+          "まず分析の目的を決め、データを集めて入力・編集します"
+        ]
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "問題4（5）の原本",
+      "imageUrls": [
+        "/questions/plan7/jobpass3-2025-early-gakka/q20-original.webp"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "/questions/plan7/jobpass3-2025-early-gakka/q20-original.webp"
+  ]
+}
