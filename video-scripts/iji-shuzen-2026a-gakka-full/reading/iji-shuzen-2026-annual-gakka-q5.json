@@ -111,7 +111,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。四つです。",
+      "say": "正解は4番。定期調査の方法と判定基準は、4つとも適切です。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "避難器具は作動などで使えるかを、免震装置は目視と所定の点検記録で劣化や損傷を確認します。屋上では危険なひび割れや反りなどを目視で確認し、ブロック塀は目視や下げ振りなどで破損や傾斜を確認します。いずれも調査方法と要是正の基準の組合せが適切です。",
+      "say": "4番は、アからエまで全部が適切という答えです。定期調査では、どう調べるかと、何を見つけたら是正が必要かをセットで確認します。是正は、不具合を直すことです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。アの避難器具以外に、イの免震装置、ウの屋上面、エのブロック塀も定期調査の項目に合っている。",
+      "say": "1番の1つでは足りません。アの避難器具は、見た目と実際の作動を調べます。ふたが開かない、または器具を使えないなら是正が必要です。イの免震装置は目で見て、3年以内の点検記録があれば利用します。鋼材にひどいさびや腐食がないかを確認します。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。開閉や作動の確認が必要な避難器具だけでなく、3年以内の記録を利用できる免震装置の確認も適切です。他の2件も各部位の基準に該当します。",
+      "say": "2番の2つでは、ウの屋上も落ちます。屋上は目で見て、歩くと危険なひび割れや反りを調べます。伸縮目地は、床の伸び縮みを受け止める継ぎ目です。継ぎ目の材料がなくなって植物が茂る状態も、是正の対象です。",
       "transform_codes": [
         "label"
       ],
@@ -149,7 +149,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。屋上面の歩行上危険な劣化や、ブロック塀の重大な損傷、傾斜も判定の対象なので、適切なものを3件に限定できません。",
+      "say": "3番の3つでは、エのブロック塀も入りません。目で見たり、下げ振りなどを使ったりして調べます。下げ振りは、重り付きの糸で垂直を調べる道具です。ひどい割れや破損、傾きに注意します。",
       "transform_codes": [
         "label",
         "format"
@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "定期調査では、対象ごとに調査方法と判定基準を対にして確認します。",
+      "say": "部位ごとに、点検の方法と直すべき異常の組合せを押さえましょう。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -170,15 +170,15 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "一つ",
-      "error_span": "一つ",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "二つ",
-      "error_span": "二つ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s11"
     },
@@ -186,7 +186,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "三つ",
-      "error_span": "三つ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s12"
     },
@@ -225,6 +225,35 @@
     {
       "claim": "建築基準法第12条は定期報告制度の根拠。",
       "source": "https://laws.e-gov.go.jp/law/325AC0000000201"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "定期調査で確認する異常",
+      "rows": [
+        [
+          "ア 避難器具",
+          "ふたが開かない・使えない"
+        ],
+        [
+          "イ 免震装置",
+          "鋼材の著しいさび・腐食"
+        ],
+        [
+          "ウ 屋上",
+          "危険なひび割れや反りなど"
+        ],
+        [
+          "エ ブロック塀",
+          "著しいひび、破損、傾き"
+        ]
+      ]
     }
   ]
 }

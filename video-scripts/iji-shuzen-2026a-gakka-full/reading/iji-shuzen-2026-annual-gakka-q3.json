@@ -110,7 +110,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。三つです。",
+      "say": "正解は3番。普通決議で進められるのは、ア、イ、エの3つです。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "加工の程度が小さい宅配ボックス、充電設備、オートロックは普通決議で扱える。",
+      "say": "3番は、普通決議でできる工事が3つという答えです。普通決議とは、総会で使う通常の多数決です。判断するのは、工事が共用部分の形や使い方を大きく変えるかです。共用部分は、住民が一緒に使う建物の部分です。",
       "transform_codes": [
         "format"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。共用部分を小さく加工する設備工事は宅配ボックスだけではなく、充電設備とオートロックも該当します。",
+      "say": "1番の1つでは足りません。アの小型宅配ボックスは、小さな加工で床や壁に固定できます。イの充電設備も、建物の骨組みや敷地への加工が小さいという条件が付いています。どちらも普通決議の対象です。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。配線や機器の固定に伴う加工が小さければ、オートロック設備も普通決議で設置できます。",
+      "say": "2番の2つにも収まりません。エはオートロックの配線などで共用部分を少し加工する工事です。加工の程度が小さいので、アとイに加えて数えます。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ウの基礎を切断する免震化は基本構造部分への大きな加工を伴い、普通決議で扱う例から外れる。",
+      "say": "4番の4つにすると、ウの基礎を切断する工事まで入ります。基礎は建物を地面で支える部分です。そこを切って免震化するのは、基本構造に手を入れる大きな工事です。",
       "transform_codes": [
         "label"
       ],
@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "基礎を切断する免震化はこの範囲を超えるため、該当するのはア、イ、エの3件です。",
+      "say": "普通決議で進められる設備工事は、設備の名前より共用部分への加工の大きさで判断します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -170,7 +170,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "一つ",
-      "error_span": "一つ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
@@ -178,8 +178,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "二つ",
-      "error_span": "二つ",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -194,8 +194,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "四つ",
-      "error_span": "四つ",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s12"
     }
   ],
@@ -219,6 +219,35 @@
       "literal": "エ．",
       "meaning": "問題文中の記述ラベル",
       "reading": "エ。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "共用部分の加工と決議",
+      "rows": [
+        [
+          "ア 宅配ボックス",
+          "小さな固定工事／普通決議"
+        ],
+        [
+          "イ 充電設備",
+          "躯体・敷地の加工が小さい／普通決議"
+        ],
+        [
+          "エ オートロック",
+          "共用部分の加工が小さい／普通決議"
+        ],
+        [
+          "ウ 免震化",
+          "基礎を切断／普通決議の対象外"
+        ]
+      ]
     }
   ]
 }

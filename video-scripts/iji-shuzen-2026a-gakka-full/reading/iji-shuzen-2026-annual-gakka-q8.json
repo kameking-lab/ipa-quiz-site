@@ -110,7 +110,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。工事の監理者は、設計意図を施工会社に正確に伝えるために、施工会社と打ち合わせて、必要に応じて施工図、詳細図等を交付し指導する。",
+      "say": "正解は3番。工事監理者が施工図や詳細図を交付する、という記述です。",
       "transform_codes": [
         "label",
         "format"
@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "工事監理者は設計図書と施工の整合を確認します。",
+      "say": "3番は、監理者が施工図や詳細図を渡して指導するという話でした。施工図は、現場でどう取り付け、どう造るかを示す図です。工事をする施工会社が作り、工事監理者が設計の意図に合うかを確認します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。足場の出入口の施錠や補助錠、照明は、大規模修繕中の防犯対策として用いられる。",
+      "say": "1番は、足場の出入口に鍵をかけ、窓などに補助錠や照明を使う対策でした。工事中は足場を伝ってバルコニーに近づけます。侵入しやすい経路をふさぎ、見えにくい場所を照らします。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。フェンスで危険箇所への立入りを防ぎ、朝顔養生で動線周辺への落下物を防ぐ。",
+      "say": "2番は、柵と朝顔養生で通る人を守る話でした。柵で危険な場所に入り込むのを防ぎます。朝顔養生は、出入口や通路の上に張り出し、落下物を受け止める覆いです。",
       "transform_codes": [
         "label"
       ],
@@ -149,7 +149,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。工事監理者は施工者の提出書類を確認し、監理の結果を報告書とともに管理組合へ提出します。",
+      "say": "4番は、工事記録や保証書を監理者が確認し、報告書と共に管理組合に提出する話でした。施工会社が残した記録に監理の報告を添え、工事を依頼した管理組合の承認を受けます。",
       "transform_codes": [
         "label"
       ],
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "施工図は施工会社が作成して監理者の確認を受けるため、監理者が施工図を交付するとする説明が不適切です。",
+      "say": "施工図を作る人と、その図が設計に合うかを確認する人を区別しましょう。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -170,7 +170,7 @@
       "verdict": "incorrect",
       "judgement_span": "防犯対策として、足場の 1 階出入口に施錠を行い、住戸へ補助錠を貸し出してバルコニーからの侵入を防止し、足場によって死角ができる場所にセンサーライトを設置する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -178,14 +178,14 @@
       "verdict": "incorrect",
       "judgement_span": "安全対策として、危険な箇所に工事用フェンスを設置し、立ち入り禁止エリアを設け、建物の出入り口や通路側には朝顔養生を設置する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "工事の監理者は、設計意図を施工会社に正確に伝えるために、施工会社と打ち合わせて、必要に応じて施工図・詳細図等を交付し指導する。",
-      "error_span": null,
+      "judgement_span": "施工図・詳細図等を交付し指導する",
+      "error_span": "施工図・詳細図等を交付し指導する",
       "reason_mode": "detailed",
       "covered_by": "s09"
     },
@@ -196,6 +196,24 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "steps",
+      "title": "施工図の作成と確認",
+      "rows": [
+        [
+          "施工会社",
+          "施工図・詳細図を作成"
+        ],
+        [
+          "工事監理者",
+          "設計と照合して指示"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

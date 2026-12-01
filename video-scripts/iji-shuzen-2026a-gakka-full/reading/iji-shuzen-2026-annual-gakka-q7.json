@@ -114,7 +114,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ア、イ、ウです。",
+      "say": "正解は4番。アの数量、イの予備費、ウの単価の取り方が、すべて適切です。",
       "transform_codes": [
         "label",
         "format"
@@ -125,7 +125,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "数量は、既存の長期修繕計画や設計図書、修繕履歴、調査や診断をもとに算出します。予備費を見込み、単価は部位の仕様や工事条件を考慮し、契約実績や見積価格などから設定します。記述ア、イ、ウはいずれもガイドラインに沿っています。",
+      "say": "4番は、ア、イ、ウの全部を含む組合せです。修繕費を見積もるには、工事をする量と、量をひとつ増やすといくらかかるかを調べます。予定外の出費に備えるお金も確保します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -133,7 +133,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。アの数量計算とイの予備費は適切です。工事実績や見積りを参照するウの単価設定も合っている。",
+      "say": "1番のアとイには、ウの単価設定が入っていません。単価は、たとえば壁1平方メートルを直す値段です。材料や工事の条件を考え、過去の契約や専門業者の見積りなどを参考にします。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。数量、単価の設定に加えて、想定外の出費のためにイのような予備費を計上する方法もある。",
+      "say": "2番のアとウには、イの予備費が入っていません。予備費は、災害や予想外の事故などに備えるお金です。たとえば年度ごとの推定工事費の累計に、決めた割合を掛けて見込みます。",
       "transform_codes": [
         "label",
         "format"
@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。イとウだけでなく、設計図書や調査結果に基づくアの数量計算も適切です。",
+      "say": "3番のイとウには、アの数量計算が入っていません。既存の建物なら、保存してある図面や過去の修繕の記録を使います。現地の調査や診断の結果も使い、直す箇所の面積や個数を見積もります。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "費用を見積もるときは、数量、単価、急な支出への予備費を整理します。",
+      "say": "工事の量、施工条件に合った単価、予定外に備える予備費を押さえましょう。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -174,24 +174,24 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア・イ",
-      "error_span": "ア・イ",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア・ウ",
-      "error_span": "ア・ウ",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イ・ウ",
-      "error_span": "イ・ウ",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
@@ -218,6 +218,36 @@
       "literal": "ウ．",
       "meaning": "問題文中の記述ラベル",
       "reading": "ウ。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "修繕費を見積もる材料",
+      "rows": [
+        [
+          "単価",
+          "契約実績・専門業者の見積りなど"
+        ],
+        [
+          "予備費",
+          "事故などの予定外の支出"
+        ],
+        [
+          "数量",
+          "図面・修繕履歴・現地診断など"
+        ]
+      ],
+      "active": {
+        "s10": 0,
+        "s11": 1,
+        "s12": 2
+      }
     }
   ]
 }
