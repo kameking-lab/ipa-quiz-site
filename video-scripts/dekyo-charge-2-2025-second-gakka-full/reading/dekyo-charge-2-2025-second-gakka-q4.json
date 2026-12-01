@@ -1,0 +1,280 @@
+{
+  "question_id": "dekyo-charge-2-2025-second-gakka-q4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2527/files2527692637b9c235e.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2527/files2527692639ddb0052.pdf"
+  },
+  "original": {
+    "prompt": "導線の抵抗をR、抵抗率をρ、長さをℓ、断面積をAとすると、これらの間には、R=(エ)の関係がある。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ρℓ/A"
+      },
+      {
+        "label_official": "2",
+        "text": "A/(ρℓ)"
+      },
+      {
+        "label_official": "3",
+        "text": "ℓ/(ρA)"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "導線の抵抗と抵抗率、長さ、断面積の関係はどの式ですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "04.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。導線の抵抗と抵抗率。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "04.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "04.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "導線の抵抗をアール、抵抗率をロー、長さをエル、断面積をエーとすると、これらの間には、アール、イコール、空欄エの関係がある。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "04.04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "抵抗アールを式の左辺に置き、右辺が空欄エです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "04.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。分子はローかけるエル、分母はエー。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。分子はエー、分母はローかけるエル。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "04.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。分子はエル、分母はローかけるエー。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "04.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "導線の抵抗と抵抗率、長さ、断面積の関係はどの式ですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "04.09",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番です。「分子はローかけるエル、分母はエー」という内容です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「分子はローかけるエル、分母はエー」という内容でした。抵抗率は、材質ごとの電気の流れにくさです。同じ太さなら長い線ほど抵抗が大きく、同じ長さなら太い線ほど抵抗が小さくなります。抵抗率に長さを掛け、断面積で割ります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04.11",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "長さには比例し、断面積には反比例します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "ρℓ/A",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "04.10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "A/(ρℓ)",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "04.10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ℓ/(ρA)",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "04.10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "04.10",
+        "04.11"
+      ],
+      "kind": "calc",
+      "title": "導線の抵抗と抵抗率",
+      "rows": [
+        [
+          "流れにくい材質",
+          "大きいρ"
+        ],
+        [
+          "長い導線",
+          "大きい抵抗"
+        ],
+        [
+          "太い導線",
+          "小さい抵抗"
+        ],
+        [
+          "抵抗",
+          "ρ×ℓ÷A"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "抵抗率",
+          "ρ"
+        ],
+        [
+          "長さ",
+          "ℓ"
+        ],
+        [
+          "断面積",
+          "A"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ρ",
+      "meaning": "抵抗率",
+      "reading": "ロー"
+    },
+    {
+      "literal": "R",
+      "meaning": "記号、単位または略称",
+      "reading": "アール"
+    },
+    {
+      "literal": "l",
+      "meaning": "記号、単位または略称",
+      "reading": "エル"
+    },
+    {
+      "literal": "A",
+      "meaning": "導線の断面積",
+      "reading": "エー"
+    },
+    {
+      "literal": "ℓ",
+      "meaning": "導線の長さ",
+      "reading": "エル"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/q04-1.png"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ]
+}

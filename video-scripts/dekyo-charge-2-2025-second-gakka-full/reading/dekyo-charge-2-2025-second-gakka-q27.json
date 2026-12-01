@@ -1,0 +1,212 @@
+{
+  "question_id": "dekyo-charge-2-2025-second-gakka-q27",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2527/files2527692637b9c235e.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2527/files2527692639ddb0052.pdf"
+  },
+  "original": {
+    "prompt": "ITU-T勧告V.32に準拠した変復調装置は、2線式の電気通信回線を用いて、(オ)方式による全二重通信が可能である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ピンポン伝送"
+      },
+      {
+        "label_official": "2",
+        "text": "エコーキャンセラ"
+      },
+      {
+        "label_official": "3",
+        "text": "周波数分割"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "勧告ブイ32の装置が2線で全二重通信を行う方式は何ですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "27.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問27。2線の同時送受信。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "27.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アイティーユー、ティー勧告ブイ.32に準拠した変復調装置は、2線式の電気通信回線を用いて、空欄オ方式による全二重通信が可能である。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "27.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ピンポン伝送。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "27.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エコーキャンセラ。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "27.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。周波数分割。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "27.06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "勧告ブイ32の装置が2線で全二重通信を行う方式は何ですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "27.07",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番です。「エコーキャンセラ」という内容です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "27.08",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「エコーキャンセラ」という内容でした。2線で同時に送受信すると、自分の送った信号も受信側に混ざります。この回り込みの成分を推定して差し引きます。相手側からの信号を取り出せる方式がエコーキャンセラです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "27.09",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "受信信号に混ざった、自分の送信分を打ち消します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ピンポン伝送",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "27.08"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "エコーキャンセラ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "27.08"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "周波数分割",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "27.08"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "27.08",
+        "27.09"
+      ],
+      "kind": "steps",
+      "title": "2線の同時送受信",
+      "rows": [
+        [
+          "同時送受信",
+          "自分の信号が受信側に混ざる"
+        ],
+        [
+          "対策",
+          "回り込みを差し引く"
+        ],
+        [
+          "効果",
+          "相手の信号を取り出す"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ITU-T",
+      "meaning": "記号、単位または略称",
+      "reading": "アイティーユー・ティー"
+    },
+    {
+      "literal": "V",
+      "meaning": "記号、単位または略称",
+      "reading": "ブイ"
+    }
+  ]
+}

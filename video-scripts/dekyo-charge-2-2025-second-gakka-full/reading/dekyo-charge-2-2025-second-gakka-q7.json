@@ -1,0 +1,198 @@
+{
+  "question_id": "dekyo-charge-2-2025-second-gakka-q7",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2527/files2527692637b9c235e.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2527/files2527692639ddb0052.pdf"
+  },
+  "original": {
+    "prompt": "電界効果トランジスタは、半導体の(ウ)キャリアの流れを電界によって制御する電圧制御形のトランジスタに分類される半導体素子である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "真性"
+      },
+      {
+        "label_official": "2",
+        "text": "多数"
+      },
+      {
+        "label_official": "3",
+        "text": "少数"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "電界効果トランジスタが制御するのは、どのキャリアですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "07.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。電界効果トランジスタ。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "07.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "電界効果トランジスタは、半導体の空欄ウキャリアの流れを電界によって制御する電圧制御形のトランジスタに分類される半導体素子である。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "07.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。真性。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "07.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。多数。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "07.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。少数。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "07.06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "電界効果トランジスタが制御するのは、どのキャリアですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "07.07",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番です。「多数」という内容です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "07.08",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「多数」という内容でした。キャリアは、電気を運ぶ電子や正孔です。電界効果トランジスタは、ゲートにかけた電圧で電流の通り道の状態を変えます。その道で主に動く多数キャリアの流れが変わります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "07.09",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "ゲート電圧で多数キャリアの流れを制御します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "真性",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "07.08"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "多数",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "07.08"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "少数",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "07.08"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "07.08",
+        "07.09"
+      ],
+      "kind": "steps",
+      "title": "電界効果トランジスタ",
+      "rows": [
+        [
+          "入力",
+          "ゲート電圧"
+        ],
+        [
+          "作用",
+          "電界で電流の通り道を制御"
+        ],
+        [
+          "流れる粒子",
+          "多数キャリア"
+        ]
+      ]
+    }
+  ]
+}
