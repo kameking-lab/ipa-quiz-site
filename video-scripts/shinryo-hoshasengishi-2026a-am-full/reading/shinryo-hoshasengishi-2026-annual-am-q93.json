@@ -1,0 +1,278 @@
+{
+  "question_id": "shinryo-hoshasengishi-2026-annual-am-q93",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06seitou.pdf"
+  },
+  "original": {
+    "prompt": "信号検出理論で偽陽性率を表す式はどれか。ただし、TP は真陽性、FP は偽陽性、FN は偽陰性、TN は真陰性を示す。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "FN/(FN＋TP)"
+      },
+      {
+        "label_official": "2",
+        "text": "FP/(FP＋TN)"
+      },
+      {
+        "label_official": "3",
+        "text": "TN/(FP＋TN)"
+      },
+      {
+        "label_official": "4",
+        "text": "TP/(FN＋TP)"
+      },
+      {
+        "label_official": "5",
+        "text": "TP/(FP＋TP)"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "信号検出理論で偽陽性率を表す式はどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問93。信号検出の判定指標。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "信号検出理論で偽陽性率を表す式はどれか。ただし、ティー・ピーは真陽性、エフ・ピーは偽陽性、エフ・エヌは偽陰性、ティー・エヌは真陰性を示す。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エフ・エヌを、エフ・エヌとティー・ピーの和で割ったもの。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エフ・ピーを、エフ・ピーとティー・エヌの和で割ったもの。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ティー・エヌを、エフ・ピーとティー・エヌの和で割ったもの。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ティー・ピーを、エフ・エヌとティー・ピーの和で割ったもの。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ティー・ピーを、エフ・ピーとティー・ピーの和で割ったもの。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "信号検出理論で偽陽性率を表す式はどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。エフ・ピーを、エフ・ピーとティー・エヌの和で割ったもの。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "偽陽性率は、実際には陰性だったもののうち、陽性と判定した割合です。分母は実際に陰性の全例、つまり偽陽性と真陰性の合計です。そのうち偽陽性の件数を分子にします。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。偽陰性を実際の陽性全体で割っているため、偽陰性率です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について。真陰性を実際の陰性全体で割っているため、特異度です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番について。真陽性を実際の陽性全体で割っているため、感度です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番について。真陽性を陽性と判定した全体で割っているため、陽性的中率です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "分母を、実際の状態でまとめるか判定結果でまとめるかが重要です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "FN/(FN＋TP)",
+      "error_span": "FN/(FN＋TP)",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "FP/(FP＋TN)",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "TN/(FP＋TN)",
+      "error_span": "TN/(FP＋TN)",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "TP/(FN＋TP)",
+      "error_span": "TP/(FN＋TP)",
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "TP/(FP＋TP)",
+      "error_span": "TP/(FP＋TP)",
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "TP",
+      "meaning": "ティー・ピー",
+      "reading": "ティー・ピー"
+    },
+    {
+      "literal": "FP",
+      "meaning": "エフ・ピー",
+      "reading": "エフ・ピー"
+    },
+    {
+      "literal": "FN",
+      "meaning": "エフ・エヌ",
+      "reading": "エフ・エヌ"
+    },
+    {
+      "literal": "TN",
+      "meaning": "ティー・エヌ",
+      "reading": "ティー・エヌ"
+    },
+    {
+      "literal": "FN/(FN＋TP)",
+      "meaning": "選択肢の式、記号または単位",
+      "reading": "エフ・エヌを、エフ・エヌとティー・ピーの和で割ったもの"
+    },
+    {
+      "literal": "FP/(FP＋TN)",
+      "meaning": "選択肢の式、記号または単位",
+      "reading": "エフ・ピーを、エフ・ピーとティー・エヌの和で割ったもの"
+    },
+    {
+      "literal": "TN/(FP＋TN)",
+      "meaning": "選択肢の式、記号または単位",
+      "reading": "ティー・エヌを、エフ・ピーとティー・エヌの和で割ったもの"
+    },
+    {
+      "literal": "TP/(FN＋TP)",
+      "meaning": "選択肢の式、記号または単位",
+      "reading": "ティー・ピーを、エフ・エヌとティー・ピーの和で割ったもの"
+    },
+    {
+      "literal": "TP/(FP＋TP)",
+      "meaning": "選択肢の式、記号または単位",
+      "reading": "ティー・ピーを、エフ・ピーとティー・ピーの和で割ったもの"
+    }
+  ]
+}

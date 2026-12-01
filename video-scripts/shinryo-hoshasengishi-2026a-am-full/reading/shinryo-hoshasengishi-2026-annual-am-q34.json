@@ -1,0 +1,282 @@
+{
+  "question_id": "shinryo-hoshasengishi-2026-annual-am-q34",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06seitou.pdf"
+  },
+  "original": {
+    "prompt": "放射線情報システムから撮影装置に対して患者の検査に必要な情報を提供するために用いられるDICOM の機能（サービスクラス）はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "storage"
+      },
+      {
+        "label_official": "2",
+        "text": "verification"
+      },
+      {
+        "label_official": "3",
+        "text": "query and retrieve〈Q/R〉"
+      },
+      {
+        "label_official": "4",
+        "text": "modality worklist management〈MWM〉"
+      },
+      {
+        "label_official": "5",
+        "text": "modality performed procedure step〈MPPS〉"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "撮影装置に患者の検査情報を提供する機能はどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問34。医用画像システムの連携。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "放射線情報システムから撮影装置に対して患者の検査に必要な情報を提供するために用いられるダイコムの機能、サービスクラス、はどれか。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ストレージ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ベリフィケーション。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。クエリー・アンド・リトリーブ、キュー・アール。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。モダリティ・ワークリスト・マネジメント、エム・ダブリュー・エム。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。モダリティ・パフォームド・プロシージャー・ステップ、エム・ピー・ピー・エス。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "撮影装置に患者の検査情報を提供する機能はどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。モダリティ・ワークリスト・マネジメント、エム・ダブリュー・エム。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "エム・ダブリュー・エムはアール・アイ・エス等の検査依頼情報を撮影装置が取得するワークリスト機能で、患者情報や検査情報の手入力を減らす。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。ストレージは画像等を保存・送信する機能です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について。ベリフィケーションはダイコム通信の接続確認を行う機能です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について。キュー・アールは保存された画像等の検索・取得の機能です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番について。エム・ピー・ピー・エスは装置で行った検査の実施状況や結果の情報を報告する機能で、検査前のワークリストではありません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "撮影前に受け取る検査依頼と、撮影後に保存する画像では機能が異なります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "storage",
+      "error_span": "storage",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "verification",
+      "error_span": "verification",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "query and retrieve〈Q/R〉",
+      "error_span": "query and retrieve〈Q/R〉",
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "modality worklist management〈MWM〉",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "modality performed procedure step〈MPPS〉",
+      "error_span": "modality performed procedure step〈MPPS〉",
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "DICOM",
+      "meaning": "ダイコム",
+      "reading": "ダイコム"
+    },
+    {
+      "literal": "storage",
+      "meaning": "ストレージ",
+      "reading": "ストレージ"
+    },
+    {
+      "literal": "verification",
+      "meaning": "ベリフィケーション",
+      "reading": "ベリフィケーション"
+    },
+    {
+      "literal": "query and retrieve",
+      "meaning": "クエリー・アンド・リトリーブ",
+      "reading": "クエリー・アンド・リトリーブ"
+    },
+    {
+      "literal": "Q/R",
+      "meaning": "キュー・アール",
+      "reading": "キュー・アール"
+    },
+    {
+      "literal": "modality worklist management",
+      "meaning": "モダリティ・ワークリスト・マネジメント",
+      "reading": "モダリティ・ワークリスト・マネジメント"
+    },
+    {
+      "literal": "MWM",
+      "meaning": "エム・ダブリュー・エム",
+      "reading": "エム・ダブリュー・エム"
+    },
+    {
+      "literal": "modality performed procedure step",
+      "meaning": "モダリティ・パフォームド・プロシージャー・ステップ",
+      "reading": "モダリティ・パフォームド・プロシージャー・ステップ"
+    },
+    {
+      "literal": "MPPS",
+      "meaning": "エム・ピー・ピー・エス",
+      "reading": "エム・ピー・ピー・エス"
+    },
+    {
+      "literal": "RIS",
+      "meaning": "アール・アイ・エス",
+      "reading": "アール・アイ・エス"
+    }
+  ]
+}

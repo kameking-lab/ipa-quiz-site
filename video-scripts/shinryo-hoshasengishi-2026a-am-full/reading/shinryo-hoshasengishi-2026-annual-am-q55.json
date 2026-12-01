@@ -1,0 +1,224 @@
+{
+  "question_id": "shinryo-hoshasengishi-2026-annual-am-q55",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06seitou.pdf"
+  },
+  "original": {
+    "prompt": "水の放射線分解で正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "活性酸素は生じない。"
+      },
+      {
+        "label_official": "2",
+        "text": "電離した水分子は不対電子を持つ。"
+      },
+      {
+        "label_official": "3",
+        "text": "放射線照射後1 ～2 秒程度の時間を要する。"
+      },
+      {
+        "label_official": "4",
+        "text": "水分子は電子を取り込みマイナスに荷電する。"
+      },
+      {
+        "label_official": "5",
+        "text": "ヒドロキシラジカルと水素ラジカルが結合する。"
+      }
+    ],
+    "answer_official_label": [
+      "2",
+      "4",
+      "5"
+    ]
+  },
+  "ask": {
+    "text": "水の放射線分解で正しいのはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one",
+    "selection_count": 1
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問55。水の放射線分解。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "水の放射線分解で正しいのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。活性酸素は生じない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。電離した水分子は不対電子を持つ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。放射線照射後1から2秒程度の時間を要する。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。水分子は電子を取り込みマイナスに荷電する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ヒドロキシラジカルと水素ラジカルが結合する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "水の放射線分解で正しいのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解として扱われるのは、2番、4番、5番のいずれかです。2番は、電離した水分子は不対電子を持つ。4番は、水分子は電子を取り込みマイナスに荷電する。5番は、ヒドロキシラジカルと水素ラジカルが結合する。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "水が放射線で電離すると、電子を失った水分子には対を作っていない電子が残ります。電子を取り込んだ水分子は一時的に負に帯電し得ます。また、ヒドロキシラジカルと水素ラジカルは再結合して水を生じ得ます。厚生労働省はこの三つをそれぞれ正解として採点しています。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。ヒドロキシラジカル等の反応性の高い種を生じるので、活性酸素は生じないという断定は誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について。初期の電離やその後の化学反応は秒よりはるかに短い時間で進み、1から2秒を要するという説明は不適切。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "この設問は一つ選ぶ形式で、公式には三つの肢のいずれかで正解となります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "活性酸素は生じない。",
+      "error_span": "活性酸素は生じない。",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "電離した水分子は不対電子を持つ。",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "放射線照射後1 ～2 秒程度の時間を要する。",
+      "error_span": "放射線照射後1 ～2 秒程度の時間を要する。",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "水分子は電子を取り込みマイナスに荷電する。",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "ヒドロキシラジカルと水素ラジカルが結合する。",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "～",
+      "meaning": "数量の範囲",
+      "reading": "から"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "水が放射線で電離すると、電子を失った水分子には対を作っていない電子が残ります。電子を取り込んだ水分子は一時的に負に帯電し得ます。また、ヒドロキシラジカルと水素ラジカルは再結合して水を生じ得ます。厚生労働省はこの三つをそれぞれ正解として採点しています。",
+      "source": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken06/dl/AM55.pdf"
+    }
+  ]
+}

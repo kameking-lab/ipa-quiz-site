@@ -1,0 +1,234 @@
+{
+  "question_id": "shinryo-hoshasengishi-2026-annual-am-q58",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06seitou.pdf"
+  },
+  "original": {
+    "prompt": "放射線発がんで正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "リスクは男性が女性の2 倍とされる。"
+      },
+      {
+        "label_official": "2",
+        "text": "固形癌の発生は被ばく後7 ～8 年でピークとなる。"
+      },
+      {
+        "label_official": "3",
+        "text": "リスク評価には日本の原爆被爆者データが用いられている。"
+      },
+      {
+        "label_official": "4",
+        "text": "放射線の影響の判断には相対リスクより絶対リスクが適している。"
+      },
+      {
+        "label_official": "5",
+        "text": "皮膚以外に発生するものは線量効果関係においてしきい値を有する。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "放射線発がんで正しいのはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問58。放射線と発がん。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "放射線発がんで正しいのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。リスクは男性が女性の2倍とされる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。固形癌の発生は被ばく後7から8年でピークとなる。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。リスク評価には日本の原爆被爆者データが用いられている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。放射線の影響の判断には相対リスクより絶対リスクが適している。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。皮膚以外に発生するものは線量効果関係においてしきい値を有する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "放射線発がんで正しいのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。リスク評価には日本の原爆被爆者データが用いられている。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "放射線発がんのリスク評価では日本の原爆被爆者の長期追跡データが重要な根拠となります。発がんは確率的影響として扱い、防護上はしきい値なしのモデルを用います。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。リスクは性別・年齢・臓器等で異なり、男性が女性の一律2倍ではありません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について。固形癌は長い潜伏期間を経てリスク増加が続き、7から8年に一律のピークを置く説明は不適切。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番について。過剰相対リスクと過剰絶対リスクは目的に応じて用い、絶対リスクが常に適するとはいえない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番について。皮膚か否かでしきい値の有無を分けるものではなく、防護上はしきい値なしとして扱う。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "発がんリスクの評価では、長期間の追跡による人のデータが使われます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "リスクは男性が女性の2 倍とされる。",
+      "error_span": "リスクは男性が女性の2 倍とされる。",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "固形癌の発生は被ばく後7 ～8 年でピークとなる。",
+      "error_span": "固形癌の発生は被ばく後7 ～8 年でピークとなる。",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "リスク評価には日本の原爆被爆者データが用いられている。",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "放射線の影響の判断には相対リスクより絶対リスクが適している。",
+      "error_span": "放射線の影響の判断には相対リスクより絶対リスクが適している。",
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "皮膚以外に発生するものは線量効果関係においてしきい値を有する。",
+      "error_span": "皮膚以外に発生するものは線量効果関係においてしきい値を有する。",
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "～",
+      "meaning": "数量の範囲",
+      "reading": "から"
+    }
+  ]
+}

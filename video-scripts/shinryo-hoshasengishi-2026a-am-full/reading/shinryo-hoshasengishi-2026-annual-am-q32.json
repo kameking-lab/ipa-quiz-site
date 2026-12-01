@@ -1,0 +1,238 @@
+{
+  "question_id": "shinryo-hoshasengishi-2026-annual-am-q32",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06seitou.pdf"
+  },
+  "original": {
+    "prompt": "5×5の画素値の分布Aを図に示す。\n縦方向に平行投影でMIP処理を行った後の投影数列で正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0　1　2　2　1"
+      },
+      {
+        "label_official": "2",
+        "text": "3　4　5　3　4"
+      },
+      {
+        "label_official": "3",
+        "text": "6　8　7　4　6"
+      },
+      {
+        "label_official": "4",
+        "text": "8　7　6　6　5"
+      },
+      {
+        "label_official": "5",
+        "text": "15　20　25　15　20"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "縦方向の平行投影でエム・アイ・ピー処理を行った数列で正しいのはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問32。画素値の平行投影。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "5掛ける5の画素値の分布エーを図に示す。縦方向に平行投影でエム・アイ・ピー処理を行った後の投影数列で正しいのはどれか。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "画素値の分布エーは、横に五列、縦に五行です。左から順に、一行目は2、8、5、3、5。二行目は6、1、7、2、4。三行目は4、6、2、4、6。四行目は3、2、6、3、1。五行目は0、3、5、3、4です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。01221。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。34534。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。68746。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。87665。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。1520251520。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "縦方向の平行投影でエム・アイ・ピー処理を行った数列で正しいのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。68746。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "エム・アイ・ピー、最大値投影は、投影方向に並ぶ値のうち最大のものを使います。縦に見て、各列の最大値を左から並べると、6、8、7、4、6です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "投影する方向が変わると、最大値を選ぶ画素の組合せも変わります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "0　1　2　2　1",
+      "error_span": "0　1　2　2　1",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "3　4　5　3　4",
+      "error_span": "3　4　5　3　4",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "6　8　7　4　6",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "8　7　6　6　5",
+      "error_span": "8　7　6　6　5",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "15　20　25　15　20",
+      "error_span": "15　20　25　15　20",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "エー",
+      "reading": "エー"
+    },
+    {
+      "literal": "MIP",
+      "meaning": "エム・アイ・ピー",
+      "reading": "エム・アイ・ピー"
+    },
+    {
+      "literal": "×",
+      "meaning": "掛ける",
+      "reading": "掛ける"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "",
+      "image_urls": [
+        "/images/questions/shinryo-hoshasengishi/2026-am-q32.png"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "エム・アイ・ピー、最大値投影は、投影方向に並ぶ値のうち最大のものを使います。縦に見て、各列の最大値を左から並べると、6、8、7、4、6です。",
+      "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06a_01.pdf"
+    }
+  ]
+}
