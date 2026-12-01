@@ -162,7 +162,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。空欄アは、合理的、空欄イは、要求性能、空欄ウは、構造計画、空欄エは、構造詳細、の組合せです。",
+      "say": "正解は3番。橋ならどれだけの重さに耐える必要があるかを先に決めてから、それを満たす形や部材を考えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "合理的な構造物を実現するため、要求性能を設定し、それに応じた構造計画を立て、構造詳細を設定したうえで設計耐用期間中の性能を照査するという流れです。",
+      "say": "アは合理的です。地形や費用も踏まえ、無理のない構造を作ります。イは要求性能で、安全性も含め、用途に必要な働きを先に決めます。ウは、その性能を満たす全体の構造計画。エは部材や接合などの構造詳細です。最後に予定する使用期間を通じて条件を満たすか確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -184,7 +184,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "設計耐用期間にわたって、当初設定した性能が満たされるかを照査します。",
+      "say": "必要な働き、構造全体の計画、部材や接合の詳細の順です。その後、設計耐用期間にわたる性能を確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -196,23 +196,23 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ア：合理的／イ：使用性能／ウ：施工計画／エ：詳細設計",
-      "error_span": "ア：合理的／イ：使用性能／ウ：施工計画／エ：詳細設計",
+      "judgement_span": "イ：使用性能",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ア：不合理／イ：使用性能／ウ：構造計画／エ：構造詳細",
-      "error_span": "ア：不合理／イ：使用性能／ウ：構造計画／エ：構造詳細",
+      "judgement_span": "ア：不合理",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "ア：合理的／イ：要求性能／ウ：構造計画／エ：構造詳細",
+      "judgement_span": "イ：要求性能／ウ：構造計画／エ：構造詳細",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-12"
@@ -220,16 +220,16 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ア：不合理／イ：要求性能／ウ：施工計画／エ：詳細設計",
-      "error_span": "ア：不合理／イ：要求性能／ウ：施工計画／エ：詳細設計",
+      "judgement_span": "ウ：施工計画",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ア：合理的／イ：要求性能／ウ：構造計画／エ：詳細設計",
-      "error_span": "ア：合理的／イ：要求性能／ウ：構造計画／エ：詳細設計",
+      "judgement_span": "エ：詳細設計",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     }
@@ -279,6 +279,32 @@
       "literal": "・",
       "meaning": "中点",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "steps",
+      "title": "構造物を設計する順序",
+      "rows": [
+        [
+          "要求性能",
+          "用途と機能に必要な条件"
+        ],
+        [
+          "構造計画",
+          "全体の構造を決める"
+        ],
+        [
+          "構造詳細",
+          "部材・接合などを設定"
+        ],
+        [
+          "照査",
+          "設計耐用期間の性能を確かめる"
+        ]
+      ],
+      "caption": "必要な働きから部材の詳細へ進む"
     }
   ]
 }

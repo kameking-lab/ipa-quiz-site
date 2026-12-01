@@ -191,7 +191,7 @@
       "id": "reveal-14",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は一番。ブイは、大文字のエムと、ジーと、アールの積を、ビーと、大文字のエルの積の二乗で割った値、と表す式です。",
+      "say": "正解は1番。おもりが導体を引き、自ら動いて流した電流が導体にブレーキをかけます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -202,7 +202,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "導体に生じる起電力は、磁束密度ビー、間隔エル、速さブイの積です。これを抵抗アールで割った電流に、ビーとエルを掛けると、運動に逆らう力になります。定速時にはこれがおもりの重さ、質量と重力加速度の積に等しいので、速さは質量、重力加速度、抵抗の積を、ビーとエルの積の二乗で割った値です。",
+      "say": "質量エムのおもり、磁束密度ビー、電線間隔エル、抵抗アールです。導体が速さブイで動くと、ビー、エル、ブイの積の電圧が生まれます。電圧をアールで割ると電流です。磁気力はその電流にビーとエルをもう一度掛けた値です。速さが一定なら、この磁気力とおもりの重さエムジーがつり合います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -213,7 +213,7 @@
       "id": "summary-16",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "一定速度では、導体の運動を妨げる磁気力と、ひもの張力がつり合います。",
+      "say": "ビーとエルが、電圧を作る式と磁気力を作る式に1回ずつ出るので、積の2乗になります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -234,7 +234,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "v＝(BL)²/(MgR)",
-      "error_span": "v＝(BL)²/(MgR)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     },
@@ -242,7 +242,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "v＝MgR/(BL)",
-      "error_span": "v＝MgR/(BL)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     },
@@ -250,7 +250,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "v＝BLR/(Mg)",
-      "error_span": "v＝BLR/(Mg)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     },
@@ -258,7 +258,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "v＝Mg/(BLR)",
-      "error_span": "v＝Mg/(BLR)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     }
@@ -312,5 +312,42 @@
       "audio_mode": "overview",
       "source_url": "/images/questions/batch1/89406a3b165b94bee56774588a28ab307dd896840d254102b0c3e46c95726765.png"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-15",
+      "kind": "calc",
+      "title": "導体が一定の速さに達する条件",
+      "rows": [
+        [
+          "運動で電圧が生じる",
+          "BLv"
+        ],
+        [
+          "電流",
+          "BLv/R"
+        ],
+        [
+          "運動を妨げる力",
+          "BL × BLv/R"
+        ],
+        [
+          "一定の速さ",
+          "Mg = (BL)²v/R → v = MgR/(BL)²"
+        ]
+      ],
+      "caption": "抵抗はRだけ、摩擦・空気抵抗なし",
+      "pinned_numbers": [
+        "質量M",
+        "重力加速度g",
+        "間隔L",
+        "磁束密度B",
+        "抵抗R"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/batch1/89406a3b165b94bee56774588a28ab307dd896840d254102b0c3e46c95726765.png"
   ]
 }

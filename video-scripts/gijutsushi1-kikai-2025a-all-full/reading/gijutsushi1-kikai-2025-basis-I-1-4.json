@@ -149,7 +149,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は一番。非常に薄い平板が面内荷重を受ける場合、応力の平板厚さ方向成分は無視してよい、これを平面応力状態という、という記述です。",
+      "say": "正解は1番。応力は材料の中に働く力の強さ、ひずみは長さがどれだけ変わったかの割合です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "薄い平板の面内荷重では面外応力を無視する平面応力近似を用います。一方、長い柱の端部から離れ、軸方向変形が拘束されるなど軸方向ひずみを無視できる条件では、平面ひずみ近似を用います。長さだけで軸方向ひずみがゼロになるわけではありません。",
+      "say": "薄い板を板に沿って引くとき、表と裏が自由なら、厚さの方向に働く応力をほぼゼロと考えられます。これが平面応力です。板が厚さ方向に少し縮むことまで止める条件ではありません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -172,7 +172,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番は、平面ひずみでは長さ方向のひずみを無視します。その方向の応力は一般にゼロではありません。",
+      "say": "平面ひずみでは、長い柱の長さ方向に伸び縮みしないとみなします。伸び縮みを抑える応力までゼロにするわけではありません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -184,7 +184,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番は、長さ方向ひずみを無視する説明ですが、名称は平面応力でなく平面ひずみです。",
+      "say": "長さ方向のひずみを無視する考え方は合っています。名称は、力ではなく変形のひずみを無視する平面ひずみです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -195,7 +195,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番は、薄板では厚さ方向応力を無視するのであり、厚さ方向ひずみは一般にポアソン効果で生じます。",
+      "say": "薄板で無視するのは厚さ方向の応力です。板に沿って引くと厚さが縮む、ポアソン効果は起こり得ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -206,7 +206,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "五番は、長い柱で軸方向ひずみを無視できる条件では平面ひずみ近似を用います。長さ方向応力をゼロと置くものではありません。",
+      "say": "長い柱だから長さ方向の応力を無視できる、という説明が違います。その方向の変形が拘束されていれば、平面ひずみとみなせます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -218,7 +218,7 @@
       "id": "summary-16",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "無視するのが厚さ方向の応力か変形かで、二つの近似を区別します。",
+      "say": "薄板の平面応力では板の厚さ方向の応力を無視します。平面ひずみでは、拘束された方向の変形を無視します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -230,7 +230,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "非常に薄い平板が面内荷重を受ける場合、応力の平板厚さ方向成分は無視してよい。これを平面応力状態という。",
+      "judgement_span": "応力の平板厚さ方向成分は無視してよい",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-11"
@@ -238,32 +238,32 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "非常に長い柱がその側面に長さ方向に一様な荷重を受ける場合、応力の柱長さ方向成分は無視してよい。これを平面ひずみ状態という。",
-      "error_span": "非常に長い柱がその側面に長さ方向に一様な荷重を受ける場合、応力の柱長さ方向成分は無視してよい。これを平面ひずみ状態という。",
+      "judgement_span": "応力の柱長さ方向成分は無視",
+      "error_span": "応力の柱長さ方向成分は無視",
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "非常に長い柱がその側面に長さ方向に一様な荷重を受ける場合、ひずみの柱長さ方向成分は無視してよい。これを平面応力状態という。",
-      "error_span": "非常に長い柱がその側面に長さ方向に一様な荷重を受ける場合、ひずみの柱長さ方向成分は無視してよい。これを平面応力状態という。",
+      "judgement_span": "これを平面応力状態という",
+      "error_span": "これを平面応力状態という",
       "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "非常に薄い平板が面内荷重を受ける場合、ひずみの平板厚さ方向成分は無視してよい。これを平面ひずみ状態という。",
-      "error_span": "非常に薄い平板が面内荷重を受ける場合、ひずみの平板厚さ方向成分は無視してよい。これを平面ひずみ状態という。",
+      "judgement_span": "ひずみの平板厚さ方向成分は無視",
+      "error_span": "ひずみの平板厚さ方向成分は無視",
       "reason_mode": "detailed",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "非常に長い柱がその側面に長さ方向に一様な荷重を受ける場合、応力の柱長さ方向成分は無視してよい。これを平面応力状態という。",
-      "error_span": "非常に長い柱がその側面に長さ方向に一様な荷重を受ける場合、応力の柱長さ方向成分は無視してよい。これを平面応力状態という。",
+      "judgement_span": "応力の柱長さ方向成分は無視",
+      "error_span": "応力の柱長さ方向成分は無視",
       "reason_mode": "detailed",
       "covered_by": "reason-15"
     }
@@ -283,6 +283,27 @@
       "literal": "-",
       "meaning": "識別番号・結合",
       "reading": "の"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-11",
+        "reason-13"
+      ],
+      "kind": "compare",
+      "title": "平面応力と平面ひずみ",
+      "rows": [
+        [
+          "平面応力",
+          "薄板の厚さ方向の応力"
+        ],
+        [
+          "平面ひずみ",
+          "拘束された方向のひずみ"
+        ]
+      ],
+      "caption": "面から外れる方向の何を無視するか"
     }
   ]
 }

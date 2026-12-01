@@ -174,7 +174,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は五番。切欠き材エーは一点ゼロ倍、き裂材ビーはゼロ点七倍です。",
+      "say": "正解は5番、切欠き材は1倍、き裂材は約0点7倍です。丸みのある穴と先の鋭いき裂では、寸法を大きくしたときの影響が違います。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -186,7 +186,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "円孔の切欠き材では、形が相似なら応力集中係数は同じなので、遠方の破壊応力は変わりません。き裂材では応力拡大係数が遠方応力とき裂寸法の平方根の積に比例します。寸法が二倍なら、同じ限界値に達する遠方応力はルート二分の一、約ゼロ点七倍です。",
+      "say": "切欠き材エーでは形が相似なら、穴のふちで応力が何倍になるかを表す応力集中係数は同じです。き裂材ビーでは、先の応力の強さを表す応力拡大係数が、遠くの応力とき裂長さの平方根の積に比例します。長さを2倍にして同じ破壊条件に達する応力は、ルート2分の1です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -197,7 +197,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "切欠きの応力集中と、き裂の応力拡大係数では寸法の影響が違います。",
+      "say": "相似な円孔では応力集中の倍率は同じです。き裂では寸法が大きいほど、低い遠方応力で壊れます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,32 +209,32 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "a：1.4倍／b：0.7倍",
-      "error_span": "a：1.4倍／b：0.7倍",
+      "judgement_span": "a：1.4倍",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "a：0.7倍／b：0.7倍",
-      "error_span": "a：0.7倍／b：0.7倍",
+      "judgement_span": "a：0.7倍",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "a：1.0倍／b：1.4倍",
-      "error_span": "a：1.0倍／b：1.4倍",
+      "judgement_span": "b：1.4倍",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "a：1.4倍／b：1.4倍",
-      "error_span": "a：1.4倍／b：1.4倍",
+      "judgement_span": "a：1.4倍",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
@@ -271,5 +271,35 @@
       "audio_mode": "overview",
       "source_url": "/images/questions/batch1/e9ca6d2cff9603b1498fd607871b9c533787311d640245f1a72ae234c0b30931.png"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "calc",
+      "title": "相似な試験片を2倍にすると",
+      "rows": [
+        [
+          "切欠き材 (a)",
+          "応力集中係数は同じ → 1.0倍"
+        ],
+        [
+          "き裂材 (b)",
+          "き裂先端の係数に寸法の平方根が効く"
+        ],
+        [
+          "き裂材の破壊応力",
+          "1/√2 ≈ 0.707倍"
+        ]
+      ],
+      "caption": "同じ材質・相似形状",
+      "pinned_numbers": [
+        "寸法2倍",
+        "√2 ≈ 1.414"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/batch1/e9ca6d2cff9603b1498fd607871b9c533787311d640245f1a72ae234c0b30931.png"
   ]
 }

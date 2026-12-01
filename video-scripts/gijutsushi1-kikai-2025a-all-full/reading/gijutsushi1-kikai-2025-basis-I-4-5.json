@@ -148,7 +148,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。プロリンです。",
+      "say": "正解は4番、プロリンです。必須アミノ酸は、必要な量を体内だけでは作れないので、食べ物から取る必要があります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "プロリンは通常、体内でグルタミン酸などを出発物質として合成できる非必須アミノ酸です。他の四種は必須アミノ酸に含まれます。",
+      "say": "プロリンは通常、体内でグルタミン酸などから作ることができます。そのため、通常の分類では非必須アミノ酸です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -171,7 +171,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番は、適切です。イソロイシンは分岐鎖アミノ酸であり、必須アミノ酸です。",
+      "say": "イソロイシンは、枝分かれした構造を持つ必須アミノ酸の1つです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -182,7 +182,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番は、適切です。バリンも分岐鎖アミノ酸であり、食事から摂取する必要があります。",
+      "say": "バリンも枝分かれした仲間で、食べ物から取る必要があります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -193,7 +193,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番は、適切です。ロイシンも分岐鎖の必須アミノ酸です。",
+      "say": "ロイシンもイソロイシンやバリンと同じ種類の、枝分かれした必須アミノ酸です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -204,7 +204,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "五番は、適切です。メチオニンは硫黄を含む必須アミノ酸です。",
+      "say": "メチオニンは硫黄を含む必須アミノ酸です。構造が他と違っても、食事から取るという基準は同じです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -215,7 +215,7 @@
       "id": "summary-16",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "通常の分類では、食事からの摂取が欠かせないものを必須といいます。",
+      "say": "この問題で体内で作れるのはプロリンです。残りの4つは、食事から取る必要があります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -229,7 +229,7 @@
       "verdict": "incorrect",
       "judgement_span": "イソロイシン",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -237,7 +237,7 @@
       "verdict": "incorrect",
       "judgement_span": "バリン",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -261,7 +261,7 @@
       "verdict": "incorrect",
       "judgement_span": "メチオニン",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-15"
     }
   ],
@@ -280,6 +280,28 @@
       "literal": "-",
       "meaning": "識別番号・結合",
       "reading": "の"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "compare",
+      "title": "必須アミノ酸を見分ける",
+      "rows": [
+        [
+          "通常は非必須",
+          "プロリン"
+        ],
+        [
+          "枝分かれした必須",
+          "イソロイシン、バリン、ロイシン"
+        ],
+        [
+          "硫黄を含む必須",
+          "メチオニン"
+        ]
+      ],
+      "caption": "体内で必要量を作れるかで分類"
     }
   ]
 }

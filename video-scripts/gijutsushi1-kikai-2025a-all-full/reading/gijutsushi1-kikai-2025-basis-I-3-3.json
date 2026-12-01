@@ -170,7 +170,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は五番。エフにエーを入れた値、エフにビーを入れた値の四倍、エフにシーを入れた値を足し、その和にエイチの三分の一を掛ける式です。",
+      "say": "正解は5番。曲線の下の面積を、両端と中央の3点を通る放物線の下の面積で近似します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -181,7 +181,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "等間隔の三点を通る二次式で元の関数を近似し、端の点エーから点シーまで積分します。端の二点の値に一ずつ、中央の点ビーには四の重みを付け、その和に間隔エイチの三分の一を掛けます。",
+      "say": "両端を1倍、中央を4倍して足し、点の間隔エイチの3分の1を掛けます。全区間はエイチ2つ分です。例えば曲線の高さが3点とも1なら、カッコの中は6になり、エイチの3分の1を掛けて面積が2エイチとなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -192,7 +192,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "シンプソン法は、三つの値のうち真ん中に四倍の重みを置きます。",
+      "say": "シンプソン法の重みは端、中央、端で1対4対1。エイチは全区間ではなく隣り合う点の間隔です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -204,8 +204,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "(h/2)(f(a)＋f(c))",
-      "error_span": "(h/2)(f(a)＋f(c))",
+      "judgement_span": "h/2",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
@@ -213,30 +213,30 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "h(f(a)＋f(c))",
-      "error_span": "h(f(a)＋f(c))",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "(h/6)(f(a)＋4f(b)＋f(c))",
-      "error_span": "(h/6)(f(a)＋4f(b)＋f(c))",
+      "judgement_span": "h/6",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "(h/4)(f(a)＋4f(b)＋f(c))",
-      "error_span": "(h/4)(f(a)＋4f(b)＋f(c))",
+      "judgement_span": "h/4",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "(h/3)(f(a)＋4f(b)＋f(c))",
+      "judgement_span": "h/3",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-13"
@@ -301,5 +301,36 @@
       "audio_mode": "overview",
       "source_url": "/images/questions/batch1/7fe0ae5f36bfd1119f24f06e88873c4ef5d25f40a4054f9759904af3ac5e4f6f.png"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "calc",
+      "title": "シンプソン法で面積を近似",
+      "rows": [
+        [
+          "点の高さを加重",
+          "f(a)＋4f(b)＋f(c)"
+        ],
+        [
+          "間隔に合わせる",
+          "(h/3) × 加重和"
+        ],
+        [
+          "高さ1の検算",
+          "(h/3) × 6 = 2h"
+        ]
+      ],
+      "caption": "等間隔のa・b・cを通る2次式を積分",
+      "pinned_numbers": [
+        "間隔h",
+        "全幅2h",
+        "重み1 : 4 : 1"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/batch1/7fe0ae5f36bfd1119f24f06e88873c4ef5d25f40a4054f9759904af3ac5e4f6f.png"
   ]
 }

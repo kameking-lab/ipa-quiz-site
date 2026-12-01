@@ -173,7 +173,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。リスク軽減のために必要となる費用が改善に対して全く釣り合っていない場合です。",
+      "say": "正解は2番。アラープは、危険を減らすために、合理的に行える対策をできる限り行う考え方です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -184,7 +184,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "アラープでは合理的に実行可能なリスク低減を行い、追加低減に要する負担が得られる安全上の改善に対して著しく不釣り合いになるかを判断します。",
+      "say": "追加の対策に必要な負担が、安全の改善に対して著しく不釣り合いなときに、その追加対策を求めないと判断できます。中くらいのリスクが無条件に許されるという意味ではありません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -196,7 +196,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番は、不適切です。許容には合理的に実行可能な低減を実施する条件があり、無条件ではありません。",
+      "say": "中間の領域でも、合理的に実行できるリスク低減を尽くす条件があります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -207,7 +207,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番は、不適切です。比較するのは安全上のリスク低減の便益と対策の負担であり、賠償金と対策費の単純な大小では判断できません。",
+      "say": "事故の賠償額だけでは、けがを防ぐなど安全上の改善を表せません。比較するのは対策の負担と、低減の便益です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -218,7 +218,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番は、不適切です。残存リスクを無視できるほど低減した領域は、図の広く受け入れ可能なリスクの領域です。アラープの中間領域における許容条件の説明ではありません。",
+      "say": "残ったリスクが無視できるほど小さい場合は、中間領域の条件ではなく、広く受け入れ可能な側に当たります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -230,7 +230,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "五番は、不適切です。他事業へ予算を使いたいという経営上の希望だけでは、合理的に実行可能なリスク低減を省略できません。",
+      "say": "予算を別に使いたいという希望は、対策の負担が安全上の改善に見合わないことの根拠にはなりません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -241,7 +241,7 @@
       "id": "summary-18",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "追加の対策で得られるリスク低減と、その負担の釣り合いを見ます。",
+      "say": "中間領域では、対策で下がるリスクと必要な負担を比べ、合理的に実行できる低減を行います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -253,15 +253,15 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ALARP領域は許容領域とも呼ばれるためすべてのリスクが無条件で許容される。",
-      "error_span": "ALARP領域は許容領域とも呼ばれるためすべてのリスクが無条件で許容される。",
+      "judgement_span": "すべてのリスクが無条件で許容",
+      "error_span": "すべてのリスクが無条件で許容",
       "reason_mode": "detailed",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "リスク軽減のために必要となる費用が改善に対して全く釣り合っていない場合",
+      "judgement_span": "費用が改善に対して全く釣り合っていない",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-13"
@@ -269,24 +269,24 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "事故発生時の賠償費用よりリスク対策に要する費用の方が高い場合",
-      "error_span": "事故発生時の賠償費用よりリスク対策に要する費用の方が高い場合",
+      "judgement_span": "賠償費用よりリスク対策に要する費用の方が高い",
+      "error_span": "賠償費用よりリスク対策に要する費用の方が高い",
       "reason_mode": "detailed",
       "covered_by": "reason-15"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "残存リスクが無視できるレベルの場合",
-      "error_span": "残存リスクが無視できるレベルの場合",
+      "judgement_span": "残存リスクが無視できるレベル",
+      "error_span": "残存リスクが無視できるレベル",
       "reason_mode": "detailed",
       "covered_by": "reason-16"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "リスク軽減に必要な予算はあるが、その予算をリスク軽減以外の事業に投入したい場合",
-      "error_span": "リスク軽減に必要な予算はあるが、その予算をリスク軽減以外の事業に投入したい場合",
+      "judgement_span": "予算をリスク軽減以外の事業に投入したい",
+      "error_span": "予算をリスク軽減以外の事業に投入したい",
       "reason_mode": "detailed",
       "covered_by": "reason-17"
     }
@@ -346,5 +346,30 @@
       "claim": "ALARPでは合理的に実行可能なリスク低減を行い、追加低減に要する負担が得られる安全上の改善に対して著しく不釣り合いになるかを判断します。",
       "source": "https://www.hse.gov.uk/pubns/priced/hsg244.pdf"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "compare",
+      "title": "ALARPの3つの領域",
+      "rows": [
+        [
+          "上側",
+          "許容できないリスク"
+        ],
+        [
+          "中間",
+          "合理的に実行できる限り下げる"
+        ],
+        [
+          "下側",
+          "広く受け入れ可能なリスク"
+        ]
+      ],
+      "caption": "中間では改善と追加対策の負担を比較"
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/batch1/bd5d817bf6e1dd23a2f2236c380ea2dec196a4ec96b04802aa10f6a43682cb96.png"
   ]
 }

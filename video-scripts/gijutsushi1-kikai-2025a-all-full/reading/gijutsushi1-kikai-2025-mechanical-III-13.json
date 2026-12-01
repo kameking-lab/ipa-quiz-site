@@ -170,7 +170,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は五番。ジーの添字一と、一からジーの添字二を引いた値の積を、一からジーの添字二とジーの添字一、二の積をそれぞれ引いた値で割る式です。",
+      "say": "正解は5番。信号が何度も戻るブロック図は、合流点ごとに何を足すかを式にし、途中の信号を消します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -181,7 +181,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "入力をアール、ジーの添字二から出る信号をゼット、系の出力をワイと置きます。上側ではアールとゼットの和にジーの添字一を掛けるとワイになります。下側ではゼットとワイの和にジーの添字二を掛けるとゼットになります。この連立式からゼットを消去すると、出力と入力の比が求まります。",
+      "say": "5番は分子にジー1と、1からジー2を引いた値が入ります。入力をアール、上から出る信号をワイ、下から出る信号をゼットとします。上はアールとゼットを足してジー1を掛けます。下はワイとゼットを足してジー2を掛けます。下の式からゼットを求め、上に代入してワイをアールで割ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -192,7 +192,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ブロックを減らすときは、加算点の符号を方程式に残します。",
+      "say": "2つの加算点のプラスを保って連立し、途中の信号ゼットを消すと、入力から出力への比が出ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -204,32 +204,32 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "G₂(1−G₁)/(1−G₁−G₁G₂)",
-      "error_span": "G₂(1−G₁)/(1−G₁−G₁G₂)",
+      "judgement_span": "G₂(1−G₁)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "G₂(1＋G₁)/(1＋G₁＋G₁G₂)",
-      "error_span": "G₂(1＋G₁)/(1＋G₁＋G₁G₂)",
+      "judgement_span": "G₂(1＋G₁)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "G₁(1−G₂)/(1＋G₁＋G₁G₂)",
-      "error_span": "G₁(1−G₂)/(1＋G₁＋G₁G₂)",
+      "judgement_span": "1＋G₁＋G₁G₂",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "G₁(1＋G₂)/(1＋G₂＋G₁G₂)",
-      "error_span": "G₁(1＋G₂)/(1＋G₂＋G₁G₂)",
+      "judgement_span": "G₁(1＋G₂)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
@@ -291,5 +291,42 @@
       "audio_mode": "overview",
       "source_url": "/images/questions/batch1/c10abeac52a27d1ef9f7a9a8b038561404e8c0518d49c33e22b0545f3fb95259.png"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "calc",
+      "title": "2つの帰還を持つブロック線図",
+      "rows": [
+        [
+          "上の式",
+          "y = G₁(r＋z)"
+        ],
+        [
+          "下の式",
+          "z = G₂(y＋z) → z = G₂y/(1−G₂)"
+        ],
+        [
+          "代入",
+          "y(1−G₂−G₁G₂) = G₁(1−G₂)r"
+        ],
+        [
+          "出力と入力の比",
+          "y/r = G₁(1−G₂)/(1−G₂−G₁G₂)"
+        ]
+      ],
+      "caption": "加算点は正符号",
+      "pinned_numbers": [
+        "入力r",
+        "出力y",
+        "中間信号z",
+        "G₁",
+        "G₂"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/batch1/c10abeac52a27d1ef9f7a9a8b038561404e8c0518d49c33e22b0545f3fb95259.png"
   ]
 }

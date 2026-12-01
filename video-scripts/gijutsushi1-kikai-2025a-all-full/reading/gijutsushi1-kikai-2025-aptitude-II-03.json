@@ -266,7 +266,7 @@
       "id": "reveal-19",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は五番。五個です。",
+      "say": "正解は5番、5個です。判断に必要な情報や、別の人から見た影響を見落とすと、倫理的な判断が難しくなります。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -278,7 +278,7 @@
       "id": "reason-20",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "知識不足、視点の偏り、権威や集団への無批判な追従のいずれも、責任ある意思決定を妨げます。自分の判断を客観的に見直すことが必要です。",
+      "say": "アの無知は必要な情報が欠けること。イの自己中心的志向は自分の立場だけで考えること。ウの微視的視野は小さな部分に集中して全体を見失うことです。エは上司の指示を検証しないこと、オは集団の意見を検証せず採用すること。5つとも判断を妨げます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -289,7 +289,7 @@
       "id": "reason-21",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番は、誤りです。阻害要因は一つだけではなく、アからオまでの五つすべてです。",
+      "say": "1個は少なすぎます。必要な情報がないことに加え、自分の立場しか見ないことも、別々の要因になります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -301,7 +301,7 @@
       "id": "reason-22",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番は、誤りです。必要な情報の欠如や自己中心的判断だけでなく、視野の狭さや権威、集団への追従も阻害要因です。",
+      "say": "2個では、細部にとらわれて全体への影響を見落とすウも数えられていません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -313,7 +313,7 @@
       "id": "reason-23",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番は、誤りです。無批判に指示を受け入れるエと、集団で批判的検討を欠くオも含めて数える必要があります。",
+      "say": "3個に絞ると、上司の指示やグループの結論を疑わず受け入れる、残りの2種類を見落とします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -324,7 +324,7 @@
       "id": "reason-24",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番は、誤りです。五つの記述のうち除くべきものはありません。微視的視野も、全体への影響を見失わせる要因になり得ます。",
+      "say": "4個とするには1つ除く必要があります。細部への注意も度を越し、全体を見落とす場合には阻害要因です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -336,7 +336,7 @@
       "id": "summary-25",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "自分の判断を見直すときは、知識と視点の偏りにも注意します。",
+      "say": "知識、視点、検証のいずれが欠けても判断は偏ります。したがってアからオまで全部数えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -350,7 +350,7 @@
       "verdict": "incorrect",
       "judgement_span": "1",
       "error_span": "1",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-21"
     },
     {
@@ -358,7 +358,7 @@
       "verdict": "incorrect",
       "judgement_span": "2",
       "error_span": "2",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-22"
     },
     {
@@ -366,7 +366,7 @@
       "verdict": "incorrect",
       "judgement_span": "3",
       "error_span": "3",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-23"
     },
     {
@@ -374,7 +374,7 @@
       "verdict": "incorrect",
       "judgement_span": "4",
       "error_span": "4",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-24"
     },
     {
@@ -442,6 +442,28 @@
     {
       "claim": "知識不足、視点の偏り、権威や集団への無批判な追従のいずれも、責任ある意思決定を妨げます。自分の判断を客観的に見直すことが必要です。",
       "source": "https://www.engineer.or.jp/c_topics/009/attached/attach_9289_1.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-20",
+      "kind": "table",
+      "title": "倫理的な判断を妨げる5要因",
+      "rows": [
+        [
+          "情報",
+          "ア 必要な知識が不足"
+        ],
+        [
+          "視点",
+          "イ 自分の立場だけ、ウ 細部だけ"
+        ],
+        [
+          "検証",
+          "エ 上司の指示、オ 集団の意見を無批判に採用"
+        ]
+      ],
+      "caption": "アからオまで、すべて該当"
     }
   ]
 }

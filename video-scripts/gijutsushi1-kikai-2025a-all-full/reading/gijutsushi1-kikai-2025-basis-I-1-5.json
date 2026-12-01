@@ -193,7 +193,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は五番。百秒です。",
+      "say": "正解は5番、平均100秒です。窓口で切符を買う時間だけでなく、その前に並ぶ時間も入れます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -205,7 +205,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "一時間に三十六人が来るので、到着率は一秒当たりゼロ点ゼロ一人です。一人に五十秒かかるので、処理率は一秒当たりゼロ点ゼロ二人です。この一窓口のモデルでは平均滞在時間は処理率と到着率の差の逆数なので、百秒です。",
+      "say": "100秒を出します。窓口は1台。1時間に36人なので、3600秒で割ると毎秒0点01人です。1人に平均50秒なので、窓口が処理する速さは毎秒0点02人。到着を処理で割ると利用率0点5です。平均して系内にいる人数は0点5を1引く0点5で割り、1人。毎秒の到着0点01で割ると100秒です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -216,7 +216,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "系内滞在時間には、待ち時間と窓口での処理時間の両方が入ります。",
+      "say": "平均の系内滞在100秒には、平均50秒の処理時間と、列で待つ分が含まれます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -229,7 +229,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "0秒",
-      "error_span": "0秒",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -237,7 +237,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "25秒",
-      "error_span": "25秒",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -245,7 +245,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "50秒",
-      "error_span": "50秒",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -253,7 +253,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "75秒",
-      "error_span": "75秒",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -296,6 +296,38 @@
       "literal": "−",
       "meaning": "符号・減算",
       "reading": "マイナス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "calc",
+      "title": "窓口の待ち時間を含む滞在",
+      "rows": [
+        [
+          "到着率・処理率",
+          "0.01人/s、0.02人/s"
+        ],
+        [
+          "利用率",
+          "0.01 ÷ 0.02 = 0.5"
+        ],
+        [
+          "平均系内人数",
+          "0.5 ÷ (1 − 0.5) = 1人"
+        ],
+        [
+          "滞在時間",
+          "1 ÷ 0.01 = 100 s"
+        ]
+      ],
+      "caption": "1窓口、到着と処理の単位をそろえる",
+      "pinned_numbers": [
+        "到着36人/h",
+        "処理50 s/人",
+        "窓口1台"
+      ],
+      "progressive": true
     }
   ]
 }

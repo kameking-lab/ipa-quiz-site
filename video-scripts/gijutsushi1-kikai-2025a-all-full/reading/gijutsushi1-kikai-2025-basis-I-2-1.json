@@ -153,7 +153,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。六十四通りです。",
+      "say": "正解は3番、64通り。写像とは、出発する1つずつの要素に、行き先を1つずつ割り当てる決まりです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -165,7 +165,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エーの三要素とビーの二要素を組み合わせると、定義域は六要素です。一つの要素ごとに、シーの二要素から行き先を選べます。独立に六回選ぶので、二の六乗、六十四通りです。",
+      "say": "64通りです。最初に集合エーの3個とビーの2個を組にして、出発点を6個作ります。出発点ごとに、シーのエックスかワイを選べます。同じ行き先を何回選んでもよいので、2通りを6回掛け、64です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "写像の数は、定義域の一要素ごとに行き先の選択数を掛けます。",
+      "say": "出発点の数は直積で求めます。各点で自由に行き先を選べるので、足し算ではなく掛け算です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -189,7 +189,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "12",
-      "error_span": "12",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -197,7 +197,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "36",
-      "error_span": "36",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -213,7 +213,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "81",
-      "error_span": "81",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -221,7 +221,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "128",
-      "error_span": "128",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     }
@@ -246,6 +246,34 @@
       "literal": "集合AをA＝{a,b,c}、集合BをB＝{α,β}、集合CをC＝{x,y}とする。集合Aと集合Bの直積集合A×Bから集合Cへの写像f：A×B→Cの総数はどれか。",
       "meaning": "設問の式・変数・条件",
       "reading": "集合エーは要素エー、ビー、シーからなり、集合ビーはアルファ、ベータからなり、集合シーはエックス、ワイからなります。集合エーと集合ビーの直積から集合シーへの写像の総数はどれか。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "6組から2つの行き先への写像",
+      "rows": [
+        [
+          "出発点",
+          "3 × 2 = 6組"
+        ],
+        [
+          "各組の行き先",
+          "x または y の2通り"
+        ],
+        [
+          "写像の総数",
+          "2⁶ = 64通り"
+        ]
+      ],
+      "caption": "同じ行き先を繰り返し選べる",
+      "pinned_numbers": [
+        "Aは3要素",
+        "Bは2要素",
+        "Cは2要素"
+      ],
+      "progressive": true
     }
   ]
 }

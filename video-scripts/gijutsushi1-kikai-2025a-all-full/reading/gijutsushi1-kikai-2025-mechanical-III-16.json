@@ -170,7 +170,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。四と、ティーの積を、エムと、エルの積で割った値の平方根、と表す式です。",
+      "say": "正解は4番。中央のおもりを少し動かすと、左右のひもが傾き、おもりを元の位置へ引き戻します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -181,7 +181,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "中央がわずかに変位すると、左右それぞれのひもの傾きは変位を半分の長さで割った値です。左右の張力の鉛直成分を加えると、等価ばね定数は張力の四倍を全長で割った値です。これを質量で割って平方根を取ります。",
+      "say": "平方根の中が4ティーをエムエルで割った値です。全長エルなので片側は半分です。中央が少し動いた距離を片側の長さで割ると、傾きが出ます。張力の鉛直成分は、この傾きにティーを掛けた値です。両側を足すので全体で4ティー割るエルがばねの硬さになり、質量で割って平方根を取ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -192,7 +192,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "微小振動では、左右の張力の鉛直成分の和が復元力になります。",
+      "say": "ひもの半分の長さを使うことで2倍、左右の力を足してさらに2倍になります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -204,24 +204,24 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "√[T/(2mL)]",
-      "error_span": "√[T/(2mL)]",
+      "judgement_span": "T/(2mL)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "√[T/(mL)]",
-      "error_span": "√[T/(mL)]",
+      "judgement_span": "T/(mL)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "√[2T/(mL)]",
-      "error_span": "√[2T/(mL)]",
+      "judgement_span": "2T/(mL)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
@@ -236,8 +236,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "√[8T/(mL)]",
-      "error_span": "√[8T/(mL)]",
+      "judgement_span": "8T/(mL)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     }
@@ -306,5 +306,41 @@
       "audio_mode": "overview",
       "source_url": "/images/questions/batch1/58aa97d90b2e2ac4abf2db26de1e89ff45a3bfa08aaf03c4d76848bcd1d3202e.png"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "calc",
+      "title": "張ったひもの中央の微小振動",
+      "rows": [
+        [
+          "片側の傾き≈ y/(L/2) ",
+          " 2y/L"
+        ],
+        [
+          "左右の鉛直成分の合計",
+          "2 × T × 2y/L = 4Ty/L"
+        ],
+        [
+          "等価ばね定数",
+          "k = 4T/L"
+        ],
+        [
+          "固有角振動数",
+          "√(k/m) = √[4T/(mL)]"
+        ]
+      ],
+      "caption": "ひもの質量は無視、角度がごく小さい",
+      "pinned_numbers": [
+        "全長L",
+        "片側L/2",
+        "張力T",
+        "質量m"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/batch1/58aa97d90b2e2ac4abf2db26de1e89ff45a3bfa08aaf03c4d76848bcd1d3202e.png"
   ]
 }

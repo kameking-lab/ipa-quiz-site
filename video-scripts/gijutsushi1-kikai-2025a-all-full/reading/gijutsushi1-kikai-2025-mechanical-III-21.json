@@ -169,7 +169,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は五番。ティーは、エムと、エルの二乗と、シータの添字エーの時間微分の二乗の積と、一を、二で割った値と、エムと、エルの二乗と、シータの添字ビーの時間微分の二乗の積の和と、エムと、エルの二乗と、シータの添字エーの時間微分と、シータの添字ビーの時間微分と、シータの添字エーから、シータの添字ビーを引いた値のコサインの積の和、ユーは、マイナス、二と、エムと、ジーと、エルと、シータの添字エーのコサインの積から、エムと、ジーと、エルと、シータの添字ビーのコサインの積を引いた値、と表す式です。",
+      "say": "正解は5番。下のおもりは、上のおもりが動く分と、自分の糸の周りを動く分の両方の速さを持ちます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -180,7 +180,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "上の質点の速度は上の振り子の回転だけで決まり、下の質点の速度は上下の振り子の速度のベクトル和です。二乗を展開すると、角度差のコサインを含む正の交差項が生まれます。位置エネルギーは高さで決まります。鉛直下向きを正に取るので、下向き座標の和に質量と重力加速度と負号を掛けます。",
+      "say": "5番は、下のおもりの速さを2乗したとき、角度の差のコサインが加わる式です。上の速さは糸の長さと上の角速度の積。下の速度は、上の速度と下の糸が生む速度を向きも含めて足します。2つの高さは支点より下向きに数えると、上の糸の分が両方に入ります。位置エネルギーでは高さに直すため符号を負にします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -191,7 +191,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "下の質点の速度には、上の振り子と下の振り子の両方の動きが入ります。",
+      "say": "上の糸の動きが両方の質点に効きます。速さは向きを含めて足し、高さは支点をゼロにして数えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -203,39 +203,39 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "T＝(1/2)ml²θ̇_A²＋(1/2)ml²θ̇_B²、U＝−mgl cosθ_A−mgl cosθ_B",
-      "error_span": "T＝(1/2)ml²θ̇_A²＋(1/2)ml²θ̇_B²、U＝−mgl cosθ_A−mgl cosθ_B",
+      "judgement_span": "U＝−mgl cosθ_A−mgl cosθ_B",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "T＝(1/2)ml²θ̇_A²＋2ml²(θ̇_A＋θ̇_B)²、U＝−mgl cosθ_A−2mgl cos(θ_A＋θ_B)",
-      "error_span": "T＝(1/2)ml²θ̇_A²＋2ml²(θ̇_A＋θ̇_B)²、U＝−mgl cosθ_A−2mgl cos(θ_A＋θ_B)",
+      "judgement_span": "cos(θ_A＋θ_B)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "T＝(3/2)ml²＋(1/2)ml²cos(θ_A−θ_B)、U＝−2mgl cosθ_A−mgl cosθ_B",
-      "error_span": "T＝(3/2)ml²＋(1/2)ml²cos(θ_A−θ_B)、U＝−2mgl cosθ_A−mgl cosθ_B",
+      "judgement_span": "T＝(3/2)ml²",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "T＝ml²θ̇_A²＋(1/2)ml²θ̇_B²−ml²θ̇_Aθ̇_Bcos(θ_A−θ_B)、U＝2mgl cosθ_A＋mgl cosθ_B",
-      "error_span": "T＝ml²θ̇_A²＋(1/2)ml²θ̇_B²−ml²θ̇_Aθ̇_Bcos(θ_A−θ_B)、U＝2mgl cosθ_A＋mgl cosθ_B",
+      "judgement_span": "U＝2mgl cosθ_A",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "T＝ml²θ̇_A²＋(1/2)ml²θ̇_B²＋ml²θ̇_Aθ̇_Bcos(θ_A−θ_B)、U＝−2mgl cosθ_A−mgl cosθ_B",
+      "judgement_span": "＋ml²θ̇_Aθ̇_Bcos(θ_A−θ_B)",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-13"
@@ -290,5 +290,40 @@
       "audio_mode": "overview",
       "source_url": "/images/questions/batch1/d6529382d2efaa961bd512892cdcc79909e79c3aa2faa3309007d74d3272f751.png"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "calc",
+      "title": "2重振り子の運動と高さ",
+      "rows": [
+        [
+          "上の速さ",
+          "lθ̇A"
+        ],
+        [
+          "下の速さの2乗",
+          "l²(θ̇A²＋θ̇B²＋2θ̇Aθ̇B cos(θA−θB))"
+        ],
+        [
+          "運動エネルギー",
+          "両質点の速さの2乗に、それぞれm/2を掛けて加算"
+        ],
+        [
+          "位置エネルギー",
+          "−mgl(2 cos θA＋cos θB)"
+        ]
+      ],
+      "caption": "角度は各糸と鉛直下向きとの間",
+      "pinned_numbers": [
+        "両質点の質量m",
+        "糸の長さl",
+        "角度θA・θB"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/batch1/d6529382d2efaa961bd512892cdcc79909e79c3aa2faa3309007d74d3272f751.png"
   ]
 }

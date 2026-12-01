@@ -169,7 +169,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は一番。キューの添字ゼロと、エルの二乗の積を、六で割った値、と表す式です。",
+      "say": "正解は1番。場所によって違う荷重を、同じ力と回転の効果を持つ1つの荷重に置き換えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -180,7 +180,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "分布荷重の合力は三角形の面積なので、キューの添字ゼロとエルの積の二分の一です。作用点は固定端ビーからエルの三分の一の位置。二つを掛けると、キューの添字ゼロとエルの二乗の積を六で割った値です。",
+      "say": "1番の、キューゼロとエルの2乗の積を6で割る式です。荷重は自由端エーでゼロ、固定端ビーでキューゼロになります。全体の力は幅エル、高さキューゼロの三角形の面積です。その力は大きい端、ビーからエルの3分の1に作用します。力にこの距離を掛けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -191,7 +191,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "分布荷重の合力は、荷重を表す三角形の重心に作用します。",
+      "say": "力の大きさは荷重の三角形の面積、回転の腕は固定端から三角形の重心までの距離です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -212,7 +212,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "q₀l²/3",
-      "error_span": "q₀l²/3",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
@@ -220,7 +220,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "2q₀l²/3",
-      "error_span": "2q₀l²/3",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
@@ -228,7 +228,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "5q₀l²/6",
-      "error_span": "5q₀l²/6",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
@@ -236,7 +236,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "4q₀l²/3",
-      "error_span": "4q₀l²/3",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     }
@@ -295,5 +295,35 @@
       "audio_mode": "overview",
       "source_url": "/images/questions/batch1/736ab98fe956ba53356af391df245b4461ad04c68921d82056cb454364203721.png"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "calc",
+      "title": "三角形状の荷重で生じる曲げ",
+      "rows": [
+        [
+          "荷重の合計",
+          "q₀l/2"
+        ],
+        [
+          "固定端から重心まで",
+          "l/3"
+        ],
+        [
+          "曲げモーメントの絶対値",
+          "(q₀l/2) × (l/3) = q₀l²/6"
+        ]
+      ],
+      "caption": "自由端Aで荷重0、固定端Bで最大",
+      "pinned_numbers": [
+        "長さl",
+        "最大の分布荷重q₀"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/batch1/736ab98fe956ba53356af391df245b4461ad04c68921d82056cb454364203721.png"
   ]
 }

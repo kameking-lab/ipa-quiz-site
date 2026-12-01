@@ -149,7 +149,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。比熱は、ジュール毎キログラム毎ケルビン、比エントロピーは、ジュール毎キログラム毎ケルビン、熱拡散率は、平方メートル毎秒、の組合せです。",
+      "say": "正解は3番。単位は、その値を何で割った量なのかを考えると選べます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "比熱は一キログラムの物質の温度を一ケルビン変えるためのエネルギーなので、ジュール毎キログラム毎ケルビンです。比エントロピーも同じ単位です。熱拡散率は熱伝導率を密度と比熱の積で割ったもので、平方メートル毎秒になります。",
+      "say": "比熱と比エントロピーは、どちらも1キログラム、1ケルビン当たりのジュールです。比熱では温度を上げるのに要るエネルギーを使います。比エントロピーは、可逆過程で出入りした熱を温度で割ることから同じ単位です。熱拡散率は熱伝導率を密度と比熱で割るので、平方メートル毎秒です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番は、熱拡散率の欄が熱伝導率の単位ワット毎メートル毎ケルビンになっています。",
+      "say": "熱拡散率をメートル毎ケルビン当たりのワットとしています。この単位は熱伝導率に対応します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -183,7 +183,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番は、比熱と比エントロピーにエネルギージェイではなく仕事率ダブリューを用いています。",
+      "say": "比熱にワットを使った点が誤りです。ワットは毎秒のエネルギーで、温度を上げるのに必要な熱そのものはジュールです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -195,7 +195,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番は、比熱は面積でなく質量当たり、比エントロピーには温度の分母が必要です。熱拡散率も異なります。",
+      "say": "比熱を面積当たりにしていますが、比熱は質量当たりです。比エントロピーも、質量に加え温度で割る単位です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -206,7 +206,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "五番は、比熱が面積当たりになり、熱拡散率には熱伝導率の単位を用いています。",
+      "say": "比エントロピーの単位は合っています。比熱は平方メートルではなくキログラム当たりで、熱拡散率も熱伝導率の単位とは異なります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -217,7 +217,7 @@
       "id": "summary-16",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "熱拡散率と熱伝導率は、異なる物理量で単位も異なります。",
+      "say": "比熱と比エントロピーはジュールを質量と温度で割ります。熱拡散率は平方メートル毎秒です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -229,23 +229,23 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "比熱：J/(kg・K)／比エントロピー：J/(kg・K)／熱拡散率：W/(m・K)",
-      "error_span": "比熱：J/(kg・K)／比エントロピー：J/(kg・K)／熱拡散率：W/(m・K)",
+      "judgement_span": "熱拡散率：W/(m・K)",
+      "error_span": "熱拡散率：W/(m・K)",
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "比熱：W/(kg・K)／比エントロピー：W/kg／熱拡散率：m²/s",
-      "error_span": "比熱：W/(kg・K)／比エントロピー：W/kg／熱拡散率：m²/s",
+      "judgement_span": "比熱：W/(kg・K)",
+      "error_span": "比熱：W/(kg・K)",
       "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "比熱：J/(kg・K)／比エントロピー：J/(kg・K)／熱拡散率：m²/s",
+      "judgement_span": "熱拡散率：m²/s",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-11"
@@ -253,16 +253,16 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "比熱：J/(m²・K)／比エントロピー：J/kg／熱拡散率：W/(m²・K)",
-      "error_span": "比熱：J/(m²・K)／比エントロピー：J/kg／熱拡散率：W/(m²・K)",
+      "judgement_span": "比熱：J/(m²・K)／比エントロピー：J/kg",
+      "error_span": "比熱：J/(m²・K)／比エントロピー：J/kg",
       "reason_mode": "detailed",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "比熱：J/(m²・K)／比エントロピー：J/(kg・K)／熱拡散率：W/(m・K)",
-      "error_span": "比熱：J/(m²・K)／比エントロピー：J/(kg・K)／熱拡散率：W/(m・K)",
+      "judgement_span": "比熱：J/(m²・K)",
+      "error_span": "比熱：J/(m²・K)",
       "reason_mode": "detailed",
       "covered_by": "reason-15"
     }
@@ -302,6 +302,31 @@
       "literal": "W",
       "meaning": "英字の変数・ラベル・略号",
       "reading": "ダブリュー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-11",
+        "reason-12"
+      ],
+      "kind": "table",
+      "title": "熱に関する量のSI単位",
+      "rows": [
+        [
+          "比熱・比エントロピー",
+          "J/(kg·K)"
+        ],
+        [
+          "熱拡散率",
+          "m²/s"
+        ],
+        [
+          "熱伝導率",
+          "W/(m·K)"
+        ]
+      ],
+      "caption": "熱伝導率と熱拡散率を区別する"
     }
   ]
 }

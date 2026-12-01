@@ -155,7 +155,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。ゼロ点六四です。",
+      "say": "正解は2番、乾き度は約0点64です。乾き度は、水と蒸気が混ざった中で蒸気が占める質量の割合です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -167,7 +167,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "一キログラムに千四百キロジュール加えるので、比エンタルピーの増分は一キログラム当たり千四百キロジュールです。同じ圧力で全量を飽和蒸気にするには、二千七百六から五百五を引いた二千二百一キロジュール毎キログラムが必要です。千四百をその値で割ると、乾き度は約ゼロ点六四です。",
+      "say": "0点64を出します。圧力0点20メガパスカルで、1キログラムの飽和水に1400キロジュールを加えます。この圧力の水をすべて蒸気にするには、1キログラム当たり2706から505を引いた2201キロジュールが必要です。加えた1400を2201で割ると約0点64です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,7 +178,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "乾き度は、湿り蒸気の全質量に占める蒸気の質量の割合です。",
+      "say": "最初から沸騰する寸前の水なので、加えた熱を全量の蒸発に要る熱と比べます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -191,7 +191,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "0.44",
-      "error_span": "0.44",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -207,7 +207,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "0.71",
-      "error_span": "0.71",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -215,7 +215,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "0.76",
-      "error_span": "0.76",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -223,7 +223,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "0.84",
-      "error_span": "0.84",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     }
@@ -263,6 +263,36 @@
       "literal": "kg",
       "meaning": "原文の記号・式・書面参照",
       "reading": "キログラム"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "湿り蒸気の中の蒸気の割合",
+      "rows": [
+        [
+          "加えた熱を1 kg当たりへ",
+          "1400 kJ/kg"
+        ],
+        [
+          "全部を蒸発させる熱",
+          "2706 − 505 = 2201 kJ/kg"
+        ],
+        [
+          "乾き度",
+          "1400 ÷ 2201 ≈ 0.64"
+        ]
+      ],
+      "caption": "圧力一定で飽和水から始める",
+      "pinned_numbers": [
+        "0.20 MPa",
+        "1.0 kg",
+        "加熱1400 kJ",
+        "505 kJ/kg",
+        "2706 kJ/kg"
+      ],
+      "progressive": true
     }
   ]
 }

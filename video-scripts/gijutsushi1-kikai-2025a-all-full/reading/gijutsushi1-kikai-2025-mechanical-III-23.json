@@ -149,7 +149,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は五番。エスを一定に保ち、大文字のティーをピーで偏微分した値は、ピーを一定に保ち、ブイをエスで偏微分した値、と表す式です。",
+      "say": "正解は5番。2種類の変数から決まる量では、条件がそろえば、2回の微分の順序を交換できます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "比エンタルピーの微小変化は、温度と比エントロピーの微小変化の積と、比体積と圧力の微小変化の積の和です。比エンタルピーを一度ずつ比エントロピーと圧力で偏微分する順序を入れ替えても同じなので、五番の二つの偏微分が等しくなります。",
+      "say": "5番は、温度を圧力で変えた割合と、比体積を比エントロピーで変えた割合を結びます。比エンタルピーの式では、比エントロピーを変えるときの係数が温度、圧力を変えるときの係数が比体積です。どちらの順に微分しても同じなので、2つの割合が等しくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "偏微分では、変化させる変数と一定に保つ変数を必ず組にして確認します。",
+      "say": "比エンタルピーを比エントロピーと圧力の両方で微分します。問題では、どちらを固定して微分するかが決め手です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -183,32 +183,32 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "(∂p/∂T)_v＝(∂v/∂s)_T",
-      "error_span": "(∂p/∂T)_v＝(∂v/∂s)_T",
+      "judgement_span": "(∂v/∂s)_T",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "(∂T/∂v)_s＝(∂v/∂s)_p",
-      "error_span": "(∂T/∂v)_s＝(∂v/∂s)_p",
+      "judgement_span": "(∂T/∂v)_s",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "(∂T/∂v)_s＝(∂s/∂v)_p",
-      "error_span": "(∂T/∂v)_s＝(∂s/∂v)_p",
+      "judgement_span": "(∂s/∂v)_p",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "(∂p/∂T)_v＝−(∂v/∂s)_T",
-      "error_span": "(∂p/∂T)_v＝−(∂v/∂s)_T",
+      "judgement_span": "−(∂v/∂s)_T",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -281,6 +281,32 @@
       "literal": "(∂T/∂p)_s＝(∂v/∂s)_p",
       "meaning": "選択肢の式",
       "reading": "エスを一定に保ち、大文字のティーをピーで偏微分した値は、ピーを一定に保ち、ブイをエスで偏微分した値"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "steps",
+      "title": "比エンタルピーから関係式を出す",
+      "rows": [
+        [
+          "微小な変化",
+          "dh = T ds ＋ v dp"
+        ],
+        [
+          "sで微分",
+          "T、その後pで微分 → (∂T/∂p)ₛ"
+        ],
+        [
+          "pで微分",
+          "v、その後sで微分 → (∂v/∂s)ₚ"
+        ],
+        [
+          "順序を交換",
+          "両方が等しい"
+        ]
+      ],
+      "caption": "変数は比エントロピーsと圧力p"
     }
   ]
 }

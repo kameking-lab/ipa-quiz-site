@@ -169,7 +169,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。三十二と、エルの添字一と、ティーの添字一と、ティーの添字二の和の積と、エルの添字二と、ティーの添字二の積の和の積を、パイと、ジーと、ディーの四乗の積で割った値、と表す式です。",
+      "say": "正解は4番。自由端までのねじれは、途中のトルクを境に軸を2区間に分け、角度を足して求めます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -180,7 +180,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "壁から第一の作用点までは二つのトルクを両方伝え、そこから自由端までは第二のトルクだけを伝えます。各区間でトルクと長さを掛け、横弾性係数と断面二次極モーメントの積で割り、二つのねじれ角を足します。中実円断面の断面二次極モーメントは、パイと直径の四乗の積を三十二で割ったものです。",
+      "say": "壁から最初の点までは、同じ向きのティー1とティー2を両方支えます。その先はティー2だけです。各区間でそのトルクと長さを掛け、横弾性係数ジーと断面二次極モーメントで割ります。中実円では後者が、円周率と直径の4乗の積を32で割った値なので、答えの分子には32が掛かります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -191,7 +191,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "同じ断面の軸でも、断面を通るトルクは区間ごとに異なります。",
+      "say": "壁に近い区間では2つのトルクを足し、自由端に近い区間では先端のトルクだけを使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -203,24 +203,24 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "16(l₁T₁＋l₂T₂)/(πGd⁴)",
-      "error_span": "16(l₁T₁＋l₂T₂)/(πGd⁴)",
+      "judgement_span": "16(",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "32(l₁T₁＋l₂T₂)/(πGd⁴)",
-      "error_span": "32(l₁T₁＋l₂T₂)/(πGd⁴)",
+      "judgement_span": "l₁T₁＋l₂T₂",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "64(l₁T₁＋l₂T₂)/(πGd⁴)",
-      "error_span": "64(l₁T₁＋l₂T₂)/(πGd⁴)",
+      "judgement_span": "64(",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
@@ -235,8 +235,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "64{l₁(T₁＋T₂)＋l₂T₂}/(πGd⁴)",
-      "error_span": "64{l₁(T₁＋T₂)＋l₂T₂}/(πGd⁴)",
+      "judgement_span": "64{",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     }
@@ -290,5 +290,41 @@
       "audio_mode": "overview",
       "source_url": "/images/questions/batch1/485bf28c23673ed2e2b0c8ea0f0da1b50475df962b51b13fc030f17f7069ad34.png"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "calc",
+      "title": "軸を2区間に分けてねじれ角を求める",
+      "rows": [
+        [
+          "壁側の区間",
+          "θ₁ = l₁(T₁＋T₂)/(GJ)"
+        ],
+        [
+          "先端側の区間",
+          "θ₂ = l₂T₂/(GJ)"
+        ],
+        [
+          "断面の値",
+          "J = πd⁴/32"
+        ],
+        [
+          "自由端のねじれ",
+          "θ₁＋θ₂"
+        ]
+      ],
+      "caption": "同じ向きのトルク、中実丸棒",
+      "pinned_numbers": [
+        "区間l₁・l₂",
+        "トルクT₁・T₂",
+        "直径d",
+        "横弾性係数G"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/batch1/485bf28c23673ed2e2b0c8ea0f0da1b50475df962b51b13fc030f17f7069ad34.png"
   ]
 }

@@ -148,7 +148,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。イプシロンの添字シータは、二から、ニューを引いた値と、ピーと、アールの積を、二と、イーと、ティーの積で割った値、イプシロンの添字ゼットは、一から、二と、ニューの積を引いた値と、ピーと、アールの積を、二と、イーと、ティーの積で割った値、と表す式です。",
+      "say": "正解は2番。空気を入れた筒は横に膨らみ、ふたも外へ押されます。そのため2方向のひずみが生じます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "周方向応力は内圧と半径の積を肉厚で割った値で、閉じた端に働く圧力を支える軸方向応力はその半分です。それぞれの応力から、もう一方の応力とポアソン比の積を引き、縦弾性係数で割ります。これで周方向、軸方向ともにひずみが求まります。",
+      "say": "2番は、周方向と軸方向の両方にポアソン効果を入れた式です。内圧ピーと半径アールの積を肉厚ティーで割ると周方向の応力です。ふたを支える軸方向の応力はその半分です。一方を引くと横が縮むので、各方向の応力から、もう一方の応力にポアソン比を掛けた分を引き、縦弾性係数で割ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "二方向の応力によるポアソン効果を含めてひずみを計算します。",
+      "say": "閉じた薄い筒では軸方向の応力は周方向の半分です。各方向のひずみは、もう一方の応力にも影響されます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -182,15 +182,15 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ε_θ＝(2−ν)pr/(Et)、ε_z＝(1−2ν)pr/(Et)",
-      "error_span": "ε_θ＝(2−ν)pr/(Et)、ε_z＝(1−2ν)pr/(Et)",
+      "judgement_span": "pr/(Et)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "ε_θ＝(2−ν)pr/(2Et)、ε_z＝(1−2ν)pr/(2Et)",
+      "judgement_span": "ε_z＝(1−2ν)pr/(2Et)",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-11"
@@ -198,24 +198,24 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ε_θ＝(2−ν)pr/(2Et)、ε_z＝(1−ν)pr/(2Et)",
-      "error_span": "ε_θ＝(2−ν)pr/(2Et)、ε_z＝(1−ν)pr/(2Et)",
+      "judgement_span": "ε_z＝(1−ν)pr/(2Et)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ε_θ＝(1−ν)pr/(2Et)、ε_z＝(2−ν)pr/(2Et)",
-      "error_span": "ε_θ＝(1−ν)pr/(2Et)、ε_z＝(2−ν)pr/(2Et)",
+      "judgement_span": "ε_θ＝(1−ν)pr/(2Et)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ε_θ＝(1−2ν)pr/(2Et)、ε_z＝(2−ν)pr/(2Et)",
-      "error_span": "ε_θ＝(1−2ν)pr/(2Et)、ε_z＝(2−ν)pr/(2Et)",
+      "judgement_span": "ε_θ＝(1−2ν)pr/(2Et)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     }
@@ -265,6 +265,36 @@
       "literal": "両端を閉じた薄肉円筒圧力容器（半径 r、肉厚 t、r≫t）に内圧 p が作用している。両端から十分離れた円筒部分における円周方向ひずみ ε_θ と軸方向ひずみ ε_z の組合せとして、最も適切なものはどれか。ただし、縦弾性係数は E、ポアソン比は ν とし、円筒の肉厚は薄いので平面応力状態を仮定する。",
       "meaning": "設問の式・変数・条件",
       "reading": "両端を閉じた薄肉円筒圧力容器に内圧ピーがかかっています。半径アールは肉厚ティーよりはるかに大きいとします。両端から十分離れた円筒部分の円周方向ひずみ、イプシロンの添字シータと、軸方向ひずみ、イプシロンの添字ゼットの組合せとして、最も適切なものはどれか。縦弾性係数をイー、ポアソン比をニューとし、肉厚が薄いため平面応力状態を仮定します。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "閉じた薄肉円筒の2方向のひずみ",
+      "rows": [
+        [
+          "応力",
+          "σθ = pr/t、σz = pr/(2t)"
+        ],
+        [
+          "周方向",
+          "(σθ − νσz)/E = (2−ν)pr/(2Et)"
+        ],
+        [
+          "軸方向",
+          "(σz − νσθ)/E = (1−2ν)pr/(2Et)"
+        ]
+      ],
+      "caption": "端から十分離れた平面応力状態",
+      "pinned_numbers": [
+        "内圧p",
+        "半径r",
+        "肉厚t",
+        "縦弾性係数E",
+        "ポアソン比ν"
+      ],
+      "progressive": true
     }
   ]
 }

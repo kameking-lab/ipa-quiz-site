@@ -169,7 +169,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。小文字のエルが、引張強さを密度と重力加速度の積で割った値より小さいという条件です。",
+      "say": "正解は4番。つり下げた棒の上端には、その下の棒全体の重さがかかります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -180,7 +180,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "上端ほど下にある棒の重さを多く支えます。上端にかかる全自重は密度と断面積と長さと重力加速度の積です。断面積で割った引張応力は、密度と長さと重力加速度の積です。この応力が引張強さに達すると破断するので、長さは引張強さを密度と重力加速度の積で割った値より小さくします。",
+      "say": "長さの上限は、引張強さを密度と重力加速度で割った値です。直径から決まる断面積に長さを掛けると体積です。それに密度と重力加速度を掛けて重さを出します。応力は重さを断面積で割るので、断面積が消えます。この応力が引張強さに達する前の長さにします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -191,7 +191,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "自重を支える断面積が重量にも応力の計算にも現れ、打ち消し合います。",
+      "say": "太い棒ほど重くなりますが、支える面積も増えます。自重だけなら、この2つが打ち消し合います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -203,24 +203,24 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "l＜4σ_B/(πd²ρg)",
-      "error_span": "l＜4σ_B/(πd²ρg)",
+      "judgement_span": "πd²ρg",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "l＜σ_B/(πd²ρg)",
-      "error_span": "l＜σ_B/(πd²ρg)",
+      "judgement_span": "πd²ρg",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "l＜4σ_B/(ρg)",
-      "error_span": "l＜4σ_B/(ρg)",
+      "judgement_span": "4σ_B",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
@@ -235,8 +235,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "l＜σ_B/(4ρg)",
-      "error_span": "l＜σ_B/(4ρg)",
+      "judgement_span": "4ρg",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     }
@@ -290,5 +290,37 @@
       "audio_mode": "overview",
       "source_url": "/images/questions/batch1/8a324198a7eafb6d339848443e7af2dfee6e5bbdc80abe98ac9e227e9f9b61f9.png"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "calc",
+      "title": "丸棒が自重で壊れない長さ",
+      "rows": [
+        [
+          "棒の重さ",
+          "ρ × 断面積 × l × g"
+        ],
+        [
+          "上端の応力",
+          "重さ ÷ 断面積 = ρgl"
+        ],
+        [
+          "破断しない条件",
+          "ρgl ＜ σᵦ → l ＜ σᵦ/(ρg)"
+        ]
+      ],
+      "caption": "上端が棒全体の重さを支える",
+      "pinned_numbers": [
+        "密度ρ",
+        "重力加速度g",
+        "引張強さσᵦ",
+        "長さl"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/batch1/8a324198a7eafb6d339848443e7af2dfee6e5bbdc80abe98ac9e227e9f9b61f9.png"
   ]
 }

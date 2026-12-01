@@ -155,7 +155,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。ゼロ点七七です。",
+      "say": "正解は4番、効率は約0点77です。送風機に入れた動力のうち、空気を速くすることに使われた割合を求めます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -167,7 +167,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "出口と入口の圧力が同じで、室内側の流速はゼロとみなせます。有効動力は、出口の質量流量に、速度の二乗の半分を掛けた値です。質量流量は密度と出口面積と速度の積なので、代入すると約四百六十三ワットです。入力六百ワットで割ると、効率は約ゼロ点七七です。",
+      "say": "出口の直径0点3メートル、速さは毎秒22メートルです。円の面積に速さと密度1点23を掛けると、1秒に出る空気の重さが出ます。圧力は入口も出口も大気圧、入口の速さはほぼゼロなので、出口の運動エネルギーだけを数えます。毎秒では約463ワットです。入力の600ワットで割ると0点77です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,7 +178,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "圧力差がない区間では、出口で流体が持ち去る運動エネルギーの割合を考えます。",
+      "say": "この条件では圧力の上昇ではなく、出口で増えた運動エネルギーを有効動力にします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -191,7 +191,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "0.03",
-      "error_span": "0.03",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -199,7 +199,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "0.04",
-      "error_span": "0.04",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -207,7 +207,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "0.07",
-      "error_span": "0.07",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -223,7 +223,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "1.00",
-      "error_span": "1.00",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     }
@@ -258,6 +258,39 @@
       "literal": "m",
       "meaning": "単位",
       "reading": "メートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "軸流ファンが空気に渡す動力",
+      "rows": [
+        [
+          "出口面積",
+          "π × 0.30²/4 ≈ 0.0707 m²"
+        ],
+        [
+          "毎秒の空気の質量",
+          "1.23 × 0.0707 × 22 ≈ 1.91 kg/s"
+        ],
+        [
+          "有効動力",
+          "1.91 × 22²/2 ≈ 463 W"
+        ],
+        [
+          "効率",
+          "463 ÷ 600 ≈ 0.77"
+        ]
+      ],
+      "caption": "入口と出口の圧力は同じ、入口速度は0",
+      "pinned_numbers": [
+        "入力0.60 kW",
+        "d = 0.30 m",
+        "U = 22 m/s",
+        "ρ = 1.23 kg/m³"
+      ],
+      "progressive": true
     }
   ]
 }

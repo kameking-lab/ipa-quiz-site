@@ -180,7 +180,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は五番。アールの添字ビーはアールの添字エーより大きく、アールの添字シー未満、と表す式です。",
+      "say": "正解は5番。頂点間、頂点と中点の間、向かい合う中点間の順に、合成抵抗が大きくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -191,7 +191,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "エーでは対称な二頂点が等電位なので、その間の辺に電流は流れず、合成抵抗はアールの半分です。ビーは頂点から反対側の辺の中点までで、合成抵抗は八分の五アール。シーは向かい合う二辺の中点間で、四分の三アール。したがってエー、ビー、シーの順に大きくなります。",
+      "say": "各辺の抵抗はアールです。同じ電位の頂点は一つにまとめられます。エーでは直接の辺と、2辺を通る2本の道が並列で、合成は2分の1アール。ビーでは対称な2頂点までが8分の3アール、その2頂点から中点までは4分の1アールで、足すと8分の5です。シーは、4分の1アールの部分が3つ直列で、4分の3です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -202,7 +202,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "対称な回路では、等電位の点をまとめると抵抗を求めやすくなります。",
+      "say": "対称で電位が等しい頂点をまとめます。同じ電位どうしを結ぶ辺には、電流が流れません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -215,23 +215,23 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "R_b＜R_c＜R_a",
-      "error_span": "R_b＜R_c＜R_a",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "R_a＜R_c＜R_b",
-      "error_span": "R_a＜R_c＜R_b",
+      "judgement_span": "R_c＜R_b",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "R_c＜R_a＜R_b",
-      "error_span": "R_c＜R_a＜R_b",
+      "judgement_span": "R_c＜R_a",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -239,7 +239,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "R_c＜R_b＜R_a",
-      "error_span": "R_c＜R_b＜R_a",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -301,5 +301,40 @@
       "audio_mode": "overview",
       "source_url": "/images/questions/batch1/0c38c43443ce4cd28d009ade0152f8caa064e140b4fb7a3460d5722866508f90.png"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "calc",
+      "title": "正四面体回路の合成抵抗",
+      "rows": [
+        [
+          "頂点間 (a)",
+          "R と 2R と 2R の並列 → R/2"
+        ],
+        [
+          "頂点・中点間 (b)",
+          "R/2 と 3R/2 の並列 ＋ R/4 → 5R/8"
+        ],
+        [
+          "対辺の中点間 (c)",
+          "R/4 ＋ R/4 ＋ R/4 → 3R/4"
+        ],
+        [
+          "小さい順",
+          "4R/8 ＜ 5R/8 ＜ 6R/8"
+        ]
+      ],
+      "caption": "辺の中点では抵抗も半分になる",
+      "pinned_numbers": [
+        "各辺R",
+        "半辺R/2",
+        "端点A・B"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/batch1/0c38c43443ce4cd28d009ade0152f8caa064e140b4fb7a3460d5722866508f90.png"
   ]
 }

@@ -160,7 +160,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は五番。百十一、ワット毎平方メートルです。",
+      "say": "正解は5番、1平方メートル当たり約111ワット。熱は、室内の空気から窓に入り、ガラスを通って外の空気へ出ていきます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -173,7 +173,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "熱抵抗は室内側の熱伝達率五の逆数、ガラス厚さゼロ点ゼロゼロ四メートルを熱伝導率一点一で割った値、室外側の熱伝達率十五の逆数の和です。その値は約ゼロ点二七です。室内と外気の温度差三十度をこれで割ると、約百十一ワット毎平方メートルです。",
+      "say": "温度差は20度からマイナス10度を引いて30度です。室内の境界では5の逆数、ガラスは厚さを0点004メートルに直して1点1で割ります。外気側は15の逆数です。3つの熱抵抗を足すと約0点2703。温度差30をこれで割ると、1平方メートル当たり約111ワットになります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -184,7 +184,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "窓の熱移動には、空気とガラスの境界の熱抵抗も含めます。",
+      "say": "ガラス自体が薄くても、両側の空気との境界に抵抗があります。3つの抵抗を足してから温度差を割ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -197,7 +197,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "0.11 W/m²",
-      "error_span": "0.11 W/m²",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -205,7 +205,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "7.7 W/m²",
-      "error_span": "7.7 W/m²",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -213,7 +213,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "30 W/m²",
-      "error_span": "30 W/m²",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -221,7 +221,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "37 W/m²",
-      "error_span": "37 W/m²",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -279,6 +279,41 @@
       "literal": "W/m²",
       "meaning": "原文の記号・式・書面参照",
       "reading": "ワット毎平方メートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "ガラス窓の定常熱流束",
+      "rows": [
+        [
+          "温度差",
+          "20 − (−10) = 30 K"
+        ],
+        [
+          "3つの熱抵抗",
+          "1/5.0 ＋ 0.004/1.1 ＋ 1/15"
+        ],
+        [
+          "合計",
+          "約0.2703 m²·K/W"
+        ],
+        [
+          "熱流束",
+          "30 ÷ 0.2703 ≈ 111 W/m²"
+        ]
+      ],
+      "caption": "室内の空気 → ガラス → 外気",
+      "pinned_numbers": [
+        "20 ℃",
+        "−10 ℃",
+        "厚さ4 mm",
+        "λ = 1.1",
+        "h内 = 5.0",
+        "h外 = 15"
+      ],
+      "progressive": true
     }
   ]
 }

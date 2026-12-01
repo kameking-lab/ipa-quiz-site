@@ -197,7 +197,7 @@
       "id": "reveal-14",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。記述イと記述ウです。",
+      "say": "正解は3番、イとウです。酸の強さを比べるには、水に水素イオンをどのくらい渡しやすいかを考えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -208,7 +208,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "イとウが正しい記述です。アは水中でフッ化水素が塩化水素より弱い酸なので誤り。エは共役塩基の共鳴安定化によりフェノールがエタノールより強い酸なので誤りです。",
+      "say": "イは正しいです。酢酸の水素をフッ素に置き換えたトリフルオロ酢酸では、フッ素が電子を引き、酸から水素イオンが外れた後が安定になります。ウも正しく、エタノールは酢酸より弱い酸です。アでは塩化水素のほうが強く、エではフェノールのほうがエタノールより強いので、両方とも逆です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -220,7 +220,7 @@
       "id": "summary-16",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "酸から水素イオンが離れた後の構造の安定性も、酸の強さに影響します。",
+      "say": "酸から水素イオンが取れた後の負電荷が安定するほど、水素イオンを渡しやすくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -233,7 +233,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア、イ",
-      "error_span": "ア、イ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     },
@@ -241,7 +241,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア、ウ",
-      "error_span": "ア、ウ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     },
@@ -257,7 +257,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "イ、エ",
-      "error_span": "イ、エ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     },
@@ -265,7 +265,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ウ、エ",
-      "error_span": "ウ、エ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     }
@@ -320,6 +320,32 @@
       "literal": "HF",
       "meaning": "原文の記号・式・書面参照",
       "reading": "フッ化水素"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-15",
+      "kind": "table",
+      "title": "希薄な水溶液中で強い酸を比べる",
+      "rows": [
+        [
+          "ア",
+          "誤、塩化水素のほうが強い"
+        ],
+        [
+          "イ",
+          "正、トリフルオロ酢酸 ＞ 酢酸"
+        ],
+        [
+          "ウ",
+          "正、酢酸 ＞ エタノール"
+        ],
+        [
+          "エ",
+          "誤、フェノールのほうが強い"
+        ]
+      ],
+      "caption": "原文の比較の向きが合うのはイとウ"
     }
   ]
 }

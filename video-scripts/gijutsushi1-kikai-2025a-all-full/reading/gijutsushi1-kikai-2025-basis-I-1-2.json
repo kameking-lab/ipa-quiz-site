@@ -202,7 +202,7 @@
       "id": "reveal-14",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。記述アは、正しい、記述イは、正しい、記述ウは、誤っている、記述エは、誤っている、の組合せです。",
+      "say": "正解は4番。アとイが正しく、ウとエは誤りです。仕事を計画して進めた後、結果を確かめ、次の進め方に反映します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -213,7 +213,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ピーイコールプラン、計画、ディーイコールドゥ、実行、シーイコールチェック、評価、確認、エーイコールアクト、改善、です。ア、イが正しく、ウ、エが誤りです。",
+      "say": "アのプランは、目標と手順を定める計画です。イのドゥーは実行。ウのシーは選ぶという意味のチューズではなく、結果を見るチェックです。エのエーは達成するという意味のアチーブではなく、チェックを受けて改善するアクトです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -227,7 +227,7 @@
       "id": "summary-16",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "評価で得た結果を、改善して次の計画に戻します。",
+      "say": "計画、実行、確認、改善と進み、改善を取り入れて次の計画を作ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -239,24 +239,24 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ア：誤／イ：誤／ウ：誤／エ：正",
-      "error_span": "ア：誤／イ：誤／ウ：誤／エ：正",
+      "judgement_span": "ア：誤／イ：誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ア：誤／イ：正／ウ：正／エ：正",
-      "error_span": "ア：誤／イ：正／ウ：正／エ：正",
+      "judgement_span": "ウ：正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ア：正／イ：正／ウ：正／エ：誤",
-      "error_span": "ア：正／イ：正／ウ：正／エ：誤",
+      "judgement_span": "ウ：正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     },
@@ -271,8 +271,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ア：正／イ：正／ウ：誤／エ：正",
-      "error_span": "ア：正／イ：正／ウ：誤／エ：正",
+      "judgement_span": "エ：正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     }
@@ -382,6 +382,32 @@
       "literal": "・",
       "meaning": "中点",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-15",
+      "kind": "steps",
+      "title": "PDCAを1周させる",
+      "rows": [
+        [
+          "P Plan",
+          "目標と手順を定める"
+        ],
+        [
+          "D Do",
+          "実行する"
+        ],
+        [
+          "C Check",
+          "結果を評価・確認"
+        ],
+        [
+          "A Act",
+          "改善する"
+        ]
+      ],
+      "caption": "改善した内容を次のPlanへ反映"
     }
   ]
 }

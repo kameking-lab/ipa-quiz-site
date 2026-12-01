@@ -170,7 +170,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。ピーの二乗と、エルの三乗の積を、六と、イーと、アイの積で割った値、と表す式です。",
+      "say": "正解は3番。ゆっくり加えた荷重がはりを曲げると、その仕事がはりの中に弾性のエネルギーとして蓄えられます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -181,7 +181,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "片持ちはりの先端たわみは、荷重ピーと長さエルの三乗の積を、三と曲げ剛性の積で割った値です。弾性範囲ではたわみが荷重に比例するので、蓄積エネルギーは最終荷重と先端たわみの積の半分です。したがって、ピーの二乗とエルの三乗の積を、六と曲げ剛性の積で割ります。",
+      "say": "ピーの2乗、長さの3乗を、曲げ剛性の6倍で割る式です。先端に荷重ピーがかかると、たわみはピーに長さの3乗を掛け、曲げ剛性の3倍で割った値です。荷重はゼロからピーまでたわみに比例して増えるので、仕事は最終荷重とたわみの積の半分です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -192,7 +192,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "荷重をゼロから増やした仕事は、最終荷重と変位の積の半分です。",
+      "say": "弾性範囲では、力と変位のグラフは直線です。はりにした仕事はその下の三角形の面積です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -204,16 +204,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "P²l³/(24EI)",
-      "error_span": "P²l³/(24EI)",
+      "judgement_span": "24EI",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "P²l³/(12EI)",
-      "error_span": "P²l³/(12EI)",
+      "judgement_span": "12EI",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
@@ -228,16 +228,16 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "P²l³/(3EI)",
-      "error_span": "P²l³/(3EI)",
+      "judgement_span": "3EI",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "2P²l³/(3EI)",
-      "error_span": "2P²l³/(3EI)",
+      "judgement_span": "2P²",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     }
@@ -311,5 +311,36 @@
       "audio_mode": "overview",
       "source_url": "/images/questions/batch1/af86bf5623e51a7842275d1514730e62bffee5c598c98b0f8da0fd5deecee63d.png"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "calc",
+      "title": "片持ちはりに蓄えられるエネルギー",
+      "rows": [
+        [
+          "先端のたわみ",
+          "δ = Pl³/(3EI)"
+        ],
+        [
+          "力がする仕事",
+          "Pδ/2"
+        ],
+        [
+          "ひずみエネルギー",
+          "P²l³/(6EI)"
+        ]
+      ],
+      "caption": "荷重を0からゆっくり増やす",
+      "pinned_numbers": [
+        "先端の荷重P",
+        "長さl",
+        "曲げ剛性EI"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/batch1/af86bf5623e51a7842275d1514730e62bffee5c598c98b0f8da0fd5deecee63d.png"
   ]
 }

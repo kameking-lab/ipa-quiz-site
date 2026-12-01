@@ -154,7 +154,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は五番。すずは九十五点八パーセント、銀は三点二八パーセント、銅はゼロ点九二八パーセントです。",
+      "say": "正解は5番。すず95点8パーセント、銀3点28パーセント、銅0点928パーセントです。質量から原子の個数に比例する量へ直します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -166,7 +166,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "合金を百グラムとすると、すずは九十六点五を百十八点七で割って約ゼロ点八一三モルです。銀は約ゼロ点ゼロ二七八モル、銅は約ゼロ点ゼロゼロ七八七モルです。それぞれを合計の約ゼロ点八四九モルで割ると、九十五点八、三点二八、ゼロ点九二八パーセントに近くなります。",
+      "say": "全体を100グラムとすると、すず96点5グラム、銀3グラム、銅0点5グラムです。それぞれ118点7、107点8、63点5で割ると、約0点813、0点0278、0点00787モルです。合計は約0点849モル。各成分のモル数を合計で割り、百分率にすると5番に近くなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -177,7 +177,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "質量分率を物質量に換算してから、全体に対する割合を求めます。",
+      "say": "原子1個当たりが軽い銅は、同じ質量でも原子の個数が多くなります。だから銅のモル分率は質量分率より大きくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -189,16 +189,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "すず：97.0／銀：2.74／銅：0.269",
-      "error_span": "すず：97.0／銀：2.74／銅：0.269",
+      "judgement_span": "すず：97.0",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "すず：97.0／銀：2.34／銅：0.662",
-      "error_span": "すず：97.0／銀：2.34／銅：0.662",
+      "judgement_span": "銀：2.34",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -206,15 +206,15 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "すず：96.5／銀：3.00／銅：0.500",
-      "error_span": "すず：96.5／銀：3.00／銅：0.500",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "すず：95.8／銀：3.82／銅：0.375",
-      "error_span": "すず：95.8／銀：3.82／銅：0.375",
+      "judgement_span": "銅：0.375",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -247,6 +247,38 @@
       "literal": "%",
       "meaning": "百分率",
       "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "合金の質量分率からモル分率へ",
+      "rows": [
+        [
+          "すず",
+          "96.5 ÷ 118.7 ≈ 0.813 mol"
+        ],
+        [
+          "銀",
+          "3.00 ÷ 107.8 ≈ 0.0278 mol"
+        ],
+        [
+          "銅",
+          "0.500 ÷ 63.5 ≈ 0.00787 mol"
+        ],
+        [
+          "各成分 ÷ 合計",
+          "約95.8％、3.28％、0.928％"
+        ]
+      ],
+      "caption": "合金を100 gとおく",
+      "pinned_numbers": [
+        "Sn 96.5 g／118.7",
+        "Ag 3.00 g／107.8",
+        "Cu 0.500 g／63.5"
+      ],
+      "progressive": true
     }
   ]
 }

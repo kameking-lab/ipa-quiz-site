@@ -199,7 +199,7 @@
       "id": "reveal-14",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。記述アは、まる、正しい、記述イは、まる、正しい、記述ウは、まる、正しい、記述エは、ばつ、誤っている、の組合せです。",
+      "say": "正解は3番、ア、イ、ウは正しく、エは誤りです。技術士の名前を使うときは、登録された専門の部門を確認します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -210,7 +210,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "登録を受けていない技術部門の表示は禁じられており、他の技術士の下で三年間経験を積むことで表示できるという規定はありません。",
+      "say": "アの信用を傷つけない義務と、イの秘密を守る義務は法律にあります。イは資格を離れた後も続きます。ウは安全や環境など公益を害さないよう努める義務です。エは登録部門の明示までは合っていますが、3年経験すれば未登録部門も表示できるという但し書きが誤りです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -222,7 +222,7 @@
       "id": "summary-16",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "名称を表示するときは、登録を受けた技術部門を明示します。",
+      "say": "業務で技術士の名称を使うときは登録部門を明示します。指導の下での実務経験が、登録に代わる制度はありません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -234,16 +234,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ア：○／イ：○／ウ：×／エ：×",
-      "error_span": "ア：○／イ：○／ウ：×／エ：×",
+      "judgement_span": "ウ：×",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ア：×／イ：×／ウ：○／エ：○",
-      "error_span": "ア：×／イ：×／ウ：○／エ：○",
+      "judgement_span": "エ：○",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     },
@@ -258,16 +258,16 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ア：×／イ：×／ウ：×／エ：○",
-      "error_span": "ア：×／イ：×／ウ：×／エ：○",
+      "judgement_span": "ア：×／イ：×",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ア：○／イ：×／ウ：×／エ：×",
-      "error_span": "ア：○／イ：×／ウ：×／エ：×",
+      "judgement_span": "イ：×／ウ：×",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     }
@@ -328,6 +328,32 @@
     {
       "claim": "登録を受けていない技術部門の表示は禁じられており、他の技術士の下で3年間経験を積むことで表示できるという規定はありません。",
       "source": "https://laws.e-gov.go.jp/law/358AC0000000025"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-15",
+      "kind": "table",
+      "title": "技術士と技術士補の義務",
+      "rows": [
+        [
+          "ア",
+          "正、信用を傷つけない"
+        ],
+        [
+          "イ",
+          "正、離職等の後も秘密を守る"
+        ],
+        [
+          "ウ",
+          "正、公益を害さないよう努める"
+        ],
+        [
+          "エ",
+          "誤、技術士は登録した部門を表示"
+        ]
+      ],
+      "caption": "エは未登録部門も表示できるとした点が誤り"
     }
   ]
 }

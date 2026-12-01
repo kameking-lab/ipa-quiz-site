@@ -227,7 +227,7 @@
       "id": "reveal-16",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。二個です。",
+      "say": "正解は3番、2個です。壊れた物を直してまた使うことと、材料に戻して別の物を作ることを区別します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -239,7 +239,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "適切なのはアとエの二つです。イとウは再使用と再生利用の定義が逆で、オは再使用を再生利用に先立たせる原則と異なります。",
+      "say": "アは、廃棄物などのうち役立つものを循環資源とするので適切です。エも、燃やして熱を得る熱回収を説明しているので適切です。イの製品を使い直すことは再使用、ウの材料に戻すことは再生利用です。オは、この2つの優先順位も逆です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -251,7 +251,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番は、不適切です。イ、ウ、オが誤りであり、四つは適切ではありません。",
+      "say": "4個にはなりません。イとウだけでも、再使用を再生利用とし、再生利用を再使用とした2か所の誤りがあります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -263,7 +263,7 @@
       "id": "reason-19",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番は、不適切です。ア、エ以外の三記述は誤りで、適切なものは二つです。",
+      "say": "3個と数えると、発生抑制の次に再生利用を置いたオも数えてしまいます。発生抑制の次は再使用です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -275,7 +275,7 @@
       "id": "reason-20",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番は、不適切です。アとエの両方が適切なので、一つではありません。",
+      "say": "1個では、役に立つ廃棄物を循環資源とするアと、燃焼で熱を得るエの両方を数え切れません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -287,7 +287,7 @@
       "id": "reason-21",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "五番は、不適切です。アとエが適切です。処理の基本的な優先順位は発生抑制、再使用、再生利用、熱回収、適正処分です。環境負荷の観点からこの順序によらない場合もあります。",
+      "say": "0個ではありません。アは資源の定義、エは熱回収の定義に沿っています。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -298,7 +298,7 @@
       "id": "summary-22",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "発生抑制に続くのは、物をそのまま使い直す再使用です。",
+      "say": "適切なのはアとエ。処理の原則は、発生抑制、再使用、再生利用、熱回収、適正処分の順です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -312,7 +312,7 @@
       "verdict": "incorrect",
       "judgement_span": "4",
       "error_span": "4",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-18"
     },
     {
@@ -336,7 +336,7 @@
       "verdict": "incorrect",
       "judgement_span": "1",
       "error_span": "1",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-20"
     },
     {
@@ -344,7 +344,7 @@
       "verdict": "incorrect",
       "judgement_span": "0",
       "error_span": "0",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-21"
     }
   ],
@@ -429,6 +429,32 @@
     {
       "claim": "適切なのはアとエの2つです。イとウは再使用と再生利用の定義が逆で、オは再使用を再生利用に先立たせる原則と異なります。",
       "source": "https://www.env.go.jp/recycle/circul/kihonho/law.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-17",
+      "kind": "steps",
+      "title": "循環型社会の処理順位",
+      "rows": [
+        [
+          "1. 発生抑制",
+          "ごみの発生を減らす"
+        ],
+        [
+          "2. 再使用",
+          "製品・部品を再び使う"
+        ],
+        [
+          "3. 再生利用",
+          "原材料に利用する"
+        ],
+        [
+          "4 → 5",
+          "熱回収 → 適正処分"
+        ]
+      ],
+      "caption": "環境負荷の観点から順序によらない場合もある"
     }
   ]
 }

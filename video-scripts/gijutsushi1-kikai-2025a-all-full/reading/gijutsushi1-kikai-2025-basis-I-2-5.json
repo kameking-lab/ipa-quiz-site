@@ -186,7 +186,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。六十四パーセントです。",
+      "say": "正解は4番、64パーセントです。回線の上限に対して、実際には何割の速さで送れたかを出します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -198,7 +198,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "二百五十メガバイトを十分の八に圧縮すると二百メガバイトです。一バイトは八ビットなので、千六百メガビットとなります。二十五秒で送ると実効速度は毎秒六十四メガビットです。回線速度の毎秒百メガビットで割ると、六十四パーセントです。",
+      "say": "元の250メガバイトを0点8倍すると200メガバイトです。1バイトは8ビットなので、1600メガビット。25秒で割ると毎秒64メガビットで送ったことになります。回線の上限は毎秒100メガビットなので、64を100で割り、百分率で64パーセントです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "実効速度と回線速度の単位をビット毎秒にそろえて比べます。",
+      "say": "圧縮後のデータをビットに直し、時間で割ってから、回線の上限と比べます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -222,7 +222,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "8%",
-      "error_span": "8%",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -230,7 +230,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "10%",
-      "error_span": "10%",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -238,7 +238,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "16%",
-      "error_span": "16%",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -254,7 +254,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "80%",
-      "error_span": "80%",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -284,6 +284,39 @@
       "literal": "通信回線を用いてデータを伝送する際に必要となる時間を伝送時間と呼び、伝送時間を求めるには、次の計算式を用いる。\n伝送時間＝伝送データ量（ビット）÷［データ伝送速度（ビット/秒）×回線利用率］\nここで、データ伝送速度は通信回線が1秒間に送ることができるデータ量を、回線利用率は伝送可能な最大データ量のうちの実際のデータ伝送量の割合を表す。\n250Mバイトのデータを10分の8に圧縮した後に、伝送速度が100Mbpsの回線で伝送したところ、伝送に掛かった時間は25秒であった。このときの回線利用率として最も適切な値はどれか。\nただし、1Mバイト＝10⁶バイトとし、bpsは回線速度の単位で、1Mbpsは1秒間に伝送できるデータ量が10⁶ビットであることを表す。",
       "meaning": "設問の式・変数・条件",
       "reading": "通信回線を用いてデータを伝送するときに必要な時間を、伝送時間といいます。伝送時間は、ビットで表した伝送データ量を、ビット毎秒で表した伝送速度と回線利用率の積で割った値です。\n伝送速度は一秒間に回線が送れるデータ量、回線利用率は伝送できる最大量に対する実際の量の割合を表します。\n二百五十メガバイトのデータを十分の八に圧縮した後、毎秒百メガビットの回線で送り、二十五秒かかりました。回線利用率として最も適切な値はどれか。\nただし、一メガバイトは十の六乗バイトとし、ビット毎秒は回線速度の単位で、一メガビット毎秒は一秒間に十の六乗ビットを送れることを表します。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "calc",
+      "title": "データを送った回線の利用率",
+      "rows": [
+        [
+          "圧縮後",
+          "250 × 0.8 = 200 MB"
+        ],
+        [
+          "ビット換算",
+          "200 × 8 = 1600 Mbit"
+        ],
+        [
+          "実効速度",
+          "1600 ÷ 25 = 64 Mbps"
+        ],
+        [
+          "回線利用率",
+          "64 ÷ 100 = 64％"
+        ]
+      ],
+      "caption": "バイトからビットへ8倍する",
+      "pinned_numbers": [
+        "250 MB",
+        "圧縮後8/10",
+        "25 s",
+        "100 Mbps"
+      ],
+      "progressive": true
     }
   ]
 }

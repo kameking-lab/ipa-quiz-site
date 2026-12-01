@@ -171,7 +171,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。アは、立ち上がり時間、イは、行き過ぎ時間、ウは、整定時間、の組合せです。",
+      "say": "正解は2番。一定の指令を急に与えたとき、出力が立ち上がる時間、最初の山までの時間、落ち着く時間を分けます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -182,7 +182,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "アは定常値の十パーセントから九十パーセントまでの立ち上がり時間です。イは最初のピークへ達する行き過ぎ時間。ウは定常値の上下五パーセントの範囲に収まった後、そこから出なくなる整定時間です。",
+      "say": "アは、最終的な値の10パーセントから90パーセントに上がる立ち上がり時間です。イは指令を与えて最初の山に達する行き過ぎ時間。ウは定常値の上下5パーセントの帯に入り、その後も外へ出なくなる整定時間です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -193,7 +193,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "立ち上がり、最初のピーク、許容帯への収まりはそれぞれ別の時点を表します。",
+      "say": "立ち上がりでは10から90パーセント、行き過ぎでは最初の山、整定では許容範囲に収まり続ける時点を見ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -205,8 +205,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ア：立ち上がり時間／イ：行き過ぎ時間／ウ：遅れ時間",
-      "error_span": "ア：立ち上がり時間／イ：行き過ぎ時間／ウ：遅れ時間",
+      "judgement_span": "ウ：遅れ時間",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
@@ -221,24 +221,24 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ア：遅れ時間／イ：行き過ぎ時間／ウ：立ち上がり時間",
-      "error_span": "ア：遅れ時間／イ：行き過ぎ時間／ウ：立ち上がり時間",
+      "judgement_span": "ウ：立ち上がり時間",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ア：遅れ時間／イ：立ち上がり時間／ウ：整定時間",
-      "error_span": "ア：遅れ時間／イ：立ち上がり時間／ウ：整定時間",
+      "judgement_span": "ア：遅れ時間",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ア：遅れ時間／イ：立ち上がり時間／ウ：行き過ぎ時間",
-      "error_span": "ア：遅れ時間／イ：立ち上がり時間／ウ：行き過ぎ時間",
+      "judgement_span": "ウ：行き過ぎ時間",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     }
@@ -287,5 +287,30 @@
       "audio_mode": "overview",
       "source_url": "/images/questions/batch1/cdc94dc89a7e4f96f65e00f0e74c9816e4c27c535e568dab95f3aaf315f9b0c3.png"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "timeline",
+      "title": "ステップ応答の3つの時間",
+      "rows": [
+        [
+          "ア 立ち上がり時間",
+          "0.10y₀ → 0.90y₀"
+        ],
+        [
+          "イ 行き過ぎ時間",
+          "初めて最大になる時点まで"
+        ],
+        [
+          "ウ 整定時間",
+          "y₀の±5％に収まり続ける時点まで"
+        ]
+      ],
+      "caption": "定常値をy₀とする図の定義"
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/batch1/cdc94dc89a7e4f96f65e00f0e74c9816e4c27c535e568dab95f3aaf315f9b0c3.png"
   ]
 }

@@ -213,7 +213,7 @@
       "id": "reveal-15",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。記述アは、誤っている、記述イは、誤っている、記述ウは、正しい、記述エは、誤っている、記述オは、正しい、の組合せです。",
+      "say": "正解は3番。ウとオが正しく、ア、イ、エが誤りです。大きさの定義と、どこで海のごみを減らせるかを分けて見ます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -224,7 +224,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "アは誤りです。マイクロプラスチックは一般に五ミリメートル未満を指します。イの発生源を先進国に大きく偏らせた記述と、エの輸出量を十万トン未満とした記述も誤りです。ウの流出源対策と、オの再生可能資源への代替を含む方針は適切です。",
+      "say": "アのマイクロプラスチックは、一般に5ミリメートル未満で、10ではありません。イの2010年推計を先進国が大半とする説明も違います。ウの陸上でごみを止める対策は正しいです。エの輸出量は10万トン未満より大きく、オの再生可能資源も使う方針は正しいです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -235,7 +235,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "発生の抑制、再使用、再生利用に加え、再生可能な資源への代替も位置付けられています。",
+      "say": "陸に捨てられたプラスチックも海へ流れます。減らす、繰り返し使う、材料として再利用することに加え、再生可能な資源に置き換えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -247,16 +247,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ア：正／イ：正／ウ：誤／エ：誤／オ：正",
-      "error_span": "ア：正／イ：正／ウ：誤／エ：誤／オ：正",
+      "judgement_span": "ア：正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-16"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ア：正／イ：正／ウ：誤／エ：正／オ：誤",
-      "error_span": "ア：正／イ：正／ウ：誤／エ：正／オ：誤",
+      "judgement_span": "オ：誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-16"
     },
@@ -271,16 +271,16 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ア：誤／イ：正／ウ：正／エ：誤／オ：誤",
-      "error_span": "ア：誤／イ：正／ウ：正／エ：誤／オ：誤",
+      "judgement_span": "イ：正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-16"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ア：誤／イ：誤／ウ：正／エ：正／オ：正",
-      "error_span": "ア：誤／イ：誤／ウ：正／エ：正／オ：正",
+      "judgement_span": "エ：正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-16"
     }
@@ -350,6 +350,32 @@
       "literal": "+",
       "meaning": "符号・加算",
       "reading": "プラス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-16",
+      "kind": "table",
+      "title": "海洋プラスチックごみの判定",
+      "rows": [
+        [
+          "ア 大きさ",
+          "一般に5 mm未満"
+        ],
+        [
+          "イ・エ",
+          "発生源と輸出量の記述が誤り"
+        ],
+        [
+          "ウ",
+          "河川などを通る陸からの流出を防ぐ"
+        ],
+        [
+          "オ",
+          "3R＋再生可能な資源への代替"
+        ]
+      ],
+      "caption": "正しいのはウとオ"
     }
   ]
 }

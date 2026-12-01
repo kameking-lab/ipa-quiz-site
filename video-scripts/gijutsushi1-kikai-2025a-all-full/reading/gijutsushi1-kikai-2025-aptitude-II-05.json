@@ -215,7 +215,7 @@
       "id": "reveal-15",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は一番。記述アは、ばつ、誤っている、記述イは、まる、正しい、記述ウは、まる、正しい、記述エは、まる、正しい、記述オは、ばつ、誤っている、の組合せです。",
+      "say": "正解は1番。イ、ウ、エは正しく、アとオは誤りです。情報の性質と、組織全体で管理する仕組みを分けます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -226,7 +226,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "情報のシー・アイ・エー、機密性、完全性、可用性、と、組織の方針であるポリシー、維持改善を行うマネジメントの仕組みを区別します。",
+      "say": "イの可用性は必要なときに使えること。ウの完全性は内容が正確で欠けていないこと。エの機密性は許された人だけが使えることです。アは管理する仕組みをポリシーと呼んだ点が誤りです。オは方針をまとめたものをマネジメントと呼んだ点が誤りです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -238,7 +238,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "情報の性質、組織の方針、運用管理の三つを区別します。",
+      "say": "情報を必要なときに正しく、安全に使えるよう、ポリシーで方針を決め、マネジメントで運用します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -258,32 +258,32 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ア：○／イ：×／ウ：○／エ：○／オ：○",
-      "error_span": "ア：○／イ：×／ウ：○／エ：○／オ：○",
+      "judgement_span": "イ：×",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-16"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ア：○／イ：○／ウ：×／エ：×／オ：○",
-      "error_span": "ア：○／イ：○／ウ：×／エ：×／オ：○",
+      "judgement_span": "ウ：×／エ：×",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-16"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ア：×／イ：○／ウ：○／エ：×／オ：○",
-      "error_span": "ア：×／イ：○／ウ：○／エ：×／オ：○",
+      "judgement_span": "エ：×／オ：○",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-16"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ア：○／イ：○／ウ：○／エ：○／オ：×",
-      "error_span": "ア：○／イ：○／ウ：○／エ：○／オ：×",
+      "judgement_span": "ア：○",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-16"
     }
@@ -383,6 +383,32 @@
     {
       "claim": "情報のCIA（機密性・完全性・可用性）と、組織の方針であるポリシー、維持改善を行うマネジメントの仕組みを区別します。",
       "source": "https://www.iso.org/standard/27001"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-16",
+      "kind": "table",
+      "title": "情報セキュリティの5つの記述",
+      "rows": [
+        [
+          "イ 可用性",
+          "必要なときに使える"
+        ],
+        [
+          "ウ 完全性",
+          "正確で欠けていない"
+        ],
+        [
+          "エ 機密性",
+          "許された人だけが使える"
+        ],
+        [
+          "ア・オ",
+          "ポリシーは方針、マネジメントは運用管理"
+        ]
+      ],
+      "caption": "アとオは方針と仕組みを混同"
     }
   ]
 }

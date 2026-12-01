@@ -200,7 +200,7 @@
       "id": "reveal-14",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は一番。空欄アは、技術、空欄イは、顧客、空欄ウは、守秘義務、空欄エは、社会、の組合せです。",
+      "say": "正解は1番。宣言は、技術者が何に、誰に対して責任を持つかを3つに分けています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -211,7 +211,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "自らの技術、顧客、社会という三つの責任の対象と、守秘義務を守って誠実に業務を行うことを結び付けます。",
+      "say": "アは自分の技術です。知識や能力を更新し、用いる技術に責任を持ちます。イは業務を頼む顧客、ウはその情報を守る守秘義務です。エは社会です。安全や福祉への影響を考える責任まで含みます。顧客と社会が合っていても、ウを基準とした5番は宣言の語と一致しません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -223,7 +223,7 @@
       "id": "summary-16",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "技術士は、自らの技術と、業務が顧客や社会に及ぼす影響に責任を持ちます。",
+      "say": "自分の技術、顧客、社会が責任の対象です。顧客の情報は守秘義務に従って扱います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -243,32 +243,32 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ア：技術／イ：所属企業／ウ：基準／エ：公衆",
-      "error_span": "ア：技術／イ：所属企業／ウ：基準／エ：公衆",
+      "judgement_span": "イ：所属企業",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ア：行動／イ：顧客／ウ：基準／エ：社会",
-      "error_span": "ア：行動／イ：顧客／ウ：基準／エ：社会",
+      "judgement_span": "ア：行動",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ア：行動／イ：所属企業／ウ：守秘義務／エ：公衆",
-      "error_span": "ア：行動／イ：所属企業／ウ：守秘義務／エ：公衆",
+      "judgement_span": "エ：公衆",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ア：技術／イ：顧客／ウ：基準／エ：社会",
-      "error_span": "ア：技術／イ：顧客／ウ：基準／エ：社会",
+      "judgement_span": "ウ：基準",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     }
@@ -319,6 +319,32 @@
     {
       "claim": "自らの技術、顧客、社会という3つの責任の対象と、守秘義務を守って誠実に業務を行うことを結び付けます。",
       "source": "https://www.engineer.or.jp/c_topics/000/000029.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-15",
+      "kind": "table",
+      "title": "行動原則が求める責任",
+      "rows": [
+        [
+          "ア",
+          "自らの技術"
+        ],
+        [
+          "イ",
+          "顧客"
+        ],
+        [
+          "ウ",
+          "守秘義務"
+        ],
+        [
+          "エ",
+          "社会"
+        ]
+      ],
+      "caption": "2007年の技術士プロフェッション宣言"
     }
   ]
 }

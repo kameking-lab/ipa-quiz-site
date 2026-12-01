@@ -169,7 +169,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。ピーの添字エーは、マイナス、四を、五で割った値と、ピーの積、ピーの添字ビーは、マイナス、一を、五で割った値と、ピーの積、と表す式です。",
+      "say": "正解は2番。固定した棒の途中を押すと、押した点に近い側の支えがより大きな力を負担します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -180,7 +180,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "点シーから見た左右の棒の軸剛性は、同じ材質と断面積なら長さに反比例します。左がエル、右が四エルなので、剛性の比は四対一です。反力の合計は外力と逆向きにピーなので、左はマイナス五分の四ピー、右はマイナス五分の一ピーです。",
+      "say": "左の反力はマイナス5分の4ピー、右はマイナス5分の1ピーです。押した点から左がエル、右が4エルで、材質と断面積は同じです。同じ距離だけ動かすのに必要な力は棒が短いほど大きいので、左と右の硬さは4対1です。2つの反力を足して外力とつり合わせるので、符号はどちらも負です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -191,7 +191,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "同じ変位に対する反力は、長さが短く剛い側の方が大きくなります。",
+      "say": "左右で変位の大きさが同じなので、反力を長さの逆比で分けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -203,8 +203,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "P_A＝−P、P_B＝0",
-      "error_span": "P_A＝−P、P_B＝0",
+      "judgement_span": "P_B＝0",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
@@ -219,24 +219,24 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "P_A＝−(1/2)P、P_B＝−(1/2)P",
-      "error_span": "P_A＝−(1/2)P、P_B＝−(1/2)P",
+      "judgement_span": "−(1/2)P",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "P_A＝−(1/5)P、P_B＝−(4/5)P",
-      "error_span": "P_A＝−(1/5)P、P_B＝−(4/5)P",
+      "judgement_span": "P_A＝−(1/5)P",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "P_A＝0、P_B＝−P",
-      "error_span": "P_A＝0、P_B＝−P",
+      "judgement_span": "P_A＝0",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     }
@@ -290,5 +290,40 @@
       "audio_mode": "overview",
       "source_url": "/images/questions/batch1/ee282b904ed5a2f9444691c35fdf8a6fc46df981ef86d03ae0b28ecc6314444a.png"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "calc",
+      "title": "両端固定の棒の反力",
+      "rows": [
+        [
+          "硬さ",
+          "長さに反比例"
+        ],
+        [
+          "左対右",
+          "1/L : 1/(4L) = 4 : 1"
+        ],
+        [
+          "2つの反力の和",
+          "−P"
+        ],
+        [
+          "分配",
+          "Pₐ = −4P/5、Pᵦ = −P/5"
+        ]
+      ],
+      "caption": "材質と断面積は同じ",
+      "pinned_numbers": [
+        "左L",
+        "右4L",
+        "外力P"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/batch1/ee282b904ed5a2f9444691c35fdf8a6fc46df981ef86d03ae0b28ecc6314444a.png"
   ]
 }

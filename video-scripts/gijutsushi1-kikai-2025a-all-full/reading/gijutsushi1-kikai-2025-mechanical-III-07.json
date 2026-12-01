@@ -169,7 +169,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は五番。ピーの添字シーアールは、四と、パイの二乗と、イーと、アイの積を、エルの二乗で割った値、と表す式です。",
+      "say": "正解は5番。座屈は、まっすぐな柱を軸方向に押したとき、ある荷重を境に横へ曲がる現象です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -180,7 +180,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "上端エーは軸方向には動けますが、座屈に関わる横変位と回転は拘束されています。両端固定柱の有効長さは実際の長さの半分です。オイラー荷重は有効長さの二乗に反比例するので、ピン支持に対応する式の四倍です。",
+      "say": "5番は、両端を回らないよう固定した柱の式です。上の支持点は軸に沿って上下できますが、横に動いたり回ったりできません。両端固定の有効長さ、つまり座屈しやすさを比べるための長さは実際の半分です。座屈荷重はその長さの2乗に反比例するので、4倍になります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -191,7 +191,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "座屈荷重に使う有効長さは、柱の端で回転できるかによって変わります。",
+      "say": "端が軸に沿って動けることと、端が回転できることは別です。両端の回転が固定されている条件を使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -203,16 +203,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "P_cr＝π²EI/(4l²)",
-      "error_span": "P_cr＝π²EI/(4l²)",
+      "judgement_span": "4l²",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "P_cr＝π²EI/(2l²)",
-      "error_span": "P_cr＝π²EI/(2l²)",
+      "judgement_span": "2l²",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
@@ -220,22 +220,22 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "P_cr＝π²EI/l²",
-      "error_span": "P_cr＝π²EI/l²",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "P_cr＝2π²EI/l²",
-      "error_span": "P_cr＝2π²EI/l²",
+      "judgement_span": "2π²EI/l²",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "P_cr＝4π²EI/l²",
+      "judgement_span": "4π²EI/l²",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-13"
@@ -290,5 +290,36 @@
       "audio_mode": "overview",
       "source_url": "/images/questions/batch1/be2013f7f7359d0528f5736b7f16fc88fca87ee1bc15eacbd16f8eec9524dede.png"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "calc",
+      "title": "両端固定の柱の座屈荷重",
+      "rows": [
+        [
+          "オイラーの式",
+          "Pcr = π²EI/(有効長さ)²"
+        ],
+        [
+          "長さを代入",
+          "Pcr = π²EI/(l/2)²"
+        ],
+        [
+          "整理",
+          "Pcr = 4π²EI/l²"
+        ]
+      ],
+      "caption": "A点は上下に動けるが横変位・回転を拘束",
+      "pinned_numbers": [
+        "実長l",
+        "曲げ剛性EI",
+        "有効長さl/2"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/batch1/be2013f7f7359d0528f5736b7f16fc88fca87ee1bc15eacbd16f8eec9524dede.png"
   ]
 }

@@ -170,7 +170,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。二と、ケーの積を、三と、エムの積で割った値の平方根、と表す式です。",
+      "say": "正解は4番。転がる円板は、中心が動くだけでなく回転もするので、動かし始めるには両方のエネルギーが要ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -181,7 +181,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "滑らず転がるので、角速度は中心の速さを半径で割った値です。円板の回転慣性を並進に換算すると円板の質量の半分となり、実効質量は元の質量の一点五倍です。ばね定数をこの実効質量で割り、平方根を取ります。",
+      "say": "平方根の中は2ケー割る3エムです。円板がすべらず転がると、回転の速さは中心の速さを半径で割った値です。回転の慣性モーメントを半径の2乗で割ると質量の半分です。中心の移動と合わせた見かけの質量は1点5エム。ばね定数をこれで割って平方根を取ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -192,7 +192,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "滑らない円板では、回転に必要なエネルギーも振動に関係します。",
+      "say": "床ですべらない条件を使って、回転の分も中心の移動に換算してから、ばねの振動を計算します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -204,16 +204,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "√(2k/m)",
-      "error_span": "√(2k/m)",
+      "judgement_span": "2k/m",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "√[4k/(3m)]",
-      "error_span": "√[4k/(3m)]",
+      "judgement_span": "4k/(3m)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
@@ -221,7 +221,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "√(k/m)",
-      "error_span": "√(k/m)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
@@ -236,8 +236,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "√[k/(2m)]",
-      "error_span": "√[k/(2m)]",
+      "judgement_span": "k/(2m)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     }
@@ -306,5 +306,40 @@
       "audio_mode": "overview",
       "source_url": "/images/questions/batch1/69b1e9a30223696ba27572503bf4ea44aec52c73219f58aeda524dbdb44fb326.png"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "calc",
+      "title": "転がる円板の固有角振動数",
+      "rows": [
+        [
+          "回転の慣性",
+          "I = mr²/2"
+        ],
+        [
+          "移動に換算",
+          "I/r² = m/2"
+        ],
+        [
+          "見かけの質量",
+          "m＋m/2 = 3m/2"
+        ],
+        [
+          "角振動数",
+          "√[k/(3m/2)] = √[2k/(3m)]"
+        ]
+      ],
+      "caption": "一様な円板、すべりなし",
+      "pinned_numbers": [
+        "質量m",
+        "半径r",
+        "ばね定数k"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/batch1/69b1e9a30223696ba27572503bf4ea44aec52c73219f58aeda524dbdb44fb326.png"
   ]
 }

@@ -179,7 +179,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。七十五、メガパスカルです。",
+      "say": "正解は4番、75メガパスカルです。同じ場所でも、面をどの角度で切って見るかによって、ずらす力の強さは変わります。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -192,7 +192,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "二方向の垂直応力の差、百二十引く三十の半分は四十五メガパスカルです。この四十五とせん断応力六十の二乗を足して平方根を取ると、面内のモールの応力円の半径、七十五メガパスカルです。",
+      "say": "75メガパスカルを求めます。2方向の垂直応力は120と30で、差の半分は45です。せん断応力は60です。これを直角三角形の2辺とみなして、45と60をそれぞれ2乗し、足して平方根を取ると75になります。これは面内のモールの応力円の半径です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -203,7 +203,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "主せん断応力の絶対値は、面内のモールの応力円の半径です。",
+      "say": "垂直応力の平均ではなく、差の半分を使い、せん断応力と合わせて円の半径を取ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -216,7 +216,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "0 MPa",
-      "error_span": "0 MPa",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
@@ -224,7 +224,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "38 MPa",
-      "error_span": "38 MPa",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
@@ -232,7 +232,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "54 MPa",
-      "error_span": "54 MPa",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
@@ -248,7 +248,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "108 MPa",
-      "error_span": "108 MPa",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     }
@@ -287,5 +287,32 @@
       "audio_mode": "overview",
       "source_url": "/images/questions/batch1/46414f18b1a619926282cfa54fd9b729565487ef08c83028cc7366f6a73c7416.png"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "calc",
+      "title": "主せん断応力の絶対値",
+      "rows": [
+        [
+          "垂直応力の差の半分",
+          "(120 − 30) ÷ 2 = 45 MPa"
+        ],
+        [
+          "半径",
+          "√(45²＋60²) = 75 MPa"
+        ]
+      ],
+      "caption": "面内のモールの応力円の半径",
+      "pinned_numbers": [
+        "σₓ 120 MPa",
+        "σᵧ 30 MPa",
+        "τₓᵧ 60 MPa"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/batch1/46414f18b1a619926282cfa54fd9b729565487ef08c83028cc7366f6a73c7416.png"
   ]
 }

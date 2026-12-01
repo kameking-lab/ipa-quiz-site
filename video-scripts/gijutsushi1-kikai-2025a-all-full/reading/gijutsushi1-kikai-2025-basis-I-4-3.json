@@ -150,7 +150,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。鋼材は、結晶粒を粗大化させることにより、強度を向上させることができる、という記述です。",
+      "say": "正解は3番。鋼の内側には、小さな結晶の粒が集まっています。その粒の境目は、力で形が変わるのを妨げます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "一般に鋼の結晶粒を微細化すると、粒界が転位の運動を妨げて強度が向上します。粗大化によって強度が向上するという記述は逆です。",
+      "say": "結晶粒を大きくすると強くなる、という部分が逆です。一般に細かい粒がたくさんあると、変形のきっかけとなる原子配列のずれが粒の境目で止まりやすくなり、変形に抵抗します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番は、適切です。硫黄による硫化物介在物などを利用して切りくずの破断を促し、被削性を改善する快削鋼があります。",
+      "say": "硫黄が多い快削鋼では、硫化物などが切りくずを折れやすくし、刃物で加工しやすくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番は、適切です。八頂点の原子の寄与八ばつ一、八と体心の一個を合わせて二個です。",
+      "say": "体心立方では角の8個の原子を、隣り合う8つの箱で分けます。角から合わせて1個分、箱の真ん中に1個あり、合計2個分です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -196,7 +196,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番は、適切です。再結晶により転位密度の低い組織となり、加工硬化で低下した延性を回復できます。",
+      "say": "加工で硬くなった金属を加熱して再結晶させると、変形を妨げていた原子配列の乱れが減り、金属が伸びやすくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -207,7 +207,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "五番は、適切です。衝撃吸収エネルギーなどから衝撃に対するじん性を評価します。",
+      "say": "シャルピー衝撃試験は、試験片を一気に折るのにどれだけエネルギーを吸収したかを測り、衝撃に対する粘り強さを調べます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -218,7 +218,7 @@
       "id": "summary-16",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "通常の鋼材では、細かな結晶粒の境界が変形の進行を妨げます。",
+      "say": "通常の鋼材では、結晶粒が細かく境目が多いほど、ずれによる変形を止めやすくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -230,7 +230,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "硫黄を質量分率で0.3%含有する鋼材は、硫黄を質量分率で0.005%含有する鋼材に比べ被削性に優れる。",
+      "judgement_span": "被削性に優れる",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-12"
@@ -238,7 +238,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "体心立方構造を有する金属は、結晶の単位胞に含まれる原子の数が2個である。",
+      "judgement_span": "単位胞に含まれる原子の数が2個",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-13"
@@ -246,15 +246,15 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "鋼材は、結晶粒を粗大化させることにより、強度を向上させることができる。",
-      "error_span": "鋼材は、結晶粒を粗大化させることにより、強度を向上させることができる。",
+      "judgement_span": "結晶粒を粗大化させることにより、強度を向上",
+      "error_span": "結晶粒を粗大化させることにより、強度を向上",
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "加工硬化した金属材料を加熱し再結晶させると、延性を増加させることができる。",
+      "judgement_span": "再結晶させると、延性を増加",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-14"
@@ -262,7 +262,7 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "シャルピー衝撃試験は、金属材料のじん性を評価することができる。",
+      "judgement_span": "金属材料のじん性を評価",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-15"
@@ -298,6 +298,57 @@
       "literal": "/",
       "meaning": "区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-11",
+        "reason-14",
+        "reason-15"
+      ],
+      "kind": "table",
+      "title": "組織と金属の性質",
+      "rows": [
+        [
+          "結晶粒を細かくする",
+          "一般に鋼の強度が上がる"
+        ],
+        [
+          "再結晶",
+          "加工硬化した金属の延性が戻る"
+        ],
+        [
+          "シャルピー試験",
+          "衝撃に対するじん性を調べる"
+        ]
+      ],
+      "caption": "強度、伸びやすさ、衝撃への粘り強さを区別"
+    },
+    {
+      "after_segment": "reason-13",
+      "kind": "calc",
+      "title": "体心立方の箱に入る原子数",
+      "rows": [
+        [
+          "頂点の分",
+          "8 × (1/8) = 1個分"
+        ],
+        [
+          "体心の分",
+          "1個分"
+        ],
+        [
+          "合計",
+          "2個分"
+        ]
+      ],
+      "caption": "箱の角の原子は隣と分ける",
+      "pinned_numbers": [
+        "頂点8個",
+        "体心1個"
+      ],
+      "progressive": true
     }
   ]
 }

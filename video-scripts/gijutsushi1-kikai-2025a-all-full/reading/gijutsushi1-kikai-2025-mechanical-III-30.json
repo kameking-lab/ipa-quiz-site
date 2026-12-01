@@ -155,7 +155,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。一点四ゼロニュートンです。",
+      "say": "正解は3番、約1点40ニュートン。抗力には速さの2乗と、進む向きから見た面積が効きます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -167,7 +167,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "時速百四十キロメートルは秒速約三十八点九メートルです。球の投影面積は、直径ゼロ点ゼロ七メートルの二乗にパイを掛けて四で割った値です。密度と速度の二乗の積の半分が動圧で、これに面積と抗力係数ゼロ点四を掛けると、約一点四ゼロニュートンになります。",
+      "say": "直径70ミリメートルを0点070メートル、時速140キロメートルを秒速約38点9メートルに直します。前から見た丸い面積は、円周率に直径の2乗を掛けて4で割った値です。密度1点20と速度の2乗の積の半分に、その面積と抗力係数0点4を掛けると、約1点40ニュートンです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,7 +178,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "球の抗力係数に対応する面積は、進行方向から見た投影面積です。",
+      "say": "面積は球全体の表面積ではなく、進行方向から見た円です。時速を秒速に変えて計算します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -191,7 +191,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "0.04 N",
-      "error_span": "0.04 N",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -199,7 +199,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "0.07 N",
-      "error_span": "0.07 N",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -215,7 +215,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "2.80 N",
-      "error_span": "2.80 N",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -223,7 +223,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "11.2 N",
-      "error_span": "11.2 N",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     }
@@ -263,6 +263,39 @@
       "literal": "N",
       "meaning": "単位",
       "reading": "ニュートン"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "飛ぶ球に働く空気抵抗",
+      "rows": [
+        [
+          "速度の換算",
+          "140 ÷ 3.6 ≈ 38.9 m/s"
+        ],
+        [
+          "投影面積",
+          "π × 0.070²/4 ≈ 0.00385 m²"
+        ],
+        [
+          "動圧",
+          "0.5 × 1.20 × 38.9² ≈ 907 Pa"
+        ],
+        [
+          "抗力",
+          "907 × 0.00385 × 0.4 ≈ 1.40 N"
+        ]
+      ],
+      "caption": "係数は進行方向から見た円の面積が基準",
+      "pinned_numbers": [
+        "d = 70 mm",
+        "U = 140 km/h",
+        "CD = 0.4",
+        "ρ = 1.20 kg/m³"
+      ],
+      "progressive": true
     }
   ]
 }

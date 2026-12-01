@@ -170,7 +170,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。エーは、ケーの添字一と、ケーの添字二の積を、ケーの添字一と、ケーの添字二の和で割った値、ビーは、ケーの添字一と、ケーの添字二の和、と表す式です。",
+      "say": "正解は2番。ばねの硬さは、力を分けて受けるか、同じ力でそれぞれが伸びるかによって合成の仕方が変わります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -181,7 +181,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "図エーでは二つのばねに同じ力がかかり、変位が足されるので、等価ばね定数は二つの逆数の和の逆数です。図ビーでは接続点が動くと両方のばねが同じ点に復元力を及ぼします。そのため定数をそのまま足します。",
+      "say": "エーは直列で、2本に同じ力がかかります。力を各ばね定数で割った伸びが足されるので、硬さの逆数を足してから、また逆数にします。ビーではつないだ点を押すと、左右のばねが同じ変位に対して両方とも元に戻す力を出します。この力を足すので定数をそのまま足します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -192,7 +192,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "直列では伸びを加え、両側で質点を支える配置では復元力を加えます。",
+      "say": "直列では同じ力に対する伸びを足します。ビーでは同じ変位に対する2つの力を足します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -204,8 +204,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "a：2k₁k₂/(k₁＋k₂)／b：k₁＋k₂",
-      "error_span": "a：2k₁k₂/(k₁＋k₂)／b：k₁＋k₂",
+      "judgement_span": "2k₁k₂",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
@@ -220,24 +220,24 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "a：k₁k₂/(k₁＋k₂)／b：1/k₁＋1/k₂",
-      "error_span": "a：k₁k₂/(k₁＋k₂)／b：1/k₁＋1/k₂",
+      "judgement_span": "b：1/k₁＋1/k₂",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "a：k₁＋k₂／b：k₁k₂/(k₁＋k₂)",
-      "error_span": "a：k₁＋k₂／b：k₁k₂/(k₁＋k₂)",
+      "judgement_span": "a：k₁＋k₂",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "a：k₁＋k₂／b：2k₁k₂/(k₁＋k₂)",
-      "error_span": "a：k₁＋k₂／b：2k₁k₂/(k₁＋k₂)",
+      "judgement_span": "b：2k₁k₂",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     }
@@ -301,5 +301,39 @@
       "audio_mode": "overview",
       "source_url": "/images/questions/batch1/1cc79f0d49265f1681e4d53043fb8ce34f37fe5b2ce50dda3ffaea6576ac9682.png"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "calc",
+      "title": "2本のばねの等価ばね定数",
+      "rows": [
+        [
+          "直列 (a) の変位",
+          "F/k₁ ＋ F/k₂"
+        ],
+        [
+          "直列の定数",
+          "1/(1/k₁＋1/k₂) = k₁k₂/(k₁＋k₂)"
+        ],
+        [
+          "配置 (b) の復元力",
+          "k₁x ＋ k₂x"
+        ],
+        [
+          "配置 (b) の定数",
+          "k₁＋k₂"
+        ]
+      ],
+      "caption": "ばね定数は力÷変位",
+      "pinned_numbers": [
+        "各ばね定数k₁",
+        "k₂"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/batch1/1cc79f0d49265f1681e4d53043fb8ce34f37fe5b2ce50dda3ffaea6576ac9682.png"
   ]
 }

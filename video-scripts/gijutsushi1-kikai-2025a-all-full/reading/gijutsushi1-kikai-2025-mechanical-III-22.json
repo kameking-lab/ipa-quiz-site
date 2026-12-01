@@ -174,7 +174,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。減衰比はゼロ点六ゼロ、減衰固有周期はゼロ点七九秒です。",
+      "say": "正解は3番。減衰比は振動の勢いを弱める度合いです。減衰があると、振動の周期も変わります。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -186,7 +186,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "無減衰固有角振動数は、ばね定数百を質量一で割って平方根を取った十ラジアン毎秒です。減衰比は十二を、二と十の積で割ったゼロ点六です。減衰した角振動数は十に、一からゼロ点六の二乗を引いた値の平方根を掛けた八です。二パイを八で割ると周期は約ゼロ点七九秒です。",
+      "say": "質量1キログラム、ばねが1メートル当たり100ニュートン、減衰係数12です。減衰を無視した角振動数は100割る1の平方根で10です。減衰比は12を、2かける質量かける角振動数で割り、0点6です。減衰ありでは10に、1から0点6の2乗を引いた値の平方根を掛けて8です。1周の2パイを8で割ると0点79秒です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -197,7 +197,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "不足減衰では、減衰がない場合より振動数が下がり、周期が長くなります。",
+      "say": "減衰で角振動数が10から8に下がります。1往復にかかる時間は、その逆に長くなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,16 +209,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ζ＝0.30、T_d＝0.66 [s]",
-      "error_span": "ζ＝0.30、T_d＝0.66 [s]",
+      "judgement_span": "ζ＝0.30",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ζ＝0.60、T_d＝0.54 [s]",
-      "error_span": "ζ＝0.60、T_d＝0.54 [s]",
+      "judgement_span": "0.54 [s]",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
@@ -233,16 +233,16 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ζ＝0.85、T_d＝1.2 [s]",
-      "error_span": "ζ＝0.85、T_d＝1.2 [s]",
+      "judgement_span": "ζ＝0.85",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ζ＝0.85、T_d＝0.48 [s]",
-      "error_span": "ζ＝0.85、T_d＝0.48 [s]",
+      "judgement_span": "0.48 [s]",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     }
@@ -271,5 +271,40 @@
       "audio_mode": "overview",
       "source_url": "/images/questions/batch1/6bb5cde967817097a9d089eceb834e2c946d4e8cd2cbb030cb5f9705a413216a.png"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "calc",
+      "title": "減衰がある振動の周期",
+      "rows": [
+        [
+          "無減衰の角振動数",
+          "√(100/1) = 10 rad/s"
+        ],
+        [
+          "減衰比",
+          "12/(2 × 1 × 10) = 0.60"
+        ],
+        [
+          "減衰時の角振動数",
+          "10√(1 − 0.6²) = 8 rad/s"
+        ],
+        [
+          "周期",
+          "2π/8 ≈ 0.79 s"
+        ]
+      ],
+      "caption": "減衰比は1未満なので振動する",
+      "pinned_numbers": [
+        "m = 1 kg",
+        "k = 100 N/m",
+        "c = 12 N·s/m"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/batch1/6bb5cde967817097a9d089eceb834e2c946d4e8cd2cbb030cb5f9705a413216a.png"
   ]
 }

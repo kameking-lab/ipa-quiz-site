@@ -215,7 +215,7 @@
       "id": "reveal-15",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。一個です。",
+      "say": "正解は4番、1個です。どんな行動をしたのかを確かめてから、違反行為の名前を対応させます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -227,7 +227,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "適切なのはウだけです。アはカルテル、イはインサイダー取引、エは入札談合の説明です。",
+      "say": "ウだけが正しい対応です。相場を人為的に動かし、自然な値動きに見せるのが相場操縦です。アの価格や数量の取り決めはカルテル、イの未公表の会社情報を使う株取引はインサイダー取引、エの公共入札で受注者を事前に決める行為は入札談合です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -238,7 +238,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番は、不適切です。四記述すべてではなく、ウのみが適切です。",
+      "say": "4個とするには全ての名前が合う必要があります。たとえば未公表情報で取引するイはカルテルではありません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -250,7 +250,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番は、不適切です。ア、イ、エは行為と名称の対応が誤っています。",
+      "say": "3個にはなりません。価格の共同決定、未公表情報による株取引、受注者の事前決定を説明する3つで名称がずれています。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -262,7 +262,7 @@
       "id": "reason-19",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番は、不適切です。適切なのは相場操縦取引を説明したウだけです。",
+      "say": "2個とするには、相場操縦以外にもう1つ名称の正しいものが必要です。公共入札を説明したエは入札談合が正しい呼び方です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -273,7 +273,7 @@
       "id": "reason-20",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "五番は、不適切です。ウは正しいため、ゼロではありません。",
+      "say": "0個ではありません。ウは人為的な値動きを自然に見せる行為と相場操縦を正しく結びつけています。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -285,7 +285,7 @@
       "id": "summary-21",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "取引の相手と合意の内容によって、違反行為の呼び方が異なります。",
+      "say": "値動きを人為的に見せる相場操縦のウだけが一致します。他は価格協定、未公表情報、入札の違いで見分けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -299,7 +299,7 @@
       "verdict": "incorrect",
       "judgement_span": "4",
       "error_span": "4",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-17"
     },
     {
@@ -307,7 +307,7 @@
       "verdict": "incorrect",
       "judgement_span": "3",
       "error_span": "3",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-18"
     },
     {
@@ -390,6 +390,32 @@
     {
       "claim": "適切なのはウだけです。アはカルテル、イはインサイダー取引、エは入札談合の説明です。",
       "source": "https://www.jpx.co.jp/regulation/preventing/manipulation/index.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-16",
+      "kind": "table",
+      "title": "公正な取引を害する行為の名称",
+      "rows": [
+        [
+          "ア 価格・数量を共同で決定",
+          "カルテル"
+        ],
+        [
+          "イ 未公表情報を利用して売買",
+          "インサイダー取引"
+        ],
+        [
+          "ウ 人為的に相場を変動",
+          "相場操縦取引"
+        ],
+        [
+          "エ 入札の受注者を事前決定",
+          "入札談合"
+        ]
+      ],
+      "caption": "記述で名称まで合うのはウ"
     }
   ]
 }

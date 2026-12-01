@@ -148,7 +148,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。ディーゼルサイクルの理論サイクルは、断熱過程と等積過程、等圧過程で構成される、という記述です。",
+      "say": "正解は3番。エンジンを理想化したサイクルでは、熱を入れるときに、圧力と体積のどちらを変えずにおくかが違います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "理想ディーゼルサイクルでは、断熱圧縮し、圧力一定で熱を加え、断熱膨張させ、体積一定で放熱します。オットーサイクルでは加熱も体積一定です。",
+      "say": "理想ディーゼルサイクルには、熱を出し入れしない断熱、体積を一定にする等積、圧力を一定にする等圧の過程があります。断熱で圧縮し、等圧で加熱し、断熱で膨張させ、等積で放熱します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番は、オットーサイクルの熱の授受は等積過程です。等温過程ではありません。",
+      "say": "理想オットーサイクルでは、熱を加えるときも逃がすときも体積一定です。温度一定の等温とした部分が誤りです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -181,7 +181,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番は、同じ圧縮比なら、オットーサイクルの理論効率は作動流体の比熱比が大きい方が高くなります。",
+      "say": "理想オットーの効率は、同じ圧縮比なら、定圧比熱を定積比熱で割った比熱比が大きいほど高くなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -192,7 +192,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番は、他の条件を同じにした理論比較では、圧縮比を高くすると効率が向上します。",
+      "say": "理想ディーゼルでは、他の条件が同じなら圧縮比を高くしたほうが効率がよくなります。圧縮比は、圧縮の前後の体積の比です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -203,7 +203,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "五番は、同一圧縮比、同一比熱比なら、理想オットーサイクルの熱効率の方が高くなります。",
+      "say": "圧縮比や比熱比が同じ理想モデルでは、熱効率はオットーのほうが高くなります。実機とは条件を分けます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -215,7 +215,7 @@
       "id": "summary-16",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "加熱時に体積を一定にするか、圧力を一定にするかでサイクルを区別します。",
+      "say": "理想ディーゼルは等圧で加熱し、理想オットーは等積で加熱します。放熱は両方とも等積です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -227,23 +227,23 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "オットーサイクルの理論サイクルは、断熱過程と等温過程で構成される。",
-      "error_span": "オットーサイクルの理論サイクルは、断熱過程と等温過程で構成される。",
+      "judgement_span": "断熱過程と等温過程",
+      "error_span": "断熱過程と等温過程",
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "オットーサイクルの理論熱効率は、使用する作動流体の比熱比が小さいほど大きい。",
-      "error_span": "オットーサイクルの理論熱効率は、使用する作動流体の比熱比が小さいほど大きい。",
+      "judgement_span": "比熱比が小さいほど大きい",
+      "error_span": "比熱比が小さいほど大きい",
       "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "ディーゼルサイクルの理論サイクルは、断熱過程と等積過程、等圧過程で構成される。",
+      "judgement_span": "断熱過程と等積過程、等圧過程",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-11"
@@ -251,16 +251,16 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ディーゼルサイクルにおいて、圧縮比を低くすると理論熱効率は向上する。",
-      "error_span": "ディーゼルサイクルにおいて、圧縮比を低くすると理論熱効率は向上する。",
+      "judgement_span": "圧縮比を低くすると理論熱効率は向上",
+      "error_span": "圧縮比を低くすると理論熱効率は向上",
       "reason_mode": "detailed",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "圧縮比が等しいとき、オットーサイクルの理論熱効率はディーゼルサイクルより小さい。",
-      "error_span": "圧縮比が等しいとき、オットーサイクルの理論熱効率はディーゼルサイクルより小さい。",
+      "judgement_span": "オットーサイクルの理論熱効率はディーゼルサイクルより小さい",
+      "error_span": "オットーサイクルの理論熱効率はディーゼルサイクルより小さい",
       "reason_mode": "detailed",
       "covered_by": "reason-15"
     }
@@ -285,6 +285,27 @@
       "literal": "・",
       "meaning": "中点",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-11",
+        "reason-12"
+      ],
+      "kind": "compare",
+      "title": "理想サイクルで熱を入れる条件",
+      "rows": [
+        [
+          "ディーゼル",
+          "加熱は等圧、放熱は等積"
+        ],
+        [
+          "オットー",
+          "加熱も放熱も等積"
+        ]
+      ],
+      "caption": "圧縮と膨張は両方とも断熱"
     }
   ]
 }

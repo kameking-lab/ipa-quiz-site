@@ -148,7 +148,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。エーとディーの和がゼロとなる式です。",
+      "say": "正解は3番、エーとディーの和はゼロです。非圧縮流では、流体の小さな区画が押し縮められたり、膨らんだりしません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "二次元で非圧縮なので、エックス方向速度をエックスで偏微分し、ワイ方向速度をワイで偏微分して、足すとゼロになります。与えられた式をそれぞれ偏微分するとエーとディーなので、その和がゼロです。",
+      "say": "エー足すディーがゼロになる理由です。エックス方向の両側から出入りする量の差は、エックス方向の速度をエックスで微分した値です。ワイも同じ向きで微分します。それぞれエーとディーが残ります。2つの向きの出入りの差を足してゼロにすると、区画の大きさが変わりません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "非圧縮流では、それぞれの方向の速度成分を同じ向きの座標で偏微分して足します。",
+      "say": "非圧縮の連続の式では、各方向の速度を同じ向きの座標で微分して足します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -182,16 +182,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "a＋b＋c＋d＝0",
-      "error_span": "a＋b＋c＋d＝0",
+      "judgement_span": "a＋b＋c＋d",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "a−d＝0",
-      "error_span": "a−d＝0",
+      "judgement_span": "a−d",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -206,16 +206,16 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "b−c＝0",
-      "error_span": "b−c＝0",
+      "judgement_span": "b−c",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "b＋c＝0",
-      "error_span": "b＋c＝0",
+      "judgement_span": "b＋c",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     }
@@ -265,6 +265,28 @@
       "literal": "xy平面上の2次元非圧縮流を考える。x方向成分の速度 u、y方向成分の速度 v がそれぞれ\nu＝ax＋by\nv＝cx＋dy\nと表されるとき、連続の式を満たすための実定数 a、b、c、d の関係を表す式として、最も適切なものはどれか。",
       "meaning": "設問の式・変数・条件",
       "reading": "エックスワイ平面上の二次元非圧縮流です。エックス方向の速度ユーは、エーとエックスの積と、ビーとワイの積の和です。ワイ方向の速度ブイは、シーとエックスの積と、ディーとワイの積の和です。連続の式を満たすための実定数エー、ビー、シー、ディーの関係として、最も適切なものはどれか。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "steps",
+      "title": "2次元非圧縮流の連続の式",
+      "rows": [
+        [
+          "x方向",
+          "∂u/∂x = a"
+        ],
+        [
+          "y方向",
+          "∂v/∂y = d"
+        ],
+        [
+          "出入りの差",
+          "∂u/∂x＋∂v/∂y = 0 → a＋d = 0"
+        ]
+      ],
+      "caption": "同じ方向の速度と座標を組にする"
     }
   ]
 }

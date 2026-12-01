@@ -148,7 +148,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は一番。九です。",
+      "say": "正解は1番、9です。坂が最も急になる方向の傾きを、横と縦それぞれの傾きから求めます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エックスで偏微分すると四エックス足すワイ、ワイで偏微分するとエックス引く二ワイです。座標の二と一を代入すると、勾配ベクトルは九とゼロ。長さは九の二乗とゼロの二乗を足した値の平方根で、九です。",
+      "say": "長さの9を出します。エックス方向の傾きは、ワイを定数として微分し、4エックス足すワイ。ワイ方向は、エックスを定数にして微分し、エックス引く2ワイです。エックスが2、ワイが1なので、傾きの組は9とゼロです。2つをそれぞれ2乗し、足して平方根を取ると9です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "各変数について偏微分し、できた勾配ベクトルの長さを取ります。",
+      "say": "偏微分で得た9とゼロは傾きの組です。問われたのは組そのものではなく、その長さの9です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -191,7 +191,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "3",
-      "error_span": "3",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -199,7 +199,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "√5",
-      "error_span": "√5",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -207,7 +207,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "(9,0)",
-      "error_span": "(9,0)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -215,7 +215,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "√26",
-      "error_span": "√26",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     }
@@ -265,6 +265,34 @@
       "literal": "関数f(x,y)＝2x²＋xy−y²の(x,y)＝(2,1)における最急勾配の長さ||grad f||として、最も適切なものはどれか。なお、grad fは関数fの勾配を表し、grad f＝(∂f/∂x, ∂f/∂y)である。",
       "meaning": "設問の式・変数・条件",
       "reading": "関数エフは、二とエックスの二乗の積に、エックスとワイの積を足し、ワイの二乗を引いた式です。エックスが二、ワイが一の点における、最急勾配の長さとして最も適切なものはどれか。なお、勾配ベクトルの成分は、エフをエックスで偏微分した値と、エフをワイで偏微分した値です。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "2方向の傾きから最急勾配へ",
+      "rows": [
+        [
+          "x方向",
+          "4x＋y = 9"
+        ],
+        [
+          "y方向",
+          "x−2y = 0"
+        ],
+        [
+          "勾配の長さ",
+          "√(9²＋0²) = 9"
+        ]
+      ],
+      "caption": "一方を固定して偏微分",
+      "pinned_numbers": [
+        "x = 2",
+        "y = 1",
+        "f = 2x²＋xy−y²"
+      ],
+      "progressive": true
     }
   ]
 }

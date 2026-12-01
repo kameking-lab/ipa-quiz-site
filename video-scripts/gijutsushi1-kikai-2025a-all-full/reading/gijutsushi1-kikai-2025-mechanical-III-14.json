@@ -179,7 +179,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は五番。一から、マイナス二ティーを指数とするイーのべきの三倍を引き、マイナス三ティーを指数とするイーのべきの二倍を足す式です。",
+      "say": "正解は5番。単位ステップは、時刻ゼロから入力が1になり、そのまま続く信号です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -190,7 +190,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "単位ステップのラプラス変換はエスの逆数です。これを伝達関数に掛け、分母をエス、エス足す二、エス足す三の積に分解します。部分分数はエス分の一から、エス足す二を分母とする三を引き、エス足す三を分母とする二を足した形です。逆変換すると、一定値一と、時間とともに減衰する二つの指数関数の和になります。",
+      "say": "5番では一定の1から、イーのマイナス2ティー乗の3倍を引き、イーのマイナス3ティー乗の2倍を足します。ステップの変換は1割るエスです。これを伝達関数に掛けると、分母はエス、エス足す2、エス足す3の積です。3つの分数に分け、変換表を逆に使うと、1と2つの減衰する項になります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -201,7 +201,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "定常値と初期値を確かめると、時間応答の式を検算できます。",
+      "say": "時刻ゼロで1引く3足す2はゼロです。時間が十分たつと指数関数の項が消え、1になります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -213,8 +213,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "6e^((5/2)t)sin(t/2)",
-      "error_span": "6e^((5/2)t)sin(t/2)",
+      "judgement_span": "sin(t/2)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -222,23 +222,23 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "6(e^(−2t)−e^(−3t))",
-      "error_span": "6(e^(−2t)−e^(−3t))",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "−3e^(−2t)＋9e^(−3t)",
-      "error_span": "−3e^(−2t)＋9e^(−3t)",
+      "judgement_span": "9e^(−3t)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "1＋6(e^(−2t)−e^(−3t))",
-      "error_span": "1＋6(e^(−2t)−e^(−3t))",
+      "judgement_span": "1＋6",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -281,6 +281,37 @@
       "literal": "次の伝達関数で表される制御系の入力信号を単位ステップ関数 u(t) としたとき、出力信号 f(t) として、最も適切なものはどれか。ただし、eは自然対数の底とする。\nF(s)＝6/(s²＋5s＋6)\n参考：ラプラス変換表 δ(t)↔1、u(t)↔1/s、e^(at)↔1/(s−a)、sinωt↔ω/(s²＋ω²)、cosωt↔s/(s²＋ω²)、e^(at)g(t)↔G(s−a)",
       "meaning": "設問の式・変数・条件",
       "reading": "次の伝達関数で表す制御系に、単位ステップ関数ユーを入力したとき、出力信号エフとして最も適切なものはどれか。イーは自然対数の底とします。伝達関数は、六を、エスの二乗に五エスと六を足した値で割ったものです。\n参考のラプラス変換表を読みます。デルタ関数は一に対応します。単位ステップ関数は、エス分の一に対応します。\nエーとティーの積を指数とするイーのべきは、一をエス引くエーで割った値に対応します。\nオメガとティーの積のサインは、オメガを、エスの二乗とオメガの二乗の和で割った値に対応します。オメガとティーの積のコサインは、同じ和でエスを割った値に対応します。\nエーとティーの積を指数とするイーのべきに、時間の関数、小文字のジーを掛けた値は、エスからエーを引いたものを引数とする大文字のジーに対応します。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "calc",
+      "title": "単位ステップへの出力を求める",
+      "rows": [
+        [
+          "出力の変換",
+          "6/[s(s＋2)(s＋3)]"
+        ],
+        [
+          "部分分数",
+          "1/s − 3/(s＋2) ＋ 2/(s＋3)"
+        ],
+        [
+          "逆変換",
+          "f(t) = 1 − 3e⁻²ᵗ ＋ 2e⁻³ᵗ"
+        ],
+        [
+          "検算",
+          "f(0) = 0、十分時間がたつと1"
+        ]
+      ],
+      "caption": "変換表で各分数を時間の式へ戻す",
+      "pinned_numbers": [
+        "入力1/s",
+        "伝達関数6/(s²＋5s＋6)"
+      ],
+      "progressive": true
     }
   ]
 }

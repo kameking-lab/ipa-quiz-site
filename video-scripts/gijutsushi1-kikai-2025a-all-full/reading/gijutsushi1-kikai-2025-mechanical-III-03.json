@@ -180,7 +180,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。デルタ小文字のエルは、イーの添字一と、エーの添字一と、アルファの添字一の積と、イーの添字二と、エーの添字二と、アルファの添字二の積の和を、イーの添字一と、エーの添字一の積と、イーの添字二と、エーの添字二の積の和で割った値と、小文字のエルと、デルタティーの積、と表す式です。",
+      "say": "正解は2番。熱で伸びやすい部材と伸びにくい部材を両端でつなぐと、どちらも同じ長さだけ伸びます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -191,7 +191,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "両端が剛体板で接合されているので、実際の伸びは両方とも同じです。自由に伸びる場合との差が軸力を生みます。外力がないので二つの軸力の和がゼロです。この条件を解くと、共通の線膨張係数は各部材の係数を縦弾性係数と断面積の積で重み付けした平均になります。これに長さと温度上昇を掛けます。",
+      "say": "2番は、2つの線膨張係数を、部材の硬さと断面積で重み付けして平均します。自由に伸びる量は、長さに線膨張係数と温度上昇を掛けた値です。そこからの違いが引張りや圧縮の力になります。外から軸に力をかけないので、2つの力を足してゼロになる伸びを求めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -202,7 +202,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "両方の伸びは等しく、軸方向の内力は相殺します。",
+      "say": "伸びは同じで、2つの部材が互いに及ぼす力は反対向きです。硬い部材ほど平均値への影響が大きくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -214,15 +214,15 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "Δl＝[(E₁A₁α₁−E₂A₂α₂)/(E₁A₁−E₂A₂)]lΔT",
-      "error_span": "Δl＝[(E₁A₁α₁−E₂A₂α₂)/(E₁A₁−E₂A₂)]lΔT",
+      "judgement_span": "E₁A₁−E₂A₂",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "Δl＝[(E₁A₁α₁＋E₂A₂α₂)/(E₁A₁＋E₂A₂)]lΔT",
+      "judgement_span": "E₁A₁α₁＋E₂A₂α₂",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-14"
@@ -230,24 +230,24 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "Δl＝[(E₁A₁−E₂A₂)/(E₁A₁α₁−E₂A₂α₂)]α₁α₂lΔT",
-      "error_span": "Δl＝[(E₁A₁−E₂A₂)/(E₁A₁α₁−E₂A₂α₂)]α₁α₂lΔT",
+      "judgement_span": "E₁A₁α₁−E₂A₂α₂",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "Δl＝[(E₁A₁＋E₂A₂)/(E₁A₁α₁＋E₂A₂α₂)]α₁α₂lΔT",
-      "error_span": "Δl＝[(E₁A₁＋E₂A₂)/(E₁A₁α₁＋E₂A₂α₂)]α₁α₂lΔT",
+      "judgement_span": "α₁α₂lΔT",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "Δl＝[(E₁A₁α₁＋2E₂A₂α₂)/(E₁A₁＋2E₂A₂)]lΔT",
-      "error_span": "Δl＝[(E₁A₁α₁＋2E₂A₂α₂)/(E₁A₁＋2E₂A₂)]lΔT",
+      "judgement_span": "2E₂A₂",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -301,5 +301,41 @@
       "audio_mode": "overview",
       "source_url": "/images/questions/batch1/eef28819f9ef515d18bf6f6fca3248f4fe1496c2198999a147c84ec539a12ad8.png"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "calc",
+      "title": "接合された円柱と円筒の熱膨張",
+      "rows": [
+        [
+          "自由な伸び",
+          "lα₁ΔT、lα₂ΔT"
+        ],
+        [
+          "実際の伸び",
+          "両方ともΔl"
+        ],
+        [
+          "内力の和",
+          "E₁A₁(Δl/l−α₁ΔT)＋E₂A₂(Δl/l−α₂ΔT) = 0"
+        ],
+        [
+          "共通の伸び",
+          "重み付き平均の膨張係数 × lΔT"
+        ]
+      ],
+      "caption": "外力なし、両端の剛体板が同じ伸びを保つ",
+      "pinned_numbers": [
+        "長さl",
+        "温度差ΔT",
+        "α₁＜α₂",
+        "重みE₁A₁・E₂A₂"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/batch1/eef28819f9ef515d18bf6f6fca3248f4fe1496c2198999a147c84ec539a12ad8.png"
   ]
 }

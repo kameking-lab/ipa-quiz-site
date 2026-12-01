@@ -180,7 +180,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は一番。小文字のエムと、ジーの積を、小文字のエムと、大文字のエムを、二で割った値の和で割った値、と表す式です。",
+      "say": "正解は1番。落ちるおもりの重力は、おもり自身を加速するだけでなく、滑車を回すためにも使われます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -191,7 +191,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "おもりには重力と上向きの張力が働きます。張力と滑車の半径の積が滑車を回すトルクです。すべらないので角加速度に半径を掛けるとおもりの加速度になります。慣性モーメントを半径の二乗で割ると大文字のエムの半分です。したがって、おもりに働く重力を、おもりの質量と滑車の換算質量の和で割ります。",
+      "say": "おもりの重さを、おもりの質量と滑車の質量の半分を足したもので割ります。ロープがすべらないので、滑車のふちとおもりの加速度は同じです。張力は滑車を回す力になります。回転の慣性を並進に直すため、慣性モーメントを半径の2乗で割ります。すると滑車の質量の半分です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -202,7 +202,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "滑車を回すためにも力が必要なので、落下加速度は重力加速度より小さくなります。",
+      "say": "直径の半分が半径です。慣性モーメントを半径の2乗で割った値が、見かけ上加わる質量です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -222,24 +222,24 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "mg/(m＋M/4)",
-      "error_span": "mg/(m＋M/4)",
+      "judgement_span": "M/4",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "mg/(m＋M/8)",
-      "error_span": "mg/(m＋M/8)",
+      "judgement_span": "M/8",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "Mg/(m/2＋M)",
-      "error_span": "Mg/(m/2＋M)",
+      "judgement_span": "Mg",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -247,7 +247,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "m/(m＋M/2)",
-      "error_span": "m/(m＋M/2)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -306,5 +306,41 @@
       "audio_mode": "overview",
       "source_url": "/images/questions/batch1/645eb6e65285d65bbf17c353ec5e67765ca32af9f79b11231ffb1c7c765d9520.png"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "calc",
+      "title": "滑車を回しながら落ちる加速度",
+      "rows": [
+        [
+          "おもり",
+          "mg − 張力 = ma"
+        ],
+        [
+          "滑車",
+          "張力 × r = I × a/r"
+        ],
+        [
+          "換算した質量",
+          "I/r² = (MD²/8)/(D/2)² = M/2"
+        ],
+        [
+          "加速度",
+          "a = mg/(m＋M/2)"
+        ]
+      ],
+      "caption": "摩擦なし、ロープのすべりなし",
+      "pinned_numbers": [
+        "おもりm",
+        "滑車M",
+        "直径D",
+        "I = MD²/8"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/batch1/645eb6e65285d65bbf17c353ec5e67765ca32af9f79b11231ffb1c7c765d9520.png"
   ]
 }

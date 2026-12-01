@@ -152,7 +152,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。技術士は、業務の履行に必要な場合でも、適切な力量を有する他の技術士や専門家の助力、協業を求めず、自らの知識で適切に課題解決を図る、という記述です。",
+      "say": "正解は3番。技術者は、自分の専門だけでは安全に判断できない場面で、必要な知識を持つ人と協力します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -164,7 +164,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "自らの専門能力を把握し、必要に応じて他の専門家と協力することが適切な課題解決につながります。",
+      "say": "必要でも助力や協業を求めない、という部分が倫理綱領の指針に反します。たとえば機械の設計でも、人体への影響の判断が必要なら、その分野の専門家に協力を求めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番は、適切です。公衆の安全、健康、福利が損なわれると判断したときは、代替案の提案等によって適切な解決を図ります。",
+      "say": "公衆の安全や健康を損ねると分かった場合は、危険が小さい別の方法を関係者に提案します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -187,7 +187,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番は、適切です。持続可能な社会の実現のため、環境、経済、社会への負の影響を可能な限り低減します。",
+      "say": "環境、経済、社会への悪影響を可能な限り減らすのは、業務が長く続けられる社会づくりに関わるためです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -199,7 +199,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番は、適切です。業務に関わる国、地域の文化的価値を尊重する指針に沿っています。",
+      "say": "地域によって生活や宗教、社会の慣行が違うことも考え、業務に関わる文化を尊重します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -211,7 +211,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "五番は、適切です。社会に貢献する技術者の育成は、倫理綱領の指針に含まれます。",
+      "say": "技術者の育成は、技術を使って社会に貢献できる人を増やす責任につながります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -222,7 +222,7 @@
       "id": "summary-16",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "課題に必要な力量と自分の専門範囲を見極めて協業します。",
+      "say": "自分の力量を見極め、必要な分野では助力や協業を求めるのが技術士の指針です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -234,7 +234,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "技術士は、業務の履行により公衆の安全、健康や福利が損なわれると判断した場合には、関係者に代替案を提案し、適切な解決を図る。",
+      "judgement_span": "関係者に代替案を提案",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-12"
@@ -242,7 +242,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "技術士は、業務の履行が環境・経済・社会に与える負の影響を可能な限り低減する。",
+      "judgement_span": "負の影響を可能な限り低減",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-13"
@@ -250,15 +250,15 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "技術士は、業務の履行に必要な場合でも、適切な力量を有する他の技術士や専門家の助力・協業を求めず、自らの知識で適切に課題解決を図る。",
-      "error_span": "技術士は、業務の履行に必要な場合でも、適切な力量を有する他の技術士や専門家の助力・協業を求めず、自らの知識で適切に課題解決を図る。",
+      "judgement_span": "専門家の助力・協業を求めず",
+      "error_span": "専門家の助力・協業を求めず",
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "技術士は、業務に関わる国・地域の社会慣行、生活様式、宗教等の文化を尊重する。",
+      "judgement_span": "社会慣行、生活様式、宗教等の文化を尊重",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-14"
@@ -266,7 +266,7 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "技術士は、社会に貢献する技術者の育成に努める。",
+      "judgement_span": "社会に貢献する技術者の育成",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-15"
@@ -298,6 +298,32 @@
     {
       "claim": "自らの専門能力を把握し、必要に応じて他の専門家と協力することが適切な課題解決につながります。",
       "source": "https://www.engineer.or.jp/c_topics/009/attached/attach_9289_1.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-11",
+        "reason-12",
+        "reason-13"
+      ],
+      "kind": "compare",
+      "title": "技術士倫理綱領の行動指針",
+      "rows": [
+        [
+          "専門性が足りない",
+          "他の専門家と協業"
+        ],
+        [
+          "公衆への危険がある",
+          "代替案を提案"
+        ],
+        [
+          "環境などへの悪影響",
+          "可能な限り低減"
+        ]
+      ],
+      "caption": "2023年改定の指針"
     }
   ]
 }
