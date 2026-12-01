@@ -1,0 +1,147 @@
+{
+  "question_id": "kikai-shiage3-2024-early-gakka-001",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-1-D15-%E4%BB%95%E4%B8%8A%E3%81%92%EF%BC%88%E6%A9%9F%E6%A2%B0%E7%B5%84%E7%AB%8B%E4%BB%95%E4%B8%8A%E3%81%92%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-1-D15-%E4%BB%95%E4%B8%8A%E3%81%92%EF%BC%88%E6%A9%9F%E6%A2%B0%E7%B5%84%E7%AB%8B%E4%BB%95%E4%B8%8A%E3%81%92%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "リーマの削り代は、少ないと食い付きが悪いので、仕上がり寸法がφ10 mmの鉄鋼材料であれば、削り代は1～2 mmが適当である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "×",
+    "question_official_label": "1"
+  },
+  "ask": {
+    "text": "直径10ミリメートルの鋼の穴を1から2ミリメートル削るという記述は正しいですか。まるかばつを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1.title1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。リーマの削り代。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q1.prompt1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "リーマの削り代は、少ないと食い付きが悪いので、仕上がり寸法が直径10ミリメートルの鉄鋼材料であれば、削り代は1から2ミリメートルが適当である。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.choice1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q1.choice2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q1.ask1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "直径10ミリメートルの鋼の穴を1から2ミリメートル削るという記述は正しいですか。まるかばつを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q1.reveal1",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。記述は誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q1.reason1",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "直径10ミリメートルの鋼の穴を1から2ミリメートル削るという記述でした。削り代は仕上げで取り除く分の寸法です。リーマは下穴からわずかに材料を取り、寸法や面を整える工具です。この大きさの穴に対して1から2ミリメートルは削り代が大きすぎます。",
+      "transform_codes": [],
+      "choice_label": "×"
+    },
+    {
+      "id": "q1.summary1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "リーマは大きく穴を広げる段階よりも、寸法を仕上げる段階に向いています。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "正しい",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q1.reason1"
+      ]
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "誤り",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q1.reason1"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "10 mm",
+      "meaning": "値と単位",
+      "reading": "10ミリメートル"
+    },
+    {
+      "literal": "2 mm",
+      "meaning": "値と単位",
+      "reading": "2ミリメートル"
+    },
+    {
+      "literal": "～",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "φ",
+      "meaning": "直径",
+      "reading": "直径"
+    }
+  ]
+}
