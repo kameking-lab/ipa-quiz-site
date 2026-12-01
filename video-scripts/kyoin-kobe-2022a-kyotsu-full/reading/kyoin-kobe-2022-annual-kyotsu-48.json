@@ -1,0 +1,304 @@
+{
+  "question_id": "kyoin-kobe-2022-annual-kyotsu-48",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.city.kobe.lg.jp/documents/55384/r5kyosyokumondai.pdf",
+    "answer_url": "https://www.city.kobe.lg.jp/documents/55384/r5kyoyo.pdf"
+  },
+  "original": {
+    "prompt": "教員A～Dは、それぞれ美術、音楽、体育、家庭のいずれかの科目を一つずつ担当している。次のことがわかっているとき、正しいものを選べ。\nAは美術の教員と友人である。\nBと音楽の教員はよく食事に行く。\nCは体育の教員である。\nDは美術と家庭のいずれかを担当している。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Aは音楽の教員である。"
+      },
+      {
+        "label_official": "2",
+        "text": "Aは家庭の教員である。"
+      },
+      {
+        "label_official": "3",
+        "text": "Bは家庭の教員である。"
+      },
+      {
+        "label_official": "4",
+        "text": "Dは美術の教員である。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "次のことがわかっているとき、正しいものを選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q48.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問48。担当教科の割り振り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q48.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "教員エーからディーは、それぞれ美術、音楽、体育、家庭のいずれかの科目を一つずつ担当している。次のことがわかっているとき、正しいものを選べ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q48.03",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "エーは美術の教員と友人である。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q48.04",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "ビーと音楽の教員はよく食事に行く。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q48.05",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "シーは体育の教員である。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q48.06",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "ディーは美術と家庭のいずれかを担当している。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q48.07",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーは音楽の教員である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q48.08",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エーは家庭の教員である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q48.09",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ビーは家庭の教員である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q48.10",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ディーは美術の教員である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q48.11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "次のことがわかっているとき、正しいものを選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q48.12",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。エーは音楽の教員である。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q48.13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番では、エーは音楽の教員であると述べていました。ビーは音楽の教員とは別人で、シーは体育、ディーは美術か家庭です。音楽を担当できるのはエーだけです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q48.14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番では、エーは家庭の教員であると述べていました。ビーは音楽を担当せず、シーとディーも音楽を担当できない。エーは音楽と決まるので家庭にはならない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q48.15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番では、ビーは家庭の教員であると述べていました。エーが音楽、シーが体育であることは決まるが、ビーとディーの美術、家庭の組合せはどちらも可能です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q48.16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番では、ディーは美術の教員であると述べていました。ディーが美術の可能性もあるが、ディーが家庭、ビーが美術でもすべての条件を満たす。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q48.17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "音楽を担当できるのはエーだけです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "Aは音楽の教員である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q48.13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "Aは家庭の教員である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q48.14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "Bは家庭の教員である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q48.15"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "Dは美術の教員である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q48.16"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "D",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "ディー"
+    },
+    {
+      "literal": "B",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q48.13",
+        "q48.17"
+      ],
+      "kind": "compare",
+      "title": "担当教科の割り振り",
+      "rows": [
+        [
+          "判断のポイント",
+          "Bは音楽の教員とは別人で、Cは体育、Dは美術か家庭です。音楽を担当できるのはAだけです"
+        ],
+        [
+          "該当する選択肢",
+          "1番 Aは音楽の教員である"
+        ]
+      ]
+    }
+  ]
+}

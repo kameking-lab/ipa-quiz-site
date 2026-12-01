@@ -1,0 +1,260 @@
+{
+  "question_id": "kyoin-kobe-2022-annual-kyotsu-09",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.city.kobe.lg.jp/documents/55384/r5kyosyokumondai.pdf",
+    "answer_url": "https://www.city.kobe.lg.jp/documents/55384/r5kyoyo.pdf",
+    "law_reference_date": null
+  },
+  "original": {
+    "prompt": "次の文は、地方公務員法第32条及び第34条の一部である。（ア）（イ）にあてはまる適切な語句の組合せを選べ。\n第32条 職員は、その職務を遂行するに当つて、法令、条例、地方公共団体の規則及び地方公共団体の機関の定める規程に従い、且つ、（ア）の職務上の命令に忠実に従わなければならない。\n第34条 職員は、職務上知り得た秘密を漏らしてはならない。その職を退いた後（イ）。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ア 校長／イ は、その限りではない"
+      },
+      {
+        "label_official": "2",
+        "text": "ア 校長／イ も、また、同様とする"
+      },
+      {
+        "label_official": "3",
+        "text": "ア 上司／イ も、また、同様とする"
+      },
+      {
+        "label_official": "4",
+        "text": "ア 上司／イ は、その限りではない"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "地方公務員法について、適切な組合せを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q9.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。地方公務員法。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の文は、地方公務員法第32条及び第34条の一部である。空欄ア空欄イにあてはまる適切な語句の組合せを選べ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q9.03",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "第32条 職員は、その職務を遂行するに当つて、法令、条例、地方公共団体の規則及び地方公共団体の機関の定める規程に従い、且つ、空欄アの職務上の命令に忠実に従わなければならない。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q9.04",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "第34条 職員は、職務上知り得た秘密を漏らしてはならない。その職を退いた後空欄イ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ア 校長、イ は、その限りではない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q9.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ア 校長、イ も、また、同様とする。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q9.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ア 上司、イ も、また、同様とする。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q9.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ア 上司、イ は、その限りではない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q9.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "地方公務員法について、適切な組合せを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.10",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。ア 上司、イ も、また、同様とする。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q9.11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番では、ア 上司、イ も、また、同様とすると述べていました。第32条は上司の職務上の命令に従う義務を、第34条は職務で知った秘密を退職後も漏らしてはならないことを定めている。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q9.12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番では、ア 校長、イ は、その限りではないと述べていました。第32条では職務上の命令をする者を、上司、としている。職務上の秘密を守る義務は退職後にも続く。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q9.13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番では、ア 校長、イ も、また、同様とすると述べていました。退職後も守秘義務が続く点は合っているが、第32条で定めるのは、上司、の職務上の命令です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q9.14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番では、ア 上司、イ は、その限りではないと述べていました。上司という語句は合うが、退職後の秘密についても、また、同様とする、と定められている。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q9.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "第32条は上司の職務上の命令に従う義務を、第34条は職務で知った秘密を退職後も漏らしてはならないことを定めている。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ア 校長／イ は、その限りではない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q9.12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ア 校長／イ も、また、同様とする",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q9.13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "ア 上司／イ も、また、同様とする",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q9.11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ア 上司／イ は、その限りではない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q9.14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q9.11",
+        "q9.15"
+      ],
+      "kind": "compare",
+      "title": "地方公務員法",
+      "rows": [
+        [
+          "判断のポイント",
+          "第32条は上司の職務上の命令に従う義務を、第34条は職務で知った秘密を退職後も漏らしてはならないことを定めている"
+        ],
+        [
+          "該当する選択肢",
+          "3番 ア 上司/イ も、また、同様とする"
+        ]
+      ]
+    }
+  ]
+}

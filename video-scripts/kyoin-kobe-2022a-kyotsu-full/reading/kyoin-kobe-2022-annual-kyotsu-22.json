@@ -1,0 +1,212 @@
+{
+  "question_id": "kyoin-kobe-2022-annual-kyotsu-22",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.city.kobe.lg.jp/documents/55384/r5kyosyokumondai.pdf",
+    "answer_url": "https://www.city.kobe.lg.jp/documents/55384/r5kyoyo.pdf"
+  },
+  "original": {
+    "prompt": "4で割ると3余り、6で割ると3余る自然数のうち、100以下の数はいくつあるか。適切なものを選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "6個"
+      },
+      {
+        "label_official": "2",
+        "text": "7個"
+      },
+      {
+        "label_official": "3",
+        "text": "8個"
+      },
+      {
+        "label_official": "4",
+        "text": "9個"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "4でも6でも余りが3になる100以下の自然数は、いくつありますか。",
+    "direction": "correct",
+    "selection": "count"
+  },
+  "segments": [
+    {
+      "id": "q22.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。余りが同じ自然数。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "4で割ると3余り、6で割ると3余る自然数のうち、100以下の数はいくつあるか。適切なものを選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q22.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。6個。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q22.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。7個。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q22.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。8個。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q22.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。9個。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q22.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "4でも6でも余りが3になる100以下の自然数は、いくつありますか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。9個。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q22.09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の内容は、9個です。条件は、4でも6でも余りが3で、100以下です。余りの3を引けば、4と6の両方で割り切れます。4と6の最小公倍数は12です。0、12、24から96までを考え、それぞれに3を戻します。3から99までの9個です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q22.10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "3から99までの9個です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "6個",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q22.09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "7個",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q22.09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "8個",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q22.09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "9個",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q22.09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q22.09",
+      "kind": "calc",
+      "title": "余りが同じ自然数",
+      "rows": [
+        [
+          "3を引いた数",
+          "4と6の公倍数"
+        ],
+        [
+          "元の自然数",
+          "3、15、27、…、99"
+        ],
+        [
+          "個数",
+          "9個"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "割る数",
+          "4と6"
+        ],
+        [
+          "どちらの余りも",
+          "3"
+        ],
+        [
+          "範囲",
+          "100以下"
+        ]
+      ]
+    }
+  ]
+}

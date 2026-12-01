@@ -1,0 +1,315 @@
+{
+  "question_id": "kyoin-kobe-2022-annual-kyotsu-46",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.city.kobe.lg.jp/documents/55384/r5kyosyokumondai.pdf",
+    "answer_url": "https://www.city.kobe.lg.jp/documents/55384/r5kyoyo.pdf"
+  },
+  "original": {
+    "prompt": "刑事が容疑者A～Dの4人から事情聴取をしたところ、それぞれ次のように答えた。\nA「私は犯人ではありません。」\nB「Cが犯人です。」\nC「Aが犯人です。」\nD「私は犯人ではありません。」\nA～Dのうち、本当のことを言っているのは1人だけであるとき、犯人として正しいものを選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "A"
+      },
+      {
+        "label_official": "2",
+        "text": "B"
+      },
+      {
+        "label_official": "3",
+        "text": "C"
+      },
+      {
+        "label_official": "4",
+        "text": "D"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "証言の真偽について、当てはまるものを一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q46.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問46。証言の真偽。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q46.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "刑事が容疑者エーからディーの4人から事情聴取をしたところ、それぞれ次のように答えた。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q46.03",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "エー、私は犯人ではありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q46.04",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "ビー、シーが犯人です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q46.05",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "シー、エーが犯人です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q46.06",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "ディー、私は犯人ではありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q46.07",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "エーからディーのうち、本当のことを言っているのは1人だけであるとき、犯人として正しいものを選べ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q46.08",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q46.09",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ビー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q46.10",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。シー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q46.11",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ディー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q46.12",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "証言の真偽について、当てはまるものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q46.13",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。ディー。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q46.14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の内容は、ディーです。ディーが犯人なら、エーの、私は犯人ではない、だけが真です。ビーとシーが挙げる人物は犯人でなく、ディー自身の否定も偽となります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q46.15",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の内容は、エーです。エーが犯人なら、シーの、エーが犯人、とディーの、私は犯人ではない、がともに真になり、条件を満たさない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q46.16",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の内容は、ビーです。ビーが犯人なら、エーとディーはともに自分が犯人ではないと正しく述べており、真は2人となります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q46.17",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の内容は、シーです。シーが犯人なら、エー、ビー、ディーの発言が真になるため、真が1人という条件に合わない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q46.18",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ビーとシーが挙げる人物は犯人でなく、ディー自身の否定も偽となります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "A",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q46.15"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "B",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q46.16"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "C",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q46.17"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "D",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q46.14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "D",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "ディー"
+    },
+    {
+      "literal": "B",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q46.14",
+        "q46.18"
+      ],
+      "kind": "compare",
+      "title": "証言の真偽",
+      "rows": [
+        [
+          "判断のポイント",
+          "Dが犯人なら、Aの「私は犯人ではない」だけが真です。BとCが挙げる人物は犯人でなく、D自身の否定も偽となります"
+        ],
+        [
+          "該当する選択肢",
+          "4番 D"
+        ]
+      ]
+    }
+  ]
+}

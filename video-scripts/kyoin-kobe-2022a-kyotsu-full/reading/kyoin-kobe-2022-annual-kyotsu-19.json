@@ -1,0 +1,242 @@
+{
+  "question_id": "kyoin-kobe-2022-annual-kyotsu-19",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.city.kobe.lg.jp/documents/55384/r5kyosyokumondai.pdf",
+    "answer_url": "https://www.city.kobe.lg.jp/documents/55384/r5kyoyo.pdf"
+  },
+  "original": {
+    "prompt": "次の文の「かかった」の「た」と同じ意味で使われているものを選べ。\n壁にかかった古い時計を外した。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "駅に着いたときに、連絡してください。"
+      },
+      {
+        "label_official": "2",
+        "text": "久しぶりに彼に会った。"
+      },
+      {
+        "label_official": "3",
+        "text": "破れたポスターを修復する予定だ。"
+      },
+      {
+        "label_official": "4",
+        "text": "それを今知ったところだ。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "文の、かかった、の、た、と同じ意味で使われているものを選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q19.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。動詞の後の「た」。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の文の、かかった、の、た、と同じ意味で使われているものを選べ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q19.03",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "壁にかかった古い時計を外した。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q19.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。駅に着いたときに、連絡してください。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q19.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。久しぶりに彼に会った。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q19.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。破れたポスターを修復する予定だ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q19.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。それを今知ったところだ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q19.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "文の、かかった、の、た、と同じ意味で使われているものを選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。破れたポスターを修復する予定だ。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q19.10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の内容は、破れたポスターを修復する予定だです。かかった時計、は、時計が壁に掛かっている状態を示しています。破れたポスター、の、た、も、破れた結果の状態を示しています。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q19.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番では、駅に着いたときに、連絡してくださいと述べていました。着いたとき、は、到着が完了した時点を指している。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q19.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番では、久しぶりに彼に会ったと述べていました。会った、は、過去に会ったという出来事を述べている。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q19.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の内容は、それを今知ったところだです。知ったところだ、は、知るという出来事がちょうど完了した直後であることを示しています。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q19.14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "破れたポスター、の、た、も、破れた結果の状態を示しています。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "駅に着いたときに、連絡してください",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q19.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "久しぶりに彼に会った",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q19.12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "破れたポスターを修復する予定だ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q19.10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "それを今知ったところだ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q19.13"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q19.10",
+        "q19.14"
+      ],
+      "kind": "compare",
+      "title": "動詞の後の「た」",
+      "rows": [
+        [
+          "判断のポイント",
+          "かかった時計」は"
+        ],
+        [
+          "該当する選択肢",
+          "3番 破れたポスターを修復する予定だ"
+        ]
+      ]
+    }
+  ]
+}
