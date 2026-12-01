@@ -16,3 +16,5 @@
 
 - figure-reading-unresolved が 3 問。
 - official-scoring-exception が 1 問。
+
+原文の表の見出しと各セルを読み上げに反映し、値と未満・以上などの条件を照合しました。
