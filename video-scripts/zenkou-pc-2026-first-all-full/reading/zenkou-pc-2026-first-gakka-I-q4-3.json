@@ -263,7 +263,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[コ]",
-      "say": "正解はコ。グループバイです。",
+      "say": "正解はコ。明細を全部ひとまとめにすると、どの伝票にいくら掛かったか分かりません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -274,7 +274,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[コ]",
-      "say": "伝票番号ごとに明細を集めて集計するため、伝票番号をGROUP BYで指定します。",
+      "say": "コのグループバイで伝票番号を指定します。同じ番号を持つ明細が集まるので、数量や金額を伝票ごとに計算できます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -299,7 +299,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[コ]",
-      "say": "伝票番号ごとに明細を集めて集計するため、伝票番号をGROUP BYで指定します。",
+      "say": "集計する単位が伝票なら、分けるキーも伝票番号です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -476,6 +476,26 @@
       "literal": "E",
       "meaning": "文字のラベル",
       "reading": "イー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "summary"
+      ],
+      "kind": "compare",
+      "title": "伝票単位の集計",
+      "rows": [
+        [
+          "分けるキー",
+          "伝票番号 d_id"
+        ],
+        [
+          "指定する句",
+          "GROUP BY"
+        ]
+      ]
     }
   ]
 }

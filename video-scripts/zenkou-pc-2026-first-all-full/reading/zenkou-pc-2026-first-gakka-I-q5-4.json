@@ -229,7 +229,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ケ]",
-      "say": "正解はケ。セレクト チュウモンです。",
+      "say": "正解はケ。顧客と購入した商品の明細は、別の表にあります。間にある注文を使ってつなぎます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -240,7 +240,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[ケ]",
-      "say": "伝票と注文を伝票番号で、注文と顧客を顧客番号で結びます。顧客番号と顧客名でまとめ、商品の明細行をCOUNTで数えます。",
+      "say": "ケは伝票番号で明細と注文をつなぎ、顧客番号で注文と顧客をつなぎます。顧客別にまとめ、品物の明細行をカウントで数えます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -369,7 +369,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ケ]",
-      "say": "伝票と注文を伝票番号で、注文と顧客を顧客番号で結びます。",
+      "say": "同じ顧客の明細の件数を数えるため、先に3つの表をつなぎます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -490,6 +490,30 @@
       "literal": "=",
       "meaning": "原文の記号",
       "reading": " イコール "
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "summary"
+      ],
+      "kind": "compare",
+      "title": "顧客別のアイテム数",
+      "rows": [
+        [
+          "明細と注文",
+          "伝票番号で結合"
+        ],
+        [
+          "注文と顧客",
+          "顧客番号で結合"
+        ],
+        [
+          "集計",
+          "顧客ごとに明細をCOUNT"
+        ]
+      ]
     }
   ]
 }

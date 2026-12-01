@@ -229,7 +229,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。セレクト エスです。",
+      "say": "正解はエ。在庫が少ない方の条件と、多い方の条件は、どちらかを満たせば対象です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -240,7 +240,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "在庫が0以下、または30以上の行をORで選びます。ORDER BYに在庫の列を続けてDESCを指定すると、在庫の多い順に並びます。",
+      "say": "エは在庫が0以下または30以上の行を、オアで選びます。その後、降順の指定で在庫が多い順に並べます。公式正答の選択肢には商品番号と商品名に加えて在庫列もあります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -369,7 +369,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "在庫が0以下、または30以上の行をORで選びます。",
+      "say": "どちらか一方で選ぶオアと、多い順にするディーイーエスシーを確認します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -490,6 +490,30 @@
       "literal": "=",
       "meaning": "原文の記号",
       "reading": " イコール "
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "summary"
+      ],
+      "kind": "compare",
+      "title": "在庫の条件と表示順",
+      "rows": [
+        [
+          "抽出",
+          "在庫 ≤ 0 OR 在庫 ≥ 30"
+        ],
+        [
+          "表示順",
+          "在庫の降順"
+        ],
+        [
+          "公式正答の出力",
+          "商品番号・商品名・在庫"
+        ]
+      ]
     }
   ]
 }

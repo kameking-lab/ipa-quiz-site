@@ -244,7 +244,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。クリエイト データベース パソケン、アンダーバー、スコアです。",
+      "say": "正解はア。データベースを新しく用意する操作と、その中に表を作る操作を区別します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -255,7 +255,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "クリエイト DATABASEはデータベースを新しく作成する命令です。続けて作成する名前を指定します。",
+      "say": "アのクリエイトデータベースは、表を入れるデータベース自体を作る命令です。その後に、作成するパソケン、アンダーバー、スコアという名前を続けます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -384,7 +384,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "クリエイト DATABASEはデータベースを新しく作成する命令です。",
+      "say": "新しい表を作る命令ではなく、データベースの入れ物を作ります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -530,6 +530,26 @@
       "literal": "=",
       "meaning": "原文の記号",
       "reading": " イコール "
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "summary"
+      ],
+      "kind": "compare",
+      "title": "作るものを区別",
+      "rows": [
+        [
+          "CREATE DATABASE",
+          "データベース"
+        ],
+        [
+          "CREATE TABLE",
+          "データベース内の表"
+        ]
+      ]
     }
   ]
 }

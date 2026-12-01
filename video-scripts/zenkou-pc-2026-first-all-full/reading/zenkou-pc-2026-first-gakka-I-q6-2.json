@@ -189,7 +189,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。1行目、2005006 会田自動車。2行目、2005009 沢田電気工事。3行目、2027015 鈴木工務店。",
+      "say": "正解はウ。名前ではなく、住所のどこかに文字の田が入る行を探します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -200,7 +200,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ライクのパーセントは任意の文字列です。住所のどこかに田があるのは、秋田県の会田自動車と沢田電気工事、それに大阪府吹田市の鈴木工務店です。",
+      "say": "ウは会田自動車、沢田電気工事、鈴木工務店です。ライクのパーセントは長さを問わない文字の並びです。秋田県の2社と吹田市の1社の住所に田が含まれます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -212,7 +212,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "ライクのパーセントは任意の文字列です。",
+      "say": "パーセントを両側に置くと、指定した文字の前後には何があっても構いません。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -303,5 +303,32 @@
       "audio_mode": "full",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "summary"
+      ],
+      "kind": "compare",
+      "title": "住所の部分一致",
+      "rows": [
+        [
+          "条件",
+          "住所 LIKE '%田%'"
+        ],
+        [
+          "秋田県",
+          "会田自動車・沢田電気工事"
+        ],
+        [
+          "吹田市",
+          "鈴木工務店"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/zenkou-pc/51-1-sql-tables.png"
   ]
 }

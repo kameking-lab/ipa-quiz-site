@@ -229,7 +229,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[オ]",
-      "say": "正解はオ。アップデート チュウモン セット ディー、アンダーバー、デート イコール 日付リテラル、2026年7月20日、日付終わり ウェア ディー、アンダーバー、アイディー イコール 16。",
+      "say": "正解はオ。一つの注文だけを書き換えるには、新しい値と対象の行が要ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -240,7 +240,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "UPDATEで注文表を更新します。SETで新しい日付を指定し、WHEREで伝票番号16の行を選びます。",
+      "say": "オは注文表をアップデートで更新します。セットで注文日を2026年7月20日にします。ウェアで伝票番号16だけを対象にします。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -369,7 +369,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[オ]",
-      "say": "UPDATEで注文表を更新します。",
+      "say": "セットで新しい値を決め、ウェアで変える行を絞ります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -490,6 +490,30 @@
       "literal": ",",
       "meaning": "列挙または節の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "summary"
+      ],
+      "kind": "compare",
+      "title": "伝票番号16を更新",
+      "rows": [
+        [
+          "UPDATE",
+          "注文表が対象"
+        ],
+        [
+          "SET",
+          "注文日を2026年7月20日に"
+        ],
+        [
+          "WHERE",
+          "伝票番号16の行"
+        ]
+      ]
     }
   ]
 }

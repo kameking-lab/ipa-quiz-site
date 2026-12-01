@@ -263,7 +263,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[シ]",
-      "say": "正解はシ。トータルです。",
+      "say": "正解はシ。計算式で作った結果の列には、分かりやすい名前を付けられます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -274,7 +274,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[シ]",
-      "say": "この列は単価と数量の積を合計した金額です。問題で指定した列名トータルをASの後に置きます。",
+      "say": "シのトータルは、単価と数量の積を合計した金額の列名です。アズのすぐ後ろは、計算結果に付ける別名の位置です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -286,7 +286,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ク]",
-      "say": "ク。アイテムズは数量の合計に付ける名前です。",
+      "say": "クの「items」は、アイテムズは数量の合計に付ける名前です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -299,7 +299,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[シ]",
-      "say": "この列は単価と数量の積を合計した金額です。",
+      "say": "ここで付けるのは計算する関数名ではなく、結果の列の名前です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -476,6 +476,26 @@
       "literal": "E",
       "meaning": "文字のラベル",
       "reading": "イー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "summary"
+      ],
+      "kind": "compare",
+      "title": "合計金額の列",
+      "rows": [
+        [
+          "計算",
+          "SUM(単価 × 数量)"
+        ],
+        [
+          "列の別名",
+          "AS total"
+        ]
+      ]
     }
   ]
 }

@@ -263,7 +263,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。オーダーバイです。",
+      "say": "正解はイ。金額を求めた後で、どの順に表示するかを指定します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -274,7 +274,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "求めた金額で結果を並べ替えるには、ORDER BYに集計式を続けます。",
+      "say": "イのオーダーバイは、表示する結果の並べ順を決める句です。後ろに合計金額の式を書くと、伝票番号ではなく金額が順番の基準になります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -299,7 +299,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "求めた金額で結果を並べ替えるには、ORDER BYに集計式を続けます。",
+      "say": "グループバイでまとめ、オーダーバイで集計の結果を並べます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -476,6 +476,26 @@
       "literal": "E",
       "meaning": "文字のラベル",
       "reading": "イー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "summary"
+      ],
+      "kind": "compare",
+      "title": "集合と表示順",
+      "rows": [
+        [
+          "GROUP BY",
+          "伝票ごとに集計"
+        ],
+        [
+          "ORDER BY",
+          "結果を合計金額で並べる"
+        ]
+      ]
     }
   ]
 }

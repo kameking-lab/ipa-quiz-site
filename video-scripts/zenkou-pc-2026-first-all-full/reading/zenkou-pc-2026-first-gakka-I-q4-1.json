@@ -278,7 +278,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ケ]",
-      "say": "正解はケ。サムです。",
+      "say": "正解はケ。同じ伝票の明細が何行に分かれていても、数量や金額を合わせます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -289,7 +289,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[ケ]",
-      "say": "数量や金額のような数値の合計を求めるので、SUMを使います。COUNTは行数などを数えます。",
+      "say": "ケのサムは、選んだ明細の数値を足す関数です。数量なら数量を足します。金額なら各行の単価と数量を掛け、その結果を足します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -327,7 +327,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ケ]",
-      "say": "数量や金額のような数値の合計を求めるので、SUMを使います。",
+      "say": "行数のカウントと、行に入った値の合計は違います。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -529,6 +529,30 @@
       "literal": "k",
       "meaning": "文字のラベル",
       "reading": "ケー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "summary"
+      ],
+      "kind": "compare",
+      "title": "伝票ごとの集計",
+      "rows": [
+        [
+          "数量",
+          "SUM(数量)"
+        ],
+        [
+          "金額",
+          "SUM(単価 × 数量)"
+        ],
+        [
+          "件数を数える関数",
+          "COUNT"
+        ]
+      ]
     }
   ]
 }

@@ -229,7 +229,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ク]",
-      "say": "正解はク。セレクト コキャクです。",
+      "say": "正解はク。顧客の名前と買った商品の名前を一緒に出すには、間の表を通ってたどります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -240,7 +240,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[ク]",
-      "say": "商品、伝票、注文、顧客を対応するキーで結びます。顧客名が石井商事の行から、顧客番号、注文日、商品番号、商品名を取り出します。",
+      "say": "クは顧客を石井商事に絞ります。顧客番号、伝票番号、商品番号を順につなぎ、必要な顧客番号、日付、商品番号、商品名を取り出します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -369,7 +369,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ク]",
-      "say": "商品、伝票、注文、顧客を対応するキーで結びます。",
+      "say": "絞り込む欄は顧客名です。出力する欄は指定された4つです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -480,6 +480,30 @@
       "literal": "=",
       "meaning": "原文の記号",
       "reading": " イコール "
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "summary"
+      ],
+      "kind": "compare",
+      "title": "指定した顧客の注文を抽出",
+      "rows": [
+        [
+          "結合の順",
+          "顧客 → 注文 → 伝票明細 → 商品"
+        ],
+        [
+          "抽出条件",
+          "顧客名が石井商事"
+        ],
+        [
+          "出力",
+          "顧客番号・注文日・商品番号・商品名"
+        ]
+      ]
     }
   ]
 }

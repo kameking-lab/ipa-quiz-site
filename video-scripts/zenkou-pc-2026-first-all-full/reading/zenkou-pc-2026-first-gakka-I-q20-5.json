@@ -93,7 +93,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。派遣では雇用している会社と、働く場所で仕事を指示する会社が違います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -104,7 +104,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "労働者派遣では派遣元が労働者を雇用し、就業先での業務の指揮命令は派遣先が行う。派遣元に雇用関係があることと、派遣先の仕事について誰が指示するかは別です。",
+      "say": "記述は指揮命令権が派遣元にあるとしています。労働者を雇うのは派遣元です。派遣された先で行う業務を指揮するのは派遣先です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -116,7 +116,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[×]",
-      "say": "労働者派遣では派遣元が労働者を雇用し、就業先での業務の指揮命令は派遣先が行う。",
+      "say": "どこが雇うかと、日々の業務をどこが指示するかを切り分けます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -147,6 +147,26 @@
     {
       "claim": "労働者派遣では雇用する事業主と指揮命令を行う事業主が異なる",
       "source": "https://laws.e-gov.go.jp/law/360AC0000000088#Mp-At_2"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "summary"
+      ],
+      "kind": "compare",
+      "title": "労働者派遣の役割",
+      "rows": [
+        [
+          "派遣元",
+          "労働者を雇用"
+        ],
+        [
+          "派遣先",
+          "派遣先での業務を指揮"
+        ]
+      ]
     }
   ]
 }
