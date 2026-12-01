@@ -1,0 +1,356 @@
+{
+  "question_id": "sc-2024h-am1-q19",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "工場の生産能力を増強する方法として、新規システムを開発する案と既存システムを改修する案とを検討している。次の条件で、期待金額価値の高い案を採用するとき,採用すべき案と期待金額価値との組合せのうち、適切なものはどれか。ここで、期待金額価値は、収入と投資額との差で求める。\n[条件]\n・新規システムを開発する場合の投資額は100億円であって、既存システムを改修する場合の投資額は50億円である。\n・需要が拡大する確率は70%であって、需要が縮小する確率は30%である。\n・新規システムを開発した場合、需要が拡大したときは180億円の収入が見込まれ、需要が縮小したときは50億円の収入が見込まれる。\n・既存システムを改修した場合、需要が拡大したときは120億円の収入が見込まれ、需要が縮小したときは40億円の収入が見込まれる。\n・他の条件は考慮しない。",
+    "conditions": [
+      "[条件]",
+      "・新規システムを開発する場合の投資額は100億円であって、既存システムを改修する場合の投資額は50億円である。",
+      "・需要が拡大する確率は70%であって、需要が縮小する確率は30%である。",
+      "・新規システムを開発した場合、需要が拡大したときは180億円の収入が見込まれ、需要が縮小したときは50億円の収入が見込まれる。",
+      "・既存システムを改修した場合、需要が拡大したときは120億円の収入が見込まれ、需要が縮小したときは40億円の収入が見込まれる。",
+      "・他の条件は考慮しない。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "採用すべき案: 既存システムの改修, 期待金額価値(億円): 46"
+      },
+      {
+        "label_official": "イ",
+        "text": "採用すべき案: 既存システムの改修, 期待金額価値(億円): 96"
+      },
+      {
+        "label_official": "ウ",
+        "text": "採用すべき案: 新規システムの開発, 期待金額価値(億円): 41"
+      },
+      {
+        "label_official": "エ",
+        "text": "採用すべき案: 新規システムの開発, 期待金額価値(億円): 130"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "工場の生産能力を増強する方法について、適切な組合せを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q19.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。工場の生産能力を増強する方法。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "工場の生産能力を増強する方法として、新規システムを開発する案と既存システムを改修する案とを検討している。次の条件で、期待金額価値の高い案を採用するとき、採用すべき案と期待金額価値との組合せのうち、適切なものはどれか。ここで、期待金額価値は、収入と投資額との差で求める。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q19.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "条件。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q19.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "新規システムを開発する場合の投資額は100億円であって、既存システムを改修する場合の投資額は50億円である。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q19.05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "需要が拡大する確率は70パーセントであって、需要が縮小する確率は30パーセントである。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q19.06",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "新規システムを開発した場合、需要が拡大したときは180億円の収入が見込まれ、需要が縮小したときは50億円の収入が見込まれる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q19.07",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "既存システムを改修した場合、需要が拡大したときは120億円の収入が見込まれ、需要が縮小したときは40億円の収入が見込まれる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q19.08",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "他の条件は考慮しない。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.09",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。採用すべき案、既存システムの改修、期待金額価値、億円、46。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q19.10",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。採用すべき案、既存システムの改修、期待金額価値、億円、96。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q19.11",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。採用すべき案、新規システムの開発、期待金額価値、億円、41。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q19.12",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。採用すべき案、新規システムの開発、期待金額価値、億円、130。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q19.13",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "工場の生産能力を増強する方法について、適切な組合せを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.14",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解は選択肢ア、採用すべき案、既存システムの改修、期待金額価値、億円、46です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q19.15",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、採用すべき案、既存システムの改修、期待金額価値、億円、46という内容でした。改修案の期待値は120 かける 0.7 プラス 40 かける 0.3 マイナス 50 イコール 84 プラス 12 マイナス 50 イコール 46億円です。新規開発案は180 かける 0.7 プラス 50 かける 0.3 マイナス 100 イコール 126 プラス 15 マイナス 100 イコール 41億円です。46 大なり 41なので、既存システムの改修を採用し、期待金額価値は46億円です。",
+      "transform_codes": [
+        "formula",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q19.16",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、採用すべき案、既存システムの改修、期待金額価値、億円、96という内容でした。改修案を採用する判断は正しいです。しかし96億円は120 かける 0.7 プラス 40 かける 0.3で求めた収入の期待値にすぎず、投資額50億円を差し引いていません。期待金額価値は96 マイナス 50 イコール 46億円です。",
+      "transform_codes": [
+        "formula",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q19.17",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、採用すべき案、新規システムの開発、期待金額価値、億円、41という内容でした。新規開発案の期待金額価値41億円、141 マイナス 100、自体は計算どおりです。しかし改修案の46億円より低いので、期待金額価値の高い案を採用するという条件では新規開発は選ばれません。",
+      "transform_codes": [
+        "formula",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q19.18",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、採用すべき案、新規システムの開発、期待金額価値、億円、130という内容でした。130億円は、確率で重み付けせずに収入180 プラス 50 イコール 230億円から投資100億円を引いた値と考えられます。正しくは141 マイナス 100 イコール 41億円で、改修案の46億円より低いため採用案としても不適切です。",
+      "transform_codes": [
+        "formula",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q19.19",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "この問題では、各案の期待金額価値を計算し、より高い方を選択します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "採用すべき案: 既存システムの改修, 期待金額価値(億円): 46",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q19.15"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "採用すべき案: 既存システムの改修, 期待金額価値(億円): 96",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q19.16"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "採用すべき案: 新規システムの開発, 期待金額価値(億円): 41",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q19.17"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "採用すべき案: 新規システムの開発, 期待金額価値(億円): 130",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q19.18"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "×",
+      "meaning": "式の演算・関係",
+      "reading": "かける"
+    },
+    {
+      "literal": "+",
+      "meaning": "式の演算・関係",
+      "reading": "プラス"
+    },
+    {
+      "literal": "−",
+      "meaning": "式の演算・関係",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "=",
+      "meaning": "式の演算・関係",
+      "reading": "イコール"
+    },
+    {
+      "literal": ">",
+      "meaning": "式の演算・関係",
+      "reading": "大なり"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q19.15",
+        "q19.16",
+        "q19.17",
+        "q19.19"
+      ],
+      "kind": "compare",
+      "title": "工場の生産能力を増強する方法",
+      "rows": [
+        [
+          "ア",
+          "改修案の期待値は120×0.7＋40×0.3−50＝84＋12−50＝46億円です"
+        ],
+        [
+          "イ",
+          "改修案を採用する判断は正しいです"
+        ],
+        [
+          "ウ",
+          "新規開発案の期待金額価値41億円（141−100）自体は計算どおりです"
+        ]
+      ],
+      "active": {
+        "q19.15": 0,
+        "q19.16": 1,
+        "q19.17": 2
+      }
+    }
+  ]
+}

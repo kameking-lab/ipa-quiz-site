@@ -1,0 +1,241 @@
+{
+  "question_id": "sasshi2-2023-early-gakka-b-022",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B78-%E3%82%B5%E3%83%83%E3%82%B7%E6%96%BD%E5%B7%A5%EF%BC%88%E3%83%93%E3%83%AB%E7%94%A8%E3%82%B5%E3%83%83%E3%82%B7%E6%96%BD%E5%B7%A5%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=7",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B78-%E3%82%B5%E3%83%83%E3%82%B7%E6%96%BD%E5%B7%A5%EF%BC%88%E3%83%93%E3%83%AB%E7%94%A8%E3%82%B5%E3%83%83%E3%82%B7%E6%96%BD%E5%B7%A5%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "建築図面において、GLと表示されるものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "通り心"
+      },
+      {
+        "label_official": "ロ",
+        "text": "各階床面"
+      },
+      {
+        "label_official": "ハ",
+        "text": "建物の最高高さ"
+      },
+      {
+        "label_official": "ニ",
+        "text": "地盤面"
+      }
+    ],
+    "answer_official_label": "ニ"
+  },
+  "ask": {
+    "text": "建築図面において、GLと表示されるものはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q22.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。建築図面。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築図面において、GLと表示されるものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q22.03",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。通り心。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q22.04",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "選択肢ロ。各階床面。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q22.05",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "選択肢ハ。建物の最高高さ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q22.06",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "選択肢ニ。地盤面。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q22.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築図面において、GLと表示されるものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.08",
+      "role": "reveal",
+      "source_ref": "choices[ニ]",
+      "say": "正解は選択肢ニ、地盤面です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q22.09",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "選択肢ニは、地盤面という内容でした。GLは地盤面を示します。各階床面を示すFLとの区別を確認します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q22.10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、通り心という内容でした。通り心は構造や配置の基準となる中心線です。地盤面を表すGLとは異なります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q22.11",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "選択肢ロは、各階床面という内容でした。各階の床面はFLなどの表示で確認します。GLは床面の基準ではありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q22.12",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "選択肢ハは、建物の最高高さという内容でした。建物の最高高さを示す表記ではありません。GLは高さを測る地盤面の基準です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q22.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "GLは地盤面を示します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "通り心",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q22.10"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "各階床面",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q22.11"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "建物の最高高さ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q22.12"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "correct",
+      "judgement_span": "地盤面",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q22.09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q22.10",
+        "q22.11",
+        "q22.12",
+        "q22.09",
+        "q22.13"
+      ],
+      "kind": "compare",
+      "title": "建築図面",
+      "rows": [
+        [
+          "イ",
+          "通り心は構造や配置の基準となる中心線です"
+        ],
+        [
+          "ロ",
+          "各階の床面はFLなどの表示で確認します"
+        ],
+        [
+          "ハ",
+          "建物の最高高さを示す表記ではありません"
+        ],
+        [
+          "ニ",
+          "GLは地盤面を示します"
+        ]
+      ],
+      "active": {
+        "q22.10": 0,
+        "q22.11": 1,
+        "q22.12": 2,
+        "q22.09": 3
+      }
+    }
+  ]
+}

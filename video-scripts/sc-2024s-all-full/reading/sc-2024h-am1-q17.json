@@ -1,0 +1,256 @@
+{
+  "question_id": "sc-2024h-am1-q17",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "ソフトウェア信頼度成長モデルの一つであって、テスト工程においてバグが収束したと判定する根拠の一つとして使用するゴンペルツ曲線はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "増加の傾きが次第に大きくなる曲線"
+      },
+      {
+        "label_official": "イ",
+        "text": "一定の傾きで増加する直線"
+      },
+      {
+        "label_official": "ウ",
+        "text": "初めは緩やかに、中間では急に増加し、最後は増加が鈍るS字曲線"
+      },
+      {
+        "label_official": "エ",
+        "text": "初めは急に増加し、次第に増加が鈍る曲線"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "バグの累積件数と時間について、条件に合うものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q17.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。バグの累積件数と時間。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.02",
+      "role": "figure_notice",
+      "source_ref": "fig1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q17.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ソフトウェア信頼度成長モデルの一つであって、テスト工程においてバグが収束したと判定する根拠の一つとして使用するゴンペルツ曲線はどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q17.04",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "4つのグラフを比べます。横軸はテスト項目消化数、縦軸は累積バグ検出数です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。増加の傾きが次第に大きくなる曲線。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q17.06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。一定の傾きで増加する直線。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q17.07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。初めは緩やかに、中間では急に増加し、最後は増加が鈍るS字曲線。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q17.08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。初めは急に増加し、次第に増加が鈍る曲線。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q17.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "バグの累積件数と時間について、条件に合うものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.10",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解は選択肢ウ、初めは緩やかに、中間では急に増加し、最後は増加が鈍るS字曲線です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q17.11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、初めは緩やかに、中間では急に増加し、最後は増加が鈍るS字曲線という内容でした。ゴンペルツ曲線は、テスト初期は検出が少なく、中盤に急増し、終盤は潜在バグ数に漸近して増加が鈍るS字曲線です。累積バグ検出数がこの曲線の上限付近に達したことを、バグ収束の判定根拠の一つとします。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q17.12",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、増加の傾きが次第に大きくなる曲線という内容でした。傾きが次第に大きくなる曲線は、累積バグ検出数が加速度的に増え続ける状態を表します。検出数が上限に近づいて頭打ちになる部分がないため、バグが収束したと判定する根拠には使えず、ゴンペルツ曲線の形でもありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q17.13",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、一定の傾きで増加する直線という内容でした。一定の傾きの直線は、単位時間当たりのバグ検出数が変わらずに増え続ける状態を表します。検出数が飽和しないので収束は判断できません。ゴンペルツ曲線のように終盤で増加が鈍り上限値に近づく性質もありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q17.14",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、初めは急に増加し、次第に増加が鈍る曲線という内容でした。初めから急増して次第に増加が鈍る上に凸の曲線は、指数形の信頼度成長モデルの形です。テスト初期に検出が少ない立ち上がり部分がないため、S字形のゴンペルツ曲線とは異なります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q17.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ゴンペルツ曲線は、初めは緩やかに増え、その後増加が速まり、最後は増加が鈍って一定値に近づくS字形の曲線です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "増加の傾きが次第に大きくなる曲線",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q17.12"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "一定の傾きで増加する直線",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q17.13"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "初めは緩やかに、中間では急に増加し、最後は増加が鈍るS字曲線",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q17.11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "初めは急に増加し、次第に増加が鈍る曲線",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q17.14"
+    }
+  ],
+  "imageUrls": [
+    "https://kakomon-ai.jp/questions/ipa-audit-20260913/sa-2024h-am1-q17.png"
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "",
+      "imageUrls": [
+        "https://kakomon-ai.jp/questions/ipa-audit-20260913/sa-2024h-am1-q17.png"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q17.11",
+        "q17.15"
+      ],
+      "kind": "compare",
+      "title": "バグの累積件数と時間",
+      "rows": [
+        [
+          "正答 ウ",
+          "初めは緩やかに、中間では急に増加し、最後は増加が鈍るS字曲線"
+        ],
+        [
+          "判断の根拠",
+          "ゴンペルツ曲線は、テスト初期は検出が少なく、中盤に急増し、終盤は潜在バグ数に漸近して増加が鈍るS字曲線です"
+        ]
+      ]
+    }
+  ]
+}

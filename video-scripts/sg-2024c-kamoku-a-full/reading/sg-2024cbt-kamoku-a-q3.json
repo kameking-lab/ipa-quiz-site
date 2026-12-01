@@ -1,0 +1,244 @@
+{
+  "question_id": "sg-2024cbt-kamoku-a-q3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/eid2eo0000007g1d-att/2024r06_sg_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/eid2eo0000007g1d-att/2024r06_sg_ans.pdf"
+  },
+  "original": {
+    "prompt": "マルウェアの検出方法のうち,検査対象のプログラムを実行する必要があるものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "コンペア法"
+      },
+      {
+        "label_official": "イ",
+        "text": "チェックサム法"
+      },
+      {
+        "label_official": "ウ",
+        "text": "パターンマッチング法"
+      },
+      {
+        "label_official": "エ",
+        "text": "ビヘイビア法"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "マルウェアの検出方法のうち、検査対象のプログラムを実行する必要があるものはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q3.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。マルウェアの検出方法。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "マルウェアの検出方法のうち、検査対象のプログラムを実行する必要があるものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。コンペア法。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q3.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。チェックサム法。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q3.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。パターンマッチング法。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q3.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。ビヘイビア法。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q3.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "マルウェアの検出方法のうち、検査対象のプログラムを実行する必要があるものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解は選択肢エ、ビヘイビア法です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q3.09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、ビヘイビア法という内容でした。ビヘイビア法では、安全に隔離された環境などで、プログラムが動作したときの挙動を観察します。実際の動きを判定に使います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q3.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、コンペア法という内容でした。コンペア法は、検査対象を保存しておいた正常なファイルと比較し、相違を調べます。比較するために検査対象を動かす必要はありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q3.11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、チェックサム法という内容でした。チェックサム法では、検査対象から求めた検査値を正常時の値と比べます。値を計算するだけなので、プログラムを実行せずに確認できます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q3.12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、パターンマッチング法という内容でした。パターンマッチング法は、既知のマルウェアに対応する特徴がファイル内にあるかを調べます。格納されたデータを照合する方式です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q3.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ビヘイビア法、ふるまい検知、は、検査対象のプログラムを実際に仮想環境などで実行し、その不審な動作、ふるまい、を監視することでマルウェアを検出します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "コンペア法",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q3.10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "チェックサム法",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q3.11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "パターンマッチング法",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q3.12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "ビヘイビア法",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q3.09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q3.10",
+        "q3.11",
+        "q3.12",
+        "q3.09",
+        "q3.13"
+      ],
+      "kind": "compare",
+      "title": "マルウェアの検出方法",
+      "rows": [
+        [
+          "ア",
+          "コンペア法は、検査対象を保存しておいた正常なファイルと比較し、相違を調べます"
+        ],
+        [
+          "イ",
+          "チェックサム法では、検査対象から求めた検査値を正常時の値と比べます"
+        ],
+        [
+          "ウ",
+          "パターンマッチング法は、既知のマルウェアに対応する特徴がファイル内にあるかを調べます"
+        ],
+        [
+          "エ",
+          "ビヘイビア法では、安全に隔離された環境などで、プログラムが動作したときの挙動を観察します"
+        ]
+      ],
+      "active": {
+        "q3.10": 0,
+        "q3.11": 1,
+        "q3.12": 2,
+        "q3.09": 3
+      }
+    }
+  ]
+}

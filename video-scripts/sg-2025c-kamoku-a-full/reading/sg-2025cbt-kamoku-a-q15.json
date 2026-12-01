@@ -1,0 +1,812 @@
+{
+  "question_id": "sg-2025cbt-kamoku-a-q15",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/tbl5kb0000005r9r-att/2025r07_sg_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/tbl5kb0000005r9r-att/2025r07_sg_ans.pdf"
+  },
+  "original": {
+    "prompt": "A 社は，スマートフォン用ヘルスケア関連アプリケーションソフトウェア（以下，A アプリという）の開発，販売を行う会社である。A アプリは，ヘルスケアデータ収集機能によって，利用者の体重や歩数のデータを収集するとともに，アンケート機能によって，勤務先の業種，年収などのデータを収集している。営業部は，保険会社であるB 社と共同のビジネスを検討している。その中で，A アプリで収集したデータ及び今後収集するデータから匿名加工情報を作成した上で，その匿名加工情報をB 社に第三者提供することを検討している。B 社では，提供を受けた匿名加工情報を分析して，B 社の保険商品のマーケティングに活用しようとしている。分析の対象は，年代，性別，年収区分，住んでいる地域区分及び勤務先の業種と体重及び歩数との関係である。ここで，地域区分とは，北海道，東北，南関東などの区分のことをいう。加工対象となる“個人情報データベース等”（以下，加工対象情報という）は，表1 の顧客属性データと表2 のヘルスケアデータの2 種類からなり，利用者番号によって関連付けられている。\n\n表1 顧客属性データ\n\n| 利用者番号 | 氏名 | 性別 | 生年月日 | 電子メールアドレス | 住所 | 勤務先の業種 | 年収 |\n|---|---|---|---|---|---|---|---|\n| 114567 | 情報 一郎 | 男 | 1984年4月4日 | ichiro@●●●.ne.jp | 愛知県名古屋市中区上前津X-X-X | 金融業 | 1,850万 |\n| 114568 | 積招 花子 | 女 | 2003年3月31日 | sekimane@▲▲▲.ne.jp | 東京都文京区本駒込X-X-X | 小売業 | 380万 |\n| 114573 | 試験 五郎 | 男 | 1951年12月9日 | shiken@■■■.ne.jp | 東京都中央区月島X-X-X | 製造業 | 630万 |\n| … | … | … | … | … | … | … | … |\n\n表2 ヘルスケアデータ\n\n| 利用者番号 | 記録日 | 体重 | 歩数 |\n|---|---|---|---|\n| 114567 | 202N年02月11日 | 121.3 | 5,321 |\n| 114568 | 202N年02月11日 | 43.5 | 33,012 |\n| 114568 | 202N年02月12日 | 43.0 | 12,007 |\n| 114573 | 202N年02月12日 | 63.0 | 7,604 |\n| … | … | … | … |\n\n営業部の情報セキュリティリーダーであるC 課長は，加工対象情報に含まれる各情報の項目について，適用する匿名加工情報の作成に係る手法（以下，匿名加工情報の作成に係る手法を匿名加工手法という）を表3 にまとめた。\n\n表3 匿名加工手法\n\n| 項番 | 手法名 | 解説 |\n|---|---|---|\n|（一）| 項目削除 | 加工対象情報に含まれる個人情報の項目を削除すること。例えば、年齢のデータを加工対象情報から削除すること。 |\n|（二）| 一般化 | 加工対象情報に含まれる記述などについて、上位概念に置き換えること。例えば、購買履歴のデータできゅうりを野菜に置き換えること。 |\n|（三）| トップ（ボトム）コーディング | 加工対象情報に含まれる数値について、特に大きい又は小さい数値をまとめること。例えば、年齢の98歳、115歳を80歳以上にまとめること。 |\n|（四）| 丸め | 加工対象情報に含まれる数値について、四捨五入などして丸めること。例えば、生年月日から34歳とされる場合について、30代のように年代に置き換えること。 |\n\n注記 本表は，個人情報保護委員会事務局“仮名加工情報・匿名加工情報 信頼ある個人情報の利活用に向けてー制度編ー(第2 版)\"を基にC 課長が作成した。C 課長は，加工対象情報である表1 及び表2 に示す各データに対して，表3 の匿名加工手法を必要に応じて適用し匿名加工情報を作成する案を用意した。その案を法務部のD 課長に報告したところ，D 課長からは，想定するマーケティング用途にも有効であり，匿名加工手法の適用も適切であるとの回答を得た。\n\n設問：解答群に示した3項目それぞれについて、C課長が適用した匿名加工手法はどれか。表3の手法のうち、適用したものの組合せを選べ。各項目に対して複数の匿名加工手法を適用しても構わないし、一つも適用せずに「加工なし」としても構わない。\n\n各選択肢は、電子メールアドレス／勤務先の業種／体重の順に示す。",
+    "conditions": [
+      "表1 顧客属性データ",
+      "| 利用者番号 | 氏名 | 性別 | 生年月日 | 電子メールアドレス | 住所 | 勤務先の業種 | 年収 |",
+      "| 114567 | 情報 一郎 | 男 | 1984年4月4日 | ichiro@●●●.ne.jp | 愛知県名古屋市中区上前津X-X-X | 金融業 | 1,850万 |",
+      "| 114568 | 積招 花子 | 女 | 2003年3月31日 | sekimane@▲▲▲.ne.jp | 東京都文京区本駒込X-X-X | 小売業 | 380万 |",
+      "| 114573 | 試験 五郎 | 男 | 1951年12月9日 | shiken@■■■.ne.jp | 東京都中央区月島X-X-X | 製造業 | 630万 |",
+      "| … | … | … | … | … | … | … | … |",
+      "表2 ヘルスケアデータ",
+      "| 利用者番号 | 記録日 | 体重 | 歩数 |",
+      "| 114567 | 202N年02月11日 | 121.3 | 5,321 |",
+      "| 114568 | 202N年02月11日 | 43.5 | 33,012 |",
+      "| 114568 | 202N年02月12日 | 43.0 | 12,007 |",
+      "| 114573 | 202N年02月12日 | 63.0 | 7,604 |",
+      "| … | … | … | … |",
+      "営業部の情報セキュリティリーダーであるC 課長は，加工対象情報に含まれる各情報の項目について，適用する匿名加工情報の作成に係る手法（以下，匿名加工情報の作成に係る手法を匿名加工手法という）を表3 にまとめた。",
+      "表3 匿名加工手法",
+      "| 項番 | 手法名 | 解説 |",
+      "|（一）| 項目削除 | 加工対象情報に含まれる個人情報の項目を削除すること。例えば、年齢のデータを加工対象情報から削除すること。 |",
+      "|（二）| 一般化 | 加工対象情報に含まれる記述などについて、上位概念に置き換えること。例えば、購買履歴のデータできゅうりを野菜に置き換えること。 |",
+      "|（三）| トップ（ボトム）コーディング | 加工対象情報に含まれる数値について、特に大きい又は小さい数値をまとめること。例えば、年齢の98歳、115歳を80歳以上にまとめること。 |",
+      "|（四）| 丸め | 加工対象情報に含まれる数値について、四捨五入などして丸めること。例えば、生年月日から34歳とされる場合について、30代のように年代に置き換えること。 |",
+      "注記 本表は，個人情報保護委員会事務局“仮名加工情報・匿名加工情報 信頼ある個人情報の利活用に向けてー制度編ー(第2 版)\"を基にC 課長が作成した。C 課長は，加工対象情報である表1 及び表2 に示す各データに対して，表3 の匿名加工手法を必要に応じて適用し匿名加工情報を作成する案を用意した。その案を法務部のD 課長に報告したところ，D 課長からは，想定するマーケティング用途にも有効であり，匿名加工手法の適用も適切であるとの回答を得た。",
+      "設問：解答群に示した3項目それぞれについて、C課長が適用した匿名加工手法はどれか。表3の手法のうち、適用したものの組合せを選べ。各項目に対して複数の匿名加工手法を適用しても構わないし、一つも適用せずに「加工なし」としても構わない。",
+      "各選択肢は、電子メールアドレス／勤務先の業種／体重の順に示す。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "加工なし／加工なし／（三）"
+      },
+      {
+        "label_official": "イ",
+        "text": "加工なし／加工なし／（三），（四）"
+      },
+      {
+        "label_official": "ウ",
+        "text": "加工なし／（一）／（一）"
+      },
+      {
+        "label_official": "エ",
+        "text": "加工なし／（一）／（三）"
+      },
+      {
+        "label_official": "オ",
+        "text": "加工なし／（一）／（三），（四）"
+      },
+      {
+        "label_official": "カ",
+        "text": "（一）／加工なし／（三）"
+      },
+      {
+        "label_official": "キ",
+        "text": "（一）／加工なし／（三），（四）"
+      },
+      {
+        "label_official": "ク",
+        "text": "（一）／（一）／（一）"
+      },
+      {
+        "label_official": "ケ",
+        "text": "（一）／（一）／（三）"
+      },
+      {
+        "label_official": "コ",
+        "text": "（一）／（一）／（三），（四）"
+      }
+    ],
+    "answer_official_label": "キ"
+  },
+  "ask": {
+    "text": "表3の手法のうち、適用したものの組合せを選べ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q15.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。セキュリティ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "A 社は、スマートフォン用ヘルスケア関連アプリケーションソフトウェア、以下、A アプリという、の開発、販売を行う会社である。A アプリは、ヘルスケアデータ収集機能によって、利用者の体重や歩数のデータを収集するとともに、アンケート機能によって、勤務先の業種、年収などのデータを収集している。営業部は、保険会社であるB 社と共同のビジネスを検討している。その中で、A アプリで収集したデータ及び今後収集するデータから匿名加工情報を作成した上で、その匿名加工情報をB 社に第三者提供することを検討している。B 社では、提供を受けた匿名加工情報を分析して、B 社の保険商品のマーケティングに活用しようとしている。分析の対象は、年代、性別、年収区分、住んでいる地域区分及び勤務先の業種と体重及び歩数との関係である。ここで、地域区分とは、北海道、東北、南関東などの区分のことをいう。加工対象となる、個人情報データベース等、以下、加工対象情報という、は、表1 の顧客属性データと表2 のヘルスケアデータの2 種類からなり、利用者番号によって関連付けられている。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q15.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "表1 顧客属性データ。",
+      "transform_codes": [],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q15.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "利用者番号、氏名、性別、生年月日、電子メールアドレス、住所、勤務先の業種、年収。",
+      "transform_codes": [],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q15.05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "114567、情報 一郎、男、1984年4月4日、ichiro アットマーク 黒丸黒丸黒丸。neドットjp、愛知県名古屋市中区上前津X ハイフン X ハイフン X、金融業、1850万。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q15.06",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "114568、積招 花子、女、2003年3月31日、sekimane アットマーク 黒三角黒三角黒三角。neドットjp、東京都文京区本駒込X ハイフン X ハイフン X、小売業、380万。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q15.07",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "114573、試験 五郎、男、1951年12月9日、shiken アットマーク 黒四角黒四角黒四角。neドットjp、東京都中央区月島X ハイフン X ハイフン X、製造業、630万。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q15.08",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "中略、中略、中略、中略、中略、中略、中略、中略。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q15.09",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "表2 ヘルスケアデータ。",
+      "transform_codes": [],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q15.10",
+      "role": "condition",
+      "source_ref": "conditions[7]",
+      "say": "利用者番号、記録日、体重、歩数。",
+      "transform_codes": [],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q15.11",
+      "role": "condition",
+      "source_ref": "conditions[8]",
+      "say": "114567、202ニュートン年02月11日、121.3、5321。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q15.12",
+      "role": "condition",
+      "source_ref": "conditions[9]",
+      "say": "114568、202ニュートン年02月11日、43.5、33012。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q15.13",
+      "role": "condition",
+      "source_ref": "conditions[10]",
+      "say": "114568、202ニュートン年02月12日、43.0、12007。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q15.14",
+      "role": "condition",
+      "source_ref": "conditions[11]",
+      "say": "114573、202ニュートン年02月12日、63.0、7604。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q15.15",
+      "role": "condition",
+      "source_ref": "conditions[12]",
+      "say": "中略、中略、中略、中略。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q15.16",
+      "role": "condition",
+      "source_ref": "conditions[13]",
+      "say": "営業部の情報セキュリティリーダーであるC 課長は、加工対象情報に含まれる各情報の項目について、適用する匿名加工情報の作成に係る手法、以下、匿名加工情報の作成に係る手法を匿名加工手法という、を表3 にまとめた。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q15.17",
+      "role": "condition",
+      "source_ref": "conditions[14]",
+      "say": "表3 匿名加工手法。",
+      "transform_codes": [],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q15.18",
+      "role": "condition",
+      "source_ref": "conditions[15]",
+      "say": "項番、手法名、解説。",
+      "transform_codes": [],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q15.19",
+      "role": "condition",
+      "source_ref": "conditions[16]",
+      "say": "項目一、項目削除、加工対象情報に含まれる個人情報の項目を削除すること。例えば、年齢のデータを加工対象情報から削除すること。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q15.20",
+      "role": "condition",
+      "source_ref": "conditions[17]",
+      "say": "項目二、一般化、加工対象情報に含まれる記述などについて、上位概念に置き換えること。例えば、購買履歴のデータできゅうりを野菜に置き換えること。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q15.21",
+      "role": "condition",
+      "source_ref": "conditions[18]",
+      "say": "項目三、トップ、ボトム、コーディング、加工対象情報に含まれる数値について、特に大きい又は小さい数値をまとめること。例えば、年齢の98歳、115歳を80歳以上にまとめること。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q15.22",
+      "role": "condition",
+      "source_ref": "conditions[19]",
+      "say": "項目四、丸め、加工対象情報に含まれる数値について、四捨五入などして丸めること。例えば、生年月日から34歳とされる場合について、30代のように年代に置き換えること。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q15.23",
+      "role": "condition",
+      "source_ref": "conditions[20]",
+      "say": "注記 本表は、個人情報保護委員会事務局、仮名加工情報・匿名加工情報 信頼ある個人情報の利活用に向けてー制度編ー、第2 版、\"を基にC 課長が作成した。C 課長は、加工対象情報である表1 及び表2 に示す各データに対して、表3 の匿名加工手法を必要に応じて適用し匿名加工情報を作成する案を用意した。その案を法務部のD 課長に報告したところ、D 課長からは、想定するマーケティング用途にも有効であり、匿名加工手法の適用も適切であるとの回答を得た。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q15.24",
+      "role": "condition",
+      "source_ref": "conditions[21]",
+      "say": "設問、解答群に示した3項目それぞれについて、C課長が適用した匿名加工手法はどれか。表3の手法のうち、適用したものの組合せを選べ。各項目に対して複数の匿名加工手法を適用しても構わないし、一つも適用せずに、加工なし、としても構わない。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q15.25",
+      "role": "condition",
+      "source_ref": "conditions[22]",
+      "say": "各選択肢は、電子メールアドレス スラッシュ 勤務先の業種 スラッシュ 体重の順に示す。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.26",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。加工なし スラッシュ 加工なし スラッシュ 項目三。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q15.27",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。加工なし スラッシュ 加工なし スラッシュ 項目三、項目四。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q15.28",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。加工なし スラッシュ 項目一、スラッシュ 項目一。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q15.29",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。加工なし スラッシュ 項目一、スラッシュ 項目三。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q15.30",
+      "role": "choice",
+      "source_ref": "choices[オ]",
+      "say": "選択肢オ。加工なし スラッシュ 項目一、スラッシュ 項目三、項目四。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "オ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q15.31",
+      "role": "choice",
+      "source_ref": "choices[カ]",
+      "say": "選択肢カ。項目一、スラッシュ 加工なし スラッシュ 項目三。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "カ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q15.32",
+      "role": "choice",
+      "source_ref": "choices[キ]",
+      "say": "選択肢キ。項目一、スラッシュ 加工なし スラッシュ 項目三、項目四。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "キ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q15.33",
+      "role": "choice",
+      "source_ref": "choices[ク]",
+      "say": "選択肢ク。項目一、スラッシュ 項目一、スラッシュ 項目一。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ク",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q15.34",
+      "role": "choice",
+      "source_ref": "choices[ケ]",
+      "say": "選択肢ケ。項目一、スラッシュ 項目一、スラッシュ 項目三。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ケ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q15.35",
+      "role": "choice",
+      "source_ref": "choices[コ]",
+      "say": "選択肢コ。項目一、スラッシュ 項目一、スラッシュ 項目三、項目四。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "コ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q15.36",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "表3の手法のうち、適用したものの組合せを選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.37",
+      "role": "reveal",
+      "source_ref": "choices[キ]",
+      "say": "正解は選択肢キ、項目一、スラッシュ 加工なし スラッシュ 項目三、項目四、です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "キ"
+    },
+    {
+      "id": "q15.38",
+      "role": "reason",
+      "source_ref": "choices[キ]",
+      "say": "選択肢キは、項目一、スラッシュ 加工なし スラッシュ 項目三、項目四、という内容でした。直接識別し得るメールアドレスを削除し、分析対象の業種を残し、体重は極値のまとめと丸めを併用する組合せである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "キ"
+    },
+    {
+      "id": "q15.39",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、加工なし スラッシュ 加工なし スラッシュ 項目三、という内容でした。メールアドレスを残すと本人に直接つながり得る。勤務先業種を分析に残す点だけはよいが、体重も極値処理のみで丸めを欠く。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q15.40",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、加工なし スラッシュ 加工なし スラッシュ 項目三、項目四、という内容でした。体重の極値処理と丸めは合うが、メールアドレスを無加工で残すと直接識別につながり、匿名加工案として不適切。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q15.41",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、加工なし スラッシュ 項目一、スラッシュ 項目一、という内容でした。メールアドレスを残し、分析に必要な勤務先業種と体重を項目削除するため、識別防止と分析目的の両方を損なう。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q15.42",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、加工なし スラッシュ 項目一、スラッシュ 項目三、という内容でした。メールアドレスを残す点と業種を削除する点が不適切。体重もトップ・ボトムコーディングだけで丸めを欠く。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q15.43",
+      "role": "reason",
+      "source_ref": "choices[オ]",
+      "say": "選択肢オは、加工なし スラッシュ 項目一、スラッシュ 項目三、項目四、という内容でした。体重の極値処理と丸めは合うが、メールアドレスを残し、分析対象の勤務先業種を削除するので目的に合わない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "q15.44",
+      "role": "reason",
+      "source_ref": "choices[カ]",
+      "say": "選択肢カは、項目一、スラッシュ 加工なし スラッシュ 項目三、という内容でした。メールアドレス削除と業種を残す点は合うが、体重は極端値をまとめるだけでなく細かな値の丸めも行う案なので不足する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "カ"
+    },
+    {
+      "id": "q15.45",
+      "role": "reason",
+      "source_ref": "choices[ク]",
+      "say": "選択肢クは、項目一、スラッシュ 項目一、スラッシュ 項目一、という内容でした。メールアドレスは削除するが、分析に必要な業種・体重まで削除するとB社が予定する業種別の体重分析ができない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ク"
+    },
+    {
+      "id": "q15.46",
+      "role": "reason",
+      "source_ref": "choices[ケ]",
+      "say": "選択肢ケは、項目一、スラッシュ 項目一、スラッシュ 項目三、という内容でした。メールアドレス削除はよいが、分析対象の業種を消し、体重の丸めも欠くため予定の匿名加工案と異なる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ケ"
+    },
+    {
+      "id": "q15.47",
+      "role": "reason",
+      "source_ref": "choices[コ]",
+      "say": "選択肢コは、項目一、スラッシュ 項目一、スラッシュ 項目三、項目四、という内容でした。メールアドレス削除と体重の二手法はよいが、分析に使う勤務先業種まで項目削除するのは不適切。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "コ"
+    },
+    {
+      "id": "q15.48",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "この設問では、匿名性と、指定されたマーケティング分析に使えることの両方を満たす組合せを選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "加工なし／加工なし／（三）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q15.39"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "加工なし／加工なし／（三），（四）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q15.40"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "加工なし／（一）／（一）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q15.41"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "加工なし／（一）／（三）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q15.42"
+    },
+    {
+      "choice_label": "オ",
+      "verdict": "incorrect",
+      "judgement_span": "加工なし／（一）／（三），（四）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q15.43"
+    },
+    {
+      "choice_label": "カ",
+      "verdict": "incorrect",
+      "judgement_span": "（一）／加工なし／（三）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q15.44"
+    },
+    {
+      "choice_label": "キ",
+      "verdict": "correct",
+      "judgement_span": "（一）／加工なし／（三），（四）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q15.38"
+    },
+    {
+      "choice_label": "ク",
+      "verdict": "incorrect",
+      "judgement_span": "（一）／（一）／（一）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q15.45"
+    },
+    {
+      "choice_label": "ケ",
+      "verdict": "incorrect",
+      "judgement_span": "（一）／（一）／（三）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q15.46"
+    },
+    {
+      "choice_label": "コ",
+      "verdict": "incorrect",
+      "judgement_span": "（一）／（一）／（三），（四）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q15.47"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "-",
+      "meaning": "減算または型番の区切り",
+      "reading": "ハイフン"
+    },
+    {
+      "literal": ".",
+      "meaning": "英字名や番号内のピリオド",
+      "reading": "ドット"
+    },
+    {
+      "literal": "@",
+      "meaning": "図または表記の記号",
+      "reading": "アットマーク"
+    },
+    {
+      "literal": "●",
+      "meaning": "図または表記の記号",
+      "reading": "黒丸"
+    },
+    {
+      "literal": "▲",
+      "meaning": "図または表記の記号",
+      "reading": "黒三角"
+    },
+    {
+      "literal": "■",
+      "meaning": "図または表記の記号",
+      "reading": "黒四角"
+    },
+    {
+      "literal": "…",
+      "meaning": "図または表記の記号",
+      "reading": "中略"
+    },
+    {
+      "literal": "N",
+      "meaning": "単位",
+      "reading": "ニュートン"
+    },
+    {
+      "literal": "(一)",
+      "meaning": "項目ラベル",
+      "reading": "項目一、"
+    },
+    {
+      "literal": "(二)",
+      "meaning": "項目ラベル",
+      "reading": "項目二、"
+    },
+    {
+      "literal": "(三)",
+      "meaning": "項目ラベル",
+      "reading": "項目三、"
+    },
+    {
+      "literal": "(四)",
+      "meaning": "項目ラベル",
+      "reading": "項目四、"
+    },
+    {
+      "literal": "/",
+      "meaning": "式の演算・関係",
+      "reading": "スラッシュ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q15.39",
+        "q15.42",
+        "q15.47",
+        "q15.48"
+      ],
+      "kind": "compare",
+      "title": "セキュリティ",
+      "rows": [
+        [
+          "ア",
+          "メールアドレスを残すと本人に直接つながり得る"
+        ],
+        [
+          "エ",
+          "メールアドレスを残す点と業種を削除する点が不適切"
+        ],
+        [
+          "コ",
+          "メールアドレス削除と体重の二手法はよいが、分析に使う勤務先業種まで項目削除するのは不適切"
+        ]
+      ],
+      "active": {
+        "q15.39": 0,
+        "q15.42": 1,
+        "q15.47": 2
+      }
+    }
+  ]
+}

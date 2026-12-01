@@ -1,0 +1,415 @@
+{
+  "question_id": "sequence2-2024-late-gakka-b-006",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B12-%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%EF%BC%88%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=5",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B12-%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%EF%BC%88%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "システム仕様において、PLCのスキャンタイムが(演算処理時間＋入出力処理時間＋PADT接続サービス時間＋高機能モジュールサービス時間)で表されるとき、システムのスキャン時間として、正しいものはどれか。\n「システム仕様」\n(1) 演算処理時間：5.5ms\n(2) I/O点数：400点\n(3) PADT：接続あり\n(4) 高機能モジュール：2台\nただし、入出力処理時間：I/O点数×0.05μs\nPADT接続サービス時間：接続ありのとき1ms、接続なしのとき0ms\n高機能モジュールサービス時間：高機能モジュール数×0.5ms",
+    "conditions": [
+      "「システム仕様」",
+      "(1) 演算処理時間：5.5ms",
+      "(2) I/O点数：400点",
+      "(3) PADT：接続あり",
+      "(4) 高機能モジュール：2台",
+      "ただし、入出力処理時間：I/O点数×0.05μs",
+      "PADT接続サービス時間：接続ありのとき1ms、接続なしのとき0ms",
+      "高機能モジュールサービス時間：高機能モジュール数×0.5ms"
+    ],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "6.02ms"
+      },
+      {
+        "label_official": "ロ",
+        "text": "6.52ms"
+      },
+      {
+        "label_official": "ハ",
+        "text": "7.52ms"
+      },
+      {
+        "label_official": "ニ",
+        "text": "7.70ms"
+      }
+    ],
+    "answer_official_label": "ハ"
+  },
+  "ask": {
+    "text": "システム仕様について、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q6.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。システム仕様。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "システム仕様において、PLCのスキャンタイムが、演算処理時間 プラス 入出力処理時間 プラス PADT接続サービス時間 プラス 高機能モジュールサービス時間、で表されるとき、システムのスキャン時間として、正しいものはどれか。",
+      "transform_codes": [
+        "formula",
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q6.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "システム仕様。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q6.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "1、演算処理時間、5.5ミリ秒。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q6.05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "2、I スラッシュ O点数、400点。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q6.06",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "3、PADT、接続あり。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q6.07",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "4、高機能モジュール、2台。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q6.08",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "ただし、入出力処理時間、I スラッシュ O点数 かける 0.05マイクロ秒。",
+      "transform_codes": [
+        "number_unit",
+        "label",
+        "formula",
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q6.09",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "PADT接続サービス時間、接続ありのとき1ミリ秒、接続なしのとき0ミリ秒。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q6.10",
+      "role": "condition",
+      "source_ref": "conditions[7]",
+      "say": "高機能モジュールサービス時間、高機能モジュール数 かける 0.5ミリ秒。",
+      "transform_codes": [
+        "number_unit",
+        "formula",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.11",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。6.02ミリ秒。",
+      "transform_codes": [
+        "number_unit",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q6.12",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "選択肢ロ。6.52ミリ秒。",
+      "transform_codes": [
+        "number_unit",
+        "format",
+        "label"
+      ],
+      "choice_label": "ロ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q6.13",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "選択肢ハ。7.52ミリ秒。",
+      "transform_codes": [
+        "number_unit",
+        "format",
+        "label"
+      ],
+      "choice_label": "ハ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q6.14",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "選択肢ニ。7.70ミリ秒。",
+      "transform_codes": [
+        "number_unit",
+        "format",
+        "label"
+      ],
+      "choice_label": "ニ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q6.15",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "システム仕様について、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.16",
+      "role": "reveal",
+      "source_ref": "choices[ハ]",
+      "say": "正解は選択肢ハ、7.52ミリ秒です。",
+      "transform_codes": [
+        "number_unit",
+        "format",
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q6.17",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "計算の条件を確認します。演算5.5ミリ秒、I スラッシュ O 400点。1点0.05マイクロ秒、PADTあり。高機能モジュール2台、1台0.5ミリ秒。",
+      "transform_codes": [
+        "number_unit",
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.18",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "選択肢ハは、7.52ミリ秒という内容でした。400 かける 0.05マイクロ秒 イコール 0.02ミリ秒、2 かける 0.5 イコール 1ミリ秒なので、5.5 プラス 0.02 プラス 1 プラス 1 イコール 7.52ミリ秒です。",
+      "transform_codes": [
+        "number_unit",
+        "formula",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q6.19",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、6.02ミリ秒という内容でした。入出力0.02ミリ秒、PADT 1ミリ秒、モジュール1ミリ秒の加算が必要です。",
+      "transform_codes": [
+        "number_unit",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q6.20",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "選択肢ロは、6.52ミリ秒という内容でした。高機能モジュール2台のサービス時間1ミリ秒が不足しています。",
+      "transform_codes": [
+        "number_unit",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q6.21",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "選択肢ニは、7.70ミリ秒という内容でした。入出力処理時間の単位は ミュー sです。msに直すと0.02ミリ秒になります。",
+      "transform_codes": [
+        "number_unit",
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q6.22",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "1回のスキャン。5.5 プラス 0.02 プラス 1 プラス 1 イコール 7.52ミリ秒。",
+      "transform_codes": [
+        "number_unit",
+        "formula",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "6.02ms",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q6.19"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "6.52ms",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q6.20"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "correct",
+      "judgement_span": "7.52ms",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q6.18"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "7.70ms",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q6.21"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "+",
+      "meaning": "式の演算・関係",
+      "reading": "プラス"
+    },
+    {
+      "literal": "ms",
+      "meaning": "単位",
+      "reading": "ミリ秒"
+    },
+    {
+      "literal": "/",
+      "meaning": "式の演算・関係",
+      "reading": "スラッシュ"
+    },
+    {
+      "literal": "μs",
+      "meaning": "単位",
+      "reading": "マイクロ秒"
+    },
+    {
+      "literal": "×",
+      "meaning": "式の演算・関係",
+      "reading": "かける"
+    },
+    {
+      "literal": "=",
+      "meaning": "式の演算・関係",
+      "reading": "イコール"
+    },
+    {
+      "literal": "μ",
+      "meaning": "式の演算・関係",
+      "reading": "ミュー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q6.17",
+        "q6.18"
+      ],
+      "kind": "calc",
+      "title": "システム仕様",
+      "pinned_numbers": [
+        "演算5.5 ms、I/O 400点",
+        "1点0.05 μs、PADTあり",
+        "高機能モジュール2台、1台0.5 ms"
+      ],
+      "rows": [
+        [
+          "入出力",
+          "400 × 0.05 = 20 μs = 0.02 ms"
+        ],
+        [
+          "サービス時間",
+          "PADT 1 ms、モジュール 2 × 0.5 = 1 ms"
+        ],
+        [
+          "1回のスキャン",
+          "5.5 + 0.02 + 1 + 1 = 7.52 ms"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

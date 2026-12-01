@@ -1,0 +1,222 @@
+{
+  "question_id": "sc-2024a-am2-q22",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_sc_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_sc_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "ソフトウェアパターンのうち, GoF のデザインパターンの説明はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "Java のパターンとして、引数オブジェクト, オブジェクトの可変性などで構成される。"
+      },
+      {
+        "label_official": "イ",
+        "text": "オブジェクト指向開発のためのパターンであって、生成,構造,振る舞いの三つのカテゴリに分類される。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "構造,分散システム、対話型システム及び適合型システムの四つのカテゴリに分類される。"
+      },
+      {
+        "label_official": "エ",
+        "text": "抽象度が異なる要素を分割して階層化するための Layers, コンポーネント分割のための Broker などで構成される。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "ソフトウェアパターンのうち、GoF のデザインパターンの説明はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q22.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。ソフトウェアパターン。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ソフトウェアパターンのうち、GoF のデザインパターンの説明はどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。Java のパターンとして、引数オブジェクト、オブジェクトの可変性などで構成される。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q22.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。オブジェクト指向開発のためのパターンであって、生成、構造、振る舞いの三つのカテゴリに分類される。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q22.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。構造、分散システム、対話型システム及び適合型システムの四つのカテゴリに分類される。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q22.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。抽象度が異なる要素を分割して階層化するための Layers、コンポーネント分割のための Broker などで構成される。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q22.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ソフトウェアパターンのうち、GoF のデザインパターンの説明はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解は選択肢イ、オブジェクト指向開発のためのパターンであってです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q22.09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、オブジェクト指向開発のためのパターンであって、生成、構造、振る舞いの三つのカテゴリに分類されるという内容でした。GoF、Gamma、Helm、Johnson、Vlissides の 4 人、のデザインパターンは、オブジェクト指向設計で繰り返し現れる問題への解決策を 23 種類にまとめたものです。Factory Method などの生成、Adapter などの構造、Observer などの振る舞いの 3 カテゴリに分類されます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q22.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、Java のパターンとして、引数オブジェクト、オブジェクトの可変性などで構成されるという内容でした。引数オブジェクトやオブジェクトの可変性の扱いは、Java でのコードの書き方に関する言語固有のイディオム的な指針です。GoF のデザインパターンは特定の言語に依存しない、オブジェクト指向設計の 23 パターンを体系化したもので、Java 専用の分類ではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q22.11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、構造、分散システム、対話型システム及び適合型システムの四つのカテゴリに分類されるという内容でした。構造、From Mud to Structure、分散システム、対話型システム、適合型システムの 4 分類は、POSA、Pattern ハイフン Oriented Software Architecture、で示されたアーキテクチャパターンの分類です。GoF の分類は生成・構造・振る舞いの 3 つで、分散システムや対話型システムというカテゴリはありません。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q22.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、抽象度が異なる要素を分割して階層化するための Layers、コンポーネント分割のための Broker などで構成されるという内容でした。階層化のための Layers やコンポーネントを分散させるための Broker は、POSA のアーキテクチャパターンです。システム全体の構成を扱う粒度であり、クラスやオブジェクトの協調を扱う GoF のデザインパターン、Singleton、Composite、Strategy など、には含まれません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q22.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "GoFのデザインパターンは、オブジェクト指向設計における一般的な問題に対する再利用可能な解決策を体系化したものです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "Java のパターンとして、引数オブジェクト, オブジェクトの可変性などで構成される",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q22.10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "オブジェクト指向開発のためのパターンであって、生成,構造,振る舞いの三つのカテゴリに分類される",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q22.09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "構造,分散システム、対話型システム及び適合型システムの四つのカテゴリに分類される",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q22.11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "抽象度が異なる要素を分割して階層化するための Layers, コンポーネント分割のための Broker などで構成される",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q22.12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "-",
+      "meaning": "減算または型番の区切り",
+      "reading": "ハイフン"
+    }
+  ]
+}

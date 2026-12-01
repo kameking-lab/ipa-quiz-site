@@ -1,0 +1,243 @@
+{
+  "question_id": "sequence2-2024-late-gakka-b-014",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B12-%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%EF%BC%88%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=7",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B12-%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%EF%BC%88%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "PLCの定期点検の内容として、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "PLC周辺の湿度は、測定しなくてもよい。"
+      },
+      {
+        "label_official": "ロ",
+        "text": "AC電源電圧の電圧範囲やひずみ率が、規定範囲内かどうか確認する。"
+      },
+      {
+        "label_official": "ハ",
+        "text": "電池(バッテリ)の電圧低下の警報は出力されていないが、交換期限を過ぎているので電池を交換する。"
+      },
+      {
+        "label_official": "ニ",
+        "text": "端子ネジの緩みがあるので、増し締めする。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "PLCの定期点検の内容として、誤っているものはどれか。1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q14.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。PLCの定期点検の内容。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "PLCの定期点検の内容として、誤っているものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q14.03",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。PLC周辺の湿度は、測定しなくてもよい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q14.04",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "選択肢ロ。AC電源電圧の電圧範囲やひずみ率が、規定範囲内かどうか確認する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q14.05",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "選択肢ハ。電池、バッテリ、の電圧低下の警報は出力されていないが、交換期限を過ぎているので電池を交換する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ハ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q14.06",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "選択肢ニ。端子ネジの緩みがあるので、増し締めする。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q14.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "PLCの定期点検の内容として、誤っているものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解は選択肢イ、PLC周辺の湿度は、測定しなくてもよいです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q14.09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、PLC周辺の湿度は、測定しなくてもよいという内容でした。PLC。機械の動きを入力信号に応じて制御する装置です。湿度は結露や絶縁低下に関係するため点検対象です。測定不要とはいえません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q14.10",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "選択肢ロは、AC電源電圧の電圧範囲やひずみ率が、規定範囲内かどうか確認するという内容でした。電源の電圧や波形が仕様範囲にあるかを確認します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q14.11",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "選択肢ハは、電池、バッテリ、の電圧低下の警報は出力されていないが、交換期限を過ぎているので電池を交換するという内容でした。警報だけに頼らず、交換期限に従う予防保全です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q14.12",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "選択肢ニは、端子ネジの緩みがあるので、増し締めするという内容でした。端子の緩みは接触不良や発熱につながるため、適切な締付け状態にします。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q14.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "湿度は結露や絶縁低下に関係するため点検対象です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "PLC周辺の湿度は、測定しなくてもよい",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q14.09"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "AC電源電圧の電圧範囲やひずみ率が、規定範囲内かどうか確認する",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q14.10"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "電池(バッテリ)の電圧低下の警報は出力されていないが、交換期限を過ぎているので電池を交換する",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q14.11"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "端子ネジの緩みがあるので、増し締めする",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q14.12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q14.09",
+        "q14.10",
+        "q14.11",
+        "q14.12",
+        "q14.13"
+      ],
+      "kind": "compare",
+      "title": "PLCの定期点検の内容",
+      "rows": [
+        [
+          "イ",
+          "湿度は結露や絶縁低下に関係するため点検対象です"
+        ],
+        [
+          "ロ",
+          "電源の電圧や波形が仕様範囲にあるかを確認します"
+        ],
+        [
+          "ハ",
+          "警報だけに頼らず、交換期限に従う予防保全です"
+        ],
+        [
+          "ニ",
+          "端子の緩みは接触不良や発熱につながるため、適切な締付け状態にします"
+        ]
+      ],
+      "active": {
+        "q14.09": 0,
+        "q14.10": 1,
+        "q14.11": 2,
+        "q14.12": 3
+      }
+    }
+  ]
+}

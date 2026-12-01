@@ -1,0 +1,302 @@
+{
+  "question_id": "sc-2024a-am1-q4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "キャッシュメモリのアクセス時間が主記憶のアクセス時間の1/30で、ヒット率が95%のとき、実効メモリアクセス時間は、主記憶のアクセス時間の約何倍になるか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "0.03"
+      },
+      {
+        "label_official": "イ",
+        "text": "0.08"
+      },
+      {
+        "label_official": "ウ",
+        "text": "0.37"
+      },
+      {
+        "label_official": "エ",
+        "text": "0.95"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "キャッシュメモリのアクセス時間について、条件に合うものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q4.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。キャッシュメモリのアクセス時間。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "キャッシュメモリのアクセス時間が主記憶のアクセス時間の30分の1で、ヒット率が95パーセントのとき、実効メモリアクセス時間は、主記憶のアクセス時間の約何倍になるか。",
+      "transform_codes": [
+        "number_unit",
+        "formula",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。0.03。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。0.08。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。0.37。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。0.95。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "キャッシュメモリのアクセス時間について、条件に合うものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解は選択肢イ、0.08です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q4.09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "計算の条件を確認します。キャッシュの時間は主記憶の30分の1。ヒット率95パーセント、ミス率5パーセント。",
+      "transform_codes": [
+        "number_unit",
+        "formula",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、0.08という内容でした。主記憶のアクセス時間を1とすると、キャッシュは30分の1、ヒット率は0.95、ミス率は0.05です。実効アクセス時間は0.95 かける 30分の1 プラス 0.05 かける 1 はおよそ 0.0317 プラス 0.05 はおよそ 0.082で、約0.08倍です。ミス時にもキャッシュのアクセス時間を足す前提で計算しても0.083となり、答えは同じ約0.08倍です。",
+      "transform_codes": [
+        "formula",
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q4.11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、0.03という内容でした。0.03は、キャッシュのアクセス時間30分の1 はおよそ 0.033だけ、またはヒット分0.95 かける 30分の1 はおよそ 0.032だけを見た値で、ミス時に主記憶へアクセスする時間を落としています。ミス率5パーセントぶんの主記憶アクセス0.05 かける 1を加えると、0.30分の95 プラス 0.05 はおよそ 0.082で約0.08倍になります。",
+      "transform_codes": [
+        "number_unit",
+        "formula",
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q4.12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、0.37という内容でした。ヒット率をhとすると、実効アクセス時間はh かける 30分の1 プラス、1 マイナス h、かける 1です。これが0.37倍になるのはヒット率が約65パーセント、ミス率が約35パーセント、のときです。ヒット率95パーセントではミスは5パーセントしかないので、0.30分の95 プラス 0.05 はおよそ 0.08倍になり、0.37倍にはなりません。",
+      "transform_codes": [
+        "number_unit",
+        "formula",
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q4.13",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、0.95という内容でした。0.95はヒット率そのものであり、アクセス時間の倍率ではありません。アクセスの95パーセントは主記憶の30分の1の時間で済むので、実効アクセス時間は主記憶よりずっと短くなります。正しくは0.95 かける 30分の1 プラス 0.05 かける 1 はおよそ 0.082で、約0.08倍です。",
+      "transform_codes": [
+        "number_unit",
+        "formula",
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q4.14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "選択肢の近似値。約0.08倍。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "0.03",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4.11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "0.08",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4.10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "0.37",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4.12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "0.95",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4.13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "1/30",
+      "meaning": "分数",
+      "reading": "30分の1"
+    },
+    {
+      "literal": "×",
+      "meaning": "式の演算・関係",
+      "reading": "かける"
+    },
+    {
+      "literal": "+",
+      "meaning": "式の演算・関係",
+      "reading": "プラス"
+    },
+    {
+      "literal": "≒",
+      "meaning": "式の演算・関係",
+      "reading": "はおよそ"
+    },
+    {
+      "literal": "95/30",
+      "meaning": "分数",
+      "reading": "30分の95"
+    },
+    {
+      "literal": "−",
+      "meaning": "式の演算・関係",
+      "reading": "マイナス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q4.09",
+        "q4.10"
+      ],
+      "kind": "calc",
+      "title": "キャッシュメモリのアクセス時間",
+      "pinned_numbers": [
+        "キャッシュの時間は主記憶の1/30",
+        "ヒット率95%、ミス率5%"
+      ],
+      "rows": [
+        [
+          "主記憶の時間を1とする",
+          "キャッシュを確認する時間は1/30"
+        ],
+        [
+          "平均",
+          "1/30 + 0.05 × 1 ≒ 0.083"
+        ],
+        [
+          "選択肢の近似値",
+          "約0.08倍"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

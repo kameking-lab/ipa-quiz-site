@@ -1,0 +1,290 @@
+{
+  "question_id": "sc-2024h-am1-q13",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "公開鍵暗号方式を使った暗号通信をn人が相互に行う場合,全部で何個の異なる鍵が必要になるか。ここで、一組の公開鍵と秘密鍵は2個と数える。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "n+1"
+      },
+      {
+        "label_official": "イ",
+        "text": "2n"
+      },
+      {
+        "label_official": "ウ",
+        "text": "n(n-1)/2"
+      },
+      {
+        "label_official": "エ",
+        "text": "n²"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "公開鍵暗号方式を使った暗号通信をn人が相互に行う場合、全部で何個の異なる鍵が必要になるか。",
+    "direction": "other",
+    "selection": "count"
+  },
+  "segments": [
+    {
+      "id": "q13.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。公開鍵暗号方式を使った暗号通信をn人。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "公開鍵暗号方式を使った暗号通信をn人が相互に行う場合、全部で何個の異なる鍵が必要になるか。ここで、一組の公開鍵と秘密鍵は2個と数える。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。n プラス 1。",
+      "transform_codes": [
+        "formula",
+        "format",
+        "label"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q13.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。2 n。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q13.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。n、n ハイフン 1、スラッシュ 2。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q13.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。nの2乗。",
+      "transform_codes": [
+        "formula",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q13.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "公開鍵暗号方式を使った暗号通信をn人が相互に行う場合、全部で何個の異なる鍵が必要になるか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解は選択肢イ、2 nです。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q13.09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、2 nという内容でした。公開鍵暗号方式では、各利用者が自分の公開鍵と秘密鍵の組を1組だけ持ちます。相手に送るときは相手の公開鍵で暗号化するので、通信相手の数だけ鍵を増やす必要はありません。1組を2個と数えるため、n人ではn かける 2 イコール 2 n個になります。",
+      "transform_codes": [
+        "formula",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q13.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、n プラス 1という内容でした。n プラス 1個は、各人が1個ずつの鍵を持ち、それに全員で共有する1個の鍵を加えたような数え方です。公開鍵暗号方式では、各人が公開鍵と秘密鍵の組を1組ずつ持ち、これを2個と数えます。全員共有の鍵は存在しないため、n プラス 1にはなりません。",
+      "transform_codes": [
+        "formula",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q13.11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、n、n ハイフン 1、スラッシュ 2という内容でした。n、n マイナス 1、スラッシュ 2個は、共通鍵暗号方式で2人の組合せごとに別々の共通鍵を用意する場合の鍵の数です。公開鍵暗号方式では、各人の公開鍵を誰でも暗号化に使えるため、組合せごとに鍵を作る必要がなく、2 n個で足ります。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q13.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、nの2乗という内容でした。nの2乗個は、各人がn個ずつ鍵を持つような数え方で、公開鍵暗号方式の鍵の構成とは対応しません。各人が持つのは公開鍵と秘密鍵の1組、2個、だけなので、通信相手が増えても1人当たりの鍵は増えません。全体では2 n個です。",
+      "transform_codes": [
+        "formula",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q13.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "公開鍵暗号方式では、通信に参加する各利用者が自身の公開鍵と秘密鍵のペアを一つずつ持ちます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "n+1",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q13.10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "2n",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q13.09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "n(n-1)/2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q13.11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "n²",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q13.12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "+",
+      "meaning": "式の演算・関係",
+      "reading": "プラス"
+    },
+    {
+      "literal": "-",
+      "meaning": "減算または型番の区切り",
+      "reading": "ハイフン"
+    },
+    {
+      "literal": "/",
+      "meaning": "式の演算・関係",
+      "reading": "スラッシュ"
+    },
+    {
+      "literal": "²",
+      "meaning": "累乗の指数",
+      "reading": "の2乗"
+    },
+    {
+      "literal": "×",
+      "meaning": "式の演算・関係",
+      "reading": "かける"
+    },
+    {
+      "literal": "=",
+      "meaning": "式の演算・関係",
+      "reading": "イコール"
+    },
+    {
+      "literal": "−",
+      "meaning": "式の演算・関係",
+      "reading": "マイナス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q13.10",
+        "q13.09",
+        "q13.12",
+        "q13.13"
+      ],
+      "kind": "compare",
+      "title": "公開鍵暗号方式を使った暗号通信をn人",
+      "rows": [
+        [
+          "ア",
+          "n+1個は、各人が1個ずつの鍵を持ち、それに全員で共有する1個の鍵を加えたような数え方です"
+        ],
+        [
+          "イ",
+          "公開鍵暗号方式では、各利用者が自分の公開鍵と秘密鍵の組を1組だけ持ちます"
+        ],
+        [
+          "エ",
+          "n²個は、各人がn個ずつ鍵を持つような数え方で、公開鍵暗号方式の鍵の構成とは対応しません"
+        ]
+      ],
+      "active": {
+        "q13.10": 0,
+        "q13.09": 1,
+        "q13.12": 2
+      }
+    }
+  ]
+}

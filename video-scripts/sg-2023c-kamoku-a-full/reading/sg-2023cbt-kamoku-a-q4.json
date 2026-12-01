@@ -1,0 +1,252 @@
+{
+  "question_id": "sg-2023cbt-kamoku-a-q4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_sg_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_sg_ans.pdf"
+  },
+  "original": {
+    "prompt": "暗号方式に関する記述のうち,適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "公開鍵暗号方式,共通鍵暗号方式ともに、大きな合成数の素因数分解が困難であることが安全性の根拠である。"
+      },
+      {
+        "label_official": "イ",
+        "text": "公開鍵暗号方式では原則としてセッションごとに異なる鍵を利用するが,共通鍵暗号方式では一度生成した鍵を複数のセッションに繰り返し利用する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "公開鍵暗号方式は仕様が標準化されているが,共通鍵暗号方式はベンダーによる独自の仕様で実装されることが一般的である。"
+      },
+      {
+        "label_official": "エ",
+        "text": "大量のデータを短い時間で暗号化する場合には,公開鍵暗号方式よりも共通鍵暗号方式が適している。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "暗号方式に関する記述のうち、適切なものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q4.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。暗号方式。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "暗号方式に関する記述のうち、適切なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。公開鍵暗号方式、共通鍵暗号方式ともに、大きな合成数の素因数分解が困難であることが安全性の根拠である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。公開鍵暗号方式では原則としてセッションごとに異なる鍵を利用するが、共通鍵暗号方式では一度生成した鍵を複数のセッションに繰り返し利用する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。公開鍵暗号方式は仕様が標準化されているが、共通鍵暗号方式はベンダーによる独自の仕様で実装されることが一般的である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。大量のデータを短い時間で暗号化する場合には、公開鍵暗号方式よりも共通鍵暗号方式が適している。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "暗号方式に関する記述のうち、適切なものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解は選択肢エ、大量のデータを短い時間で暗号化する場合には、公開鍵暗号方式よりも共通鍵暗号方式が適しているです。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q4.09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、大量のデータを短い時間で暗号化する場合には、公開鍵暗号方式よりも共通鍵暗号方式が適しているという内容でした。共通鍵暗号は一般に公開鍵暗号より暗号化・復号の処理量を抑えられます。通信では、確立した共通鍵を使って大量のデータを保護します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q4.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、公開鍵暗号方式、共通鍵暗号方式ともに、大きな合成数の素因数分解が困難であることが安全性の根拠であるという内容でした。大きな合成数の素因数分解の困難さは、RSAなど一部の公開鍵暗号に関係します。共通鍵暗号や全ての公開鍵暗号に共通する根拠ではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q4.11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、公開鍵暗号方式では原則としてセッションごとに異なる鍵を利用するが、共通鍵暗号方式では一度生成した鍵を複数のセッションに繰り返し利用するという内容でした。セッションごとに共通鍵を新たに確立する方式もあります。公開鍵・共通鍵の区別は双方が持つ鍵の関係で決まり、鍵を使う期間で決まりません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q4.12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、公開鍵暗号方式は仕様が標準化されているが、共通鍵暗号方式はベンダーによる独自の仕様で実装されることが一般的であるという内容でした。共通鍵暗号にも、AESのように仕様が標準化された方式があります。公開鍵暗号だけが標準化されているわけではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q4.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "共通鍵暗号方式は、公開鍵暗号方式に比べて暗号化・復号の処理速度が非常に速いという特性を持ちます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "公開鍵暗号方式,共通鍵暗号方式ともに、大きな合成数の素因数分解が困難であることが安全性の根拠である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4.10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "公開鍵暗号方式では原則としてセッションごとに異なる鍵を利用するが,共通鍵暗号方式では一度生成した鍵を複数のセッションに繰り返し利用する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4.11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "公開鍵暗号方式は仕様が標準化されているが,共通鍵暗号方式はベンダーによる独自の仕様で実装されることが一般的である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4.12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "大量のデータを短い時間で暗号化する場合には,公開鍵暗号方式よりも共通鍵暗号方式が適している",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4.09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q4.10",
+        "q4.11",
+        "q4.12",
+        "q4.09",
+        "q4.13"
+      ],
+      "kind": "compare",
+      "title": "暗号方式",
+      "rows": [
+        [
+          "ア",
+          "大きな合成数の素因数分解の困難さは、RSAなど一部の公開鍵暗号に関係します"
+        ],
+        [
+          "イ",
+          "セッションごとに共通鍵を新たに確立する方式もあります"
+        ],
+        [
+          "ウ",
+          "共通鍵暗号にも、AESのように仕様が標準化された方式があります"
+        ],
+        [
+          "エ",
+          "共通鍵暗号は一般に公開鍵暗号より暗号化・復号の処理量を抑えられます"
+        ]
+      ],
+      "active": {
+        "q4.10": 0,
+        "q4.11": 1,
+        "q4.12": 2,
+        "q4.09": 3
+      }
+    }
+  ]
+}

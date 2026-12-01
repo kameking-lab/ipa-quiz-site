@@ -1,0 +1,263 @@
+{
+  "question_id": "sc-2024a-am1-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "式A+B×Cの逆ポーランド表記法による表現として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "+×CBA"
+      },
+      {
+        "label_official": "イ",
+        "text": "×+ABC"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ABC×+"
+      },
+      {
+        "label_official": "エ",
+        "text": "CBA+×"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "式A プラス B かける Cの逆ポーランド表記法による表現として、適切なものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q2.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。基礎理論。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "式A プラス B かける Cの逆ポーランド表記法による表現として、適切なものはどれか。",
+      "transform_codes": [
+        "formula",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。プラス かける CBA。",
+      "transform_codes": [
+        "formula",
+        "format",
+        "label"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q2.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。かける プラス ABC。",
+      "transform_codes": [
+        "formula",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q2.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。ABC かける プラス。",
+      "transform_codes": [
+        "formula",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q2.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。CBA プラス かける。",
+      "transform_codes": [
+        "formula",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q2.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "式A プラス B かける Cの逆ポーランド表記法による表現として、適切なものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解は選択肢ウ、ABC かける プラス です。",
+      "transform_codes": [
+        "formula",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q2.09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、ABC かける プラス という内容でした。乗算が優先されるので、先にB かける Cを後置記法で、BC かける、と書き、その結果とAの加算を、A、BC かける、プラス、と書いて、ABC かける プラス、になります。スタックで確かめると、A、B、Cを積み、かける でB かける Cを計算し、プラス でA プラス、B かける C、となり、元の式と一致します。",
+      "transform_codes": [
+        "formula",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q2.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、プラス かける CBAという内容でした。プラス かける CBA、は演算子が先頭にあります。逆ポーランド表記法として左から評価すると、最初の、プラス、の時点でスタックにオペランドがなく、計算できません。前置記法として読めば、C かける B、プラス Aとなり値は一致します。しかし問われているのは後置記法なので、オペランドを先に並べて演算子を後ろに置く、ABC かける プラス、にする必要があります。",
+      "transform_codes": [
+        "formula",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q2.11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、かける プラス ABCという内容でした。かける プラス ABC、は演算子を前に置く前置記法の形です。前置記法として読むと、かける、プラス AB、C、つまり、A プラス B、かける Cを表し、加算を先に行ってしまいます。正しくするには、オペランドA、B、Cを先に並べ、優先される かける をBとCの直後に、プラス を最後に置いて、ABC かける プラス、とします。",
+      "transform_codes": [
+        "formula",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q2.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、CBA プラス かける という内容でした。CBA プラス かける、をスタックで評価すると、C、B、Aを積んだ後に プラス でB プラス Aを計算し、次の かける でC かける、B プラス A、を求めます。これは、A プラス B、かける Cであり、加算を先に行っています。正しくするには、オペランドを元の式の順にA、B、Cと並べ、先に計算する かける を プラス より前に置いて、ABC かける プラス、とします。",
+      "transform_codes": [
+        "formula",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q2.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "逆ポーランド表記法、後置表記法、では、演算子をオペランドの後に記述します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "+×CBA",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2.10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "×+ABC",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2.11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "ABC×+",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2.09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "CBA+×",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2.12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "+",
+      "meaning": "式の演算・関係",
+      "reading": "プラス"
+    },
+    {
+      "literal": "×",
+      "meaning": "式の演算・関係",
+      "reading": "かける"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q2.10",
+        "q2.11",
+        "q2.13"
+      ],
+      "kind": "compare",
+      "title": "基礎理論",
+      "rows": [
+        [
+          "ア",
+          "「+×CBA」は演算子が先頭にあります"
+        ],
+        [
+          "イ",
+          "「×+ABC」は演算子を前に置く前置記法の形です"
+        ]
+      ],
+      "active": {
+        "q2.10": 0,
+        "q2.11": 1
+      }
+    }
+  ]
+}

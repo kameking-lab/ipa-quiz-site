@@ -1,0 +1,231 @@
+{
+  "question_id": "sc-2024h-am2-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_sc_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_sc_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "送信者から受信者にメッセージ認証符号(MAC: Message Authentication Code)を付与したメッセージを送り、次に受信者が第三者に転送した。そのときの MAC に関する記述のうち、適切なものはどれか。ここで、共通鍵は送信者と受信者だけが知っており、送信者と受信者のそれぞれの公開鍵は第三者を含めた3名が知っているものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "MACは、送信者がメッセージと共通鍵を用いて生成する。MAC を用いると、受信者がメッセージの完全性を確認できる。"
+      },
+      {
+        "label_official": "イ",
+        "text": "MACは、送信者がメッセージと共通鍵を用いて生成する。MACを用いると、第三者が送信者の真正性を確認できる。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "MACは、送信者がメッセージと受信者の公開鍵を用いて生成する。MACを用いると、第三者がメッセージの完全性を確認できる。"
+      },
+      {
+        "label_official": "エ",
+        "text": "MACは、送信者がメッセージと送信者の公開鍵を用いて生成する。MACを用いると、受信者が送信者の真正性を確認できる。"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "そのときの MAC に関する記述のうち、適切なものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q2.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。送信者から受信者。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "送信者から受信者にメッセージ認証符号、MAC、Message Authentication Code、を付与したメッセージを送り、次に受信者が第三者に転送した。そのときの MAC に関する記述のうち、適切なものはどれか。ここで、共通鍵は送信者と受信者だけが知っており、送信者と受信者のそれぞれの公開鍵は第三者を含めた3名が知っているものとする。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。MACは、送信者がメッセージと共通鍵を用いて生成する。MAC を用いると、受信者がメッセージの完全性を確認できる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q2.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。MACは、送信者がメッセージと共通鍵を用いて生成する。MACを用いると、第三者が送信者の真正性を確認できる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q2.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。MACは、送信者がメッセージと受信者の公開鍵を用いて生成する。MACを用いると、第三者がメッセージの完全性を確認できる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q2.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。MACは、送信者がメッセージと送信者の公開鍵を用いて生成する。MACを用いると、受信者が送信者の真正性を確認できる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q2.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "そのときの MAC に関する記述のうち、適切なものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.08",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解は選択肢ア、MACは、送信者がメッセージと共通鍵を用いて生成する。MAC を用いるとです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q2.09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、MACは、送信者がメッセージと共通鍵を用いて生成する。MAC を用いると、受信者がメッセージの完全性を確認できるという内容でした。完全性。情報が正しく保たれることです。MACは、送信者と受信者だけが共有する共通鍵とメッセージから生成します。受信者は同じ共通鍵で受け取ったメッセージからMACを再計算し、付与されたMACと一致するかを照合します。一致すれば改ざんされていないと判断できるため、受信者はメッセージの完全性を確認できます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q2.10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、MACは、送信者がメッセージと共通鍵を用いて生成する。MACを用いると、第三者が送信者の真正性を確認できるという内容でした。MACを共通鍵から生成する点は正しいですが、第三者は共通鍵を知らないためMACを再計算して検証できません。さらに受信者も同じ鍵で同じMACを作れるため、MACからは送信者と受信者のどちらが作成したかを区別できません。第三者に送信者の真正性を示すには、MACではなく送信者の秘密鍵によるデジタル署名を使い、送信者の公開鍵で検証します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q2.11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、MACは、送信者がメッセージと受信者の公開鍵を用いて生成する。MACを用いると、第三者がメッセージの完全性を確認できるという内容でした。MACの生成に使うのは、送受信者で共有する共通鍵です。受信者の公開鍵ではありません。公開鍵は第三者も知っているため、公開鍵で作った値は誰でも作成できてしまい、改ざん検知には使えません。また、共通鍵を知らない第三者はMACを検証できず、完全性も確認できません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q2.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、MACは、送信者がメッセージと送信者の公開鍵を用いて生成する。MACを用いると、受信者が送信者の真正性を確認できるという内容でした。送信者の公開鍵は第三者を含む全員が知っているため、それで生成した値は誰でも作れてしまい、送信者の真正性の根拠になりません。MACは公開鍵ではなく、送信者と受信者だけが知る共通鍵で生成します。そうすれば、受信者は自分以外にMACを作れるのは送信者だけだと分かり、送信者の真正性を確認できます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q2.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "MACは送受信者で共有する共通鍵とメッセージから生成します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "MACは、送信者がメッセージと共通鍵を用いて生成する。MAC を用いると、受信者がメッセージの完全性を確認できる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2.09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "MACは、送信者がメッセージと共通鍵を用いて生成する。MACを用いると、第三者が送信者の真正性を確認できる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2.10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "MACは、送信者がメッセージと受信者の公開鍵を用いて生成する。MACを用いると、第三者がメッセージの完全性を確認できる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2.11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "MACは、送信者がメッセージと送信者の公開鍵を用いて生成する。MACを用いると、受信者が送信者の真正性を確認できる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2.12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q2.09",
+        "q2.11",
+        "q2.13"
+      ],
+      "kind": "compare",
+      "title": "送信者から受信者",
+      "rows": [
+        [
+          "ア",
+          "MACは、送信者と受信者だけが共有する共通鍵とメッセージから生成します"
+        ],
+        [
+          "ウ",
+          "MACの生成に使うのは、送受信者で共有する共通鍵です"
+        ]
+      ],
+      "active": {
+        "q2.09": 0,
+        "q2.11": 1
+      }
+    }
+  ]
+}

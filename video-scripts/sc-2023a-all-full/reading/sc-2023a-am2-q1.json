@@ -1,0 +1,241 @@
+{
+  "question_id": "sc-2023a-am2-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_sc_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_sc_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "Web アプリケーションソフトウェアの脆弱性を悪用する攻撃手法のうち、入力した文字列が PHP の exec 関数などに渡されることを利用し、不正にシェルスクリプトを実行させるものは、どれに分類されるか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "HTTP ヘッダインジェクション"
+      },
+      {
+        "label_official": "イ",
+        "text": "OS コマンドインジェクション"
+      },
+      {
+        "label_official": "ウ",
+        "text": "クロスサイトリクエストフォージェリ"
+      },
+      {
+        "label_official": "エ",
+        "text": "セッションハイジャック"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "情報セキュリティについて、条件に合うものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。情報セキュリティ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "Web アプリケーションソフトウェアの脆弱性を悪用する攻撃手法のうち、入力した文字列が PHP の exec 関数などに渡されることを利用し、不正にシェルスクリプトを実行させるものは、どれに分類されるか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q1.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。HTTP ヘッダインジェクション。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。OS コマンドインジェクション。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。クロスサイトリクエストフォージェリ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。セッションハイジャック。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "情報セキュリティについて、条件に合うものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解は選択肢イ、OS コマンドインジェクションです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q1.09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、OS コマンドインジェクションという内容でした。脆弱性。攻撃や事故につながり得る弱点です。入力値がOSの命令を実行する関数へ渡され、攻撃者の指定するシェルスクリプトが動きます。利用者入力をデータとして扱わず、OSコマンドの一部として解釈する脆弱性です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q1.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、HTTP ヘッダインジェクションという内容でした。HTTPヘッダの区切りなどを入力して応答を不正に変える攻撃です。設問はexec関数などを通じてOSのシェルで命令を実行させるもので、実行される場所が異なります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q1.11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、クロスサイトリクエストフォージェリという内容でした。CSRFは認証済みブラウザを悪用し、利用者の意図しない要求を送らせる攻撃です。入力値からサーバ上のシェルスクリプトを実行させる攻撃とは仕組みが異なります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q1.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、セッションハイジャックという内容でした。セッションハイジャックはセッション識別情報などを悪用して利用者になりすます攻撃です。exec関数への入力を使ってOS命令を実行することとは対象が違います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q1.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "OSコマンドインジェクションは、外部入力がOSコマンドを実行する機能へ安全に扱われないまま渡され、攻撃者の意図したコマンドが実行される攻撃です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "HTTP ヘッダインジェクション",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1.10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "OS コマンドインジェクション",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1.09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "クロスサイトリクエストフォージェリ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1.11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "セッションハイジャック",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1.12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q1.10",
+        "q1.09",
+        "q1.11",
+        "q1.12",
+        "q1.13"
+      ],
+      "kind": "compare",
+      "title": "情報セキュリティ",
+      "rows": [
+        [
+          "ア",
+          "HTTPヘッダの区切りなどを入力して応答を不正に変える攻撃です"
+        ],
+        [
+          "イ",
+          "入力値がOSの命令を実行する関数へ渡され、攻撃者の指定するシェルスクリプトが動きます"
+        ],
+        [
+          "ウ",
+          "CSRFは認証済みブラウザを悪用し、利用者の意図しない要求を送らせる攻撃です"
+        ],
+        [
+          "エ",
+          "セッションハイジャックはセッション識別情報などを悪用して利用者になりすます攻撃です"
+        ]
+      ],
+      "active": {
+        "q1.10": 0,
+        "q1.09": 1,
+        "q1.11": 2,
+        "q1.12": 3
+      }
+    }
+  ]
+}

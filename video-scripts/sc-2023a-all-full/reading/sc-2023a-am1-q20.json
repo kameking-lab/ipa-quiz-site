@@ -1,0 +1,322 @@
+{
+  "question_id": "sc-2023a-am1-q20",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "Y社は、受注管理システムを運用し、顧客に受注管理サービスを提供している。日数が30日、月曜日の回数が4回である月において、サービス提供条件を達成するために許容されるサービスの停止時間は最大何時間か。ここで、サービスの停止時間は、小数第1位を切り捨てるものとする。\n〔サービス提供条件〕\n・サービスは、計画停止時間を除いて、毎日0時から24時まで提供する。\n・計画停止は、毎週月曜日の0時から6時まで実施する。\n・サービスの可用性は99%以上とする。",
+    "conditions": [
+      "〔サービス提供条件〕",
+      "・サービスは、計画停止時間を除いて、毎日0時から24時まで提供する。",
+      "・計画停止は、毎週月曜日の0時から6時まで実施する。",
+      "・サービスの可用性は99%以上とする。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "0"
+      },
+      {
+        "label_official": "イ",
+        "text": "6"
+      },
+      {
+        "label_official": "ウ",
+        "text": "7"
+      },
+      {
+        "label_official": "エ",
+        "text": "13"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "Y社について、条件に合うものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q20.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。Y社。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "Y社は、受注管理システムを運用し、顧客に受注管理サービスを提供している。日数が30日、月曜日の回数が4回である月において、サービス提供条件を達成するために許容されるサービスの停止時間は最大何時間か。ここで、サービスの停止時間は、小数第1位を切り捨てるものとする。",
+      "transform_codes": [],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q20.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "サービス提供条件。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q20.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "サービスは、計画停止時間を除いて、毎日0時から24時まで提供する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q20.05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "計画停止は、毎週月曜日の0時から6時まで実施する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q20.06",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "サービスの可用性は99パーセント以上とする。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.07",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。0。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q20.08",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。6。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q20.09",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。7。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q20.10",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。13。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q20.11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "Y社について、条件に合うものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.12",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解は選択肢イ、6です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q20.13",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "計算の条件を確認します。30日。計画停止は月曜4回、各6時間。可用性99パーセント以上。",
+      "transform_codes": [
+        "number_unit",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.14",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、6という内容でした。30 かける 24 イコール 720時間から、月曜日4回 かける 6 イコール 24時間を除きます。対象696時間の1パーセントは6.96時間なので、小数第1位以下を切り捨て6時間です。",
+      "transform_codes": [
+        "number_unit",
+        "formula",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q20.15",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、0という内容でした。可用性。必要なときに使えることです。計画停止を除いた696時間に対し、99パーセントの可用性なら1パーセントまで停止できます。許容時間は6.96時間なので、切捨て後は0ではなく6時間です。",
+      "transform_codes": [
+        "number_unit",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q20.16",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、7という内容でした。全720時間の1パーセントを使うと7.2時間ですが、計画停止24時間は評価対象から除く条件です。対象時間は696で、停止上限6.96を切り捨てると6です。",
+      "transform_codes": [
+        "number_unit",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q20.17",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、13という内容でした。計画停止時間と予定外停止の許容時間を混ぜてはなりません。計画停止を除く696時間に対し1パーセントが許容されるので、13時間では99パーセントを下回ります。",
+      "transform_codes": [
+        "number_unit",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q20.18",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "小数第1位を切り捨て。最大6時間。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "0",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q20.15"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "6",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q20.14"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "7",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q20.16"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "13",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q20.17"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "×",
+      "meaning": "式の演算・関係",
+      "reading": "かける"
+    },
+    {
+      "literal": "=",
+      "meaning": "式の演算・関係",
+      "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q20.13",
+        "q20.14"
+      ],
+      "kind": "calc",
+      "title": "Y社",
+      "pinned_numbers": [
+        "30日",
+        "計画停止は月曜4回、各6時間",
+        "可用性99%以上"
+      ],
+      "rows": [
+        [
+          "計画稼働時間",
+          "30 × 24 − 4 × 6 = 696時間"
+        ],
+        [
+          "許される停止時間",
+          "696 × 0.01 = 6.96時間"
+        ],
+        [
+          "小数第1位を切り捨て",
+          "最大6時間"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

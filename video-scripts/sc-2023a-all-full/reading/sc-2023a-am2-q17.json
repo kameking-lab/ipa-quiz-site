@@ -1,0 +1,341 @@
+{
+  "question_id": "sc-2023a-am2-q17",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_sc_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_sc_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "セキュリティ対策として、次の条件の下でデータベース (DB) サーバをDMZから内部ネットワークに移動するような次のネットワーク構成の変更を計画している。このとき、ステートフルパケットフィルタリング型のファイアウォール (FW) において、必要となるフィルタリングルールの変更のうちの一つはどれか。\n\n〔条件]\n(1) Web アプリケーション (WebAP) サーバを、インターネットに公開し, HTTPS でアクセスできるようにする。\n(2) WebAP サーバ上のプログラムだけが DB サーバ上の DB に接続でき, ODBC (Open Database Connectivity) を使用して特定のポート間で通信する。\n(3) SSHを使用して各サーバに接続できるのは、運用管理PCだけである。\n(4) フィルタリングルールは、必要な通信だけを許可する設定にする。\n\n〔構成変更〕変更前はWebAP・DBがDMZのL2スイッチ配下、運用管理PCが内部ネットワークのL3スイッチ配下にある。FWはインターネット・DMZ・内部ネットワークの間にある。変更後はDBを運用管理PCと同じ内部ネットワークのL3スイッチ配下へ移す。",
+    "conditions": [
+      "〔条件]",
+      "(1) Web アプリケーション (WebAP) サーバを、インターネットに公開し, HTTPS でアクセスできるようにする。",
+      "(2) WebAP サーバ上のプログラムだけが DB サーバ上の DB に接続でき, ODBC (Open Database Connectivity) を使用して特定のポート間で通信する。",
+      "(3) SSHを使用して各サーバに接続できるのは、運用管理PCだけである。",
+      "(4) フィルタリングルールは、必要な通信だけを許可する設定にする。",
+      "〔構成変更〕変更前はWebAP・DBがDMZのL2スイッチ配下、運用管理PCが内部ネットワークのL3スイッチ配下にある。FWはインターネット・DMZ・内部ネットワークの間にある。変更後はDBを運用管理PCと同じ内部ネットワークのL3スイッチ配下へ移す。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "削除 インターネット WebAP サーバ HTTPS 許可"
+      },
+      {
+        "label_official": "イ",
+        "text": "削除 運用管理 PC 変更前のDBサーバ SSH 許可"
+      },
+      {
+        "label_official": "ウ",
+        "text": "追加 WebAP サーバ 変更後のDBサーバ SSH 許可"
+      },
+      {
+        "label_official": "エ",
+        "text": "追加 インターネット WebAP サーバ ODBC 許可"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "DBサーバ移設時の通信制御について、条件に合うものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q17.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。DBサーバ移設時の通信制御。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.02",
+      "role": "figure_notice",
+      "source_ref": "fig1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q17.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "セキュリティ対策として、次の条件の下でデータベース、DB、サーバをDMZから内部ネットワークに移動するような次のネットワーク構成の変更を計画している。このとき、ステートフルパケットフィルタリング型のファイアウォール、FW、において、必要となるフィルタリングルールの変更のうちの一つはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q17.04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "条件。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q17.05",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "1、Web アプリケーション、WebAP、サーバを、インターネットに公開し、HTTPS でアクセスできるようにする。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q17.06",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "2、WebAP サーバ上のプログラムだけが DB サーバ上の DB に接続でき、ODBC、Open Database Connectivity、を使用して特定のポート間で通信する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q17.07",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "3、SSHを使用して各サーバに接続できるのは、運用管理PCだけである。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q17.08",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "4、フィルタリングルールは、必要な通信だけを許可する設定にする。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q17.09",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "構成変更、変更前はWebAP、DBがDMZのL 2スイッチ配下、運用管理PCが内部ネットワークのL 3スイッチ配下にある。FWはインターネット・DMZ・内部ネットワークの間にある。変更後はDBを運用管理PCと同じ内部ネットワークのL 3スイッチ配下へ移す。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.10",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "インターネット、DMZ、内部ネットワークをファイアウォールでつないだ構成図です。データベースサーバの移設前後を比べます。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.11",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。削除 インターネット WebAP サーバ HTTPS 許可。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q17.12",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。削除 運用管理 PC 変更前のDBサーバ SSH 許可。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q17.13",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。追加 WebAP サーバ 変更後のDBサーバ SSH 許可。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q17.14",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。追加 インターネット WebAP サーバ ODBC 許可。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q17.15",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "DBサーバ移設時の通信制御について、条件に合うものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.16",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解は選択肢イ、削除 運用管理 PC 変更前のDBサーバ SSH 許可です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q17.17",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、削除 運用管理 PC 変更前のDBサーバ SSH 許可という内容でした。DBがDMZから内部網へ移るので、旧配置のDBへSSH接続するルールは不要になります。必要な通信だけを許可する方針に従い、旧宛先への許可を削除します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q17.18",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、削除 インターネット WebAP サーバ HTTPS 許可という内容でした。インターネットからWebAPへのHTTPSは、公開サービスの提供に引き続き必要です。DBの移動を理由にこの許可を消すと、WebAPへアクセスできなくなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q17.19",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、追加 WebAP サーバ 変更後のDBサーバ SSH 許可という内容でした。SSH接続は運用管理PCだけに許すという条件に反します。WebAPが必要とするのはDBへのODBC接続なので、WebAPからSSHを許可するルールは追加しません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q17.20",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、追加 インターネット WebAP サーバ ODBC 許可という内容でした。インターネットからWebAPへ必要なのはHTTPSであり、ODBCではありません。DB接続はWebAP上のプログラムからDBへ行うという条件に従って制限します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q17.21",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "DBサーバを内部ネットワークへ移すと、運用管理PCとDBサーバのSSH通信はFWを通らなくなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "削除 インターネット WebAP サーバ HTTPS 許可",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q17.18"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "削除 運用管理 PC 変更前のDBサーバ SSH 許可",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q17.17"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "追加 WebAP サーバ 変更後のDBサーバ SSH 許可",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q17.19"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "追加 インターネット WebAP サーバ ODBC 許可",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q17.20"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "数式の積または記号の区切り",
+      "reading": "、"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/6acd0b6eb73f87-sc-2023a-am2-q17.png",
+      "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_sc_am2_qs.pdf#page=10"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "",
+      "path": "figures/6acd0b6eb73f87-sc-2023a-am2-q17.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q17.17",
+        "q17.21"
+      ],
+      "kind": "compare",
+      "title": "DBサーバ移設時の通信制御",
+      "rows": [
+        [
+          "正答 イ",
+          "削除 運用管理 PC 変更前のDBサーバ SSH 許可"
+        ],
+        [
+          "判断の根拠",
+          "DBがDMZから内部網へ移るので、旧配置のDBへSSH接続するルールは不要になります"
+        ]
+      ]
+    }
+  ]
+}

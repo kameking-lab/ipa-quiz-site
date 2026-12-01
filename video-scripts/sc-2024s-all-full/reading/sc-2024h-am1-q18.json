@@ -1,0 +1,318 @@
+{
+  "question_id": "sc-2024h-am1-q18",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "EVMで管理しているプロジェクトがある。図は、プロジェクトの開始から完了予定までの期間の半分が経過した時点での状況である。コスト効率,スケジュール効率がこのままで推移すると仮定した場合の見通しのうち、適切なものはどれか。\n〔図〕横軸は開始日から完了予定日までの時間、縦軸は累積値。現時点までPV・AC・EVは開始点から直線的に増加し、現時点の値はPV＞AC＞EVである。",
+    "conditions": [
+      "〔図〕横軸は開始日から完了予定日までの時間、縦軸は累積値。現時点までPV・AC・EVは開始点から直線的に増加し、現時点の値はPV＞AC＞EVである。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "計画に比べてコストは多くなり、プロジェクトの完了は遅くなる。"
+      },
+      {
+        "label_official": "イ",
+        "text": "計画に比べてコストは多くなり、プロジェクトの完了は早くなる。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "計画に比べてコストは少なくなり、プロジェクトの完了は遅くなる。"
+      },
+      {
+        "label_official": "エ",
+        "text": "計画に比べてコストは少なくなり、プロジェクトの完了は早くなる。"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "コスト効率、スケジュール効率がこのままで推移すると仮定した場合の見通しのうち、適切なものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q18.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。EVMのコストと進捗。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.02",
+      "role": "figure_notice",
+      "source_ref": "fig1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q18.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "EVMで管理しているプロジェクトがある。図は、プロジェクトの開始から完了予定までの期間の半分が経過した時点での状況である。コスト効率、スケジュール効率がこのままで推移すると仮定した場合の見通しのうち、適切なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q18.04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "図、横軸は開始日から完了予定日までの時間、縦軸は累積値。現時点までPV、AC、EVは開始点から直線的に増加し、現時点の値はPV 大なり AC 大なり EVである。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.05",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "横軸は開始日から完了予定日までの時間、縦軸は累積値。現時点までPV、AC、EVは開始点から直線的に増加し、現時点の値はPV 大なり AC 大なり EVである。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "format",
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.06",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。計画に比べてコストは多くなり、プロジェクトの完了は遅くなる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q18.07",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。計画に比べてコストは多くなり、プロジェクトの完了は早くなる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q18.08",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。計画に比べてコストは少なくなり、プロジェクトの完了は遅くなる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q18.09",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。計画に比べてコストは少なくなり、プロジェクトの完了は早くなる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q18.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "コスト効率、スケジュール効率がこのままで推移すると仮定した場合の見通しのうち、適切なものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.11",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解は選択肢ア、計画に比べてコストは多くなり、プロジェクトの完了は遅くなるです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q18.12",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、計画に比べてコストは多くなり、プロジェクトの完了は遅くなるという内容でした。EV 小なり ACなのでCPI イコール EV スラッシュ AC 小なり 1となり、成果に対してコストが超過しています。EV 小なり PVなのでSPI イコール EV スラッシュ PV 小なり 1となり、進捗も遅れています。この効率が続けば、完成時総コストは予算を上回り、完了も予定より遅くなります。",
+      "transform_codes": [
+        "formula",
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q18.13",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、計画に比べてコストは多くなり、プロジェクトの完了は早くなるという内容でした。コストが多くなる点はCPI 小なり 1から正しいです。しかし完了が早まるにはSPI イコール EV スラッシュ PV 大なり 1、つまりEVがPVを上回る必要があります。図ではEV 小なり PVでSPI 小なり 1なので、完了は早まらず遅れます。",
+      "transform_codes": [
+        "formula",
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q18.14",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、計画に比べてコストは少なくなり、プロジェクトの完了は遅くなるという内容でした。完了が遅れる点はSPI 小なり 1から正しいです。しかしコストが少なくなるにはCPI イコール EV スラッシュ AC 大なり 1、つまりEVがACを上回る必要があります。図ではAC 大なり EVなので、コストは計画より多くなります。",
+      "transform_codes": [
+        "formula",
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q18.15",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、計画に比べてコストは少なくなり、プロジェクトの完了は早くなるという内容でした。コスト減と早期完了には、EV 大なり ACかつEV 大なり PVでCPIとSPIがともに1を超える必要があります。図はPV 大なり AC 大なり EVで両指数とも1未満なので、見通しはコスト超過かつ完了遅延となり、逆です。",
+      "transform_codes": [
+        "formula",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q18.16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "図では現時点の値がPV 大なり AC 大なり EVです。",
+      "transform_codes": [
+        "formula",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "計画に比べてコストは多くなり、プロジェクトの完了は遅くなる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q18.12"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "計画に比べてコストは多くなり、プロジェクトの完了は早くなる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q18.13"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "計画に比べてコストは少なくなり、プロジェクトの完了は遅くなる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q18.14"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "計画に比べてコストは少なくなり、プロジェクトの完了は早くなる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q18.15"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "数式の積または記号の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ">",
+      "meaning": "式の演算・関係",
+      "reading": "大なり"
+    },
+    {
+      "literal": "<",
+      "meaning": "式の演算・関係",
+      "reading": "小なり"
+    },
+    {
+      "literal": "=",
+      "meaning": "式の演算・関係",
+      "reading": "イコール"
+    },
+    {
+      "literal": "/",
+      "meaning": "式の演算・関係",
+      "reading": "スラッシュ"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/89b15d4111406f-sc-2024h-am1-q18.png",
+      "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_koudo_am1_qs.pdf#page=12"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "",
+      "path": "figures/89b15d4111406f-sc-2024h-am1-q18.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q18.12",
+        "q18.16"
+      ],
+      "kind": "compare",
+      "title": "EVMのコストと進捗",
+      "rows": [
+        [
+          "正答 ア",
+          "計画に比べてコストは多くなり、プロジェクトの完了は遅くなる。"
+        ],
+        [
+          "判断の根拠",
+          "EV＜ACなのでCPI＝EV／AC＜1となり、成果に対してコストが超過しています"
+        ]
+      ]
+    }
+  ]
+}

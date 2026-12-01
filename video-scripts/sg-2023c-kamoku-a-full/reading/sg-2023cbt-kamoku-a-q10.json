@@ -1,0 +1,244 @@
+{
+  "question_id": "sg-2023cbt-kamoku-a-q10",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_sg_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_sg_ans.pdf"
+  },
+  "original": {
+    "prompt": "HTTP の cookie に関する記述のうち,適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "cookie に含まれる情報は HTTP ヘッダの一部として送信される。"
+      },
+      {
+        "label_official": "イ",
+        "text": "cookie に含まれる情報は Web サーバだけに保存される。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "cookie に含まれる情報は Web ブラウザが全て暗号化して送信する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "クライアントが cookie に含まれる情報の有効期限を設定する。"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "HTTP の cookie に関する記述のうち、適切なものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q10.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。HTTP の cookie。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "HTTP の cookie に関する記述のうち、適切なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。cookie に含まれる情報は HTTP ヘッダの一部として送信される。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q10.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。cookie に含まれる情報は Web サーバだけに保存される。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q10.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。cookie に含まれる情報は Web ブラウザが全て暗号化して送信する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q10.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。クライアントが cookie に含まれる情報の有効期限を設定する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q10.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "HTTP の cookie に関する記述のうち、適切なものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.08",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解は選択肢ア、cookie に含まれる情報は HTTP ヘッダの一部として送信されるです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q10.09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、cookie に含まれる情報は HTTP ヘッダの一部として送信されるという内容でした。サーバはSet ハイフン Cookieヘッダで情報を伝え、ブラウザは対象のリクエストでCookieヘッダに含めて送ります。いずれもHTTPヘッダです。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q10.10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、cookie に含まれる情報は Web サーバだけに保存されるという内容でした。サーバが発行したCookieはブラウザ側に保持され、送信条件を満たすリクエストに付加されます。Webサーバだけに保存されるとは限りません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q10.11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、cookie に含まれる情報は Web ブラウザが全て暗号化して送信するという内容でした。HTTPSではTLSが通信全体を暗号化します。一方、Cookieの値をブラウザがCookie固有の仕組みで全て暗号化して送るわけではありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q10.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、クライアントが cookie に含まれる情報の有効期限を設定するという内容でした。サーバはSet ハイフン Cookieヘッダの属性で有効期限を指定できます。ブラウザが保持するという事実だけでは、期限の指定者がクライアントとはいえません。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q10.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "HTTP Cookieは、Webサーバが生成し、HTTPレスポンスのSet ハイフン Cookieヘッダを通じてWebブラウザに保存を指示します。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "cookie に含まれる情報は HTTP ヘッダの一部として送信される",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q10.09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "cookie に含まれる情報は Web サーバだけに保存される",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q10.10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "cookie に含まれる情報は Web ブラウザが全て暗号化して送信する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q10.11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "クライアントが cookie に含まれる情報の有効期限を設定する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q10.12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "-",
+      "meaning": "減算または型番の区切り",
+      "reading": "ハイフン"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q10.11",
+        "q10.12",
+        "q10.13"
+      ],
+      "kind": "compare",
+      "title": "HTTP の cookie",
+      "rows": [
+        [
+          "ウ",
+          "HTTPSではTLSが通信全体を暗号化します"
+        ],
+        [
+          "エ",
+          "サーバはSet-Cookieヘッダの属性で有効期限を指定できます"
+        ]
+      ],
+      "active": {
+        "q10.11": 0,
+        "q10.12": 1
+      }
+    }
+  ]
+}

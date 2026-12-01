@@ -1,0 +1,342 @@
+{
+  "question_id": "sc-2023a-am1-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "図のように16ビットのデータを4×4の正方形状に並べ、行と列にパリティビットを付加することによって何ビットまでの誤りを訂正できるか。ここで、図の網掛け部分はパリティビットを表す。\n〔図〕各行のデータ4ビットと右端の行パリティは、1000｜1、0110｜0、0010｜1、1101｜1。下端の列パリティは0001である。",
+    "conditions": [
+      "〔図〕各行のデータ4ビットと右端の行パリティは、1000｜1、0110｜0、0010｜1、1101｜1。下端の列パリティは0001である。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "1"
+      },
+      {
+        "label_official": "イ",
+        "text": "2"
+      },
+      {
+        "label_official": "ウ",
+        "text": "3"
+      },
+      {
+        "label_official": "エ",
+        "text": "4"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "行と列のパリティについて、誤りものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q2.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。行と列のパリティ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.02",
+      "role": "figure_notice",
+      "source_ref": "fig1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q2.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のように16ビットのデータを4 かける 4の正方形状に並べ、行と列にパリティビットを付加することによって何ビットまでの誤りを訂正できるか。ここで、図の網掛け部分はパリティビットを表す。",
+      "transform_codes": [
+        "formula",
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q2.04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "図、各行のデータ4ビットと右端の行パリティは、いち、ゼロ、ゼロ、ゼロ 区切り 1、ゼロ、いち、いち、ゼロ 区切り 0、ゼロ、ゼロ、いち、ゼロ 区切り 1、いち、いち、ゼロ、いち 区切り 1。下端の列パリティはゼロ、ゼロ、ゼロ、いちである。",
+      "transform_codes": [
+        "number_unit",
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.05",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "各行のデータ4ビットと右端の行パリティは、いち、ゼロ、ゼロ、ゼロ 区切り 1、ゼロ、いち、いち、ゼロ 区切り 0、ゼロ、ゼロ、いち、ゼロ 区切り 1、いち、いち、ゼロ、いち 区切り 1。下端の列パリティはゼロ、ゼロ、ゼロ、いちである。",
+      "transform_codes": [
+        "number_unit",
+        "label",
+        "format",
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.06",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。1。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q2.07",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。2。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q2.08",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。3。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q2.09",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。4。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q2.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "行と列のパリティについて、誤りものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.11",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解は選択肢ア、1です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q2.12",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "計算の条件を確認します。16ビット。4 かける 4。各行・各列のパリティ1ビット。",
+      "transform_codes": [
+        "formula",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.13",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、1という内容でした。ビット。0または1を表す情報の単位です。1ビットの誤りなら、行と列のパリティがそれぞれ一つずつ不一致になります。その交点を反転すれば元に戻せるため、1ビットを訂正できます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q2.14",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、2という内容でした。ビット。0または1を表す情報の単位です。2ビット誤ると、不一致の行と列が複数になったり、一方の方向で打ち消し合ったりします。誤り位置を常に一意に決められず、2ビット訂正は保証しません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q2.15",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、3という内容でした。3ビットの誤りでは行列の検査結果から誤り位置が一意に決まるとは限りません。行列パリティで確実に位置を特定して直せるのは1ビットまでです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q2.16",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、4という内容でした。四角形の四隅が反転すると、各行・列で2ビットずつ変わりパリティが一致する場合もあります。4ビットの誤りを常に検出・訂正できる方式ではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q2.17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "訂正できる範囲。1ビット。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "1",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2.13"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2.14"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "3",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2.15"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "4",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2.16"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "×",
+      "meaning": "式の演算・関係",
+      "reading": "かける"
+    },
+    {
+      "literal": "1000",
+      "meaning": "連続する2進数の桁",
+      "reading": "いち、ゼロ、ゼロ、ゼロ"
+    },
+    {
+      "literal": "0110",
+      "meaning": "連続する2進数の桁",
+      "reading": "ゼロ、いち、いち、ゼロ"
+    },
+    {
+      "literal": "0010",
+      "meaning": "連続する2進数の桁",
+      "reading": "ゼロ、ゼロ、いち、ゼロ"
+    },
+    {
+      "literal": "1101",
+      "meaning": "連続する2進数の桁",
+      "reading": "いち、いち、ゼロ、いち"
+    },
+    {
+      "literal": "0001",
+      "meaning": "連続する2進数の桁",
+      "reading": "ゼロ、ゼロ、ゼロ、いち"
+    },
+    {
+      "literal": "|",
+      "meaning": "式の演算・関係",
+      "reading": "区切り"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/55c51aa1ba9d0d-sc-2023a-am1-q2.png",
+      "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_koudo_am1_qs.pdf#page=4"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "",
+      "path": "figures/55c51aa1ba9d0d-sc-2023a-am1-q2.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q2.12",
+        "q2.13"
+      ],
+      "kind": "calc",
+      "title": "行と列のパリティ",
+      "pinned_numbers": [
+        "16ビット",
+        "4×4",
+        "各行・各列のパリティ1ビット"
+      ],
+      "rows": [
+        [
+          "不一致を検出",
+          "反転したビットを含む行と列が1つずつ"
+        ],
+        [
+          "誤りの位置",
+          "不一致の行と列の交点"
+        ],
+        [
+          "訂正できる範囲",
+          "1ビット"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

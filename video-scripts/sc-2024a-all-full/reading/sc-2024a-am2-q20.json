@@ -1,0 +1,231 @@
+{
+  "question_id": "sc-2024a-am2-q20",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_sc_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_sc_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "ネットワーク機器間の光ファイバを使った通信を分岐させてネットワーク上のトラフィックを取り出し、セキュリティ装置で監視したい。ネットワークから信号を光学的に分岐させて取り出す装置はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "ネットワークタップ"
+      },
+      {
+        "label_official": "イ",
+        "text": "波長分割多重装置"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ルータ"
+      },
+      {
+        "label_official": "エ",
+        "text": "レイヤー2スイッチ"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "ネットワークから信号を光学的に分岐させて取り出す装置はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q20.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。ネットワーク機器間の光ファイバ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ネットワーク機器間の光ファイバを使った通信を分岐させてネットワーク上のトラフィックを取り出し、セキュリティ装置で監視したい。ネットワークから信号を光学的に分岐させて取り出す装置はどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q20.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。ネットワークタップ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q20.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。波長分割多重装置。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q20.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。ルータ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q20.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。レイヤー2スイッチ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q20.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ネットワークから信号を光学的に分岐させて取り出す装置はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.08",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解は選択肢ア、ネットワークタップです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q20.09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、ネットワークタップという内容でした。光ファイバ用のネットワークタップは、内部の光スプリッタで光信号の一部を分けて取り出します。本来の通信を止めずに、同じトラフィックの複製をIDSなどの監視装置へ送れます。受動型であれば電源を必要としないため、電源障害時にも本来の通信が途切れません。また、監視装置側から本来の通信回線へ信号が戻らないので、監視側が本回線の通信に干渉することもありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q20.10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、波長分割多重装置という内容でした。波長分割多重装置、WDM、は、波長の異なる複数の光信号を1本の光ファイバにまとめて多重化し、受信側で波長ごとに分離して伝送容量を増やす装置です。通信中の信号を監視用に分岐して複製する目的では使いません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q20.11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、ルータという内容でした。ルータは、受信したIPパケットの宛先アドレスと経路表をもとに次の転送先を決める、ネットワーク層の中継装置です。光ファイバ上の光信号を光学的に分岐させてコピーする機能はありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q20.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、レイヤー2スイッチという内容でした。レイヤー2スイッチは、MACアドレステーブルに従ってフレームを転送する装置です。ポートミラーリングでトラフィックを複製することはできますが、それはスイッチ内部で電気的に処理したフレームのコピーです。光信号を光学的に分岐させて取り出しているわけではありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q20.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ネットワークタップは、ネットワークケーブル、特に光ファイバ、に物理的に挿入され、通信を中断することなくトラフィックを光学的に分岐させてコピーする装置です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "ネットワークタップ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q20.09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "波長分割多重装置",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q20.10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "ルータ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q20.11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "レイヤー2スイッチ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q20.12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q20.09",
+        "q20.12",
+        "q20.13"
+      ],
+      "kind": "compare",
+      "title": "ネットワーク機器間の光ファイバ",
+      "rows": [
+        [
+          "ア",
+          "光ファイバ用のネットワークタップは、内部の光スプリッタで光信号の一部を分けて取り出します"
+        ],
+        [
+          "エ",
+          "レイヤー2スイッチは、MACアドレステーブルに従ってフレームを転送する装置です"
+        ]
+      ],
+      "active": {
+        "q20.09": 0,
+        "q20.12": 1
+      }
+    }
+  ]
+}

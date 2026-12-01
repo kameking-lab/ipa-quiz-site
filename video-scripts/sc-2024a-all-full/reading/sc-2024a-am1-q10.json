@@ -1,0 +1,277 @@
+{
+  "question_id": "sc-2024a-am1-q10",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "化粧品の製造を行っているA社では、販売代理店を通じて商品販売を行っている。今後の販売戦略に活用するために、次の三つの表を設計した。これらの表を用いるだけでは得ることのできない情報はどれか。\n\n| 顧客ID | 氏名 | 性別 | 生年月日 |\n|---|---|---|---|\n\n| 販売代理店ID | 日付 | 商品ID | 販売数量 |\n|---|---|---|---|\n\n| 顧客ID | 販売代理店ID | 商品ID | 購入数量 |\n|---|---|---|---|",
+    "conditions": [
+      "| 顧客ID | 氏名 | 性別 | 生年月日 |",
+      "| 販売代理店ID | 日付 | 商品ID | 販売数量 |",
+      "| 顧客ID | 販売代理店ID | 商品ID | 購入数量 |"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "商品ごとの販売数量の日別差異"
+      },
+      {
+        "label_official": "イ",
+        "text": "性別ごとの売れ筋商品"
+      },
+      {
+        "label_official": "ウ",
+        "text": "販売代理店ごとの購入者数の日別差異"
+      },
+      {
+        "label_official": "エ",
+        "text": "販売代理店ごとの売れ筋商品"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "これらの表を用いるだけでは得ることのできない情報はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q10.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。化粧品の製造を行っているA社。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "化粧品の製造を行っているA社では、販売代理店を通じて商品販売を行っている。今後の販売戦略に活用するために、次の三つの表を設計した。これらの表を用いるだけでは得ることのできない情報はどれか。",
+      "transform_codes": [],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q10.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "顧客ID、氏名、性別、生年月日。",
+      "transform_codes": [],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q10.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "販売代理店ID、日付、商品ID、販売数量。",
+      "transform_codes": [],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q10.05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "顧客ID、販売代理店ID、商品ID、購入数量。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q10.06",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。商品ごとの販売数量の日別差異。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q10.07",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。性別ごとの売れ筋商品。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q10.08",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。販売代理店ごとの購入者数の日別差異。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q10.09",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。販売代理店ごとの売れ筋商品。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q10.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "これらの表を用いるだけでは得ることのできない情報はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.11",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解は選択肢ウ、販売代理店ごとの購入者数の日別差異です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q10.12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、販売代理店ごとの購入者数の日別差異という内容でした。購入者を特定できる顧客IDは、商品購入、表にしかなく、この表には日付がありません。日付を持つ、販売代理店別日別販売、表には顧客IDがありません。そのため、販売代理店ごとに購入者数を日別に数えることはできません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q10.13",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、商品ごとの販売数量の日別差異という内容でした。この情報は得られます。販売代理店別日別販売、表に日付、商品ID、販売数量があります。商品IDと日付ごとに販売数量を合計すれば、商品ごとの日別の販売数量が出るので、日ごとの差異も比べられます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q10.14",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、性別ごとの売れ筋商品という内容でした。この情報は得られます。商品購入、表と、顧客、表を顧客IDで結合すると、購入ごとに性別が付きます。性別と商品IDごとに購入数量を合計すれば、性別ごとの売れ筋商品が分かります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q10.15",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、販売代理店ごとの売れ筋商品という内容でした。この情報は得られます。販売代理店別日別販売、表を販売代理店IDと商品IDごとに集計して販売数量を合計すれば、販売代理店ごとの売れ筋商品が分かります。商品購入、表の購入数量を集計しても求められます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q10.16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "この問題は、与えられた三つの表、本来は図表で示されるもの、のみでは得られない情報を問うています。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "商品ごとの販売数量の日別差異",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q10.13"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "性別ごとの売れ筋商品",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q10.14"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "販売代理店ごとの購入者数の日別差異",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q10.12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "販売代理店ごとの売れ筋商品",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q10.15"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q10.13",
+        "q10.14",
+        "q10.12",
+        "q10.15",
+        "q10.16"
+      ],
+      "kind": "compare",
+      "title": "化粧品の製造を行っているA社",
+      "rows": [
+        [
+          "ア",
+          "この情報は得られます"
+        ],
+        [
+          "イ",
+          "この情報は得られます"
+        ],
+        [
+          "ウ",
+          "購入者を特定できる顧客IDは「商品購入」表にしかなく、この表には日付がありません"
+        ],
+        [
+          "エ",
+          "この情報は得られます"
+        ]
+      ],
+      "active": {
+        "q10.13": 0,
+        "q10.14": 1,
+        "q10.12": 2,
+        "q10.15": 3
+      }
+    }
+  ]
+}

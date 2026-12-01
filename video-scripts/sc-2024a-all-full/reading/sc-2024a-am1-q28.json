@@ -1,0 +1,381 @@
+{
+  "question_id": "sc-2024a-am1-q28",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "構成表の製品Aを300個出荷しようとするとき、部品bの正味所要量は何個か。ここで、A、a、b、cの在庫量は在庫表のとおりとする。また、他の仕掛残、注文残、引当残などはないものとする。\n\n| 親品目 | 子品目 | 親1個当たりの所要量 |\n|---|---|---:|\n| A | a | 3 |\n| A | b | 2 |\n| a | b | 1 |\n| a | c | 2 |\n\n| 品目 | A | a | b | c |\n|---|---:|---:|---:|---:|\n| 在庫量 | 100 | 100 | 300 | 400 |",
+    "conditions": [
+      "| 親品目 | 子品目 | 親1個当たりの所要量 |",
+      "| A | a | 3 |",
+      "| A | b | 2 |",
+      "| a | b | 1 |",
+      "| a | c | 2 |",
+      "| 品目 | A | a | b | c |",
+      "| 在庫量 | 100 | 100 | 300 | 400 |"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "200"
+      },
+      {
+        "label_official": "イ",
+        "text": "600"
+      },
+      {
+        "label_official": "ウ",
+        "text": "900"
+      },
+      {
+        "label_official": "エ",
+        "text": "1,500"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "構成表の製品Aを300個出荷しようとするとき、部品bの正味所要量は何個か。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q28.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問28。部品の正味所要量。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q28.02",
+      "role": "figure_notice",
+      "source_ref": "fig1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q28.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "構成表の製品Aを300個出荷しようとするとき、部品bの正味所要量は何個か。ここで、A、a、b、cの在庫量は在庫表のとおりとする。また、他の仕掛残、注文残、引当残などはないものとする。",
+      "transform_codes": [],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q28.04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "親品目、子品目、親1個当たりの所要量。",
+      "transform_codes": [],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q28.05",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "A、a、3。",
+      "transform_codes": [],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q28.06",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "A、b、2。",
+      "transform_codes": [],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q28.07",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "a、b、1。",
+      "transform_codes": [],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q28.08",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "a、c、2。",
+      "transform_codes": [],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q28.09",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "品目、A、a、b、c。",
+      "transform_codes": [],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q28.10",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "在庫量、100、100、300、400。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q28.11",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "構成表は製品や部品を1個作るのに必要な子部品の数、在庫表は各品目の在庫数を示しています。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q28.12",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。200。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q28.13",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。600。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q28.14",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。900。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q28.15",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。1500。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q28.16",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "構成表の製品Aを300個出荷しようとするとき、部品bの正味所要量は何個か。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q28.17",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解は選択肢イ、600です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q28.18",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "計算の条件を確認します。製品A 出荷300・在庫100。部品a 在庫100。部品b 在庫300。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q28.19",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、600という内容でした。製品Aは300 マイナス 100 イコール 200個を製造します。部品aの総所要量は200 かける 3 イコール 600個で、在庫100個を引いて500個を製造します。部品bの総所要量は、Aの製造に使う200 かける 2 イコール 400個と、aの製造に使う500 かける 1 イコール 500個を足した900個です。ここからbの在庫300個を引くと、正味所要量は600個です。",
+      "transform_codes": [
+        "formula",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q28.20",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、200という内容でした。200個は製品Aの正味所要量で、出荷数300個から製品Aの在庫100個を引いた値です。部品bを求めるには、この200個を下位の部品へ展開する必要があります。まず部品aは200 かける 3 イコール 600個が必要で、在庫100個を引いた500個を製造します。bは、Aの製造に直接使う200 かける 2 イコール 400個と、aの製造に使う500 かける 1 イコール 500個を合わせて900個が必要です。ここからbの在庫300個を引くので、正味所要量は600個です。",
+      "transform_codes": [
+        "formula",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q28.21",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、900という内容でした。900個は部品bの総所要量で、Aの製造に使う400個とaの製造に使う500個を足した値です。正味所要量は、この総所要量から部品b自身の在庫を引いて求めます。900 マイナス 300 イコール 600個です。bの在庫300個を引き忘れた値です。",
+      "transform_codes": [
+        "formula",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q28.22",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、1500という内容でした。1500個は、どの品目の在庫も差し引かずに計算した値です。Aの300個に直接使うbが300 かける 2 イコール 600個、aの300 かける 3 イコール 900個に使うbが900個で、合計1500個になります。正しくは、Aとaの在庫を先に差し引いてから下位の部品へ展開し、最後にbの在庫300個を引きます。答えは600個です。",
+      "transform_codes": [
+        "formula",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q28.23",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "部品bの正味所要量。900 マイナス 300 イコール 600。",
+      "transform_codes": [
+        "formula",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "200",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q28.20"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "600",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q28.19"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "900",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q28.21"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "1,500",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q28.22"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "−",
+      "meaning": "式の演算・関係",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "=",
+      "meaning": "式の演算・関係",
+      "reading": "イコール"
+    },
+    {
+      "literal": "×",
+      "meaning": "式の演算・関係",
+      "reading": "かける"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/fb50125e75e4f1-sc-2024a-am1-q28.png",
+      "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf#page=15"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "",
+      "path": "figures/fb50125e75e4f1-sc-2024a-am1-q28.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q28.18",
+        "q28.19"
+      ],
+      "kind": "calc",
+      "title": "部品の正味所要量",
+      "pinned_numbers": [
+        "製品A 出荷300・在庫100",
+        "部品a 在庫100",
+        "部品b 在庫300"
+      ],
+      "rows": [
+        [
+          "製品Aを作る数",
+          "300 − 100 = 200"
+        ],
+        [
+          "部品aを作る数",
+          "200 × 3 − 100 = 500"
+        ],
+        [
+          "部品bの総所要量",
+          "200 × 2 + 500 × 1 = 900"
+        ],
+        [
+          "部品bの正味所要量",
+          "900 − 300 = 600"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

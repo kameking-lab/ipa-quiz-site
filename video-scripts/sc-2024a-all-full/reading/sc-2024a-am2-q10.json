@@ -1,0 +1,239 @@
+{
+  "question_id": "sc-2024a-am2-q10",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_sc_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_sc_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "電子メールの受信者側のメールサーバでの送信ドメイン認証が失敗したときの処理方針を、送信側のドメイン管理者が指定するための仕組みはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "DKIM"
+      },
+      {
+        "label_official": "イ",
+        "text": "DMARC"
+      },
+      {
+        "label_official": "ウ",
+        "text": "SMTP-AUTH"
+      },
+      {
+        "label_official": "エ",
+        "text": "SPF"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "ネットワークセキュリティについて、条件に合うものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q10.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。ネットワークセキュリティ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "電子メールの受信者側のメールサーバでの送信ドメイン認証が失敗したときの処理方針を、送信側のドメイン管理者が指定するための仕組みはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q10.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。DKIM。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q10.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。DMARC。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q10.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。SMTP ハイフン AUTH。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q10.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。SPF。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q10.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ネットワークセキュリティについて、条件に合うものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解は選択肢イ、DMARCです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q10.09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、DMARCという内容でした。認証。相手が本当に本人かを確かめることです。DMARCは、SPFやDKIMの認証結果とヘッダーFromのドメインとの整合、アライメント、を評価する仕組みです。失敗時に受信側が行う処理をnone、何もしない、quarantine、隔離、reject、拒否、から選び、送信側がDNSのTXTレコード、アンダースコア dmarc、でポリシーとして公開します。レポートの送付先も指定できます。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q10.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、DKIMという内容でした。認証。相手が本当に本人かを確かめることです。DKIMは、送信側が秘密鍵でメールのヘッダーや本文に電子署名を付け、受信側がDNSで公開された公開鍵で署名を検証する技術です。改ざんの有無と署名ドメインを確認できますが、認証に失敗したときの処理方針を送信側が指定する仕組みではありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q10.11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、SMTP ハイフン AUTHという内容でした。SMTP ハイフン AUTHは、メールを送るときにクライアントが送信用メールサーバへ利用者IDとパスワードなどで認証する、SMTPの拡張機能です。受信側サーバでの送信ドメイン認証とも、認証失敗時の処理方針の指定とも関係しません。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q10.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、SPFという内容でした。SPFは、自ドメインのメールを送信してよいサーバのIPアドレスを送信側がDNSのTXTレコードで公開し、受信側が接続元IPアドレスと照合する送信ドメイン認証技術です。-allなどの限定子は判定結果を示すだけで、拒否・隔離といった失敗時の処理方針を指定する仕組みはDMARCです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q10.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "DMARC、Domain ハイフン based Message Authentication、Reporting、and Conformance、は、SPFとDKIMによる送信ドメイン認証の結果に基づいて、受信者側のメールサーバがどのような処理、拒否、隔離、何もしないなど、を行うべきかを、送信側ドメイン管理者が指定するための仕組みです。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "DKIM",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q10.10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "DMARC",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q10.09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "SMTP-AUTH",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q10.11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "SPF",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q10.12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "-",
+      "meaning": "減算または型番の区切り",
+      "reading": "ハイフン"
+    },
+    {
+      "literal": "_",
+      "meaning": "式の演算・関係",
+      "reading": "アンダースコア"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q10.09",
+        "q10.13"
+      ],
+      "kind": "table",
+      "title": "ネットワークセキュリティ",
+      "rows": [
+        [
+          "要点 イ",
+          "DMARCは、SPFやDKIMの認証結果とヘッダーFromのドメインとの整合（アライメント）を評価する仕組みです"
+        ]
+      ]
+    }
+  ]
+}

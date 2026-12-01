@@ -1,0 +1,229 @@
+{
+  "question_id": "sc-2024a-am1-q7",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "手続型言語のコンパイラがコード生成までに行う処理のうち、最後に行うものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "意味解析"
+      },
+      {
+        "label_official": "イ",
+        "text": "構文解析"
+      },
+      {
+        "label_official": "ウ",
+        "text": "最適化"
+      },
+      {
+        "label_official": "エ",
+        "text": "字句解析"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "手続型言語のコンパイラがコード生成までに行う処理のうち、最後に行うものはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q7.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。手続型言語のコンパイラ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "手続型言語のコンパイラがコード生成までに行う処理のうち、最後に行うものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q7.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。意味解析。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q7.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。構文解析。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q7.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。最適化。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q7.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。字句解析。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q7.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "手続型言語のコンパイラがコード生成までに行う処理のうち、最後に行うものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解は選択肢ウ、最適化です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q7.09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、最適化という内容でした。コンパイラは、字句解析、構文解析、意味解析、最適化、コード生成の順に処理します。最適化では、中間コードから不要な計算や重複を取り除き、プログラムの意味を変えずに実行効率を高めます。選択肢の中では、コード生成の直前に行う最適化が最後の処理です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q7.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、意味解析という内容でした。意味解析は、構文解析で作った構文木をもとに、型の整合性や変数の宣言と使用の対応を調べる工程です。構文解析の後、最適化の前に行います。意味が正しいと確認してから中間コードを最適化するため、最後の処理ではありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q7.11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、構文解析という内容でした。構文解析は、字句解析で得たトークン列が文法規則に合っているかを調べ、構文木を作る工程です。字句解析の直後で、意味解析や最適化より前の段階です。ここで作った構文木が後の工程の入力になるため、最後の処理ではありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q7.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、字句解析という内容でした。字句解析は、ソースプログラムの文字の並びを、識別子、予約語、演算子、定数などのトークンに分ける工程です。コンパイルの最初に行い、その結果を構文解析に渡します。最後に行う処理ではなく、最初の処理です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q7.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "コンパイラでは、まず字句解析で文字列を識別子や演算子などのトークンに分け、構文解析で文法的な構造を調べます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "意味解析",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q7.10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "構文解析",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q7.11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "最適化",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q7.09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "字句解析",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q7.12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q7.11",
+        "q7.09",
+        "q7.13"
+      ],
+      "kind": "compare",
+      "title": "手続型言語のコンパイラ",
+      "rows": [
+        [
+          "イ",
+          "構文解析は、字句解析で得たトークン列が文法規則に合っているかを調べ、構文木を作る工程です"
+        ],
+        [
+          "ウ",
+          "コンパイラは、字句解析、構文解析、意味解析、最適化、コード生成の順に処理します"
+        ]
+      ],
+      "active": {
+        "q7.11": 0,
+        "q7.09": 1
+      }
+    }
+  ]
+}

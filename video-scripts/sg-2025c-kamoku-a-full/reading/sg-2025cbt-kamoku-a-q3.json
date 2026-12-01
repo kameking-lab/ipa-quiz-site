@@ -1,0 +1,243 @@
+{
+  "question_id": "sg-2025cbt-kamoku-a-q3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/tbl5kb0000005r9r-att/2025r07_sg_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/tbl5kb0000005r9r-att/2025r07_sg_ans.pdf"
+  },
+  "original": {
+    "prompt": "ゼロトラストの説明として,最も適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "機器やソフトウェアの脆弱性のうち,開発元から対策方法,修正プログラムなどが提供されていない脆弱性が残っている状態のこと"
+      },
+      {
+        "label_official": "イ",
+        "text": "内部ネットワークであっても必ずしも安全ではないことを前提として対策を講じる考え方のこと"
+      },
+      {
+        "label_official": "ウ",
+        "text": "秘密情報そのものは明かさずに,自分が秘密情報を知っていることを相手に知らせる方法のこと"
+      },
+      {
+        "label_official": "エ",
+        "text": "マルウェア定義ファイルを用いず,PC の振る舞いからマルウェア感染を検知する手法のこと"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "ゼロトラストの説明として、最も適切なものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q3.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。ゼロトラスト。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ゼロトラストの説明として、最も適切なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。機器やソフトウェアの脆弱性のうち、開発元から対策方法、修正プログラムなどが提供されていない脆弱性が残っている状態のこと。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q3.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。内部ネットワークであっても必ずしも安全ではないことを前提として対策を講じる考え方のこと。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q3.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。秘密情報そのものは明かさずに、自分が秘密情報を知っていることを相手に知らせる方法のこと。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q3.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。マルウェア定義ファイルを用いず、PC の振る舞いからマルウェア感染を検知する手法のこと。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q3.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ゼロトラストの説明として、最も適切なものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解は選択肢イ、内部ネットワークであっても必ずしも安全ではないことを前提として対策を講じる考え方のことです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q3.09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、内部ネットワークであっても必ずしも安全ではないことを前提として対策を講じる考え方のことという内容でした。社内ネットワークに接続しているという事実だけではアクセスを許可せず、利用者や端末を検証し、アクセス先ごとに必要な権限を与えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q3.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、機器やソフトウェアの脆弱性のうち、開発元から対策方法、修正プログラムなどが提供されていない脆弱性が残っている状態のことという内容でした。脆弱性。攻撃や事故につながり得る弱点です。修正プログラムなどの対策がまだない脆弱性に関する記述です。ゼロトラストが対象とするのは、ネットワークの内外を問わないアクセスの検証です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q3.11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、秘密情報そのものは明かさずに、自分が秘密情報を知っていることを相手に知らせる方法のことという内容でした。秘密自体を示さず、その秘密を知っていると証明するのはゼロ知識証明です。アクセス制御の考え方であるゼロトラストとは用途が異なります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q3.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、マルウェア定義ファイルを用いず、PC の振る舞いからマルウェア感染を検知する手法のことという内容でした。動作の特徴から感染の兆候を調べるのは振る舞い検知です。ゼロトラストは、ネットワーク上の位置だけで利用者や端末を信用しない考え方です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q3.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ゼロトラストでは、組織の内部ネットワークにいることだけを理由に、利用者や端末を信頼しません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "機器やソフトウェアの脆弱性のうち,開発元から対策方法,修正プログラムなどが提供されていない脆弱性が残っている状態のこと",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q3.10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "内部ネットワークであっても必ずしも安全ではないことを前提として対策を講じる考え方のこと",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q3.09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "秘密情報そのものは明かさずに,自分が秘密情報を知っていることを相手に知らせる方法のこと",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q3.11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "マルウェア定義ファイルを用いず,PC の振る舞いからマルウェア感染を検知する手法のこと",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q3.12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q3.10",
+        "q3.11",
+        "q3.12",
+        "q3.13"
+      ],
+      "kind": "compare",
+      "title": "ゼロトラスト",
+      "rows": [
+        [
+          "ア",
+          "修正プログラムなどの対策がまだない脆弱性に関する記述です"
+        ],
+        [
+          "ウ",
+          "秘密自体を示さず、その秘密を知っていると証明するのはゼロ知識証明です"
+        ],
+        [
+          "エ",
+          "動作の特徴から感染の兆候を調べるのは振る舞い検知です"
+        ]
+      ],
+      "active": {
+        "q3.10": 0,
+        "q3.11": 1,
+        "q3.12": 2
+      }
+    }
+  ]
+}

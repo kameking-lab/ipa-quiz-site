@@ -1,0 +1,246 @@
+{
+  "question_id": "sc-2024h-am1-q10",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "CSMA/CD方式のLANに接続されたノードの送信動作として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "各ノードに論理的な順位付けを行い、送信権を順次受け渡し、これを受け取ったノードだけが送信を行う。"
+      },
+      {
+        "label_official": "イ",
+        "text": "各ノードは伝送媒体が使用中かどうかを調べ、使用中でなければ送信を行う。衝突を検出したらランダムな時間の経過後に再度送信を行う。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "各ノードを環状に接続して、送信権を制御するための特殊なフレームを巡回させ,これを受け取ったノードだけが送信を行う。"
+      },
+      {
+        "label_official": "エ",
+        "text": "タイムスロットを割り当てられたノードだけが送信を行う。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "CSMA スラッシュ CD方式のLANに接続されたノードの送信動作として、適切なものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q10.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。ネットワーク。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "CSMA スラッシュ CD方式のLANに接続されたノードの送信動作として、適切なものはどれか。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。各ノードに論理的な順位付けを行い、送信権を順次受け渡し、これを受け取ったノードだけが送信を行う。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q10.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。各ノードは伝送媒体が使用中かどうかを調べ、使用中でなければ送信を行う。衝突を検出したらランダムな時間の経過後に再度送信を行う。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q10.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。各ノードを環状に接続して、送信権を制御するための特殊なフレームを巡回させ、これを受け取ったノードだけが送信を行う。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q10.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。タイムスロットを割り当てられたノードだけが送信を行う。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q10.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "CSMA スラッシュ CD方式のLANに接続されたノードの送信動作として、適切なものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解は選択肢イ、各ノードは伝送媒体が使用中かどうかを調べ、使用中でなければ送信を行うです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q10.09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、各ノードは伝送媒体が使用中かどうかを調べ、使用中でなければ送信を行う。衝突を検出したらランダムな時間の経過後に再度送信を行うという内容でした。CSMA スラッシュ CDでは、まずキャリアセンスで伝送媒体が使用中かを確かめ、空いていれば送信を始めます、CS、MA。送信中に他ノードとの衝突を検出したら、CD、送信を中止し、ランダムなバックオフ時間を待ってから再送します。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q10.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、各ノードに論理的な順位付けを行い、送信権を順次受け渡し、これを受け取ったノードだけが送信を行うという内容でした。ノードに論理的な順位を付け、送信権、トークン、を順番に受け渡して、受け取ったノードだけが送信する方式はトークンバス方式です。送信権を持つノードしか送らないため、原理的に衝突は起きません。衝突を前提とするCSMA スラッシュ CDとは異なります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q10.11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、各ノードを環状に接続して、送信権を制御するための特殊なフレームを巡回させ、これを受け取ったノードだけが送信を行うという内容でした。ノードを環状に接続し、送信権を表す特殊なフレーム、トークン、を巡回させて、受け取ったノードだけが送信する方式はトークンリング方式です。衝突が起きない制御方式であり、衝突の検出と再送を前提とするCSMA スラッシュ CDの送信動作ではありません。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q10.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、タイムスロットを割り当てられたノードだけが送信を行うという内容でした。時間をタイムスロットに分けてノードごとに割り当て、割り当てられた時間だけ送信させるのはTDMA、時分割多元接続、の考え方です。送信の機会が固定的に決まるため、キャリアセンスや衝突検出は不要で、CSMA スラッシュ CDとは異なります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q10.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "CSMA スラッシュ CD方式では、各ノードはデータ送信前に伝送媒体が使用中かどうかをキャリアセンスによって確認します。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "各ノードに論理的な順位付けを行い、送信権を順次受け渡し、これを受け取ったノードだけが送信を行う",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q10.10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "各ノードは伝送媒体が使用中かどうかを調べ、使用中でなければ送信を行う。衝突を検出したらランダムな時間の経過後に再度送信を行う",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q10.09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "各ノードを環状に接続して、送信権を制御するための特殊なフレームを巡回させ,これを受け取ったノードだけが送信を行う",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q10.11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "タイムスロットを割り当てられたノードだけが送信を行う",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q10.12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "/",
+      "meaning": "式の演算・関係",
+      "reading": "スラッシュ"
+    },
+    {
+      "literal": "・",
+      "meaning": "数式の積または記号の区切り",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q10.09",
+        "q10.13"
+      ],
+      "kind": "table",
+      "title": "ネットワーク",
+      "rows": [
+        [
+          "要点 イ",
+          "CSMA/CDでは、まずキャリアセンスで伝送媒体が使用中かを確かめ、空いていれば送信を始めます（CS・MA）"
+        ]
+      ]
+    }
+  ]
+}

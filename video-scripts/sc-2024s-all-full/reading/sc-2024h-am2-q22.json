@@ -1,0 +1,241 @@
+{
+  "question_id": "sc-2024h-am2-q22",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_sc_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_sc_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "仕様書やソースコードについて、作成者を含めた複数人で、記述されたシステムやソフトウェアの振る舞いを机上でシミュレートして、問題点を発見する手法はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "ウォークスルー"
+      },
+      {
+        "label_official": "イ",
+        "text": "サンドイッチテスト"
+      },
+      {
+        "label_official": "ウ",
+        "text": "トップダウンテスト"
+      },
+      {
+        "label_official": "エ",
+        "text": "並行シミュレーション"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "仕様書やソースコードについて、条件に合うものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q22.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。仕様書やソースコード。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "仕様書やソースコードについて、作成者を含めた複数人で、記述されたシステムやソフトウェアの振る舞いを机上でシミュレートして、問題点を発見する手法はどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q22.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。ウォークスルー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q22.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。サンドイッチテスト。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q22.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。トップダウンテスト。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q22.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。並行シミュレーション。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q22.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "仕様書やソースコードについて、条件に合うものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.08",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解は選択肢ア、ウォークスルーです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q22.09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、ウォークスルーという内容でした。ウォークスルーは、作成者が仕様書やソースコードの内容を説明しながら進めるレビュー手法です。参加者と一緒に、データや処理の流れを机上で順に追って動作をシミュレートし、誤りや問題点を早い段階で見つけます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q22.10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、サンドイッチテストという内容でした。サンドイッチテストは結合テストの進め方の一つです。上位モジュールからのトップダウンテストと下位モジュールからのボトムアップテストを同時に進め、中間層で統合します。実際にプログラムを動かして検証するので、机上のレビュー手法ではありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q22.11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、トップダウンテストという内容でした。トップダウンテストは、上位モジュールから下位モジュールへ順に結合していく結合テストです。まだできていない下位モジュールはスタブで置き換え、実行して確認します。複数人で仕様書を机上で追う手法ではありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q22.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、並行シミュレーションという内容でした。並行シミュレーションはシステム監査の技法です。監査人が監査対象と同じ処理をするプログラムを用意し、同じデータを並行して処理させて、結果を比べて処理の正しさを確かめます。開発者が参加する机上レビューではありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q22.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ウォークスルーは、作成者を含む複数人が仕様書やソースコードを机上でシミュレートし、システムやソフトウェアの動作を追体験することで問題点を発見するレビュー手法です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "ウォークスルー",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q22.09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "サンドイッチテスト",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q22.10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "トップダウンテスト",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q22.11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "並行シミュレーション",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q22.12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q22.09",
+        "q22.10",
+        "q22.11",
+        "q22.12",
+        "q22.13"
+      ],
+      "kind": "compare",
+      "title": "仕様書やソースコード",
+      "rows": [
+        [
+          "ア",
+          "ウォークスルーは、作成者が仕様書やソースコードの内容を説明しながら進めるレビュー手法です"
+        ],
+        [
+          "イ",
+          "サンドイッチテストは結合テストの進め方の1つです"
+        ],
+        [
+          "ウ",
+          "トップダウンテストは、上位モジュールから下位モジュールへ順に結合していく結合テストです"
+        ],
+        [
+          "エ",
+          "並行シミュレーションはシステム監査の技法です"
+        ]
+      ],
+      "active": {
+        "q22.09": 0,
+        "q22.10": 1,
+        "q22.11": 2,
+        "q22.12": 3
+      }
+    }
+  ]
+}

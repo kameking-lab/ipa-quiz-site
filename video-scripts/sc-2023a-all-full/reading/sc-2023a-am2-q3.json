@@ -1,0 +1,243 @@
+{
+  "question_id": "sc-2023a-am2-q3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_sc_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_sc_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "VA (Validation Authority) の役割はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "属性証明書の発行を代行する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "デジタル証明書にデジタル署名を付与する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "デジタル証明書の失効状態についての問合せに応答する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "本人確認を行い、デジタル証明書の発行を指示する。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "VA、Validation Authority、の役割はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q3.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。VA。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "VA、Validation Authority、の役割はどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。属性証明書の発行を代行する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q3.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。デジタル証明書にデジタル署名を付与する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q3.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。デジタル証明書の失効状態についての問合せに応答する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q3.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。本人確認を行い、デジタル証明書の発行を指示する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q3.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "VA、Validation Authority、の役割はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解は選択肢ウ、デジタル証明書の失効状態についての問合せに応答するです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q3.09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、デジタル証明書の失効状態についての問合せに応答するという内容でした。VAは証明書の失効状態を確認するための問合せに応答する主体です。証明書を発行するCA、申請者の本人確認などを行うRAとは役割が異なります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q3.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、属性証明書の発行を代行するという内容でした。属性証明書の発行は属性を証明する発行主体の役割です。VAが担うのは証明書の失効状態に関する検証サービスであり、証明書の発行代行ではありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q3.11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、デジタル証明書にデジタル署名を付与するという内容でした。証明書に署名して発行するのは認証局CAの役割です。VAは発行済み証明書の有効性を調べるための問合せに対応し、CAによる発行処理とは区別されます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q3.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、本人確認を行い、デジタル証明書の発行を指示するという内容でした。本人確認をして発行申請を取り次ぐのは登録局RAの役割です。VAは登録や発行の前段階ではなく、発行された証明書の状態を検証する役割を担います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q3.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "VAは証明書の有効性確認を支援する機関で、利用者からの問合せに対して証明書の失効状態を返す役割を担います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "属性証明書の発行を代行する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q3.10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "デジタル証明書にデジタル署名を付与する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q3.11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "デジタル証明書の失効状態についての問合せに応答する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q3.09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "本人確認を行い、デジタル証明書の発行を指示する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q3.12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q3.10",
+        "q3.11",
+        "q3.09",
+        "q3.12",
+        "q3.13"
+      ],
+      "kind": "compare",
+      "title": "VA",
+      "rows": [
+        [
+          "ア",
+          "属性証明書の発行は属性を証明する発行主体の役割です"
+        ],
+        [
+          "イ",
+          "証明書に署名して発行するのは認証局CAの役割です"
+        ],
+        [
+          "ウ",
+          "VAは証明書の失効状態を確認するための問合せに応答する主体です"
+        ],
+        [
+          "エ",
+          "本人確認をして発行申請を取り次ぐのは登録局RAの役割です"
+        ]
+      ],
+      "active": {
+        "q3.10": 0,
+        "q3.11": 1,
+        "q3.09": 2,
+        "q3.12": 3
+      }
+    }
+  ]
+}

@@ -1,0 +1,290 @@
+{
+  "question_id": "sequence1-2024-late-gakka-b-016",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B12-%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%EF%BC%88%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=7",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B12-%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%EF%BC%88%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "次のうち、日本産業規格(JIS)における、通常状態及び単一故障状態における安全特別低電圧(SELV)に含まれるものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "AC50V"
+      },
+      {
+        "label_official": "ロ",
+        "text": "AC100V"
+      },
+      {
+        "label_official": "ハ",
+        "text": "DC60V"
+      },
+      {
+        "label_official": "ニ",
+        "text": "DC110V"
+      }
+    ],
+    "answer_official_label": "ハ"
+  },
+  "ask": {
+    "text": "安全設計について、条件に合うものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q16.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。安全設計。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のうち、日本産業規格、JIS、における、通常状態及び単一故障状態における安全特別低電圧、SELV、に含まれるものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.03",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。エー、シー、ご、ゼロボルト。",
+      "transform_codes": [
+        "number_unit",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q16.04",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "選択肢ロ。エー、シー、いち、ゼロ、ゼロボルト。",
+      "transform_codes": [
+        "number_unit",
+        "format",
+        "label"
+      ],
+      "choice_label": "ロ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q16.05",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "選択肢ハ。ディー、シー、ろく、ゼロボルト。",
+      "transform_codes": [
+        "number_unit",
+        "format",
+        "label"
+      ],
+      "choice_label": "ハ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q16.06",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "選択肢ニ。ディー、シー、いち、いち、ゼロボルト。",
+      "transform_codes": [
+        "number_unit",
+        "format",
+        "label"
+      ],
+      "choice_label": "ニ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q16.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "安全設計について、条件に合うものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.08",
+      "role": "reveal",
+      "source_ref": "choices[ハ]",
+      "say": "正解は選択肢ハ、ディー、シー、ろく、ゼロボルトです。",
+      "transform_codes": [
+        "number_unit",
+        "format",
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q16.09",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "選択肢ハは、ディー、シー、ろく、ゼロボルトという内容でした。この出題の条件で該当するのは直流60ボルトです。交流と直流では安全特別低電圧の条件を区別します。",
+      "transform_codes": [
+        "number_unit",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q16.10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、エー、シー、ご、ゼロボルトという内容でした。本問の通常・単一故障状態の条件で選ぶ交流値ではありません。",
+      "transform_codes": [
+        "number_unit",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q16.11",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "選択肢ロは、エー、シー、いち、ゼロ、ゼロボルトという内容でした。エー、シー、いち、ゼロ、ゼロボルトは本問の安全特別低電圧に含まれません。",
+      "transform_codes": [
+        "number_unit",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q16.12",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "選択肢ニは、ディー、シー、いち、いち、ゼロボルトという内容でした。ディー、シー、いち、いち、ゼロボルトは本問の条件で選ぶ直流値ではありません。",
+      "transform_codes": [
+        "number_unit",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q16.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "この出題の条件で該当するのは直流60ボルトです。",
+      "transform_codes": [
+        "number_unit",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "AC50V",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q16.10"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "AC100V",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q16.11"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "correct",
+      "judgement_span": "DC60V",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q16.09"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "DC110V",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q16.12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "V",
+      "meaning": "単位",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "AC50",
+      "meaning": "16進表記の桁",
+      "reading": "エー、シー、ご、ゼロ"
+    },
+    {
+      "literal": "AC100",
+      "meaning": "16進表記の桁",
+      "reading": "エー、シー、いち、ゼロ、ゼロ"
+    },
+    {
+      "literal": "DC60",
+      "meaning": "16進表記の桁",
+      "reading": "ディー、シー、ろく、ゼロ"
+    },
+    {
+      "literal": "DC110",
+      "meaning": "16進表記の桁",
+      "reading": "ディー、シー、いち、いち、ゼロ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q16.10",
+        "q16.11",
+        "q16.09",
+        "q16.12",
+        "q16.13"
+      ],
+      "kind": "compare",
+      "title": "安全設計",
+      "rows": [
+        [
+          "イ",
+          "本問の通常・単一故障状態の条件で選ぶ交流値ではありません"
+        ],
+        [
+          "ロ",
+          "AC100Vは本問の安全特別低電圧に含まれません"
+        ],
+        [
+          "ハ",
+          "この出題の条件で該当するのは直流60Vです"
+        ],
+        [
+          "ニ",
+          "DC110Vは本問の条件で選ぶ直流値ではありません"
+        ]
+      ],
+      "active": {
+        "q16.10": 0,
+        "q16.11": 1,
+        "q16.09": 2,
+        "q16.12": 3
+      }
+    }
+  ]
+}
