@@ -132,7 +132,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。記述エーは誤り、記述ビーは誤り、記述シーは誤り、記述ディーは正しい。",
+      "say": "正解は5番。エー、ビー、シーは誤りで、ディーだけが正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "記述エー、指数は1キロメートル格子のタンクモデルだが、地点固有の植生、地質を個別に反映しない。記述ビー、深層崩壊までの危険度を直接示す指数ではない。記述シー、異なる地点の指数値の単純比較では災害危険度を決められない。記述ディー、土砂災害危険警報の判断に土壌雨量指数と60分雨量を用いる。よって5。",
+      "say": "土の水分をどう計算するか、どの災害を表すか、地点を比べられるか、どの警報に使うかが問われました。土壌雨量指数は、雨が土にたまって流れ出る様子をタンクに見立て、1キロメートルごとの格子で計算します。各地点の植生や地質を個別に計算する仕組みではありません。主に表層の崩れなどを対象にし、深層崩壊を直接予測しません。違う地点は警戒すべき基準も違うので、指数が大きい方が常に危ないとはいえません。レベル4土砂災害危険警報には、この指数と60分雨量を使います。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -156,7 +156,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。不正解。エー、を正とするが、指数は1キロメートル格子のタンクモデルだが、地点固有の植生、地質を個別に反映しない。ビー、を正とするが、深層崩壊までの危険度を直接示す指数ではない。シー、を正とするが、異なる地点の指数値の単純比較では災害危険度を決められない。ディー、を誤とするが、土砂災害危険警報の判断に土壌雨量指数と60分雨量を用いる。",
+      "say": "1番は個別の植生などを計算に入れ、深い崩れまで把握するとしています。指数は共通のタンクモデルを使い、表面近くの崩れなどを判断するために用います。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -170,7 +170,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。不正解。エー、を正とするが、指数は1キロメートル格子のタンクモデルだが、地点固有の植生、地質を個別に反映しない。シー、を正とするが、異なる地点の指数値の単純比較では災害危険度を決められない。ディー、を誤とするが、土砂災害危険警報の判断に土壌雨量指数と60分雨量を用いる。",
+      "say": "2番は別の地点でも値の大きい所が必ず危ないと判断しています。警戒が必要な値は地域ごとの基準に照らします。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -182,7 +182,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。不正解。エー、を正とするが、指数は1キロメートル格子のタンクモデルだが、地点固有の植生、地質を個別に反映しない。",
+      "say": "3番は、個々の場所の地質などまで考慮するというエーを正とします。モデルが直接表すのは、雨から見積もった土の中の水のたまり方です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -194,7 +194,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。不正解。ビー、を正とするが、深層崩壊までの危険度を直接示す指数ではない。",
+      "say": "4番は地中の深い崩れも扱うというビーを正とします。この指数は主に表層のがけ崩れや土石流の危険性を捉えるものです。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -206,7 +206,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "記述エー、指数は1キロメートル格子のタンクモデルだが、地点固有の植生、地質を個別に反映しない。",
+      "say": "土壌雨量指数は、地点の基準に照らし、短い時間の雨量と合わせて警報の判断に使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -217,9 +217,9 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "(a)正／(b)正／(c)正／(d)誤",
-      "error_span": "(a)正／(b)正／(c)正／(d)誤",
-      "reason_mode": "detailed",
+      "judgement_span": "(a)正",
+      "error_span": "(a)正",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-11"
       ]
@@ -227,9 +227,9 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "(a)正／(b)誤／(c)正／(d)誤",
-      "error_span": "(a)正／(b)誤／(c)正／(d)誤",
-      "reason_mode": "detailed",
+      "judgement_span": "(c)正",
+      "error_span": "(c)正",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -237,9 +237,9 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "(a)正／(b)誤／(c)誤／(d)正",
-      "error_span": "(a)正／(b)誤／(c)誤／(d)正",
-      "reason_mode": "detailed",
+      "judgement_span": "(a)正",
+      "error_span": "(a)正",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-13"
       ]
@@ -247,8 +247,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "(a)誤／(b)正／(c)誤／(d)正",
-      "error_span": "(a)誤／(b)正／(c)誤／(d)正",
+      "judgement_span": "(b)正",
+      "error_span": "(b)正",
       "reason_mode": "brief",
       "covered_by": [
         "reason-14"
@@ -345,6 +345,28 @@
       "literal": "(c)",
       "meaning": "記述・対象のラベル",
       "reading": "シー、"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "土壌雨量指数と警報の判断",
+      "caption": "別地点の指数の大小だけで判定しない",
+      "rows": [
+        [
+          "雨を計算に入れる",
+          "1 km格子で土にたまる水分を見積もる"
+        ],
+        [
+          "地域で判定する",
+          "土壌雨量指数と60分雨量を基準と照合"
+        ],
+        [
+          "発表判断",
+          "レベル4土砂災害危険警報"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

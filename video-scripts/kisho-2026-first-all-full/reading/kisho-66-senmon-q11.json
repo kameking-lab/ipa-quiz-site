@@ -132,7 +132,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。記述エーは正しい、記述ビーは正しい、記述シーは誤り、記述ディーは正しい。",
+      "say": "正解は2番。エー、ビー、ディーが正しく、シーは誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "記述エー、解析積雪深、降雪量は毎時約5キロメートル四方で面的に推定する。記述ビー、積雪変質モデルの計算を積雪計観測で補正する。記述シー、積雪の沈み込みもモデルに考慮される。記述ディー、強風、気温が融点付近、暖気層の存在などで精度が低下し得る。よって2。",
+      "say": "雪の地図を出す間隔、観測値での補正、雪の沈み込み、判断が難しい天気が問われました。気象庁は観測していない場所も含め、約5キロメートル四方ごとに1時間単位で見積もります。降水や気温などから雪の深さを計算し、積雪計の値で補います。積もった雪は、その重さで空気の隙間が減って沈むので、計算にもこの変化を入れます。強風や地上の気温が1度から3度くらいのとき、上に暖かい空気があるときは、雨と雪の区別や観測が難しくなります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -156,7 +156,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。不正解。シー、を正とするが、積雪の沈み込みもモデルに考慮される。",
+      "say": "1番は積もった雪の沈み込みを計算しないとします。雪の深さは新雪がなくても圧縮されて減るため、モデルに入っています。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -170,7 +170,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。不正解。ビー、を誤とするが、積雪変質モデルの計算を積雪計観測で補正する。ディー、を誤とするが、強風、気温が融点付近、暖気層の存在などで精度が低下し得る。",
+      "say": "3番は積雪計の値で補うビーを誤りとします。まずモデルで見積もった深さを、観測値で補正します。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -184,7 +184,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。不正解。エー、を誤とするが、解析積雪深、降雪量は毎時約5キロメートル四方で面的に推定する。",
+      "say": "4番は観測のない地域も含めた細かい推計を否定しています。積雪計のない場所にも、気温や降水などから推計値を出します。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -196,7 +196,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。不正解。エー、を誤とするが、解析積雪深、降雪量は毎時約5キロメートル四方で面的に推定する。ビー、を誤とするが、積雪変質モデルの計算を積雪計観測で補正する。シー、を正とするが、積雪の沈み込みもモデルに考慮される。ディー、を誤とするが、強風、気温が融点付近、暖気層の存在などで精度が低下し得る。",
+      "say": "5番は沈み込みを考慮しないシーを正としています。雪の量が同じでもかさが減る効果を、計算で考慮します。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -208,7 +208,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "記述エー、解析積雪深、降雪量は毎時約5キロメートル四方で面的に推定する。",
+      "say": "積雪の深さは、新しく積もる雪、雪どけ、積もった雪の沈み込みで変わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -219,8 +219,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "(a)正／(b)正／(c)正／(d)正",
-      "error_span": "(a)正／(b)正／(c)正／(d)正",
+      "judgement_span": "(c)正",
+      "error_span": "(c)正",
       "reason_mode": "brief",
       "covered_by": [
         "reason-11"
@@ -239,9 +239,9 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "(a)正／(b)誤／(c)誤／(d)誤",
-      "error_span": "(a)正／(b)誤／(c)誤／(d)誤",
-      "reason_mode": "detailed",
+      "judgement_span": "(b)誤",
+      "error_span": "(b)誤",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -249,9 +249,9 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "(a)誤／(b)正／(c)誤／(d)正",
-      "error_span": "(a)誤／(b)正／(c)誤／(d)正",
-      "reason_mode": "detailed",
+      "judgement_span": "(a)誤",
+      "error_span": "(a)誤",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-13"
       ]
@@ -259,9 +259,9 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "(a)誤／(b)誤／(c)正／(d)誤",
-      "error_span": "(a)誤／(b)誤／(c)正／(d)誤",
-      "reason_mode": "detailed",
+      "judgement_span": "(c)正",
+      "error_span": "(c)正",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-14"
       ]
@@ -357,6 +357,28 @@
       "literal": "(b)",
       "meaning": "記述・対象のラベル",
       "reading": "ビー、"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "解析積雪深の作り方",
+      "caption": "観測がない場所も約5 km四方で推計",
+      "rows": [
+        [
+          "1. 計算",
+          "新しい雪、雪どけ、沈み込みを反映"
+        ],
+        [
+          "2. 補正",
+          "アメダスの積雪計の値を利用"
+        ],
+        [
+          "3. 更新",
+          "1時間ごと"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

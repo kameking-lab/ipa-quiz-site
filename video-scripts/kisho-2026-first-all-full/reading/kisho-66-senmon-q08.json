@@ -164,7 +164,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。1日目がウ、2日目がア、3日目がイです。",
+      "say": "正解は4番。1日目はウ、2日目はア、3日目はイです。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "第1日は、湿った帯が本州の南岸に沿い、前線がほとんど停滞する記述ウに対応します。第2日は、前線が本州付近へ北上した後に南下する記述アです。第3日は、本州南岸からさらに南へ向かう記述イです。",
+      "say": "ほぼ停滞するウ、本州付近へ進むア、南へ離れるイという並びでした。前線に近いところには、湿った空気が東西に集まりやすくなります。1日目はその帯が本州南岸に沿うため、前線がほぼその場にとどまるウです。2日目は帯が本州付近へ広がり、前線が北へ動いた後に南下するアです。3日目は帯がさらに本州の南へ離れ、イに対応します。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -185,7 +185,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。不正解。1、はウ、前線停滞、2、はア、本州付近で北上後南下、3、はイ、南下して関東で気温低下、の順。この順との対応が異なる。",
+      "say": "1番は、最初に前線が北上するアを置いています。1日目の湿った帯は本州の南岸に沿っており、停滞するウです。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -197,7 +197,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。不正解。1、はウ、前線停滞、2、はア、本州付近で北上後南下、3、はイ、南下して関東で気温低下、の順。この順との対応が異なる。",
+      "say": "2番は2日目に停滞するウを置いています。2日目には湿った帯が本州側まで入り、北上してから南下するアです。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -209,7 +209,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。不正解。1、はウ、前線停滞、2、はア、本州付近で北上後南下、3、はイ、南下して関東で気温低下、の順。この順との対応が異なる。",
+      "say": "3番は1日目を前線が南下するイとします。その段階では湿った帯が本州南岸に沿っており、南へ離れるのは3日目です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -221,7 +221,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。不正解。1、はウ、前線停滞、2、はア、本州付近で北上後南下、3、はイ、南下して関東で気温低下、の順。この順との対応が異なる。",
+      "say": "5番は2日目の南下を先に置きます。湿った帯の順番は、本州付近へ広がってから、さらに南へ離れる順です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -233,7 +233,7 @@
       "id": "summary-18",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "上空のトラフの進み方と、下の層の湿潤域や前線の移動を合わせて読みます。",
+      "say": "湿った空気が集まる帯を日ごとに追うと、停滞、本州側へ北上、その後の南下が分かります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -244,9 +244,9 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ア／イ／ウ",
-      "error_span": "ア／イ／ウ",
-      "reason_mode": "detailed",
+      "judgement_span": "ア",
+      "error_span": "ア",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-14"
       ]
@@ -254,9 +254,9 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ア／ウ／イ",
-      "error_span": "ア／ウ／イ",
-      "reason_mode": "detailed",
+      "judgement_span": "ウ",
+      "error_span": "ウ",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-15"
       ]
@@ -264,9 +264,9 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "イ／ア／ウ",
-      "error_span": "イ／ア／ウ",
-      "reason_mode": "detailed",
+      "judgement_span": "イ",
+      "error_span": "イ",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-16"
       ]
@@ -284,9 +284,9 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ウ／イ／ア",
-      "error_span": "ウ／イ／ア",
-      "reason_mode": "detailed",
+      "judgement_span": "イ",
+      "error_span": "イ",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-17"
       ]
@@ -356,6 +356,28 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "timeline",
+      "title": "秋雨前線の3日間",
+      "caption": "本州南岸からの位置を追う",
+      "rows": [
+        [
+          "1日目・ウ",
+          "ほぼ停滞"
+        ],
+        [
+          "2日目・ア",
+          "本州側へ北上した後に南下"
+        ],
+        [
+          "3日目・イ",
+          "本州南岸からさらに南下"
+        ]
+      ],
+      "after_segment": "reason-13"
     }
   ]
 }

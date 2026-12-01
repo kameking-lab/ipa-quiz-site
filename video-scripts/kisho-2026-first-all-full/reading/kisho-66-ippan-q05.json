@@ -132,7 +132,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。記述エーは正しい、記述ビーは誤り、記述シーは正しい、記述ディーは誤りです。",
+      "say": "正解は2番。エーとシーが正しく、ビーとディーは誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "記述エー、全球平均では地表に吸収される短波は大気上端入射のほぼ半分。記述ビー、地表収支には大気からの長波放射、顕熱、潜熱輸送も含まれる。記述シー、全球平均では潜熱輸送が顕熱輸送を上回る。記述ディー、地表面の上向き長波放射は大気の下向き長波放射より大きい。よって2。",
+      "say": "地表で太陽光の約半分を吸収し、潜熱は顕熱より大きいという組合せでした。地表に届く前に太陽光の一部は反射されたり、大気に吸収されたりします。地球全体の平均では、地表が吸収する分は約半分です。顕熱はじかに空気を温める熱で、潜熱は水の蒸発に使われる熱です。地表から大気へは、顕熱より潜熱で多くの熱が移ります。太陽からの光と地表からの赤外線だけでなく、大気から地表に届く赤外線も収支に入ります。地球全体の年間平均では、地表が出す赤外線のほうが多いです。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -156,7 +156,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。不正解。ビー、を正とするが、地表収支には大気からの長波放射、顕熱、潜熱輸送も含まれる。ディー、を正とするが、地表面の上向き長波放射は大気の下向き長波放射より大きい。",
+      "say": "1番はビーとディーも正しいとします。地表付近の気温を考えるには蒸発なども必要で、赤外線の放射は地表から上向きの分が大きいです。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -170,7 +170,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。不正解。シー、を誤とするが、全球平均では潜熱輸送が顕熱輸送を上回る。",
+      "say": "3番は潜熱のほうが大きいというシーを誤りとしています。地球全体では水の蒸発で運ばれる熱が上回ります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -184,7 +184,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。不正解。エー、を誤とするが、全球平均では地表に吸収される短波は大気上端入射のほぼ半分。ビー、を正とするが、地表収支には大気からの長波放射、顕熱、潜熱輸送も含まれる。",
+      "say": "4番は太陽光の約半分を地表が吸収するエーを誤りとしています。これは地球全体の平均での目安です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -196,7 +196,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。不正解。エー、を誤とするが、全球平均では地表に吸収される短波は大気上端入射のほぼ半分。シー、を誤とするが、全球平均では潜熱輸送が顕熱輸送を上回る。ディー、を正とするが、地表面の上向き長波放射は大気の下向き長波放射より大きい。",
+      "say": "5番は大気から地表に届く長波放射のほうが大きいと判断しています。年間の全球平均では、上向きのほうが大きくなります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -208,7 +208,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "記述エー、全球平均では地表に吸収される短波は大気上端入射のほぼ半分。",
+      "say": "地表の熱の出入りには、太陽と大気からの放射、空気を温める熱、水の蒸発が関わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -219,9 +219,9 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "(a)正／(b)正／(c)正／(d)正",
-      "error_span": "(a)正／(b)正／(c)正／(d)正",
-      "reason_mode": "detailed",
+      "judgement_span": "(b)正",
+      "error_span": "(b)正",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-11"
       ]
@@ -239,8 +239,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "(a)正／(b)誤／(c)誤／(d)誤",
-      "error_span": "(a)正／(b)誤／(c)誤／(d)誤",
+      "judgement_span": "(c)誤",
+      "error_span": "(c)誤",
       "reason_mode": "brief",
       "covered_by": [
         "reason-12"
@@ -249,9 +249,9 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "(a)誤／(b)正／(c)正／(d)誤",
-      "error_span": "(a)誤／(b)正／(c)正／(d)誤",
-      "reason_mode": "detailed",
+      "judgement_span": "(a)誤",
+      "error_span": "(a)誤",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-13"
       ]
@@ -259,9 +259,9 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "(a)誤／(b)誤／(c)誤／(d)正",
-      "error_span": "(a)誤／(b)誤／(c)誤／(d)正",
-      "reason_mode": "detailed",
+      "judgement_span": "(a)誤",
+      "error_span": "(a)誤",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-14"
       ]
@@ -352,6 +352,28 @@
       "literal": "(c)",
       "meaning": "記述・対象のラベル",
       "reading": "シー、"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "地表面に出入りする熱",
+      "caption": "地球全体の年平均",
+      "rows": [
+        [
+          "太陽光",
+          "大気上端での入射量の約50%を地表が吸収"
+        ],
+        [
+          "長波放射",
+          "地表から上向きの量が大きい"
+        ],
+        [
+          "地表から大気へ",
+          "蒸発に使う潜熱が顕熱を上回る"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

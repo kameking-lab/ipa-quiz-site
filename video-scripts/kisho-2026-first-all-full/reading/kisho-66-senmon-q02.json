@@ -132,7 +132,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。記述エーは正しい、記述ビーは正しい、記述シーは誤りです。",
+      "say": "正解は2番。エーとビーが正しく、シーは誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "記述エー、特異点は鉛直分布を表現するため選ばれた観測点である。記述ビー、国内16か所のほか観測船、昭和基地でも観測する。記述シー、成層圏界面はおおむね50キロメートル付近であり約30キロメートルを超える観測だけで到達しない。よって2。",
+      "say": "特異点の意味、気球で測る場所、観測がどの高さまで届くかが問われました。ラジオゾンデは、気球で上げる気温や湿度の測定器です。特異点は、高さによる気温や湿度の変化をよく表すように選んだ点です。観測は国内の陸上観測所に加え、観測船や南極の昭和基地でも行います。観測の目安は約30キロメートルで、成層圏の上端は約50キロメートルです。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -156,7 +156,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。不正解。シー、を正とするが、成層圏界面はおおむね50キロメートル付近であり約30キロメートルを超える観測だけで到達しない。",
+      "say": "1番は気球が成層圏の上端を越えるというシーも正とします。成層圏の上端はおよそ50キロメートルです。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -168,7 +168,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。不正解。ビー、を誤とするが、国内16か所のほか観測船、昭和基地でも観測する。シー、を正とするが、成層圏界面はおおむね50キロメートル付近であり約30キロメートルを超える観測だけで到達しない。",
+      "say": "3番は、観測船と昭和基地でも測るというビーを誤りとします。陸の国内観測所だけでなく、両方で観測しています。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -182,7 +182,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。不正解。エー、を誤とするが、特異点は鉛直分布を表現するため選ばれた観測点である。",
+      "say": "4番は特異点の説明を誤りとしています。細かい観測の中から、気温や湿度の変化を図で再現できる点を選びます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -194,7 +194,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。不正解。エー、を誤とするが、特異点は鉛直分布を表現するため選ばれた観測点である。ビー、を誤とするが、国内16か所のほか観測船、昭和基地でも観測する。シー、を正とするが、成層圏界面はおおむね50キロメートル付近であり約30キロメートルを超える観測だけで到達しない。",
+      "say": "5番は気温や湿度を再現する観測点というエーを否定し、シーを正とします。高さの違いを再現する点を選び、気球の到達高度と成層圏上端は区別します。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -206,7 +206,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "記述エー、特異点は鉛直分布を表現するため選ばれた観測点である。",
+      "say": "気球で測る高さ約30キロメートルは、成層圏の上端約50キロメートルより低い位置です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -217,9 +217,9 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "(a)正／(b)正／(c)正",
-      "error_span": "(a)正／(b)正／(c)正",
-      "reason_mode": "detailed",
+      "judgement_span": "(c)正",
+      "error_span": "(c)正",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-11"
       ]
@@ -237,9 +237,9 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "(a)正／(b)誤／(c)正",
-      "error_span": "(a)正／(b)誤／(c)正",
-      "reason_mode": "detailed",
+      "judgement_span": "(b)誤",
+      "error_span": "(b)誤",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -247,8 +247,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "(a)誤／(b)正／(c)誤",
-      "error_span": "(a)誤／(b)正／(c)誤",
+      "judgement_span": "(a)誤",
+      "error_span": "(a)誤",
       "reason_mode": "brief",
       "covered_by": [
         "reason-13"
@@ -257,9 +257,9 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "(a)誤／(b)誤／(c)正",
-      "error_span": "(a)誤／(b)誤／(c)正",
-      "reason_mode": "detailed",
+      "judgement_span": "(a)誤",
+      "error_span": "(a)誤",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-14"
       ]
@@ -335,6 +335,24 @@
       "literal": "(b)",
       "meaning": "記述・対象のラベル",
       "reading": "ビー、"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "ラジオゾンデで測る高さ",
+      "caption": "成層圏の途中までの観測",
+      "rows": [
+        [
+          "観測の目安",
+          "地上〜約30 km"
+        ],
+        [
+          "成層圏上端の目安",
+          "約50 km"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

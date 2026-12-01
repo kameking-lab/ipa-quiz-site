@@ -132,7 +132,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。記述エーは正しい、記述ビーは正しい、記述シーは誤りです。",
+      "say": "正解は2番。エーとビーが正しく、シーは誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "記述エー、全球モデルは約13キロメートル格子で、格子以下の積雲、乱流をパラメタリゼーションで扱う。記述ビー、メソモデルは5キロメートル格子の非静力学モデルだが、主対象の予報時間を3日程度先とする点が違う。記述シー、境界の全球モデルの影響は予報時間とともに小さくなるとはいえない。よって2。",
+      "say": "全球モデルの間隔、メソモデルの計算、範囲の端からの影響が問われました。全球モデルは地球全体を約13キロメートル間隔で区切ります。区切りより小さい積雲などは、ひとまとめにして影響を計算します。メソモデルは日本周辺を5キロメートル間隔で区切り、上昇や下降する風も直接計算します。設問では、およそ3日先までの災害につながる現象を対象にします。範囲の外から入る空気の情報は、全球モデルで与えます。予報を続ける間も外側から情報が入るため、時間が長いほどその影響が小さくなるとはいえません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -156,7 +156,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。不正解。シー、を正とするが、境界の全球モデルの影響は予報時間とともに小さくなるとはいえない。",
+      "say": "1番は領域の端からの影響が時間とともに小さくなるとしています。計算中も領域の外から空気が流れ込むので、長い時間ほどその情報が効くことがあります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -168,7 +168,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。不正解。ビー、を誤とするが、メソモデルは5キロメートル格子の非静力学モデルだが、主対象の予報時間を3日程度先とする点が違う。",
+      "say": "3番は日本周辺を細かく計算するメソモデルの説明を誤りとします。5キロメートル間隔で鉛直方向の風も直接計算します。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -182,7 +182,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。不正解。エー、を誤とするが、全球モデルは約13キロメートル格子で、格子以下の積雲、乱流をパラメタリゼーションで扱う。",
+      "say": "4番は全球モデルが、区切りより小さい積雲などの影響をまとめて扱うことを否定しています。このように小さい現象の影響を表す方法を、パラメタリゼーションといいます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -194,7 +194,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。不正解。エー、を誤とするが、全球モデルは約13キロメートル格子で、格子以下の積雲、乱流をパラメタリゼーションで扱う。ビー、を誤とするが、メソモデルは5キロメートル格子の非静力学モデルだが、主対象の予報時間を3日程度先とする点が違う。シー、を正とするが、境界の全球モデルの影響は予報時間とともに小さくなるとはいえない。",
+      "say": "5番はシーだけを正としますが、全球モデルは地球全体、メソモデルは日本周辺を細かく計算します。外側から入る情報はメソモデルでも必要です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -206,7 +206,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "記述エー、全球モデルは約13キロメートル格子で、格子以下の積雲、乱流をパラメタリゼーションで扱う。",
+      "say": "メソモデルは細かい現象を計算し、範囲の外から入る情報は全球モデルを使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -217,9 +217,9 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "(a)正／(b)正／(c)正",
-      "error_span": "(a)正／(b)正／(c)正",
-      "reason_mode": "detailed",
+      "judgement_span": "(c)正",
+      "error_span": "(c)正",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-11"
       ]
@@ -237,9 +237,9 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "(a)正／(b)誤／(c)誤",
-      "error_span": "(a)正／(b)誤／(c)誤",
-      "reason_mode": "detailed",
+      "judgement_span": "(b)誤",
+      "error_span": "(b)誤",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -247,9 +247,9 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "(a)誤／(b)正／(c)誤",
-      "error_span": "(a)誤／(b)正／(c)誤",
-      "reason_mode": "detailed",
+      "judgement_span": "(a)誤",
+      "error_span": "(a)誤",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-13"
       ]
@@ -257,9 +257,9 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "(a)誤／(b)誤／(c)正",
-      "error_span": "(a)誤／(b)誤／(c)正",
-      "reason_mode": "detailed",
+      "judgement_span": "(a)誤",
+      "error_span": "(a)誤",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-14"
       ]
@@ -335,6 +335,24 @@
       "literal": "(b)",
       "meaning": "記述・対象のラベル",
       "reading": "ビー、"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "全球モデルとメソモデル",
+      "caption": "メソモデルの端には全球モデルの値が入る",
+      "rows": [
+        [
+          "全球モデル",
+          "地球全体を約13 km間隔で計算"
+        ],
+        [
+          "メソモデル",
+          "日本周辺を5 km間隔で計算"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

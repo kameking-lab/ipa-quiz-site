@@ -168,7 +168,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。空欄エーは無し、空欄ビーは無し、空欄シーは有り、空欄ディーは有りです。",
+      "say": "正解は4番。空欄エーとビーが無し、シーとディーは有りです。",
       "transform_codes": [
         "label"
       ],
@@ -178,7 +178,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "分布エーでは、東西の発散と南北の収束が打ち消し合います。どちらの風の成分も直交方向には変化しないので、相対渦度もゼロです。分布ビーでは、南北方向の風速が東西で変わるため相対渦度があり、南北の温度移流が東側と西側で異なるため等温線が傾き、温度傾度が強まります。",
+      "say": "エーの広がりと回転がなく、ビーでは回転と温度差の強まりがある、という組合せでした。最初の温度は南北にだけ変わります。エーでは東西の風が広がる一方、南北の風は同じ強さで集まります。広がりと集まりを足すとゼロです。東西風は南北に、南北風は東西に変化しないので、回転も生じません。ビーでは南北風の強さと向きが東西で変わるので、回転が生じます。東西で暖かい空気や冷たい空気の運ばれ方が異なり、同じ温度を結ぶ線が傾きます。もとの南北の差に東西の差も加わるため、場所による温度変化が大きくなります。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -189,7 +189,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "東西と南北の風の変化を分けると、発散と渦度を区別できます。",
+      "say": "広がりは風が吹く向きに沿って、回転は風が吹く向きと直角の方向に沿って、風速の差を見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -200,8 +200,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "(a)有り／(b)有り／(c)無し／(d)有り",
-      "error_span": "(a)有り／(b)有り／(c)無し／(d)有り",
+      "judgement_span": "(a)有り",
+      "error_span": "(a)有り",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-13"
@@ -210,8 +210,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "(a)有り／(b)無し／(c)有り／(d)有り",
-      "error_span": "(a)有り／(b)無し／(c)有り／(d)有り",
+      "judgement_span": "(a)有り",
+      "error_span": "(a)有り",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-13"
@@ -220,8 +220,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "(a)無し／(b)有り／(c)無し／(d)無し",
-      "error_span": "(a)無し／(b)有り／(c)無し／(d)無し",
+      "judgement_span": "(b)有り",
+      "error_span": "(b)有り",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-13"
@@ -240,8 +240,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "(a)無し／(b)無し／(c)有り／(d)無し",
-      "error_span": "(a)無し／(b)無し／(c)有り／(d)無し",
+      "judgement_span": "(d)無し",
+      "error_span": "(d)無し",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-13"
@@ -323,6 +323,24 @@
       "kind": "table",
       "audio_mode": "full",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "2種類の風の分布",
+      "caption": "温度は初め南北にだけ変化する",
+      "rows": [
+        [
+          "分布A",
+          "東西の広がりと南北の集まりが相殺。回転なし"
+        ],
+        [
+          "分布B",
+          "南北風が東西で変化。回転あり、温度傾度が強化"
+        ]
+      ],
+      "after_segment": "reason-13"
     }
   ]
 }

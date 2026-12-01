@@ -133,7 +133,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。記述エーは誤り、記述ビーは誤り、記述シーは誤り、記述ディーは正しい。",
+      "say": "正解は5番。エー、ビー、シーは誤りで、ディーだけが正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "記述エー、混合層高度は地表加熱の累積で午後に最大となり、正午が最大とは限らない。記述ビー、混合層でほぼ一様なのは温位で、気温は高度とともに低下する。記述シー、水蒸気が混合されるため相対湿度が単調に高度とともに下がるとはいえない。記述ディー、接地層では風速が高度とともに増し、混合層内では概ね一様。よって5。",
+      "say": "地面の上で空気が混ざる層の高さ、温度、湿度、風が問われました。日射で地面が温まると、その上の空気も温まって上がります。混合層は暖められて発達を続けるため、最も高くなるのは一般に午後です。よく混ざると、同じ基準の気圧まで移したときの温度、つまり温位がそろいます。実際の気温は上ほど低くなります。水蒸気の量がよく混ざっていても、上ほど低温で水蒸気が飽和しやすく、相対湿度は単純には下がりません。地面付近は摩擦で風が弱く、そこから上がると風速は増します。対流混合層の中では、混ざるため風速はおおむね一定です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -157,7 +157,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "記述エー、混合層高度は地表加熱の累積で午後に最大となり、正午が最大とは限らない。",
+      "say": "よく混ざる層でも、気温と相対湿度は高さで変わり、風速は地面のすぐ上で特に変わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -168,8 +168,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "(a)正／(b)正／(c)正／(d)正",
-      "error_span": "(a)正／(b)正／(c)正／(d)正",
+      "judgement_span": "(a)正",
+      "error_span": "(a)正",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -178,8 +178,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "(a)正／(b)誤／(c)誤／(d)正",
-      "error_span": "(a)正／(b)誤／(c)誤／(d)正",
+      "judgement_span": "(a)正",
+      "error_span": "(a)正",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -188,8 +188,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "(a)誤／(b)正／(c)正／(d)誤",
-      "error_span": "(a)誤／(b)正／(c)正／(d)誤",
+      "judgement_span": "(b)正",
+      "error_span": "(b)正",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -198,8 +198,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "(a)誤／(b)正／(c)誤／(d)誤",
-      "error_span": "(a)誤／(b)正／(c)誤／(d)誤",
+      "judgement_span": "(b)正",
+      "error_span": "(b)正",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -286,6 +286,28 @@
       "literal": "(d) ",
       "meaning": "原典の記述ラベル",
       "reading": "記述ディー、"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "晴れた日の対流混合層",
+      "caption": "地面の加熱が続き午後に大きく発達",
+      "rows": [
+        [
+          "気温",
+          "上ほど低下。温位はおおむね一定"
+        ],
+        [
+          "相対湿度",
+          "気温と水蒸気量の両方で変化"
+        ],
+        [
+          "風速",
+          "接地層で増加。混合層でおおむね一定"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

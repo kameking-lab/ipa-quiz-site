@@ -155,7 +155,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。321ケルビン、0.06立方メートルです。",
+      "say": "正解は4番。平衡温度は約321ケルビン、体積の増加は約0.06立方メートルです。",
       "transform_codes": [
         "label"
       ],
@@ -165,7 +165,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "一定体積のエーが放出する熱は、700に350と平衡温度との差を掛けた値です。一定圧力のビーが受け取る熱は、1000に平衡温度と300との差を掛けた値です。二つを等しく置くと、平衡温度は約320.6ケルビンです。ビーの体積の増分は、気体定数300と温度上昇約20.6の積を10万パスカルで割って、約0.062立方メートルです。",
+      "say": "321ケルビンと0.06立方メートルの組合せでした。条件は、空気が各1キログラムで、エーは350ケルビン、ビーは300ケルビンです。エーは体積一定で、温度が1ケルビン下がるごとに700ジュールを放ちます。ビーは圧力一定で温まり、ピストンも押すので、1ケルビン上昇に1000ジュールを受け取ります。エーの低下分に700を掛け、ビーの上昇分に1000を掛けた値を等しくします。最初の温度差50に700を掛け、700と1000の合計で割ると、ビーの上昇は約20.6ケルビンです。300に足すと約320.6ケルビンです。気体定数300と空気1キログラム、温度上昇20.6を掛けます。ビーの圧力10万パスカルで割ると、増える体積は約0.062立方メートルです。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -176,7 +176,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。不正解。温度329ケルビンは定積側だけでなく定圧側の仕事を考慮すると高すぎ、体積増加も0.04立方メートルではない。",
+      "say": "1番は329ケルビンと0.04立方メートルです。ビーがピストンを押す分も熱を使うので、温度は329ケルビンまで上がりません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -188,7 +188,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。不正解。温度329ケルビンは高すぎ、体積増加0.08立方メートルも気体の状態方程式と合わない。",
+      "say": "2番の0.08立方メートルは、求めたビーの温度上昇約20.6ケルビンから出る増加量より大きい値です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -200,7 +200,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。不正解。温度321ケルビンは合うが、増加量は約0.06立方メートルであり0.03立方メートルではない。",
+      "say": "3番は321ケルビンまでは合っています。ビーの体積は0.03立方メートルではなく、約0.06立方メートル増えます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -212,7 +212,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。不正解。温度313ケルビン、体積増加0.04立方メートルのいずれも熱収支、状態方程式と合わない。",
+      "say": "5番の313ケルビンでは、エーが放つ熱がビーの受け取る熱より大きく、両者はつり合いません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -224,7 +224,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "同じ温度になるまで熱を交換しますが、定積側と定圧側では使う比熱が異なります。",
+      "say": "熱の受け渡しで共通の温度を求め、容器ビーの体積はその温度上昇から求めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -235,9 +235,9 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "329 K、0.04 m³",
-      "error_span": "329 K、0.04 m³",
-      "reason_mode": "detailed",
+      "judgement_span": "329 K",
+      "error_span": "329 K",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-13"
       ]
@@ -245,9 +245,9 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "329 K、0.08 m³",
-      "error_span": "329 K、0.08 m³",
-      "reason_mode": "detailed",
+      "judgement_span": "0.08 m³",
+      "error_span": "0.08 m³",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-14"
       ]
@@ -255,9 +255,9 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "321 K、0.03 m³",
-      "error_span": "321 K、0.03 m³",
-      "reason_mode": "detailed",
+      "judgement_span": "0.03 m³",
+      "error_span": "0.03 m³",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-15"
       ]
@@ -275,9 +275,9 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "313 K、0.04 m³",
-      "error_span": "313 K、0.04 m³",
-      "reason_mode": "detailed",
+      "judgement_span": "313 K",
+      "error_span": "313 K",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-16"
       ]
@@ -356,6 +356,36 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "熱平衡と容器Bの体積変化",
+      "caption": "気圧1,000 hPaは100,000 Pa",
+      "rows": [
+        [
+          "Bの温度上昇",
+          "700 × (350 − 300) ÷ (700 ＋ 1,000) ≒ 20.6 K"
+        ],
+        [
+          "平衡温度",
+          "300 ＋ 20.6 ≒ 321 K"
+        ],
+        [
+          "Bの体積増加",
+          "300 × 1 × 20.6 ÷ 100,000 ≒ 0.062 m³"
+        ]
+      ],
+      "pinned_numbers": [
+        "1 kg（各容器の乾燥空気）",
+        "350 K・300 K（初期温度）",
+        "700・1,000 J/(kg·K)（比熱）",
+        "300 J/(kg·K)（気体定数）",
+        "1,000 hPa（容器Bの圧力）"
+      ],
+      "progressive": true,
+      "after_segment": "reason-12"
     }
   ]
 }

@@ -132,7 +132,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。記述エーは誤り、記述ビーは正しい、記述シーは誤りです。",
+      "say": "正解は3番。エーとシーは誤りで、ビーが正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エー、1日18時間は16時間超に当たり、必要な専任予報士は3人以上ではなく4人以上。記述ビー、配置した専任予報士の変更は遅滞なく報告する。記述シー、欠員時に基準に適合させる措置は2週間以内であり、30日ではない。よって3。",
+      "say": "18時間の予報作業に必要な人数、人が変わった場合、欠員が出た場合の問題でした。専任とは、その予報業務を担当する人です。作業時間が1日16時間を超える場合は、事業所ごとに4人以上が必要です。したがって18時間を3人以上とする記述は誤りです。担当者を変更したら、気象庁長官に遅滞なく報告します。人数が足りなくなったら、30日ではなく2週間以内に基準を満たす措置を取ります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -156,7 +156,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。不正解。エー、を正とするが、1日18時間は16時間超に当たり、必要な専任予報士は3人以上ではなく4人以上。シー、を正とするが、欠員時に基準に適合させる措置は2週間以内であり、30日ではない。",
+      "say": "1番は18時間で3人以上を正とします。16時間を超える区分なので、4人以上です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -168,7 +168,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。不正解。エー、を正とするが、1日18時間は16時間超に当たり、必要な専任予報士は3人以上ではなく4人以上。",
+      "say": "2番はシーを誤りとしていますが、エーを正としています。18時間の区分で必要なのは3人以上ではなく4人以上です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -180,7 +180,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。不正解。ビー、を誤とするが、配置した専任予報士の変更は遅滞なく報告する。シー、を正とするが、欠員時に基準に適合させる措置は2週間以内であり、30日ではない。",
+      "say": "4番は担当者変更の速やかな報告を誤りとします。実際は、変更したときに遅滞なく報告します。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -194,7 +194,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。不正解。ビー、を誤とするが、配置した専任予報士の変更は遅滞なく報告する。",
+      "say": "5番はすべて誤りとしますが、専任の気象予報士を変えた場合の報告は必要です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -206,7 +206,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "エー、1日18時間は16時間超に当たり、必要な専任予報士は3人以上ではなく4人以上。",
+      "say": "18時間なら専任の気象予報士は4人以上で、欠員を補う期限は2週間以内です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -217,9 +217,9 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "(a)正／(b)正／(c)正",
-      "error_span": "(a)正／(b)正／(c)正",
-      "reason_mode": "detailed",
+      "judgement_span": "(a)正",
+      "error_span": "(a)正",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-11"
       ]
@@ -227,9 +227,9 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "(a)正／(b)正／(c)誤",
-      "error_span": "(a)正／(b)正／(c)誤",
-      "reason_mode": "detailed",
+      "judgement_span": "(a)正",
+      "error_span": "(a)正",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -247,9 +247,9 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "(a)誤／(b)誤／(c)正",
-      "error_span": "(a)誤／(b)誤／(c)正",
-      "reason_mode": "detailed",
+      "judgement_span": "(b)誤",
+      "error_span": "(b)誤",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-13"
       ]
@@ -257,8 +257,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "(a)誤／(b)誤／(c)誤",
-      "error_span": "(a)誤／(b)誤／(c)誤",
+      "judgement_span": "(b)誤",
+      "error_span": "(b)誤",
       "reason_mode": "brief",
       "covered_by": [
         "reason-14"
@@ -325,6 +325,28 @@
       "literal": "(b)",
       "meaning": "記述・対象のラベル",
       "reading": "ビー、"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "専任の気象予報士に関する基準",
+      "caption": "報告と欠員への対応で期限が異なる",
+      "rows": [
+        [
+          "1日18時間の事業所",
+          "4人以上"
+        ],
+        [
+          "専任者の変更",
+          "遅滞なく報告"
+        ],
+        [
+          "必要人数を下回ったとき",
+          "2週間以内に基準を満たす"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }
