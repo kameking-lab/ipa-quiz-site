@@ -1,0 +1,349 @@
+{
+  "question_id": "yakuzaishi-2023-annual-practical-q203",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/001074631.pdf#page=9",
+    "answer_url": "https://www.mhlw.go.jp/content/001074906.pdf#page=2"
+  },
+  "original": {
+    "prompt": "正常な状態におけるこの患者の心臓の1回拍出量が60 mL である場合、この患者の心拍出量に最も近い値はどれか。1つ選べ。",
+    "conditions": [
+      "問202–203 共通設例\n78歳男性。身長170 cm、体重68 kg。医療機関での治療は受けていない。病院の近隣を歩いていた際に急な心臓発作を起こし救急搬送された。搬送時の心電図はＡであり、薬剤Ｘが投与された。Ｘ投与の5分後にはＢに示す正常な心電図となった。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "3 L/min"
+      },
+      {
+        "label_official": "2",
+        "text": "4 L/min"
+      },
+      {
+        "label_official": "3",
+        "text": "5 L/min"
+      },
+      {
+        "label_official": "4",
+        "text": "6 L/min"
+      },
+      {
+        "label_official": "5",
+        "text": "7 L/min"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "心臓について、当てはまるものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q203.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問203。心臓。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q203.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q203.c03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "問202から203 共通設例78歳男性。身長170 センチメートル、体重68 キログラム。医療機関での治療は受けていない。病院の近隣を歩いていた際に急な心臓発作を起こし救急搬送された。搬送時の心電図はエーであり、薬剤エックスが投与された。エックス投与の5分後にはビーに示す正常な心電図となった。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q203.c04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "正常な状態におけるこの患者の心臓の1回拍出量が60 ミリリットルである場合、この患者の心拍出量に最も近い値はどれか。1つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q203.c05",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "搬送時と薬剤エックス投与5分後の心電図。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q203.c06",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。3 リットル毎分。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q203.c07",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。4 リットル毎分。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q203.c08",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。5 リットル毎分。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q203.c09",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。6 リットル毎分。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q203.c10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。7 リットル毎分。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q203.c11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "心臓について、当てはまるものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q203.c12",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番、5 リットル毎分です。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q203.c13",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件として使う値を整理します。78歳、170 センチメートル、68 キログラム、5分、1回、60 ミリリットルです。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q203.c14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の内容は、5 リットル毎分。心拍出量は1回拍出量と1分間の心拍数の積です。図ビーのアール波の間隔は1秒の目盛りよりやや短く、心拍数はおよそ80回、スラッシュ、分なので、60 ミリリットル、かける、約80回、スラッシュ、分、イコール、約4.8 エル、スラッシュ、分となります。5 エル、スラッシュ、分では約83回、スラッシュ、分に相当し、図ビーからの推定値に最も近い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q203.c15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "5 エル、スラッシュ、分では約83回、スラッシュ、分に相当し、図ビーからの推定値に最も近い。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "3 L/min",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q203.c14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "4 L/min",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q203.c14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "5 L/min",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "6 L/min",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q203.c14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "7 L/min",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q203.c14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q203.c14",
+      "kind": "calc",
+      "title": "心臓",
+      "rows": [
+        [
+          "条件",
+          "78歳、170 cm、68 kg、5分"
+        ],
+        [
+          "途中1",
+          "図BのR波の間隔は1秒の目盛りよりやや短く、心拍数はおよそ80回/分なので、60 mL × 約80回/分 = 約4.8 L/分となる"
+        ],
+        [
+          "結果",
+          "5 L/min"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "78歳",
+        "170 cm",
+        "68 kg",
+        "5分",
+        "1回",
+        "60 mL"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "cm",
+      "meaning": "単位",
+      "reading": "センチメートル"
+    },
+    {
+      "literal": "kg",
+      "meaning": "単位",
+      "reading": "キログラム"
+    },
+    {
+      "literal": "mL",
+      "meaning": "単位",
+      "reading": "ミリリットル"
+    },
+    {
+      "literal": "L/min",
+      "meaning": "単位",
+      "reading": "リットル毎分"
+    },
+    {
+      "literal": "/",
+      "meaning": "演算・表記の記号",
+      "reading": "スラッシュ"
+    },
+    {
+      "literal": "×",
+      "meaning": "演算・表記の記号",
+      "reading": "かける"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算・表記の記号",
+      "reading": "イコール"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "搬送時と薬剤X投与5分後の心電図",
+      "imageUrls": [
+        "/questions/yakuzaishi/2023-day2-1/ecg.webp"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "/questions/yakuzaishi/2023-day2-1/ecg.webp"
+  ]
+}

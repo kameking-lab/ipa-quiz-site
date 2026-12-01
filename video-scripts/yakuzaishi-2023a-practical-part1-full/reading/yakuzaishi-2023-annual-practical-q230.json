@@ -1,0 +1,317 @@
+{
+  "question_id": "yakuzaishi-2023-annual-practical-q230",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/001074631.pdf#page=36",
+    "answer_url": "https://www.mhlw.go.jp/content/001074906.pdf#page=2"
+  },
+  "original": {
+    "prompt": "この患者が摂取したと疑われる物質はどれか。1つ選べ。",
+    "conditions": [
+      "問230–231 共通設例\n28歳男性。勤務先のメッキ工場で、ビンに小分けしてあった液体を誤って飲用した。その直後に苦しがったため、近くにいた同僚が救急車を要請し、救急搬送された。来院時、頭痛、悪心、嘔吐及び頻脈を認めた。胃洗浄時に採取した胃内容物をシェーンバイン法により検査したところ、グアヤク試験紙が青色へ変化した。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ヒ素"
+      },
+      {
+        "label_official": "2",
+        "text": "トルエン"
+      },
+      {
+        "label_official": "3",
+        "text": "ジクロルボス"
+      },
+      {
+        "label_official": "4",
+        "text": "シアン化カリウム"
+      },
+      {
+        "label_official": "5",
+        "text": "n-ヘキサン"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "この患者が摂取したと疑われる物質はどれですか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q230.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問230。ンバイン法。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q230.c02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "問230から231 共通設例28歳男性。勤務先のメッキ工場で、ビンに小分けしてあった液体を誤って飲用した。その直後に苦しがったため、近くにいた同僚が救急車を要請し、救急搬送された。来院時、頭痛、悪心、嘔吐及び頻脈を認めた。胃洗浄時に採取した胃内容物をシェーンバイン法により検査したところ、グアヤク試験紙が青色へ変化した。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q230.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "この患者が摂取したと疑われる物質はどれか。1つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q230.c04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ヒ素。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q230.c05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。トルエン。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q230.c06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ジクロルボス。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q230.c07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。シアン化カリウム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q230.c08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エヌ-ヘキサン。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q230.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この患者が摂取したと疑われる物質はどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q230.c10",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番、シアン化カリウムです。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q230.c11",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の内容は、シアン化カリウム。設例はめっき工場での急性中毒であり、嘔吐や頻脈だけでなく、胃内容物の検査結果を合わせて判定します。選択肢ではこの検査が示唆するシアン化物に当たるシアン化カリウムが該当します。シアン化カリウムはシアン化物であり、設例の検査所見に対応します。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q230.c12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の内容は、ヒ素。ヒ素中毒でも消化器症状はありうるが、提示された検査結果はヒ素を示すものではありません。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q230.c13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の内容は、トルエン。トルエンは有機溶剤であり、この検査結果が示すシアン化物には該当しません。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q230.c14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の内容は、ジクロルボス。ジクロルボスは有機リン系化合物であり、シアン化物の検査陽性を説明しません。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q230.c15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の内容は、エヌ-ヘキサン。エヌ-ヘキサンは有機溶剤で、設例の検査結果に対応する物質ではありません。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q230.c16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "シアン化カリウムはシアン化物であり、設例の検査所見に対応します。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ヒ素",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "トルエン",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ジクロルボス",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "シアン化カリウム",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "n-ヘキサン",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q230.c11",
+        "q230.c12",
+        "q230.c13"
+      ],
+      "kind": "compare",
+      "title": "ンバイン法",
+      "rows": [
+        [
+          "4番 シアン化カリウム",
+          "設例はめっき工場での急性中毒であり、嘔吐や頻脈だけでなく、胃内容物の検査結果を合わせて判定する"
+        ],
+        [
+          "1番 ヒ素",
+          "ヒ素中毒でも消化器症状はありうるが、提示された検査結果はヒ素を示すものではない"
+        ],
+        [
+          "2番 トルエン",
+          "トルエンは有機溶剤であり、この検査結果が示すシアン化物には該当しない"
+        ]
+      ],
+      "active": {
+        "q230.c11": 0,
+        "q230.c12": 1,
+        "q230.c13": 2
+      }
+    }
+  ]
+}

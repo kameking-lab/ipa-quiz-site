@@ -1,0 +1,349 @@
+{
+  "question_id": "yakuzaishi-2023-annual-practical-q276",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/001074632.pdf#page=33",
+    "answer_url": "https://www.mhlw.go.jp/content/001074906.pdf#page=2"
+  },
+  "original": {
+    "prompt": "薬剤師が行う処方2 に関する説明のうち、適切なのはどれか。1つ選べ。",
+    "conditions": [
+      "55 歳男性。ゲーム開発企業に勤務しており、勤務時間中はディスプレイを見ることが多い。1 年前より、目のかすみと視野の一部が見えづらく感じたため、眼科を受診したところ、緑内障と診断され、処方1 にて治療している。今回の受診の際、眼圧が高くなっていることを指摘され、処方2 が追加となった。\n\n(処方1 )\nビマトプロスト点眼液0.03%(2.5 mL/本) 1 本\n1 回1 滴 1 日1 回 朝 両目点眼\n(処方2 )\nチモロールマレイン酸塩持続性点眼液0.25%(2.5 mL/本) 1 本\n1 回1 滴 1 日1 回 朝 両目点眼\n〔添加剤〕 ジェランガム、トロメタモール\nベンゾドデシニウム臭化物、D-マンニトール"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "処方2 の点眼液を先に点眼してください。"
+      },
+      {
+        "label_official": "2",
+        "text": "目のべたつきが持続することがあります。"
+      },
+      {
+        "label_official": "3",
+        "text": "点眼後はすぐにまばたきをし、薬液をなじませてください。"
+      },
+      {
+        "label_official": "4",
+        "text": "血圧が上昇することがあります。"
+      },
+      {
+        "label_official": "5",
+        "text": "2 つの点眼液は、間隔をあけず続けて点眼してください。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "薬剤師について、適切なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q276.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問276。薬剤師。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q276.c02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "55 歳男性。ゲーム開発企業に勤務しており、勤務時間中はディスプレイを見ることが多い。1 年前より、目のかすみと視野の一部が見えづらく感じたため、眼科を受診したところ、緑内障と診断され、処方1 にて治療している。今回の受診の際、眼圧が高くなっていることを指摘され、処方2 が追加となった。処方1、ビマトプロスト点眼液0.03、パーセント、2.5 ミリリットル、スラッシュ、本、1 本1 回1 滴 1 日1 回 朝 両目点眼、処方2、チモロールマレイン酸塩持続性点眼液0.25、パーセント、2.5 ミリリットル、スラッシュ、本、1 本1 回1 滴 1 日1 回 朝 両目点眼〔添加剤〕 ジェランガム、トロメタモールベンゾドデシニウム臭化物、ディー-マンニトール。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q276.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "薬剤師が行う処方2 に関する説明のうち、適切なのはどれか。1つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q276.c04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。処方2 の点眼液を先に点眼してください。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q276.c05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。目のべたつきが持続することがあります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q276.c06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。点眼後はすぐにまばたきをし、薬液をなじませてください。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q276.c07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。血圧が上昇することがあります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q276.c08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。2 つの点眼液は、間隔をあけず続けて点眼してください。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q276.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "薬剤師について、適切なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q276.c10",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番、目のべたつきが持続することがありますです。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q276.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の内容は、目のべたつきが持続することがあります。持続性点眼液は涙液に触れてゲル化するため、点眼後にべたつきや一時的なかすみを感じることがあります。角括弧開き、参考資料1、角括弧閉じ、丸括弧開き、https、スラッシュ、スラッシュ、www.pmda.go.jp、スラッシュ、PmdaSearch、スラッシュ、rdDetail、スラッシュ、iyaku、スラッシュ、1319702キュー3037、下付き、5か。user、イコール、2、丸括弧閉じ、角括弧開き、参考資料2、角括弧閉じ、丸括弧開き、https、スラッシュ、スラッシュ、www.santen.co.jp、スラッシュ、medical-channel、スラッシュ、di、スラッシュ、faq、スラッシュ、ディー ケー022、下付き、faq.html、丸括弧閉じ、ゲル化に伴い、点眼後しばらくべたつくことがあります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q276.c12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の内容は、処方2 の点眼液を先に点眼してください。先にゲル化製剤を点眼すると、後の点眼に影響し得る。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q276.c13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の内容は、点眼後はすぐにまばたきをし、薬液をなじませてください。点眼直後はまぶたを閉じ、頻繁なまばたきを避ける。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q276.c14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の内容は、血圧が上昇することがあります。チモロールは、ベータ、遮断薬であり、血圧上昇をこの製剤の特徴として説明しません。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q276.c15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の内容は、2 つの点眼液は、間隔をあけず続けて点眼してください。他の点眼薬とは間隔を空ける。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q276.c16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "持続性点眼液は涙液に触れてゲル化するため、点眼後にべたつきや一時的なかすみを感じることがあります。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "処方2 の点眼液を先に点眼してください",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "目のべたつきが持続することがあります",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "点眼後はすぐにまばたきをし、薬液をなじませてください",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "血圧が上昇することがあります",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "2 つの点眼液は、間隔をあけず続けて点眼してください",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q276.c11",
+        "q276.c12",
+        "q276.c13"
+      ],
+      "kind": "compare",
+      "title": "薬剤師",
+      "rows": [
+        [
+          "2番 目のべたつきが持続することがあります",
+          "持続性点眼液は涙液に触れてゲル化するため、点眼後にべたつきや一時的なかすみを感じることがある"
+        ],
+        [
+          "1番 処方2 の点眼液を先に点眼してください",
+          "先にゲル化製剤を点眼すると、後の点眼に影響し得る"
+        ],
+        [
+          "3番 点眼後はすぐにまばたきをし",
+          "点眼直後はまぶたを閉じ、頻繁なまばたきを避ける"
+        ]
+      ],
+      "active": {
+        "q276.c11": 0,
+        "q276.c12": 1,
+        "q276.c13": 2
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mL",
+      "meaning": "単位",
+      "reading": "ミリリットル"
+    },
+    {
+      "literal": "%",
+      "meaning": "演算・表記の記号",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "/",
+      "meaning": "演算・表記の記号",
+      "reading": "スラッシュ"
+    },
+    {
+      "literal": "_",
+      "meaning": "演算・表記の記号",
+      "reading": "下付き"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算・表記の記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "β",
+      "meaning": "演算・表記の記号",
+      "reading": "ベータ"
+    }
+  ]
+}

@@ -1,0 +1,324 @@
+{
+  "question_id": "yakuzaishi-2023-annual-practical-q314",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/001074633.pdf#page=30",
+    "answer_url": "https://www.mhlw.go.jp/content/001074906.pdf"
+  },
+  "original": {
+    "prompt": "この患者への服薬指導として、適切なのはどれか。2つ選べ。",
+    "conditions": [
+      "64 歳男性。数年前からパーキンソン病と不眠症の治療を行っている。転居\n  に伴い、家族に伴われて以下の処方箋を持ってこの薬局を初めて訪れた。\n\n  (処方1 )\n     レボドパ250 mg・カルビドパ配合錠   1 回1 錠(1 日3 錠)\n                                           1 日3 回 朝昼夕食後 28 日分\n  (処方2 )\n    セレギリン塩酸塩錠2.5 mg           1 回1 錠(1 日2 錠)\n                                           1 日2 回 朝昼食後  28 日分\n  (処方3 )\n    エスゾピクロン錠1 mg               1 回1 錠(1 日1 錠)\n                                           1 日1 回 就寝前   28 日分"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "服用を続けているうちに急に動けなくなるなど、薬の効果が短く感じることが\n   あれば申し出てください。"
+      },
+      {
+        "label_official": "2",
+        "text": "処方1 の薬は、飲み忘れに気が付いた場合、次回服用時に2 回分を1 度に服用\n   してください。"
+      },
+      {
+        "label_official": "3",
+        "text": "処方1 の薬は、服用することにより尿の色が濃くなることがあります。"
+      },
+      {
+        "label_official": "4",
+        "text": "処方2 の薬を服用して、眠気が出た場合はすぐに服用を中止してください。"
+      },
+      {
+        "label_official": "5",
+        "text": "処方3 の薬を服用して、苦みを感じた場合はすぐに服用を中止してください。"
+      }
+    ],
+    "answer_official_label": [
+      "1",
+      "3"
+    ]
+  },
+  "ask": {
+    "text": "薬剤師について、適切なものを2つ選んでください。",
+    "direction": "correct",
+    "selection": "all",
+    "selection_count": 2
+  },
+  "segments": [
+    {
+      "id": "q314.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問314。薬剤師。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q314.c02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "64 歳男性。数年前からパーキンソン病と不眠症の治療を行っている。転居に伴い、家族に伴われて以下の処方箋を持ってこの薬局を初めて訪れた。処方1、レボドパ250 ミリグラム ・カルビドパ配合錠 1 回1 錠、1 日3 錠、1 日3 回 朝昼夕食後 28 日分、処方2、セレギリン塩酸塩錠2.5 ミリグラム 1 回1 錠、1 日2 錠、1 日2 回 朝昼食後 28 日分、処方3、エスゾピクロン錠1 ミリグラム 1 回1 錠、1 日1 錠、1 日1 回 就寝前 28 日分。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q314.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "この患者への服薬指導として、適切なのはどれか。2つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q314.c04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。服用を続けているうちに急に動けなくなるなど、薬の効果が短く感じることがあれば申し出てください。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q314.c05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。処方1 の薬は、飲み忘れに気が付いた場合、次回服用時に2 回分を1 度に服用してください。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q314.c06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。処方1 の薬は、服用することにより尿の色が濃くなることがあります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q314.c07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。処方2 の薬を服用して、眠気が出た場合はすぐに服用を中止してください。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q314.c08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。処方3 の薬を服用して、苦みを感じた場合はすぐに服用を中止してください。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q314.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "薬剤師について、適切なものを2つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q314.c10",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番、服用を続けているうちに急に動けなくなるなど、薬の効果が短く感じることが。3番、処方1 の薬は、服用することにより尿の色が濃くなることがありますです。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q314.c11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の内容は、服用を続けているうちに急に動けなくなるなど、薬の効果が短く感じることが。レボドパ製剤では効き目が短くなる変化と尿の着色が起こり得る。症状や副作用が疑われるときは自己判断で調整せず相談します。薬効が次の服用前に切れるなどの変化を報告してもらう。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q314.c12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の内容は、処方1 の薬は、服用することにより尿の色が濃くなることがあります。レボドパにより尿が濃色になることがあります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q314.c13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の内容は、処方1 の薬は、飲み忘れに気が付いた場合、次回服用時に2 回分を1 度に服用。飲み忘れた分を次回にまとめて服用すると過量になる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q314.c14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の内容は、処方2 の薬を服用して、眠気が出た場合はすぐに服用を中止してください。眠気があれば安全を確保して相談し、中止は自己判断で行わない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q314.c15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の内容は、処方3 の薬を服用して、苦みを感じた場合はすぐに服用を中止してください。苦味は知られた症状であり、直ちに自己中止する指示は適切でない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q314.c16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "症状や副作用が疑われるときは自己判断で調整せず相談します。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "服用を続けているうちに急に動けなくなるなど、薬の効果が短く感じることが",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "処方1 の薬は、飲み忘れに気が付いた場合、次回服用時に2 回分を1 度に服用",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "処方1 の薬は、服用することにより尿の色が濃くなることがあります",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "処方2 の薬を服用して、眠気が出た場合はすぐに服用を中止してください",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "処方3 の薬を服用して、苦みを感じた場合はすぐに服用を中止してください",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q314.c11",
+        "q314.c12"
+      ],
+      "kind": "table",
+      "title": "薬剤師",
+      "rows": [
+        [
+          "1番",
+          "レボドパ製剤では効き目が短くなる変化と尿の着色が起こり得る"
+        ],
+        [
+          "3番",
+          "レボドパにより尿が濃色になることがある"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mg",
+      "meaning": "単位",
+      "reading": "ミリグラム"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正誤の判断に使う規格・制度の根拠",
+      "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000198925.html"
+    }
+  ]
+}

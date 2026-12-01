@@ -1,0 +1,330 @@
+{
+  "question_id": "yakuzaishi-2023-annual-practical-q222",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/001074631.pdf#page=29",
+    "answer_url": "https://www.mhlw.go.jp/content/001074906.pdf#page=2"
+  },
+  "original": {
+    "prompt": "この患者への服薬指導として、誤っているのはどれか。1つ選べ。",
+    "conditions": [
+      "問222–223 共通設例\n52歳男性。中枢性尿崩症の診断を受け、以下の薬剤による治療が開始となった。\n（処方）デスモプレシン点鼻スプレー2.5 μg 1本 1日2回 1回4噴霧"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "使用前に鼻をかんでから使用してください。"
+      },
+      {
+        "label_official": "2",
+        "text": "使用時、左右の鼻腔に交互にスプレーしてください。"
+      },
+      {
+        "label_official": "3",
+        "text": "スプレー時には、息を深く吸ってください。"
+      },
+      {
+        "label_official": "4",
+        "text": "使用中は、医師より指示された飲水量を守ってください。"
+      },
+      {
+        "label_official": "5",
+        "text": "冷蔵庫に容器を立てた状態で保管してください。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "実務について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q222.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問222。実務。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q222.c02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "問222から223 共通設例52歳男性。中枢性尿崩症の診断を受け、以下の薬剤による治療が開始となった。丸括弧開き、処方、丸括弧閉じ、デスモプレシン点鼻スプレー2.5 マイクログラム 1本 1日2回 1回4噴霧。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q222.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "この患者への服薬指導として、誤っているのはどれか。1つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q222.c04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。使用前に鼻をかんでから使用してください。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q222.c05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。使用時、左右の鼻腔に交互にスプレーしてください。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q222.c06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。スプレー時には、息を深く吸ってください。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q222.c07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。使用中は、医師より指示された飲水量を守ってください。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q222.c08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。冷蔵庫に容器を立てた状態で保管してください。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q222.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "実務について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q222.c10",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番、スプレー時には、息を深く吸ってくださいです。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q222.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の内容は、スプレー時には、息を深く吸ってください。薬液を鼻粘膜に付けるため、噴霧時に深く吸い込むという指導は誤りです。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q222.c12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の内容は、使用前に鼻をかんでから使用してください。先に鼻をかむと、鼻汁で薬液が流れ出たり分布が妨げられたりするのを抑えられます。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q222.c13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の内容は、使用時、左右の鼻腔に交互にスプレーしてください。複数回噴霧する場合、左右の鼻腔を交互に使うのはこの剤形の使用方法に合います。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q222.c14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の内容は、使用中は、医師より指示された飲水量を守ってください。過剰な飲水は水貯留による低ナトリウム血症につながりうるため、飲水量の指示を守る。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q222.c15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の内容は、冷蔵庫に容器を立てた状態で保管してください。設例にある規格の点鼻スプレーは立てた状態で冷蔵保管します。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q222.c16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "この点鼻剤は鼻粘膜に薬液を付着させて使う。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "使用前に鼻をかんでから使用してください",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "使用時、左右の鼻腔に交互にスプレーしてください",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "スプレー時には、息を深く吸ってください",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "使用中は、医師より指示された飲水量を守ってください",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "冷蔵庫に容器を立てた状態で保管してください",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q222.c11",
+        "q222.c12",
+        "q222.c13"
+      ],
+      "kind": "compare",
+      "title": "実務",
+      "rows": [
+        [
+          "3番 スプレー時には、息を深く吸ってください",
+          "薬液を鼻粘膜に付けるため、噴霧時に深く吸い込むという指導は誤りである"
+        ],
+        [
+          "1番 使用前に鼻をかんでから使用してください",
+          "先に鼻をかむと、鼻汁で薬液が流れ出たり分布が妨げられたりするのを抑えられる"
+        ],
+        [
+          "2番 左右の鼻腔に交互にスプレーしてください",
+          "複数回噴霧する場合、左右の鼻腔を交互に使うのはこの剤形の使用方法に合う"
+        ]
+      ],
+      "active": {
+        "q222.c11": 0,
+        "q222.c12": 1,
+        "q222.c13": 2
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "μg",
+      "meaning": "単位",
+      "reading": "マイクログラム"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正誤の判断に使う規格・制度の根拠",
+      "source": "https://www.info.pmda.go.jp/downfiles/ph/GUI/670666_2419700R1030_1_01G.pdf"
+    }
+  ]
+}

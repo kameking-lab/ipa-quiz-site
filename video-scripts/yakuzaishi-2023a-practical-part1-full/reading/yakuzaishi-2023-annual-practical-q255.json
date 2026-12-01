@@ -1,0 +1,343 @@
+{
+  "question_id": "yakuzaishi-2023-annual-practical-q255",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/001074632.pdf#page=11",
+    "answer_url": "https://www.mhlw.go.jp/content/001074906.pdf#page=2"
+  },
+  "original": {
+    "prompt": "薬剤師がこの患者に確認する内容として、重要性の高いのはどれか。2つ選べ。",
+    "conditions": [
+      "62 歳男性。尿意切迫感及び夜間頻尿を訴え近隣の医療機関を受診したとこ\nろ、前立腺肥大症と診断された。1 ヶ月前よりナフトピジル口腔内崩壊錠25 mg\nで治療を開始し、投与量を処方1 まで漸増したが、尿意切迫感が残存したため、今\n回処方2 が追加となった。\n\n(処方1 )\nナフトピジル口腔内崩壊錠75 mg  1 回1 錠(1 日1 錠)\n1 日1 回 朝食後  14 日分\n(処方2 )\nミラベグロン錠50 mg            1 回1 錠(1 日1 錠)\n1 日1 回 朝食後  14 日分"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "めまいや立ちくらみを感じることはあるか。"
+      },
+      {
+        "label_official": "2",
+        "text": "咳が長く続いているか。"
+      },
+      {
+        "label_official": "3",
+        "text": "筋肉痛や赤褐色の尿が出ているか。"
+      },
+      {
+        "label_official": "4",
+        "text": "心疾患の治療を受けているか。"
+      },
+      {
+        "label_official": "5",
+        "text": "ぜん息の既往があるか。"
+      }
+    ],
+    "answer_official_label": [
+      "1",
+      "4"
+    ]
+  },
+  "ask": {
+    "text": "薬剤師がこの患者に確認する内容として、重要性の高いのはどれですか。2つ選んでください。",
+    "direction": "other",
+    "selection": "all",
+    "selection_count": 2
+  },
+  "segments": [
+    {
+      "id": "q255.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問255。重要性。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q255.c02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "62 歳男性。尿意切迫感及び夜間頻尿を訴え近隣の医療機関を受診したところ、前立腺肥大症と診断された。1 ヶ月前よりナフトピジル口腔内崩壊錠25 ミリグラムで治療を開始し、投与量を処方1 まで漸増したが、尿意切迫感が残存したため、今回処方2 が追加となった。処方1、ナフトピジル口腔内崩壊錠75 ミリグラム 1 回1 錠、1 日1 錠、1 日1 回 朝食後 14 日分、処方2、ミラベグロン錠50 ミリグラム 1 回1 錠、1 日1 錠、1 日1 回 朝食後 14 日分。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q255.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "薬剤師がこの患者に確認する内容として、重要性の高いのはどれか。2つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q255.c04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。めまいや立ちくらみを感じることはあるか。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q255.c05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。咳が長く続いているか。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q255.c06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。筋肉痛や赤褐色の尿が出ているか。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q255.c07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。心疾患の治療を受けているか。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q255.c08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ぜん息の既往があるか。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q255.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "薬剤師がこの患者に確認する内容として、重要性の高いのはどれですか。2つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q255.c10",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番、めまいや立ちくらみを感じることはあるか。4番、心疾患の治療を受けているかです。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q255.c11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の内容は、めまいや立ちくらみを感じることはあるか。ナフトピジルでは血圧低下に伴うめまい・立ちくらみを確認します。ミラベグロンでは循環器系への影響を考え、心疾患の治療や併用薬を把握します。角括弧開き、参考資料1、角括弧閉じ、丸括弧開き、https、スラッシュ、スラッシュ、www.pmda.go.jp、スラッシュ、safety、スラッシュ、info-services、スラッシュ、drugs、スラッシュ、calling-attention、スラッシュ、revision-of-precautions、スラッシュ、0164.html、丸括弧閉じ、角括弧開き、参考資料2、角括弧閉じ、丸括弧開き、https、スラッシュ、スラッシュ、www.pmda.go.jp、スラッシュ、PmdaSearch、スラッシュ、rdDetail、スラッシュ、iyaku、スラッシュ、2590014エフ1021、下付き、1か。user、イコール、1、丸括弧閉じ、アルファ、下付き1遮断薬による血圧低下の手がかりになる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q255.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の内容は、心疾患の治療を受けているか。ミラベグロンの循環器系への影響や併用薬を評価するのに必要です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q255.c13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の内容は、咳が長く続いているか。持続する咳は、この処方で特に優先して確認する症状ではありません。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q255.c14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の内容は、筋肉痛や赤褐色の尿が出ているか。横紋筋融解症を疑う症状であり、この処方で優先される項目とは異なります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q255.c15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の内容は、ぜん息の既往があるか。この処方で最も重視する既往は循環器系の疾患です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q255.c16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ミラベグロンでは循環器系への影響を考え、心疾患の治療や併用薬を把握します。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "めまいや立ちくらみを感じることはあるか",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "咳が長く続いているか",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "筋肉痛や赤褐色の尿が出ているか",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "心疾患の治療を受けているか",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ぜん息の既往があるか",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q255.c11",
+        "q255.c12"
+      ],
+      "kind": "table",
+      "title": "重要性",
+      "rows": [
+        [
+          "1番",
+          "ナフトピジルでは血圧低下に伴うめまい・立ちくらみを確認する"
+        ],
+        [
+          "4番",
+          "ミラベグロンの循環器系への影響や併用薬を評価するのに必要である"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mg",
+      "meaning": "単位",
+      "reading": "ミリグラム"
+    },
+    {
+      "literal": "₁",
+      "meaning": "下付き文字",
+      "reading": "1"
+    },
+    {
+      "literal": "/",
+      "meaning": "演算・表記の記号",
+      "reading": "スラッシュ"
+    },
+    {
+      "literal": "_",
+      "meaning": "演算・表記の記号",
+      "reading": "下付き"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算・表記の記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "α",
+      "meaning": "演算・表記の記号",
+      "reading": "アルファ"
+    }
+  ]
+}

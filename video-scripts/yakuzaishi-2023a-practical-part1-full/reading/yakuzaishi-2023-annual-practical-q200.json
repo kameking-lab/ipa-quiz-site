@@ -1,0 +1,385 @@
+{
+  "question_id": "yakuzaishi-2023-annual-practical-q200",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/001074631.pdf#page=7",
+    "answer_url": "https://www.mhlw.go.jp/content/001074906.pdf#page=2"
+  },
+  "original": {
+    "prompt": "下線部アをシリンジポンプの速度単位（mL/h）で表した場合、正しい値はどれか。1つ選べ。",
+    "conditions": [
+      "問200–201 共通設例\n80歳女性。身長160 cm、体重50 kg。胸の痛み及び息苦しさの訴えにより救急搬送された。急性心不全の診断にてニトログリセリン注射液を投与することとなった。診療録には「ニトログリセリン注射液はア0.05 μg/kg/分より開始して様子をみていく」と記載されている。なお、添付文書には、「0.05～0.1 μg/kg/分の速度より開始して血圧等の循環動態をモニターしながら適宜増量し、最適点滴速度で維持する」とある。また、この注射液はポリブタジエン製輸液チューブ（PVC（注）フリー）の点滴ルートでシリンジポンプにより投与するものとする。\n（注：ポリ塩化ビニル）\n（処方）ニトログリセリン注射液25 mg/50 mL 1本\n医師コメント：末梢点滴（精密持続点滴）"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0.3 mL/h"
+      },
+      {
+        "label_official": "2",
+        "text": "1.5 mL/h"
+      },
+      {
+        "label_official": "3",
+        "text": "3.0 mL/h"
+      },
+      {
+        "label_official": "4",
+        "text": "15 mL/h"
+      },
+      {
+        "label_official": "5",
+        "text": "30 mL/h"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "実務について、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q200.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問200。実務。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q200.c02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "問200から201 共通設例80歳女性。身長160 センチメートル、体重50 キログラム。胸の痛み及び息苦しさの訴えにより救急搬送された。急性心不全の診断にてニトログリセリン注射液を投与することとなった。診療録にはニトログリセリン注射液はア0.05 マイクログラム毎キログラム、スラッシュ、分より開始して様子をみていくと記載されている。なお、添付文書には、0.05、から、0.1 マイクログラム毎キログラム、スラッシュ、分の速度より開始して血圧等の循環動態をモニターしながら適宜増量し、最適点滴速度で維持するとある。また、この注射液はポリブタジエン製輸液チューブ、ピー ブイ シー、丸括弧開き、注、丸括弧閉じ、フリー、の点滴ルートでシリンジポンプにより投与するものとする。丸括弧開き、注、ポリ塩化ビニル、丸括弧閉じ、丸括弧開き、処方、丸括弧閉じ、ニトログリセリン注射液25 ミリグラム、スラッシュ、50 ミリリットル 1本医師コメント、末梢点滴、丸括弧開き、精密持続点滴、丸括弧閉じ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q200.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "下線部アをシリンジポンプの速度単位、ミリリットル毎時間、で表した場合、正しい値はどれか。1つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q200.c04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。0.3 ミリリットル毎時間。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q200.c05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。1.5 ミリリットル毎時間。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q200.c06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。3.0 ミリリットル毎時間。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q200.c07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。15 ミリリットル毎時間。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q200.c08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。30 ミリリットル毎時間。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q200.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "実務について、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q200.c10",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番、0.3 ミリリットル毎時間です。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q200.c11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の内容は、0.3 ミリリットル毎時間。0.3 ミリリットル毎時間なら150 マイクログラム毎時間となり、体重で割ると0.05 マイクログラム毎キログラム、スラッシュ、分に一致します。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q200.c12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の内容は、1.5 ミリリットル毎時間。1.5 ミリリットル毎時間では設例で求めた開始速度の5倍になる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q200.c13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の内容は、3.0 ミリリットル毎時間。3.0 ミリリットル毎時間では設例で求めた開始速度の10倍になる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q200.c14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の内容は、15 ミリリットル毎時間。15 ミリリットル毎時間では設例で求めた開始速度の50倍になる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q200.c15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の内容は、30 ミリリットル毎時間。30 ミリリットル毎時間では設例で求めた開始速度の100倍になる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q200.c16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "設例の体重50 キログラムに対する開始速度は0.05、かける、50、イコール、2.5 マイクログラム、スラッシュ、分で、1時間当たり150 マイクログラムになる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "0.3 mL/h",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "1.5 mL/h",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "3.0 mL/h",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "15 mL/h",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "30 mL/h",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q200.c11",
+        "q200.c12",
+        "q200.c13"
+      ],
+      "kind": "compare",
+      "title": "実務",
+      "rows": [
+        [
+          "1番 0.3 mL/h",
+          "0.3 mL/hなら150 μg/hとなり、体重で割ると0.05 μg/kg/分に一致する"
+        ],
+        [
+          "2番 1.5 mL/h",
+          "1.5 mL/hでは設例で求めた開始速度の5倍になる"
+        ],
+        [
+          "3番 3.0 mL/h",
+          "3.0 mL/hでは設例で求めた開始速度の10倍になる"
+        ]
+      ],
+      "active": {
+        "q200.c11": 0,
+        "q200.c12": 1,
+        "q200.c13": 2
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "cm",
+      "meaning": "単位",
+      "reading": "センチメートル"
+    },
+    {
+      "literal": "kg",
+      "meaning": "単位",
+      "reading": "キログラム"
+    },
+    {
+      "literal": "μg/kg",
+      "meaning": "単位",
+      "reading": "マイクログラム毎キログラム"
+    },
+    {
+      "literal": "mg",
+      "meaning": "単位",
+      "reading": "ミリグラム"
+    },
+    {
+      "literal": "mL",
+      "meaning": "単位",
+      "reading": "ミリリットル"
+    },
+    {
+      "literal": "/",
+      "meaning": "演算・表記の記号",
+      "reading": "スラッシュ"
+    },
+    {
+      "literal": "~",
+      "meaning": "演算・表記の記号",
+      "reading": "から"
+    },
+    {
+      "literal": "mL/h",
+      "meaning": "単位",
+      "reading": "ミリリットル毎時間"
+    },
+    {
+      "literal": "μg/h",
+      "meaning": "単位",
+      "reading": "マイクログラム毎時間"
+    },
+    {
+      "literal": "μg",
+      "meaning": "単位",
+      "reading": "マイクログラム"
+    },
+    {
+      "literal": "×",
+      "meaning": "演算・表記の記号",
+      "reading": "かける"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算・表記の記号",
+      "reading": "イコール"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正誤の判断に使う規格・制度の根拠",
+      "source": "https://www.pmda.go.jp/PmdaSearch/rdDetail/iyaku/2171403A1072_1?user=1"
+    }
+  ]
+}
