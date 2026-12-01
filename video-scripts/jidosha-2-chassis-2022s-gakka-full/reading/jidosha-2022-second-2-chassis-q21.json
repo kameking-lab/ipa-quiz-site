@@ -1,0 +1,301 @@
+{
+  "question_id": "jidosha-2022-second-2-chassis-q21",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2022/20230326_2c.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2022/20230326_ka1.pdf"
+  },
+  "original": {
+    "prompt": "加速度を表すときに用いられる単位として、適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "m/s"
+      },
+      {
+        "label_official": "2",
+        "text": "J"
+      },
+      {
+        "label_official": "3",
+        "text": "Pa"
+      },
+      {
+        "label_official": "4",
+        "text": "m/s²"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "加速度を表すときに用いられる単位について。適切なものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q21.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。加速度を表すときに用いられる単位。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "加速度を表すときに用いられる単位として、適切なものは次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、m秒当たり。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q21.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、ジェイ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q21.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、パスカル。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q21.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、m秒当たり2。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q21.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "加速度を表すときに用いられる単位について。適切なものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q21.08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。m秒当たり2。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q21.09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、m秒当たり2、という内容でした。加速度は速度変化を時間で割るので、単位は、m秒当たり、割るエスイコールm秒当たり2となる。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q21.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、m秒当たり、という内容でした。m秒当たりは速度の単位です。加速度では、この速度が1秒当たりにどれだけ変化するかを表す。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q21.11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、ジェイ、という内容でした。Jは仕事やエネルギーの単位です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q21.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、パスカル、という内容でした。パスカルは圧力の単位で、1パスカルは1ニュートン、または、平方メートルです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q21.13",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "加速度は速度変化を時間で割るので、単位は、m秒当たり、割るエスイコールm秒当たり2となる。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "m/s",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q21.10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "J",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q21.11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "Pa",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q21.12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "m/s²",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q21.09"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "/s",
+      "meaning": "単位量",
+      "reading": "秒当たり"
+    },
+    {
+      "literal": "J",
+      "meaning": "原文の表記「J」",
+      "reading": "ジェイ"
+    },
+    {
+      "literal": "Pa",
+      "meaning": "原文の表記「Pa」",
+      "reading": "パスカル"
+    },
+    {
+      "literal": "s",
+      "meaning": "原文の表記「s」",
+      "reading": "エス"
+    },
+    {
+      "literal": "=",
+      "meaning": "原文の表記「=」",
+      "reading": "イコール"
+    },
+    {
+      "literal": "÷",
+      "meaning": "原文の表記「÷」",
+      "reading": "割る"
+    },
+    {
+      "literal": "m2",
+      "meaning": "面積または体積の単位",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "N",
+      "meaning": "単位",
+      "reading": "ニュートン"
+    },
+    {
+      "literal": "/",
+      "meaning": "並列表記",
+      "reading": "、または、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q21.09",
+        "q21.10",
+        "q21.11",
+        "q21.12"
+      ],
+      "kind": "compare",
+      "title": "加速度を表すときに用いられる単位",
+      "rows": [
+        [
+          "4",
+          "加速度は速度変化を時間で割るので、単位は(m/s)÷s＝m/s²となる"
+        ],
+        [
+          "1",
+          "m/sは速度の単位です"
+        ],
+        [
+          "2",
+          "Jは仕事やエネルギーの単位です"
+        ],
+        [
+          "3",
+          "Paは圧力の単位で、1 Paは1 N/m²です"
+        ]
+      ],
+      "active": {
+        "q21.09": 0,
+        "q21.10": 1,
+        "q21.11": 2,
+        "q21.12": 3
+      }
+    }
+  ]
+}

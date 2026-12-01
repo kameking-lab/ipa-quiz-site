@@ -1,0 +1,252 @@
+{
+  "question_id": "jidosha-2022-second-2-chassis-q14",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2022/20230326_2c.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2022/20230326_ka1.pdf"
+  },
+  "original": {
+    "prompt": "電子制御式ABSに関する記述として、不適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ピックアップ・コイル式車輪速センサは、ロータが回転するとロータの突起部とコアにより、車輪速センサのコイルの磁束密度が変化して交流電圧が発生することを利用し、ホイールの車輪速度を検出する。"
+      },
+      {
+        "label_official": "2",
+        "text": "ハイドロリック・ユニットは、ECUからの駆動信号により、各ブレーキの液圧の制御を行っている。"
+      },
+      {
+        "label_official": "3",
+        "text": "ABSの電子制御機構に断線や短絡などの故障が発生した場合、ABSの電子制御機構は継続して作動する。"
+      },
+      {
+        "label_official": "4",
+        "text": "ブレーキ特性については、おおよそタイヤのスリップ率が20％前後で摩擦係数が最大となる。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "電子制御式ABSについて。不適切なものはどれか。1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q14.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。電子制御式ABS。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "電子制御式ABSに関する記述として、不適切なものは次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、ピックアップ、コイル式車輪速センサは、ロータが回転するとロータの突起部とコアにより、車輪速センサのコイルの磁束密度が変化して交流電圧が発生することを利用し、ホイールの車輪速度を検出する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q14.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、ハイドロリック、ユニットは、ECUからの駆動信号により、各ブレーキの液圧の制御を行っている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q14.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、ABSの電子制御機構に断線や短絡などの故障が発生した場合、ABSの電子制御機構は継続して作動する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q14.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、ブレーキ特性については、おおよそタイヤのスリップ率が20パーセント前後で摩擦係数が最大となる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q14.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "電子制御式ABSについて。不適切なものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q14.08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。ABSの電子制御機構に断線や短絡などの故障が発生した場合、ABSの電子制御機構は継続して作動する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q14.09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、ABSの電子制御機構に断線や短絡などの故障が発生した場合、ABSの電子制御機構は継続して作動する、という内容でした。故障を検出するとフェイルセーフでABS制御を停止し、通常の制動機能を維持する。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "q14.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、ホイールの車輪速度を検出する、という内容でした。ロータの突起が通過する周期で交流が生じ、その周波数から車輪速度を測定できる。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "q14.11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、ハイドロリック、ユニットは、ECUからの駆動信号により、各ブレーキの液圧の制御を行っている、という内容でした。ECUの指令に従い、電磁弁などでブレーキ液圧を増圧、保持又は減圧する。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q14.12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、ブレーキ特性については、おおよそタイヤのスリップ率が20パーセント前後で摩擦係数が最大となる、という内容でした。一般的な舗装路では完全にロックする前の一定の滑りで、タイヤが路面に伝えられる制動力が最大になる。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q14.13",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "故障を検出するとフェイルセーフでABS制御を停止し、通常の制動機能を維持する。",
+      "transform_codes": [],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ホイールの車輪速度を検出する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q14.10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ハイドロリック・ユニットは、ECUからの駆動信号により、各ブレーキの液圧の制御を行っている",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q14.11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "ABSの電子制御機構に断線や短絡などの故障が発生した場合、ABSの電子制御機構は継続して作動する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q14.09"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ブレーキ特性については、おおよそタイヤのスリップ率が20％前後で摩擦係数が最大となる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q14.12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "原文の表記「・」",
+      "reading": "、"
+    },
+    {
+      "literal": "%",
+      "meaning": "原文の表記「%」",
+      "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q14.09",
+        "q14.10",
+        "q14.11"
+      ],
+      "kind": "compare",
+      "title": "電子制御式ABS",
+      "rows": [
+        [
+          "3",
+          "故障を検出するとフェイルセーフでABS制御を停止し、通常の制動機能を維持する"
+        ],
+        [
+          "1",
+          "ロータの突起が通過する周期で交流が生じ、その周波数から車輪速度を測定できる"
+        ],
+        [
+          "2",
+          "ECUの指令に従い、電磁弁などでブレーキ液圧を増圧、保持又は減圧する"
+        ]
+      ],
+      "active": {
+        "q14.09": 0,
+        "q14.10": 1,
+        "q14.11": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,271 @@
+{
+  "question_id": "jidosha-2022-second-2-chassis-q15",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2022/20230326_2c.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2022/20230326_ka1.pdf"
+  },
+  "original": {
+    "prompt": "旋回性能に関する次の文章の（イ）から（ハ）に当てはまるものとして、下の組み合わせのうち、適切なものはどれか。",
+    "conditions": [
+      "アンダステアの自動車は、ステアリング・ホイールの操舵角を一定にして旋回したとき、速度が増すと（イ）に比べて（ロ）の横滑り量が多くなって、旋回半径は（ハ）なる。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "フロント・ホイール／リヤ・ホイール／大きく"
+      },
+      {
+        "label_official": "2",
+        "text": "フロント・ホイール／リヤ・ホイール／小さく"
+      },
+      {
+        "label_official": "3",
+        "text": "リヤ・ホイール／フロント・ホイール／小さく"
+      },
+      {
+        "label_official": "4",
+        "text": "リヤ・ホイール／フロント・ホイール／大きく"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "旋回性能について。当てはまるものの組合せはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q15.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。旋回性能。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "旋回性能に関する次の文章の、イ、から、ハ、に当てはまるものとして、下の組み合わせのうち、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "アンダステアの自動車は、ステアリング、ホイールの操舵角を一定にして旋回したとき、速度が増すと、イ、に比べて、ロ、の横滑り量が多くなって、旋回半径は、ハ、なる。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、フロント、ホイール、または、リヤ、ホイール、または、大きく。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q15.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、フロント、ホイール、または、リヤ、ホイール、または、小さく。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q15.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、リヤ、ホイール、または、フロント、ホイール、または、小さく。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q15.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、リヤ、ホイール、または、フロント、ホイール、または、大きく。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q15.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "旋回性能について。当てはまるものの組合せはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q15.09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。リヤ、ホイール、または、フロント、ホイール、または、大きく。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q15.10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、リヤ、ホイール、または、フロント、ホイール、または、大きく、という内容でした。フロントの横滑り量がリヤより増えるため、操舵角を変えなくても車両は外側にふくらむ。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q15.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、フロント、ホイール、または、リヤ、ホイール、または、大きく、という内容でした。半径は大きくなるが、アンダステアではリヤよりフロントの横滑り量が多くなる。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q15.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、フロント、ホイール、または、リヤ、ホイール、または、小さく、という内容でした。リヤの横滑りがフロントより大きく半径が小さくなる挙動はオーバステアです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q15.13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、リヤ、ホイール、または、フロント、ホイール、または、小さく、という内容でした。フロントの横滑り量が大きい点は合うが、曲がりにくくなるため半径は増す。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q15.14",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "フロントの横滑り量がリヤより増えるため、操舵角を変えなくても車両は外側にふくらむ。",
+      "transform_codes": [],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "フロント・ホイール／リヤ・ホイール／大きく",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q15.11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "フロント・ホイール／リヤ・ホイール／小さく",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q15.12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "リヤ・ホイール／フロント・ホイール／小さく",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q15.13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "リヤ・ホイール／フロント・ホイール／大きく",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q15.10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "原文の表記「・」",
+      "reading": "、"
+    },
+    {
+      "literal": "/",
+      "meaning": "並列表記",
+      "reading": "、または、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q15.11",
+        "q15.12",
+        "q15.13"
+      ],
+      "kind": "compare",
+      "title": "旋回性能",
+      "rows": [
+        [
+          "1",
+          "半径は大きくなるが、アンダステアではリヤよりフロントの横滑り量が多くなる"
+        ],
+        [
+          "2",
+          "リヤの横滑りがフロントより大きく半径が小さくなる挙動はオーバステアです"
+        ],
+        [
+          "3",
+          "フロントの横滑り量が大きい点は合うが、曲がりにくくなるため半径は増す"
+        ]
+      ],
+      "active": {
+        "q15.11": 0,
+        "q15.12": 1,
+        "q15.13": 2
+      }
+    }
+  ]
+}
