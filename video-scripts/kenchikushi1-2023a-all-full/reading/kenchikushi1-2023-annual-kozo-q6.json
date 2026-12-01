@@ -1,0 +1,260 @@
+{
+  "question_id": "kenchikushi1-2023-annual-kozo-q6",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2023-1st-gakka4_5.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2023-1st-gokakukijun.pdf",
+    "law_reference_date": "2023-01-01"
+  },
+  "original": {
+    "prompt": "次の架構のうち、静定構造はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "柱脚どうしを梁で結び、上の梁の途中にヒンジがある。柱脚は左がローラー支持、右がピン支持。"
+      },
+      {
+        "label_official": "2",
+        "text": "左柱脚は固定、右柱脚はピン支持。梁の両端がヒンジで、左上のヒンジから右柱脚まで斜材がある。"
+      },
+      {
+        "label_official": "3",
+        "text": "左柱脚はローラー支持、右柱脚はピン支持。梁の両端がヒンジで、左柱脚から右上のヒンジまで斜材がある。"
+      },
+      {
+        "label_official": "4",
+        "text": "斜材や中間ヒンジのない門形架構。左柱脚は固定、右柱脚はローラー支持。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "静定架構の支持と接合について、当てはまるものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "kozo.q6.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。静定架構の支持と接合。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "kozo.q6.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "kozo.q6.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の架構のうち、静定構造はどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "kozo.q6.c04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "4つの架構があり、円は曲げを伝えないヒンジです。三角形だけは回転を許すピン、下に線がある三角形は横にも動けるローラーです。固定端は斜線です。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "kozo.q6.c05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。上下に横材がある四角形。左脚はローラー、右脚はピン。上の横材の左寄りにヒンジがあり、下の横材は左右の脚の位置を結ぶ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kozo.q6.c06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。左右の柱の上に梁があり、梁との両接点にヒンジ。左上と右下を斜材が結ぶ。左脚は固定で、右脚はピン。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kozo.q6.c07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。左右の柱の上に梁があり、梁との両接点にヒンジ。左下と右上を斜材が結ぶ。左脚はローラー、右脚はピン。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kozo.q6.c08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。斜材のない門形で、左脚は固定、右脚はローラー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kozo.q6.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "静定架構の支持と接合について、当てはまるものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "kozo.q6.c10",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。上下に横材がある四角形。左脚はローラー、右脚はピン。上の横材の左寄りにヒンジがあり、下の横材は左右の脚の位置を結ぶ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kozo.q6.c11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「上下に横材がある四角形。左脚はローラー、右脚はピン。上の横材の左寄りにヒンジがあり、下の横材は左右の脚の位置を結ぶ」という内容でした。1。平面架構では部材を分けて釣合い式を立て、支点反力とヒンジの伝達力が一意に決まるかを確認する。図1は両脚を結ぶ部材と上辺のヒンジで安定性が保たれ、余分な支点反力がない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kozo.q6.c12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「左右の柱の上に梁があり、梁との両接点にヒンジ。左上と右下を斜材が結ぶ。左脚は固定で、右脚はピン」という内容でした。図2は左脚が固定で右脚もピン支持されている。斜材を含めると静的に不静定となる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kozo.q6.c13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「左右の柱の上に梁があり、梁との両接点にヒンジ。左下と右上を斜材が結ぶ。左脚はローラー、右脚はピン」という内容でした。図3は左脚にローラーを持ち、下辺を結ぶ部材がない。ヒンジ接合の架構に機構が残る。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kozo.q6.c14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「斜材のない門形で、左脚は固定、右脚はローラー」という内容でした。図4は固定端の3反力に右ローラーの鉛直反力が加わり、全体の釣合い式3本だけでは決まらない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kozo.q6.c15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "図1は両脚を結ぶ部材と上辺のヒンジで安定性が保たれ、余分な支点反力がない。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "柱脚どうしを梁で結び、上の梁の途中にヒンジがある。柱脚は左がローラー支持、右がピン支持。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "kozo.q6.c11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "左柱脚は固定、右柱脚はピン支持。梁の両端がヒンジで、左上のヒンジから右柱脚まで斜材がある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q6.c12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "左柱脚はローラー支持、右柱脚はピン支持。梁の両端がヒンジで、左柱脚から右上のヒンジまで斜材がある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q6.c13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "斜材や中間ヒンジのない門形架構。左柱脚は固定、右柱脚はローラー支持。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q6.c14"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "4つの架構があり、円は曲げを伝えないヒンジです。三角形だけは回転を許すピン、下に線がある三角形は横にも動けるローラーです。固定端は斜線です。"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/kozo-6.webp"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "kozo.q6.c11",
+        "kozo.q6.c15"
+      ],
+      "kind": "table",
+      "title": "静定架構の支持と接合",
+      "rows": [
+        [
+          "判断のポイント",
+          "平面架構では部材を分けて釣合い式を立て、支点反力とヒンジの伝達力が一意に決まるかを確認する"
+        ],
+        [
+          "適用条件",
+          "図1は両脚を結ぶ部材と上辺のヒンジで安定性が保たれ、余分な支点反力がない"
+        ]
+      ]
+    }
+  ]
+}

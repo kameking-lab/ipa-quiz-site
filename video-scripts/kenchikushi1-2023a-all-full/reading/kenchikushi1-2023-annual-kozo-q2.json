@@ -1,0 +1,339 @@
+{
+  "question_id": "kenchikushi1-2023-annual-kozo-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2023-1st-gakka4_5.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2023-1st-gokakukijun.pdf",
+    "law_reference_date": "2023-01-01"
+  },
+  "original": {
+    "prompt": "図のような断面積が一定で長さが3lの部材において、a、b及びcの位置における断面の図心にそれぞれ軸方向力P、P及び2Pが矢印の向きに作用するとき、「a-b間の軸力」と「cの軸方向変位」との組合せとして、正しいものは、次のうちどれか。ただし、部材は全長にわたって等質等断面の弾性部材とし、自重は無視する。また、部材の断面積をA、ヤング係数をEとする。",
+    "conditions": [
+      "各選択肢は「a-b間の軸力、cの軸方向変位」の順。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "P、2lP/(AE)"
+      },
+      {
+        "label_official": "2",
+        "text": "P、3lP/(AE)"
+      },
+      {
+        "label_official": "3",
+        "text": "2P、2lP/(AE)"
+      },
+      {
+        "label_official": "4",
+        "text": "2P、3lP/(AE)"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "部材の軸力と伸びについて、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "kozo.q2.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。部材の軸力と伸び。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "kozo.q2.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "kozo.q2.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のような断面積が一定で長さが3エルの部材において、エー、ビー及びシーの位置における断面の図心にそれぞれ軸方向力ピー、ピー及び2ピーが矢印の向きに作用するとき、「エー引くビー間の軸力」と「シーの軸方向変位」との組合せとして、正しいものは、次のうちどれか。ただし、部材は全長にわたって等質等断面の弾性部材とし、自重は無視する。また、部材の断面積をエー、ヤング係数をイーとする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "kozo.q2.c04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "各選択肢は「エー引くビー間の軸力、シーの軸方向変位」の順。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "kozo.q2.c05",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "長さ3エルの棒が上端で固定されています。固定点から下にエルずつ離れた点をエー、ビー、シーとします。エーとビーに上向きの荷重ピー、下端シーに下向きの荷重2ピーがかかります。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "kozo.q2.c06",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーとビーの間の軸力はピー。シーの変位は、2エルピーをエーとイーの積で割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kozo.q2.c07",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エーとビーの間の軸力はピー。シーの変位は、3エルピーをエーとイーの積で割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kozo.q2.c08",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エーとビーの間の軸力は2ピー。シーの変位は、2エルピーをエーとイーの積で割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kozo.q2.c09",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エーとビーの間の軸力は2ピー。シーの変位は、3エルピーをエーとイーの積で割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kozo.q2.c10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "部材の軸力と伸びについて、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "kozo.q2.c11",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。エーとビーの間の軸力はピー。シーの変位は、3エルピーをエーとイーの積で割った値。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kozo.q2.c12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「エーとビーの間の軸力はピー。シーの変位は、3エルピーをエーとイーの積で割った値」という内容でした。棒を切って下側の力を足します。固定部からエーまででは上向きピー2つと下向き2ピーが打ち消し合うので軸力は0です。エーからビーでは引張りがピー、ビーからシーでは2ピーです。伸びは、軸力と長さを掛け、断面積とヤング係数の積で割ります。長さは各エルなので、伸びの合計は3エルピーをエーイーで割った値です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kozo.q2.c13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「エーとビーの間の軸力はピー。シーの変位は、2エルピーをエーとイーの積で割った値」という内容でした。エーからビーの軸力は正しい。ビーからシーの伸び2エルピー、エーイー、にエーからビーの伸びエルピー、エーイー、を加える必要がある。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kozo.q2.c14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「エーとビーの間の軸力は2ピー。シーの変位は、2エルピーをエーとイーの積で割った値」という内容でした。エーからビー断面の下側には下向き2ピーと上向きピーがあるため、引張軸力はピーである。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kozo.q2.c15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「エーとビーの間の軸力は2ピー。シーの変位は、3エルピーをエーとイーの積で割った値」という内容でした。変位は合うが、2ピーの軸力が発生するのはビーからシーの区間である。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kozo.q2.c16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "区間ごとの軸力を求め、各区間で伸びる長さを合計します。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "P、2lP/(AE)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q2.c13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "P、3lP/(AE)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "kozo.q2.c12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "2P、2lP/(AE)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q2.c14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "2P、3lP/(AE)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q2.c15"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "-",
+      "meaning": "差",
+      "reading": "引く"
+    },
+    {
+      "literal": "l",
+      "meaning": "英字・略号",
+      "reading": "エル"
+    },
+    {
+      "literal": "a",
+      "meaning": "英字・略号",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "英字・略号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "英字・略号",
+      "reading": "シー"
+    },
+    {
+      "literal": "P",
+      "meaning": "英字・略号",
+      "reading": "ピー"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字・略号",
+      "reading": "エー"
+    },
+    {
+      "literal": "E",
+      "meaning": "英字・略号",
+      "reading": "イー"
+    },
+    {
+      "literal": "〜",
+      "meaning": "比較、演算または範囲の記号",
+      "reading": "から"
+    },
+    {
+      "literal": "lP",
+      "meaning": "英字・略号",
+      "reading": "エルピー"
+    },
+    {
+      "literal": "AE",
+      "meaning": "英字・略号",
+      "reading": "エーイー"
+    },
+    {
+      "literal": "/",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "長さ3エルの棒が上端で固定されています。固定点から下にエルずつ離れた点をエー、ビー、シーとします。エーとビーに上向きの荷重ピー、下端シーに下向きの荷重2ピーがかかります。"
+    }
+  ],
+  "imageUrls": [
+    "/images/kenchikushi1/2023/iv-02.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "kozo.q2.c12",
+      "kind": "calc",
+      "title": "部材の軸力と伸び",
+      "rows": [
+        [
+          "区間の軸力",
+          "0、P、2P"
+        ],
+        [
+          "各区間の長さ",
+          "ℓ"
+        ],
+        [
+          "伸びの合計",
+          "(0＋P＋2P)ℓ/(AE)＝3ℓP/(AE)"
+        ]
+      ],
+      "pinned_numbers": [
+        "各区間ℓ",
+        "荷重P、P、2P",
+        "面積A",
+        "ヤング係数E"
+      ],
+      "progressive": true
+    }
+  ]
+}

@@ -1,0 +1,301 @@
+{
+  "question_id": "kenchikushi1-2023-annual-kankyo-setsubi-q7",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2023-1st-gakka1_2.pdf#page=14",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2023-1st-gokakukijun.pdf",
+    "law_reference_date": "2023-01-01"
+  },
+  "original": {
+    "prompt": "図のような点光源に照らされた受照面上の点A、B、Cの鉛直面照度の大小関係として、最も適当なものは、次のうちどれか。ただし、点光源の配光特性は一様なものとし、反射は考慮しないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "A> B= C"
+      },
+      {
+        "label_official": "2",
+        "text": "A> C> B"
+      },
+      {
+        "label_official": "3",
+        "text": "B= C> A"
+      },
+      {
+        "label_official": "4",
+        "text": "C> B> A"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "点光源の鉛直面照度について、最も適当なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "kankyo-setsubi.q7.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。点光源の鉛直面照度。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "kankyo-setsubi.q7.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "kankyo-setsubi.q7.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のような点光源に照らされた受照面上の点エー、ビー、シーの鉛直面照度の大小関係として、最も適当なものは、次のうちどれか。ただし、点光源の配光特性は一様なものとし、反射は考慮しないものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "kankyo-setsubi.q7.c04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "点エーに光度200カンデラの光源が正面の1メートルの位置から当たります。点ビーには1600カンデラの光源が当たります。光源から面まで水平に2メートルで、光線は水平方向と60度です。点シーは1600カンデラの光源が正面の4メートルの位置から当たります。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "kankyo-setsubi.q7.c05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーの照度は、等しいビーとシーより大きい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kankyo-setsubi.q7.c06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エーの照度がシーより大きく、シーの照度がビーより大きい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kankyo-setsubi.q7.c07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ビーとシーの照度は等しく、エーより大きい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kankyo-setsubi.q7.c08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。シーの照度がビーより大きく、ビーの照度がエーより大きい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kankyo-setsubi.q7.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "点光源の鉛直面照度について、最も適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "kankyo-setsubi.q7.c10",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。エーの照度がシーより大きく、シーの照度がビーより大きい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kankyo-setsubi.q7.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「エーの照度がシーより大きく、シーの照度がビーより大きい」という内容でした。点光源が作る照度は、光度を距離の2乗で割り、面に垂直な方向と光線の角度のコサインを掛けます。エーは200割る1の2乗で200ルクスです。ビーの距離は2をコサイン60度で割った4メートル。1600を16で割り0.5を掛けて50ルクスです。シーは1600割る16で100ルクスです。エー、シー、ビーの順です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kankyo-setsubi.q7.c12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「エーの照度は、等しいビーとシーより大きい」という内容でした。ビーとシーはいずれも光源まで4メートルですが、ビーでは光が面の法線に対して60度で入射するため、ビーの照度が低くなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kankyo-setsubi.q7.c13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「ビーとシーの照度は等しく、エーより大きい」という内容でした。エーは光源から1メートルで面に垂直に照らされるため200ルクスとなり、ビーとシーのどちらよりも明るくなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kankyo-setsubi.q7.c14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「シーの照度がビーより大きく、ビーの照度がエーより大きい」という内容でした。シーはビーより明るいものの、エーの照度はシーの2倍です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kankyo-setsubi.q7.c15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "同じ光度でも、距離が遠く、斜めから当たるほど、面は暗くなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "A> B= C",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kankyo-setsubi.q7.c12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "A> C> B",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "kankyo-setsubi.q7.c11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "B= C> A",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kankyo-setsubi.q7.c13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "C> B> A",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kankyo-setsubi.q7.c14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "英字・略号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字・略号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字・略号",
+      "reading": "シー"
+    },
+    {
+      "literal": "m",
+      "meaning": "数値の単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "°",
+      "meaning": "数値の単位",
+      "reading": "度"
+    },
+    {
+      "literal": "lx",
+      "meaning": "数値の単位",
+      "reading": "ルクス"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "点エーに光度200カンデラの光源が正面の1メートルの位置から当たります。点ビーには1600カンデラの光源が当たります。光源から面まで水平に2メートルで、光線は水平方向と60度です。点シーは1600カンデラの光源が正面の4メートルの位置から当たります。"
+    }
+  ],
+  "imageUrls": [
+    "/questions/kenchikushi1/2023-kankyo-setsubi-q7.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "kankyo-setsubi.q7.c11",
+      "kind": "calc",
+      "title": "点光源の鉛直面照度",
+      "rows": [
+        [
+          "点A",
+          "200÷1²＝200 lx"
+        ],
+        [
+          "点B",
+          "1600÷4²×0.5＝50 lx"
+        ],
+        [
+          "点C",
+          "1600÷4²＝100 lx"
+        ],
+        [
+          "照度の順",
+          "A＞C＞B"
+        ]
+      ],
+      "pinned_numbers": [
+        "200 cd",
+        "1600 cd",
+        "角度60°",
+        "距離1 mと4 m"
+      ],
+      "progressive": true
+    }
+  ]
+}

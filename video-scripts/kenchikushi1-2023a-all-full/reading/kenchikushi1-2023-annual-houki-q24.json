@@ -1,0 +1,240 @@
+{
+  "question_id": "kenchikushi1-2023-annual-houki-q24",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2023-1st-gakka3.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2023-1st-gokakukijun.pdf",
+    "law_reference_date": "2023-01-01"
+  },
+  "original": {
+    "prompt": "次の記述のうち、都市計画法上、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "都市計画区域内において、コンクリートプラントの改築の用に供する目的で行う開発行為については、都道府県知事の許可を受ける必要はない。"
+      },
+      {
+        "label_official": "2",
+        "text": "開発区域の面積が40 haの開発行為について開発許可を申請しようとする者は、あらかじめ、当該開発区域を供給区域に含むガス事業法に規定する一般ガス導管事業者と協議する必要はない。"
+      },
+      {
+        "label_official": "3",
+        "text": "市街化区域内において、市街地再開発事業の施行として行う1,000 m²の開発行為については、都道府県知事の許可を受ける必要はない。"
+      },
+      {
+        "label_official": "4",
+        "text": "地区整備計画が定められている地区計画の区域内において、仮設建築物の建築を行おうとする者は、行為の種類、場所、着手予定日等を市町村長に届け出る必要はない。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "都市計画法の開発許可について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "houki.q24.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。都市計画法の開発許可。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "houki.q24.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述のうち、都市計画法上、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "houki.q24.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。都市計画区域内において、コンクリートプラントの改築の用に供する目的で行う開発行為については、都道府県知事の許可を受ける必要はない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "houki.q24.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。開発区域の面積が40ヘクタールの開発行為について開発許可を申請しようとする者は、あらかじめ、当該開発区域を供給区域に含むガス事業法に規定する一般ガス導管事業者と協議する必要はない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "houki.q24.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。市街化区域内において、市街地再開発事業の施行として行う1000平方メートルの開発行為については、都道府県知事の許可を受ける必要はない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "houki.q24.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。地区整備計画が定められている地区計画の区域内において、仮設建築物の建築を行おうとする者は、行為の種類、場所、着手予定日等を市町村長に届け出る必要はない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "houki.q24.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "都市計画法の開発許可について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "houki.q24.c08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。開発区域の面積が40ヘクタールの開発行為について開発許可を申請しようとする者は、あらかじめ、当該開発区域を供給区域に含むガス事業法に規定する一般ガス導管事業者と協議する必要はない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "houki.q24.c09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「開発区域の面積が40ヘクタールの開発行為について開発許可を申請しようとする者は、あらかじめ、当該開発区域を供給区域に含むガス事業法に規定する一般ガス導管事業者と協議する必要はない」という内容でした。開発区域の面積が40ヘクタール以上の場合、供給区域に含む一般ガス導管事業者は事前協議の相手に含まれる。40ヘクタールちょうどは、40ヘクタール未満に限る除外の条件を満たさない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "houki.q24.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「都市計画区域内において、コンクリートプラントの改築の用に供する目的で行う開発行為については、都道府県知事の許可を受ける必要はない」という内容でした。第一種特定工作物であるコンクリートプラントの改築を目的とする開発は、許可の例外に当たる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "houki.q24.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「市街化区域内において、市街地再開発事業の施行として行う1000平方メートルの開発行為については、都道府県知事の許可を受ける必要はない」という内容でした。市街地再開発事業の施行として行う開発は、面積の大小にかかわらず、開発許可の例外に当たる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "houki.q24.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「地区整備計画が定められている地区計画の区域内において、仮設建築物の建築を行おうとする者は、行為の種類、場所、着手予定日等を市町村長に届け出る必要はない」という内容でした。地区計画の区域内の仮設建築物は、法58条の2の届出義務の例外に含まれる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "houki.q24.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "開発区域の面積が40ヘクタール以上の場合、供給区域に含む一般ガス導管事業者は事前協議の相手に含まれる。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "都市計画区域内において、コンクリートプラントの改築の用に供する目的で行う開発行為については、都道府県知事の許可を受ける必要はない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q24.c10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "開発区域の面積が40 haの開発行為について開発許可を申請しようとする者は、あらかじめ、当該開発区域を供給区域に含むガス事業法に規定する一般ガス導管事業者と協議する必要はない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "houki.q24.c09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "市街化区域内において、市街地再開発事業の施行として行う1,000 m²の開発行為については、都道府県知事の許可を受ける必要はない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q24.c11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "地区整備計画が定められている地区計画の区域内において、仮設建築物の建築を行おうとする者は、行為の種類、場所、着手予定日等を市町村長に届け出る必要はない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q24.c12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ha",
+      "meaning": "数値の単位",
+      "reading": "ヘクタール"
+    },
+    {
+      "literal": "m²",
+      "meaning": "数値の単位",
+      "reading": "平方メートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "houki.q24.c09",
+        "houki.q24.c13"
+      ],
+      "kind": "table",
+      "title": "都市計画法の開発許可",
+      "rows": [
+        [
+          "判断のポイント",
+          "開発区域の面積が40 ha以上の場合、供給区域に含む一般ガス導管事業者は事前協議の相手に含まれる"
+        ],
+        [
+          "適用条件",
+          "40 haちょうどは、40 ha未満に限る除外の条件を満たさない"
+        ]
+      ]
+    }
+  ]
+}

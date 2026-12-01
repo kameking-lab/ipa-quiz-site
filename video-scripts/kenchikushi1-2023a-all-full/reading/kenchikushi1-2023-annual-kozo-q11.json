@@ -1,0 +1,280 @@
+{
+  "question_id": "kenchikushi1-2023-annual-kozo-q11",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2023-1st-gakka4_5.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2023-1st-gokakukijun.pdf",
+    "law_reference_date": "2023-01-01"
+  },
+  "original": {
+    "prompt": "地上4 階建て、階高4 m、スパン6 mの普通コンクリートを使用した鉄筋コンクリート造の建築物における部材寸法の設定に関する次の記述のうち、最も不適当なものはどれか。ただし、特別な調査・研究によらないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "耐力壁の厚さを、階高の1/30以上などを満たすように、150 mmとした。"
+      },
+      {
+        "label_official": "2",
+        "text": "正方形断面柱の一辺の長さを、階高の1/10以上などを満たすように、600 mmとした。"
+      },
+      {
+        "label_official": "3",
+        "text": "短辺4 mの長方形床スラブの厚さを、スラブ短辺方向の内法長さの1/40以上などを満たすように、150 mmとした。"
+      },
+      {
+        "label_official": "4",
+        "text": "バルコニーに用いるはね出し長さ2 mの片持ちスラブの支持端の厚さを、はね出し長さの1/15以上などを満たすように、150 mmとした。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "鉄筋コンクリートの部材寸法について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "kozo.q11.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。鉄筋コンクリートの部材寸法。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "kozo.q11.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "地上4階建て、階高4メートル、スパン6メートルの普通コンクリートを使用した鉄筋コンクリート造の建築物における部材寸法の設定に関する次の記述のうち、最も不適当なものはどれか。ただし、特別な調査、研究によらないものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "kozo.q11.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。耐力壁の厚さを、階高の30分の1以上などを満たすように、150ミリメートルとした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kozo.q11.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。正方形断面柱の一辺の長さを、階高の10分の1以上などを満たすように、600ミリメートルとした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kozo.q11.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。短辺4メートルの長方形床スラブの厚さを、スラブ短辺方向の内法長さの40分の1以上などを満たすように、150ミリメートルとした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kozo.q11.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。バルコニーに用いるはね出し長さ2メートルの片持ちスラブの支持端の厚さを、はね出し長さの15分の1以上などを満たすように、150ミリメートルとした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kozo.q11.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "鉄筋コンクリートの部材寸法について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "kozo.q11.c08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。バルコニーに用いるはね出し長さ2メートルの片持ちスラブの支持端の厚さを、はね出し長さの15分の1以上などを満たすように、150ミリメートルとした。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kozo.q11.c09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「バルコニーに用いるはね出し長さ2メートルの片持ちスラブの支持端の厚さを、はね出し長さの15分の1以上などを満たすように、150ミリメートルとした」という内容でした。通常の片持ちスラブでは、支持端の厚さをはね出し長さの10分の1以上とする。はね出し2メートルでは200ミリメートル以上が目安となり、150ミリメートルとした選択肢4が不適当。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kozo.q11.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「耐力壁の厚さを、階高の30分の1以上などを満たすように、150ミリメートルとした」という内容でした。430分の000は約133ミリメートルで、150ミリメートルはこの比による下限を満たす。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kozo.q11.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「正方形断面柱の一辺の長さを、階高の10分の1以上などを満たすように、600ミリメートルとした」という内容でした。410分の000は400ミリメートルで、600ミリメートルの柱幅はこの比による下限を上回る。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kozo.q11.c12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「短辺4メートルの長方形床スラブの厚さを、スラブ短辺方向の内法長さの40分の1以上などを満たすように、150ミリメートルとした」という内容でした。440分の000は100ミリメートルで、短辺4メートルの床スラブを150ミリメートルとした値はこの比による下限を満たす。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kozo.q11.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "通常の片持ちスラブでは、支持端の厚さをはね出し長さの10分の1以上とする。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "耐力壁の厚さを、階高の1/30以上などを満たすように、150 mmとした。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q11.c10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "正方形断面柱の一辺の長さを、階高の1/10以上などを満たすように、600 mmとした。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q11.c11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "短辺4 mの長方形床スラブの厚さを、スラブ短辺方向の内法長さの1/40以上などを満たすように、150 mmとした。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q11.c12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "バルコニーに用いるはね出し長さ2 mの片持ちスラブの支持端の厚さを、はね出し長さの1/15以上などを満たすように、150 mmとした。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "kozo.q11.c09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m",
+      "meaning": "数値の単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "・",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    },
+    {
+      "literal": "mm",
+      "meaning": "数値の単位",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "1/30",
+      "meaning": "数値の分数",
+      "reading": "30分の1"
+    },
+    {
+      "literal": "1/10",
+      "meaning": "数値の分数",
+      "reading": "10分の1"
+    },
+    {
+      "literal": "1/40",
+      "meaning": "数値の分数",
+      "reading": "40分の1"
+    },
+    {
+      "literal": "1/15",
+      "meaning": "数値の分数",
+      "reading": "15分の1"
+    },
+    {
+      "literal": "000/30",
+      "meaning": "数値の分数",
+      "reading": "30分の000"
+    },
+    {
+      "literal": "000/10",
+      "meaning": "数値の分数",
+      "reading": "10分の000"
+    },
+    {
+      "literal": "000/40",
+      "meaning": "数値の分数",
+      "reading": "40分の000"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "kozo.q11.c09",
+        "kozo.q11.c13"
+      ],
+      "kind": "table",
+      "title": "鉄筋コンクリートの部材寸法",
+      "rows": [
+        [
+          "判断のポイント",
+          "通常の片持ちスラブでは、支持端の厚さをはね出し長さの1/10以上とする"
+        ],
+        [
+          "適用条件",
+          "はね出し2 mでは200 mm以上が目安となり、150 mmとした選択肢4が不適当"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,250 @@
+{
+  "question_id": "kenchikushi1-2023-annual-keikaku-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2023-1st-gakka1_2.pdf#page=7",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2023-1st-gokakukijun.pdf",
+    "law_reference_date": "2023-01-01"
+  },
+  "original": {
+    "prompt": "住宅の作品名（設計者、建設地）とその特徴に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "バラガン自邸（ルイス・バラガン、メキシコ）は、庭と分かち難く結びついた内部空間をもち、居間の奥には庭に面して大きな窓を設け、積極的に外部を内部に取り込んだ住宅である。"
+      },
+      {
+        "label_official": "2",
+        "text": "夏の家（E. G.アスプルンド、スウェーデン）は、切妻屋根の2棟が組み合わさった形状であり、主棟に対し、居間棟をずらして配置することで、主棟にあるホール（食堂）からも海を見渡せるようにした住宅である。"
+      },
+      {
+        "label_official": "3",
+        "text": "ガラスの家（フィリップ・ジョンソン、アメリカ）は、南北全面を半透明のガラスブロック壁とし、間仕切り壁にガラスやパンチングメタルを使うことで、内部まで明るい一塊の空間とした住宅である。"
+      },
+      {
+        "label_official": "4",
+        "text": "バワ自邸［Number 11］（ジェフリー・バワ、スリランカ）は、4軒長屋を改造・改築することにより、路地を長い回廊に置き換え、アプローチから建築物の深部に至るまでに坪庭が随所に設けられた住宅である。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "住宅建築の事例について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "keikaku.q12.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。住宅建築の事例。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "keikaku.q12.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "住宅の作品名、設計者、建設地、とその特徴に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "keikaku.q12.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。バラガン自邸、ルイス、バラガン、メキシコ、は、庭と分かち難く結びついた内部空間をもち、居間の奥には庭に面して大きな窓を設け、積極的に外部を内部に取り込んだ住宅である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "keikaku.q12.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。夏の家、イー. ジー.アスプルンド、スウェーデン、は、切妻屋根の2棟が組み合わさった形状であり、主棟に対し、居間棟をずらして配置することで、主棟にあるホール、食堂、からも海を見渡せるようにした住宅である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "keikaku.q12.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ガラスの家、フィリップ、ジョンソン、アメリカ、は、南北全面を半透明のガラスブロック壁とし、間仕切り壁にガラスやパンチングメタルを使うことで、内部まで明るい一塊の空間とした住宅である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "keikaku.q12.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。バワ自邸、エヌユーエムビーイーアール11、ジェフリー、バワ、スリランカ、は、4軒長屋を改造、改築することにより、路地を長い回廊に置き換え、アプローチから建築物の深部に至るまでに坪庭が随所に設けられた住宅である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "keikaku.q12.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "住宅建築の事例について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "keikaku.q12.c08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。ガラスの家、フィリップ、ジョンソン、アメリカ、は、南北全面を半透明のガラスブロック壁とし、間仕切り壁にガラスやパンチングメタルを使うことで、内部まで明るい一塊の空間とした住宅である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "keikaku.q12.c09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「ガラスの家、フィリップ、ジョンソン、アメリカ、は、南北全面を半透明のガラスブロック壁とし、間仕切り壁にガラスやパンチングメタルを使うことで、内部まで明るい一塊の空間とした住宅である」という内容でした。フィリップ、ジョンソンの住宅は鉄骨の枠に透明な板ガラスを用いて周囲の風景を取り込みます。半透明のガラスブロックを使った説明はピエール、シャローらの作品です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "keikaku.q12.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「バラガン自邸、ルイス、バラガン、メキシコ、は、庭と分かち難く結びついた内部空間をもち、居間の奥には庭に面して大きな窓を設け、積極的に外部を内部に取り込んだ住宅である」という内容でした。バラガン自邸の居間からは大きな開口を通して庭が見え、室内と庭が一続きに感じられます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "keikaku.q12.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「夏の家、イー. ジー.アスプルンド、スウェーデン、は、切妻屋根の2棟が組み合わさった形状であり、主棟に対し、居間棟をずらして配置することで、主棟にあるホール、食堂、からも海を見渡せるようにした住宅である」という内容でした。二つの棟をずらすことで、居間に加えて主棟のホールからも水辺を望めるようになっています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "keikaku.q12.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「バワ自邸、エヌユーエムビーイーアール11、ジェフリー、バワ、スリランカ、は、4軒長屋を改造、改築することにより、路地を長い回廊に置き換え、アプローチから建築物の深部に至るまでに坪庭が随所に設けられた住宅である」という内容でした。バワは隣り合う住戸を段階的に統合し、奥へ延びる回廊に沿って小さな中庭を配置しました。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "keikaku.q12.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "フィリップ、ジョンソンの住宅は鉄骨の枠に透明な板ガラスを用いて周囲の風景を取り込みます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "バラガン自邸（ルイス・バラガン、メキシコ）は、庭と分かち難く結びついた内部空間をもち、居間の奥には庭に面して大きな窓を設け、積極的に外部を内部に取り込んだ住宅である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "keikaku.q12.c10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "夏の家（E. G.アスプルンド、スウェーデン）は、切妻屋根の2棟が組み合わさった形状であり、主棟に対し、居間棟をずらして配置することで、主棟にあるホール（食堂）からも海を見渡せるようにした住宅である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "keikaku.q12.c11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "ガラスの家（フィリップ・ジョンソン、アメリカ）は、南北全面を半透明のガラスブロック壁とし、間仕切り壁にガラスやパンチングメタルを使うことで、内部まで明るい一塊の空間とした住宅である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "keikaku.q12.c09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "バワ自邸［Number 11］（ジェフリー・バワ、スリランカ）は、4軒長屋を改造・改築することにより、路地を長い回廊に置き換え、アプローチから建築物の深部に至るまでに坪庭が随所に設けられた住宅である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "keikaku.q12.c12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    },
+    {
+      "literal": "E",
+      "meaning": "英字・略号",
+      "reading": "イー"
+    },
+    {
+      "literal": "G",
+      "meaning": "英字・略号",
+      "reading": "ジー"
+    },
+    {
+      "literal": "Number",
+      "meaning": "英字・略号",
+      "reading": "エヌユーエムビーイーアール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "keikaku.q12.c09",
+        "keikaku.q12.c13"
+      ],
+      "kind": "table",
+      "title": "住宅建築の事例",
+      "rows": [
+        [
+          "判断のポイント",
+          "フィリップ・ジョンソンの住宅は鉄骨の枠に透明な板ガラスを用いて周囲の風景を取り込みます"
+        ],
+        [
+          "適用条件",
+          "半透明のガラスブロックを使った説明はピエール・シャローらの作品です"
+        ]
+      ]
+    }
+  ]
+}

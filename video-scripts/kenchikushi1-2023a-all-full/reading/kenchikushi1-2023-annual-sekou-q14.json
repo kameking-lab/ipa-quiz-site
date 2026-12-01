@@ -1,0 +1,302 @@
+{
+  "question_id": "kenchikushi1-2023-annual-sekou-q14",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2023-1st-gakka4_5.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2023-1st-gokakukijun.pdf",
+    "law_reference_date": "2023-01-01"
+  },
+  "original": {
+    "prompt": "鉄骨工事における精度の管理に関する「検査の対象」と「管理許容差」との組合せとして、鉄骨精度検査基準((一社)日本建築学会「建築工事標準仕様書6 鉄骨工事 付則6」)に照らして、最も不適当なものは、次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "製品の検査における柱の長さの誤差 ΔH。H＜10 mの場合 −3 mm≦ΔH≦＋3 mm、H≧10 mの場合 −4 mm≦ΔH≦＋4 mm。"
+      },
+      {
+        "label_official": "2",
+        "text": "製品の検査における階高の誤差 Δh。−5 mm≦Δh≦＋5 mm。"
+      },
+      {
+        "label_official": "3",
+        "text": "工事現場における柱の倒れ e。e≦H/1,000、かつ、e≦10 mm。"
+      },
+      {
+        "label_official": "4",
+        "text": "工事現場における建築物の倒れ e。e≦H/4,000＋7 mm、かつ、e≦30 mm。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "鉄骨工事の精度管理について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "sekou.q14.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。鉄骨工事の精度管理。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "sekou.q14.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "sekou.q14.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "鉄骨工事における精度の管理に関する「検査の対象」と「管理許容差」との組合せとして、鉄骨精度検査基準、一社、日本建築学会「建築工事標準仕様書6鉄骨工事付則6」、に照らして、最も不適当なものは、次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "sekou.q14.c04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "表の左は検査対象と位置、右は管理許容差です。1番は柱頭と柱脚の最初のボルト穴の中心間を柱の長さとして測ります。2番は仕口の上フランジ上面と端のボルト穴の中心、または隣の上フランジ上面との間を階高として測ります。3番は柱の節の高さと、鉛直から外れた水平の長さ。4番は建物全体の高さと、全体が鉛直から外れた長さです。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "sekou.q14.c05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。製品検査での柱の長さの誤差。長さが10メートル未満ならマイナス3以上プラス3ミリメートル以下、10メートル以上ならマイナス4以上プラス4ミリメートル以下。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "sekou.q14.c06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。製品検査での階高の誤差は、マイナス5ミリメートル以上、プラス5ミリメートル以下。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "sekou.q14.c07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。現場での柱の倒れは柱の節の高さの1000分の1以下、かつ10ミリメートル以下。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "sekou.q14.c08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。現場での建物の倒れは建物の高さの4000分の1に7ミリメートルを足した値以下、かつ30ミリメートル以下。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "sekou.q14.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "鉄骨工事の精度管理について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "sekou.q14.c10",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。製品検査での階高の誤差は、マイナス5ミリメートル以上、プラス5ミリメートル以下。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "sekou.q14.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「製品検査での階高の誤差は、マイナス5ミリメートル以上、プラス5ミリメートル以下」という内容でした。ジェーエーエスエス6の柱の製品検査では、階高の誤差の管理許容差はプラスマイナス3ミリメートルである。管理許容差は製造、施工時に狙う精度で、最終的な受入れに用いる限界許容差と区別する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "sekou.q14.c12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「製品検査での柱の長さの誤差。長さが10メートル未満ならマイナス3以上プラス3ミリメートル以下、10メートル以上ならマイナス4以上プラス4ミリメートル以下」という内容でした。柱全体の長さに対して、10メートル未満ではプラスマイナス3ミリメートル、10メートル以上ではプラスマイナス4ミリメートルで管理する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "sekou.q14.c13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「現場での柱の倒れは柱の節の高さの1000分の1以下、かつ10ミリメートル以下」という内容でした。柱の1節について、倒れの量はエイチ、1000以下で、かつ10ミリメートル以下とする。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "sekou.q14.c14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「現場での建物の倒れは建物の高さの4000分の1に7ミリメートルを足した値以下、かつ30ミリメートル以下」という内容でした。建物全体の倒れは、エイチ、4000足す7ミリメートル以下と30ミリメートル以下の両方で管理する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "sekou.q14.c15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ジェーエーエスエス6の柱の製品検査では、階高の誤差の管理許容差はプラスマイナス3ミリメートルです。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "製品の検査における柱の長さの誤差 ΔH。H＜10 mの場合 −3 mm≦ΔH≦＋3 mm、H≧10 mの場合 −4 mm≦ΔH≦＋4 mm。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "sekou.q14.c12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "製品の検査における階高の誤差 Δh。−5 mm≦Δh≦＋5 mm。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "sekou.q14.c11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "工事現場における柱の倒れ e。e≦H/1,000、かつ、e≦10 mm。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "sekou.q14.c13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "工事現場における建築物の倒れ e。e≦H/4,000＋7 mm、かつ、e≦30 mm。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "sekou.q14.c14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mm",
+      "meaning": "数値の単位",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "±",
+      "meaning": "比較、演算または範囲の記号",
+      "reading": "プラスマイナス"
+    },
+    {
+      "literal": "JASS",
+      "meaning": "英字・略号",
+      "reading": "ジェーエーエスエス"
+    },
+    {
+      "literal": "・",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    },
+    {
+      "literal": "m",
+      "meaning": "数値の単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "H",
+      "meaning": "英字・略号",
+      "reading": "エイチ"
+    },
+    {
+      "literal": "/",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    },
+    {
+      "literal": "+",
+      "meaning": "加算",
+      "reading": "足す"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "表の左は検査対象と位置、右は管理許容差です。1番は柱頭と柱脚の最初のボルト穴の中心間を柱の長さとして測ります。2番は仕口の上フランジ上面と端のボルト穴の中心、または隣の上フランジ上面との間を階高として測ります。3番は柱の節の高さと、鉛直から外れた水平の長さ。4番は建物全体の高さと、全体が鉛直から外れた長さです。"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/sekou-14.webp"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "sekou.q14.c11",
+        "sekou.q14.c15"
+      ],
+      "kind": "table",
+      "title": "鉄骨工事の精度管理",
+      "rows": [
+        [
+          "判断のポイント",
+          "JASS 6の柱の製品検査では、階高の誤差の管理許容差は±3 mmである"
+        ],
+        [
+          "適用条件",
+          "管理許容差は製造・施工時に狙う精度で、最終的な受入れに用いる限界許容差と区別する"
+        ]
+      ]
+    }
+  ]
+}

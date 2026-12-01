@@ -1,0 +1,341 @@
+{
+  "question_id": "kenchikushi1-2023-annual-kozo-q4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2023-1st-gakka4_5.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2023-1st-gokakukijun.pdf",
+    "law_reference_date": "2023-01-01"
+  },
+  "original": {
+    "prompt": "図は、2 層のラーメンにおいて、2 階に水平荷重P1、R階に水平荷重P2 が作用したときの柱の曲げモーメントを示したものである。次の記述のうち、誤っているものはどれか。ただし、全ての部材の自重は無視する。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "2 階に作用する水平荷重P1 は、100 kNである。"
+      },
+      {
+        "label_official": "2",
+        "text": "2 階の梁のせん断力QBは、64 kNである。"
+      },
+      {
+        "label_official": "3",
+        "text": "1 階右側の柱の軸方向圧縮力NCは、128 kNである。"
+      },
+      {
+        "label_official": "4",
+        "text": "右側の支点の鉛直反力Vは、152 kNである。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "2層架構の曲げと反力について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "kozo.q4.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。2層架構の曲げと反力。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "kozo.q4.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "kozo.q4.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図は、2層のラーメンにおいて、2階に水平荷重ピー1、アール階に水平荷重ピー2が作用したときの柱の曲げモーメントを示したものである。次の記述のうち、誤っているものはどれか。ただし、全ての部材の自重は無視する。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "kozo.q4.c04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "2層のラーメンは上下の各段が4メートル、柱間10メートルです。最上階の左と2階の左に右向きの水平荷重です。柱の曲げモーメント図で、最上階の両端は160キロニュートンメートル。2階の柱の上段側に120、下段側に200、1階の脚に280です。キュービーは2階梁のせん断力、エヌシーは1階右柱の軸力、ブイは右支点の鉛直反力です。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "kozo.q4.c05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。2階に作用する水平荷重ピー1は、100キロニュートンである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kozo.q4.c06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。2階の梁のせん断力キュービーは、64キロニュートンである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kozo.q4.c07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。1階右側の柱の軸方向圧縮力エヌシーは、128キロニュートンである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kozo.q4.c08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。右側の支点の鉛直反力ブイは、152キロニュートンである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kozo.q4.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "2層架構の曲げと反力について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "kozo.q4.c10",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。1階右側の柱の軸方向圧縮力エヌシーは、128キロニュートンである。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kozo.q4.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「1階右側の柱の軸方向圧縮力エヌシーは、128キロニュートンである」という内容でした。最上階の梁が右柱に伝える軸力は、左右の曲げ160を足してスパン10で割り、32キロニュートンです。2階の梁では、柱の上下の値の合計を左右について足して10で割り、64キロニュートンが加わります。下の階の右柱は32足す64で96キロニュートンの圧縮です。右の支点では、さらに1階梁のせん断力56が加わり、152キロニュートンです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kozo.q4.c12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「2階に作用する水平荷重ピー1は、100キロニュートンである」という内容でした。上階柱のせん断力は片側、160足す120、4イコール70キロニュートン、下階柱は、200足す280、4イコール120キロニュートン。左右2本の差からピーの添え字1は2掛ける、120引く70、イコール100キロニュートン。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kozo.q4.c13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「2階の梁のせん断力キュービーは、64キロニュートンである」という内容でした。2階梁の端は柱端120キロニュートン掛けるメートルと200キロニュートン掛けるメートルの合計に釣り合う。左右の端の値を足して10メートルで割り64キロニュートンとなる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kozo.q4.c14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「右側の支点の鉛直反力ブイは、152キロニュートンである」という内容でした。右柱の96キロニュートンに、1階梁のせん断力、280足す280、10イコール56キロニュートンを加えて152キロニュートンとなる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kozo.q4.c15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "上の階から梁が柱へ伝える鉛直力を足して、下の階の軸力を求めます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "2 階に作用する水平荷重P1 は、100 kNである。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q4.c12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "2 階の梁のせん断力QBは、64 kNである。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q4.c13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "1 階右側の柱の軸方向圧縮力NCは、128 kNである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "kozo.q4.c11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "右側の支点の鉛直反力Vは、152 kNである。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q4.c14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "P",
+      "meaning": "英字・略号",
+      "reading": "ピー"
+    },
+    {
+      "literal": "R",
+      "meaning": "英字・略号",
+      "reading": "アール"
+    },
+    {
+      "literal": "kN",
+      "meaning": "数値の単位",
+      "reading": "キロニュートン"
+    },
+    {
+      "literal": "QB",
+      "meaning": "英字・略号",
+      "reading": "キュービー"
+    },
+    {
+      "literal": "NC",
+      "meaning": "英字・略号",
+      "reading": "エヌシー"
+    },
+    {
+      "literal": "V",
+      "meaning": "英字・略号",
+      "reading": "ブイ"
+    },
+    {
+      "literal": "₁",
+      "meaning": "添え字",
+      "reading": "の添え字1"
+    },
+    {
+      "literal": "−",
+      "meaning": "差",
+      "reading": "引く"
+    },
+    {
+      "literal": "×",
+      "meaning": "比較、演算または範囲の記号",
+      "reading": "掛ける"
+    },
+    {
+      "literal": "+",
+      "meaning": "加算",
+      "reading": "足す"
+    },
+    {
+      "literal": "/",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    },
+    {
+      "literal": "=",
+      "meaning": "式または区切りの記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "kN･m",
+      "meaning": "数値の単位",
+      "reading": "キロニュートン掛けるメートル"
+    },
+    {
+      "literal": "m",
+      "meaning": "数値の単位",
+      "reading": "メートル"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "2層のラーメンは上下の各段が4メートル、柱間10メートルです。最上階の左と2階の左に右向きの水平荷重です。柱の曲げモーメント図で、最上階の両端は160キロニュートンメートル。2階の柱の上段側に120、下段側に200、1階の脚に280です。キュービーは2階梁のせん断力、エヌシーは1階右柱の軸力、ブイは右支点の鉛直反力です。"
+    }
+  ],
+  "imageUrls": [
+    "/images/kenchikushi1/2023/iv-04.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "kozo.q4.c11",
+      "kind": "calc",
+      "title": "2層架構の曲げと反力",
+      "rows": [
+        [
+          "R階梁から",
+          "(160＋160)÷10＝32 kN"
+        ],
+        [
+          "2階梁から",
+          "64 kN"
+        ],
+        [
+          "右の1階柱",
+          "32＋64＝96 kN"
+        ],
+        [
+          "右の支点",
+          "96＋56＝152 kN"
+        ]
+      ],
+      "pinned_numbers": [
+        "梁スパン10 m",
+        "32 kN",
+        "64 kN",
+        "96 kN"
+      ],
+      "progressive": true
+    }
+  ]
+}

@@ -1,0 +1,285 @@
+{
+  "question_id": "kenchikushi1-2023-annual-kozo-q29",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2023-1st-gakka4_5.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2023-1st-gokakukijun.pdf",
+    "law_reference_date": "2023-01-01"
+  },
+  "original": {
+    "prompt": "鋼材に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "建築構造用圧延鋼材(SN材)B種及びC種は、降伏比だけでなく降伏点のレンジ(上限値から下限値までの幅)が規定されており、これらの鋼材を用いることにより、設計するうえで想定した降伏メカニズムを実現する確度を高めることができる。"
+      },
+      {
+        "label_official": "2",
+        "text": "建築構造用ステンレス鋼材SUS304Aは、降伏点が明確ではないので、0.1 %オフセット耐力をもとに基準強度が定められている。"
+      },
+      {
+        "label_official": "3",
+        "text": "同じ鋼塊から圧延された鋼材の降伏点は、一般に、「板厚の薄いもの」に比べて「板厚の厚いもの」のほうが高くなる。"
+      },
+      {
+        "label_official": "4",
+        "text": "降伏点325 N/mm2、引張強さ490 N/mm2である鋼材の降伏比は、66 %である。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "厚板と薄板の降伏点について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "kozo.q29.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問29。厚板と薄板の降伏点。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "kozo.q29.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "鋼材に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "kozo.q29.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。建築構造用圧延鋼材、エスエヌ材、ビー種及びシー種は、降伏比だけでなく降伏点のレンジ、上限値から下限値までの幅、が規定されており、これらの鋼材を用いることにより、設計するうえで想定した降伏メカニズムを実現する確度を高めることができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kozo.q29.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。建築構造用ステンレス鋼材エスユーエス304アンペアは、降伏点が明確ではないので、0.1パーセントオフセット耐力をもとに基準強度が定められている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kozo.q29.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。同じ鋼塊から圧延された鋼材の降伏点は、一般に、「板厚の薄いもの」に比べて「板厚の厚いもの」のほうが高くなる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kozo.q29.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。降伏点325ニュートン、エムエム2、引張強さ490ニュートン、エムエム2である鋼材の降伏比は、66パーセントである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kozo.q29.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "厚板と薄板の降伏点について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "kozo.q29.c08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。同じ鋼塊から圧延された鋼材の降伏点は、一般に、「板厚の薄いもの」に比べて「板厚の厚いもの」のほうが高くなる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kozo.q29.c09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「同じ鋼塊から圧延された鋼材の降伏点は、一般に、「板厚の薄いもの」に比べて「板厚の厚いもの」のほうが高くなる」という内容でした。同じ鋼塊でも厚板と薄板では圧延の影響が異なり、厚板の降伏点は一般に薄板より低い。設計で使う鋼材の基準強度に厚さ別の値が設けられる場合がある。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kozo.q29.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「建築構造用圧延鋼材、エスエヌ材、ビー種及びシー種は、降伏比だけでなく降伏点のレンジ、上限値から下限値までの幅、が規定されており、これらの鋼材を用いることにより、設計するうえで想定した降伏メカニズムを実現する確度を高めることができる」という内容でした。降伏点の上限と下限および降伏比が管理されるため、先に降伏させる部材を計画しやすい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kozo.q29.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「建築構造用ステンレス鋼材エスユーエス304アンペアは、降伏点が明確ではないので、0.1パーセントオフセット耐力をもとに基準強度が定められている」という内容でした。エスユーエス304アンペアでは明瞭な降伏点が得にくいため、指定のオフセット耐力を基準にする。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kozo.q29.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「降伏点325ニュートン、エムエム2、引張強さ490ニュートン、エムエム2である鋼材の降伏比は、66パーセントである」という内容でした。降伏点を引張強さで割ると325割る490およそ等しい0.663で、約66パーセントとなる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kozo.q29.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "同じ鋼塊でも厚板と薄板では圧延の影響が異なり、厚板の降伏点は一般に薄板より低い。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "建築構造用圧延鋼材(SN材)B種及びC種は、降伏比だけでなく降伏点のレンジ(上限値から下限値までの幅)が規定されており、これらの鋼材を用いることにより、設計するうえで想定した降伏メカニズムを実現する確度を高めることができる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q29.c10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "建築構造用ステンレス鋼材SUS304Aは、降伏点が明確ではないので、0.1 %オフセット耐力をもとに基準強度が定められている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q29.c11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "同じ鋼塊から圧延された鋼材の降伏点は、一般に、「板厚の薄いもの」に比べて「板厚の厚いもの」のほうが高くなる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "kozo.q29.c09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "降伏点325 N/mm2、引張強さ490 N/mm2である鋼材の降伏比は、66 %である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q29.c12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "SN",
+      "meaning": "英字・略号",
+      "reading": "エスエヌ"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字・略号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字・略号",
+      "reading": "シー"
+    },
+    {
+      "literal": "A",
+      "meaning": "数値の単位",
+      "reading": "アンペア"
+    },
+    {
+      "literal": "%",
+      "meaning": "数値の単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "SUS",
+      "meaning": "英字・略号",
+      "reading": "エスユーエス"
+    },
+    {
+      "literal": "N",
+      "meaning": "数値の単位",
+      "reading": "ニュートン"
+    },
+    {
+      "literal": "mm",
+      "meaning": "英字・略号",
+      "reading": "エムエム"
+    },
+    {
+      "literal": "/",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    },
+    {
+      "literal": "÷",
+      "meaning": "比較、演算または範囲の記号",
+      "reading": "割る"
+    },
+    {
+      "literal": "≒",
+      "meaning": "比較、演算または範囲の記号",
+      "reading": "およそ等しい"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "kozo.q29.c09",
+        "kozo.q29.c13"
+      ],
+      "kind": "table",
+      "title": "厚板と薄板の降伏点",
+      "rows": [
+        [
+          "判断のポイント",
+          "同じ鋼塊でも厚板と薄板では圧延の影響が異なり、厚板の降伏点は一般に薄板より低い"
+        ],
+        [
+          "適用条件",
+          "設計で使う鋼材の基準強度に厚さ別の値が設けられる場合がある"
+        ]
+      ]
+    }
+  ]
+}

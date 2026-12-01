@@ -1,0 +1,228 @@
+{
+  "question_id": "kenchikushi1-2023-annual-keikaku-q19",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2023-1st-gakka1_2.pdf#page=9",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2023-1st-gokakukijun.pdf",
+    "law_reference_date": "2023-01-01"
+  },
+  "original": {
+    "prompt": "建築積算に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "所要数量とは、仮設、土工事等における、設計図書に基づいた施工計画による数量のことである。"
+      },
+      {
+        "label_official": "2",
+        "text": "設計数量とは、設計図書に記載されている個数及び設計寸法から求めた長さ、面積、体積等の数量のことである。"
+      },
+      {
+        "label_official": "3",
+        "text": "工事費における工事原価とは、純工事費と現場管理費を合わせたものである。"
+      },
+      {
+        "label_official": "4",
+        "text": "工事費における共通費とは、共通仮設費、現場管理費及び一般管理費等を合わせたものである。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "建築積算の数量について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "keikaku.q19.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。建築積算の数量。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "keikaku.q19.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築積算に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "keikaku.q19.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。所要数量とは、仮設、土工事等における、設計図書に基づいた施工計画による数量のことである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "keikaku.q19.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。設計数量とは、設計図書に記載されている個数及び設計寸法から求めた長さ、面積、体積等の数量のことである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "keikaku.q19.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。工事費における工事原価とは、純工事費と現場管理費を合わせたものである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "keikaku.q19.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。工事費における共通費とは、共通仮設費、現場管理費及び一般管理費等を合わせたものである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "keikaku.q19.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築積算の数量について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "keikaku.q19.c08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。所要数量とは、仮設、土工事等における、設計図書に基づいた施工計画による数量のことである。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "keikaku.q19.c09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「所要数量とは、仮設、土工事等における、設計図書に基づいた施工計画による数量のことである」という内容でした。施工方法から求めるのは計画数量です。所要数量は設計数量に切断など施工上の材料ロスを見込んだ数量です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "keikaku.q19.c10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「設計数量とは、設計図書に記載されている個数及び設計寸法から求めた長さ、面積、体積等の数量のことである」という内容でした。設計数量は図面に示された個数や寸法を根拠とする数量で、長さ、面積、体積などで表します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "keikaku.q19.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「工事費における工事原価とは、純工事費と現場管理費を合わせたものである」という内容でした。純工事費に工事現場の運営にかかる現場管理費を加えたものが工事原価です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "keikaku.q19.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「工事費における共通費とは、共通仮設費、現場管理費及び一般管理費等を合わせたものである」という内容でした。共通費には、共通仮設費、現場管理費、一般管理費等が含まれます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "keikaku.q19.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "施工方法から求めるのは計画数量です。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "所要数量とは、仮設、土工事等における、設計図書に基づいた施工計画による数量のことである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "keikaku.q19.c09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "設計数量とは、設計図書に記載されている個数及び設計寸法から求めた長さ、面積、体積等の数量のことである。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "keikaku.q19.c10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "工事費における工事原価とは、純工事費と現場管理費を合わせたものである。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "keikaku.q19.c11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "工事費における共通費とは、共通仮設費、現場管理費及び一般管理費等を合わせたものである。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "keikaku.q19.c12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "keikaku.q19.c09",
+        "keikaku.q19.c13"
+      ],
+      "kind": "table",
+      "title": "建築積算の数量",
+      "rows": [
+        [
+          "判断のポイント",
+          "施工方法から求めるのは計画数量です"
+        ],
+        [
+          "適用条件",
+          "所要数量は設計数量に切断など施工上の材料ロスを見込んだ数量です"
+        ]
+      ]
+    }
+  ]
+}

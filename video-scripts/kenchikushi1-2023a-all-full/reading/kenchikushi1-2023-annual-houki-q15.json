@@ -1,0 +1,245 @@
+{
+  "question_id": "kenchikushi1-2023-annual-houki-q15",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2023-1st-gakka3.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2023-1st-gokakukijun.pdf",
+    "law_reference_date": "2023-01-01"
+  },
+  "original": {
+    "prompt": "建築物の用途の制限に関する次の記述のうち、建築基準法上、誤っているものはどれか。ただし、用途地域以外の地域、地区等の指定はなく、また、特定行政庁の許可等は考慮しないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "｢延べ面積3,500 m²、地上5階建ての消防署｣は、第一種住居地域内において、新築することができる。"
+      },
+      {
+        "label_official": "2",
+        "text": "｢延べ面積500 m²、客席の部分の床面積の合計180 m²、平家建ての演芸場｣は、準住居地域内において、新築することができる。"
+      },
+      {
+        "label_official": "3",
+        "text": "｢20 tの火薬の貯蔵に供する平家建ての倉庫｣は、準工業地域内において、新築することができる。"
+      },
+      {
+        "label_official": "4",
+        "text": "｢延べ面積20,000 m²、地上3階建ての大学｣は、工業地域内において、新築することができる。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "建築基準法上、用途地域について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "houki.q15.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。用途地域。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "houki.q15.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築物の用途の制限に関する次の記述のうち、建築基準法上、誤っているものはどれか。ただし、用途地域以外の地域、地区等の指定はなく、また、特定行政庁の許可等は考慮しないものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "houki.q15.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。｢延べ面積3500平方メートル、地上5階建ての消防署｣は、第一種住居地域内において、新築することができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "houki.q15.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。｢延べ面積500平方メートル、客席の部分の床面積の合計180平方メートル、平家建ての演芸場｣は、準住居地域内において、新築することができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "houki.q15.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。｢20トンの火薬の貯蔵に供する平家建ての倉庫｣は、準工業地域内において、新築することができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "houki.q15.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。｢延べ面積20000平方メートル、地上3階建ての大学｣は、工業地域内において、新築することができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "houki.q15.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法上、用途地域について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "houki.q15.c08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。｢延べ面積20000平方メートル、地上3階建ての大学｣は、工業地域内において、新築することができる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "houki.q15.c09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「｢延べ面積20000平方メートル、地上3階建ての大学｣は、工業地域内において、新築することができる」という内容でした。工業地域では学校は建築できない用途に含まれ、大学も学校に該当する。大学の規模や階数を変えても、この用途上の制限はなくならない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "houki.q15.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「｢延べ面積3500平方メートル、地上5階建ての消防署｣は、第一種住居地域内において、新築することができる」という内容でした。消防署は公益上必要な建築物に当たる。第一種住居地域での一般の用途、規模制限と区別する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "houki.q15.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「｢延べ面積500平方メートル、客席の部分の床面積の合計180平方メートル、平家建ての演芸場｣は、準住居地域内において、新築することができる」という内容でした。準住居地域の演芸場は、客席部分が200平方メートル未満のものであれば建築できる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "houki.q15.c12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「｢20トンの火薬の貯蔵に供する平家建ての倉庫｣は、準工業地域内において、新築することができる」という内容でした。準工業地域の火薬貯蔵は、施行令の数量の上限と比較する。設問の20トンは規制に抵触しない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "houki.q15.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "工業地域では学校は建築できない用途に含まれ、大学も学校に該当する。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "｢延べ面積3,500 m²、地上5階建ての消防署｣は、第一種住居地域内において、新築することができる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q15.c10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "｢延べ面積500 m²、客席の部分の床面積の合計180 m²、平家建ての演芸場｣は、準住居地域内において、新築することができる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q15.c11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "｢20 tの火薬の貯蔵に供する平家建ての倉庫｣は、準工業地域内において、新築することができる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q15.c12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "｢延べ面積20,000 m²、地上3階建ての大学｣は、工業地域内において、新築することができる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "houki.q15.c09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m²",
+      "meaning": "数値の単位",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "t",
+      "meaning": "数値の単位",
+      "reading": "トン"
+    },
+    {
+      "literal": "・",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "houki.q15.c09",
+        "houki.q15.c13"
+      ],
+      "kind": "table",
+      "title": "用途地域",
+      "rows": [
+        [
+          "判断のポイント",
+          "工業地域では学校は建築できない用途に含まれ、大学も学校に該当する"
+        ],
+        [
+          "適用条件",
+          "大学の規模や階数を変えても、この用途上の制限はなくならない"
+        ]
+      ]
+    }
+  ]
+}

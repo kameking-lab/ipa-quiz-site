@@ -1,0 +1,335 @@
+{
+  "question_id": "kenchikushi1-2023-annual-kozo-q18",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2023-1st-gakka4_5.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2023-1st-gokakukijun.pdf",
+    "law_reference_date": "2023-01-01"
+  },
+  "original": {
+    "prompt": "図-1~図-3 は、鉄骨造のX形筋かい構面及びラーメン構面における、水平方向の荷重-変形関係を示した模式図である。これに関するイ~ニの記述の組合せのうち、最も適当なものは、次のうちどれか。ただし、水平荷重をQ、水平変形をδとし、強度Qaはいずれも同じ値とする。また、部材の接合部は十分な剛性・強度を有するものとし、破線は、変形が増加したときの実線の履歴ループに続くループを示す。",
+    "conditions": [
+      "イ．図-1は細長比の小さい筋かい構面、図-2 は細長比の大きい筋かい構面、図-3 はラーメン構面の荷重-変形関係をそれぞれ示している。",
+      "ロ．図-1 は細長比の大きい筋かい構面、図-2 は細長比の小さい筋かい構面、図-3 はラーメン構面の荷重-変形関係をそれぞれ示している。",
+      "ハ．筋かいは、一般に、引張側において降伏耐力を発揮する。",
+      "ニ．細長比の大きい筋かいは、一般に、引張・圧縮の両側において降伏耐力を発揮する。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "イとハ"
+      },
+      {
+        "label_official": "2",
+        "text": "イとニ"
+      },
+      {
+        "label_official": "3",
+        "text": "ロとハ"
+      },
+      {
+        "label_official": "4",
+        "text": "ロとニ"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "筋かいと架構の復元力について、最も適当なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "kozo.q18.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。筋かいと架構の復元力。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "kozo.q18.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "kozo.q18.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図の1から図の3は、鉄骨造のエックス形筋かい構面及びラーメン構面における、水平方向の荷重の変形関係を示した模式図である。これに関するイからニの記述の組合せのうち、最も適当なものは、次のうちどれか。ただし、水平荷重をキュー、水平変形をデルタとし、強度キューエーはいずれも同じ値とする。また、部材の接合部は十分な剛性、強度を有するものとし、破線は、変形が増加したときの実線の履歴ループに続くループを示す。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "kozo.q18.c04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "い。図の1は細長比の小さい筋かい構面、図の2は細長比の大きい筋かい構面、図の3はラーメン構面の荷重の変形関係をそれぞれ示している。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "kozo.q18.c05",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ロ.図の1は細長比の大きい筋かい構面、図の2は細長比の小さい筋かい構面、図の3はラーメン構面の荷重の変形関係をそれぞれ示している。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "kozo.q18.c06",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "ハ.筋かいは、一般に、引張側において降伏耐力を発揮する。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "kozo.q18.c07",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "ニ.細長比の大きい筋かいは、一般に、引張、圧縮の両側において降伏耐力を発揮する。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "kozo.q18.c08",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "3つとも横軸は水平変形デルタ、縦軸は水平荷重キューです。図1は原点付近で上下の線の間が狭く、変形が大きい端では幅があります。図2は正と負の両方に荷重が立ち上がり、ループに段があります。図3は中央でも広い、傾いた平行四辺形に近い形です。実線と破線は変形の大きさが異なる繰返しを示します。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "kozo.q18.c09",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。イとハ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kozo.q18.c10",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。イとニ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kozo.q18.c11",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ロとハ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kozo.q18.c12",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ロとニ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kozo.q18.c13",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "筋かいと架構の復元力について、最も適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "kozo.q18.c14",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。ロとハ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kozo.q18.c15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「ロとハ」という内容でした。ロとハ。細長い筋かいは圧縮側が座屈しやすく、荷重反転時に変形が進んでから他方の筋かいが効くため、図1の中央が細くなる。図2は細長比の小さい筋かい、図3は正負の塑性変形でも復元力を保つラーメンを表す。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kozo.q18.c16",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「イとハ」という内容でした。イは図1と図2の対応を逆にしている。引張側の筋かいが降伏耐力を発揮するというハは正しい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kozo.q18.c17",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「イとニ」という内容でした。イは図の対応を逆にし、ニは細長い筋かいが圧縮でも降伏耐力を発揮するとしている。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kozo.q18.c18",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「ロとニ」という内容でした。図の対応は合うが、細長い筋かいは圧縮側では降伏前に座屈しやすい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kozo.q18.c19",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "図2は細長比の小さい筋かい、図3は正負の塑性変形でも復元力を保つラーメンを表す。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "イとハ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q18.c16"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "イとニ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q18.c17"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "ロとハ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "kozo.q18.c15"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ロとニ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q18.c18"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "δ",
+      "meaning": "数式の記号",
+      "reading": "デルタ"
+    },
+    {
+      "literal": "~",
+      "meaning": "比較、演算または範囲の記号",
+      "reading": "から"
+    },
+    {
+      "literal": "X",
+      "meaning": "英字・略号",
+      "reading": "エックス"
+    },
+    {
+      "literal": "Q",
+      "meaning": "英字・略号",
+      "reading": "キュー"
+    },
+    {
+      "literal": "Qa",
+      "meaning": "英字・略号",
+      "reading": "キューエー"
+    },
+    {
+      "literal": "-",
+      "meaning": "式または区切りの記号",
+      "reading": "の"
+    },
+    {
+      "literal": "・",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "3つとも横軸は水平変形デルタ、縦軸は水平荷重キューです。図1は原点付近で上下の線の間が狭く、変形が大きい端では幅があります。図2は正と負の両方に荷重が立ち上がり、ループに段があります。図3は中央でも広い、傾いた平行四辺形に近い形です。実線と破線は変形の大きさが異なる繰返しを示します。"
+    }
+  ],
+  "imageUrls": [
+    "/images/kenchikushi1/2023/iv-18.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "kozo.q18.c15",
+        "kozo.q18.c19"
+      ],
+      "kind": "table",
+      "title": "筋かいと架構の復元力",
+      "rows": [
+        [
+          "判断のポイント",
+          "図2は細長比の小さい筋かい、図3は正負の塑性変形でも復元力を保つラーメンを表す"
+        ]
+      ]
+    }
+  ]
+}

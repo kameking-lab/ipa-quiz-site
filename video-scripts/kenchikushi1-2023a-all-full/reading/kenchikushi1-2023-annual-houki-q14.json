@@ -1,0 +1,235 @@
+{
+  "question_id": "kenchikushi1-2023-annual-houki-q14",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2023-1st-gakka3.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2023-1st-gokakukijun.pdf",
+    "law_reference_date": "2023-01-01"
+  },
+  "original": {
+    "prompt": "都市計画区域内の道路に関する次の記述のうち、建築基準法上、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "高度利用地区内の自動車のみの交通の用に供する道路の上空に設けられる建築物は、原則として、特定行政庁の許可を受けなければ建築することができない。"
+      },
+      {
+        "label_official": "2",
+        "text": "工事を施工するために現場に設ける仮設事務所の敷地は、道路に2m以上接しなければならない。"
+      },
+      {
+        "label_official": "3",
+        "text": "特殊建築物、階数が3以上である建築物等については、その敷地が接しなければならない道路の幅員、道路に接する部分の長さ等について、地方公共団体の条例により、制限を付加される場合がある。"
+      },
+      {
+        "label_official": "4",
+        "text": "景観重要建造物として指定された建築物については、市町村の条例により、道路に軒を突き出したまま大規模の修繕ができる場合がある。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "建築基準法上、接道と道路内建築について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "houki.q14.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。接道と道路内建築。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "houki.q14.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "都市計画区域内の道路に関する次の記述のうち、建築基準法上、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "houki.q14.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。高度利用地区内の自動車のみの交通の用に供する道路の上空に設けられる建築物は、原則として、特定行政庁の許可を受けなければ建築することができない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "houki.q14.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。工事を施工するために現場に設ける仮設事務所の敷地は、道路に2メートル以上接しなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "houki.q14.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。特殊建築物、階数が3以上である建築物等については、その敷地が接しなければならない道路の幅員、道路に接する部分の長さ等について、地方公共団体の条例により、制限を付加される場合がある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "houki.q14.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。景観重要建造物として指定された建築物については、市町村の条例により、道路に軒を突き出したまま大規模の修繕ができる場合がある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "houki.q14.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法上、接道と道路内建築について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "houki.q14.c08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。工事を施工するために現場に設ける仮設事務所の敷地は、道路に2メートル以上接しなければならない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "houki.q14.c09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「工事を施工するために現場に設ける仮設事務所の敷地は、道路に2メートル以上接しなければならない」という内容でした。工事現場に置く仮設事務所には、法85条によって第三章の規定が適用されない。法43条の接道義務は第三章にあり、設問の仮設事務所に2メートル以上の接道を要求しない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "houki.q14.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「高度利用地区内の自動車のみの交通の用に供する道路の上空に設けられる建築物は、原則として、特定行政庁の許可を受けなければ建築することができない」という内容でした。道路上空の建築は原則制限され、高度利用地区内の対象道路で建築するには所定の許可を要する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "houki.q14.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「特殊建築物、階数が3以上である建築物等については、その敷地が接しなければならない道路の幅員、道路に接する部分の長さ等について、地方公共団体の条例により、制限を付加される場合がある」という内容でした。特殊建築物や階数3以上などに対しては、地方公共団体が条例で道路幅員や接道長さの制限を付加できる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "houki.q14.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「景観重要建造物として指定された建築物については、市町村の条例により、道路に軒を突き出したまま大規模の修繕ができる場合がある」という内容でした。景観重要建造物は、条例で緩和が定められると道路へ突出する軒を残した修繕が可能になる場合がある。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "houki.q14.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "工事現場に置く仮設事務所には、法85条によって第三章の規定が適用されない。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "高度利用地区内の自動車のみの交通の用に供する道路の上空に設けられる建築物は、原則として、特定行政庁の許可を受けなければ建築することができない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q14.c10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "工事を施工するために現場に設ける仮設事務所の敷地は、道路に2m以上接しなければならない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "houki.q14.c09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "特殊建築物、階数が3以上である建築物等については、その敷地が接しなければならない道路の幅員、道路に接する部分の長さ等について、地方公共団体の条例により、制限を付加される場合がある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q14.c11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "景観重要建造物として指定された建築物については、市町村の条例により、道路に軒を突き出したまま大規模の修繕ができる場合がある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q14.c12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m",
+      "meaning": "数値の単位",
+      "reading": "メートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "houki.q14.c09",
+        "houki.q14.c13"
+      ],
+      "kind": "table",
+      "title": "接道と道路内建築",
+      "rows": [
+        [
+          "判断のポイント",
+          "工事現場に置く仮設事務所には、法85条によって第三章の規定が適用されない"
+        ],
+        [
+          "適用条件",
+          "法43条の接道義務は第三章にあり、設問の仮設事務所に2 m以上の接道を要求しない"
+        ]
+      ]
+    }
+  ]
+}

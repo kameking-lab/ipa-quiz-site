@@ -1,0 +1,240 @@
+{
+  "question_id": "kenchikushi1-2023-annual-kozo-q17",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2023-1st-gakka4_5.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2023-1st-gokakukijun.pdf",
+    "law_reference_date": "2023-01-01"
+  },
+  "original": {
+    "prompt": "鉄骨構造の設計に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "鋼材断面の幅厚比の規定は、局部座屈防止のために設けられたものであり、鋼材の降伏点に影響される。"
+      },
+      {
+        "label_official": "2",
+        "text": "角形鋼管を用いた柱は、横座屈を生じるおそれがないので、材長にかかわらず、許容曲げ応力度を許容引張応力度と同じ値とすることができる。"
+      },
+      {
+        "label_official": "3",
+        "text": "H形鋼(炭素鋼)の幅厚比の上限値は、骨組の塑性変形能力を確保するために定められたものであり、フランジに比べてウェブのほうが大きい。"
+      },
+      {
+        "label_official": "4",
+        "text": "大スパンの梁部材に降伏点の高い鋼材を用いることは、鉛直荷重による梁の弾性たわみを小さくする効果がある。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "鉄骨梁の弾性たわみについて、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "kozo.q17.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。鉄骨梁の弾性たわみ。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "kozo.q17.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "鉄骨構造の設計に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "kozo.q17.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。鋼材断面の幅厚比の規定は、局部座屈防止のために設けられたものであり、鋼材の降伏点に影響される。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kozo.q17.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。角形鋼管を用いた柱は、横座屈を生じるおそれがないので、材長にかかわらず、許容曲げ応力度を許容引張応力度と同じ値とすることができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kozo.q17.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エイチ形鋼、炭素鋼、の幅厚比の上限値は、骨組の塑性変形能力を確保するために定められたものであり、フランジに比べてウェブのほうが大きい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kozo.q17.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。大スパンの梁部材に降伏点の高い鋼材を用いることは、鉛直荷重による梁の弾性たわみを小さくする効果がある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kozo.q17.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "鉄骨梁の弾性たわみについて、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "kozo.q17.c08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。大スパンの梁部材に降伏点の高い鋼材を用いることは、鉛直荷重による梁の弾性たわみを小さくする効果がある。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kozo.q17.c09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「大スパンの梁部材に降伏点の高い鋼材を用いることは、鉛直荷重による梁の弾性たわみを小さくする効果がある」という内容でした。梁の弾性域のたわみは荷重、支点条件、スパンと曲げ剛性イーアイから求まる。断面を同じにして降伏点の高い鋼材へ変えても、ヤング係数が同程度なら弾性たわみはほぼ変わらない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kozo.q17.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「鋼材断面の幅厚比の規定は、局部座屈防止のために設けられたものであり、鋼材の降伏点に影響される」という内容でした。鋼材強度が高いほど降伏前に板が局部座屈しないよう、幅厚比に対する制限が変わる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kozo.q17.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「角形鋼管を用いた柱は、横座屈を生じるおそれがないので、材長にかかわらず、許容曲げ応力度を許容引張応力度と同じ値とすることができる」という内容でした。閉断面の角形鋼管は横座屈を生じにくく、曲げについて横座屈による低減を要しない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kozo.q17.c12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「エイチ形鋼、炭素鋼、の幅厚比の上限値は、骨組の塑性変形能力を確保するために定められたものであり、フランジに比べてウェブのほうが大きい」という内容でした。エイチ形鋼のフランジ板は端部が自由で、ウェブは両側が拘束されるため、通常ウェブの幅厚比上限が大きい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kozo.q17.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "梁の弾性域のたわみは荷重、支点条件、スパンと曲げ剛性イーアイから求まる。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "鋼材断面の幅厚比の規定は、局部座屈防止のために設けられたものであり、鋼材の降伏点に影響される。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q17.c10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "角形鋼管を用いた柱は、横座屈を生じるおそれがないので、材長にかかわらず、許容曲げ応力度を許容引張応力度と同じ値とすることができる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q17.c11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "H形鋼(炭素鋼)の幅厚比の上限値は、骨組の塑性変形能力を確保するために定められたものであり、フランジに比べてウェブのほうが大きい。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q17.c12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "大スパンの梁部材に降伏点の高い鋼材を用いることは、鉛直荷重による梁の弾性たわみを小さくする効果がある。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "kozo.q17.c09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "H",
+      "meaning": "英字・略号",
+      "reading": "エイチ"
+    },
+    {
+      "literal": "EI",
+      "meaning": "英字・略号",
+      "reading": "イーアイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "kozo.q17.c09",
+        "kozo.q17.c13"
+      ],
+      "kind": "table",
+      "title": "鉄骨梁の弾性たわみ",
+      "rows": [
+        [
+          "判断のポイント",
+          "梁の弾性域のたわみは荷重、支点条件、スパンと曲げ剛性EIから求まる"
+        ],
+        [
+          "適用条件",
+          "断面を同じにして降伏点の高い鋼材へ変えても、ヤング係数が同程度なら弾性たわみはほぼ変わらない"
+        ]
+      ]
+    }
+  ]
+}

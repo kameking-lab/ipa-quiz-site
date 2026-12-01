@@ -1,0 +1,231 @@
+{
+  "question_id": "kenchikushi1-2023-annual-houki-q18",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2023-1st-gakka3.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2023-1st-gokakukijun.pdf",
+    "law_reference_date": "2023-01-01"
+  },
+  "original": {
+    "prompt": "防火地域及び準防火地域内の建築物の新築に関する次の記述のうち、建築基準法上、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "防火地域内にある建築物で、外壁が耐火構造のものについては、その外壁を隣地境界線に接して設けることができる。"
+      },
+      {
+        "label_official": "2",
+        "text": "防火地域内においては、高さが1.5 mの看板で、建築物の屋上に設けるものは、その主要な部分を不燃材料で造り、又は覆わなければならない。"
+      },
+      {
+        "label_official": "3",
+        "text": "防火地域及び準防火地域にわたる建築物（過半が準防火地域内であり、防火地域外で防火壁で区画されていないもの）で、地上3階建ての事務所の用途に供するものは、耐火建築物若しくは準耐火建築物又はこれらと同等以上の延焼防止時間となる建築物としなければならない。"
+      },
+      {
+        "label_official": "4",
+        "text": "防火地域内の自動車車庫の用途に供する開放的簡易建築物の主要構造部である柱及びはりは、準耐火構造であるか、又は不燃材料で造らなければならない。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "建築基準法上、防火地域の境界について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "houki.q18.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。防火地域の境界。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "houki.q18.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "防火地域及び準防火地域内の建築物の新築に関する次の記述のうち、建築基準法上、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "houki.q18.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。防火地域内にある建築物で、外壁が耐火構造のものについては、その外壁を隣地境界線に接して設けることができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "houki.q18.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。防火地域内においては、高さが1.5メートルの看板で、建築物の屋上に設けるものは、その主要な部分を不燃材料で造り、又は覆わなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "houki.q18.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。防火地域及び準防火地域にわたる建築物、過半が準防火地域内であり、防火地域外で防火壁で区画されていないもの、で、地上3階建ての事務所の用途に供するものは、耐火建築物若しくは準耐火建築物又はこれらと同等以上の延焼防止時間となる建築物としなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "houki.q18.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。防火地域内の自動車車庫の用途に供する開放的簡易建築物の主要構造部である柱及びはりは、準耐火構造であるか、又は不燃材料で造らなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "houki.q18.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法上、防火地域の境界について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "houki.q18.c08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。防火地域及び準防火地域にわたる建築物、過半が準防火地域内であり、防火地域外で防火壁で区画されていないもの、で、地上3階建ての事務所の用途に供するものは、耐火建築物若しくは準耐火建築物又はこれらと同等以上の延焼防止時間となる建築物としなければならない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "houki.q18.c09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「防火地域及び準防火地域にわたる建築物、過半が準防火地域内であり、防火地域外で防火壁で区画されていないもの、で、地上3階建ての事務所の用途に供するものは、耐火建築物若しくは準耐火建築物又はこれらと同等以上の延焼防止時間となる建築物としなければならない」という内容でした。防火地域と準防火地域にまたがり、防火壁による区画もない場合は、建築物全体に防火地域の規定を適用する。地上3階建てなら、準耐火相当の性能だけでは足りない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "houki.q18.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「防火地域内にある建築物で、外壁が耐火構造のものについては、その外壁を隣地境界線に接して設けることができる」という内容でした。防火地域で耐火構造の外壁は、法63条により隣地境界線に接して設けることができる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "houki.q18.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「防火地域内においては、高さが1.5メートルの看板で、建築物の屋上に設けるものは、その主要な部分を不燃材料で造り、又は覆わなければならない」という内容でした。屋上の看板は高さが3メートル以下でも対象となる。防火地域内では主要な部分を不燃材料で造るか覆う。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "houki.q18.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「防火地域内の自動車車庫の用途に供する開放的簡易建築物の主要構造部である柱及びはりは、準耐火構造であるか、又は不燃材料で造らなければならない」という内容でした。防火地域内の開放的簡易建築物の柱と梁は、準耐火構造か不燃材料という要件に従う。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "houki.q18.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "防火地域と準防火地域にまたがり、防火壁による区画もない場合は、建築物全体に防火地域の規定を適用する。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "防火地域内にある建築物で、外壁が耐火構造のものについては、その外壁を隣地境界線に接して設けることができる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q18.c10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "防火地域内においては、高さが1.5 mの看板で、建築物の屋上に設けるものは、その主要な部分を不燃材料で造り、又は覆わなければならない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q18.c11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "防火地域及び準防火地域にわたる建築物（過半が準防火地域内であり、防火地域外で防火壁で区画されていないもの）で、地上3階建ての事務所の用途に供するものは、耐火建築物若しくは準耐火建築物又はこれらと同等以上の延焼防止時間となる建築物としなければならない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "houki.q18.c09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "防火地域内の自動車車庫の用途に供する開放的簡易建築物の主要構造部である柱及びはりは、準耐火構造であるか、又は不燃材料で造らなければならない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q18.c12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m",
+      "meaning": "数値の単位",
+      "reading": "メートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "houki.q18.c09",
+        "houki.q18.c13"
+      ],
+      "kind": "table",
+      "title": "防火地域の境界",
+      "rows": [
+        [
+          "判断のポイント",
+          "地上3階建てなら、準耐火相当の性能だけでは足りない"
+        ]
+      ]
+    }
+  ]
+}

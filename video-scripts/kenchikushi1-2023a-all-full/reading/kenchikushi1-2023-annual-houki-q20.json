@@ -1,0 +1,235 @@
+{
+  "question_id": "kenchikushi1-2023-annual-houki-q20",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2023-1st-gakka3.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2023-1st-gokakukijun.pdf",
+    "law_reference_date": "2023-01-01"
+  },
+  "original": {
+    "prompt": "次の記述のうち、建築基準法上、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "地上5階建ての事務所のみの用途に供する建築物において、防火区画に接する外壁については、外壁面から50 cm以上突出した準耐火構造のひさし、床、袖壁等で防火上有効に遮られている場合においては、当該外壁のうちこれらに接する部分を含み幅90 cm以上の部分を準耐火構造としなくてもよい。"
+      },
+      {
+        "label_official": "2",
+        "text": "病院の地階に設ける入院患者の談話のために使用される居室においては、採光のための窓その他の開口部の採光に有効な部分の面積を、その居室の床面積に対して1/10 以上としないことができる。"
+      },
+      {
+        "label_official": "3",
+        "text": "老人ホームにおけるエレベーターの昇降路の部分又は共用の廊下若しくは階段の用に供する部分の床面積が、当該老人ホームの床面積の合計の1/3 を超える場合においては、当該床面積の 1/3 を限度として、建築物の容積率の算定の基礎となる延べ面積に算入しないものとする。"
+      },
+      {
+        "label_official": "4",
+        "text": "階段の幅が3mを超える劇場の階段で、蹴上げが15 cm以下、かつ、踏面が30 cm以上のものにあっては、その中間に手すりを設けなくてもよい。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "建築基準法上、防火区画、容積率について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "houki.q20.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。防火区画、容積率。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "houki.q20.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述のうち、建築基準法上、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "houki.q20.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。地上5階建ての事務所のみの用途に供する建築物において、防火区画に接する外壁については、外壁面から50センチメートル以上突出した準耐火構造のひさし、床、袖壁等で防火上有効に遮られている場合においては、当該外壁のうちこれらに接する部分を含み幅90センチメートル以上の部分を準耐火構造としなくてもよい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "houki.q20.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。病院の地階に設ける入院患者の談話のために使用される居室においては、採光のための窓その他の開口部の採光に有効な部分の面積を、その居室の床面積に対して10分の1以上としないことができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "houki.q20.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。老人ホームにおけるエレベーターの昇降路の部分又は共用の廊下若しくは階段の用に供する部分の床面積が、当該老人ホームの床面積の合計の3分の1を超える場合においては、当該床面積の3分の1を限度として、建築物の容積率の算定の基礎となる延べ面積に算入しないものとする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "houki.q20.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。階段の幅が3メートルを超える劇場の階段で、蹴上げが15センチメートル以下、かつ、踏面が30センチメートル以上のものにあっては、その中間に手すりを設けなくてもよい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "houki.q20.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法上、防火区画、容積率について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "houki.q20.c08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。老人ホームにおけるエレベーターの昇降路の部分又は共用の廊下若しくは階段の用に供する部分の床面積が、当該老人ホームの床面積の合計の3分の1を超える場合においては、当該床面積の3分の1を限度として、建築物の容積率の算定の基礎となる延べ面積に算入しないものとする。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "houki.q20.c09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「老人ホームにおけるエレベーターの昇降路の部分又は共用の廊下若しくは階段の用に供する部分の床面積が、当該老人ホームの床面積の合計の3分の1を超える場合においては、当該床面積の3分の1を限度として、建築物の容積率の算定の基礎となる延べ面積に算入しないものとする」という内容でした。老人ホームの共用廊下、共用階段やエレベーターの昇降路の容積率算定上の不算入に、老人ホームの床面積の3分の1という上限はない。別の不算入規定と区別する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "houki.q20.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「地上5階建ての事務所のみの用途に供する建築物において、防火区画に接する外壁については、外壁面から50センチメートル以上突出した準耐火構造のひさし、床、袖壁等で防火上有効に遮られている場合においては、当該外壁のうちこれらに接する部分を含み幅90センチメートル以上の部分を準耐火構造としなくてもよい」という内容でした。準耐火構造で50センチメートル以上突出したひさし等が防火上有効に遮る場合は、外壁の90センチメートル以上の部分を準耐火構造とする扱いの例外となる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "houki.q20.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「病院の地階に設ける入院患者の談話のために使用される居室においては、採光のための窓その他の開口部の採光に有効な部分の面積を、その居室の床面積に対して10分の1以上としないことができる」という内容でした。病院の地階の居室は、所定の採光規定を適用しないことができる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "houki.q20.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「階段の幅が3メートルを超える劇場の階段で、蹴上げが15センチメートル以下、かつ、踏面が30センチメートル以上のものにあっては、その中間に手すりを設けなくてもよい」という内容でした。幅3メートル超の階段でも、蹴上げ15センチメートル以下かつ踏面30センチメートル以上なら、中間の手すりを省略できる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "houki.q20.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "老人ホームの共用廊下、共用階段やエレベーターの昇降路の容積率算定上の不算入に、老人ホームの床面積の3分の1という上限はない。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "地上5階建ての事務所のみの用途に供する建築物において、防火区画に接する外壁については、外壁面から50 cm以上突出した準耐火構造のひさし、床、袖壁等で防火上有効に遮られている場合においては、当該外壁のうちこれらに接する部分を含み幅90 cm以上の部分を準耐火構造としなくてもよい。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q20.c10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "病院の地階に設ける入院患者の談話のために使用される居室においては、採光のための窓その他の開口部の採光に有効な部分の面積を、その居室の床面積に対して1/10 以上としないことができる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q20.c11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "老人ホームにおけるエレベーターの昇降路の部分又は共用の廊下若しくは階段の用に供する部分の床面積が、当該老人ホームの床面積の合計の1/3 を超える場合においては、当該床面積の 1/3 を限度として、建築物の容積率の算定の基礎となる延べ面積に算入しないものとする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "houki.q20.c09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "階段の幅が3mを超える劇場の階段で、蹴上げが15 cm以下、かつ、踏面が30 cm以上のものにあっては、その中間に手すりを設けなくてもよい。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q20.c12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    },
+    {
+      "literal": "cm",
+      "meaning": "数値の単位",
+      "reading": "センチメートル"
+    },
+    {
+      "literal": "1/10",
+      "meaning": "数値の分数",
+      "reading": "10分の1"
+    },
+    {
+      "literal": "1/3",
+      "meaning": "数値の分数",
+      "reading": "3分の1"
+    },
+    {
+      "literal": "m",
+      "meaning": "数値の単位",
+      "reading": "メートル"
+    }
+  ]
+}
