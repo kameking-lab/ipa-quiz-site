@@ -1,0 +1,254 @@
+{
+  "question_id": "kokka-ippan-kou-2023-annual-tekisei-q048",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000010523.pdf#page=4",
+    "answer_url": "https://www.jinji.go.jp/content/000010523.pdf#page=10"
+  },
+  "original": {
+    "prompt": "手引の大文字の行と小文字の列を使い、次の3組を順に仮名へ置き換えよ。",
+    "conditions": [
+      "Bc　Cd　Ac\n\n｜a｜b｜c｜d\nA｜す｜さ｜り｜あ\nB｜る｜お｜の｜せ\nC｜つ｜う｜ゆ｜に"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "のうさ"
+      },
+      {
+        "label_official": "2",
+        "text": "のうり"
+      },
+      {
+        "label_official": "3",
+        "text": "のにさ"
+      },
+      {
+        "label_official": "4",
+        "text": "のにり"
+      },
+      {
+        "label_official": "5",
+        "text": "ゆにさ"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "大文字と小文字の3組を仮名に置き換えた結果を1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q48.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問48。文字の対応表。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q48.prompt01",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "手引の大文字の行と小文字の列を使い、次の3組を順に仮名へ置き換えよ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q48.condition02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "読む順番。大文字のビーと小文字のシー、大文字のシーと小文字のディー、大文字のエーと小文字のシー。小文字の列。エー、ビー、シー、ディー。大文字のエーの行。ひらがなのす、ひらがなのさ、ひらがなのり、ひらがなのあ。大文字のビーの行。ひらがなのる、ひらがなのお、ひらがなのの、ひらがなのせ。大文字のシーの行。ひらがなのつ、ひらがなのう、ひらがなのゆ、ひらがなのに。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q48.choice03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ひらがなのの、ひらがなのう、ひらがなのさ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q48.choice04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ひらがなのの、ひらがなのう、ひらがなのり。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q48.choice05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ひらがなのの、ひらがなのに、ひらがなのさ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q48.choice06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ひらがなのの、ひらがなのに、ひらがなのり。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q48.choice07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ひらがなのゆ、ひらがなのに、ひらがなのさ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q48.ask08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "大文字と小文字の3組を仮名に置き換えた結果を1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q48.reveal09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。ひらがなのの、ひらがなのに、ひらがなのり。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q48.reason10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は『ひらがなのの、ひらがなのに、ひらがなのり』という内容でした。最初の大文字で行、次の小文字で列を決め、両方が交わる1文字を読みます。大文字のビーと小文字のシーが交わるのは、ひらがなののです。大文字のシーと小文字のディーが交わるのは、ひらがなのにです。大文字のエーと小文字のシーが交わるのは、ひらがなのりです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q48.summary11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "3組は、出てきた順に読みます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "のうさ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q48.reason10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "のうり",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q48.reason10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "のにさ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q48.reason10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "のにり",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q48.reason10"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ゆにさ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q48.reason10"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q48.reason10"
+      ],
+      "kind": "steps",
+      "title": "文字の対応表",
+      "rows": [
+        [
+          "Bc",
+          "の"
+        ],
+        [
+          "Cd",
+          "に"
+        ],
+        [
+          "Ac",
+          "り"
+        ]
+      ],
+      "progressive": true,
+      "caption": "文字の対応表"
+    }
+  ]
+}

@@ -1,0 +1,272 @@
+{
+  "question_id": "kokka-ippan-kou-2023-annual-tekisei-q063",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000010523.pdf#page=6",
+    "answer_url": "https://www.jinji.go.jp/content/000010523.pdf#page=10"
+  },
+  "original": {
+    "prompt": "集計表の右端と下端はそれぞれ行と列の合計を示す。■と●にも数が入るとして、「？」に当てはまる数を選べ。",
+    "conditions": [
+      "?｜24｜■\n●｜23｜49\n36｜47｜83"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "10"
+      },
+      {
+        "label_official": "2",
+        "text": "14"
+      },
+      {
+        "label_official": "3",
+        "text": "18"
+      },
+      {
+        "label_official": "4",
+        "text": "22"
+      },
+      {
+        "label_official": "5",
+        "text": "26"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "クエスチョンマークに当てはまる数を1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q63.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問63。集計表の空欄。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q63.prompt01",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "集計表の右端と下端はそれぞれ行と列の合計を示す。黒い四角と黒い丸にも数が入るとして、「クエスチョンマーク」に当てはまる数を選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q63.condition02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "1行目。クエスチョンマーク、24、黒い四角。2行目。黒い丸、23、49。3行目。36、47、83。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q63.choice03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。10。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q63.choice04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。14。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q63.choice05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。18。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q63.choice06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。22。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q63.choice07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。26。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q63.ask08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "クエスチョンマークに当てはまる数を1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q63.reveal09",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。10。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q63.reason10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は『10』という内容でした。右端は行の合計、下端は列の合計です。条件を確かめます。総合計は83。2行の合計は49。1行2列は24。総合計の83から2行の合計の49を引くと、1行の合計が34になります。1行の合計の34から1行2列の24を引くと、1行1列が10になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q63.summary11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "足りない値は合計からもう片方を引いて求め、行と列をつなげます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "10",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q63.reason10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "14",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q63.reason10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "18",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q63.reason10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "22",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q63.reason10"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "26",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q63.reason10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "■",
+      "meaning": "黒い四角",
+      "reading": "黒い四角"
+    },
+    {
+      "literal": "●",
+      "meaning": "黒い丸",
+      "reading": "黒い丸"
+    },
+    {
+      "literal": "？",
+      "meaning": "クエスチョンマーク",
+      "reading": "クエスチョンマーク"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q63.reason10"
+      ],
+      "kind": "calc",
+      "title": "集計表の空欄",
+      "rows": [
+        [
+          "1行の合計",
+          "83 − 49 ＝ 34"
+        ],
+        [
+          "1行1列",
+          "34 − 24 ＝ 10"
+        ]
+      ],
+      "progressive": false,
+      "caption": "集計表の空欄",
+      "pinned_numbers": [
+        "総合計 83",
+        "2行の合計 49",
+        "1行2列 24"
+      ]
+    }
+  ]
+}
