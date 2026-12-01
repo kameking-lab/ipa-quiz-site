@@ -1,0 +1,331 @@
+{
+  "question_id": "kenchikushi2-2026-annual-IV-q8",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/R8_2k_3_4.pdf",
+    "answer_url": "https://www.jaeic.or.jp/.assets/R08_2k_gokakukizyun.pdf",
+    "paper_page": 16,
+    "question_path": "data/qualification-staging/kenchikushi2/2026-IV.ts",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "鉄筋工事に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "鉄筋の種類がSD345の径が同じガス圧接継手の外観試験において、圧接部における鉄筋中心軸の偏心量が鉄筋径の1/6であったので、合格とした。"
+      },
+      {
+        "label_official": "2",
+        "text": "屋根スラブの下端筋として用いるD13の鉄筋の直線定着の長さは、特記がなかったので、130mmとした。"
+      },
+      {
+        "label_official": "3",
+        "text": "特記がない場合の帯筋の加工寸法の検査において、加工後の外側寸法の誤差が+5mmであったので、合格とした。"
+      },
+      {
+        "label_official": "4",
+        "text": "フックのある重ね継手の長さには、末端のフック部分の長さを含めなかった。"
+      },
+      {
+        "label_official": "5",
+        "text": "重ね継手の長さの指定が45dであったので、D10とD13との重ね継手の長さは450mmとした。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "鉄筋工事について、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。鉄筋工事。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "鉄筋工事に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、鉄筋の種類がエスディー345の径が同じガス圧接継手の外観試験において、圧接部における鉄筋中心軸の偏心量が鉄筋径の6分の1であったので、合格とした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、屋根スラブの下端筋として用いるディー13の鉄筋の直線定着の長さは、特記がなかったので、130ミリメートルとした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、特記がない場合の帯筋の加工寸法の検査において、加工後の外側寸法の誤差がプラス5ミリメートルであったので、合格とした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、フックのある重ね継手の長さには、末端のフック部分の長さを含めなかった。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、重ね継手の長さの指定が45ディーであったので、ディー10とディー13との重ね継手の長さは450ミリメートルとした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "鉄筋工事について、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。屋根スラブの下端筋として用いるディー13の鉄筋の直線定着の長さは、特記がなかったので、130ミリメートルとした。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "小梁、スラブの下端筋の直線定着は、一般に10ディー以上かつ150ミリメートル以上。ディー13の10ディーは130ミリメートルだが、150ミリメートルの下限も満たす必要がある。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。同径のガス圧接継手の中心軸偏心量は、一般に鉄筋径の5分の1以下とする。6分の1は5分の1より小さいため許容範囲内である。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。帯筋の加工後の外側寸法の許容誤差は一般にプラスマイナス5ミリメートルであり、プラス5ミリメートルはその範囲内である。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。フックあり重ね継手の長さは直線部で確保し、末端のフック部分の長さは重ね継手長さに算入しない。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。異径鉄筋の重ね継手長さのディーは細いほうの呼び名の数値を用いる。ディー10とディー13なら45かける10イコール450ミリメートルとなる。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "小梁、スラブの下端筋の直線定着は、一般に10ディー以上かつ150ミリメートル以上。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "鉄筋の種類がSD345の径が同じガス圧接継手の外観試験において、圧接部における鉄筋中心軸の偏心量が鉄筋径の1/6であったので、合格とした。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "屋根スラブの下端筋として用いるD13の鉄筋の直線定着の長さは、特記がなかったので、130mmとした。",
+      "error_span": "屋根スラブの下端筋として用いるD13の鉄筋の直線定着の長さは、特記がなかったので、130mmとした。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "特記がない場合の帯筋の加工寸法の検査において、加工後の外側寸法の誤差が+5mmであったので、合格とした。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "フックのある重ね継手の長さには、末端のフック部分の長さを含めなかった。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "重ね継手の長さの指定が45dであったので、D10とD13との重ね継手の長さは450mmとした。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1/6",
+      "meaning": "分子と分母を持つ分数",
+      "reading": "6分の1"
+    },
+    {
+      "literal": "SD",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エスディー"
+    },
+    {
+      "literal": "mm",
+      "meaning": "測定単位",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "D",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "ディー"
+    },
+    {
+      "literal": "+",
+      "meaning": "加算または正符号",
+      "reading": "プラス"
+    },
+    {
+      "literal": "d",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "ディー"
+    },
+    {
+      "literal": "1/5",
+      "meaning": "分子と分母を持つ分数",
+      "reading": "5分の1"
+    },
+    {
+      "literal": "±",
+      "meaning": "正負両方",
+      "reading": "プラスマイナス"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "かける"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "イコール"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "小梁・スラブの下端筋の直線定着は、一般に10d以上かつ150 mm以上。D13の10dは130 mmだが、150 mmの下限も満たす必要がある。",
+      "source": "https://www.mlit.go.jp/gobuild/content/001888816.pdf"
+    }
+  ]
+}

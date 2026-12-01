@@ -1,0 +1,286 @@
+{
+  "question_id": "kenchikushi2-2026-annual-IV-q14",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/R8_2k_3_4.pdf",
+    "answer_url": "https://www.jaeic.or.jp/.assets/R08_2k_gokakukizyun.pdf",
+    "paper_page": 19,
+    "question_path": "data/qualification-staging/kenchikushi2/2026-IV.ts",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "ALCパネル工事に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "外壁パネルを横壁アンカー構法で取り付けるに当たり、自重受け金物は、パネル積上げ段数6段ごとに設けた。"
+      },
+      {
+        "label_official": "2",
+        "text": "外壁パネルを縦壁ロッキング構法で取り付けるに当たり、床パネルとの取り合い部分の隙間には、外壁パネルに絶縁材を張り付けたうえで、セメントモルタルを充塡した。"
+      },
+      {
+        "label_official": "3",
+        "text": "外壁パネルの短辺小口相互の接合部は伸縮目地とし、特記がなかったので、目地幅は10mmとした。"
+      },
+      {
+        "label_official": "4",
+        "text": "雨掛り部分のパネルの目地には、シーリング材を充塡した。"
+      },
+      {
+        "label_official": "5",
+        "text": "パネルの補修に当たり、補修用モルタルとパネルとの付着性を確保するために、補修下地を補修用シーラーで処理した。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "エーエルシーパネル工事について、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。エーエルシーパネル工事。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーエルシーパネル工事に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、外壁パネルを横壁アンカー構法で取り付けるに当たり、自重受け金物は、パネル積上げ段数6段ごとに設けた。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、外壁パネルを縦壁ロッキング構法で取り付けるに当たり、床パネルとの取り合い部分の隙間には、外壁パネルに絶縁材を張り付けたうえで、セメントモルタルを充塡した。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、外壁パネルの短辺小口相互の接合部は伸縮目地とし、特記がなかったので、目地幅は10ミリメートルとした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、雨掛り部分のパネルの目地には、シーリング材を充塡した。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、パネルの補修に当たり、補修用モルタルとパネルとの付着性を確保するために、補修下地を補修用シーラーで処理した。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エーエルシーパネル工事について、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。外壁パネルを横壁アンカー構法で取り付けるに当たり、自重受け金物は、パネル積上げ段数6段ごとに設けた。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "横壁アンカー構法の自重受け金物は、パネル積上げ5段以下ごとに設ける。6段ごととする1では受金物間の積上げ段数が多過ぎる。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。縦壁ロッキング構法のスラブ取合い部では、パネルの動きを拘束しないよう絶縁材を入れ、モルタル等を充塡する。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。外壁パネル短辺小口相互の接合部は伸縮目地とする。特記がない場合の目地幅10から20ミリメートルの範囲に10ミリメートルは含まれる。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。雨掛りのパネル目地にはシーリング材を充塡し、外部からの雨水の浸入を防ぐ。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。補修用シーラーで下地を処理し、パネルの吸水等を調整して補修モルタルとの付着を確保する。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "横壁アンカー構法の自重受け金物は、パネル積上げ5段以下ごとに設ける。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "外壁パネルを横壁アンカー構法で取り付けるに当たり、自重受け金物は、パネル積上げ段数6段ごとに設けた。",
+      "error_span": "外壁パネルを横壁アンカー構法で取り付けるに当たり、自重受け金物は、パネル積上げ段数6段ごとに設けた。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "外壁パネルを縦壁ロッキング構法で取り付けるに当たり、床パネルとの取り合い部分の隙間には、外壁パネルに絶縁材を張り付けたうえで、セメントモルタルを充塡した。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "外壁パネルの短辺小口相互の接合部は伸縮目地とし、特記がなかったので、目地幅は10mmとした。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "雨掛り部分のパネルの目地には、シーリング材を充塡した。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "パネルの補修に当たり、補修用モルタルとパネルとの付着性を確保するために、補修下地を補修用シーラーで処理した。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ALC",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エーエルシー"
+    },
+    {
+      "literal": "mm",
+      "meaning": "測定単位",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "～",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "横壁アンカー構法の自重受け金物は、パネル積上げ5段以下ごとに設ける。6段ごととする1では受金物間の積上げ段数が多過ぎる。",
+      "source": "https://www.mlit.go.jp/gobuild/content/001888816.pdf"
+    }
+  ]
+}

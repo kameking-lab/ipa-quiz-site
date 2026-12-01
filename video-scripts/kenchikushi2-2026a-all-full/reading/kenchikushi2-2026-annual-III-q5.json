@@ -1,0 +1,373 @@
+{
+  "question_id": "kenchikushi2-2026-annual-III-q5",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/R8_2k_3_4.pdf",
+    "answer_url": "https://www.jaeic.or.jp/.assets/R08_2k_gokakukizyun.pdf",
+    "paper_page": 5,
+    "question_path": "data/qualification-staging/kenchikushi2/2026-III.ts",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "図のような外力を受ける静定トラスにおいて、部材Aに生じる軸方向力の値として、正しいものは、次のうちどれか。ただし、軸方向力は、引張力を「+」、圧縮力を「-」とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "−3√2 kN"
+      },
+      {
+        "label_official": "2",
+        "text": "−√2 kN"
+      },
+      {
+        "label_official": "3",
+        "text": "0 kN"
+      },
+      {
+        "label_official": "4",
+        "text": "+√2 kN"
+      },
+      {
+        "label_official": "5",
+        "text": "+3√2 kN"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "静定トラスの部材エーに生じる軸方向力として、正しいものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。静定トラス。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のような外力を受ける静定トラスにおいて、部材エーに生じる軸方向力の値として、正しいものは、次のうちどれか。ただし、軸方向力は、引張力をプラス、圧縮力を、とする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-4",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "スパン6メートル、高さ2メートル、2メートル間隔3区画の静定トラス。左端下がピン、右端下がローラー支持。左から2メートルの上弦節点に下向き3キロニュートン。部材エーはこの節点から右下の節点への斜材。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、マイナス3かけるルート2キロニュートン。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、マイナスルート2キロニュートン。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、0キロニュートン。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、プラスルート2キロニュートン。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、プラス3かけるルート2キロニュートン。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "静定トラスの部材エーに生じる軸方向力として、正しいものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-11",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。マイナスルート2キロニュートンです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "全体の釣合いから右支点反力は3かける6分の2イコール1キロニュートン。部材エーを切る断面で右側の鉛直力の釣合いを取ると、エヌ、添字エーサイン45度イコールマイナス1キロニュートン。エヌ、添字エーイコールマイナスルート2キロニュートンで圧縮となる。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。不正解。マイナス3かけるルート2キロニュートンではない。部材エーが負担する鉛直成分は荷重3キロニュートンの全量ではなく、右支点反力の1キロニュートンに対応する。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。不正解。部材エーは零部材ではない。右支点反力1キロニュートンを切断面の斜材の鉛直成分で釣り合わせるため、軸力が生じる。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。不正解。絶対値ルート2キロニュートンは合っているが、符号が逆。右側部分で右支点の上向き反力を打ち消すには、部材エーは圧縮となる。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。不正解。引張りではなく圧縮で、絶対値も3かけるルート2キロニュートンではない。右支点反力1キロニュートンと斜材の45度からマイナスルート2キロニュートンを求める。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-17",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "全体の釣合いから右支点反力は3かける6分の2イコール1キロニュートン。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "−3√2 kN",
+      "error_span": "−3√2 kN",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "−√2 kN",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "0 kN",
+      "error_span": "0 kN",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "+√2 kN",
+      "error_span": "+√2 kN",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-15"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "+3√2 kN",
+      "error_span": "+3√2 kN",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-16"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "+",
+      "meaning": "加算または正符号",
+      "reading": "プラス"
+    },
+    {
+      "literal": "A",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エー"
+    },
+    {
+      "literal": "-",
+      "meaning": "項目・型番の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "m",
+      "meaning": "測定単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "kN",
+      "meaning": "測定単位",
+      "reading": "キロニュートン"
+    },
+    {
+      "literal": "√2",
+      "meaning": "係数と平方根の積",
+      "reading": "かけるルート2"
+    },
+    {
+      "literal": "−",
+      "meaning": "減算または負符号",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "√2",
+      "meaning": "平方根",
+      "reading": "ルート2"
+    },
+    {
+      "literal": "sin",
+      "meaning": "略語・用語の読み",
+      "reading": "サイン"
+    },
+    {
+      "literal": "°",
+      "meaning": "測定単位",
+      "reading": "度"
+    },
+    {
+      "literal": "N_A",
+      "meaning": "添字",
+      "reading": "エヌ、添字エー"
+    },
+    {
+      "literal": "2/6",
+      "meaning": "分子と分母を持つ分数",
+      "reading": "6分の2"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "かける"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "イコール"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ]
+}

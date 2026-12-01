@@ -1,0 +1,293 @@
+{
+  "question_id": "kenchikushi2-2026-annual-IV-q10",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/R8_2k_3_4.pdf",
+    "answer_url": "https://www.jaeic.or.jp/.assets/R08_2k_gokakukizyun.pdf",
+    "paper_page": 17,
+    "question_path": "data/qualification-staging/kenchikushi2/2026-IV.ts",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "コンクリート工事に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "コンクリート打込み後の有害なひび割れ及びたわみの有無については、支保工を取り外した後に確認した。"
+      },
+      {
+        "label_official": "2",
+        "text": "レディーミクストコンクリートの受入検査において、指定したスランプ18cmに対して、スランプが16cmであったので、合格とした。"
+      },
+      {
+        "label_official": "3",
+        "text": "コンクリートの打込みにおいて、同一区画の打込み継続中における打重ね時間の間隔は、外気温が26°Cであったので、先に打ち込まれたコンクリートが再振動可能な120分以内とした。"
+      },
+      {
+        "label_official": "4",
+        "text": "コンクリートのポンプによる圧送に先立ち、コンクリートの品質の変化を防止するために、富調合のセメントモルタルを圧送した。"
+      },
+      {
+        "label_official": "5",
+        "text": "構造体コンクリートの圧縮強度の判定において、任意の運搬車1台からコンクリート試料を採取して、3個の供試体を作製した。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "コンクリート工事について、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。コンクリート工事。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "コンクリート工事に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、コンクリート打込み後の有害なひび割れ及びたわみの有無については、支保工を取り外した後に確認した。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、レディーミクストコンクリートの受入検査において、指定したスランプ18センチメートルに対して、スランプが16センチメートルであったので、合格とした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、コンクリートの打込みにおいて、同一区画の打込み継続中における打重ね時間の間隔は、外気温が26度であったので、先に打ち込まれたコンクリートが再振動可能な120分以内とした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、コンクリートのポンプによる圧送に先立ち、コンクリートの品質の変化を防止するために、富調合のセメントモルタルを圧送した。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、構造体コンクリートの圧縮強度の判定において、任意の運搬車1台からコンクリート試料を採取して、3個の供試体を作製した。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "コンクリート工事について、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。構造体コンクリートの圧縮強度の判定において、任意の運搬車1台からコンクリート試料を採取して、3個の供試体を作製した。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "構造体コンクリートの強度判定用の3個の供試体は、原則適切な間隔をあけた3台の運搬車から各1個作製する。任意の1台だけから3個を作るのは調合管理強度用の採取と混同している。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。支保工取外し後に部材が自重等を負担する状態で、有害なひび割れ、たわみの有無を確認する。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。指定スランプ18センチメートルの一般的な許容差はプラスマイナス2.5センチメートル。16センチメートルは15.5から20.5センチメートルの範囲内である。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。令和7年版の標準仕様書では打重ね時間を先に打ち込んだコンクリートの再振動可能時間以内とする。本肢は120分以内が再振動可能と確認された条件であり、旧来の気温別時間を一律に当てはめない。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。ポンプ圧送前の先送りモルタルは、配管内面を潤滑し、後続コンクリートの品質変化や閉塞を抑える。構造体に混入させないよう処理する。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[5]",
+      "say": "構造体コンクリートの強度判定用の3個の供試体は、原則適切な間隔をあけた3台の運搬車から各1個作製する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "コンクリート打込み後の有害なひび割れ及びたわみの有無については、支保工を取り外した後に確認した。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "レディーミクストコンクリートの受入検査において、指定したスランプ18cmに対して、スランプが16cmであったので、合格とした。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "コンクリートの打込みにおいて、同一区画の打込み継続中における打重ね時間の間隔は、外気温が26°Cであったので、先に打ち込まれたコンクリートが再振動可能な120分以内とした。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "コンクリートのポンプによる圧送に先立ち、コンクリートの品質の変化を防止するために、富調合のセメントモルタルを圧送した。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "構造体コンクリートの圧縮強度の判定において、任意の運搬車1台からコンクリート試料を採取して、3個の供試体を作製した。",
+      "error_span": "構造体コンクリートの圧縮強度の判定において、任意の運搬車1台からコンクリート試料を採取して、3個の供試体を作製した。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "cm",
+      "meaning": "測定単位",
+      "reading": "センチメートル"
+    },
+    {
+      "literal": "°C",
+      "meaning": "測定単位",
+      "reading": "度"
+    },
+    {
+      "literal": "～",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "±",
+      "meaning": "正負両方",
+      "reading": "プラスマイナス"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "構造体コンクリートの強度判定用の3個の供試体は、原則適切な間隔をあけた3台の運搬車から各1個作製する。任意の1台だけから3個を作るのは調合管理強度用の採取と混同している。",
+      "source": "https://www.mlit.go.jp/gobuild/content/001888816.pdf"
+    }
+  ]
+}

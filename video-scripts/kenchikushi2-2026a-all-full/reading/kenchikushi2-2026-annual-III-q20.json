@@ -1,0 +1,290 @@
+{
+  "question_id": "kenchikushi2-2026-annual-III-q20",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/R8_2k_3_4.pdf",
+    "answer_url": "https://www.jaeic.or.jp/.assets/R08_2k_gokakukizyun.pdf",
+    "paper_page": 11,
+    "question_path": "data/qualification-staging/kenchikushi2/2026-III.ts",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "建築材料として使用される木材及び木質材料に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "JISにおいて、繊維板は、密度、用途及び製法によってインシュレーションボード、ミディアムデンシティファイバーボード(MDF)、ハードボードに分類される。"
+      },
+      {
+        "label_official": "2",
+        "text": "木材に一定の荷重を継続して載荷すると、時間の経過に伴って変形が徐々に増加していくクリープが生じる。"
+      },
+      {
+        "label_official": "3",
+        "text": "含水率が繊維飽和点以上の木材において、膨張・収縮は、ほぼ含水率に比例する。"
+      },
+      {
+        "label_official": "4",
+        "text": "単板積層材(LVL)は、一般に、厚さ2～6mm程度の単板の繊維方向をほぼ平行にして積層接着したものである。"
+      },
+      {
+        "label_official": "5",
+        "text": "耐腐朽性及び耐蟻性が高い木材として、ヒバ、ベイヒバ等がある。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "建築材料として使用される木材及び木質材料について、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。建築材料。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築材料として使用される木材及び木質材料に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、ジェーアイエスにおいて、繊維板は、密度、用途及び製法によってインシュレーションボード、ミディアムデンシティファイバーボード、エムディーエフ、ハードボードに分類される。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、木材に一定の荷重を継続して載荷すると、時間の経過に伴って変形が徐々に増加していくクリープが生じる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、含水率が繊維飽和点以上の木材において、膨張、収縮は、ほぼ含水率に比例する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、単板積層材、エルブイエル、は、一般に、厚さ2から6ミリメートル程度の単板の繊維方向をほぼ平行にして積層接着したものである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、耐腐朽性及び耐蟻性が高い木材として、ヒバ、ベイヒバ等がある。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築材料として使用される木材及び木質材料について、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。含水率が繊維飽和点以上の木材において、膨張、収縮は、ほぼ含水率に比例する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "木材の膨張、収縮が含水率変化に応じて生じるのは主として繊維飽和点以下。繊維飽和点以上では自由水が増減するため、寸法変化は小さい。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。繊維板は密度や製法等により、インシュレーションボード、エムディーエフ、ハードボードに分類され、用途に応じて選定する。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。木材には持続荷重の下で時間とともに変形が進むクリープが生じる。長期たわみ等ではこの影響を考慮する。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。エルブイエルは薄い単板を、繊維方向をほぼ平行にそろえて積層接着する材料。一般的な合板の交互直交積層と区別する。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。ヒバやベイヒバは心材の耐腐朽性、耐蟻性が高い樹種として用いられる。実際の耐久性は使用部位や水分条件にも左右される。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "木材の膨張、収縮が含水率変化に応じて生じるのは主として繊維飽和点以下。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "繊維板は",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "木材に一定の荷重を継続して載荷すると、時間の経過に伴って変形が徐々に増加していくクリープが生じる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "含水率が繊維飽和点以上の木材において、膨張・収縮は、ほぼ含水率に比例する。",
+      "error_span": "含水率が繊維飽和点以上の木材において、膨張・収縮は、ほぼ含水率に比例する。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "単板積層材(LVL)は、一般に、厚さ2～6mm程度の単板の繊維方向をほぼ平行にして積層接着したものである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "耐腐朽性及び耐蟻性が高い木材として、ヒバ、ベイヒバ等がある。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "JIS",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "ジェーアイエス"
+    },
+    {
+      "literal": "MDF",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エムディーエフ"
+    },
+    {
+      "literal": "mm",
+      "meaning": "測定単位",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "～",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "LVL",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エルブイエル"
+    }
+  ]
+}
