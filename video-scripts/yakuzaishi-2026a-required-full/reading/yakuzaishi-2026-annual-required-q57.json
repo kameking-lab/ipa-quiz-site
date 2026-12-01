@@ -130,7 +130,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。サクビトリルバルサルタンです。",
+      "say": "正解は4番。サクビトリルバルサルタンとの併用が禁忌です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -141,7 +141,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "サクビトリルバルサルタンは、ネプリライシン阻害薬とアンジオテンシン受容体拮抗薬の配合薬です。エーシーイー阻害薬と併用するとブラジキニンの分解が抑制され、血管浮腫のリスクが高まるため併用禁忌です。",
+      "say": "4番に含まれるサクビトリルは、ネプリライシンを阻害します。エーシーイー阻害薬と一緒に使うと、ブラジキニンを分解する複数の経路が抑えられ、血管浮腫の危険が高まります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -151,7 +151,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。アゾセミドはループ利尿薬です。エーシーイー阻害薬服用中の患者への投与が禁忌とされる薬ではないため、誤りです。",
+      "say": "1番のアゾセミドは、腎臓に働いて尿を増やすループ利尿薬です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -162,7 +162,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。イバブラジンは洞結節のエイチシーエヌチャネルを阻害して心拍数を下げる薬です。エーシーイー阻害薬服用中の患者への投与が禁忌とされる薬ではないため、誤りです。",
+      "say": "2番のイバブラジンは、洞結節のイオンチャネルに働いて心拍数を下げます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。カルベジロールはα・β遮断薬です。エーシーイー阻害薬服用中の患者への投与が禁忌とされる薬ではないため、誤りです。",
+      "say": "3番のカルベジロールは、アルファ受容体とベータ受容体を遮断します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -184,7 +184,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。ダパグリフロジンはエスジーエルティー2阻害薬です。エーシーイー阻害薬服用中の患者への投与が禁忌とされる薬ではないため、誤りです。",
+      "say": "5番のダパグリフロジンは、腎臓で糖を再吸収するエスジーエルティー2を阻害します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -195,7 +195,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "エーシーイー阻害薬と併用するとブラジキニンの分解が抑制され、血管浮腫のリスクが高まるため併用禁忌です。",
+      "say": "ブラジキニンの分解が重ねて抑えられる組合せを避けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -207,24 +207,24 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "アゾセミド",
-      "error_span": "アゾセミド",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "イバブラジン",
-      "error_span": "イバブラジン",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "カルベジロール",
-      "error_span": "カルベジロール",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -239,8 +239,8 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ダパグリフロジン",
-      "error_span": "ダパグリフロジン",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -248,6 +248,28 @@
     {
       "claim": "サクビトリルバルサルタンの電子添文における併用禁忌。",
       "source": "https://www.pmda.go.jp/PmdaSearch/rdDetail/iyaku/2190041F1027_1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "ACE阻害薬と組み合わせられない薬",
+      "rows": [
+        [
+          "4番の配合",
+          "サクビトリルはネプリライシン阻害、バルサルタンはARB"
+        ],
+        [
+          "ACE阻害薬と併用",
+          "ブラジキニンを分解する複数の経路が抑制される"
+        ],
+        [
+          "起こり得る害",
+          "血管浮腫のリスクが高くなるため併用禁忌"
+        ]
+      ],
+      "caption": "配合薬の成分ごとの作用から禁忌の理由を考える"
     }
   ]
 }

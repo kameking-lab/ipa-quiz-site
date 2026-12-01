@@ -135,7 +135,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。シナプス小胞タンパク質2エー、エスブイ2エーです。",
+      "say": "正解は2番。シナプス小胞タンパク質2エーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "レベチラセタムは、シナプス小胞タンパク質2エー、エスブイ2エーに結合します。神経伝達物質の放出を調節することで、抗てんかん作用を示します。",
+      "say": "2番のエスブイ2エーは、神経が信号物質を出す小さな袋にあります。レベチラセタムがそこに結合すると、神経伝達物質の放出が調節され、発作を抑えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +156,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。電位依存性ナトリウムイオンチャネルの遮断はフェニトイン、カルバマゼピンなどの作用機序です。",
+      "say": "1番のナトリウムチャネルを遮断する薬には、フェニトインなどがあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -167,7 +167,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。エヌエムディーエー受容体は主な作用点ではありません。",
+      "say": "3番のエヌエムディーエー受容体はグルタミン酸の受容体です。小胞のエスブイ2エーとは場所も働きも違います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -178,7 +178,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。炭酸脱水酵素の阻害はアセタゾラミドなどに関連する機序で、レベチラセタムの主作用点ではありません。",
+      "say": "4番の炭酸脱水酵素は、アセタゾラミドなどが阻害します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -189,7 +189,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。ギャバトランスアミナーゼの阻害はビガバトリンの機序で、レベチラセタムとは異なります。",
+      "say": "5番のギャバトランスアミナーゼは、ギャバを分解する酵素です。ビガバトリンなどが阻害します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -200,7 +200,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "神経伝達物質の放出を調節することで、抗てんかん作用を示します。",
+      "say": "この薬の作用点は、神経から信号が出るときに使う小胞のタンパク質です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -212,8 +212,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "電位依存性 Na+ チャネル",
-      "error_span": "電位依存性 Na+ チャネル",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -228,24 +228,24 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "グルタミン酸 NMDA 受容体",
-      "error_span": "グルタミン酸 NMDA 受容体",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "炭酸脱水酵素",
-      "error_span": "炭酸脱水酵素",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "γ-アミノ酪酸（GABA）トランスアミナーゼ",
-      "error_span": "γ-アミノ酪酸（GABA）トランスアミナーゼ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -254,6 +254,32 @@
       "literal": "+",
       "meaning": "加算",
       "reading": "足す"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "抗てんかん薬が放出を調節する場所",
+      "rows": [
+        [
+          "レベチラセタム",
+          "小胞のSV2Aに結合し、伝達物質の放出を調節"
+        ],
+        [
+          "フェニトインなど",
+          "電位依存性Na⁺チャネルを遮断"
+        ],
+        [
+          "アセタゾラミド",
+          "炭酸脱水酵素を阻害"
+        ],
+        [
+          "ビガバトリン",
+          "GABAトランスアミナーゼを阻害"
+        ]
+      ],
+      "caption": "受容体や酵素と、小胞タンパク質を区別する"
     }
   ]
 }

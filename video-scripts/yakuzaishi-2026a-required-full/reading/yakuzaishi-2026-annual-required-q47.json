@@ -130,7 +130,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。フェニトインです。",
+      "say": "正解は4番のフェニトインです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -141,7 +141,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "フェニトインは、臨床用量の範囲内で肝代謝が飽和する薬物です。投与量を少し増やしたときに血中濃度が比率以上に上がることがあり、治療薬物モニタリングが望まれます。",
+      "say": "4番は通常使う量でも、薬を分解する肝臓の処理能力が上限に近づきます。そのため投与量を少し増やすだけで、血中濃度が予想以上に上がることがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -151,7 +151,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。カルバマゼピンはティーディーエム対象薬だが、臨床用量では概ね線形とみなされる。非線形性を代表する薬物ではない。また自己誘導により経時的にクリアランスが変化する点が特徴で、この設問の趣旨には合わないので誤り。",
+      "say": "1番のカルバマゼピンは、自分を代謝する酵素を増やし、時間によって動きが変わります。問のような飽和代謝の代表はフェニトインです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -162,7 +162,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。ジゴキシンはティーディーエム対象薬だが、臨床用量では概ね線形の体内動態を示します。非線形性を代表する薬物ではないので誤り。",
+      "say": "2番のジゴキシンも血中濃度を測りますが、設問の範囲では概ね線形です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。バンコマイシンはティーディーエム対象薬だが、主に腎排泄され、臨床用量では概ね線形です。非線形性を代表する薬物ではないので誤り。",
+      "say": "3番のバンコマイシンは主に腎臓から排泄されます。通常の用量範囲では概ね線形です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -184,7 +184,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。フェノバルビタールはティーディーエム対象薬だが、臨床用量では概ね線形です。非線形性を代表する薬物ではないので誤り。",
+      "say": "5番のフェノバルビタールは血中濃度の確認に意味がありますが、通常は概ね線形です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -195,7 +195,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "投与量を少し増やしたときに血中濃度が比率以上に上がることがあり、治療薬物モニタリングが望まれます。",
+      "say": "薬の濃度を測る理由はいくつかあり、フェニトインでは通常の量で代謝が飽和する点が特徴です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -207,24 +207,24 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "カルバマゼピン",
-      "error_span": "カルバマゼピン",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ジゴキシン",
-      "error_span": "ジゴキシン",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "バンコマイシン",
-      "error_span": "バンコマイシン",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -239,9 +239,35 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "フェノバルビタール",
-      "error_span": "フェノバルビタール",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "フェニトインでは血中濃度が比例しにくい",
+      "rows": [
+        [
+          "フェニトイン",
+          "臨床用量でも肝代謝が飽和し得る"
+        ],
+        [
+          "飽和すると",
+          "投与量を増やした割合以上に血中濃度が上がり得る"
+        ],
+        [
+          "カルバマゼピン",
+          "自己誘導で、経時的に代謝の速さが変わる"
+        ],
+        [
+          "TDMの目的",
+          "濃度を測って有効性と安全性を保つ"
+        ]
+      ],
+      "caption": "TDMを行う薬の中から、臨床用量で代謝が飽和する薬を選ぶ"
     }
   ]
 }

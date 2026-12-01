@@ -130,7 +130,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。在宅機能訓練です。",
+      "say": "正解は3番。在宅での機能訓練は3次予防です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -141,7 +141,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三次予防は、疾病が発症した後に、重症化の防止、機能の維持・回復、再発防止、社会復帰を図る対策です。在宅機能訓練は、すでに生じた機能低下に対するリハビリテーションなので三次予防に当たります。",
+      "say": "3番の在宅での機能訓練は、病気などで落ちた機能を回復させたり、維持したりするために行います。病気が起きたあとの障害を小さくするので3次予防です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -151,7 +151,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。健常者のがん検診は、疾患を早期に発見して早期に治療につなげる二次予防です。",
+      "say": "1番のがん検診は、できた病気を早く見つけて治す2次予防です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -162,7 +162,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。禁煙教室は、健康増進と危険因子の除去を通じて発症を防ぐ一次予防です。",
+      "say": "2番の禁煙教室は、病気になるきっかけを減らす1次予防です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。献血血液の抗エイチアイブイ抗体検査は、感染した血液の輸血を防ぐためのスクリーニングです。ここでは三次予防に当たりません。",
+      "say": "4番は献血された血液を検査し、受血者への感染を防ぎます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -184,7 +184,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。予防接種は、特定の感染症の発症を防ぐ一次予防、特異的予防、です。",
+      "say": "5番の予防接種は、感染症の発症を防ぐ1次予防です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -195,7 +195,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "在宅機能訓練は、すでに生じた機能低下に対するリハビリテーションなので三次予防に当たります。",
+      "say": "発症を防ぐ、早く見つける、発症後に機能を保つ、の順で考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -207,16 +207,16 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "健常者のがん検診",
-      "error_span": "健常者のがん検診",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "禁煙教室",
-      "error_span": "禁煙教室",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -231,17 +231,43 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "献血された血液の抗HIV抗体検査",
-      "error_span": "献血された血液の抗HIV抗体検査",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "予防接種",
-      "error_span": "予防接種",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "病気が起こる前後の予防",
+      "rows": [
+        [
+          "1次予防",
+          "発症を減らす。例：禁煙教室、予防接種"
+        ],
+        [
+          "2次予防",
+          "早期発見・早期治療。例：がん検診"
+        ],
+        [
+          "3次予防",
+          "機能の回復・維持や再発予防。例：在宅機能訓練"
+        ],
+        [
+          "献血された血液の検査",
+          "輸血による感染を防ぐために行う"
+        ]
+      ],
+      "caption": "在宅機能訓練は病気が起きたあとの支援"
     }
   ]
 }

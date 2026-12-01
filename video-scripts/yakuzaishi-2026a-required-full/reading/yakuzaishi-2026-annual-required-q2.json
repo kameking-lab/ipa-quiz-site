@@ -142,7 +142,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。アイは、各イオンのシー、添字アイ、掛けるゼット、添字アイ、の二乗の総和に2分の1を掛けた値です。",
+      "say": "正解は5番。濃度に電荷の2乗を掛け、合計を半分にします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -153,7 +153,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "それぞれのイオンについて、モル濃度に電荷の二乗を掛けます。その値をすべて足し合わせ、全体に2分の1を掛けたものがイオン強度です。",
+      "say": "5番では、プラスとマイナスの電荷をどちらも大きさで数えます。例えば電荷がマイナス2なら、2乗すると4です。1番と2番は電荷を2乗せず、2番と4番は濃度を2乗しています。3番は式の最後の半分が抜けています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "その値をすべて足し合わせ、全体に2分の1を掛けたものがイオン強度です。",
+      "say": "イオンの濃度はそのまま使い、2乗するのは電荷です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -175,32 +175,32 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "I = ∑ cᵢ zᵢ",
-      "error_span": "I = ∑ cᵢ zᵢ",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "I = ∑ cᵢ² zᵢ",
-      "error_span": "I = ∑ cᵢ² zᵢ",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "I = ∑ cᵢ zᵢ²",
-      "error_span": "I = ∑ cᵢ zᵢ²",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "I = (1/2) ∑ cᵢ² zᵢ",
-      "error_span": "I = (1/2) ∑ cᵢ² zᵢ",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -242,6 +242,33 @@
       "literal": "²",
       "meaning": "二乗",
       "reading": "二乗"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "calc",
+      "title": "イオン強度の式を組み立てる",
+      "rows": [
+        [
+          "各イオンについて",
+          "モル濃度cᵢ × 電荷zᵢの2乗"
+        ],
+        [
+          "電荷が±2なら",
+          "zᵢ²=4なので重みは4"
+        ],
+        [
+          "全種類を合わせる",
+          "I=(1/2)Σcᵢzᵢ²"
+        ]
+      ],
+      "caption": "電荷の符号による打ち消しは起きない",
+      "pinned_numbers": [
+        "cᵢはモル濃度、zᵢは電荷",
+        "電荷を2乗し、和に1/2を掛ける"
+      ],
+      "progressive": true
     }
   ]
 }

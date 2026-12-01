@@ -141,7 +141,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。理解を得るという選択肢です。",
+      "say": "正解は1番。医療を受ける者の理解を得る、です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -152,7 +152,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "医療法第1条の4第2項は、医療の担い手が適切な説明を行い、医療を受ける者の理解を得るよう努めることを定めています。",
+      "say": "1番を入れると、適切な説明を行い、理解を得るように努める、となります。2番の意見に従うや、3番の意識を高めるという文言は入りません。4番の負担や、5番の不安についての文言でもありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -162,7 +162,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "医療法第1条の4第2項は、医療の担い手が適切な説明を行い、医療を受ける者の理解を得るよう努めることを定めています。",
+      "say": "この条文では、適切な説明と、それを受ける人の理解をつなげています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,32 +182,32 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "意見に従う",
-      "error_span": "意見に従う",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "意識を高める",
-      "error_span": "意識を高める",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "負担を少なくする",
-      "error_span": "負担を少なくする",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "不安を軽減する",
-      "error_span": "不安を軽減する",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     }
   ],
@@ -215,6 +215,28 @@
     {
       "claim": "医療法第1条の4第2項の文言。",
       "source": "https://laws.e-gov.go.jp/law/323AC0000000205?occasion_date=20260221"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "table",
+      "title": "医療法第1条の4第2項の空欄",
+      "rows": [
+        [
+          "誰が",
+          "医師、歯科医師、薬剤師、看護師など"
+        ],
+        [
+          "何をするか",
+          "医療を提供するときに適切な説明を行う"
+        ],
+        [
+          "説明の目的",
+          "医療を受ける者の理解を得るよう努める"
+        ]
+      ],
+      "caption": "条文にある説明と理解のつながりを読む"
     }
   ]
 }

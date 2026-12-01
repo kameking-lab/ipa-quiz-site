@@ -129,7 +129,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。性状です。",
+      "say": "正解は4番。医薬品各条に記載されるのは性状です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +140,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "日本薬局方の医薬品各条には、品質に関する項目として、名称、成分の含量規定、性状、確認試験、純度試験、定量法、貯法などが記載されています。臨床での使い方に関する項目は載っていません。",
+      "say": "4番の性状には、医薬品の見た目や溶けやすさなどの性質が示されます。日本薬局方の医薬品各条は、成分や品質が基準に合うかを判断するために使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。用法・用量は添付文書などの情報で、医薬品各条には記載されません。",
+      "say": "1番の用法・用量は、使い方や量についての情報で、電子添文などで確認します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。効能・効果は添付文書などの情報で、医薬品各条には記載されません。",
+      "say": "2番の効能・効果は、どの病気や症状に使うかを示し、電子添文などに載ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。副作用は添付文書などの情報で、医薬品各条には記載されません。",
+      "say": "3番の副作用は、医薬品を使う際の安全性に関する情報です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。相互作用は添付文書などの情報で、医薬品各条には記載されません。",
+      "say": "5番の相互作用は、他の薬などと組み合わせたときの影響です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "臨床での使い方に関する項目は載っていません。",
+      "say": "医薬品の品質を確かめる情報と、診療で使う情報を区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -206,24 +206,24 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "用法・用量",
-      "error_span": "用法・用量",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "効能・効果",
-      "error_span": "効能・効果",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "副作用",
-      "error_span": "副作用",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -238,9 +238,31 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "相互作用",
-      "error_span": "相互作用",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "日本薬局方の医薬品各条に載る情報",
+      "rows": [
+        [
+          "性状",
+          "色や形、溶けやすさなどの品質に関する性質"
+        ],
+        [
+          "各条のほかの項目",
+          "確認試験、純度試験、定量法など"
+        ],
+        [
+          "電子添文などで調べる",
+          "用法・用量、効能・効果、副作用、相互作用"
+        ]
+      ],
+      "caption": "医薬品各条は医薬品の品質を確認するための基準"
     }
   ]
 }

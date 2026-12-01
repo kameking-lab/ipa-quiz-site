@@ -130,7 +130,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ピルシカイニドです。",
+      "say": "正解は4番のピルシカイニドです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -141,7 +141,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ピルシカイニドは抗不整脈薬の1シー群で、電位依存性ナトリウムチャネルを遮断しますが、活動電位持続時間にはほとんど影響しません。1エー群は持続時間を延長し、1ビー群は短縮します。",
+      "say": "4番は1シー群の抗不整脈薬です。ナトリウムチャネルを遮断しますが、心筋の電気信号が続く時間はほとんど変えません。1番のシベンゾリン、2番のジソピラミド、3番のキニジンは1エー群で、持続時間を延ばします。5番のメキシレチンは1ビー群で短くします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -151,7 +151,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "1エー群は持続時間を延長し、1ビー群は短縮します。",
+      "say": "ナトリウムチャネルを遮断する薬でも、活動電位が続く時間への影響は群によって違います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,24 +163,24 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "シベンゾリン",
-      "error_span": "シベンゾリン",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ジソピラミド",
-      "error_span": "ジソピラミド",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "キニジン",
-      "error_span": "キニジン",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -195,9 +195,31 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "メキシレチン",
-      "error_span": "メキシレチン",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "クラスI抗不整脈薬と活動電位の長さ",
+      "rows": [
+        [
+          "1A群：延長",
+          "シベンゾリン、ジソピラミド、キニジン"
+        ],
+        [
+          "1B群：短縮",
+          "メキシレチン"
+        ],
+        [
+          "1C群：ほぼ不変",
+          "ピルシカイニド"
+        ]
+      ],
+      "caption": "共通の作用は電位依存性Na⁺チャネルの遮断"
     }
   ]
 }

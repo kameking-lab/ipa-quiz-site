@@ -130,7 +130,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エボロクマブです。",
+      "say": "正解は3番。エボロクマブはピーシーエスケー9を阻害します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -141,7 +141,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ピーシーエスケー9はエルディーエル受容体と結合して受容体の分解を促進します。エボロクマブはピーシーエスケー9に対するヒト型モノクローナル抗体です。ピーシーエスケー9を阻害するとエルディーエル受容体の分解が抑えられ、受容体の再利用が増えます。その結果、肝臓へのエルディーエル取り込みが増え、血中エルディーエルコレステロールが低下します。",
+      "say": "3番はピーシーエスケー9に結合する抗体です。このタンパク質がエルディーエル受容体を分解へ送るのを防ぎます。肝臓の受容体が再利用され、血液中のエルディーエルを取り込める量が増えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -151,7 +151,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。ベザフィブラートはピーピーエーアールα作動薬、フィブラート系、で、主にトリグリセリドを低下させます。ピーシーエスケー9は阻害しないため誤りです。",
+      "say": "1番のベザフィブラートは、脂質代謝を調節するピーピーエーアールアルファを刺激し、主に中性脂肪を下げます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -162,7 +162,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。エゼチミブは小腸コレステロールトランスポーター、エヌピーシー1リットル1、を阻害し、コレステロールの吸収を抑えます。ピーシーエスケー9は阻害しないため誤りです。",
+      "say": "2番のエゼチミブは、小腸でコレステロールが取り込まれるのを抑えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。アトルバスタチンはエイチエムジー-補酵素エー還元酵素阻害薬、スタチン、で、コレステロールの生合成を抑えます。ピーシーエスケー9を阻害する薬ではないため誤りです。",
+      "say": "4番のアトルバスタチンは、体内でコレステロールを作る酵素を阻害します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -184,7 +184,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。ロミタピドはミクロソームトリグリセリド転送タンパク質、エムティーピー、を阻害し、ブイエルディーエルなどの産生を抑えます。ピーシーエスケー9は阻害しないため誤りです。",
+      "say": "5番のロミタピドは脂質を移すタンパク質を阻害し、ブイエルディーエルなどができるのを抑えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -195,7 +195,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "その結果、肝臓へのエルディーエル取り込みが増え、血中エルディーエルコレステロールが低下します。",
+      "say": "エボロクマブで減るのは受容体の分解です。その結果、エルディーエルの回収が増えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -207,16 +207,16 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ベザフィブラート",
-      "error_span": "ベザフィブラート",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "エゼチミブ",
-      "error_span": "エゼチミブ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -231,17 +231,43 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "アトルバスタチン",
-      "error_span": "アトルバスタチン",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ロミタピド",
-      "error_span": "ロミタピド",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "エボロクマブでLDL受容体を再利用する",
+      "rows": [
+        [
+          "PCSK9の通常の働き",
+          "LDL受容体を分解へ送る"
+        ],
+        [
+          "エボロクマブ",
+          "PCSK9を抗体で阻害 → 受容体の再利用が増える"
+        ],
+        [
+          "結果",
+          "肝臓のLDL取り込みが増え、血中LDLが減る"
+        ],
+        [
+          "他の機序",
+          "吸収阻害、コレステロール合成阻害、脂質転送阻害など"
+        ]
+      ],
+      "caption": "受容体の数と血液中のLDLは反対方向に変化する"
     }
   ]
 }

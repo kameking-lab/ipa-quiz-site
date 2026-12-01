@@ -129,7 +129,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。プロピルチオウラシルです。",
+      "say": "正解は4番のプロピルチオウラシルです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +140,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "甲状腺ペルオキシダーゼはヨウ素の酸化とチロシン残基のヨウ素化を触媒し、甲状腺ホルモンの生合成に関わります。この酵素を直接阻害するのは抗甲状腺薬のプロピルチオウラシルです。",
+      "say": "4番は甲状腺ペルオキシダーゼを直接阻害します。この酵素は、甲状腺でホルモンの材料にヨウ素を取り込む段階に関わります。そのため、ホルモンの合成が減ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。プロチレリンはティーアールエイチ、甲状腺刺激ホルモン放出ホルモン、の製剤で、ティーエスエイチ分泌を促します。ペルオキシダーゼを阻害する薬ではないため誤りです。",
+      "say": "1番のプロチレリンは、下垂体から甲状腺刺激ホルモンを出すよう促します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。リオチロニン、ティー3、は甲状腺ホルモン製剤です。ホルモンを補充する薬であり、生合成を抑える薬ではないため誤りです。",
+      "say": "2番のリオチロニンは、ティー3と呼ぶ甲状腺ホルモンを補います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。レボチロキシン、ティー4、は甲状腺ホルモン製剤です。ホルモンを補充する薬であり、ペルオキシダーゼを阻害しないため誤りです。",
+      "say": "3番のレボチロキシンは、ティー4と呼ぶ甲状腺ホルモンを補います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。ヒトチロトロピンアルファは遺伝子組換えティーエスエイチ製剤で、甲状腺を刺激する薬です。生合成を抑える薬ではないため誤りです。",
+      "say": "5番のヒトチロトロピンアルファは、甲状腺を刺激するホルモンの製剤です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "この酵素を直接阻害するのは抗甲状腺薬のプロピルチオウラシルです。",
+      "say": "ホルモンを補う薬、甲状腺を刺激する薬、合成を抑える薬を区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -206,24 +206,24 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "プロチレリン",
-      "error_span": "プロチレリン",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "リオチロニン",
-      "error_span": "リオチロニン",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "レボチロキシン",
-      "error_span": "レボチロキシン",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -238,9 +238,35 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ヒトチロトロピン アルファ",
-      "error_span": "ヒトチロトロピン アルファ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "甲状腺ホルモンを作る酵素への作用",
+      "rows": [
+        [
+          "プロピルチオウラシル",
+          "甲状腺ペルオキシダーゼを阻害し、合成を抑える"
+        ],
+        [
+          "リオチロニン・レボチロキシン",
+          "甲状腺ホルモンT₃・T₄を補う"
+        ],
+        [
+          "プロチレリン",
+          "下垂体からのTSH分泌を促す"
+        ],
+        [
+          "ヒトチロトロピンアルファ",
+          "TSHとして甲状腺を刺激"
+        ]
+      ],
+      "caption": "酵素を直接阻害するのは4番"
     }
   ]
 }

@@ -130,7 +130,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ミダゾラムです。",
+      "say": "正解は4番。ベンゾジアゼピン系のミダゾラムです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -141,7 +141,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ミダゾラムはベンゾジアゼピン系薬で、ギャバエー受容体のベンゾジアゼピン結合部位に結合し、ギャバの作用を増強して麻酔導入や鎮静に用いられます。",
+      "say": "4番は、ギャバエー受容体のベンゾジアゼピン結合部位に付きます。ギャバが神経の興奮を抑える働きを強めるため、鎮静や麻酔に使われます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -151,7 +151,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。デクスメデトミジンはアルファ2受容体作動薬で、鎮静作用を示します。",
+      "say": "1番のデクスメデトミジンは、アルファ2受容体を刺激して鎮静を起こします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -162,7 +162,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。チオペンタールはバルビツール酸系で、ギャバエー受容体のバルビツール酸結合部位に作用します。ベンゾジアゼピン結合部位ではありません。",
+      "say": "2番のチオペンタールは、同じギャバエー受容体の別の部位に作用するバルビツール酸系です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。ドロペリドールはドパミンディー2受容体遮断薬で、ベンゾジアゼピン結合部位には結合しません。",
+      "say": "3番のドロペリドールはドパミンディー2受容体を遮断します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -184,7 +184,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。ケタミンはエヌエムディーエー受容体遮断薬で、ギャバエー受容体のベンゾジアゼピン結合部位には結合しません。",
+      "say": "5番のケタミンはグルタミン酸のエヌエムディーエー受容体を遮断します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -195,7 +195,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ミダゾラムはベンゾジアゼピン系薬で、ギャバエー受容体のベンゾジアゼピン結合部位に結合し、ギャバの作用を増強して麻酔導入や鎮静に用いられます。",
+      "say": "同じギャバエー受容体に働く薬でも、結合する位置を区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -207,24 +207,24 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "デクスメデトミジン",
-      "error_span": "デクスメデトミジン",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "チオペンタール",
-      "error_span": "チオペンタール",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ドロペリドール",
-      "error_span": "ドロペリドール",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -239,9 +239,35 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ケタミン",
-      "error_span": "ケタミン",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "麻酔・鎮静薬の作用点を比べる",
+      "rows": [
+        [
+          "ミダゾラム",
+          "GABA A受容体のベンゾジアゼピン結合部位"
+        ],
+        [
+          "チオペンタール",
+          "同じ受容体のバルビツール酸系の作用部位"
+        ],
+        [
+          "デクスメデトミジン・ドロペリドール",
+          "α₂刺激・D₂遮断"
+        ],
+        [
+          "ケタミン",
+          "NMDA受容体を遮断"
+        ]
+      ],
+      "caption": "設問は受容体の名前と結合する部位を指定している"
     }
   ]
 }

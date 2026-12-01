@@ -139,7 +139,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。血漿と原尿はほぼ等しく、原尿は尿より低いという関係です。",
+      "say": "正解は3番。血漿と原尿はほぼ同じで、排泄される尿の濃度が高くなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -150,7 +150,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "イヌリンは糸球体で自由にろ過されるため、血漿と原尿のイヌリン濃度はほぼ等しくなります。尿細管ではイヌリンは再吸収も分泌もされず、水が再吸収されます。そのため、排泄される尿のイヌリン濃度は原尿より高くなります。",
+      "say": "3番では、イヌリンが糸球体のフィルターを自由に通るため、原尿は血漿とほぼ同じ濃度です。尿細管では水が体に戻ります。イヌリンは戻らず、追加もされないので、尿の量が減る分だけ濃くなります。1番と2番は尿が濃くなる点を落としています。4番と5番は、ろ過の直後から濃度が変わるとしています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -160,7 +160,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "そのため、排泄される尿のイヌリン濃度は原尿より高くなります。",
+      "say": "原尿を作るときは濃度がほぼ同じで、その後に水が戻ると尿は濃くなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -172,16 +172,16 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "C_p ≒ C_原尿 ≒ C_尿",
-      "error_span": "C_p ≒ C_原尿 ≒ C_尿",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "C_p ≒ C_原尿 > C_尿",
-      "error_span": "C_p ≒ C_原尿 > C_尿",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -196,16 +196,16 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "C_p > C_原尿 > C_尿",
-      "error_span": "C_p > C_原尿 > C_尿",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "C_p < C_原尿 < C_尿",
-      "error_span": "C_p < C_原尿 < C_尿",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     }
   ],
@@ -219,6 +219,28 @@
       "literal": "<",
       "meaning": "大小関係",
       "reading": "より小さい"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "イヌリン濃度を血漿・原尿・尿で比べる",
+      "rows": [
+        [
+          "糸球体でろ過",
+          "イヌリンは自由に通る：血漿 ≈ 原尿"
+        ],
+        [
+          "尿細管で水が戻る",
+          "イヌリンの再吸収も分泌もない"
+        ],
+        [
+          "排泄される尿",
+          "水が減って濃縮：血漿 ≈ 原尿 ＜ 尿"
+        ]
+      ],
+      "caption": "濃度の違いはイヌリンの出入りではなく水の再吸収で生じる"
     }
   ]
 }

@@ -129,7 +129,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。気管支・肺に適用する製剤です。",
+      "say": "正解は3番。気管支や肺に使う吸入剤には3形態あります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +140,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "気管支・肺に適用する吸入剤には、固形の吸入粉末剤、液状の吸入液剤、吸入エアゾール剤があります。この区分には三つの形態がすべて含まれます。",
+      "say": "3番の吸入剤は、吸入粉末剤、吸入液剤、吸入エアゾール剤に分かれます。粉末と液体に加え、薬を細かく噴き出す製剤も含まれます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。経口投与する製剤には固形や液状の製剤がありますが、エアゾール剤は含まれません。",
+      "say": "1番の経口剤には錠剤などの固形と液体があります。吸入用のエアゾールはこの区分に入りません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。注射剤は液状製剤や用時溶解・懸濁する固形の製剤を含みますが、エアゾール剤は含まれません。",
+      "say": "2番の注射剤には、液体のものと使う前に溶かすものがあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。直腸に適用する製剤は坐剤、直腸用半固形剤、注腸剤で、固形・液状・エアゾールの組合せではありません。",
+      "say": "4番の直腸用製剤には、坐剤、半固形剤、注腸剤があります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。鼻に適用する製剤は点鼻粉末剤と点鼻液剤です。エアゾール剤は含まれません。",
+      "say": "5番の点鼻には粉末剤と液剤があります。鼻に噴霧する液剤も、ここでいう吸入エアゾール剤とは区分が異なります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "この区分には三つの形態がすべて含まれます。",
+      "say": "粉末、液、エアゾールのすべてが日本薬局方の同じ投与区分にあるものを探します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -206,16 +206,16 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "経口投与する製剤",
-      "error_span": "経口投与する製剤",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "注射により投与する製剤",
-      "error_span": "注射により投与する製剤",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -230,17 +230,39 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "直腸に適用する製剤",
-      "error_span": "直腸に適用する製剤",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "鼻に適用する製剤",
-      "error_span": "鼻に適用する製剤",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "日本薬局方の吸入剤に含まれる3形態",
+      "rows": [
+        [
+          "固形",
+          "吸入粉末剤"
+        ],
+        [
+          "液状",
+          "吸入液剤"
+        ],
+        [
+          "エアゾール",
+          "吸入エアゾール剤"
+        ]
+      ],
+      "caption": "3形態とも気管支・肺に適用する製剤の区分にある"
     }
   ]
 }

@@ -141,7 +141,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。医療水準の向上です。",
+      "say": "正解は4番。空欄は医療水準の向上です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -152,7 +152,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "薬剤師綱領では、医薬品の製造、調剤、供給で固有の任務を遂行し、医療水準の向上に資することを本領としています。",
+      "say": "4番を入れると、薬剤師が製造、調剤、供給の任務を通じて、医療水準の向上に資すると読みます。1番の薬局数や2番の生産量を増やすこと、3番の費用を抑えること、5番の薬剤師中心の医療は、本文の空欄の表現と異なります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -162,7 +162,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "薬剤師綱領では、医薬品の製造、調剤、供給で固有の任務を遂行し、医療水準の向上に資することを本領としています。",
+      "say": "綱領は、薬剤師の任務が医療全体の質を高めることにつながると述べています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -174,24 +174,24 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "薬局数の増加",
-      "error_span": "薬局数の増加",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "医薬品生産の拡大",
-      "error_span": "医薬品生産の拡大",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "医療費の抑制",
-      "error_span": "医療費の抑制",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -206,9 +206,31 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "薬剤師中心の医療の推進",
-      "error_span": "薬剤師中心の医療の推進",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "table",
+      "title": "薬剤師綱領の空欄を読む",
+      "rows": [
+        [
+          "根拠",
+          "国から付託された資格"
+        ],
+        [
+          "固有の任務",
+          "医薬品の製造、調剤、供給"
+        ],
+        [
+          "任務を果たす目的",
+          "医療水準の向上に資する"
+        ]
+      ],
+      "caption": "昭和48年10月制定の薬剤師綱領の文言"
     }
   ]
 }

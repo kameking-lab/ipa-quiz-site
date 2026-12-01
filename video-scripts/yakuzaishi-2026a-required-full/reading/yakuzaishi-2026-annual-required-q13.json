@@ -129,7 +129,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。胸腺です。",
+      "say": "正解は3番の胸腺です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +140,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "一次リンパ器官は、リンパ球が分化し、成熟する場所です。骨髄と胸腺がこれに該当します。ティー細胞は胸腺で成熟します。",
+      "say": "3番の胸腺はティー細胞が育つ場所です。リンパ球が分化して成熟する胸腺と骨髄を、1次リンパ器官と呼びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。脾臓は二次、末梢、リンパ器官です。血液中の抗原に対する免疫応答の場であり、リンパ球が分化・成熟する場ではありません。",
+      "say": "1番の脾臓では、成熟したリンパ球が血液中の抗原に反応します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。リンパ節は二次リンパ器官です。リンパ液中の抗原を捕捉し、成熟したリンパ球が免疫応答を起こす場です。",
+      "say": "2番のリンパ節は、リンパ液から来た抗原に免疫が反応する場所です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。扁桃は粘膜関連の二次リンパ組織です。咽頭部で侵入してくる抗原に対応します。",
+      "say": "4番の扁桃は喉にあり、口や鼻から入る抗原に対応します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。パイエル板は腸管関連リンパ組織で、二次リンパ組織です。腸管内の抗原を取り込み、免疫応答を起こします。",
+      "say": "5番のパイエル板は小腸にあり、腸の中から来る抗原に対応します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ティー細胞は胸腺で成熟します。",
+      "say": "1次リンパ器官ではリンパ球が育ち、2次リンパ器官では育ったリンパ球が抗原に反応します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -206,16 +206,16 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "脾臓",
-      "error_span": "脾臓",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "リンパ節",
-      "error_span": "リンパ節",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -230,17 +230,39 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "扁桃",
-      "error_span": "扁桃",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "パイエル板",
-      "error_span": "パイエル板",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "リンパ球が育つ場所と反応する場所",
+      "rows": [
+        [
+          "1次：胸腺と骨髄",
+          "T細胞は胸腺で成熟する"
+        ],
+        [
+          "2次：脾臓とリンパ節",
+          "血液やリンパ液から来る抗原に反応する"
+        ],
+        [
+          "2次：扁桃とパイエル板",
+          "喉や腸で粘膜を通ってくる抗原に対応する"
+        ]
+      ],
+      "caption": "設問は分化・成熟の場を尋ねる"
     }
   ]
 }

@@ -129,7 +129,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。アウトカムが達成されない状態です。",
+      "say": "正解は3番。予定したアウトカムが達成されない状態です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +140,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "クリニカルパスでは、設定したアウトカム、目標、が予定どおりに達成されない状態をバリアンスといいます。",
+      "say": "3番では、例えば予定した日までに自力で歩くという目標が達成できていません。1番の治療方針変更や2番の計画不備は原因になることがあります。4番の薬剤師の介入や5番の苦情だけで、目標が達成されなかったとは判断できません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "クリニカルパスでは、設定したアウトカム、目標、が予定どおりに達成されない状態をバリアンスといいます。",
+      "say": "クリニカルパスで予定した目標と、実際に患者がどうなったかを照らし合わせます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -162,16 +162,16 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "治療計画からの治療方針の逸脱",
-      "error_span": "治療計画からの治療方針の逸脱",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "投与計画の不備",
-      "error_span": "投与計画の不備",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -186,17 +186,39 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "薬剤師による薬物治療への介入",
-      "error_span": "薬剤師による薬物治療への介入",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "患者からのクレーム",
-      "error_span": "患者からのクレーム",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "クリニカルパスとバリアンス",
+      "rows": [
+        [
+          "アウトカム",
+          "予定した日までに患者が達成する目標"
+        ],
+        [
+          "バリアンス",
+          "実際には予定したアウトカムが達成されていない"
+        ],
+        [
+          "要因の調査",
+          "計画変更や介入の有無などを調べる"
+        ]
+      ],
+      "caption": "目標を達成したかと、達成できなかった原因を分ける"
     }
   ]
 }

@@ -129,7 +129,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。デガレリクスです。",
+      "say": "正解は3番のデガレリクスです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +140,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "デガレリクスは性腺刺激ホルモン放出ホルモンアンタゴニストで、下垂体からのエルエイチ・エフエスエイチ分泌を抑えて精巣でのテストステロン産生を低下させ、前立腺がんに用いられます。",
+      "say": "3番は下垂体で、性腺刺激ホルモン放出ホルモンの受容体を遮断します。精巣を刺激する信号が減り、前立腺がんの増殖に関わるテストステロンが減ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。ナフトピジルはα1受容体遮断薬で、前立腺肥大症に伴う排尿障害に用いられます。前立腺がんの治療薬ではありません。",
+      "say": "1番のナフトピジルは、前立腺肥大症による排尿障害に使います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。ダナゾールは抗ゴナドトロピン作用をもつ薬で、子宮内膜症などに用いられます。前立腺がんには用いられません。",
+      "say": "2番のダナゾールは、性腺刺激ホルモンに関わる作用を持ち、子宮内膜症などに使います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。レトロゾールは芳香族化合物のアロマターゼ阻害薬で、閉経後乳がんに用いられます。前立腺がんの治療薬ではありません。",
+      "say": "4番のレトロゾールはアロマターゼを阻害し、閉経後の乳がんなどに使います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。タダラフィルはピーディーイー5阻害薬で、勃起不全、前立腺肥大症に伴う排尿障害、肺動脈性肺高血圧症などに用いられます。前立腺がんの治療薬ではありません。",
+      "say": "5番のタダラフィルは、前立腺肥大症による排尿障害などに使います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "デガレリクスは性腺刺激ホルモン放出ホルモンアンタゴニストで、下垂体からのエルエイチ・エフエスエイチ分泌を抑えて精巣でのテストステロン産生を低下させ、前立腺がんに用いられます。",
+      "say": "前立腺がんでは増殖を促すホルモンを抑える薬を選びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -206,16 +206,16 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ナフトピジル",
-      "error_span": "ナフトピジル",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ダナゾール",
-      "error_span": "ダナゾール",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -230,17 +230,43 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "レトロゾール",
-      "error_span": "レトロゾール",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "タダラフィル",
-      "error_span": "タダラフィル",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "前立腺がんの増殖に関わるホルモンを抑える",
+      "rows": [
+        [
+          "デガレリクス",
+          "下垂体のGnRH受容体を遮断"
+        ],
+        [
+          "その後の変化",
+          "LHなどが減り、精巣でのテストステロン産生が低下"
+        ],
+        [
+          "前立腺肥大症の排尿障害",
+          "ナフトピジル、タダラフィル"
+        ],
+        [
+          "ほかのホルモン関連薬",
+          "ダナゾールは子宮内膜症、レトロゾールは乳がんなど"
+        ]
+      ],
+      "caption": "前立腺肥大症の排尿障害への薬と区別する"
     }
   ]
 }

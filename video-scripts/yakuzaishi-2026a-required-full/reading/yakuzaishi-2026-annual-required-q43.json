@@ -130,7 +130,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。血漿タンパク結合率です。",
+      "say": "正解は4番。血漿タンパク結合率を求められます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -141,7 +141,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "限外ろ過法は、半透膜で血漿を遠心ろ過し、タンパク質に結合していない遊離形薬物だけをろ液に分けて測定する方法です。血漿全体の濃度とろ液中の遊離形濃度から、血漿タンパク結合率、または非結合率、を算出できます。",
+      "say": "4番では血漿を膜でろ過し、タンパク質に結び付いていない薬の濃度を測ります。血漿全体の薬の濃度と比べると、結び付いていた薬の割合が求められます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -151,7 +151,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。油と水の分配係数は、有機溶媒、1オクタノールなど、と水の2相間の分配平衡から求める。限外ろ過法は使わないので誤り。",
+      "say": "1番の油水分配係数では、油側と水側に分かれた薬の濃度を測ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -162,7 +162,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。酸塩基解離定数を求める方法の一つは、滴定法です。",
+      "say": "2番の酸塩基解離定数は、滴定などで酸や塩基としての性質を調べて求めます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。血球移行率は、血液と血漿の薬物濃度を測定し、血球への分布をヘマトクリット値などと合わせて求める。限外ろ過法は使わないので誤り。",
+      "say": "3番の血球移行率は、全血と血漿の濃度などを使って、血球に入った薬を見積もります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -184,7 +184,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。全身クリアランスは、投与量とエーユーシー、または消失速度定数と分布容積から求める。限外ろ過法は使わないので誤り。",
+      "say": "5番の全身クリアランスは、静脈内への投与量と濃度の時間変化の面積から求められます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -195,7 +195,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "血漿全体の濃度とろ液中の遊離形濃度から、血漿タンパク結合率、または非結合率、を算出できます。",
+      "say": "膜を通れる遊離形を測れば、残りがタンパク質と結び付いた割合です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -207,24 +207,24 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "油/水分配係数",
-      "error_span": "油/水分配係数",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "酸塩基解離定数",
-      "error_span": "酸塩基解離定数",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "血球移行率",
-      "error_span": "血球移行率",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -239,9 +239,31 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "全身クリアランス",
-      "error_span": "全身クリアランス",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "限外ろ過で遊離形を分ける",
+      "rows": [
+        [
+          "膜に残る側",
+          "血漿タンパク質とそれに結合した薬"
+        ],
+        [
+          "ろ液側",
+          "膜を通過した遊離形の薬"
+        ],
+        [
+          "血漿タンパク結合率",
+          "1 − 遊離形濃度 / 総薬物濃度"
+        ]
+      ],
+      "caption": "同じ薬でもタンパク質に結合した分と遊離形を区別する"
     }
   ]
 }

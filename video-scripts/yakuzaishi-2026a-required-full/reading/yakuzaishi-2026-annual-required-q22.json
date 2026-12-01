@@ -129,7 +129,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。鉄です。",
+      "say": "正解は5番。カタラーゼの活性中心には鉄があります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +140,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "カタラーゼは過酸化水素を水と酸素に分解する酵素で、活性中心にヘム鉄を持つヘムタンパク質です。",
+      "say": "5番の鉄は、ヘムという構造の中央にあります。この鉄を含むカタラーゼは、過酸化水素を水と酸素に変えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。モリブデンはキサンチンオキシダーゼや亜硫酸オキシダーゼなどの補因子です。カタラーゼの活性中心ではありません。",
+      "say": "1番のモリブデンは、キサンチンオキシダーゼなどに使われます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。亜鉛は、銅と亜鉛を含むスーパーオキシドジスムターゼの構成元素です。",
+      "say": "2番の亜鉛は、銅と亜鉛を含むスーパーオキシドジスムターゼを構成します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。銅は、銅と亜鉛を含むスーパーオキシドジスムターゼの活性中心に含まれます。",
+      "say": "3番の銅も同じ酵素に含まれ、反応を進める役割があります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。セレンはグルタチオンペルオキシダーゼの活性中心、セレノシステイン、を構成します。カタラーゼの活性中心ではありません。",
+      "say": "4番のセレンは、グルタチオンペルオキシダーゼの活性中心に含まれます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "カタラーゼは過酸化水素を水と酸素に分解する酵素で、活性中心にヘム鉄を持つヘムタンパク質です。",
+      "say": "抗酸化酵素でも相手にする物質や必要な元素が異なります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -206,32 +206,32 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "モリブデン",
-      "error_span": "モリブデン",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "亜鉛",
-      "error_span": "亜鉛",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "銅",
-      "error_span": "銅",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "セレン",
-      "error_span": "セレン",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -241,6 +241,32 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "過酸化水素を分解する酵素と元素",
+      "rows": [
+        [
+          "カタラーゼ",
+          "ヘム鉄を持ち、過酸化水素を水と酸素へ分解"
+        ],
+        [
+          "銅・亜鉛型SOD",
+          "銅と亜鉛を含む"
+        ],
+        [
+          "グルタチオンペルオキシダーゼ",
+          "活性中心にセレンを含む"
+        ],
+        [
+          "キサンチンオキシダーゼなど",
+          "モリブデンを含む"
+        ]
+      ],
+      "caption": "カタラーゼの活性中心はヘムの鉄"
     }
   ]
 }

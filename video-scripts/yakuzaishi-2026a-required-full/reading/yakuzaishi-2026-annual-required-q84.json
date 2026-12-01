@@ -130,7 +130,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ダパグリフロジンです。",
+      "say": "正解は2番のダパグリフロジンです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -141,7 +141,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ダパグリフロジンの電子添文では、手術前後の患者が禁忌に挙げられています。試験では添付文書の禁忌の記載に基づいて判断します。",
+      "say": "2番の電子添文では、手術前後の患者が禁忌に含まれます。この薬では、食事が取れない場合などにケトアシドーシスにも注意が必要です。1番のアミオダロン、3番のニフェジピン、4番のバルプロ酸、5番のレボチロキシンは、この手術前後という禁忌の記載に当たりません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -151,7 +151,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "試験では添付文書の禁忌の記載に基づいて判断します。",
+      "say": "手術前後に注意する薬は複数あります。ここでは電子添文の禁忌欄の記載を確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,8 +163,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "アミオダロン",
-      "error_span": "アミオダロン",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -179,24 +179,24 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ニフェジピン",
-      "error_span": "ニフェジピン",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "バルプロ酸",
-      "error_span": "バルプロ酸",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "レボチロキシン",
-      "error_span": "レボチロキシン",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     }
   ],
@@ -204,6 +204,28 @@
     {
       "claim": "電子添文の禁忌2.3に手術前後の患者。",
       "source": "https://www.pmda.go.jp/drugs/2025/P20251219001/630004000_30400AMX00176_B100_1.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "電子添文の手術前後の禁忌",
+      "rows": [
+        [
+          "2番：ダパグリフロジン",
+          "SGLT2阻害薬"
+        ],
+        [
+          "電子添文の禁忌",
+          "手術前後の患者"
+        ],
+        [
+          "判断の基準",
+          "手術時の一般的な注意と、電子添文での禁忌を区別"
+        ]
+      ],
+      "caption": "設問の患者条件と禁忌欄の文言を照合する"
     }
   ]
 }

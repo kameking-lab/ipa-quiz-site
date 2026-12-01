@@ -129,7 +129,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ミドドリンです。",
+      "say": "正解は3番。ミドドリンの活性代謝物がアルファ1受容体を刺激します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +140,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ミドドリンはプロドラッグで、体内で脱グリシン化されて活性代謝物、デグリメジドドリン、になります。この活性代謝物がアルファ1受容体を選択的に刺激して血管を収縮させ、起立性低血圧を改善します。",
+      "say": "3番のミドドリンは体内で活性のある形に変わります。その形が血管のアルファ1受容体を刺激すると、血管が収縮します。立ったときの血圧低下を改善する作用です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。ドブタミンはβの添字1受容体を主に刺激する強心薬で、急性心不全に用います。活性代謝物によるアルファ1刺激で起立性低血圧を改善する薬ではありません。",
+      "say": "1番のドブタミンは主に心臓のベータ1受容体を刺激し、心臓の収縮を強めます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。ミルリノンはピーディーイー3阻害薬で、強心作用と血管拡張作用を示します。アルファ1刺激薬ではありません。",
+      "say": "2番のミルリノンはピーディーイー3阻害薬で、心収縮を強め、血管を広げます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。アメジニウムは起立性低血圧などに用いられる昇圧薬ですが、ノルアドレナリンの再取り込み阻害などの間接的な作用によるものです。活性代謝物がアルファ1受容体を刺激するという設問の記述には当てはまりません。",
+      "say": "4番のアメジニウムも起立性低血圧に使いますが、ノルアドレナリンの再取り込みを抑えるなどの間接作用です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。ブクラデシンはサイクリックエーエムピー誘導体で、強心作用などを示します。アルファ1刺激薬ではありません。",
+      "say": "5番のブクラデシンはサイクリックエーエムピーの誘導体で、強心作用を持ちます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "この活性代謝物がアルファ1受容体を選択的に刺激して血管を収縮させ、起立性低血圧を改善します。",
+      "say": "同じ症状に使う薬でも、活性代謝物が血管の受容体を直接刺激するかを確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -206,16 +206,16 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ドブタミン",
-      "error_span": "ドブタミン",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ミルリノン",
-      "error_span": "ミルリノン",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -230,17 +230,43 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "アメジニウム",
-      "error_span": "アメジニウム",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ブクラデシン",
-      "error_span": "ブクラデシン",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "起立性低血圧に対するミドドリンの作用",
+      "rows": [
+        [
+          "ミドドリン",
+          "体内で活性代謝物に変わる"
+        ],
+        [
+          "血管の反応",
+          "活性代謝物がα₁受容体を刺激 → 血管収縮"
+        ],
+        [
+          "アメジニウム",
+          "ノルアドレナリンを介した間接作用"
+        ],
+        [
+          "他の選択肢",
+          "ドブタミンは主にβ₁、ミルリノンはPDE3、ブクラデシンはcAMP誘導体"
+        ]
+      ],
+      "caption": "適応が同じでも昇圧の機序は異なる"
     }
   ]
 }

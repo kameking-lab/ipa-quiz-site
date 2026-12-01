@@ -129,7 +129,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。ルラシドン塩酸塩です。",
+      "say": "正解は5番。選択肢で該当するのはルラシドンです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +140,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "ルラシドン塩酸塩は、この設問で使える統合失調症治療薬です。オランザピンは、糖尿病の患者や糖尿病の既往歴がある患者には禁忌です。選択肢の他の三つは抗うつ薬です。",
+      "say": "5番は統合失調症の治療薬で、問題の2型糖尿病を理由とする禁忌には該当しません。2番のオランザピンは、糖尿病がある人や既往歴のある人には禁忌です。1番のセルトラリン、3番のクロミプラミン、4番のミルナシプランは抗うつ薬です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "選択肢の他の三つは抗うつ薬です。",
+      "say": "病名に合う薬を選び、併存する病気が添付文書の禁忌に当たるかを確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -162,32 +162,32 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "セルトラリン塩酸塩",
-      "error_span": "セルトラリン塩酸塩",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "オランザピン",
-      "error_span": "オランザピン",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "クロミプラミン塩酸塩",
-      "error_span": "クロミプラミン塩酸塩",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ミルナシプラン塩酸塩",
-      "error_span": "ミルナシプラン塩酸塩",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -203,6 +203,28 @@
     {
       "claim": "ルラシドン塩酸塩の効能・効果、禁忌及び注意事項。",
       "source": "https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/400093_1179061F1022_1_09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "2型糖尿病を合併した患者の薬の選択",
+      "rows": [
+        [
+          "5番：ルラシドン",
+          "選択肢で該当する統合失調症治療薬"
+        ],
+        [
+          "2番：オランザピン",
+          "糖尿病患者と糖尿病の既往歴がある患者には禁忌"
+        ],
+        [
+          "1番・3番・4番",
+          "セルトラリン、クロミプラミン、ミルナシプランは抗うつ薬"
+        ]
+      ],
+      "caption": "治療対象と併存疾患による禁忌を両方見る"
     }
   ]
 }
