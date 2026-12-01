@@ -125,7 +125,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は記号ハ。30です。",
+      "say": "正解は、記号ハ。架設通路の勾配は、原則として30度以下です。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "原則として30度以下です。",
+      "say": "ハは30度です。架設通路は、工事中に人が通るために仮に作る通路です。勾配は、水平な面に対してどのくらい傾いているかを表します。労働安全衛生規則の原則的な上限は30度です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -145,7 +145,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "30度ちょうどは、30度以下に含まれます。",
+      "say": "架設通路の傾きが30度なら、原則の上限に収まります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -157,7 +157,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "10",
-      "error_span": "10",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -165,7 +165,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "20",
-      "error_span": "20",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -174,14 +174,14 @@
       "verdict": "correct",
       "judgement_span": "30",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "40",
-      "error_span": "40",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     }
@@ -211,6 +211,23 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "架設通路の勾配",
+      "rows": [
+        [
+          "測る角度",
+          "水平面からの傾き"
+        ],
+        [
+          "原則の上限",
+          "30°以下"
+        ]
+      ]
     }
   ]
 }

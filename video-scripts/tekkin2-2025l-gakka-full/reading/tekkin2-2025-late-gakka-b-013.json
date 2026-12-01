@@ -106,7 +106,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解は記号ロ。フォークリフトです。",
+      "say": "正解は、記号ロ。フォークリフトが、高所への鉄筋の荷揚げに適さないものです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "フォークリフトはフォークで荷を支える機械で、長い鉄筋をつり上げて高所へ運ぶクレーンとは用途が異なります。",
+      "say": "ロはフォークリフトです。フォークという2本の爪で荷の下を支えます。長い鉄筋をつって高い場所へ運ぶには、フックで荷をつり上げるクレーンを使います。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -124,7 +124,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。つり上げによって高所へ鉄筋を荷揚げできるクレーンです。",
+      "say": "イはトラッククレーンです。車両に付いたクレーンで、フックを使って荷をつり上げられます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -132,7 +132,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。高所への資材の荷揚げに用いるクレーンです。",
+      "say": "ハはタワークレーンです。高い塔に付いた腕を使って、資材を上の作業場所までつり上げます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -140,7 +140,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。クローラー式の走行装置を持ち、つり荷の荷揚げに用いるクレーンです。",
+      "say": "ニはクローラークレーンです。クローラーは地面の上を移動する履帯です。移動の仕組みが違っても、フックでつり上げる機械です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -148,7 +148,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "高所への鉄筋の荷揚げは、つり上げる設備を基準に考えます。",
+      "say": "高所への鉄筋の荷揚げでは、下から支える機械と、つり上げる機械を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,7 +159,7 @@
       "verdict": "incorrect",
       "judgement_span": "トラッククレーン",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -167,7 +167,7 @@
       "verdict": "correct",
       "judgement_span": "フォークリフト",
       "error_span": "フォークリフト",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
@@ -175,7 +175,7 @@
       "verdict": "incorrect",
       "judgement_span": "タワークレーン",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -207,6 +207,23 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "荷を受ける部分の違い",
+      "rows": [
+        [
+          "フォークリフト",
+          "フォークで荷の下を支える"
+        ],
+        [
+          "クレーン",
+          "フックとワイヤで荷をつり上げる"
+        ]
+      ]
     }
   ]
 }

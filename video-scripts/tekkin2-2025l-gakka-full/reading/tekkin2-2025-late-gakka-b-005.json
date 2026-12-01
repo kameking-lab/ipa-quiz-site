@@ -130,7 +130,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解は記号ロ。空欄1は、せん断力、空欄2は、曲げモーメントです。",
+      "say": "正解は、記号ロ。端で大きいのはせん断力、中央で大きいのは曲げモーメントです。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "せん断力は端部で大きく、曲げモーメントは中央で最大となります。",
+      "say": "ロは、せん断力が端で、曲げモーメントが中央で大きいとしています。梁の全体に同じ密度で重さがかかる場合です。せん断力は、梁の断面を上下にずらす向きの力です。支えに近い端では大きく、中央では左右の重さがつり合います。梁をたわませる曲げモーメントは、両端から離れた中央が最大です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -148,7 +148,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。等分布荷重を受ける単純梁では、せん断力は中央より端部で大きくなります。この組合せは逆です。",
+      "say": "イは、引張力を端、せん断力を中央に置く組合せです。せん断力が大きいのは、重さを受ける支点寄りです。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。曲げモーメントは端部より中央で大きいため、1番、の説明に合いません。",
+      "say": "ハは、曲げモーメントを端、圧縮力を中央としています。曲げモーメントは、支点から離れた中央でいちばん大きくなります。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -167,7 +167,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。曲げモーメントとせん断力の位置関係を逆にした組合せです。",
+      "say": "ニは、曲げモーメントを端、せん断力を中央としています。問題で問う二つの作用を、置く場所だけ入れ替えた組合せです。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -175,7 +175,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "等分布荷重を受ける単純梁では、せん断力が大きい場所と曲げモーメントが大きい場所が異なります。",
+      "say": "一様に載荷された単純梁では、ずらす力は端、曲げる作用は中央が最大です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -185,7 +185,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "①引張力　②せん断力",
-      "error_span": "①引張力　②せん断力",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
@@ -194,14 +194,14 @@
       "verdict": "correct",
       "judgement_span": "①せん断力　②曲げモーメント",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "①曲げモーメント　②圧縮力",
-      "error_span": "①曲げモーメント　②圧縮力",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
@@ -209,8 +209,8 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "①曲げモーメント　②せん断力",
-      "error_span": "①曲げモーメント　②せん断力",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-13"
     }
   ],
@@ -264,6 +264,23 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "均等に重さがかかる単純梁",
+      "rows": [
+        [
+          "せん断力",
+          "上下にずらす作用、支点側で大きい"
+        ],
+        [
+          "曲げモーメント",
+          "曲げる作用、中央で最大"
+        ]
+      ]
     }
   ]
 }

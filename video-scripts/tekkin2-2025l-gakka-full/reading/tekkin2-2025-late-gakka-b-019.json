@@ -109,7 +109,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解は記号ニ。異形棒鋼です。",
+      "say": "正解は、記号ニ。異形棒鋼は、熱間圧延形鋼に当てはまりません。",
       "transform_codes": [
         "label"
       ],
@@ -119,7 +119,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "異形棒鋼は棒鋼の区分で、形鋼の名称ではありません。",
+      "say": "ニは異形棒鋼です。棒鋼は棒状の鋼材です。異形棒鋼の表面には突起があり、コンクリートの中で滑りにくくします。形鋼は、山形やエイチ形のように、断面に決まった形を持つ鋼材の区分です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -127,7 +127,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。山形鋼は熱間圧延形鋼に含まれる断面形式です。",
+      "say": "イは山形鋼です。断面が直角に折れた形で、形鋼の一つです。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -135,7 +135,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。アイ形鋼は熱間圧延形鋼に含まれる断面形式です。",
+      "say": "ロはアイ形鋼です。中央の板の上下に張り出しがあり、断面が文字のアイに似ています。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。エイチ形鋼は熱間圧延形鋼に含まれる断面形式です。",
+      "say": "ハはエイチ形鋼です。中央の板と両側の張り出しがエイチの形に見える形鋼です。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "熱間圧延されることと形鋼であることを区別します。",
+      "say": "突起を付けた鉄筋は棒鋼、一定の断面形を持つ山形などは形鋼です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -190,7 +190,7 @@
       "verdict": "correct",
       "judgement_span": "異形棒鋼",
       "error_span": "異形棒鋼",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     }
   ],
@@ -234,6 +234,23 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "鋼材を断面と用途で区別",
+      "rows": [
+        [
+          "形鋼",
+          "山形、I形、H形などの一定の断面"
+        ],
+        [
+          "異形棒鋼",
+          "コンクリートに埋める突起付きの棒"
+        ]
+      ]
     }
   ]
 }

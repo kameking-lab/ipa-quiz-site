@@ -126,7 +126,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解は記号ニ。空欄エーは、多く、空欄ビーは、多くです。",
+      "say": "正解は、記号ニ。中央の下端にも、固定端の上端にも、鉄筋を多く入れます。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "中央部では下側、固定端では上側に引張りが生じるため、それぞれの側に多く配筋します。",
+      "say": "引っ張られる側に鉄筋を多く入れる、というのが判断の軸です。ニは中央の下と端の上を、どちらも多くする組合せでした。床板が中央で下にたわむと下側が伸びます。端は固定されているので、端の近くでは上側が伸びます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。中央部の下端、端部の上端はいずれも引張側となるため、両方を少なくするのは不適切です。",
+      "say": "イは中央の下端も端の上端も少なくする組合せです。どちらも引張りを受けるので、鉄筋を多く入れます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -152,7 +152,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。端部上端を多くする点は合いますが、中央部下端を少なくする点が不適切です。",
+      "say": "ロは端の上端を多くし、中央の下端を少なくしています。中央の下側も伸びるので、少なくする点が合いません。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -160,7 +160,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。中央部下端を多くする点は合いますが、端部上端を少なくする点が不適切です。",
+      "say": "ハは中央の下端を多くし、端の上端を少なくしています。固定端では上側が伸びるので、端の選び方が逆です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -168,7 +168,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "中央部の下端と固定端の上端が、下向きの荷重に対して引張りを受ける側です。",
+      "say": "床板の中央と固定端では、引っ張られる側が上下で入れ替わります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -178,7 +178,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "(A)少なく　(B)少なく",
-      "error_span": "(A)少なく　(B)少なく",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
@@ -186,7 +186,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "(A)少なく　(B)多く",
-      "error_span": "(A)少なく　(B)多く",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
@@ -194,7 +194,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "(A)多く　(B)少なく",
-      "error_span": "(A)多く　(B)少なく",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
@@ -203,7 +203,7 @@
       "verdict": "correct",
       "judgement_span": "(A)多く　(B)多く",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     }
   ],
@@ -257,6 +257,23 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "床板がたわむと引っ張られる側",
+      "rows": [
+        [
+          "中央部",
+          "下側に鉄筋を多く入れる"
+        ],
+        [
+          "固定端",
+          "上側に鉄筋を多く入れる"
+        ]
+      ]
     }
   ]
 }

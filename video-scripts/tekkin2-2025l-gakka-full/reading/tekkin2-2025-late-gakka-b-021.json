@@ -142,7 +142,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は記号ハ。梁幅です。",
+      "say": "正解は、記号ハ。上段の500は梁の幅を表します。",
       "transform_codes": [
         "label"
       ],
@@ -152,7 +152,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "上段の500が梁幅を表します。",
+      "say": "ハは梁幅です。梁幅とは、梁の長さと直角に測った横の寸法です。この設問の表示は、上に500、中央に梁の記号、下に700の順です。上の500が幅、下の700が梁せい、つまり上下の寸法です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -162,7 +162,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "中央の部材記号や下段の700との配置を対応させます。",
+      "say": "この形式の梁記号は、上段を横幅、下段を上下の深さとして読みます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -174,7 +174,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "梁せい",
-      "error_span": "梁せい",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     },
@@ -182,7 +182,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "梁の天端レベル",
-      "error_span": "梁の天端レベル",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     },
@@ -191,14 +191,14 @@
       "verdict": "correct",
       "judgement_span": "梁幅",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "梁の天端フカシ",
-      "error_span": "梁の天端フカシ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     }
@@ -236,6 +236,27 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "table",
+      "title": "施工図の3段の梁記号",
+      "rows": [
+        [
+          "上段",
+          "500、梁幅"
+        ],
+        [
+          "中央",
+          "梁の識別記号"
+        ],
+        [
+          "下段",
+          "700、梁せい"
+        ]
+      ]
     }
   ]
 }

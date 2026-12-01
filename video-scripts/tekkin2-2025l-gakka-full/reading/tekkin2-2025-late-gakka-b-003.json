@@ -121,7 +121,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は記号イ。高力ボルトです。",
+      "say": "正解は、記号イ。現場で柱と梁を接合するのは、高力ボルトです。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "高力ボルト接合は、柱と梁等の鉄骨部材の現場接合に用いる代表的な方法です。",
+      "say": "イは、高力ボルトを柱と梁の接合に使う組合せでした。高力ボルトは強く締め付けられるボルトです。例えば板を重ねて締めると、板どうしの摩擦で横ずれを抑えられます。スタッドボルトは、鋼材とコンクリートの一体化などに使います。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -139,7 +139,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。つりボルトは物をつり下げる用途のもので、本問の部材接合とは異なります。",
+      "say": "ハのつりボルトは、物をつり下げて支えるための部品です。鋼の柱と梁をつなぐ用途とは違います。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -147,7 +147,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。アンカーボルトは基礎等への定着に用いるもので、本問の柱、梁の現場接合とは異なります。",
+      "say": "ニのアンカーボルトは、柱の根元などをコンクリートの基礎に固定するためのものです。柱と梁の接合を聞かれたときは、支える相手を区別します。",
       "transform_codes": [
         "format"
       ],
@@ -157,7 +157,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "現場で柱と梁を組み立てる接合と、基礎へ部材を留める定着では、使うボルトの役割が異なります。",
+      "say": "鋼の柱と梁を現場で接合する代表的な方法は、高力ボルト接合と溶接です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -168,14 +168,14 @@
       "verdict": "correct",
       "judgement_span": "高力ボルト",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "スタッドボルト",
-      "error_span": "スタッドボルト",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -183,7 +183,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "つりボルト",
-      "error_span": "つりボルト",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
@@ -191,7 +191,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "アンカーボルト",
-      "error_span": "アンカーボルト",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
@@ -226,6 +226,31 @@
       "literal": "・",
       "meaning": "列挙または語の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "ボルトの主な用途",
+      "rows": [
+        [
+          "高力ボルト",
+          "鉄骨部材どうしを接合"
+        ],
+        [
+          "スタッドボルト",
+          "鋼とコンクリートを一体化"
+        ],
+        [
+          "つりボルト",
+          "物をつり下げる"
+        ],
+        [
+          "アンカーボルト",
+          "基礎などに固定"
+        ]
+      ]
     }
   ]
 }

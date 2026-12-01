@@ -106,7 +106,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は記号イ。フォームタイです。",
+      "say": "正解は、記号イ。フォームタイは、コンクリートの型枠に使う金物です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "フォームタイは型枠を締め付ける金物です。",
+      "say": "イはフォームタイでした。コンクリートを流し込むと、型枠は内側から外へ押されます。フォームタイは型枠を締め付けて、開くのを防ぎます。鋼材どうしをつなぐ鉄骨部品とは用途が違います。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -124,7 +124,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。フランジはエイチ形鋼等の構成部分で、鉄骨部材に関係します。",
+      "say": "ロはフランジです。例えばエイチ形鋼の上下に張り出した板がフランジで、曲げに抵抗します。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。ガセットプレートは鉄骨部材の接合等に用いる板です。",
+      "say": "ハはガセットプレートです。斜めの補強材などを、ほかの鋼材につなぐための板です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -142,7 +142,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。スプライスプレートは鉄骨部材の継手に用いる添板です。",
+      "say": "ニはスプライスプレートです。鉄骨の継ぎ目をまたいで当て、部材どうしの力を伝える板です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -150,7 +150,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "鉄骨造の部材、接合部品とは用途が異なります。",
+      "say": "フォームタイは、コンクリートを流し込む型枠の形を保つ金物です。",
       "transform_codes": [
         "format"
       ],
@@ -163,7 +163,7 @@
       "verdict": "correct",
       "judgement_span": "フォームタイ",
       "error_span": "フォームタイ",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
@@ -171,7 +171,7 @@
       "verdict": "incorrect",
       "judgement_span": "フランジ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -221,6 +221,31 @@
       "literal": "・",
       "meaning": "列挙または語の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "term_list",
+      "title": "フォームタイと鉄骨部材の用途",
+      "rows": [
+        [
+          "フォームタイ",
+          "コンクリートの型枠を締める"
+        ],
+        [
+          "フランジ",
+          "形鋼の張り出した部分"
+        ],
+        [
+          "ガセットプレート",
+          "補強材などを接合する板"
+        ],
+        [
+          "スプライスプレート",
+          "継ぎ目をまたぐ板"
+        ]
+      ]
     }
   ]
 }

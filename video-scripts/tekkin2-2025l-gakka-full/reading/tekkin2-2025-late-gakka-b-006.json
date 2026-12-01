@@ -110,7 +110,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は記号ハ。鉄筋の圧接、対応する項目は、油圧矯正機です。",
+      "say": "正解は、記号ハ。鉄筋の圧接に油圧矯正機を使うという組合せが不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "油圧矯正機は矯正用の機械です。鉄筋の圧接に使用する工具とする組合せは不適切です。",
+      "say": "ハは油圧矯正機を鉄筋の圧接に使うとしています。矯正機は、油の圧力で力をかけて、鉄筋の曲がりを直します。圧接は、鉄筋の端どうしを押し付けて接合する作業です。曲がりを直す工具とは役割が違います。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -128,7 +128,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。電動カッターは鉄筋の切断に使用します。",
+      "say": "イは電動カッターを鉄筋の切断に使うという組合せでした。必要な長さに切り分ける用途に合っています。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -136,7 +136,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。バーベンダーは鉄筋の曲げ加工に使用します。",
+      "say": "ロはバーベンダーを曲げ加工に使うとしています。鉄筋を所定の角度や曲げ半径に整える工具です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -144,7 +144,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。手ハッカーは結束線をねじって鉄筋を結束するために使用します。",
+      "say": "ニは、手ハッカーで結束する組合せです。結束線をひっかけてねじり、鉄筋どうしの位置を保ちます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -152,7 +152,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "矯正は変形を直す作業で、圧接は鉄筋をつなぐ作業です。",
+      "say": "鉄筋をつなぐ圧接と、曲がりを直す矯正は別の作業です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -163,7 +163,7 @@
       "verdict": "incorrect",
       "judgement_span": "鉄筋の切断 ― 電動カッター",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -171,7 +171,7 @@
       "verdict": "incorrect",
       "judgement_span": "鉄筋の曲げ ― バーベンダー",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "鉄筋の結束 ― 手ハッカー",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
   ],
@@ -221,6 +221,31 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "鉄筋作業と道具の対応",
+      "rows": [
+        [
+          "切断",
+          "電動カッター"
+        ],
+        [
+          "曲げ",
+          "バーベンダー"
+        ],
+        [
+          "曲がりの矯正",
+          "油圧矯正機"
+        ],
+        [
+          "結束",
+          "手ハッカー"
+        ]
+      ]
     }
   ]
 }

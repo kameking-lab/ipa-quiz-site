@@ -117,7 +117,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は記号イ。20かけるディー、又は、10かけるディーフック付きです。",
+      "say": "正解は、記号イ。フックなしなら鉄筋径の20倍、フック付きなら10倍です。",
       "transform_codes": [
         "label"
       ],
@@ -127,7 +127,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "小梁下端筋の本問の定着長さは20かけるディー、フック付きの場合は10かけるディーです。",
+      "say": "イは、下端筋の定着を20かけるディー、またはフック付きで10かけるディーとする選択肢です。定着は、鉄筋が抜けずに力を支える部材に伝えるための埋込みです。先端を曲げたフックが抜けに抵抗するので、必要な長さが違います。",
       "transform_codes": [
         "number_unit"
       ],
@@ -137,7 +137,7 @@
       "id": "summary-10",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "フックの有無を合わせて確認します。",
+      "say": "この小梁の下端筋では、末端のフックの有無で定着長さを選びます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -148,14 +148,14 @@
       "verdict": "correct",
       "judgement_span": "20d 又は 10dフック付き",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "25d 又は 15dフック付き",
-      "error_span": "25d 又は 15dフック付き",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-09"
     },
@@ -163,7 +163,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "30d 又は 20dフック付き",
-      "error_span": "30d 又は 20dフック付き",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-09"
     },
@@ -171,7 +171,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "35d 又は 25dフック付き",
-      "error_span": "35d 又は 25dフック付き",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-09"
     }
@@ -216,6 +216,27 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "小梁の下端筋を定着する長さ",
+      "rows": [
+        [
+          "フックなし",
+          "20d"
+        ],
+        [
+          "フック付き",
+          "10d"
+        ],
+        [
+          "d",
+          "鉄筋径"
+        ]
+      ]
     }
   ]
 }

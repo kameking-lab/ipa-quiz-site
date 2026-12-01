@@ -126,7 +126,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は記号イ。単管足場です。",
+      "say": "正解は、記号イ。パイプを金具でつないだ単管足場です。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "単管をクランプ等で組み合わせた足場です。",
+      "say": "イは単管足場です。単管とは、まっすぐな鋼のパイプのことです。地面から立てた柱が前後に並び、横や斜めのパイプを固定金具でつないでいます。門の形の枠を積む枠組足場とは、基本の部材が違います。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -144,7 +144,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。図は上方からつり下げられた足場ではなく、地盤側から支持されています。",
+      "say": "ニはつり足場です。つり足場は上部から作業床を支えます。この設問の足場は、地面に立つ柱が下から作業床を支えています。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -152,7 +152,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "門型の建枠を用いる枠組足場との違いを確認します。",
+      "say": "単管足場は、ばらばらのパイプを1本ずつつないで組み立てます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -163,14 +163,14 @@
       "verdict": "correct",
       "judgement_span": "単管足場",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "枠組足場",
-      "error_span": "枠組足場",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -178,7 +178,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "一側足場",
-      "error_span": "一側足場",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -186,7 +186,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "つり足場",
-      "error_span": "つり足場",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
@@ -219,6 +219,27 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "compare",
+      "title": "足場の支え方と部材",
+      "rows": [
+        [
+          "単管足場",
+          "パイプを金具でつなぐ"
+        ],
+        [
+          "枠組足場",
+          "門形の枠を積む"
+        ],
+        [
+          "つり足場",
+          "上部から作業床をつる"
+        ]
+      ]
     }
   ]
 }

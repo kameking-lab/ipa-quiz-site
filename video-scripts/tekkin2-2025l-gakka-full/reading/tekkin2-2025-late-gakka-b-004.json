@@ -134,7 +134,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解は記号ロ。50ニュートンです。",
+      "say": "正解は、記号ロ。つり合う力の大きさは、50ニュートンです。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "30の二乗に40の二乗を足すと、2500です。その平方根を取ると、直角に働く二つの力の合力は50ニュートンになります。",
+      "say": "ロは、物体を止めるには50ニュートンが必要という選択肢でした。条件は、30ニュートンと40ニュートンの力が直角に働くことです。二つの力を一つにまとめると、直角三角形の斜めの辺になります。30の二乗は900で、40の二乗は1600です。足すと2500で、二乗して2500になるのは50です。つり合わせる力は、その反対向きに同じ大きさです。",
       "transform_codes": [
         "number_unit"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。二つの力が直角なので、差や平均から35ニュートンとすることはできません。",
+      "say": "イは35ニュートンです。30と40を平均しても、二つの向きの成分を合わせた力にはなりません。",
       "transform_codes": [
         "number_unit"
       ],
@@ -164,7 +164,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。30たす40イコール70ニュートンは同じ方向に働く場合の和です。本問では二力が直角です。",
+      "say": "ニは70ニュートンで、30と40をそのまま足した値です。足し算だけでよいのは二つの力が同じ向きのときです。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -175,7 +175,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "つり合わせる力は、合力と反対向きで、大きさは同じです。",
+      "say": "直角に働く力の合計は、直角三角形の斜めの辺を求める計算で出せます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -185,7 +185,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "35N",
-      "error_span": "35N",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
@@ -201,7 +201,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "60N",
-      "error_span": "60N",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -209,7 +209,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "70N",
-      "error_span": "70N",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-13"
     }
@@ -267,6 +267,42 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "直角に働く2つの力を合わせる",
+      "rows": [
+        [
+          "2乗する",
+          "30² = 900、40² = 1,600"
+        ],
+        [
+          "足す",
+          "900 + 1,600 = 2,500"
+        ],
+        [
+          "平方根を取る",
+          "√2,500 = 50 N"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "力",
+          "30 N"
+        ],
+        [
+          "力",
+          "40 N"
+        ],
+        [
+          "2力の角度",
+          "90°"
+        ]
+      ]
     }
   ]
 }

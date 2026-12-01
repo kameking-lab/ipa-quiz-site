@@ -125,7 +125,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解は記号ニ。10です。",
+      "say": "正解は、記号ニ。孔の直径は、鉄筋の最外径より10ミリメートル程度大きくします。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "本問では鉄筋の最外径より10ミリメートル程度大きくします。",
+      "say": "ニは、鉄筋を通す孔を10ミリメートル程度大きく開ける選択肢でした。異形鉄筋には表面に突起があります。最外径はその突起の先まで含めた太さです。鉄筋を通せるように、その最外径を基準に孔の直径に余裕を取ります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -145,7 +145,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "鉄筋の呼び名の数値と最外径を混同しないようにします。",
+      "say": "孔径を決めるときは、鉄筋の突起を含めた最外径に余裕を加えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -155,7 +155,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "3",
-      "error_span": "3",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -163,7 +163,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "4",
-      "error_span": "4",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -171,7 +171,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "5",
-      "error_span": "5",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -180,7 +180,7 @@
       "verdict": "correct",
       "judgement_span": "10",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     }
   ],
@@ -214,6 +214,23 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "異形鉄筋を通す孔径の基準",
+      "rows": [
+        [
+          "鉄筋の最外径",
+          "突起の先までを含む"
+        ],
+        [
+          "孔の直径",
+          "最外径 + 約10 mm"
+        ]
+      ]
     }
   ]
 }

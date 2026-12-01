@@ -126,7 +126,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解は記号ロ。12ニュートン毎平方ミリメートルです。",
+      "say": "正解は、記号ロ。4週圧縮強度は、12ニュートン毎平方ミリメートル以上です。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "本問の法令上の下限値は12ニュートン毎平方ミリメートルです。",
+      "say": "ロは12ニュートン毎平方ミリメートルです。4週圧縮強度は、作ってから4週間後に、押しつぶす力にどれだけ耐えるかを表します。1平方ミリメートル当たりの力で表す値です。この設問は軽量骨材の場合を除いた法令の下限を聞いています。",
       "transform_codes": [
         "number_unit"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。本問の4週圧縮強度の下限値を満たしません。",
+      "say": "イは5ニュートン毎平方ミリメートルです。法令の下限である12に届きません。",
       "transform_codes": [
         "number_unit"
       ],
@@ -156,7 +156,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "軽量骨材を使用する場合を除くという条件も確認します。",
+      "say": "実際の設計で必要な強さと、法令が定める最低の値を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,8 +166,8 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "5N／mm²",
-      "error_span": "5N／mm²",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -175,14 +175,14 @@
       "verdict": "correct",
       "judgement_span": "12N／mm²",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "21N／mm²",
-      "error_span": "21N／mm²",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -190,7 +190,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "32N／mm²",
-      "error_span": "32N／mm²",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     }
@@ -225,6 +225,27 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "一般のコンクリートの法令上の強度",
+      "rows": [
+        [
+          "評価時期",
+          "材齢4週"
+        ],
+        [
+          "4週圧縮強度の下限",
+          "12 N/mm²"
+        ],
+        [
+          "設問の除外",
+          "軽量骨材を使う場合"
+        ]
+      ]
     }
   ]
 }

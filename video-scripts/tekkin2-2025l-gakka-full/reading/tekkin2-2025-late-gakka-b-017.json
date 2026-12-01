@@ -117,7 +117,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は記号イ。ディー10、対応する項目は、0.491キログラム毎メートルです。",
+      "say": "正解は、記号イ。ディー10を1メートル当たり0.491キログラムとする組合せが誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -127,7 +127,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "ディー10と0.491キログラム毎メートルの組合せが誤りです。",
+      "say": "イはディー10と1メートル当たり0.491キログラムを組み合わせています。単位質量は、鉄筋1メートル分の質量です。ディーは異形鉄筋の呼び名で、数字をそのまま正確な直径として計算しません。日本産業規格の表で組合せを確認します。ディー10の値は0.560キログラム毎メートルです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -138,7 +138,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。ディー13と0.995キログラム毎メートルは、本問では正しい組合せです。",
+      "say": "ロは、ディー13と0.995キログラム毎メートルです。日本産業規格の対応に合います。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。ディー22と3.04キログラム毎メートルは、本問では正しい組合せです。",
+      "say": "ハはディー22と3.04キログラム毎メートルの組合せです。ディー13より太く、1メートル分の質量も大きいです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -160,7 +160,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。ディー25と3.98キログラム毎メートルは、本問では正しい組合せです。",
+      "say": "ニはディー25と3.98キログラム毎メートルです。ディー22より太く、規格表でもその値になります。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -171,7 +171,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "鉄筋の呼び名と単位質量の対応を確認します。",
+      "say": "異形鉄筋の呼び名と1メートル当たりの質量は、規格表で対応を確かめます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -182,7 +182,7 @@
       "verdict": "correct",
       "judgement_span": "D10 ― 0.491kg／m",
       "error_span": "D10 ― 0.491kg／m",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
@@ -260,6 +260,31 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "異形鉄筋1 m当たりの質量",
+      "rows": [
+        [
+          "D10",
+          "0.560 kg/m"
+        ],
+        [
+          "D13",
+          "0.995 kg/m"
+        ],
+        [
+          "D22",
+          "3.04 kg/m"
+        ],
+        [
+          "D25",
+          "3.98 kg/m"
+        ]
+      ]
     }
   ]
 }

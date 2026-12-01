@@ -110,7 +110,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は記号イ。築造面積、対応する項目は、敷地の水平投影面積です。",
+      "say": "正解は、記号イ。築造面積を敷地の水平投影面積とする組合せが誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "築造面積を敷地の水平投影面積とする組合せが誤りです。",
+      "say": "イは築造面積を、敷地を真上から見た面積としています。築造面積は、工作物などを築いた部分について考える面積です。土地全体を上から見た面積は、敷地面積です。何の輪郭を測るかを分けて覚えます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -128,7 +128,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。新築、増築、改築、移転を建築とする組合せは適切です。",
+      "say": "ロは、新築、増築、改築、移転を建築とする組合せです。法令の建築には、新しく建てる以外の作業も含まれます。",
       "transform_codes": [
         "format"
       ],
@@ -138,7 +138,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。建築面積を敷地面積で除した割合とする組合せは適切です。",
+      "say": "ハは、建築面積を敷地面積で割る割合を建ぺい率としています。土地を建物がどれだけ覆うかを表します。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -146,7 +146,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。延べ面積を敷地面積で除した割合とする組合せは適切です。",
+      "say": "ニは、延べ面積を敷地面積で割る割合を容積率としています。延べ面積は各階の床面積を合わせた値です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -154,7 +154,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "工作物等の面積と、敷地そのものの面積を混同しています。",
+      "say": "工作物の面積と土地全体の面積は、測る対象が違います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -165,7 +165,7 @@
       "verdict": "correct",
       "judgement_span": "築造面積 ― 敷地の水平投影面積",
       "error_span": "築造面積 ― 敷地の水平投影面積",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
@@ -228,6 +228,23 @@
       "literal": "・",
       "meaning": "列挙または語の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "建築で使う2つの割合",
+      "rows": [
+        [
+          "建ぺい率",
+          "建築面積 ÷ 敷地面積"
+        ],
+        [
+          "容積率",
+          "延べ面積 ÷ 敷地面積"
+        ]
+      ]
     }
   ]
 }

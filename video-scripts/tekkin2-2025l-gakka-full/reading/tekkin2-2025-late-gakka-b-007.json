@@ -136,7 +136,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は記号ハ。エーたすビーたす16かけるディーです。",
+      "say": "正解は、記号ハ。横のエーと縦のビーの合計に、鉄筋径の16倍を足します。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "横と縦の外形寸法エーとビーに、曲げ部と両端のフックを含めた補正として鉄筋径の16倍を加えます。",
+      "say": "ハは、エーとビーに16かけるディーを足す式です。エーとビーは、エル形の横と縦の外形寸法です。小文字のディーは鉄筋の直径で、曲げの内径はその3倍です。切る前には、直角に曲がる所と両端の引っ掛け部分も考えます。本問の形では、それらを合わせた補正が鉄筋径の16倍になります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -156,7 +156,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "エル形のあばら筋の切断寸法には、曲げの内径と端部の形状が関わります。",
+      "say": "鉄筋を切る長さは、2方向の外形寸法に、この形の曲げとフックの補正を加えて求めます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,7 +166,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "A＋B＋12d",
-      "error_span": "A＋B＋12d",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -174,7 +174,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "A＋B＋14d",
-      "error_span": "A＋B＋14d",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -183,14 +183,14 @@
       "verdict": "correct",
       "judgement_span": "A＋B＋16d",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "A＋B＋18d",
-      "error_span": "A＋B＋18d",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     }
@@ -248,6 +248,46 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "L形あばら筋を切る長さ",
+      "rows": [
+        [
+          "外形寸法",
+          "A + B"
+        ],
+        [
+          "曲げとフックの補正",
+          "16d"
+        ],
+        [
+          "加工切断寸法",
+          "A + B + 16d"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "横の外形寸法",
+          "A"
+        ],
+        [
+          "縦の外形寸法",
+          "B"
+        ],
+        [
+          "鉄筋径",
+          "d"
+        ],
+        [
+          "折曲げ内径",
+          "D = 3d"
+        ]
+      ]
     }
   ]
 }

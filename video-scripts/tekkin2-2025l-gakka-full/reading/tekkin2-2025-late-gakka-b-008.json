@@ -127,7 +127,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は記号イ。5です。",
+      "say": "正解は、記号イ。加工寸法の許容差は、プラスマイナス5ミリメートルです。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "本問の加工寸法の許容差はプラスマイナス5ミリメートルです。",
+      "say": "イの数字は5です。問われたのは、梁や柱の主筋を囲む鉄筋の加工寸法です。許容差とは、指定の寸法から実物がずれてよい範囲です。日本建築学会の標準仕様書では、この問題の鉄筋について、大きい方にも小さい方にも5ミリメートルのずれまで認めます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -147,7 +147,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "主筋の加工後の全長など、別の寸法条件と区別します。",
+      "say": "あばら筋や帯筋などの加工寸法では、プラスとマイナスの両側で5ミリメートルを見ます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -158,14 +158,14 @@
       "verdict": "correct",
       "judgement_span": "5",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "10",
-      "error_span": "10",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -173,7 +173,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "15",
-      "error_span": "15",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -181,7 +181,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "20",
-      "error_span": "20",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     }
@@ -231,6 +231,23 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "特記がない場合の加工許容差",
+      "rows": [
+        [
+          "対象",
+          "あばら筋、帯筋、スパイラル筋"
+        ],
+        [
+          "許容差",
+          "±5 mm"
+        ]
+      ]
     }
   ]
 }

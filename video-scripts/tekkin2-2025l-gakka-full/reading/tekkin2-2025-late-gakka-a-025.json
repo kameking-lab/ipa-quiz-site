@@ -80,7 +80,7 @@
       "id": "reveal-06",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。この記述は正しいです。",
+      "say": "正解はまる。移動はしごには30センチメートル以上の幅が必要です。",
       "transform_codes": [
         "label"
       ],
@@ -90,7 +90,7 @@
       "id": "reason-07",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "移動はしごの幅は30センチメートル以上が必要です。",
+      "say": "問題は、移動はしごの幅が30センチメートル以上という内容でした。測るのは、はしごに沿った長さでなく横の幅です。労働安全衛生規則が定める幅の下限が30センチメートルです。",
       "transform_codes": [
         "number_unit"
       ],
@@ -100,7 +100,7 @@
       "id": "summary-08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "長さや設置角度と、はしご自体の幅の条件を分けて覚えましょう。",
+      "say": "幅の条件には30センチメートルちょうども含まれます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -109,16 +109,16 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "労働安全衛生法関係法令によれば、移動はしごは、幅が30cm以上のものでなければ使用してはならない。",
+      "judgement_span": "幅が30cm以上",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-07"
     },
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "労働安全衛生法関係法令によれば、移動はしごは、幅が30cm以上のものでなければ使用してはならない。",
-      "error_span": "労働安全衛生法関係法令によれば、移動はしごは、幅が30cm以上のものでなければ使用してはならない。",
+      "judgement_span": "幅が30cm以上",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-07"
     }
@@ -148,6 +148,23 @@
       "literal": "×",
       "meaning": "選択肢の公式ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-07",
+      "kind": "table",
+      "title": "移動はしごの幅の条件",
+      "rows": [
+        [
+          "測る方向",
+          "はしごの横幅"
+        ],
+        [
+          "規則の下限",
+          "30 cm以上"
+        ]
+      ]
     }
   ]
 }

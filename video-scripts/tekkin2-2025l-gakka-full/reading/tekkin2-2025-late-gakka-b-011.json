@@ -127,7 +127,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は記号ハ。1.5です。",
+      "say": "正解は、記号ハ。鉄筋の呼び名に掛ける係数は、1.5です。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "係数は1.5です。",
+      "say": "ハは、鉄筋の呼び名の数値に1.5を掛けます。鉄筋のあきは、表面と表面のすき間です。コンクリートの中の砂利などが、そのすき間を通れる必要があります。25ミリメートル、砂利の最大寸法の1.25倍、鉄筋の呼び名の数値の1.5倍を出します。その中の最大値を最小のあきにします。",
       "transform_codes": [
         "number_unit"
       ],
@@ -147,7 +147,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "25ミリメートル、粗骨材寸法かける1.25、呼び名の数値かける1.5を比較して最大値を採ります。",
+      "say": "3つの条件を同時に満たせるよう、最小のあきには一番大きな値を使います。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -160,7 +160,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "1.1",
-      "error_span": "1.1",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -168,7 +168,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "1.3",
-      "error_span": "1.3",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -177,14 +177,14 @@
       "verdict": "correct",
       "judgement_span": "1.5",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "1.7",
-      "error_span": "1.7",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     }
@@ -234,6 +234,31 @@
       "literal": "×",
       "meaning": "乗算または表記上の真偽",
       "reading": "かける"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "鉄筋相互のあきの下限",
+      "rows": [
+        [
+          "固定値",
+          "25 mm"
+        ],
+        [
+          "粗骨材の最大寸法",
+          "最大寸法 × 1.25"
+        ],
+        [
+          "異形鉄筋の呼び名",
+          "呼び名の数値 × 1.5"
+        ],
+        [
+          "採用",
+          "3つのうち最大"
+        ]
+      ]
     }
   ]
 }
