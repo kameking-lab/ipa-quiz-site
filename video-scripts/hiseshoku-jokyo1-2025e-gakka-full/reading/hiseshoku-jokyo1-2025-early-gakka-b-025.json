@@ -114,7 +114,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。ピーク電流値、アイピー、は、加工電流計の表示値と同じです。",
+      "say": "正解はイ。加工電流計の値と、瞬間のピーク電流を同じとする点が不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "加工電流計の表示は平均的な電流であり、各パルスのピーク値とは区別します。",
+      "say": "イは「ピーク電流と加工電流計の表示が同じ」でした。ピークは1回の放電中の最大です。電流計の表示は、電流が流れない間も含めて平均した値です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。同じ放電電圧などの条件で、電流と時間の積は1パルスのエネルギーの大きさの目安になります。",
+      "say": "ロは「ピーク電流とパルス幅の積で、1回のエネルギーを表せる」でした。パルス幅は放電の続く時間です。同じ放電電圧などの条件では、積がエネルギーの目安になります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。積が同じでも、波形に伴うエネルギーの与え方の違いが加工結果に影響します。",
+      "say": "ハは「積が同じでも波の形が違うと加工速度や消耗が変わる」でした。同じ積でも、どの時点で強く電流が流れたかが変わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。極性は電極と工作物へのエネルギー配分に影響するため、消耗率が変わります。",
+      "say": "ニは「電流と幅が同じでも極性を変えると電極の消耗が変わる」でした。プラスとマイナスのつなぎ方が変わると、電極と材料への熱の分かれ方も変わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "加工電流計の表示と、個々のパルスの最大値であるピーク電流は別の値です。",
+      "say": "放電ごとの最大と加工中の平均を区別し、波形や極性も加工条件に含めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -175,8 +175,8 @@
     {
       "choice_label": "イ",
       "verdict": "correct",
-      "judgement_span": "ピーク電流値(Ip)は、加工電流計の表示値と同じである。",
-      "error_span": "ピーク電流値(Ip)は、加工電流計の表示値と同じである。",
+      "judgement_span": "加工電流計の表示値と同じ",
+      "error_span": "加工電流計の表示値と同じ",
       "reason_mode": "detailed",
       "covered_by": "s09"
     },
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "ピーク電流値(Ip)とパルス幅(τon)の積が一定であっても、波形が異なると加工速度や電極消耗率が異なってくる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "ピーク電流値(Ip)とパルス幅(τon)が同一であっても、電極の極性が異なれば、電極消耗率も異なってくる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     }
   ],
@@ -215,6 +215,32 @@
       "literal": "τon",
       "meaning": "オン時間の記号",
       "reading": "タウオン"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "放電加工の電流を読む",
+      "rows": [
+        [
+          "ピーク電流",
+          "放電1回で最も大きい瞬間の値"
+        ],
+        [
+          "加工電流計",
+          "休止中も含む平均の値"
+        ],
+        [
+          "パルス幅",
+          "放電が続く時間"
+        ]
+      ]
     }
   ]
 }

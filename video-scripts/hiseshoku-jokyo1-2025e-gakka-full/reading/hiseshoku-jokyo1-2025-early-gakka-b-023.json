@@ -140,7 +140,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。ジー90、ジーゼロ2、エックス40点、ワイマイナス30点、アイ30点、ジェーマイナス40点です。",
+      "say": "正解はイ。絶対座標で時計回りに進み、終点はエックス40、ワイはマイナス30です。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "ジー90は絶対座標、ジーゼロ2は時計回りです。終点はエックスが40、ワイがマイナス30です。中心は始点よりエックス方向に30、ワイ方向にマイナス40の位置なので、アイが30、ジェーがマイナス40です。",
+      "say": "イは「ジー90、ジー02、終点が40とマイナス30、中心の差が30とマイナス40」でした。条件は、始点がマイナス30と40、中心が0と0、終点が40とマイナス30です。円弧は上側を通るので時計回りです。絶対座標で終点を指定します。中心の差は、エックスで0からマイナス30を引いた30です。ワイでは0から40を引いたマイナス40です。",
       "transform_codes": [
         "oral_syntax",
         "format",
@@ -163,7 +163,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。ジー91は移動量を指定するインクレメンタル指令です。",
+      "say": "ロは「ジー91」でした。これは現在位置から動く量を指定するので、絶対座標を使う指示とは違います。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -174,7 +174,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。ジーゼロ3は反時計回りの指令です。",
+      "say": "ハは「ジー03」でした。時計回りではなく、反時計回りに進む指示です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -185,7 +185,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。アイとジェーをともにゼロにすると、円弧の中心を始点と同じ位置に指定することになります。",
+      "say": "ニは「アイとジェーを両方0にする」でした。それでは円弧の中心が始点と同じ位置になります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -196,7 +196,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "円弧補間の終点を絶対座標で指定しても、中心は円弧の始点からのずれで指定します。",
+      "say": "終点は原点から、中心までの差は始点から測るので、基準が異なります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -217,7 +217,7 @@
       "verdict": "incorrect",
       "judgement_span": "G91G02X40.Y30.I30.J−40.",
       "error_span": "G91G02X40.Y30.I30.J−40.",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -233,7 +233,7 @@
       "verdict": "incorrect",
       "judgement_span": "G90G02X40.Y−30.I0.J0.",
       "error_span": "G90G02X40.Y−30.I0.J0.",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -272,6 +272,42 @@
       "literal": ".",
       "meaning": "座標値の末尾に付く小数点",
       "reading": "点"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "calc",
+      "title": "時計回りの円弧を指定する",
+      "rows": [
+        [
+          "方式と向き",
+          "G90は絶対座標、G02は時計回り"
+        ],
+        [
+          "終点",
+          "X40、Y−30"
+        ],
+        [
+          "始点から中心までのX差",
+          "0 − (−30) ＝ 30"
+        ],
+        [
+          "始点から中心までのY差",
+          "0 − 40 ＝ −40"
+        ]
+      ],
+      "pinned_numbers": [
+        "始点(−30, 40)",
+        "中心(0, 0)",
+        "終点(40, −30)"
+      ],
+      "progressive": true
     }
   ]
 }

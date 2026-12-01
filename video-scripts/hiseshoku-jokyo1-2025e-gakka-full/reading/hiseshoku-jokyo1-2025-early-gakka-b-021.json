@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。底付き加工と貫通加工のそれぞれで、加工条件設定は変えた方がよいという選択肢です。",
+      "say": "正解はロ。底が残る加工と貫通する加工では、設定を変える方が適切です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "加工くずの逃げ方や加工液の流れが異なるため、条件を調整するのが適切です。",
+      "say": "ロは「底付きと貫通で加工条件を変える」でした。底付きでは穴の底から液やくずが抜けません。貫通では逃げ道があるため、液の流れやくずの残り方が変わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。電極の製作費を貫通加工の方が高いと一律には比較できません。",
+      "say": "イは「貫通加工の方が電極製作費が高い」でした。費用は電極の形や作り方で変わり、貫通かどうかだけでは決まりません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。底付きでは加工くずが滞留しやすく、テーパが付きにくいとはいえません。",
+      "say": "ハは「底付きの方がテーパが付きにくい」でした。テーパとは穴の幅が深さによって変わることです。底にくずが残りやすいので、付きにくいと決められません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -146,7 +146,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。ジャンプによる排出の効果は、くずが逃げにくい底付き加工で特に重要です。",
+      "say": "ニは「電極をジャンプさせると貫通の方が効果が大きい」でした。電極を一時的に離す動きは、くずの逃げ道が少ない底付きで特に役立ちます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "底付き穴と貫通穴では、加工液と加工くずの逃げ道が異なるので、加工条件を変えます。",
+      "say": "くずと加工液がどこから出られるかを考えると、底付きと貫通で条件を変える理由が分かります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -169,13 +169,13 @@
       "verdict": "incorrect",
       "judgement_span": "電極製作コストは、一般に、貫通加工の方がコストアップとなる。",
       "error_span": "電極製作コストは、一般に、貫通加工の方がコストアップとなる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
       "choice_label": "ロ",
       "verdict": "correct",
-      "judgement_span": "底付き加工と貫通加工のそれぞれで、加工条件設定は変えた方がよい。",
+      "judgement_span": "加工条件設定は変えた方がよい",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s09"
@@ -193,8 +193,30 @@
       "verdict": "incorrect",
       "judgement_span": "下穴付き貫通加工において、電極ジャンプ動作は、底付き加工の場合以上の効果がある。",
       "error_span": "下穴付き貫通加工において、電極ジャンプ動作は、底付き加工の場合以上の効果がある。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "穴から加工くずが逃げる経路",
+      "rows": [
+        [
+          "底付き",
+          "穴の底に出口がなく、電極の動きで排出を助ける"
+        ],
+        [
+          "貫通",
+          "反対側にも出口があり、液やくずの流れが異なる"
+        ]
+      ]
     }
   ]
 }

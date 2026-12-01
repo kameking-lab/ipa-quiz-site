@@ -136,7 +136,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。トランスの二次側コイルは、デルタ結線されているという選択肢です。",
+      "say": "正解はロ。二次側の3つの巻線は、スター結線です。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "二次側の3巻線は一端が共通点に集まっています。閉じた三角形を作るデルタ結線ではありません。",
+      "say": "ロは「二次側の巻線がデルタ結線」でした。二次側は変圧器が電気を出す側です。3つの巻線の片端が同じ点に集まるので、スター結線です。デルタでは3つで閉じた三角形を作ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +156,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。アール、エス、ティーの3線から三相入力と読み取れます。",
+      "say": "イは「入力が三相交流」でした。アール、エス、ティーと記された3本の線で供給されます。",
       "transform_codes": [
         "oral_syntax",
         "format",
@@ -168,7 +168,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。ダイオードのブリッジで両方向の半周期を利用します。",
+      "say": "ハは「全波整流で交流を直流に変える」でした。電気を片方向に通すダイオードを組み合わせ、交流の両側の波を同じ向きにそろえます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -178,7 +178,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。直流側のコンデンサが電圧変動を抑えます。",
+      "say": "ニは「コンデンサで直流を平滑にする」でした。電気をためたり放したりして、電圧の上下を小さくします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -188,7 +188,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "三相変圧器の三つの巻線が一つの共通点を持つのは、スター結線です。",
+      "say": "二次側の巻線のつなぎ方を見てから、ダイオードとコンデンサの役割を追います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -201,14 +201,14 @@
       "verdict": "incorrect",
       "judgement_span": "電源の入力は、三相交流である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "ロ",
       "verdict": "correct",
-      "judgement_span": "トランスの二次側コイルは、デルタ結線されている。",
-      "error_span": "トランスの二次側コイルは、デルタ結線されている。",
+      "judgement_span": "デルタ結線されている",
+      "error_span": "デルタ結線されている",
       "reason_mode": "detailed",
       "covered_by": "s11"
     },
@@ -254,6 +254,32 @@
       "literal": "T",
       "meaning": "原文の記号、型番、または略号",
       "reading": "ティー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "steps",
+      "title": "三相交流を直流にする流れ",
+      "rows": [
+        [
+          "変圧器の二次側",
+          "巻線の一端が集まるスター結線"
+        ],
+        [
+          "整流",
+          "ダイオードで電流の向きをそろえる"
+        ],
+        [
+          "平滑",
+          "コンデンサで電圧の変動を抑える"
+        ]
+      ]
     }
   ]
 }

@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。高い粘性を有することです。",
+      "say": "正解はニ。油性放電加工液に高い粘性を求める、が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "粘性が高いと狭い間隙の流れや加工くずの排出を妨げます。高粘性を求める記述が誤りです。",
+      "say": "ニは「高い粘性が必要」でした。粘性が高い液は流れにくくなります。放電加工では、電極と材料の狭いすき間から加工くずを流して出すため、液の粘りが強すぎると妨げになります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。引火しにくさを考慮する選定項目です。",
+      "say": "イは「引火点が高い」でした。引火点は、液の蒸気に火が付く最低の温度です。高い方が火は付きにくくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。使用中の性状の変化を抑えるための項目です。",
+      "say": "ロは「酸化安定性がよい」でした。空気などの酸素と反応して変質しにくい性質です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -146,7 +146,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。加工域の熱を取り去る働きが求められます。",
+      "say": "ハは「冷却性がよい」でした。放電で出る熱を加工部から運び出す働きです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "放電加工液には、狭い間隙を流れて加工くずを運び出せることが求められます。",
+      "say": "加工液は、狭いすき間の流れ、熱を取る力、変質や引火のしにくさを考えて選びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -169,7 +169,7 @@
       "verdict": "incorrect",
       "judgement_span": "高い引火点であること",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -191,10 +191,40 @@
     {
       "choice_label": "ニ",
       "verdict": "correct",
-      "judgement_span": "高い粘性を有すること",
-      "error_span": "高い粘性を有すること",
+      "judgement_span": "高い粘性を有する",
+      "error_span": "高い粘性を有する",
       "reason_mode": "detailed",
       "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "油性放電加工液を選ぶとき",
+      "rows": [
+        [
+          "流れ",
+          "粘性が高すぎるとくずを流しにくい"
+        ],
+        [
+          "引火点",
+          "高いほど引火しにくい"
+        ],
+        [
+          "酸化安定性",
+          "使用中の変質を抑える"
+        ],
+        [
+          "冷却性",
+          "加工部の熱を運び出す"
+        ]
+      ]
     }
   ]
 }

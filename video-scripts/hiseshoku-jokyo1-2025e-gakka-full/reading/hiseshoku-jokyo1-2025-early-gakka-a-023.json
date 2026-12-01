@@ -111,7 +111,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しいです。",
+      "say": "正解はまる。加工した4つの穴の間隔と、縦横で測った直径の差を調べます。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "この工作精度試験では、四つの穴の間隔に加え、穴をエックス軸とワイ軸の各方向で測ったときの直径の差も確認します。位置と形の両方を調べる試験です。",
+      "say": "穴の間隔とエックス、ワイの各方向で測った直径の差を規定する、という記述でした。穴の間隔は、予定した位置に開いたかを確かめる値です。直径の差は、穴の形が縦横でどれだけ違うかを確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "工作精度試験では、穴の位置関係と方向による直径の違いを調べます。",
+      "say": "工作精度試験は、穴の位置と、加工された穴の形を別に調べます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -142,7 +142,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "日本産業規格(JIS)では、シングルコラム形形彫り放電加工機の工作精度試験において、4か所の加工穴の間隔の精度とX軸方向及びY軸方向で測定した直径差の許容値を規定している。",
+      "judgement_span": "X軸方向及びY軸方向で測定した直径差",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s09"
@@ -150,7 +150,7 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "日本産業規格(JIS)では、シングルコラム形形彫り放電加工機の工作精度試験において、4か所の加工穴の間隔の精度とX軸方向及びY軸方向で測定した直径差の許容値を規定している。",
+      "judgement_span": "X軸方向及びY軸方向で測定した直径差",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s09"
@@ -181,6 +181,23 @@
       "literal": "×",
       "meaning": "誤り",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "4か所の加工穴で確認する精度",
+      "rows": [
+        [
+          "穴の位置",
+          "穴どうしの間隔を測る"
+        ],
+        [
+          "穴の形",
+          "X方向とY方向の直径差を測る"
+        ]
+      ]
     }
   ]
 }

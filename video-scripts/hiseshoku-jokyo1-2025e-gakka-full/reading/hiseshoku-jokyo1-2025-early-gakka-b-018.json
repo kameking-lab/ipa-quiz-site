@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。ブリネル硬さ試験です。",
+      "say": "正解はロ。球を押し込んだ跡の直径を測るのは、ブリネル硬さ試験です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "球状圧子でできたくぼみの直径を測るのはブリネル硬さ試験です。",
+      "say": "ロは「ブリネル硬さ試験」でした。圧子は材料へ押し当てる先端です。超硬合金の球を押し当てて離し、できたくぼみの幅を測ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。主に押込み深さの差を利用する試験です。",
+      "say": "イは「ロックウェル」でした。主に、押し込んだ深さの差を使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。ダイヤモンド四角すい圧子によるくぼみの対角線を測ります。",
+      "say": "ハは「ビッカース」でした。ダイヤモンドの四角すいで押し、四角い跡の対角線を測ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -146,7 +146,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。落下させたハンマの跳ね上がりを利用します。",
+      "say": "ニは「ショア」でした。この試験では、小さなハンマを落として、跳ね返る高さを使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ブリネル硬さ試験は、球状圧子を押し付けて残ったくぼみの直径を使います。",
+      "say": "硬さ試験の名前は、押す先端の形と、跡の何を測るかに対応させます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "ビッカース硬さ試験",
       "error_span": "ビッカース硬さ試験",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -195,6 +195,36 @@
       "error_span": "ショア硬さ試験",
       "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "硬さ試験で測るもの",
+      "rows": [
+        [
+          "ブリネル",
+          "球で押したくぼみの直径"
+        ],
+        [
+          "ロックウェル",
+          "押込み深さの差"
+        ],
+        [
+          "ビッカース",
+          "四角い跡の対角線"
+        ],
+        [
+          "ショア",
+          "ハンマの跳ね返り"
+        ]
+      ]
     }
   ]
 }

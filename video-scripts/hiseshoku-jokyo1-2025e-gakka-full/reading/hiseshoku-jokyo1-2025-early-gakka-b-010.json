@@ -107,7 +107,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。導体の電気抵抗は、その長さに反比例し、断面積に比例するという選択肢です。",
+      "say": "正解はハ。導体の抵抗について、長さと断面積の影響が逆です。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "抵抗は長さに比例し、断面積に反比例します。記述は関係が逆です。",
+      "say": "ハは「抵抗は長さに反比例し、断面積に比例する」でした。同じ材料なら、電気が通る道が長いほど抵抗は増えます。断面が広いほど通り道が広くなり、抵抗は減ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。周期は周波数の逆数で、1割る100は0.01秒です。",
+      "say": "イは「100ヘルツの周期は0.01秒」でした。1秒に100回繰り返すので、1回にかかる時間は1秒を100で割った0.01秒です。",
       "transform_codes": [
         "oral_syntax",
         "formula"
@@ -138,7 +138,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。直流電力は、電圧に電流を掛けて求めます。",
+      "say": "ロは「直流の電力は電圧と電流の積」でした。電圧に流れる電流を掛けると、使う電力が求まります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。直流には交流のような電圧と電流の位相差がないという扱いです。",
+      "say": "ニは「直流の力率は1」でした。この設問では、交流のように電圧と電流の波がずれることがない直流として扱います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "同じ材質なら、長く細い導体ほど電気抵抗は大きくなります。",
+      "say": "導体の抵抗は、長いほど増え、同じ材料なら太いほど減ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,7 +173,7 @@
       "verdict": "incorrect",
       "judgement_span": "周波数100Hzの交流の周期は、0.01秒である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -187,8 +187,8 @@
     {
       "choice_label": "ハ",
       "verdict": "correct",
-      "judgement_span": "導体の電気抵抗は、その長さに反比例し、断面積に比例する。",
-      "error_span": "導体の電気抵抗は、その長さに反比例し、断面積に比例する。",
+      "judgement_span": "その長さに反比例し、断面積に比例する",
+      "error_span": "その長さに反比例し、断面積に比例する",
       "reason_mode": "detailed",
       "covered_by": "s09"
     },
@@ -197,7 +197,7 @@
       "verdict": "incorrect",
       "judgement_span": "力率は、直流電力のとき1である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     }
   ],
@@ -216,6 +216,32 @@
       "literal": "÷",
       "meaning": "除算",
       "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "calc",
+      "title": "導体の抵抗と交流の周期",
+      "rows": [
+        [
+          "導体の抵抗",
+          "材料が同じなら長さに比例し断面積に反比例"
+        ],
+        [
+          "交流の周期",
+          "1 s ÷ 100 ＝ 0.01 s"
+        ]
+      ],
+      "pinned_numbers": [
+        "周波数100 Hz"
+      ],
+      "progressive": true
     }
   ]
 }

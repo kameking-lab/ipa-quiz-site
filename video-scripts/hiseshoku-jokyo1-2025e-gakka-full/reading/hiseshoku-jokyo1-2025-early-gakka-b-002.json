@@ -110,7 +110,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。日本産業規格、ジス、によれば、鋼製ブロックゲージの測定面の硬さは、500エイチブイ以上となっているという選択肢です。",
+      "say": "正解はニ。鋼製ブロックゲージの測定面の硬さを500エイチブイ以上とする記述が不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "500エイチブイ以上という硬さの記述が不適切です。測定面には摩耗に耐える硬さが求められます。",
+      "say": "ニは「測定面の硬さは500エイチブイ以上」でした。エイチブイは、押してできるくぼみで測るビッカース硬さの表示です。長さの基準にする面は、すり減りを防ぐために硬さを管理します。設問の500は規格の値に合いません。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。設問の等級区分とケー級に関する記述は適切です。",
+      "say": "イは「ケー、0、1、2の4等級でケー級が最も精度が高い」でした。長さの基準に使う板には、精度に応じて等級が決められています。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。平滑な面どうしを密着させる現象についての説明です。",
+      "say": "ロは「測定面どうしの結合をリンギングという」でした。よく磨いた面を重ねると、ぴったり付く現象です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。長時間の密着を避けるという使用後の取扱いは適切です。",
+      "say": "ハは「使い終えたら長く密着させず離す」でした。合わせたままだと、後で分けにくくなるためです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -162,7 +162,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ブロックゲージの測定面では、摩耗に耐える硬さと、密着できる面の仕上げが重要です。",
+      "say": "測定面を基準として使うには、精度の区分を見て、摩耗や長時間の密着を避けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -191,14 +191,14 @@
       "verdict": "incorrect",
       "judgement_span": "密着したままで長時間放置すると、離れにくくなるため、使用後は直ちに離すのがよい。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "ニ",
       "verdict": "correct",
-      "judgement_span": "日本産業規格(JIS)によれば、鋼製ブロックゲージの測定面の硬さは、500HV以上となっている。",
-      "error_span": "日本産業規格(JIS)によれば、鋼製ブロックゲージの測定面の硬さは、500HV以上となっている。",
+      "judgement_span": "500HV以上",
+      "error_span": "500HV以上",
       "reason_mode": "detailed",
       "covered_by": "s09"
     }
@@ -218,6 +218,32 @@
       "literal": "HV",
       "meaning": "ビッカース硬さの記号",
       "reading": "エイチブイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "ブロックゲージの測定面を使うとき",
+      "rows": [
+        [
+          "等級",
+          "K・0・1・2級"
+        ],
+        [
+          "リンギング",
+          "平らな測定面どうしが密着"
+        ],
+        [
+          "使用後",
+          "重ねたゲージを離す"
+        ]
+      ]
     }
   ]
 }

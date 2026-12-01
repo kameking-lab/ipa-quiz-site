@@ -114,7 +114,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。エー3種、ソリューション、は、水で10倍に希釈して用いるという選択肢です。",
+      "say": "正解はロ。エー3種なので10倍に薄める、と一律に決める点が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "エー3種だから必ず10倍で使用するという扱いは誤りです。使用濃度は製品や加工条件に合わせます。",
+      "say": "ロは「エー3種は水で10倍に薄める」でした。水溶性切削油剤の区分は、水に混ぜて使う油剤の種類です。どれだけ水で薄めるかは、製品と加工条件で決めます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -135,7 +135,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。エマルションの希釈時の外観の説明です。",
+      "say": "イは「エー1種は水に入れると乳白色」でした。エマルションでは、液の中に広がる油の小さな粒で白くにごって見えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -145,7 +145,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。ソリュブルの希釈時の外観として適切です。",
+      "say": "ハは「エー2種は半透明か透明」でした。水に混ぜた液の外観で見分ける特徴です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。ソリューションの希釈液は透明になるという説明です。",
+      "say": "ニは「エー3種は透明」でした。ソリューションと呼ばれる水溶液で、薄めた後の液が透けて見えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,7 +165,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "切削油剤の分類は希釈後の状態に関係し、実際の希釈濃度は個々の製品や加工条件で決まります。",
+      "say": "油剤の種類を示す表示と、実際に使用する希釈倍率は分けて確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -184,8 +184,8 @@
     {
       "choice_label": "ロ",
       "verdict": "correct",
-      "judgement_span": "A3種(ソリューション)は、水で10倍に希釈して用いる。",
-      "error_span": "A3種(ソリューション)は、水で10倍に希釈して用いる。",
+      "judgement_span": "水で10倍に希釈",
+      "error_span": "水で10倍に希釈",
       "reason_mode": "detailed",
       "covered_by": "s09"
     },
@@ -211,6 +211,32 @@
       "literal": "A",
       "meaning": "原文の記号、型番、または略号",
       "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "水溶性切削油剤の外観",
+      "rows": [
+        [
+          "A1",
+          "乳白色"
+        ],
+        [
+          "A2",
+          "半透明または透明"
+        ],
+        [
+          "A3",
+          "透明。希釈倍率は製品や条件で決める"
+        ]
+      ]
     }
   ]
 }

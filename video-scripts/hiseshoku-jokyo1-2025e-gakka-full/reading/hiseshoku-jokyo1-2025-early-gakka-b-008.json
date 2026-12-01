@@ -136,7 +136,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。電子ビーム溶接です。",
+      "say": "正解はハ。円板状のハブと軸には、変形を抑えやすい電子ビーム溶接です。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "熱を狭い範囲へ集中でき、深い溶込みと小さい変形を得られます。",
+      "say": "ハは「電子ビーム溶接」でした。ハブは軸を受ける円板状の部分です。電子ビームは熱を狭い場所に集中でき、接合部を深く溶かしながら周りへの熱の広がりを抑えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +156,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。アーク熱で溶融させるため、比較対象の電子ビームより熱影響が広くなります。",
+      "say": "イは「ティグ溶接」でした。電気の放電で材料を溶かす方式で、この比較では電子ビームほど熱を集中させにくくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,7 +166,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。スポット溶接は、重ねた板を電極で挟んで点状に接合するときに使います。",
+      "say": "ロは「スポット溶接」でした。主に重ねた板を両側からはさみ、点で接合する方式です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -176,7 +176,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。円板状のハブと軸の接合では、熱を狭い範囲に集中できる電子ビーム溶接の方が変形を抑えやすくなります。",
+      "say": "ニは「アーク溶接」でした。アークは電気の放電です。設問の軸とハブでは、より狭い範囲に熱を入れられる方式が変形を抑えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,7 +186,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "熱の入力を接合部に集中させると、深く溶け込ませながら周囲の変形を抑えられます。",
+      "say": "深く接合しながら変形を小さくしたいときは、熱が周囲へどれだけ広がるかに注目します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -199,7 +199,7 @@
       "verdict": "incorrect",
       "judgement_span": "ティグ溶接",
       "error_span": "ティグ溶接",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -207,7 +207,7 @@
       "verdict": "incorrect",
       "judgement_span": "スポット溶接",
       "error_span": "スポット溶接",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -232,6 +232,32 @@
       "literal": "φ120",
       "meaning": "ハブ外径の寸法",
       "reading": "直径120"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "軸とハブを接合するときの熱",
+      "rows": [
+        [
+          "電子ビーム",
+          "熱を狭く集中させ、深く溶かす"
+        ],
+        [
+          "スポット",
+          "主に重ね板を点で接合"
+        ],
+        [
+          "アークを使う方式",
+          "電子ビームより熱影響が広がりやすい"
+        ]
+      ]
     }
   ]
 }
