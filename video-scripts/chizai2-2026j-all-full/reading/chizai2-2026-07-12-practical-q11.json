@@ -98,7 +98,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。不適切と考えられる。",
+      "say": "正解はばつ。合法的に配信された番組を個人で見るために録音・録画する、この事例の行為は私的複製に当たります。",
       "transform_codes": [
         "label"
       ],
@@ -108,7 +108,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "個人的に利用するための複製であり、問題文に違法配信の認識や技術的保護手段の回避等の例外除外事情はありません。",
+      "say": "ばつは、丙が番組を自分で見るため録音・録画したことで、音楽のレコード製作者の権利を侵害するという発言を不適切とする答えです。番組はテレビ局自身が配信しています。違法配信と知って録音・録画したなどの事情はなく、丙は個人で楽しむために複製したので、私的使用の例外が当てはまります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -118,7 +118,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "正規にアップロードされた番組を丙が個人的視聴用に録音と録画する本件は、私的複製の例外が問題となります。",
+      "say": "作品のコピーでも、個人的に使うため本人が行い、法律上の例外に当たらなければ許諾は要りません。ネットに公開するときは別の権利が関わります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -131,7 +131,7 @@
       "choice_label": "○",
       "verdict": "incorrect",
       "judgement_span": "○",
-      "error_span": "○",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -139,7 +139,7 @@
       "choice_label": "×",
       "verdict": "correct",
       "judgement_span": "×",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     }
@@ -205,6 +205,32 @@
     {
       "claim": "著作権法30条・102条",
       "source": "https://laws.e-gov.go.jp/law/345AC0000000048"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "個人的に録音・録画した場合",
+      "rows": [
+        [
+          "配信元",
+          "X社が自社の番組をアップロード"
+        ],
+        [
+          "丙の目的",
+          "個人的な視聴"
+        ],
+        [
+          "丙の行為",
+          "自分で録音・録画。再投稿なし"
+        ],
+        [
+          "判断",
+          "私的使用のための複製"
+        ]
+      ],
+      "caption": "テーマ曲を含む番組でも、この条件なら私的複製"
     }
   ]
 }

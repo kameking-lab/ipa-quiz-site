@@ -98,7 +98,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。適切と考えられる。",
+      "say": "正解はまる。無断で投稿されたアニメにワイ社の映画が含まれるため、ワイ社の権利も侵害されます。",
       "transform_codes": [
         "label"
       ],
@@ -108,7 +108,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "ワイ社の映像も投稿動画に含まれ、その自動公衆送信と送信可能化には権利者の許諾が必要。",
+      "say": "まるは、アニメを無断投稿した乙が映画制作会社ワイ社の権利も侵害する、という発言を適切とする答えです。投稿したアニメには、ワイ社の映画の映像が約1分入っています。ワイ社はテレビ局に映像の使用を許したのであって、乙には許していません。動画サイトから不特定の人が見られる状態にしたことで、映画部分の公衆送信権も侵害します。",
       "transform_codes": [
         "format",
         "label",
@@ -120,7 +120,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "アニメエーに含まれるワイ社の映画映像について、エックス社への使用許諾は乙への動画投稿の許諾ではありません。",
+      "say": "作品に含まれる別の作品には、それぞれの権利があります。テレビ局への利用許諾は、視聴者による無断投稿には及びません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -133,7 +133,7 @@
       "choice_label": "○",
       "verdict": "correct",
       "judgement_span": "○",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -141,7 +141,7 @@
       "choice_label": "×",
       "verdict": "incorrect",
       "judgement_span": "×",
-      "error_span": "×",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -207,6 +207,32 @@
     {
       "claim": "著作権法23条",
       "source": "https://laws.e-gov.go.jp/law/345AC0000000048"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "アニメに入った映画映像の権利",
+      "rows": [
+        [
+          "アニメの中の映画映像",
+          "Y社が作った映像を約1分使用"
+        ],
+        [
+          "Y社の許諾先",
+          "制作・放送したX社"
+        ],
+        [
+          "乙の行為",
+          "映画映像を含むアニメを無断投稿"
+        ],
+        [
+          "結果",
+          "Y社の公衆送信権も侵害"
+        ]
+      ],
+      "caption": "動画に取り込まれた映画映像にも権利が残る"
     }
   ]
 }
