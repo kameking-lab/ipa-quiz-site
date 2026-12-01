@@ -1,0 +1,267 @@
+{
+  "question_id": "kogai-17-2026-annual-gakka-q20",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R08_17.pdf#page=10",
+    "answer_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "大規模設備における大気汚染防止対策に関する記述として，誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "鉄鋼プロセスにおける最大のSOx発生源は高炉である。"
+      },
+      {
+        "label_official": "2",
+        "text": "石炭火力発電所で使用される排煙脱硫装置は，湿式石灰石こう法が一般的である。"
+      },
+      {
+        "label_official": "3",
+        "text": "セメント製造工程の焼成工程のキルンでは，原料が最高1450℃まで加熱されることにより，ダイオキシン類は分解される。"
+      },
+      {
+        "label_official": "4",
+        "text": "ごみ焼却設備の集じん装置は，バグフィルターが主流となっている。"
+      },
+      {
+        "label_official": "5",
+        "text": "製油所では，炭化水素が揮発しやすい原油等の貯蔵には，浮屋根タンクが用いられる。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "大規模設備の大気汚染防止対策について、誤っているものを一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。大規模設備の大気汚染対策。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "大規模設備における大気汚染防止対策に関する記述として、誤っているものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。鉄鋼プロセスにおける最大の硫黄酸化物発生源は高炉である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。石炭火力発電所で使用される排煙脱硫装置は、湿式石灰石こう法が一般的である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。セメント製造工程の焼成工程のキルンでは、原料が最高1450度まで加熱されることにより、ダイオキシン類は分解される。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ごみ焼却設備の集じん装置は、バグフィルターが主流となっている。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。製油所では、炭化水素が揮発しやすい原油等の貯蔵には、浮屋根タンクが用いられる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "大規模設備の大気汚染防止対策について、誤っているものを一つ選んでください。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。鉄鋼プロセスにおける最大の硫黄酸化物発生源は高炉であるという記述です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "鉄鋼工程の硫黄酸化物の主要な発生工程として整理するのは焼結工程であり、高炉を最大発生源とする1番が誤りです。他の肢はそれぞれ、湿式脱硫、高温での分解、ろ過集じん、浮屋根による揮発損失の低減という対策です。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について。石炭火力発電所の湿式脱硫では、石灰石を使い石こうを生成します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について。セメントキルンの焼成温度ではダイオキシン類が分解されます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番について。ごみ焼却ではバグフィルターによるろ過集じんが広く使われます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番について。浮屋根は液面に追随し、揮発した蒸気による損失を抑えます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "鉄鋼工程の硫黄酸化物は、焼結工程が主要な発生源です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "鉄鋼プロセスにおける最大のSOx発生源は高炉である。",
+      "error_span": "鉄鋼プロセスにおける最大のSOx発生源は高炉である。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "石炭火力発電所で使用される排煙脱硫装置は，湿式石灰石こう法が一般的である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "セメント製造工程の焼成工程のキルンでは，原料が最高1450℃まで加熱されることにより，ダイオキシン類は分解される。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "ごみ焼却設備の集じん装置は，バグフィルターが主流となっている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s13"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "製油所では，炭化水素が揮発しやすい原油等の貯蔵には，浮屋根タンクが用いられる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "SOx",
+      "meaning": "硫黄酸化物",
+      "reading": "硫黄酸化物"
+    },
+    {
+      "literal": "℃",
+      "meaning": "度",
+      "reading": "度"
+    }
+  ]
+}

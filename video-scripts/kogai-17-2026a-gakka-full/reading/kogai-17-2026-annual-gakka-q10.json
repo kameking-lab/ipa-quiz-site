@@ -1,0 +1,251 @@
+{
+  "question_id": "kogai-17-2026-annual-gakka-q10",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R08_17.pdf#page=6",
+    "answer_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "ダストの粒子径に関する記述として，誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "一般に工学的には，ダストの粒子径分布は個数基準ではなく質量基準により表すことが多い。"
+      },
+      {
+        "label_official": "2",
+        "text": "ロジン-ラムラー分布とともに，ダストの粒子径分布を表現する関数としてよく用いられるものは，正規分布である。"
+      },
+      {
+        "label_official": "3",
+        "text": "頻度分布曲線において，ピークに対応する粒子径をモード径という。"
+      },
+      {
+        "label_official": "4",
+        "text": "ふるい上曲線において，R（％）＝50に対応する粒子径をメディアン径という。"
+      },
+      {
+        "label_official": "5",
+        "text": "ふるい上R（％）とふるい下D（％）には，R＋D＝100の関係が成立する。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "ダストの粒子径に関して、誤っているものを一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。ダストの粒子径分布。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ダストの粒子径に関する記述として、誤っているものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。一般に工学的には、ダストの粒子径分布は個数基準ではなく質量基準により表すことが多い。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ロジン・ラムラー分布とともに、ダストの粒子径分布を表現する関数としてよく用いられるものは、正規分布である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。頻度分布曲線において、ピークに対応する粒子径をモード径という。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ふるい上曲線において、アール、パーセント、イコール50に対応する粒子径をメディアン径という。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ふるい上アール、パーセント、とふるい下ディー、パーセント、には、アールプラスディーイコール100の関係が成立する。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ダストの粒子径に関して、誤っているものを一つ選んでください。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。ロジン・ラムラー分布とともに、ダストの粒子径分布を表現する関数としてよく用いられるものは、正規分布であるという記述です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "ダストの粒子径分布によく用いられるのは、ロジン・ラムラー分布や対数正規分布です。2番の単なる正規分布との違いを押さえます。モードは頻度のピーク、メディアンは累積で50パーセントとなる径であり、ふるい上とふるい下の和は100パーセントです。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "粒子径分布では分布の形と、代表径の定義を区別します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "一般に工学的には，ダストの粒子径分布は個数基準ではなく質量基準により表すことが多い。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ロジン-ラムラー分布とともに，ダストの粒子径分布を表現する関数としてよく用いられるものは，正規分布である。",
+      "error_span": "ロジン-ラムラー分布とともに，ダストの粒子径分布を表現する関数としてよく用いられるものは，正規分布である。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "頻度分布曲線において，ピークに対応する粒子径をモード径という。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "ふるい上曲線において，R（％）＝50に対応する粒子径をメディアン径という。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "ふるい上R（％）とふるい下D（％）には，R＋D＝100の関係が成立する。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ロジン-ラムラー",
+      "meaning": "ロジン・ラムラー",
+      "reading": "ロジン・ラムラー"
+    },
+    {
+      "literal": "％",
+      "meaning": "パーセント",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "=",
+      "meaning": "イコール",
+      "reading": "イコール"
+    },
+    {
+      "literal": "R",
+      "meaning": "英字の読み",
+      "reading": "アール"
+    },
+    {
+      "literal": "+",
+      "meaning": "プラス",
+      "reading": "プラス"
+    },
+    {
+      "literal": "D",
+      "meaning": "英字の読み",
+      "reading": "ディー"
+    }
+  ]
+}

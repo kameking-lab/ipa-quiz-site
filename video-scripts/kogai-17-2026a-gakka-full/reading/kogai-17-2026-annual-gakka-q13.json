@@ -1,0 +1,231 @@
+{
+  "question_id": "kogai-17-2026-annual-gakka-q13",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R08_17.pdf#page=7",
+    "answer_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "バグフィルターのろ布材として用いられる，木綿，ナイロン，アクリル，ガラス繊維，PPS（ポリフェニレンサルファイド）の特性に関する記述として，誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "木綿は常用耐熱温度が最も低い。"
+      },
+      {
+        "label_official": "2",
+        "text": "ナイロンは耐アルカリ性に優れている。"
+      },
+      {
+        "label_official": "3",
+        "text": "アクリルは耐酸性に優れている。"
+      },
+      {
+        "label_official": "4",
+        "text": "ガラス繊維は耐酸性，耐アルカリ性ともに優れている。"
+      },
+      {
+        "label_official": "5",
+        "text": "PPSは常用耐熱温度が最も高い。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "バグフィルターのろ布材の特性について、誤っているものを一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。バグフィルターのろ布材。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "バグフィルターのろ布材として用いられる、木綿、ナイロン、アクリル、ガラス繊維、ピーピーエス、ポリフェニレンサルファイド、の特性に関する記述として、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。木綿は常用耐熱温度が最も低い。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ナイロンは耐アルカリ性に優れている。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。アクリルは耐酸性に優れている。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ガラス繊維は耐酸性、耐アルカリ性ともに優れている。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ピーピーエスは常用耐熱温度が最も高い。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "バグフィルターのろ布材の特性について、誤っているものを一つ選んでください。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。ピーピーエスは常用耐熱温度が最も高いという記述です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "挙げられたろ布材の中では、ガラス繊維の常用耐熱温度がピーピーエスより高いため、ピーピーエスを最高とする記述は誤りです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番について。ガラス繊維の耐薬品性は組成や薬液の条件で変わるため、耐酸性と耐アルカリ性の両方が常に高いとは限りません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ろ布材の耐熱性と耐薬品性は、別々に評価します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "木綿は常用耐熱温度が最も低い。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "ナイロンは耐アルカリ性に優れている。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "アクリルは耐酸性に優れている。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "ガラス繊維は耐酸性，耐アルカリ性ともに優れている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "PPSは常用耐熱温度が最も高い。",
+      "error_span": "PPSは常用耐熱温度が最も高い。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "PPS",
+      "meaning": "ピーピーエス",
+      "reading": "ピーピーエス"
+    }
+  ]
+}

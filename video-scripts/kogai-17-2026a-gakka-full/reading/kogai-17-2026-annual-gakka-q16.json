@@ -1,0 +1,296 @@
+{
+  "question_id": "kogai-17-2026-annual-gakka-q16",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R08_17.pdf#page=9",
+    "answer_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "温度170℃，静圧（ゲージ圧）1.7kPaの排ガスにおいて，ピトー管による動圧測定値は40Paであった。このときの排ガス流速（m/s）は，おおよそいくらか。ここで，標準状態（0℃，101.32kPa）での排ガスの密度は1.3kg/m3とし，ピトー管係数は0.95とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "5.9"
+      },
+      {
+        "label_official": "2",
+        "text": "6.5"
+      },
+      {
+        "label_official": "3",
+        "text": "9.4"
+      },
+      {
+        "label_official": "4",
+        "text": "9.8"
+      },
+      {
+        "label_official": "5",
+        "text": "11.8"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "ピトー管で測った動圧から求める排ガス流速は、おおよそいくらですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。ピトー管による流速測定。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "温度170度、静圧、ゲージ圧、1点ななキロパスカルの排ガスにおいて、ピトー管による動圧測定値は40パスカルであった。このときの排ガス流速、メートル毎秒、は、おおよそいくらか。ここで、標準状態、0度、101点さんにキロパスカル、での排ガスの密度は1点さんキログラム毎立方メートルとし、ピトー管係数は0点きゅうごとする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。5点きゅうメートル毎秒。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。6点ごメートル毎秒。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。9点よんメートル毎秒。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。9点はちメートル毎秒。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。11点はちメートル毎秒。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ピトー管で測った動圧から求める排ガス流速は、おおよそいくらですか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。約9点よんメートル毎秒です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "まずガス密度を補正します。標準状態の密度1点さんキログラム毎立方メートルに、絶対温度の比である273点いちごを443点いちごで割った値と、絶対圧の比である103点ゼロにを101点さんにで割った値を掛けます。測定条件の密度は約0点はちいちごキログラム毎立方メートルです。動圧40パスカルを2倍し、密度で割ってから平方根をとり、係数0点きゅうごを掛けると、約9点よんメートル毎秒です。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "排ガス流速を求める前に、測定条件でのガス密度に直します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "5.9",
+      "error_span": "5.9",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "6.5",
+      "error_span": "6.5",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "9.4",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "9.8",
+      "error_span": "9.8",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "11.8",
+      "error_span": "11.8",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "kg/m3",
+      "meaning": "キログラム毎立方メートル",
+      "reading": "キログラム毎立方メートル"
+    },
+    {
+      "literal": "m/s",
+      "meaning": "メートル毎秒",
+      "reading": "メートル毎秒"
+    },
+    {
+      "literal": "kPa",
+      "meaning": "キロパスカル",
+      "reading": "キロパスカル"
+    },
+    {
+      "literal": "Pa",
+      "meaning": "パスカル",
+      "reading": "パスカル"
+    },
+    {
+      "literal": "℃",
+      "meaning": "度",
+      "reading": "度"
+    },
+    {
+      "literal": ".7",
+      "meaning": "小数部を一桁ずつ読む",
+      "reading": "点なな"
+    },
+    {
+      "literal": ".32",
+      "meaning": "小数部を一桁ずつ読む",
+      "reading": "点さんに"
+    },
+    {
+      "literal": ".3",
+      "meaning": "小数部を一桁ずつ読む",
+      "reading": "点さん"
+    },
+    {
+      "literal": ".95",
+      "meaning": "小数部を一桁ずつ読む",
+      "reading": "点きゅうご"
+    },
+    {
+      "literal": ".9",
+      "meaning": "小数部を一桁ずつ読む",
+      "reading": "点きゅう"
+    },
+    {
+      "literal": ".5",
+      "meaning": "小数部を一桁ずつ読む",
+      "reading": "点ご"
+    },
+    {
+      "literal": ".4",
+      "meaning": "小数部を一桁ずつ読む",
+      "reading": "点よん"
+    },
+    {
+      "literal": ".8",
+      "meaning": "小数部を一桁ずつ読む",
+      "reading": "点はち"
+    },
+    {
+      "literal": ".15",
+      "meaning": "小数部を一桁ずつ読む",
+      "reading": "点いちご"
+    },
+    {
+      "literal": ".02",
+      "meaning": "小数部を一桁ずつ読む",
+      "reading": "点ゼロに"
+    },
+    {
+      "literal": ".815",
+      "meaning": "小数部を一桁ずつ読む",
+      "reading": "点はちいちご"
+    }
+  ]
+}
