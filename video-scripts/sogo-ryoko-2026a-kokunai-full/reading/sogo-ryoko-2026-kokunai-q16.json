@@ -115,7 +115,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "仁徳天皇陵古墳は大阪府堺市にあり、別の世界遺産、百舌鳥・古市古墳群、の構成資産です。",
+      "say": "ディーの仁徳天皇陵古墳は大阪府堺市にあります。「飛鳥・藤原の宮都」の構成資産は奈良県の飛鳥などです。堺市のこの古墳は、別の世界遺産である百舌鳥・古市古墳群の構成資産です。",
       "transform_codes": [
         "format"
       ],
@@ -125,7 +125,7 @@
       "id": "reason-a",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。石舞台古墳は奈良県明日香村にあり、飛鳥・藤原の宮都の構成資産です。",
+      "say": "エー。石舞台古墳は奈良県明日香村にあります。大きな石の部屋が見える古墳で、「飛鳥・藤原の宮都」に含まれます。",
       "transform_codes": [],
       "choice_label": "a"
     },
@@ -133,7 +133,7 @@
       "id": "reason-b",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。キトラ古墳は明日香村にある飛鳥時代末期の壁画古墳で、構成資産に含まれます。",
+      "say": "ビー。キトラ古墳は、明日香村にある壁画の古墳です。飛鳥時代に築かれたこの古墳も構成資産です。",
       "transform_codes": [],
       "choice_label": "b"
     },
@@ -141,7 +141,7 @@
       "id": "reason-c",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。高松塚古墳も明日香村の壁画古墳で、飛鳥・藤原の宮都に含まれます。",
+      "say": "シー。高松塚古墳も明日香村にある壁画の古墳です。キトラ古墳と同じく、「飛鳥・藤原の宮都」に含まれます。",
       "transform_codes": [],
       "choice_label": "c"
     },
@@ -149,7 +149,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "仁徳天皇陵古墳は大阪府堺市にあり、別の世界遺産、百舌鳥・古市古墳群、の構成資産です。",
+      "say": "古墳の名前だけでなく、奈良か大阪かと、どの世界遺産に含まれるかを確認します。",
       "transform_codes": [
         "format"
       ],
@@ -162,7 +162,7 @@
       "verdict": "correct",
       "judgement_span": "石舞台古墳",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-a"
       ]
@@ -172,7 +172,7 @@
       "verdict": "correct",
       "judgement_span": "キトラ古墳",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-b"
       ]
@@ -182,7 +182,7 @@
       "verdict": "correct",
       "judgement_span": "高松塚古墳",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-c"
       ]
@@ -196,6 +196,24 @@
       "covered_by": [
         "reason"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "古墳と世界遺産のまとまり",
+      "rows": [
+        [
+          "奈良県明日香村",
+          "石舞台・キトラ・高松塚／飛鳥・藤原の宮都"
+        ],
+        [
+          "大阪府堺市",
+          "仁徳天皇陵古墳／百舌鳥・古市古墳群"
+        ]
+      ],
+      "caption": "県と構成資産の名前を照合",
+      "after_segment": "reason"
     }
   ]
 }

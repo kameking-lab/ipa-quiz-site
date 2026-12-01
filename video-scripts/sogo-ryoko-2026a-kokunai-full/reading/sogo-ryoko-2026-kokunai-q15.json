@@ -136,7 +136,7 @@
       "id": "reveal-d",
       "role": "reveal",
       "source_ref": "choices[d]",
-      "say": "正解はディー。記述アと記述イと記述ウ。",
+      "say": "正解はディー。久米島、宮古島、石垣島の全てです。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "久米島のイーフビーチ、宮古島から周辺の三つの島へ渡る橋、石垣島の離島ターミナルと川平湾は、いずれも記述に対応します。",
+      "say": "ディーは、ア、イ、ウを全て選ぶ組合せです。久米島にはイーフビーチがあります。宮古島からは、池間島、伊良部島、来間島へ橋が架かっています。石垣島には、八重山の各島へ渡る港と、川平湾があります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -154,7 +154,7 @@
       "id": "reason-b",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。久米島と石垣島に加え、池間・伊良部・来間の3島と宮古島が橋で結ばれているという空欄イも正しいです。",
+      "say": "ビー。久米島と石垣島だけを選ぶ組合せです。3つの島へ橋で渡る宮古島の記述も合います。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "reason-c",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。宮古島と石垣島に加え、イーフビーチのある久米島が、球美の島、と呼ばれるという空欄アも正しいです。",
+      "say": "シー。宮古島と石垣島だけを選ぶ組合せです。イーフビーチがある久米島も合っています。",
       "transform_codes": [
         "format",
         "label"
@@ -175,7 +175,7 @@
       "id": "reason-a",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。久米島と宮古島の記述は正しいですが、石垣港の離島航路と川平湾についての空欄ウも正しいです。",
+      "say": "エー。久米島と宮古島だけを選ぶ組合せです。離島への船と川平湾を挙げた石垣島も合っています。",
       "transform_codes": [
         "label"
       ],
@@ -185,7 +185,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "久米島のイーフビーチ、宮古島の3つの橋、石垣島の離島ターミナルと川平湾は、いずれも記述のとおりです。",
+      "say": "海岸、橋、離島への港の手がかりで、沖縄の島を見分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -196,7 +196,7 @@
       "verdict": "incorrect",
       "judgement_span": "(ア) (イ)",
       "error_span": "(ア) (イ)",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-a"
       ]
@@ -247,6 +247,28 @@
       "literal": "（ア）",
       "meaning": "空欄の識別子",
       "reading": "空欄ア"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "沖縄の3つの島と手がかり",
+      "rows": [
+        [
+          "久米島",
+          "球美の島／イーフビーチ"
+        ],
+        [
+          "宮古島",
+          "池間・伊良部・来間と橋で結ぶ"
+        ],
+        [
+          "石垣島",
+          "石垣港離島ターミナル・川平湾"
+        ]
+      ],
+      "caption": "それぞれの場所が正しいので3つを選ぶ",
+      "after_segment": "reason"
     }
   ]
 }

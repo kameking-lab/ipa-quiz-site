@@ -111,7 +111,7 @@
       "id": "reveal-c",
       "role": "reveal",
       "source_ref": "choices[c]",
-      "say": "正解はシー。砥部焼と栗林公園と道後温泉です。",
+      "say": "正解はシー。砥部焼、栗林公園、道後温泉の組合せです。",
       "transform_codes": [
         "format",
         "label",
@@ -123,7 +123,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "砥部焼と道後温泉は愛媛県ですが、栗林公園は香川県高松市にあります。",
+      "say": "シーは、砥部焼と栗林公園と道後温泉です。砥部焼と道後温泉は愛媛県ですが、栗林公園は香川県高松市です。料理や工芸と違い、庭園だけを別に見ても判定できます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -131,7 +131,7 @@
       "id": "reason-a",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。常滑焼は常滑市、有楽苑は犬山市、三谷温泉は蒲郡市に関わり、いずれも愛知県です。",
+      "say": "エー。常滑焼、有楽苑、三谷温泉の組合せです。常滑市、犬山市、蒲郡市で、いずれも愛知県です。",
       "transform_codes": [],
       "choice_label": "a"
     },
@@ -139,7 +139,7 @@
       "id": "reason-b",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。石見焼、松江市の由志園、玉造温泉は、いずれも島根県のものです。",
+      "say": "ビー。石見焼、由志園、玉造温泉の組合せです。石見の焼き物も、松江市の庭園と温泉も、島根県です。",
       "transform_codes": [],
       "choice_label": "b"
     },
@@ -147,7 +147,7 @@
       "id": "reason-d",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディー。波佐見焼は波佐見町、グラバー園は長崎市、雲仙温泉は雲仙市に関わり、いずれも長崎県です。",
+      "say": "ディー。波佐見焼、グラバー園、雲仙温泉の組合せです。波佐見町、長崎市、雲仙市で、いずれも長崎県です。",
       "transform_codes": [],
       "choice_label": "d"
     },
@@ -155,7 +155,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "砥部焼と道後温泉は愛媛県ですが、栗林公園は香川県高松市にあります。",
+      "say": "砥部焼と道後温泉は愛媛、栗林公園は香川です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,7 +166,7 @@
       "verdict": "correct",
       "judgement_span": "常滑焼 − 有楽苑 − 三谷温泉",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-a"
       ]
@@ -176,7 +176,7 @@
       "verdict": "correct",
       "judgement_span": "石見焼 − 由志園 − 玉造温泉",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-b"
       ]
@@ -196,10 +196,36 @@
       "verdict": "correct",
       "judgement_span": "波佐見焼 − グラバー園 − 雲仙温泉",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-d"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "焼き物・庭園・温泉の所在地",
+      "rows": [
+        [
+          "常滑焼／有楽苑／三谷温泉",
+          "愛知県"
+        ],
+        [
+          "石見焼／由志園／玉造温泉",
+          "島根県"
+        ],
+        [
+          "砥部焼／栗林公園／道後温泉",
+          "愛媛県／香川県／愛媛県"
+        ],
+        [
+          "波佐見焼／グラバー園／雲仙温泉",
+          "長崎県"
+        ]
+      ],
+      "caption": "シーは庭園だけ別の県",
+      "after_segment": "reason"
     }
   ]
 }

@@ -124,7 +124,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "猪苗代湖は磐梯山を映す、天鏡湖、で、湖畔の猪苗代町に野口英世の生家と記念館があります。",
+      "say": "エーの猪苗代湖は、福島県の磐梯山の南にあります。山を映す湖の景色から、天鏡湖とも呼ばれます。湖畔の猪苗代町には、細菌の研究で知られる野口英世の生家と記念館があります。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-b",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。小野川湖は裏磐梯の湖で、野口英世生家の所在地を示す、天鏡湖、ではありません。",
+      "say": "ビー。小野川湖は磐梯山の北側の裏磐梯にあります。生家のある猪苗代町の湖畔とは異なります。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-c",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。奥只見湖は只見川のダム湖で、磐梯山の南に広がる猪苗代湖とは異なります。",
+      "say": "シー。奥只見湖は、只見川をせき止めたダムの湖です。天鏡湖と呼ぶ磐梯山の南の湖ではありません。",
       "transform_codes": [],
       "choice_label": "c"
     },
@@ -152,7 +152,7 @@
       "id": "reason-d",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディー。桧原湖は裏磐梯にある湖で、記念館が立つのは猪苗代湖畔です。",
+      "say": "ディー。桧原湖は裏磐梯の湖です。磐梯山を境に、北側の桧原湖と南側の猪苗代湖を区別できます。",
       "transform_codes": [],
       "choice_label": "d"
     },
@@ -160,7 +160,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "猪苗代湖は磐梯山を映す、天鏡湖、で、湖畔の猪苗代町に野口英世の生家と記念館があります。",
+      "say": "磐梯山の南、天鏡湖、野口英世の生家の3つが猪苗代湖を指します。",
       "transform_codes": [
         "format"
       ],
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "小野川湖",
       "error_span": "小野川湖",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-b"
       ]
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "奥只見湖",
       "error_span": "奥只見湖",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-c"
       ]
@@ -203,10 +203,28 @@
       "verdict": "incorrect",
       "judgement_span": "桧原湖",
       "error_span": "桧原湖",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-d"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "磐梯山の南側と北側の湖",
+      "rows": [
+        [
+          "南側：猪苗代湖",
+          "天鏡湖／野口英世の生家"
+        ],
+        [
+          "北側：裏磐梯",
+          "小野川湖・桧原湖"
+        ]
+      ],
+      "caption": "磐梯山を目印に位置を整理",
+      "after_segment": "reason"
     }
   ]
 }

@@ -111,7 +111,7 @@
       "id": "reveal-d",
       "role": "reveal",
       "source_ref": "choices[d]",
-      "say": "正解はディー。からしれんこんと太宰府天満宮と指宿温泉です。",
+      "say": "正解はディー。からしれんこん、太宰府天満宮、指宿温泉の組合せです。",
       "transform_codes": [
         "format",
         "label",
@@ -123,7 +123,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "からしれんこんは熊本県、太宰府天満宮は福岡県、指宿温泉は鹿児島県で、組合せは同一県にそろいません。",
+      "say": "ディーは、からしれんこん、太宰府天満宮、指宿温泉を同じ県とする組合せです。料理は熊本、神社は福岡、温泉は鹿児島です。九州という地域は共通でも、3つの県に分かれます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -131,7 +131,7 @@
       "id": "reason-a",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。おやきは長野県の郷土料理で、善光寺は長野市、かけゆ温泉は同県上田市にあります。",
+      "say": "エー。おやき、善光寺、鹿教湯温泉の組合せです。郷土料理も、長野市の寺と上田市の温泉も、長野県です。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-b",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。ふなずしは滋賀県の郷土料理で、比叡山延暦寺とおごと温泉も同県大津市にあります。",
+      "say": "ビー。ふなずし、比叡山延暦寺、おごと温泉の組合せです。郷土料理は滋賀県で、寺と温泉は同県大津市にあります。",
       "transform_codes": [],
       "choice_label": "b"
     },
@@ -149,7 +149,7 @@
       "id": "reason-c",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。ママカリずしは岡山県の郷土料理で、吉備津神社は岡山市、湯郷温泉は同県美作市にあります。",
+      "say": "シー。ママカリずし、吉備津神社、湯郷温泉の組合せです。岡山の料理で、神社は岡山市、温泉は同じ県の美作市です。",
       "transform_codes": [],
       "choice_label": "c"
     },
@@ -157,7 +157,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "からしれんこんは熊本県、太宰府天満宮は福岡県、指宿温泉は鹿児島県で、組合せは同一県にそろいません。",
+      "say": "料理、寺社、温泉がそれぞれ何県かを確かめます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -168,7 +168,7 @@
       "verdict": "correct",
       "judgement_span": "おやき − 善光寺 − 鹿教湯温泉",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-a"
       ]
@@ -178,7 +178,7 @@
       "verdict": "correct",
       "judgement_span": "ふなずし − 比叡山延暦寺 − おごと温泉",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-b"
       ]
@@ -188,7 +188,7 @@
       "verdict": "correct",
       "judgement_span": "ママカリずし − 吉備津神社 − 湯郷温泉",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-c"
       ]
@@ -202,6 +202,32 @@
       "covered_by": [
         "reason"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "郷土料理・寺社・温泉の所在地",
+      "rows": [
+        [
+          "おやき／善光寺／鹿教湯温泉",
+          "長野県"
+        ],
+        [
+          "ふなずし／比叡山延暦寺／おごと温泉",
+          "滋賀県"
+        ],
+        [
+          "ママカリずし／吉備津神社／湯郷温泉",
+          "岡山県"
+        ],
+        [
+          "からしれんこん／太宰府天満宮／指宿温泉",
+          "熊本県／福岡県／鹿児島県"
+        ]
+      ],
+      "caption": "ディーは3つの県に分かれる",
+      "after_segment": "reason"
     }
   ]
 }

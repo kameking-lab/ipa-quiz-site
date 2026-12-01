@@ -117,7 +117,7 @@
       "id": "reveal-d",
       "role": "reveal",
       "source_ref": "choices[d]",
-      "say": "正解はディー。記述アと記述イと記述ウ。",
+      "say": "正解はディー。セイバー、スペシャルセイバー、プロモーションの全てです。",
       "transform_codes": [
         "label"
       ],
@@ -127,7 +127,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "セイバー、スペシャルセイバー、プロモーションはいずれも、出発55日前には税抜運賃額の約5パーセントが取消手数料です。",
+      "say": "ディーは、ア、イ、ウの3つを選ぶ組合せです。条件は出発の55日前に取り消して払い戻すことです。この時点では、名前が違う3つの運賃とも、税を除いた運賃のおよそ5パーセントが手数料です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-a",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。セイバーとスペシャルセイバーに加えて、プロモーションも出発55日前なら約5パーセントの対象です。",
+      "say": "エー。セイバーとスペシャルセイバーを挙げる組合せです。プロモーションも55日前なら同じ割合です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -147,7 +147,7 @@
       "id": "reason-b",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。セイバーとプロモーションに加えて、スペシャルセイバーも出発55日前なら約5パーセントです。",
+      "say": "ビー。セイバーとプロモーションを挙げる組合せです。スペシャルセイバーもこの時点は同じ割合です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -157,7 +157,7 @@
       "id": "reason-c",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。スペシャルセイバーとプロモーションだけでなく、セイバーも出発55日前は約5パーセントです。",
+      "say": "シー。スペシャルセイバーとプロモーションを挙げる組合せです。セイバーも対象に入ります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -167,7 +167,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "セイバー、スペシャルセイバー、プロモーションはいずれも、出発55日前には税抜運賃額の約5パーセントが取消手数料です。",
+      "say": "この問では、取消しの日が出発55日前で、3つとも基準は税抜運賃です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -180,7 +180,7 @@
       "verdict": "incorrect",
       "judgement_span": "(ア) (イ)",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-a"
       ]
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "(ア) (ウ)",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-b"
       ]
@@ -200,7 +200,7 @@
       "verdict": "incorrect",
       "judgement_span": "(イ) (ウ)",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-c"
       ]
@@ -226,6 +226,28 @@
       "literal": " %",
       "meaning": "数量の単位",
       "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "出発55日前に取り消した場合",
+      "rows": [
+        [
+          "セイバー",
+          "税抜運賃の約5%"
+        ],
+        [
+          "スペシャルセイバー",
+          "税抜運賃の約5%"
+        ],
+        [
+          "プロモーション",
+          "税抜運賃の約5%"
+        ]
+      ],
+      "caption": "3つとも同じ率",
+      "after_segment": "reason"
     }
   ]
 }

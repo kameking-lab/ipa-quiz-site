@@ -124,7 +124,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "園比屋武御嶽石門は首里城の守礼門近くにあり、国王が外出の安全を祈った拝所です。",
+      "say": "シーの園比屋武御嶽石門は、首里城の守礼門の近くにあります。御嶽は琉球の祈りの場所で、石門の前では王が外出の安全を祈りました。首里城のそばの石門という条件が合います。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -132,7 +132,7 @@
       "id": "reason-a",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。識名園は琉球王家の別邸・庭園跡で、首里城正殿の近くにある拝所ではありません。",
+      "say": "エー。識名園は琉球王家の別邸と庭園です。客を迎える場所としても使われ、首里城の石門の拝所とは別です。",
       "transform_codes": [],
       "choice_label": "a"
     },
@@ -140,7 +140,7 @@
       "id": "reason-b",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。斎場御嶽は南城市の聖地で、首里城公園内の石門ではありません。",
+      "say": "ビー。斎場御嶽も琉球の祈りの場所ですが、場所は南城市です。首里城の守礼門のそばにはありません。",
       "transform_codes": [],
       "choice_label": "b"
     },
@@ -148,7 +148,7 @@
       "id": "reason-d",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディー。宮良殿内は石垣島にある旧士族屋敷で、首里の王家の拝所とは異なります。",
+      "say": "ディー。宮良殿内は石垣島に残る、琉球王国時代の士族の屋敷です。首里の王が祈った石門ではありません。",
       "transform_codes": [],
       "choice_label": "d"
     },
@@ -156,7 +156,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "園比屋武御嶽石門は首里城の守礼門近くにあり、国王が外出の安全を祈った拝所です。",
+      "say": "王が出かけるときに安全を祈った首里の拝所が、園比屋武御嶽石門です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -167,7 +167,7 @@
       "verdict": "incorrect",
       "judgement_span": "識名園",
       "error_span": "識名園",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-a"
       ]
@@ -177,7 +177,7 @@
       "verdict": "incorrect",
       "judgement_span": "斎場御嶽",
       "error_span": "斎場御嶽",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-b"
       ]
@@ -197,10 +197,36 @@
       "verdict": "incorrect",
       "judgement_span": "宮良殿内",
       "error_span": "宮良殿内",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-d"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "琉球王国に関わる場所",
+      "rows": [
+        [
+          "園比屋武御嶽石門",
+          "首里城の守礼門近くの拝所"
+        ],
+        [
+          "識名園",
+          "琉球王家の別邸と庭園"
+        ],
+        [
+          "斎場御嶽",
+          "南城市の聖地"
+        ],
+        [
+          "宮良殿内",
+          "石垣島の士族の屋敷"
+        ]
+      ],
+      "caption": "同じ琉球の文化でも場所と役割が異なる",
+      "after_segment": "reason"
     }
   ]
 }

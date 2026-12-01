@@ -111,7 +111,7 @@
       "id": "reveal-b",
       "role": "reveal",
       "source_ref": "choices[b]",
-      "say": "正解はビー。司馬遼太郎記念館と高知城です。",
+      "say": "正解はビー。司馬遼太郎記念館と高知城の組合せです。",
       "transform_codes": [
         "format",
         "label",
@@ -123,7 +123,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "司馬遼太郎記念館は大阪府東大阪市にあり、高知城は高知県高知市にあります。",
+      "say": "ビーは、司馬遼太郎記念館と高知城を同じ都道府県のものとしていました。記念館は大阪府東大阪市にあり、城は高知県高知市です。作家の作品と関わりのある地域を思い出しても、記念館そのものの所在地は別に確かめます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -131,7 +131,7 @@
       "id": "reason-a",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。斜陽館は五所川原市、弘前城は弘前市にあり、いずれも青森県です。",
+      "say": "エー。斜陽館と弘前城の組合せです。斜陽館は青森県五所川原市、城は同県弘前市にあります。",
       "transform_codes": [],
       "choice_label": "a"
     },
@@ -139,7 +139,7 @@
       "id": "reason-c",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。森鷗外記念館は島根県津和野町、松江城は同県松江市にあります。",
+      "say": "シー。森鷗外記念館と松江城の組合せです。記念館は島根県津和野町、城は同県松江市にあります。",
       "transform_codes": [],
       "choice_label": "c"
     },
@@ -147,7 +147,7 @@
       "id": "reason-d",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディー。松本清張記念館と小倉城は、いずれも福岡県北九州市小倉北区にあります。",
+      "say": "ディー。松本清張記念館と小倉城の組合せです。両方とも福岡県北九州市の小倉北区にあります。",
       "transform_codes": [],
       "choice_label": "d"
     },
@@ -155,7 +155,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "司馬遼太郎記念館は大阪府東大阪市にあり、高知城は高知県高知市にあります。",
+      "say": "司馬遼太郎記念館は大阪、高知城は高知です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,7 +166,7 @@
       "verdict": "correct",
       "judgement_span": "太宰治記念館「斜陽館」− 弘前城",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-a"
       ]
@@ -186,7 +186,7 @@
       "verdict": "correct",
       "judgement_span": "森鷗外記念館 − 松江城",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-c"
       ]
@@ -196,10 +196,36 @@
       "verdict": "correct",
       "judgement_span": "松本清張記念館 − 小倉城",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-d"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "記念館と城の都道府県",
+      "rows": [
+        [
+          "斜陽館・弘前城",
+          "青森県"
+        ],
+        [
+          "司馬遼太郎記念館・高知城",
+          "大阪府と高知県"
+        ],
+        [
+          "森鷗外記念館・松江城",
+          "島根県"
+        ],
+        [
+          "松本清張記念館・小倉城",
+          "福岡県"
+        ]
+      ],
+      "caption": "同じ県であれば市町村が違ってもよい",
+      "after_segment": "reason"
     }
   ]
 }
