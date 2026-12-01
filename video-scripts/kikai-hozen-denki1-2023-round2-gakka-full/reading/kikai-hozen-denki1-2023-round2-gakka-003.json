@@ -1,0 +1,234 @@
+{
+  "question_id": "kikai-hozen-denki1-2023-round2-gakka-003",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kikaihozenshi.jp/pdf/2023/2023__1kyu_denki_mondai.pdf#page=1",
+    "answer_url": "https://www.kikaihozenshi.jp/pdf/2023/2023__1kyu_denki_kaitou.pdf",
+    "attribution": "出典：日本プラントメンテナンス協会 機械保全（電気系保全作業）1級 2023年度 第2回 学科 問3。解説は過去問AIの独自作成。"
+  },
+  "original": {
+    "prompt": "下図に示す回路において、抵抗①に流れる電流は、2Aである。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "この記述が正しければまる、誤りならばつを選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。電流。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "対象となる回路において、抵抗番号1に流れる電流は、2アンペアである。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "電源は100ボルトです。8オームの抵抗と、20オームと30オームの並列部分が直列です。抵抗番号1は30オームです。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述が正しければまる、誤りならばつを選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。記述は正しいです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "記述では「対象となる回路において、抵抗番号1に流れる電流は、2アンペアである」としていました。電流は、単位時間あたりに通過する電荷の量です。条件の値は、100ボルト、8オーム、20オーム、30オームです。並列の20オームと30オームを1つの抵抗に置き換えると12オームです。直列の8オームを足して全体で20オームです。電源100ボルトを20オームで割ると全体の電流は5アンペアになります。並列部分の電圧は5に12を掛けた60ボルトです。抵抗番号1は30オームなので、60を30で割って2アンペアです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "抵抗番号1は30オームなので、60を30で割って2アンペアです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "○"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "下図に示す回路において、抵抗①に流れる電流は、2Aである",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "下図に示す回路において、抵抗①に流れる電流は、2Aである",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/kikai-hozen-denki1/2023-round2-q03.webp"
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "単位",
+      "reading": "アンペア"
+    },
+    {
+      "literal": "①",
+      "meaning": "丸付きの項目番号",
+      "reading": "番号1"
+    },
+    {
+      "literal": "○",
+      "meaning": "真偽法の正しい選択肢",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "真偽法の誤りの選択肢",
+      "reading": "ばつ"
+    },
+    {
+      "literal": "V",
+      "meaning": "単位",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "Ω",
+      "meaning": "単位",
+      "reading": "オーム"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "電流",
+      "rows": [
+        [
+          "並列部",
+          "20 × 30 ÷ (20 ＋ 30) ＝ 12 Ω"
+        ],
+        [
+          "全体の電流",
+          "100 ÷ (8 ＋ 12) ＝ 5 A"
+        ],
+        [
+          "並列部の電圧",
+          "5 × 12 ＝ 60 V"
+        ],
+        [
+          "抵抗1の電流",
+          "60 ÷ 30 ＝ 2 A"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "100 V",
+        "8 Ω",
+        "20 Ω",
+        "30 Ω"
+      ]
+    }
+  ]
+}

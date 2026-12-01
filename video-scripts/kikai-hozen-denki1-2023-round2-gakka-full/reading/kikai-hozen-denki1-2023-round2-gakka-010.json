@@ -1,0 +1,195 @@
+{
+  "question_id": "kikai-hozen-denki1-2023-round2-gakka-010",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kikaihozenshi.jp/pdf/2023/2023__1kyu_denki_mondai.pdf#page=1",
+    "answer_url": "https://www.kikaihozenshi.jp/pdf/2023/2023__1kyu_denki_kaitou.pdf",
+    "attribution": "出典：日本プラントメンテナンス協会 機械保全（電気系保全作業）1級 2023年度 第2回 学科 問10。解説は過去問AIの独自作成。"
+  },
+  "original": {
+    "prompt": "ある設備において、負荷時間200時間のうち、故障停止が3回で、故障停止時間はそれぞれ1.0時間、1.5時間、3.5時間であった。このときの故障度数率は、3.5％である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "この記述が正しければまる、誤りならばつを選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。故障度数率。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある設備において、負荷時間200時間のうち、故障停止が3回で、故障停止時間はそれぞれ1.0時間、1.5時間、3.5時間であった。このときの故障度数率は、3.5パーセントである。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述が正しければまる、誤りならばつを選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。記述は誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "記述では「このときの故障度数率は、3.5パーセントである」としていました。故障度数率は、負荷時間に対して何回故障したかを表す率です。条件の値は、200時間、3回、1.0時間、1.5時間、3.5時間、3.5パーセントです。故障度数率は、故障停止回数を負荷時間で割り、100を掛けます。3割る200掛ける100イコール1.5パーセントです。停止時間の合計6時間を使う故障強度率とは計算の対象が異なります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "停止時間の合計6時間を使う故障強度率とは計算の対象が異なります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "×"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "ある設備において、負荷時間200時間のうち、故障停止が3回で、故障停止時間はそれぞれ1.0時間、1.5時間、3.5時間であった。このときの故障度数率は、3.5％である",
+      "error_span": "ある設備において、負荷時間200時間のうち、故障停止が3回で、故障停止時間はそれぞれ1.0時間、1.5時間、3.5時間であった。このときの故障度数率は、3.5％である",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "ある設備において、負荷時間200時間のうち、故障停止が3回で、故障停止時間はそれぞれ1.0時間、1.5時間、3.5時間であった。このときの故障度数率は、3.5％である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "○",
+      "meaning": "真偽法の正しい選択肢",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "掛ける"
+    },
+    {
+      "literal": "÷",
+      "meaning": "除算",
+      "reading": "割る"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "故障度数率",
+      "rows": [
+        [
+          "手順1",
+          "故障度数率は、故障停止回数を負荷時間で割り、100を掛けます"
+        ],
+        [
+          "手順2",
+          "3÷200×100=1.5%です"
+        ],
+        [
+          "手順3",
+          "停止時間の合計6時間を使う故障強度率とは計算の対象が異なります"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "200時間",
+        "3回",
+        "1.0時間",
+        "1.5時間",
+        "3.5時間",
+        "3.5%"
+      ]
+    }
+  ]
+}
