@@ -1,0 +1,279 @@
+{
+  "question_id": "ahaki-anma-2025-annual-pm-q116",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://ahaki.or.jp/wordpress/wp-content/uploads/mondai_33_anma_pm.pdf",
+    "answer_url": "https://ahaki.or.jp/examination/data/seito_33_a.html"
+  },
+  "original": {
+    "prompt": "次の症例について最も考えられる疾患はどれか。",
+    "conditions": [
+      "「45 歳の女性。数か月前から時々前胸部に締め付けられるような強い痛みが出現 するようになった。痛みは左肩から上肢へも広がるが、安静にしていれば数分で治 まる。」"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "狭心症"
+      },
+      {
+        "label_official": "2",
+        "text": "心筋梗塞"
+      },
+      {
+        "label_official": "3",
+        "text": "急性心膜炎"
+      },
+      {
+        "label_official": "4",
+        "text": "大動脈解離"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "次の症例について最も考えられる疾患はどれですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問116。症例。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の症例について最も考えられる疾患はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "45 歳の女性。数か月前から時々前胸部に締め付けられるような強い痛みが出現するようになった。痛みは左肩から上肢へも広がるが、安静にしていれば数分で治まる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。狭心症。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。心筋梗塞。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。急性心膜炎。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。大動脈解離。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "次の症例について最も考えられる疾患はどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。狭心症です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、狭心症という内容でした。正解です。締め付け痛、左肩・上肢への放散、安静で数分で消失、という経過は狭心症の典型的な特徴です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、心筋梗塞という内容でした。心筋梗塞の胸痛は通常強く、30分以上など長く続き、安静でも軽快しにくい点が特徴です。数分で治まる本症例とは合いません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、急性心膜炎という内容でした。急性心膜炎の痛みは、深呼吸や体位の変化で変動するのが特徴です。本症例にはその記載がなく、数分で治まる経過とも合いません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、大動脈解離という内容でした。大動脈解離は突然の激烈な胸背部痛が持続するのが特徴です。数か月前から繰り返し、数分で治まる経過とは異なります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "前胸部の締め付けられるような痛みが左肩から上肢に放散し、安静で数分以内に治まる点が決め手です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "狭心症",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "心筋梗塞",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "急性心膜炎",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "大動脈解離",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "症例",
+      "rows": [
+        [
+          "1番",
+          "正解です"
+        ],
+        [
+          "2番",
+          "心筋梗塞の胸痛は通常強く、30分以上など長く続き、安静でも軽快しにくい点が特徴です"
+        ],
+        [
+          "3番",
+          "急性心膜炎の痛みは、深呼吸や体位の変化で変動するのが特徴です"
+        ]
+      ],
+      "active": {
+        "s10": 0,
+        "s11": 1,
+        "s12": 2
+      }
+    }
+  ]
+}

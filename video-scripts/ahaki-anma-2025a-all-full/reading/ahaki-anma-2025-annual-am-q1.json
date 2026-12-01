@@ -1,0 +1,274 @@
+{
+  "question_id": "ahaki-anma-2025-annual-am-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://ahaki.or.jp/wordpress/wp-content/uploads/mondai_33_anma_am.pdf",
+    "answer_url": "https://ahaki.or.jp/examination/data/seito_33_a.html"
+  },
+  "original": {
+    "prompt": "我が国の2021 年度の国民医療費で、構成割合が最も大きい年齢階級はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0 ～14 歳"
+      },
+      {
+        "label_official": "2",
+        "text": "15～44 歳"
+      },
+      {
+        "label_official": "3",
+        "text": "45～64 歳"
+      },
+      {
+        "label_official": "4",
+        "text": "65 歳以上"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "我が国の2021 年度の国民医療費で、構成割合が最も大きい年齢階級はどれですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。国民医療費。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "我が国の2021 年度の国民医療費で、構成割合が最も大きい年齢階級はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。0 から14 歳。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。15から44 歳。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。45から64 歳。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。65 歳以上。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "我が国の2021 年度の国民医療費で、構成割合が最も大きい年齢階級はどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。65 歳以上です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、65 歳以上という内容でした。正しい選択肢です。65歳以上は受診機会が多く一人当たり医療費も高いので、構成割合が最も大きくなります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、0 から14 歳という内容でした。0から14歳は人口が少なく、一人当たりの医療費も高齢者より小さいので、構成割合は最大になりません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、15から44 歳という内容でした。15から44歳は比較的健康な層が多く、医療費の構成割合は65歳以上より小さくなります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、45から64 歳という内容でした。45から64歳は医療費が増え始める層ですが、65歳以上の構成割合には及びません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "国民医療費は年齢が高いほど一人当たりの医療費が大きくなります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "0 ～14 歳",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "15～44 歳",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "45～64 歳",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "65 歳以上",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "meaning": "から",
+      "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "国民医療費",
+      "rows": [
+        [
+          "4番",
+          "正しい選択肢です"
+        ],
+        [
+          "2番",
+          "15~44歳は比較的健康な層が多く、医療費の構成割合は65歳以上より小さくなります"
+        ],
+        [
+          "3番",
+          "45~64歳は医療費が増え始める層ですが、65歳以上の構成割合には及びません"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s11": 1,
+        "s12": 2
+      }
+    }
+  ]
+}

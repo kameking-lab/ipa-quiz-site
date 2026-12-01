@@ -1,0 +1,292 @@
+{
+  "question_id": "ahaki-anma-2025-annual-am-q80",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://ahaki.or.jp/wordpress/wp-content/uploads/mondai_33_anma_am.pdf",
+    "answer_url": "https://ahaki.or.jp/examination/data/seito_33_a.html"
+  },
+  "original": {
+    "prompt": "次の症例について、問題79、80 の問いに答えよ。",
+    "conditions": [
+      "「80 歳の男性。毎日40 本の喫煙を60 年続けている。咳、痰、労作時の息切れを訴えている。胸部エックス線検査では胸水や腫瘤陰影は認めない。」",
+      "感冒に罹患後、熱はないが呼吸困難が悪化した。また、経皮酸素飽和度の低下を認めた。最も有効な対応はどれか。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "経過観察する。"
+      },
+      {
+        "label_official": "2",
+        "text": "消炎鎮痛薬を投与する。"
+      },
+      {
+        "label_official": "3",
+        "text": "副腎皮質ステロイド薬を投与する。"
+      },
+      {
+        "label_official": "4",
+        "text": "気管挿管を行う。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "最も有効な対応はどれですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問80。症例。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の症例について、問題79、80 の問いに答えよ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "80 歳の男性。毎日40 本の喫煙を60 年続けている。咳、痰、労作時の息切れを訴えている。胸部エックス線検査では胸水や腫瘤陰影は認めない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "感冒に罹患後、熱はないが呼吸困難が悪化した。また、経皮酸素飽和度の低下を認めた。最も有効な対応はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。経過観察する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。消炎鎮痛薬を投与する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。副腎皮質ステロイド薬を投与する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。気管挿管を行う。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "最も有効な対応はどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。副腎皮質ステロイド薬を投与するという選択肢です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、副腎皮質ステロイド薬を投与するという内容でした。正しい選択肢です。公式の正答は3です。副腎皮質ステロイド薬には強い抗炎症作用があり、感冒を契機に呼吸器症状が悪化した場面での対応として、選択肢の中で最も有効です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、経過観察するという内容でした。呼吸困難が悪化し、経皮酸素飽和度も低下しているため、様子を見るだけでは不適切です。したがって誤りです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、消炎鎮痛薬を投与するという内容でした。消炎鎮痛薬は、痛みや発熱などの症状を和らげる薬です。悪化した呼吸困難の原因である気道の炎症に対する、最も有効な対応とはいえません。したがって誤りです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、気管挿管を行うという内容でした。気管挿管は、重度の呼吸不全などで気道確保や人工呼吸が必要なときに行う処置です。問題文には、それを要する重篤な状態を示す条件がありません。まず薬物療法を考えるため、最も有効な対応とはいえず、誤りです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "この症例では、感冒の後に熱はないものの呼吸困難が悪化し、経皮酸素飽和度も低下しています。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "経過観察する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "消炎鎮痛薬を投与する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "副腎皮質ステロイド薬を投与する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "気管挿管を行う。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "compare",
+      "title": "症例",
+      "rows": [
+        [
+          "3番",
+          "正しい選択肢です"
+        ],
+        [
+          "1番",
+          "呼吸困難が悪化し、経皮酸素飽和度も低下しているため、様子を見るだけでは不適切です"
+        ],
+        [
+          "2番",
+          "消炎鎮痛薬は、痛みや発熱などの症状を和らげる薬です"
+        ]
+      ],
+      "active": {
+        "s11": 0,
+        "s12": 1,
+        "s13": 2
+      }
+    }
+  ]
+}

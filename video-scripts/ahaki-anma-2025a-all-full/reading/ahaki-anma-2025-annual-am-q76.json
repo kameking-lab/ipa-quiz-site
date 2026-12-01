@@ -1,0 +1,291 @@
+{
+  "question_id": "ahaki-anma-2025-annual-am-q76",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://ahaki.or.jp/wordpress/wp-content/uploads/mondai_33_anma_am.pdf",
+    "answer_url": "https://ahaki.or.jp/examination/data/seito_33_a.html"
+  },
+  "original": {
+    "prompt": "次の症例について、問題75、76 の問いに答えよ。\n「24 歳の女性。事務職。最近パソコンでキーボード入力やマウスのクリック動作が多くなり、右手示指と中指の先がしびれるようになった。右手関節橈背側の腫脹や圧痛はない。」",
+    "conditions": [
+      "確定診断に用いる検査はどれか。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "CT 検査"
+      },
+      {
+        "label_official": "2",
+        "text": "MRI 検査"
+      },
+      {
+        "label_official": "3",
+        "text": "超音波検査"
+      },
+      {
+        "label_official": "4",
+        "text": "末梢神経伝導速度検査"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "確定診断に用いる検査はどれですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問76。症例。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の症例について、問題75、76 の問いに答えよ。24 歳の女性。事務職。最近パソコンでキーボード入力やマウスのクリック動作が多くなり、右手示指と中指の先がしびれるようになった。右手関節橈背側の腫脹や圧痛はない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "確定診断に用いる検査はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。シー・ティー 検査。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エム・アール・アイ検査。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。超音波検査。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。末梢神経伝導速度検査。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "確定診断に用いる検査はどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。末梢神経伝導速度検査です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、末梢神経伝導速度検査という内容でした。末梢神経伝導速度検査は神経の伝導障害を直接確認でき、確定診断に用いるため正しい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、シー・ティー 検査という内容でした。シー・ティー検査は主に骨の形態を評価する画像検査で、神経機能の確定診断には用いない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、エム・アール・アイ検査という内容でした。エム・アール・アイ検査は軟部組織の評価に有用だが、神経伝導の障害を確定する検査ではない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、超音波検査という内容でした。超音波検査は神経の形態や周囲の評価の補助になるが、確定診断の検査とはされない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "症例の手指のしびれが正中神経障害によるものである場合、確定診断には神経の機能障害を直接評価できる末梢神経伝導速度検査、神経伝導検査、が用いられる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "CT 検査",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "MRI 検査",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "超音波検査",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "末梢神経伝導速度検査",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "CT",
+      "meaning": "シー・ティー",
+      "reading": "シー・ティー"
+    },
+    {
+      "literal": "MRI",
+      "meaning": "エム・アール・アイ",
+      "reading": "エム・アール・アイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "症例",
+      "rows": [
+        [
+          "4番",
+          "末梢神経伝導速度検査は神経の伝導障害を直接確認でき、確定診断に用いるため正しい"
+        ],
+        [
+          "1番",
+          "CT検査は主に骨の形態を評価する画像検査で、神経機能の確定診断には用いない"
+        ],
+        [
+          "2番",
+          "MRI検査は軟部組織の評価に有用だが、神経伝導の障害を確定する検査ではない"
+        ]
+      ],
+      "active": {
+        "s10": 0,
+        "s11": 1,
+        "s12": 2
+      }
+    }
+  ]
+}

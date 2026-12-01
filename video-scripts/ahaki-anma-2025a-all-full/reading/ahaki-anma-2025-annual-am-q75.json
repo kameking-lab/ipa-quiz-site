@@ -1,0 +1,249 @@
+{
+  "question_id": "ahaki-anma-2025-annual-am-q75",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://ahaki.or.jp/wordpress/wp-content/uploads/mondai_33_anma_am.pdf",
+    "answer_url": "https://ahaki.or.jp/examination/data/seito_33_a.html"
+  },
+  "original": {
+    "prompt": "次の症例について、問題75、76 の問いに答えよ。\n「24 歳の女性。事務職。最近パソコンでキーボード入力やマウスのクリック動作が多くなり、右手示指と中指の先がしびれるようになった。右手関節橈背側の腫脹や圧痛はない。」",
+    "conditions": [
+      "身体所見で正しいのはどれか。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "下垂手"
+      },
+      {
+        "label_official": "2",
+        "text": "小指外転筋力低下"
+      },
+      {
+        "label_official": "3",
+        "text": "ファレンテスト陽性"
+      },
+      {
+        "label_official": "4",
+        "text": "アイヒホッフテスト陽性"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "身体所見で正しいのはどれですか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問75。症例。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の症例について、問題75、76 の問いに答えよ。24 歳の女性。事務職。最近パソコンでキーボード入力やマウスのクリック動作が多くなり、右手示指と中指の先がしびれるようになった。右手関節橈背側の腫脹や圧痛はない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "身体所見で正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。下垂手。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。小指外転筋力低下。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ファレンテスト陽性。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。アイヒホッフテスト陽性。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "身体所見で正しいのはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。ファレンテスト陽性です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、ファレンテスト陽性という内容でした。ファレンテストは正中神経の障害、手根管症候群、で陽性となる誘発テストで、本症例の所見として正しい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、下垂手という内容でした。下垂手は橈骨神経麻痺でみられる所見であり、正中神経領域のしびれを示す本症例の所見としては合わない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、小指外転筋力低下という内容でした。小指外転筋は尺骨神経支配であり、示指・中指のしびれという症例の分布とは合わない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、アイヒホッフテスト陽性という内容でした。アイヒホッフテストは、母指を握り手関節を尺屈して痛みをみる検査で、橈側の腱鞘炎、ド・ケルバン病、で陽性となる。症例には手関節橈背側の腫脹や圧痛がなく、合わない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "症例は、手の示指と中指の先のしびれを訴え、手関節橈背側の腫脹や圧痛はない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "下垂手",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "小指外転筋力低下",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "ファレンテスト陽性",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "アイヒホッフテスト陽性",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    }
+  ]
+}

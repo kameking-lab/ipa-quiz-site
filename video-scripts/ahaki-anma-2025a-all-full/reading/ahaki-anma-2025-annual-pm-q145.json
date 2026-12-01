@@ -1,0 +1,279 @@
+{
+  "question_id": "ahaki-anma-2025-annual-pm-q145",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://ahaki.or.jp/wordpress/wp-content/uploads/mondai_33_anma_pm.pdf",
+    "answer_url": "https://ahaki.or.jp/examination/data/seito_33_a.html"
+  },
+  "original": {
+    "prompt": "次の症例について、問題145、146 の問いに答えよ。\n「75 歳の男性。3 週間前から排便量が少なく、腹部膨満感がある。食欲低下、倦怠感、足の冷えがあり、病院で機能性便秘と言われた。舌苔は白膩、脈は沈遅、腹は小腹不仁を認める。」",
+    "conditions": [
+      "病態把握に最も必要な情報はどれか。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "運動習慣"
+      },
+      {
+        "label_official": "2",
+        "text": "入浴状況"
+      },
+      {
+        "label_official": "3",
+        "text": "食事摂取量"
+      },
+      {
+        "label_official": "4",
+        "text": "水分摂取回数"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "病態把握に最も必要な情報はどれですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問145。症例。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の症例について、問題145、146 の問いに答えよ。75 歳の男性。3 週間前から排便量が少なく、腹部膨満感がある。食欲低下、倦怠感、足の冷えがあり、病院で機能性便秘と言われた。舌苔は白膩、脈は沈遅、腹は小腹不仁を認める。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "病態把握に最も必要な情報はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。運動習慣。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。入浴状況。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。食事摂取量。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。水分摂取回数。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "病態把握に最も必要な情報はどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。食事摂取量です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、食事摂取量という内容でした。正解です。食欲低下や腹部膨満感があり、排便量も少ないため、食事摂取量を確認すると、消化機能や栄養状態を把握できます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、運動習慣という内容でした。運動習慣も便通に関係します。ただし、食欲低下を伴う消化機能の状態を把握するという点では、食事摂取量ほど直接的ではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、入浴状況という内容でした。入浴状況は、冷えの程度を知る参考になる場合があります。しかし、便秘と食欲低下の病態把握に最も必要な情報ではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、水分摂取回数という内容でした。水分摂取回数も便の状態に関わります。しかし、本症例では食欲低下と倦怠感が目立つため、食事摂取量のほうが優先されます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "本症例には、排便量の減少、腹部膨満感、食欲低下、倦怠感があります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "運動習慣",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "入浴状況",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "食事摂取量",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "水分摂取回数",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "症例",
+      "rows": [
+        [
+          "3番",
+          "正解です"
+        ],
+        [
+          "1番",
+          "運動習慣も便通に関係します"
+        ],
+        [
+          "2番",
+          "入浴状況は、冷えの程度を知る参考になる場合があります"
+        ]
+      ],
+      "active": {
+        "s10": 0,
+        "s11": 1,
+        "s12": 2
+      }
+    }
+  ]
+}

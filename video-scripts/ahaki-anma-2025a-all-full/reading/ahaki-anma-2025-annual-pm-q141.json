@@ -1,0 +1,280 @@
+{
+  "question_id": "ahaki-anma-2025-annual-pm-q141",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://ahaki.or.jp/wordpress/wp-content/uploads/mondai_33_anma_pm.pdf",
+    "answer_url": "https://ahaki.or.jp/examination/data/seito_33_a.html"
+  },
+  "original": {
+    "prompt": "次の症例について、問題141、142 の問いに答えよ。\n「65 歳の女性。自宅で転倒。左大転子周囲に腫脹と内出血があり、背臥位で左下肢外旋位がみられた。立ち上がることができず、人工股関節置換術を受けた。」",
+    "conditions": [
+      "最も考えられる疾患はどれか。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "関節リウマチ"
+      },
+      {
+        "label_official": "2",
+        "text": "股関節後方脱臼"
+      },
+      {
+        "label_official": "3",
+        "text": "大腿骨頸部骨折"
+      },
+      {
+        "label_official": "4",
+        "text": "変形性股関節症"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "最も考えられる疾患はどれですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問141。症例。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の症例について、問題141、142 の問いに答えよ。65 歳の女性。自宅で転倒。左大転子周囲に腫脹と内出血があり、背臥位で左下肢外旋位がみられた。立ち上がることができず、人工股関節置換術を受けた。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "最も考えられる疾患はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。関節リウマチ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。股関節後方脱臼。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。大腿骨頸部骨折。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。変形性股関節症。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "最も考えられる疾患はどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。大腿骨頸部骨折です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、大腿骨頸部骨折という内容でした。正解です。高齢女性の転倒、大転子部の腫脹と内出血、下肢外旋位、立位不能という所見は大腿骨頸部骨折に典型的です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、関節リウマチという内容でした。関節リウマチは多関節の慢性炎症性疾患です。転倒を契機に急に立てなくなり、外旋位をとる経過とは合いません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、股関節後方脱臼という内容でした。股関節後方脱臼では、下肢は通常、内転・内旋位をとります。本症例の外旋位とは合いません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、変形性股関節症という内容でした。変形性股関節症は慢性の経過をたどる疾患です。転倒直後の腫脹、内出血、外旋位、立位不能という急性の所見とは合いません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "65歳女性が転倒した後、大転子周囲の腫脹と内出血、背臥位での下肢外旋位、立位不能がみられます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "関節リウマチ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "股関節後方脱臼",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "大腿骨頸部骨折",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "変形性股関節症",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "症例",
+      "rows": [
+        [
+          "3番",
+          "正解です"
+        ],
+        [
+          "1番",
+          "関節リウマチは多関節の慢性炎症性疾患です"
+        ],
+        [
+          "2番",
+          "股関節後方脱臼では、下肢は通常、内転・内旋位をとります"
+        ]
+      ],
+      "active": {
+        "s10": 0,
+        "s11": 1,
+        "s12": 2
+      }
+    }
+  ]
+}
