@@ -1,0 +1,312 @@
+{
+  "question_id": "rinsho-kensagishi-2022-annual-am-q19",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-07a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-07seitou.pdf"
+  },
+  "original": {
+    "prompt": "1回呼吸法による肺拡散能力測定で濃度を測定するのはどれか。2つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "CO"
+      },
+      {
+        "label_official": "2",
+        "text": "CO2"
+      },
+      {
+        "label_official": "3",
+        "text": "He"
+      },
+      {
+        "label_official": "4",
+        "text": "N2"
+      },
+      {
+        "label_official": "5",
+        "text": "O2"
+      }
+    ],
+    "answer_official_label": [
+      "1",
+      "3"
+    ]
+  },
+  "ask": {
+    "text": "1回呼吸法による肺拡散能力測定で濃度を測定するのを2つ選んでください。",
+    "direction": "correct",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問19。臨床検査技師。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "1回呼吸法による肺拡散能力測定で濃度を測定するのはどれか。2つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。CO。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。二酸化炭素。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。He。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。N2。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。O2。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "1回呼吸法による肺拡散能力測定で濃度を測定するのを2つ選んでください。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。CO。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。He。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「CO」という内容でした。COの吸気と呼気での濃度変化から、肺胞から血液への移行を評価します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「He」という内容でした。血液にほとんど取り込まれないHeを指標として、希釈の程度を見積もります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「二酸化炭素」という内容でした。二酸化炭素は代謝産物で、この測定でCOの代わりにはなりません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「N2」という内容でした。N添字2は別の肺気量・換気分布検査で測定することがあります。本問の指標ガスとして選ぶのはHeです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「O2」という内容でした。O添字2は生体で消費されるガスです。この方式では拡散を評価するCOと、希釈を評価するHeを用います。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "COの吸気と呼気での濃度変化から、肺胞から血液への移行を評価します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "CO",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "CO2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "He",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "N2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "O2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s15"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "table",
+      "title": "臨床検査技師",
+      "rows": [
+        [
+          "正答の論点",
+          "CO"
+        ],
+        [
+          "判断の根拠",
+          "COの吸気と呼気での濃度変化から、肺胞から血液への移行を評価します"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "CO2",
+      "meaning": "略号・名称の読み",
+      "reading": "二酸化炭素"
+    },
+    {
+      "literal": "CO₂",
+      "meaning": "略号・名称の読み",
+      "reading": "二酸化炭素"
+    },
+    {
+      "literal": "₂",
+      "meaning": "下付き文字",
+      "reading": "添字2"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "一回呼吸法の肺拡散能検査では、肺胞から血液へ移る一酸化炭素（CO）と、肺胞気の希釈を見積もるための指標ガスを測ります。",
+      "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp220421-07.html"
+    },
+    {
+      "claim": "一回呼吸法の肺拡散能検査では、肺胞から血液へ移る一酸化炭素（CO）と、肺胞気の希釈を見積もるための指標ガスを測ります。",
+      "source": "https://publications.ersnet.org/content/erj/49/1/1600016"
+    }
+  ]
+}
