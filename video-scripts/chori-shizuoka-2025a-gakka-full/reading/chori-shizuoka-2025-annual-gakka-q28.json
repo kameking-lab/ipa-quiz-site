@@ -1,0 +1,241 @@
+{
+  "question_id": "chori-shizuoka-2025-annual-gakka-q28",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/024/968/r7chourishimondai.pdf#page=13",
+    "answer_url": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/024/968/r7chourishikaitou.pdf#page=1",
+    "law_reference_date": "2025-11-09"
+  },
+  "original": {
+    "prompt": "次の食品安全行政に関する記述のうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "厚生労働省では、検疫所、地方厚生局、地方自治体保健所と連携し、食品の衛生に関するリスク管理を行う。"
+      },
+      {
+        "label_official": "2",
+        "text": "内閣府に設置された食品安全委員会では、食品の表示や食品衛生に関するリスク管理を行う。"
+      },
+      {
+        "label_official": "3",
+        "text": "都道府県等で、食品の監視業務は食品衛生監視員が担当している。"
+      },
+      {
+        "label_official": "4",
+        "text": "日本では、食品衛生法と食品安全基本法に基づき、食品安全行政が運営されている。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "食品安全行政に関する記述のうち、誤っているものはどれか。一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問28。食品安全行政。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の食品安全行政に関する記述のうち、誤っているものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。厚生労働省では、検疫所、地方厚生局、地方自治体保健所と連携し、食品の衛生に関するリスク管理を行う。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。内閣府に設置された食品安全委員会では、食品の表示や食品衛生に関するリスク管理を行う。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。都道府県等で、食品の監視業務は食品衛生監視員が担当している。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。日本では、食品衛生法と食品安全基本法に基づき、食品安全行政が運営されている。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "食品安全行政に関する記述のうち、誤っているものはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。内閣府に設置された食品安全委員会では、食品の表示や食品衛生に関するリスク管理を行う。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "食品安全委員会は科学的なリスク評価を担い、食品表示を所管するのは消費者庁です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。厚生労働省、検疫所、自治体などは食品衛生のリスク管理に関わる。食品衛生の規格基準の策定などは消費者庁が担う。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。食品衛生監視員は施設への立入検査や食品の収去検査などを行う。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。食品安全基本法は安全確保の基本理念を定め、食品衛生法は具体的な規制等を定める。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "食品安全行政は、選択肢が示す条件を一つずつ確かめます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "厚生労働省では、検疫所、地方厚生局、地方自治体保健所と連携し、食品の衛生に関するリスク管理を行う。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "内閣府に設置された食品安全委員会では、食品の表示や食品衛生に関するリスク管理を行う。",
+      "error_span": "内閣府に設置された食品安全委員会では、食品の表示や食品衛生に関するリスク管理を行う。",
+      "reason_mode": "brief",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "都道府県等で、食品の監視業務は食品衛生監視員が担当している。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "日本では、食品衛生法と食品安全基本法に基づき、食品安全行政が運営されている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "食品安全委員会は科学的なリスク評価を担い、食品表示を所管するのは消費者庁です。",
+      "source": "https://laws.e-gov.go.jp/law/322AC0000000233"
+    },
+    {
+      "claim": "食品安全委員会は科学的なリスク評価を担い、食品表示を所管するのは消費者庁です。",
+      "source": "https://laws.e-gov.go.jp/law/415AC0000000048"
+    }
+  ]
+}

@@ -1,0 +1,252 @@
+{
+  "question_id": "chori-shizuoka-2025-annual-gakka-q14",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/024/968/r7chourishimondai.pdf#page=8",
+    "answer_url": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/024/968/r7chourishikaitou.pdf#page=1",
+    "law_reference_date": "2025-11-09"
+  },
+  "original": {
+    "prompt": "次の炭水化物に関する記述のうち、正しいものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "炭水化物から食物繊維を除いたものを脂質という。"
+      },
+      {
+        "label_official": "2",
+        "text": "マルトースは、肝臓や筋肉に存在する多糖類である。"
+      },
+      {
+        "label_official": "3",
+        "text": "炭水化物は、エネルギー源として重要であり、1ｇで9ｋｃａｌのエネルギーをもつ。"
+      },
+      {
+        "label_official": "4",
+        "text": "日本人の食事摂取基準に示されている、1歳以上の全ての年齢における炭水化物の目標量は、総エネルギーの50～65％である。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "炭水化物に関する記述のうち、正しいものはどれか。一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。炭水化物の性質と目標量。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の炭水化物に関する記述のうち、正しいものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。炭水化物から食物繊維を除いたものを脂質という。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。マルトースは、肝臓や筋肉に存在する多糖類である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。炭水化物は、エネルギー源として重要であり、1グラムで9キロカロリーのエネルギーをもつ。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。日本人の食事摂取基準に示されている、1歳以上の全ての年齢における炭水化物の目標量は、総エネルギーの50から65パーセントである。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "炭水化物に関する記述のうち、正しいものはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。日本人の食事摂取基準に示されている、1歳以上の全ての年齢における炭水化物の目標量は、総エネルギーの50から65パーセントである。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "食事摂取基準では1歳以上で、炭水化物の目標量を総エネルギーの50から65パーセントとする。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。炭水化物から食物繊維を除いたものを一般に糖質という。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。マルトースはブドウ糖2分子からなる二糖類です。肝臓や筋肉に蓄えられる多糖類はグリコーゲンです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "利用可能な炭水化物の一般的なエネルギー換算係数は1グラム当たり約4キロカロリーです。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "炭水化物から食物繊維を除いたものを脂質という。",
+      "error_span": "炭水化物から食物繊維を除いたものを脂質という。",
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "マルトースは、肝臓や筋肉に存在する多糖類である。",
+      "error_span": "マルトースは、肝臓や筋肉に存在する多糖類である。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "炭水化物は、エネルギー源として重要であり、1ｇで9ｋｃａｌのエネルギーをもつ。",
+      "error_span": "炭水化物は、エネルギー源として重要であり、1ｇで9ｋｃａｌのエネルギーをもつ。",
+      "reason_mode": "brief",
+      "covered_by": "summary"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "日本人の食事摂取基準に示されている、1歳以上の全ての年齢における炭水化物の目標量は、総エネルギーの50～65％である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "kcal",
+      "meaning": "単位",
+      "reading": "キロカロリー"
+    },
+    {
+      "literal": "g",
+      "meaning": "単位",
+      "reading": "グラム"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "～",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "%",
+      "meaning": "単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    },
+    {
+      "literal": "〜",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "食事摂取基準では1歳以上で、炭水化物の目標量を総エネルギーの50〜65%とする。",
+      "source": "https://www.mhlw.go.jp/stf/newpage_44138.html"
+    }
+  ]
+}
