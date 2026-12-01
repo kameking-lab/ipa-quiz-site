@@ -143,6 +143,36 @@
       "choice_label": "イ"
     },
     {
+      "id": "reason-rev03-11",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロの粘度は、油の粘りです。サージ圧の式には、粘度ではなく、同じ体積の油の重さに関わる密度が入ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "reason-rev03-12",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハの密度は合いますが、2番目が粘度です。油が急に止まるときなどの、流速の変化量が2番目に入ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "reason-rev03-13",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニの温度は、油の状態に影響します。ただし、設問の式で流速の変化量と直接掛けるのは、油の密度です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
       "id": "summary-11",
       "role": "summary",
       "source_ref": null,
@@ -166,25 +196,25 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "①粘度　②流速変化",
-      "error_span": "①粘度　②流速変化",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-10"
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-rev03-11"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "①密度　②粘度",
-      "error_span": "①密度　②粘度",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-10"
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-rev03-12"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "①温度　②流速変化",
-      "error_span": "①温度　②流速変化",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-10"
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-rev03-13"
     }
   ],
   "symbols": [
