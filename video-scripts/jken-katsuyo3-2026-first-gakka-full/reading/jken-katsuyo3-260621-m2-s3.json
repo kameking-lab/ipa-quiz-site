@@ -154,7 +154,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[オ]",
-      "say": "正解はオ。メインメモリより高速に動作するメモリである。数値が大きいほど高速に処理を進めることができる。",
+      "say": "正解はオ。主記憶よりすばやく読み書きできるメモリです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "キャッシュは主記憶より高速に動作するメモリ。",
+      "say": "オのメモリは、よく使うデータをすぐ取れる場所へ置きます。処理する装置が毎回ゆっくりした場所まで読みに行かずに済むので、待ち時間が減ります。この高速な記憶をキャッシュと呼びます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -177,7 +177,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。通信速度は毎秒の送受信ビット数ビーピーエスで表す。キャッシュは主記憶より高速に動作するメモリ。",
+      "say": "アは、1秒間に通信で送れるビット数です。",
       "transform_codes": [
         "format",
         "label",
@@ -190,7 +190,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。シーピーユーの動作基準となる毎秒のクロック数をエイチゼットで表す。キャッシュは主記憶より高速に動作するメモリ。",
+      "say": "イは、処理のタイミングを取るクロックの数です。",
       "transform_codes": [
         "format",
         "label",
@@ -203,7 +203,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。ファイルを長期保管する補助記憶の容量。キャッシュは主記憶より高速に動作するメモリ。",
+      "say": "ウは、作ったファイルを長く保管する記憶です。",
       "transform_codes": [
         "format",
         "label",
@@ -216,7 +216,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。プログラムや作業データを一時保存する主記憶の容量。キャッシュは主記憶より高速に動作するメモリ。",
+      "say": "エは、実行中のデータを置く主記憶の広さです。",
       "transform_codes": [
         "format",
         "label",
@@ -229,7 +229,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[オ]",
-      "say": "シーピーユーと主記憶の間で使う高速キャッシュの容量。",
+      "say": "よく使うデータはキャッシュに置くと、主記憶を毎回読みに行く手間を減らせます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -241,32 +241,32 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "１秒間に何ビット送受信できるかを表す。数値が大きいほど高速にデータの送受信ができる。",
-      "error_span": "１秒間に何ビット送受信できるかを表す。数値が大きいほど高速にデータの送受信ができる。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "１秒間に発生するクロック数のことであり，パソコン内部のさまざまな装置を同期させるために使われる。数値が大きいほど，同じ処理を短時間で行うことができる。",
-      "error_span": "１秒間に発生するクロック数のことであり，パソコン内部のさまざまな装置を同期させるために使われる。数値が大きいほど，同じ処理を短時間で行うことができる。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "作成したデータやファイルなどを保管する。数値が大きいほど大量のデータを保存できる。",
-      "error_span": "作成したデータやファイルなどを保管する。数値が大きいほど大量のデータを保存できる。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "プログラムを実行するときに使用できるプログラムやデータを一時的に記録するメモリ領域の広さを表す。数値が大きいほど多くの情報を格納できる。",
-      "error_span": "プログラムを実行するときに使用できるプログラムやデータを一時的に記録するメモリ領域の広さを表す。数値が大きいほど多くの情報を格納できる。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     },
     {
@@ -326,6 +326,24 @@
       "kind": "table",
       "audio_mode": "full",
       "gist_note": "表の全データは問題文の読みで扱う。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "steps",
+      "title": "キャッシュで読み出しを速くする",
+      "rows": [
+        [
+          "よく使うデータ",
+          "キャッシュに置く"
+        ],
+        [
+          "再び必要になったら",
+          "主記憶より速く読み出す"
+        ]
+      ],
+      "caption": "目的は処理装置が待つ時間を減らすこと"
     }
   ]
 }

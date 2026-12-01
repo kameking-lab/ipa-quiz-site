@@ -159,7 +159,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。ゼロ、イチ、イチ、イチ。",
+      "say": "正解はイ。4桁で、ゼロ、イチ、イチ、イチです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "図2の4番のアナログ値は7で、2進数は0111。2進数0111は10進数7。",
+      "say": "イは、最初のゼロに続いて1が3つある選択肢です。波形の4番目には7が対応します。7は8に届かないので、8の位はゼロです。4と2と1を足せば7なので、残りの位は全て1にします。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -182,7 +182,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "二進数では、右から順に1、2、4、8の位を使います。",
+      "say": "8に届かない数は、4桁で書くときも8の位がゼロです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,7 +194,7 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "0110",
-      "error_span": "0110",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -210,7 +210,7 @@
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "1000",
-      "error_span": "1000",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -218,7 +218,7 @@
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "1001",
-      "error_span": "1001",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     }
@@ -267,6 +267,36 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/jken-katsuyo3/260621-p3-figure1.png",
+    "https://www.kakomon-ai.jp/images/questions/jken-katsuyo3/260621-p5-figure1.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "calc",
+      "title": "波形の値7に対応する2進数",
+      "rows": [
+        [
+          "4番目のアナログ量",
+          "7"
+        ],
+        [
+          "使う位",
+          "4 + 2 + 1 = 7"
+        ],
+        [
+          "4桁で表す",
+          "0111"
+        ]
+      ],
+      "caption": "4番目に対応する値から求める",
+      "pinned_numbers": [
+        "4番目の値 7",
+        "4桁の位 8・4・2・1"
+      ]
     }
   ]
 }

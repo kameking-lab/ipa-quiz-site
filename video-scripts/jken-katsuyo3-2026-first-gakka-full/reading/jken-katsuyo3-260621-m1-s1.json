@@ -227,7 +227,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。ゼロ、イチ、ゼロ、イチ。",
+      "say": "正解はア。4桁で、ゼロ、イチ、ゼロ、イチです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -238,7 +238,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "10進数5は4プラス1なので0101。2進数0101は10進数5。",
+      "say": "アの4桁を10進数と比べます。条件は、最初に取り出した値が5です。2進数の4桁は、右から1、2、4、8の位です。5は4と1を足した数なので、その2つの位だけを1にします。左から読むとゼロ、イチ、ゼロ、イチです。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -250,7 +250,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "二進数では、右から順に1、2、4、8の位を使います。",
+      "say": "まず必要な位の値を足して、使う位だけを1にします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -270,7 +270,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "0110",
-      "error_span": "0110",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -278,7 +278,7 @@
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "0111",
-      "error_span": "0111",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -286,7 +286,7 @@
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "1000",
-      "error_span": "1000",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -294,7 +294,7 @@
       "choice_label": "オ",
       "verdict": "incorrect",
       "judgement_span": "1001",
-      "error_span": "1001",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -302,7 +302,7 @@
       "choice_label": "カ",
       "verdict": "incorrect",
       "judgement_span": "1010",
-      "error_span": "1010",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -310,7 +310,7 @@
       "choice_label": "キ",
       "verdict": "incorrect",
       "judgement_span": "1011",
-      "error_span": "1011",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -318,7 +318,7 @@
       "choice_label": "ク",
       "verdict": "incorrect",
       "judgement_span": "1100",
-      "error_span": "1100",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     }
@@ -392,6 +392,36 @@
       "kind": "table",
       "audio_mode": "full",
       "gist_note": "表の全データは問題文の読みで扱う。"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/jken-katsuyo3/260621-p3-figure1.png",
+    "https://www.kakomon-ai.jp/images/questions/jken-katsuyo3/260621-p5-figure1.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "calc",
+      "title": "10進数の5を2進数にする",
+      "rows": [
+        [
+          "使う位",
+          "4 + 1 = 5"
+        ],
+        [
+          "左から8・4・2・1の位",
+          "0・1・0・1"
+        ],
+        [
+          "4桁で表す",
+          "0101"
+        ]
+      ],
+      "caption": "8の位は使わないので左端は0",
+      "pinned_numbers": [
+        "元の値 5",
+        "4桁の位 8・4・2・1"
+      ]
     }
   ]
 }
