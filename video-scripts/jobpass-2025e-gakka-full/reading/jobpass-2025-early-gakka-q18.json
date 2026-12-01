@@ -1,0 +1,254 @@
+{
+  "question_id": "jobpass-2025-early-gakka-q18",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_07first-2.pdf#page=9",
+    "answer_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_07first-ans.pdf#page=1"
+  },
+  "original": {
+    "prompt": "所得税と所得控除に関する記述の正誤の組み合わせとして、適切なものを選択肢から\n  選べ。\n\n  ①   所得税は、個人が年間に得た収入から、控除金額等を差し引いた金額にかかる税のこと。\n  ②   超過累進課税では、税額が一定になるように、所得金額が大きくなると税率が低くなる。\n  ③   人的控除には、納税者やその家族の個人的事情に基づく、配偶者控除や扶養控除\n      が含まれる。\n  ④   生命保険料と医療費は税負担の公平性を確保するため、所得控除の対象にならない。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "① 誤、② 正、③ 誤、④ 正"
+      },
+      {
+        "label_official": "イ",
+        "text": "① 誤、② 誤、③ 正、④ 正"
+      },
+      {
+        "label_official": "ウ",
+        "text": "① 正、② 誤、③ 正、④ 誤"
+      },
+      {
+        "label_official": "エ",
+        "text": "① 正、② 正、③ 誤、④ 誤"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "所得税と所得控除に関する記述の正誤の組み合わせとして、適切なものを選択肢から一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。所得税と所得控除。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "所得税と所得控除に関する記述の正誤の組み合わせとして、適切なものを選択肢から選べ。項目1、所得税は、個人が年間に得た収入から、控除金額等を差し引いた金額にかかる税のこと。項目2、超過累進課税では、税額が一定になるように、所得金額が大きくなると税率が低くなる。項目3、人的控除には、納税者やその家族の個人的事情に基づく、配偶者控除や扶養控除が含まれる。項目4、生命保険料と医療費は税負担の公平性を確保するため、所得控除の対象にならない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-ア",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。項目1、誤っている、項目2、正しい、項目3、誤っている、項目4、正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-イ",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。項目1、誤っている、項目2、誤っている、項目3、正しい、項目4、正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-ウ",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。項目1、正しい、項目2、誤っている、項目3、正しい、項目4、誤っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-エ",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。項目1、正しい、項目2、正しい、項目3、誤っている、項目4、誤っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "所得税と所得控除に関する記述の正誤の組み合わせとして、適切なものを選択肢から一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。項目1、正しい、項目2、誤っている、項目3、正しい、項目4、誤っているです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、項目1、正しい、項目2、誤っている、項目3、正しい、項目4、誤っている、という内容でした。所得税では、収入から必要経費などを引いて所得を求め、そこから適用できる所得控除を引きます。超過累進課税では、高い所得部分に高い税率がかかります。扶養控除などは家族の事情を考慮します。生命保険料や医療費にも、条件に応じた控除があります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-ア",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、項目1、誤っている、項目2、正しい、項目3、誤っている、項目4、正しい、という内容でした。所得が増えたとき高い段階に高い税率がかかるため、項目2は誤りです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-イ",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、項目1、誤っている、項目2、誤っている、項目3、正しい、項目4、正しい、という内容でした。配偶者や扶養家族に関わる控除があり、生命保険料や医療費にも控除があります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-エ",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、項目1、正しい、項目2、正しい、項目3、誤っている、項目4、誤っている、という内容でした。所得が多いほど税率が低くなるという説明は、超過累進課税の説明と逆です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "生命保険料や医療費にも、条件に応じた控除があります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "① 誤、② 正、③ 誤、④ 正",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-ア"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "① 誤、② 誤、③ 正、④ 正",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-イ"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "① 正、② 誤、③ 正、④ 誤",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "① 正、② 正、③ 誤、④ 誤",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-エ"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "①",
+      "meaning": "番号付きの項目",
+      "reading": "項目1、"
+    },
+    {
+      "literal": "②",
+      "meaning": "番号付きの項目",
+      "reading": "項目2、"
+    },
+    {
+      "literal": "③",
+      "meaning": "番号付きの項目",
+      "reading": "項目3、"
+    },
+    {
+      "literal": "④",
+      "meaning": "番号付きの項目",
+      "reading": "項目4、"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "所得税と所得控除に関する参照資料",
+      "source": "https://bken.sgec.or.jp/about/problem.html"
+    }
+  ]
+}

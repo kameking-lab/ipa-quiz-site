@@ -1,0 +1,222 @@
+{
+  "question_id": "jobpass-2025-early-gakka-q13",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_07first-2.pdf#page=7",
+    "answer_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_07first-ans.pdf#page=1"
+  },
+  "original": {
+    "prompt": "相互に重なり合わず、もれなく集めるという意味のＭＥＣＥの事例に関する記述の正\n  誤の組み合わせとして、適切なものを選択肢から選べ。\n\n ①    インテリアショップが販売促進のキャンペーンを検討するために、商品ごとの売\n      上計画を販売数量と販売価格に分けて分析する。\n ②    レストランチェーンが全体の利益率を高めるために、利益が５％以上出ているメ\n      ニューの売上と原価をメニュー別に分けて分析する。\n ③    パーソナルジムが顧客満足度を高めるために、顧客アンケートの結果を 40 歳未満\n      と 40 歳以上に分けて分析する。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "① 正、② 正、③ 誤"
+      },
+      {
+        "label_official": "イ",
+        "text": "① 誤、② 誤、③ 正"
+      },
+      {
+        "label_official": "ウ",
+        "text": "① 正、② 誤、③ 正"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "ミーシーについて、適切な組み合わせを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。MECE。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "相互に重なり合わず、もれなく集めるという意味のミーシーの事例に関する記述の正誤の組み合わせとして、適切なものを選択肢から選べ。項目1、インテリアショップが販売促進のキャンペーンを検討するために、商品ごとの売上計画を販売数量と販売価格に分けて分析する。項目2、レストランチェーンが全体の利益率を高めるために、利益が5パーセント以上出ているメニューの売上と原価をメニュー別に分けて分析する。項目3、パーソナルジムが顧客満足度を高めるために、顧客アンケートの結果を40歳未満と40歳以上に分けて分析する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-ア",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。項目1、正しい、項目2、正しい、項目3、誤っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-イ",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。項目1、誤っている、項目2、誤っている、項目3、正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-ウ",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。項目1、正しい、項目2、誤っている、項目3、正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ミーシーについて、適切な組み合わせを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。項目1、正しい、項目2、誤っている、項目3、正しいです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、項目1、正しい、項目2、誤っている、項目3、正しい、という内容でした。ミーシーは全体を、漏れも重なりもなく分ける考え方です。売上は数量と単価に分けて考えられます。40歳を境にしたグループも、40歳を含む側を決めれば漏れも重なりもありません。利益5パーセント未満のメニューを除くと全体を見られません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-ア",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、項目1、正しい、項目2、正しい、項目3、誤っている、という内容でした。利益が5パーセント未満のメニューが集計から漏れます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-イ",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、項目1、誤っている、項目2、誤っている、項目3、正しい、という内容でした。売上額は、販売数量と販売価格に分けて要因を考えられます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "利益5パーセント未満のメニューを除くと全体を見られません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "① 正、② 正、③ 誤",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-ア"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "① 誤、② 誤、③ 正",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-イ"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "① 正、② 誤、③ 正",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "数値の単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "①",
+      "meaning": "番号付きの項目",
+      "reading": "項目1、"
+    },
+    {
+      "literal": "②",
+      "meaning": "番号付きの項目",
+      "reading": "項目2、"
+    },
+    {
+      "literal": "③",
+      "meaning": "番号付きの項目",
+      "reading": "項目3、"
+    },
+    {
+      "literal": "MECE",
+      "meaning": "略語の読み",
+      "reading": "ミーシー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "MECEに関する参照資料",
+      "source": "https://bken.sgec.or.jp/about/problem.html"
+    }
+  ]
+}

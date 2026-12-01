@@ -1,0 +1,285 @@
+{
+  "question_id": "jobpass-2025-early-gakka-q16",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_07first-2.pdf#page=9",
+    "answer_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_07first-ans.pdf#page=1"
+  },
+  "original": {
+    "prompt": "損益分岐点売上高に関する記述について、下記の        に入れるべき語句の組み\n  合わせとして、適切なものを選択肢から選べ。\n\n\n  あるカフェではコーヒー１杯を 500 円で販売し、材料費などの    ①  が１杯あたり\n200 円、人件費や家賃などの   ②  は月 60 万円となっている。このとき、月の損益分\n岐点売上高は    ③  になる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "① 固定費、② 変動費、③ 100 万円"
+      },
+      {
+        "label_official": "イ",
+        "text": "① 変動費、② 固定費、③ 100 万円"
+      },
+      {
+        "label_official": "ウ",
+        "text": "① 固定費、② 変動費、③ 150 万円"
+      },
+      {
+        "label_official": "エ",
+        "text": "① 変動費、② 固定費、③ 150 万円"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "損益分岐点について、適切な組み合わせを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。損益分岐点。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "損益分岐点売上高に関する記述について、空欄に入れるべき語句の組み合わせとして、適切なものを選択肢から選べ。あるカフェではコーヒー1杯を500円で販売し、材料費などの、項目1、が1杯あたり。200円、人件費や家賃などの、項目2、は月60万円となっている。このとき、月の損益分。岐点売上高は、項目3、になる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-ア",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。項目1、固定費、項目2、変動費、項目3、100万円。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-イ",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。項目1、変動費、項目2、固定費、項目3、100万円。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-ウ",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。項目1、固定費、項目2、変動費、項目3、150万円。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-エ",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。項目1、変動費、項目2、固定費、項目3、150万円。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "損益分岐点について、適切な組み合わせを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。項目1、変動費、項目2、固定費、項目3、100万円です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、項目1、変動費、項目2、固定費、項目3、100万円、という内容でした。変動費は、売れる数に応じて変わる費用です。条件は、販売価格500円、杯、材料費200円、杯、固定費60万円、月です。材料費は売れた杯数に応じて増える変動費です。人件費と家賃は、この問題では月ごとに一定の固定費です。1杯売ると500円の売上から200円の材料費を引いた300円を固定費に充てられます。60万円を300円で割ると2000杯。売上は500円かける2000杯で100万円です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-ア",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、項目1、固定費、項目2、変動費、項目3、100万円、という内容でした。固定費は、売れる数が変わっても一定の費用です。材料費は杯数とともに増え、固定費には当てはまりません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-ウ",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、項目1、固定費、項目2、変動費、項目3、150万円、という内容でした。材料費と人件費などの分類が逆です。杯数に比例する費用が変動費です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-エ",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、項目1、変動費、項目2、固定費、項目3、150万円、という内容でした。1杯当たり300円で固定費60万円をまかなうには、2000杯で足ります。売上は100万円です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "売上は500円かける2000杯で100万円です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "① 固定費、② 変動費、③ 100 万円",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-ア"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "① 変動費、② 固定費、③ 100 万円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "① 固定費、② 変動費、③ 150 万円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-ウ"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "① 変動費、② 固定費、③ 150 万円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-エ"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "①",
+      "meaning": "番号付きの項目",
+      "reading": "項目1、"
+    },
+    {
+      "literal": "②",
+      "meaning": "番号付きの項目",
+      "reading": "項目2、"
+    },
+    {
+      "literal": "③",
+      "meaning": "番号付きの項目",
+      "reading": "項目3、"
+    },
+    {
+      "literal": "/",
+      "meaning": "項目区切り",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "calc",
+      "title": "損益分岐点の計算",
+      "pinned_numbers": [
+        "販売価格 500円/杯",
+        "材料費 200円/杯",
+        "固定費 60万円/月"
+      ],
+      "rows": [
+        [
+          "条件",
+          "販売価格 500円/杯、材料費 200円/杯、固定費 60万円/月"
+        ],
+        [
+          "式 1",
+          "500 − 200 = 300円/杯"
+        ],
+        [
+          "式 2",
+          "600,000 ÷ 300 = 2,000杯"
+        ],
+        [
+          "式 3",
+          "500 × 2,000 = 1,000,000円"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "損益分岐点に関する参照資料",
+      "source": "https://bken.sgec.or.jp/about/problem.html"
+    }
+  ]
+}

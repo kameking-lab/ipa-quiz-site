@@ -1,0 +1,391 @@
+{
+  "question_id": "jobpass-2025-early-gakka-q34",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_07first-2.pdf#page=25",
+    "answer_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_07first-ans.pdf#page=1"
+  },
+  "original": {
+    "prompt": "＜資料１＞、＜資料２＞、＜資料３＞から読み取れる記述の正誤の組み合わせとして、\n  適切なものを選択肢から選べ。\n  （注）客単価＝売上高÷顧客数\n   営業利益率（％）＝営業利益÷売上高× 100\n\n  ①    2024 年のＸ社全体の客単価は 400 万円であり、2022 年の客単価よりも 100 万円増\n       加した。\n  ②    2024 年のＸ社全体の客単価は、同年のＡ県の客単価より低い。\n  ③    2023 年のＡ県において売上高はＢ県、Ｃ県に比べて高く、営業利益率は５％である。\n  ④    2022 年から 2024 年にかけて、営業利益率が変化したのはＢ県だけである。",
+    "conditions": [
+      "資料1は3県の売上高と顧客数です。売上高の単位は億円です。2022年はエー県160、ビー県180、シー県160で、顧客12500人。2023年はエー県200、ビー県180、シー県140で、顧客17000人。2024年はエー県280、ビー県200、シー県120で、顧客20000人です。資料2の2024年の顧客比率はエー県35パーセント、ビー県35パーセント、シー県30パーセント。年齢は29歳以下、30歳から59歳、60歳以上の順に、エー県20、50、30パーセント。ビー県25、50、25パーセント。シー県20、30、50パーセントです。資料3では横軸に普通自動車、縦軸に軽自動車の売上を取り、丸の中に営業利益を億円で示します。2022年から順に、エー県の利益は32、40、56。ビー県は36、18、20。シー県は8、7、6です。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "① 誤、② 誤、③ 正、④ 誤"
+      },
+      {
+        "label_official": "イ",
+        "text": "① 正、② 正、③ 誤、④ 誤"
+      },
+      {
+        "label_official": "ウ",
+        "text": "① 正、② 誤、③ 正、④ 正"
+      },
+      {
+        "label_official": "エ",
+        "text": "① 誤、② 正、③ 誤、④ 正"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "資料横断の比較について、適切な組み合わせを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問34。資料横断の比較。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "資料1は3県の売上高と顧客数です。売上高の単位は億円です。2022年はエー県160、ビー県180、シー県160で、顧客12500人。2023年はエー県200、ビー県180、シー県140で、顧客17000人。2024年はエー県280、ビー県200、シー県120で、顧客20000人です。資料2の2024年の顧客比率はエー県35パーセント、ビー県35パーセント、シー県30パーセント。年齢は29歳以下、30歳から59歳、60歳以上の順に、エー県20、50、30パーセント。ビー県25、50、25パーセント。シー県20、30、50パーセントです。資料3では横軸に普通自動車、縦軸に軽自動車の売上を取り、丸の中に営業利益を億円で示します。2022年から順に、エー県の利益は32、40、56。ビー県は36、18、20。シー県は8、7、6です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "資料1、資料2、資料3から読み取れる記述の正誤の組み合わせとして。適切なものを選択肢から選べ。注、客単価に等しい売上高割る顧客数営業利益率、パーセント、に等しい営業利益割る売上高かける100。項目1、2024年のエックス社全体の客単価は400万円であり、2022年の客単価よりも100万円増加した。項目2、2024年のエックス社全体の客単価は、同年のエー県の客単価より低い。項目3、2023年のエー県において売上高はビー県、シー県に比べて高く、営業利益率は5パーセントである。項目4、2022年から2024年にかけて、営業利益率が変化したのはビー県だけである。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "資料1は売上と顧客数、資料2は顧客の割合、資料3は売上と営業利益の組合せを示します。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-ア",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。項目1、誤っている、項目2、誤っている、項目3、正しい、項目4、誤っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-イ",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。項目1、正しい、項目2、正しい、項目3、誤っている、項目4、誤っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-ウ",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。項目1、正しい、項目2、誤っている、項目3、正しい、項目4、正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-エ",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。項目1、誤っている、項目2、正しい、項目3、誤っている、項目4、正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "資料横断の比較について、適切な組み合わせを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。項目1、誤っている、項目2、正しい、項目3、誤っている、項目4、正しいです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、項目1、誤っている、項目2、正しい、項目3、誤っている、項目4、正しい、という内容でした。客単価は、客1人あたりの売上金額です。条件は、2022年500億円、12500人、2024年600億円、20000人、2024年エー県280億円、7000人です。全体の客単価は2022年が500億円を12500人で割って400万円。2024年は600億円を20000人で割って300万円です。2024年のエー県は280億円を7000人で割って400万円です。エー県の営業利益率は両年20パーセント、シー県は両年5パーセントです。ビー県は20パーセントから10パーセントに変わります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-ア",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、項目1、誤っている、項目2、誤っている、項目3、正しい、項目4、誤っている、という内容でした。2024年の全体の客単価は、エー県より100万円低い値です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-イ",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、項目1、正しい、項目2、正しい、項目3、誤っている、項目4、誤っている、という内容でした。2024年は客数が売上の増え方以上に増えたので、全体の客単価は下がっています。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-ウ",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、項目1、正しい、項目2、誤っている、項目3、正しい、項目4、正しい、という内容でした。2023年のエー県の営業利益率は40億円を200億円で割って20パーセントです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "ビー県は20パーセントから10パーセントに変わります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "① 誤、② 誤、③ 正、④ 誤",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-ア"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "① 正、② 正、③ 誤、④ 誤",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-イ"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "① 正、② 誤、③ 正、④ 正",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-ウ"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "① 誤、② 正、③ 誤、④ 正",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "数値の単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "①",
+      "meaning": "番号付きの項目",
+      "reading": "項目1、"
+    },
+    {
+      "literal": "②",
+      "meaning": "番号付きの項目",
+      "reading": "項目2、"
+    },
+    {
+      "literal": "③",
+      "meaning": "番号付きの項目",
+      "reading": "項目3、"
+    },
+    {
+      "literal": "④",
+      "meaning": "番号付きの項目",
+      "reading": "項目4、"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算または選択欄の記号",
+      "reading": "かける"
+    },
+    {
+      "literal": "÷",
+      "meaning": "除算",
+      "reading": "割る"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "に等しい"
+    },
+    {
+      "literal": "%",
+      "meaning": "割合",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "(",
+      "meaning": "補足や式の範囲",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "補足や式の範囲",
+      "reading": "、"
+    },
+    {
+      "literal": "X",
+      "meaning": "英字または略語",
+      "reading": "エックス"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字または略語",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字または略語",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字または略語",
+      "reading": "シー"
+    },
+    {
+      "literal": "・",
+      "meaning": "語や項目の区切り",
+      "reading": "、"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "資料1は売上と顧客数、資料2は顧客の割合、資料3は売上と営業利益の組合せを示します。"
+    }
+  ],
+  "imageUrls": [
+    "/questions/jobpass/2025-first/context-22-0.webp",
+    "/questions/jobpass/2025-first/q34.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "calc",
+      "title": "資料横断の比較の計算",
+      "pinned_numbers": [
+        "2022年 500億円・12,500人",
+        "2024年 600億円・20,000人",
+        "2024年 A県 280億円・7,000人"
+      ],
+      "rows": [
+        [
+          "条件",
+          "2022年 500億円・12,500人、2024年 600億円・20,000人、2024年 A県 280億円・7,000人"
+        ],
+        [
+          "式 1",
+          "500億円 ÷ 12,500 = 400万円"
+        ],
+        [
+          "式 2",
+          "600億円 ÷ 20,000 = 300万円"
+        ],
+        [
+          "式 3",
+          "280億円 ÷ 7,000 = 400万円"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "資料横断の比較に関する参照資料",
+      "source": "https://bken.sgec.or.jp/about/problem.html"
+    }
+  ]
+}

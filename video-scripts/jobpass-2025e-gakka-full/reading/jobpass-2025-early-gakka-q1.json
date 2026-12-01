@@ -1,0 +1,207 @@
+{
+  "question_id": "jobpass-2025-early-gakka-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_07first-2.pdf#page=2",
+    "answer_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_07first-ans.pdf#page=1"
+  },
+  "original": {
+    "prompt": "インボイス制度に関する記述について、適切なものを選択肢から選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "買手（課税事業者）が納税すべき消費税を計算する際に仕入税額控除を適用する\n        ためには、適格請求書の入手と保存が必要になる。"
+      },
+      {
+        "label_official": "イ",
+        "text": "すべての事業者は 2026 年までに税務署に申請して、適格請求書を発行することが\n        義務づけられている。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "消費税を多く納める大企業には、適格請求書以外でも仕入に含まれる税額を定額\n        控除できる経過措置が設けられている。"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "インボイス制度に関する記述について、適切なものを選択肢から一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。インボイス制度。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "インボイス制度に関する記述について、適切なものを選択肢から選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-ア",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。買手、課税事業者、が納税すべき消費税を計算する際に仕入税額控除を適用するためには、適格請求書の入手と保存が必要になる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-イ",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。すべての事業者は2026年までに税務署に申請して、適格請求書を発行することが義務づけられている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-ウ",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。消費税を多く納める大企業には、適格請求書以外でも仕入に含まれる税額を定額控除できる経過措置が設けられている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "インボイス制度に関する記述について、適切なものを選択肢から一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。買手、課税事業者、が納税すべき消費税を計算する際に仕入税額控除を適用するためには、適格請求書の入手と保存が必要になる、という選択肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、買手、課税事業者、が納税すべき消費税を計算する際に仕入税額控除を適用するためには、適格請求書の入手と保存が必要になる、という内容でした。仕入税額控除は、売上で受け取った消費税から、仕入で払った消費税を差し引く仕組みです。買手が控除を受けるには、原則として帳簿と適格請求書などの保存が必要です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-イ",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、すべての事業者は2026年までに税務署に申請して、適格請求書を発行することが義務づけられている、という内容でした。適格請求書を発行するには登録が必要です。登録して発行するかは事業者が選びます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-ウ",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、消費税を多く納める大企業には、適格請求書以外でも仕入に含まれる税額を定額控除できる経過措置が設けられている、という内容でした。経過措置は、免税事業者などからの仕入れに対するものです。納税額の大きい企業を対象とする定額の控除ではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[ア]",
+      "say": "発行のための登録と、買手が控除を受けるための保存を分けて考えます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "買手（課税事業者）が納税すべき消費税を計算する際に仕入税額控除を適用する\n        ためには、適格請求書の入手と保存が必要になる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "すべての事業者は 2026 年までに税務署に申請して、適格請求書を発行することが\n        義務づけられている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-イ"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "消費税を多く納める大企業には、適格請求書以外でも仕入に含まれる税額を定額\n        控除できる経過措置が設けられている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-ウ"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(",
+      "meaning": "補足や式の範囲",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "補足や式の範囲",
+      "reading": "、"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "インボイス制度に関する参照資料",
+      "source": "https://bken.sgec.or.jp/about/problem.html"
+    }
+  ]
+}

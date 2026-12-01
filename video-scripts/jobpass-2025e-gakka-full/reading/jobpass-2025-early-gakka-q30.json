@@ -1,0 +1,347 @@
+{
+  "question_id": "jobpass-2025-early-gakka-q30",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_07first-2.pdf#page=21",
+    "answer_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_07first-ans.pdf#page=1"
+  },
+  "original": {
+    "prompt": "江藤と中田がこのアンケート結果と当社の状況から顧客獲得を目指すために何を重視\n  して提案するべきか、最も適切なものを選択肢から選べ。",
+    "conditions": [
+      "その後、セミナーは無事に終了し、福本、中田と３人で顧客獲得の振り返りをすること\n     になった。\n      福本「総勢 40 社のお客さまに参加していただくことができました。江藤さんと中田さん\n         にまとめてもらったアンケート結果から、セミナー内容も高い評価が得られたと\n         思います。また『派遣会社を選ぶ時に重視すること』の回答結果を受けて、当社\n         が今後、新規顧客開拓と既存顧客を管理して売上を伸ばしていくために何が有効\n         かの提案も、江藤さんと中田さんで考えてみてください。」\n      江藤「承知しました。アンケートを分析して提案いたします。」\n\n                     【アンケート結果グラフ】\n\n\n\n\n        回答率（％）＝選択総数÷回答者数× 100　　　　１社複数回答あり（最大３つまで）"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "「評判」が回答率の上位に来ているが、評判を上げるために最も求められることは「ト\n     ラブル対応力」を上げることと考え、顧問弁護士との契約数を増やして法的対応\n     の強化を今以上に図っていく。"
+      },
+      {
+        "label_official": "イ",
+        "text": "大企業を獲得するために営業エリアを広げながら料金の低減をはかり、さらに相\n     談窓口を各営業所に作ることで相談のしやすい体制を強化する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "回答項目では「派遣社員のスキル」が 60％と一番求められているので、派遣社員\n     の技量を伸ばせるようなフォローアップ研修を継続的に行い、お客さまの満足度\n     を上げていく。"
+      },
+      {
+        "label_official": "エ",
+        "text": "「継続的な情報提供」の割合が低いので現在、定期的に行っている法律の豆知識や\n     派遣登録者向けのスキルアップ講習の様子などをメールで送ることは止めて、お\n     客さまを訪問する営業のみに特化していく。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "顧客獲得とアンケートについて、最も適切なものを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問30。顧客獲得とアンケート。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "その後、セミナーは無事に終了し、福本、中田と3人で顧客獲得の振り返りをすることになった。福本総勢40社のお客さまに参加していただくことができました。江藤さんと中田さんにまとめてもらったアンケート結果から、セミナー内容も高い評価が得られたと思います。また派遣会社を選ぶ時に重視することの回答結果を受けて、当社が今後、新規顧客開拓と既存顧客を管理して売上を伸ばしていくために何が有効かの提案も、江藤さんと中田さんで考えてみてください。江藤承知しました。アンケートを分析して提案いたします。アンケート結果グラフ。回答率、パーセント、に等しい選択総数割る回答者数かける100、1社複数回答あり、最大3つまで。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "江藤と中田がこのアンケート結果と当社の状況から顧客獲得を目指すために何を重視して提案するべきか、最も適切なものを選択肢から選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "派遣会社を選ぶときに重視することを示したアンケートです。1社につき最大3つを選びます。回答率は、各項目を選んだ社数を回答社数で割り、100をかけた値です。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-ア",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。評判が回答率の上位に来ているが、評判を上げるために最も求められることはトラブル対応力を上げることと考え、顧問弁護士との契約数を増やして法的対応の強化を今以上に図っていく。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-イ",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。大企業を獲得するために営業エリアを広げながら料金の低減をはかり、さらに相談窓口を各営業所に作ることで相談のしやすい体制を強化する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-ウ",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。回答項目では派遣社員のスキルが60パーセントと一番求められているので、派遣社員の技量を伸ばせるようなフォローアップ研修を継続的に行い、お客さまの満足度を上げていく。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-エ",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。継続的な情報提供の割合が低いので現在、定期的に行っている法律の豆知識や派遣登録者向けのスキルアップ講習の様子などをメールで送ることは止めて、お客さまを訪問する営業のみに特化していく。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "顧客獲得とアンケートについて、最も適切なものを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。回答項目では派遣社員のスキルが60パーセントと一番求められているので、派遣社員の技量を伸ばせるようなフォローアップ研修を継続的に行い、お客さまの満足度を上げていく、という選択肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、回答項目では派遣社員のスキルが60パーセントと一番求められているので、という内容でした。派遣会社を選ぶときに重視される項目で、派遣社員のスキルが60パーセントで最多です。そこで、登録者が必要な技量を伸ばせる研修に取り組むと、調査で示された顧客の要望に直接応えられます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-ア",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、評判が回答率の上位に来ているが、評判を上げるために最も求められることはトラブル対応力を上げることと考え、という内容でした。評判の高さから、顧問弁護士を増やす必要があるとは読み取れません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-イ",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、大企業を獲得するために営業エリアを広げながら料金の低減をはかり、という内容でした。営業エリアや料金に力を注ぐより、最多の回答である技能への需要を優先します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-エ",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、継続的な情報提供の割合が低いので現在、という内容でした。回答率が低いことだけで、継続的な情報提供をすべて止めるべきだとは判断できません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "そこで、登録者が必要な技量を伸ばせる研修に取り組むと、調査で示された顧客の要望に直接応えられます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "「評判」が回答率の上位に来ているが、評判を上げるために最も求められることは「ト\n     ラブル対応力」を上げることと考え",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-ア"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "大企業を獲得するために営業エリアを広げながら料金の低減をはかり、さらに相\n     談窓口を各営業所に作ることで相談のしやすい体制を強化する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-イ"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "回答項目では「派遣社員のスキル」が 60％と一番求められているので、派遣社員\n     の技量を伸ばせるようなフォローアップ研修を継続的に行い",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "「継続的な情報提供」の割合が低いので現在、定期的に行っている法律の豆知識や\n     派遣登録者向けのスキルアップ講習の様子などをメールで送ることは止めて",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-エ"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "×",
+      "meaning": "乗算または選択欄の記号",
+      "reading": "かける"
+    },
+    {
+      "literal": "÷",
+      "meaning": "除算",
+      "reading": "割る"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "に等しい"
+    },
+    {
+      "literal": "%",
+      "meaning": "割合",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "「",
+      "meaning": "引用の区切り",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "引用の区切り",
+      "reading": ""
+    },
+    {
+      "literal": "『",
+      "meaning": "引用の区切り",
+      "reading": ""
+    },
+    {
+      "literal": "』",
+      "meaning": "引用の区切り",
+      "reading": ""
+    },
+    {
+      "literal": "(",
+      "meaning": "補足や式の範囲",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "補足や式の範囲",
+      "reading": "、"
+    },
+    {
+      "literal": "【",
+      "meaning": "見出しの区切り",
+      "reading": ""
+    },
+    {
+      "literal": "】",
+      "meaning": "見出しの区切り",
+      "reading": "。"
+    },
+    {
+      "literal": "%",
+      "meaning": "数値の単位",
+      "reading": "パーセント"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "派遣会社を選ぶときに重視することを示したアンケートです。1社につき最大3つを選びます。回答率は、各項目を選んだ社数を回答社数で割り、100をかけた値です。"
+    }
+  ],
+  "imageUrls": [
+    "/questions/jobpass/2025-first/context-16-0.webp",
+    "/questions/jobpass/2025-first/context-18-55.webp",
+    "/questions/jobpass/2025-first/context-20-308.webp",
+    "/questions/jobpass/2025-first/q30.webp"
+  ],
+  "evidence": [
+    {
+      "claim": "顧客獲得とアンケートに関する参照資料",
+      "source": "https://bken.sgec.or.jp/about/problem.html"
+    }
+  ]
+}

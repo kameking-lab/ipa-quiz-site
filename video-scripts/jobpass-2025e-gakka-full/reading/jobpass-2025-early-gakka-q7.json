@@ -1,0 +1,305 @@
+{
+  "question_id": "jobpass-2025-early-gakka-q7",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_07first-2.pdf#page=4",
+    "answer_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_07first-ans.pdf#page=1"
+  },
+  "original": {
+    "prompt": "インターネットを活用した人事サービス事業を行う会社が経営を進める順番として、\n      適切なものを選択肢から選べ。\n\n     ①   目標達成に向けた戦略を「ＡＩを組み込んだ新機能の開発と市場の開拓に経営資\n         源を集中する」と定めた。\n     ②   企業の存在意義や存在目的を示すため、「革新的な人事サービスの提供により、人\n         事面における企業の課題を解決する」とした。\n     ③   中期の事業目標を示すため、「５年間で顧客数と売上高を２倍にする」とした。\n     ④   事業運営の方向性を示すため、「スタートアップのニーズに対応した人事制度設計・\n         運用サービスを提供する」とした。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "②→④→①→③"
+      },
+      {
+        "label_official": "イ",
+        "text": "④→②→③→①"
+      },
+      {
+        "label_official": "ウ",
+        "text": "②→④→③→①"
+      },
+      {
+        "label_official": "エ",
+        "text": "④→②→①→③"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "事業の進め方について、適切なものを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。事業の進め方。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "インターネットを活用した人事サービス事業を行う会社が経営を進める順番として。適切なものを選択肢から選べ。項目1、目標達成に向けた戦略をエーアイを組み込んだ新機能の開発と市場の開拓に経営資源を集中すると定めた。項目2、企業の存在意義や存在目的を示すため、革新的な人事サービスの提供により、人事面における企業の課題を解決するとした。項目3、中期の事業目標を示すため、5年間で顧客数と売上高を2倍にするとした。項目4、事業運営の方向性を示すため、スタートアップのニーズに対応した人事制度設計。運用サービスを提供するとした。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-ア",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。項目2、次に、項目4、次に、項目1、次に、項目3。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-イ",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。項目4、次に、項目2、次に、項目3、次に、項目1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-ウ",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。項目2、次に、項目4、次に、項目3、次に、項目1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-エ",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。項目4、次に、項目2、次に、項目1、次に、項目3。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "事業の進め方について、適切なものを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。項目2、次に、項目4、次に、項目3、次に、項目1です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、項目2、次に、項目4、次に、項目3、次に、項目1、という内容でした。会社を何のために続けるかという存在目的が出発点です。次に、どの相手に何を届けるかを決めます。そこから中期の目標を数字に落とし込み、最後に資源をどこに集中するかを決めます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-ア",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、項目2、次に、項目4、次に、項目1、次に、項目3、という内容でした。戦略は具体的な目標に基づいて決めるため、項目3が項目1より先です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-イ",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、項目4、次に、項目2、次に、項目3、次に、項目1、という内容でした。事業の方向は会社が何を目指すかを出発点に決めるため、項目2からです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-エ",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、項目4、次に、項目2、次に、項目1、次に、項目3、という内容でした。会社の目的を先に置き、事業目標を決めてから手段を選びます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "そこから中期の目標を数字に落とし込み、最後に資源をどこに集中するかを決めます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "②→④→①→③",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-ア"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "④→②→③→①",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-イ"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "②→④→③→①",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "④→②→①→③",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-エ"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "①",
+      "meaning": "番号付きの項目",
+      "reading": "項目1、"
+    },
+    {
+      "literal": "②",
+      "meaning": "番号付きの項目",
+      "reading": "項目2、"
+    },
+    {
+      "literal": "③",
+      "meaning": "番号付きの項目",
+      "reading": "項目3、"
+    },
+    {
+      "literal": "④",
+      "meaning": "番号付きの項目",
+      "reading": "項目4、"
+    },
+    {
+      "literal": "・",
+      "meaning": "語や項目の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "「",
+      "meaning": "引用の区切り",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "引用の区切り",
+      "reading": ""
+    },
+    {
+      "literal": "AI",
+      "meaning": "英字または略語",
+      "reading": "エーアイ"
+    },
+    {
+      "literal": "→",
+      "meaning": "順番または進行方向",
+      "reading": "、次に、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "steps",
+      "title": "事業計画を決める順番",
+      "rows": [
+        [
+          "目的",
+          "会社の存在意義"
+        ],
+        [
+          "事業の方向",
+          "誰に何を提供するか"
+        ],
+        [
+          "中期目標",
+          "5年で顧客数・売上高を2倍"
+        ],
+        [
+          "戦略",
+          "開発と市場開拓への資源配分"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "事業の進め方に関する参照資料",
+      "source": "https://bken.sgec.or.jp/about/problem.html"
+    }
+  ]
+}

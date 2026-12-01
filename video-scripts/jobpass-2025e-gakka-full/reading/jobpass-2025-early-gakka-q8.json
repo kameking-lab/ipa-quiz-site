@@ -1,0 +1,212 @@
+{
+  "question_id": "jobpass-2025-early-gakka-q8",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_07first-2.pdf#page=5",
+    "answer_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_07first-ans.pdf#page=1"
+  },
+  "original": {
+    "prompt": "コンプライアンスに関する記述の正誤の組み合わせとして、適切なものを選択肢から\n  選べ。\n\n ①    投資家保護のため、企業が事業内容やコンプライアンスへの取り組みなどを情報\n      公開することをディスクロージャーといい、企業の社会的責任のひとつとなって\n      いる。\n ②    法令だけではなく社会の規則、ルールなども会社と従業員一人ひとりが守ること\n      を求められており、これらを逸脱すると会社の社会的信用が失われる。\n ③    在職期間中にお客さまに関する情報や社内の機密情報を外部に漏えいすることは\n      禁じられているが、退職後は守秘義務が解除される。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "① 正、② 誤、③ 正"
+      },
+      {
+        "label_official": "イ",
+        "text": "① 誤、② 正、③ 誤"
+      },
+      {
+        "label_official": "ウ",
+        "text": "① 正、② 正、③ 誤"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "コンプライアンスに関する記述の正誤の組み合わせとして、適切なものを選択肢から一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。コンプライアンス。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "コンプライアンスに関する記述の正誤の組み合わせとして、適切なものを選択肢から選べ。項目1、投資家保護のため、企業が事業内容やコンプライアンスへの取り組みなどを情報公開することをディスクロージャーといい、企業の社会的責任のひとつとなっている。項目2、法令だけではなく社会の規則、ルールなども会社と従業員一人ひとりが守ることを求められており、これらを逸脱すると会社の社会的信用が失われる。項目3、在職期間中にお客さまに関する情報や社内の機密情報を外部に漏えいすることは禁じられているが、退職後は守秘義務が解除される。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-ア",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。項目1、正しい、項目2、誤っている、項目3、正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-イ",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。項目1、誤っている、項目2、正しい、項目3、誤っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-ウ",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。項目1、正しい、項目2、正しい、項目3、誤っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "コンプライアンスに関する記述の正誤の組み合わせとして、適切なものを選択肢から一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。項目1、正しい、項目2、正しい、項目3、誤っているです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、項目1、正しい、項目2、正しい、項目3、誤っている、という内容でした。ディスクロージャーは、投資する人などに会社の情報を公開することです。コンプライアンスは法令や社会のルールを守ることを指します。秘密を守る義務は在職中だけに限られません。項目1と2が正しく、項目3は誤りです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-ア",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、項目1、正しい、項目2、誤っている、項目3、正しい、という内容でした。社会のルールを外れると、違法でない場合でも信用を失うことがあります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-イ",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、項目1、誤っている、項目2、正しい、項目3、誤っている、という内容でした。投資家が判断するために会社の情報を知らせる行為はディスクロージャーです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "項目1と2が正しく、項目3は誤りです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "① 正、② 誤、③ 正",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-ア"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "① 誤、② 正、③ 誤",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-イ"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "① 正、② 正、③ 誤",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "①",
+      "meaning": "番号付きの項目",
+      "reading": "項目1、"
+    },
+    {
+      "literal": "②",
+      "meaning": "番号付きの項目",
+      "reading": "項目2、"
+    },
+    {
+      "literal": "③",
+      "meaning": "番号付きの項目",
+      "reading": "項目3、"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "コンプライアンスに関する参照資料",
+      "source": "https://bken.sgec.or.jp/about/problem.html"
+    }
+  ]
+}
