@@ -1,0 +1,162 @@
+{
+  "question_id": "building-cleaning-ssw1-2019-published-gakka-q10",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://cdn.j-bma.or.jp/wp-content/uploads/2019/12/2019tokutei_mondai_v2.pdf#page=3",
+    "answer_url": "https://cdn.j-bma.or.jp/wp-content/uploads/2019/12/2019tokutei_kaitou.pdf"
+  },
+  "original": {
+    "prompt": "床磨き機の片付けについて、正しい順番を表している方を選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "コンセントを抜く → パッド台を外す → 床磨き機の本体を拭く → コードを巻く"
+      },
+      {
+        "label_official": "2",
+        "text": "床磨き機の本体を拭く → パッド台を外す → コンセントを抜く → コードを巻く"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "床磨き機の片付けについて、正しい順番を表している方を選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。床磨き機の片付け。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "fig1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "床磨き機の片付けについて、正しい順番を表している方を選びなさい。",
+      "transform_codes": []
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "床磨き機を片付ける作業を、写真と矢印で並べた二つの手順です。どちらも四つの作業があり、矢印の順に読みます。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、コンセントを抜く。次に、パッド台を外す。次に、床磨き機の本体を拭く。次に、コードを巻く。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、床磨き機の本体を拭く。次に、パッド台を外す。次に、コンセントを抜く。次に、コードを巻く。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "床磨き機の片付けについて、正しい順番を表している方を選びなさい。",
+      "transform_codes": []
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番、コンセントを抜く。次に、パッド台を外す。次に、床磨き機の本体を拭く。次に、コードを巻くです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、先に電源を切り離すと、片付け中に機械が始動する危険を減らせる。その後、台を外して本体を拭き、コードを巻く。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、給電されたまま機械に触れ、パッド台を外している。安全のためプラグを抜く操作を最初に行います。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "片付けでは、機器に触れて作業を始める前に電源を切り離します。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "コンセントを抜く → パッド台を外す → 床磨き機の本体を拭く → コードを巻く",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "床磨き機の本体を拭く → パッド台を外す → コンセントを抜く → コードを巻く",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "→",
+      "meaning": "進行または順序",
+      "reading": "次に"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ]
+}

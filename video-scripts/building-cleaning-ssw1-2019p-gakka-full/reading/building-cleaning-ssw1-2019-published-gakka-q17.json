@@ -1,0 +1,155 @@
+{
+  "question_id": "building-cleaning-ssw1-2019-published-gakka-q17",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://cdn.j-bma.or.jp/wp-content/uploads/2019/12/2019tokutei_mondai_v2.pdf#page=5",
+    "answer_url": "https://cdn.j-bma.or.jp/wp-content/uploads/2019/12/2019tokutei_kaitou.pdf"
+  },
+  "original": {
+    "prompt": "トイレ清掃中に、お客様が入ってきました。どのようにいいますか。最も適切な対応を一つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "清掃中なので、外で待っていてください。"
+      },
+      {
+        "label_official": "2",
+        "text": "清掃中なので、使えません。"
+      },
+      {
+        "label_official": "3",
+        "text": "清掃中なので、となりの個室をお使いください。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "最も適切な対応を一つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。トイレ清掃中の案内。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "トイレ清掃中に、お客様が入ってきました。どのようにいいますか。最も適切な対応を一つ選びなさい。",
+      "transform_codes": []
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、清掃中なので、外で待っていてください。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、清掃中なので、使えません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、清掃中なので、となりの個室をお使いください。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "最も適切な対応を一つ選びなさい。",
+      "transform_codes": []
+    },
+    {
+      "id": "s07",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番「清掃中なので、となりの個室をお使いください」という選択肢です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、清掃中であることを伝え、使えるとなりの個室を具体的に案内している。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、利用できる個室がある場合、外で待たせるより、そちらを案内する方が適切です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、使用できないと伝えるだけでは、利用できる場所への案内にならない。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "清掃していることを伝え、利用できる場所を具体的に案内します。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "清掃中なので、外で待っていてください。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "清掃中なので、使えません。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "清掃中なので、となりの個室をお使いください。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s08"
+    }
+  ]
+}
