@@ -1,0 +1,241 @@
+{
+  "question_id": "mankan-2023-annual-gakka-q21",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mankan.org/pdf/R5_shiken.pdf",
+    "answer_url": "https://www.mankan.org/pdf/R5_answer.pdf",
+    "law_reference_date": "2023-04-01"
+  },
+  "original": {
+    "prompt": "建築基準法（昭和25年法律第201号）に関する次の記述のうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "各階の床面積がそれぞれ300m2の３階建ての共同住宅について、その１階部分の用途を事務所に変更しようとする場合は、建築確認を受ける必要はない。"
+      },
+      {
+        "label_official": "2",
+        "text": "床面積の合計が300m2である共同住宅について、大規模の修繕をしようとする場合は、建築確認を受ける必要はない。"
+      },
+      {
+        "label_official": "3",
+        "text": "特定行政庁は、緊急の必要がある場合においては、建築基準法の規定に違反した共同住宅の所有者等に対して、当該者からの意見書の提出等の手続によらないで、仮に、当該共同住宅の使用禁止又は使用制限の命令をすることができる。"
+      },
+      {
+        "label_official": "4",
+        "text": "共同住宅の屋外に設ける避難階段に屋内から通ずる出口に設ける戸の施錠装置は、屋内からかぎを用いることなく解錠できるものとし、かつ、当該戸の近くの見やすい場所にその解錠方法を表示しなければならない。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "建築確認と避難について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q21.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。建築確認と避難。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築基準法、昭和25年法律第201号、に関する次の記述のうち、誤っているものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。各階の床面積がそれぞれ300平方メートルの3階建ての共同住宅について、その1階部分の用途を事務所に変更しようとする場合は、建築確認を受ける必要はない。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q21.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。床面積の合計が300平方メートルである共同住宅について、大規模の修繕をしようとする場合は、建築確認を受ける必要はない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q21.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。特定行政庁は、緊急の必要がある場合においては、建築基準法の規定に違反した共同住宅の所有者等に対して、当該者からの意見書の提出等の手続によらないで、仮に、当該共同住宅の使用禁止又は使用制限の命令をすることができる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q21.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。共同住宅の屋外に設ける避難階段に屋内から通ずる出口に設ける戸の施錠装置は、屋内からかぎを用いることなく解錠できるものとし、かつ、当該戸の近くの見やすい場所にその解錠方法を表示しなければならない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q21.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築確認と避難について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。「床面積の合計が300平方メートルである共同住宅について、大規模の修繕をしようとする場合は、建築確認を受ける必要はない」です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q21.09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「床面積の合計が300平方メートルである共同住宅について、大規模の修繕をしようとする場合は、建築確認を受ける必要はない」という内容でした。正解は2です。出題当時、3階以上等の条件を満たす共同住宅では、大規模修繕も建築確認の対象でした。面積300平方メートルだけを理由に一律不要とはいえません。\n\n出題基準日、2023年4月1日。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q21.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「各階の床面積がそれぞれ300平方メートルの3階建ての共同住宅について、その1階部分の用途を事務所に変更しようとする場合は」という内容でした。共同住宅から事務所への変更は、変更後がこの場合の特殊建築物の用途に当たらないため、用途変更の建築確認の対象になりません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q21.11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「特定行政庁は、緊急の必要がある場合においては、建築基準法の規定に違反した共同住宅の所有者等に対して」という内容でした。緊急の必要があるときは、意見書提出等の通常の手続きを待たず、仮の使用禁止・使用制限を命じられます、建築基準法9条。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q21.12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「共同住宅の屋外に設ける避難階段に屋内から通ずる出口に設ける戸の施錠装置は、屋内からかぎを用いることなく解錠できるものとし、かつ」という内容でした。屋外避難階段への出口は、屋内から鍵なしで解錠でき、近くに解錠方法を表示する必要があります、同法施行令125条の2。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q21.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "出題基準日、2023年4月1日。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "各階の床面積がそれぞれ300m2の３階建ての共同住宅について、その１階部分の用途を事務所に変更しようとする場合は、建築確認を受ける必要はない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q21.10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "床面積の合計が300m2である共同住宅について、大規模の修繕をしようとする場合は、建築確認を受ける必要はない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q21.09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "特定行政庁は、緊急の必要がある場合においては、建築基準法の規定に違反した共同住宅の所有者等に対して、当該者からの意見書の提出等の手続によらないで、仮に、当該共同住宅の使用禁止又は使用制限の命令をすることができる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q21.11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "共同住宅の屋外に設ける避難階段に屋内から通ずる出口に設ける戸の施錠装置は、屋内からかぎを用いることなく解錠できるものとし、かつ、当該戸の近くの見やすい場所にその解錠方法を表示しなければならない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q21.12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q21.09",
+        "q21.13"
+      ],
+      "kind": "table",
+      "title": "建築確認と避難",
+      "rows": [
+        [
+          "判定",
+          "2番"
+        ],
+        [
+          "根拠",
+          "正解は2です"
+        ],
+        [
+          "条件",
+          "面積300㎡だけを理由に一律不要とはいえません"
+        ]
+      ],
+      "caption": "建築確認と避難の判断材料"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m2",
+      "meaning": "数値の単位",
+      "reading": "平方メートル"
+    }
+  ]
+}
