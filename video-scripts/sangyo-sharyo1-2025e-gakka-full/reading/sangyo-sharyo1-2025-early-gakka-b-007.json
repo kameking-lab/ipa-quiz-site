@@ -106,7 +106,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解は記号ロ。圧縮圧力が低いときよりも、高い場合に発生する。",
+      "say": "正解は、記号ロ。高い圧縮圧力の方がノッキングを起こしやすい、という説明が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "圧縮圧力が低く着火しにくい方がノッキングを起こしやすいため、記述は逆です。",
+      "say": "ロは、低い圧縮圧力より高い場合に起こるとしています。ディーゼルエンジンは、空気を圧縮し温度を上げて燃料に火を付けます。圧縮が弱いと火が付くまでに燃料がたまり、一度に燃えて強い音や振動が出やすくなります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -124,7 +124,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。低温では着火が遅れ、一度に燃える燃料が増えやすくなります。",
+      "say": "イは、エンジンが冷えていると起こりやすいという記述です。温度が低いと火が付きにくくなります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -132,7 +132,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。噴射時期の不適切さは燃焼状態を悪化させます。",
+      "say": "ハは、燃料を吹き込む時期が適切でない場合です。空気の温度や圧力が適した時期とずれると、燃え方が乱れます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -140,7 +140,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。セタン価が低いと着火遅れが大きくなりやすくなります。",
+      "say": "ニは、燃料のセタン価が低いときです。セタン価は着火しやすさの指標で、低いと火が付くのが遅れやすくなります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -148,7 +148,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ノッキングの原因は、燃料を噴いてから着火するまでの遅れに注目します。",
+      "say": "ディーゼルのノッキングを考えるときは、燃料に火が付くまでの遅れに注目します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,7 +159,7 @@
       "verdict": "incorrect",
       "judgement_span": "エンジンが冷えている場合に発生しやすい。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -167,7 +167,7 @@
       "verdict": "correct",
       "judgement_span": "圧縮圧力が低いときよりも、高い場合に発生する。",
       "error_span": "圧縮圧力が低いときよりも、高い場合に発生する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
@@ -175,7 +175,7 @@
       "verdict": "incorrect",
       "judgement_span": "噴射時期が不適切だと発生しやすい。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "燃料のセタン価が低く、着火性が良くない場合に発生する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
   ],
@@ -207,6 +207,28 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "steps",
+      "title": "ディーゼルの着火遅れ",
+      "rows": [
+        [
+          "着火しにくい条件",
+          "低温・圧縮不足・低セタン価など"
+        ],
+        [
+          "燃料がたまる",
+          "火が付くまでの時間が延びる"
+        ],
+        [
+          "急な燃焼",
+          "音や振動が出やすくなる"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

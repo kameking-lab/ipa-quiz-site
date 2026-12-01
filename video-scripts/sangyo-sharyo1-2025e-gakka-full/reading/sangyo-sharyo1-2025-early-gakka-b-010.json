@@ -106,7 +106,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は記号ハ。シリンダヘッドの取り外しは、エンジンオイルだけを抜いて作業すれば問題ない。",
+      "say": "正解は、記号ハ。オイルだけを抜けばシリンダヘッドを外せる、という説明が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ヘッド取り外しでは冷却水なども考慮します。",
+      "say": "ハは、外す前の準備をオイルだけとしています。シリンダヘッドはエンジンの上部をふさぐ部品です。オイルの通路のほかに、冷却水の通路があるため、分解では冷却水も考慮します。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -124,7 +124,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。シート面を修正して適切な当たりを得ます。",
+      "say": "イは、バルブと受けが触れる幅を切削工具で修正する説明です。接触面を整えて、気体が逃げないようにします。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -132,7 +132,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。基準となる直定規とすきまを測るゲージを組み合わせます。",
+      "say": "ロは、下面のゆがみを直定規と厚さのゲージで調べる説明です。直定規から浮いた部分のすき間を測ります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -140,7 +140,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。摩耗してなじんだ部品の組合せを保つことが大切です。",
+      "say": "ニは、バルブを動かす腕と支えなどを元の組合せに戻すという記述です。なじんだ接触面の組合せを保てます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -148,7 +148,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "オイルだけ抜けばよいとはいえません。",
+      "say": "シリンダヘッドを外すときは、つながる液体の通路を確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,7 +159,7 @@
       "verdict": "incorrect",
       "judgement_span": "バルブとバルブシートの当たり幅が不適切な場合は、バルブシートカッタで修正する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -167,7 +167,7 @@
       "verdict": "incorrect",
       "judgement_span": "シリンダヘッド下面の歪点検には、ストレートエッジとシックネスゲージを使用する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -175,7 +175,7 @@
       "verdict": "correct",
       "judgement_span": "シリンダヘッドの取り外しは、エンジンオイルだけを抜いて作業すれば問題ない。",
       "error_span": "シリンダヘッドの取り外しは、エンジンオイルだけを抜いて作業すれば問題ない。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "バルブロッカーアームを点検するときは、ロッカーアームとサポート、スプリング等の組合せを変えないようにする。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
   ],
@@ -207,6 +207,27 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "シリンダヘッド周りで点検するもの",
+      "rows": [
+        [
+          "バルブの接触幅",
+          "シート面を修正"
+        ],
+        [
+          "下面のゆがみ",
+          "直定規とすき間ゲージで測る"
+        ],
+        [
+          "ロッカーアーム",
+          "元の部品の組合せを保つ"
+        ]
+      ]
     }
   ]
 }

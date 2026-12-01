@@ -144,7 +144,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は記号イ。炭素です。",
+      "say": "正解は、記号イ。アセチレンと混ぜるのを炭素とした部分が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "燃焼のために混合するのは酸素です。",
+      "say": "イは、アセチレンに炭素を混ぜるという部分でした。ガス溶接では、燃料のアセチレンに酸素を混ぜて燃やします。高い温度の炎で金属を溶かし、つなげます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -162,7 +162,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。この火炎温度の記述は正しい側の選択肢です。",
+      "say": "ロは、炎の温度が約3000度から3300度という部分です。酸素を使ったアセチレンの炎の高温を表します。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -170,7 +170,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。溶融池をガス炎で覆うことにより酸化を抑えます。",
+      "say": "ハは、溶けた金属が炎に覆われるという部分です。設問では、炎で空気との接触を減らし、酸化を抑える働きを指します。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -178,7 +178,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。不足する金属を溶接棒から添加する記述は適切です。",
+      "say": "ニは、必要な金属を溶接棒から足す部分です。棒の金属を溶かしてつなぎ目に加えます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -186,7 +186,7 @@
       "id": "summary-16",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "炭素を混合するとした箇所が誤りです。",
+      "say": "酸素は燃焼を助け、アセチレンは燃える燃料です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -197,7 +197,7 @@
       "verdict": "correct",
       "judgement_span": "炭素",
       "error_span": "炭素",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -213,7 +213,7 @@
       "verdict": "incorrect",
       "judgement_span": "酸化されない。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-14"
     },
     {
@@ -280,6 +280,28 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "steps",
+      "title": "ガス溶接で金属をつなぐ",
+      "rows": [
+        [
+          "アセチレンと酸素",
+          "高温の炎を作る"
+        ],
+        [
+          "炎の熱",
+          "金属を溶かす"
+        ],
+        [
+          "溶接棒",
+          "必要な金属を補う"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

@@ -118,7 +118,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解は記号ニ。引き渡した月のうちです。",
+      "say": "正解は、記号ニ。管理票を「引き渡した月のうち」に渡すとした部分が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -128,7 +128,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "交付時期を引渡し月のうちとする点が誤りです。",
+      "say": "ニは月内ならよいという部分でした。産業廃棄物管理票は、廃棄物が誰に渡って、どう処理されたかを追う書類です。紙の管理票は、廃棄物を引き渡すときに交付します。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -136,7 +136,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。管理票を交付する主体についての部分です。",
+      "say": "イは、産業廃棄物を出した事業者です。自分で出した物の処理を追跡する責任があります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -144,7 +144,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。委託の対象を示す部分は適切です。",
+      "say": "ロは、運搬や処分を他人に任せる場合です。事業者の手を離れるため、受渡しの情報を管理票で残します。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -152,7 +152,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。廃棄物の種類ごとという部分は適切です。",
+      "say": "ハは、廃棄物の種類ごとという部分です。種類を分けて記録することで、何を渡したか追いやすくなります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -160,7 +160,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "引渡しと管理票の交付を対応させる必要があります。",
+      "say": "後から月ごとにまとめるのではなく、廃棄物を渡す時点を基準にします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -171,7 +171,7 @@
       "verdict": "incorrect",
       "judgement_span": "産業廃棄物を生ずる事業者",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -195,7 +195,7 @@
       "verdict": "correct",
       "judgement_span": "引き渡した月のうち",
       "error_span": "引き渡した月のうち",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     }
   ],
@@ -239,6 +239,27 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "産業廃棄物の紙の管理票",
+      "rows": [
+        [
+          "交付する人",
+          "排出事業者"
+        ],
+        [
+          "記録の単位",
+          "廃棄物の種類ごと"
+        ],
+        [
+          "交付する時点",
+          "廃棄物を引き渡すとき"
+        ]
+      ]
     }
   ]
 }

@@ -110,7 +110,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は記号イ。鉄、エフイーです。",
+      "say": "正解は、記号イ。この4種類では、電気抵抗率が最も大きいのは鉄です。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "この四材料では鉄の抵抗率が最も大きくなります。",
+      "say": "イは鉄です。抵抗率は、同じ太さと長さにそろえたとき、どれだけ電気が通りにくいかを比べる材料の値です。この4種の金属では、鉄の抵抗率が最も大きくなります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -128,7 +128,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。銅は良導体で、鉄より抵抗率が小さい材料です。",
+      "say": "ロは銅です。電線によく使われ、鉄より電気を通しやすい金属です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -136,7 +136,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。アルミニウムも鉄より抵抗率が小さい材料です。",
+      "say": "ハはアルミニウムです。銅とは値が違いますが、鉄よりは抵抗率が小さくなります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -144,7 +144,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。この比較ではマグネシウムより鉄の方が抵抗率が大きくなります。",
+      "say": "ニはマグネシウムです。設問の4種で比べると、抵抗率は鉄より小さいです。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -152,7 +152,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "材料の電気抵抗率では、鉄、エフイーという選択肢が答えです。",
+      "say": "抵抗率は、部品の長さや太さと分けて、材料の通しにくさを示します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -163,14 +163,14 @@
       "verdict": "correct",
       "judgement_span": "鉄(Fe)",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "銅(Cu)",
-      "error_span": "銅(Cu)",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -178,16 +178,16 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "アルミニウム(Al)",
-      "error_span": "アルミニウム(Al)",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "マグネシウム(Mg)",
-      "error_span": "マグネシウム(Mg)",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
   ],
@@ -236,6 +236,23 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "抵抗率を比べる条件",
+      "rows": [
+        [
+          "比較する形",
+          "太さと長さをそろえる"
+        ],
+        [
+          "4種で最大",
+          "鉄"
+        ]
+      ]
     }
   ]
 }

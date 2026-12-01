@@ -107,7 +107,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は記号ハ。リチウム石けん基グリースは、軸受潤滑に適さない。",
+      "say": "正解は、記号ハ。リチウム石けん基グリースを軸受に使えないとする記述が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "リチウム石けん基グリースは軸受の潤滑にも広く用います。",
+      "say": "ハは、リチウム石けんで作ったグリースが軸受に適さないという内容でした。グリースは、油に増ちょう剤を混ぜて流れにくくしたものです。この種類は、回転する軸を支える軸受にも広く使われます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。基油を半固体状に保持する増ちょう剤についての記述です。",
+      "say": "イは、増ちょう剤を5から20パーセント程度含むという説明です。増ちょう剤は、油が流れ出ないよう半固体に保ちます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。鉱油はグリースの基油として用いられます。",
+      "say": "ニは基油に鉱油があるという説明です。基油とは滑りをよくする元の油で、鉱油を使う種類もあります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -141,7 +141,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "適さないとする断定が誤りです。",
+      "say": "リチウム石けんはグリースを固める成分で、軸受にも使える種類です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -152,7 +152,7 @@
       "verdict": "incorrect",
       "judgement_span": "成分として、増ちょう剤が5〜20%程度含まれる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -168,7 +168,7 @@
       "verdict": "correct",
       "judgement_span": "リチウム石けん基グリースは、軸受潤滑に適さない。",
       "error_span": "リチウム石けん基グリースは、軸受潤滑に適さない。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
@@ -176,7 +176,7 @@
       "verdict": "incorrect",
       "judgement_span": "成分の基油として鉱油がある。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     }
   ],
@@ -210,6 +210,23 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "グリースを構成するもの",
+      "rows": [
+        [
+          "基油",
+          "滑りをよくする油、鉱油など"
+        ],
+        [
+          "増ちょう剤",
+          "油を半固体に保つ、リチウム石けんなど"
+        ]
+      ]
     }
   ]
 }

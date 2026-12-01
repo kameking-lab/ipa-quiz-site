@@ -82,7 +82,7 @@
       "id": "reveal-06",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。この記述は誤りです。",
+      "say": "正解はばつ。フォークリフト用鉛蓄電池を20時間率で表すという記述が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -92,7 +92,7 @@
       "id": "reason-07",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "容量は放電時間の条件によって値が変わるため、何時間率かを区別する必要があります。",
+      "say": "設問は、容量の表示を20時間かけて放電した場合としています。同じ電池でも、何時間かけて使うかで、出せる電気の量が変わります。一般に、この用途の鉛蓄電池の容量は5時間率で表します。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -100,7 +100,7 @@
       "id": "summary-08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "公式正答では、この用途を20時間率とする記述はばつです。",
+      "say": "アンペア時の値を比べるときは、放電にかける時間の条件も見ます。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -112,17 +112,17 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "一般に、バッテリ式フォークリフト用鉛蓄電池の容量(Ah)は、20時間率で表示される。",
-      "error_span": "一般に、バッテリ式フォークリフト用鉛蓄電池の容量(Ah)は、20時間率で表示される。",
+      "judgement_span": "20時間率で表示される",
+      "error_span": "20時間率で表示される",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-07"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "一般に、バッテリ式フォークリフト用鉛蓄電池の容量(Ah)は、20時間率で表示される。",
-      "error_span": "一般に、バッテリ式フォークリフト用鉛蓄電池の容量(Ah)は、20時間率で表示される。",
-      "reason_mode": "brief",
+      "judgement_span": "20時間率で表示される",
+      "error_span": "20時間率で表示される",
+      "reason_mode": "detailed",
       "covered_by": "reason-07"
     }
   ],
@@ -156,6 +156,29 @@
       "literal": "×",
       "meaning": "真偽記号",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-07",
+      "kind": "table",
+      "title": "フォークリフト用鉛蓄電池の容量表示",
+      "rows": [
+        [
+          "時間率",
+          "何時間かけて放電する条件か"
+        ],
+        [
+          "この用途で一般的な表示",
+          "5時間率"
+        ]
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "電気車用鉛蓄電池の定格容量に5時間率を用いる。",
+      "source": "https://www.gs-yuasa.com/jp/products/traction_batteries/pdf/F16.pdf#page=4"
     }
   ]
 }

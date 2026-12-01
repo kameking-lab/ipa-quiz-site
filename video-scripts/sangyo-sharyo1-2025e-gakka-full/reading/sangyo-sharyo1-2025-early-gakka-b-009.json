@@ -106,7 +106,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は記号ハ。取り出すことのできる電気量は、電解液の温度によって変化する。",
+      "say": "正解は、記号ハ。鉛蓄電池から取り出せる電気の量は、電解液の温度で変わります。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "化学反応の進み方が温度で変わり、取り出せる電気量も変わります。",
+      "say": "ハは、電解液の温度で取り出せる電気量が変わるという記述です。電池は、板と液の間の化学反応で電気を出します。低温では反応が進みにくく、取り出せる量が減りやすくなります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -124,7 +124,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。放電すると硫酸が消費され、比重は低下します。",
+      "say": "ロは、放電で電解液の比重が高くなるとしています。放電では液の硫酸が使われるので、液は薄くなり比重が下がります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -132,7 +132,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。放電時には硫酸鉛が生じます。二酸化鉛に戻すのは充電側の変化です。",
+      "say": "ニは、放電時に正極で二酸化鉛が生じるとしています。放電時は硫酸鉛ができ、充電すると正極で二酸化鉛に戻ります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -140,7 +140,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "鉛蓄電池の性質では、取り出すことのできる電気量は、電解液の温度によって変化するという選択肢が答えです。",
+      "say": "鉛蓄電池の容量を比べるときは、測ったときの温度もそろえます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -150,7 +150,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "電解液の比重は、液温が下がると低くなる。",
-      "error_span": "電解液の比重は、液温が下がると低くなる。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-09"
     },
@@ -158,8 +158,8 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "電解液の比重は、放電すると高くなる。",
-      "error_span": "電解液の比重は、放電すると高くなる。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -167,14 +167,14 @@
       "verdict": "correct",
       "judgement_span": "取り出すことのできる電気量は、電解液の温度によって変化する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "陽極板は、放電時には二酸化鉛が生じる。",
-      "error_span": "陽極板は、放電時には二酸化鉛が生じる。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     }
@@ -199,6 +199,23 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "鉛蓄電池の正極で起こる変化",
+      "rows": [
+        [
+          "放電",
+          "硫酸鉛が生じ、電解液の比重が下がる"
+        ],
+        [
+          "充電",
+          "正極が二酸化鉛に戻る"
+        ]
+      ]
     }
   ]
 }

@@ -106,7 +106,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は記号ハ。自己倍力作用が大きいです。",
+      "say": "正解は、記号ハ。自己倍力作用が大きいとした記述が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "大きな自己倍力作用はドラム式の特徴で、ディスク式の特徴ではありません。",
+      "say": "ハは、ディスク式に大きな自己倍力作用があるとしています。自己倍力は、回転する部品が摩擦材を引き込んで、押し付ける力を増す働きです。これは主にドラム式の特徴です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -124,7 +124,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。放熱性がよく、高温による制動力低下を抑えやすい構造です。",
+      "say": "イは、温度上昇でブレーキの力が落ちにくいという記述です。開放された円盤は熱を外に逃がしやすいです。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -132,7 +132,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。ドラム式と比較してフェードを起こしにくい特徴があります。",
+      "say": "ロは、フェードが起こりにくいという記述です。フェードとは、ブレーキの過熱で摩擦による効きが落ちる現象です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -140,7 +140,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。水が排出されやすく、制動力の回復が早い特徴があります。",
+      "say": "ニは、水にぬれた後の回復が速いという記述です。円盤の回転などで水が排出されやすくなります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -148,7 +148,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "自己倍力とは、ブレーキの摩擦によって押し付ける力が増す働きです。",
+      "say": "ディスク式は、回転する円盤を摩擦材で挟む形をしています。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,7 +159,7 @@
       "verdict": "incorrect",
       "judgement_span": "温度上昇によるブレーキ力の低下が、起こりにくい。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -167,7 +167,7 @@
       "verdict": "incorrect",
       "judgement_span": "フェード現象が、起こりにくい。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -175,7 +175,7 @@
       "verdict": "correct",
       "judgement_span": "自己倍力作用が大きい。",
       "error_span": "自己倍力作用が大きい。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "水ぬれによる制動力の低下からの回復が早い。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
   ],
@@ -207,6 +207,23 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "ドラム式とディスク式の特徴",
+      "rows": [
+        [
+          "ドラム式",
+          "摩擦材を引き込む自己倍力"
+        ],
+        [
+          "ディスク式",
+          "放熱と排水に有利"
+        ]
+      ]
     }
   ]
 }

@@ -80,7 +80,7 @@
       "id": "reveal-06",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。この記述は誤りです。",
+      "say": "正解はばつ。動いた導体に生じる電圧を、左手の法則で表すとした点が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -90,7 +90,7 @@
       "id": "reason-07",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "左手の法則は磁界、電流、力の方向を表します。",
+      "say": "設問では、磁界の中で導体を動かして生じる起電力を説明しています。これは発電の関係で、右手の法則です。左手は、磁界の中の導体に電流を流したとき、どちら向きに力を受けるかを表します。",
       "transform_codes": [
         "format"
       ],
@@ -100,7 +100,7 @@
       "id": "summary-08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "導体を動かしたときの誘導起電力の方向は右手の法則で扱います。",
+      "say": "左手は電流から力を考えるモーター、右手は動きから電圧を考える発電機です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -109,17 +109,17 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "フレミングの左手の法則とは、ある方向に磁界(磁場)がかかっている導体が動いた時、導体内にかかる起電力の関係を示すものである。",
-      "error_span": "フレミングの左手の法則とは、ある方向に磁界(磁場)がかかっている導体が動いた時、導体内にかかる起電力の関係を示すものである。",
+      "judgement_span": "フレミングの左手の法則",
+      "error_span": "フレミングの左手の法則",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-07"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "フレミングの左手の法則とは、ある方向に磁界(磁場)がかかっている導体が動いた時、導体内にかかる起電力の関係を示すものである。",
-      "error_span": "フレミングの左手の法則とは、ある方向に磁界(磁場)がかかっている導体が動いた時、導体内にかかる起電力の関係を示すものである。",
-      "reason_mode": "brief",
+      "judgement_span": "フレミングの左手の法則",
+      "error_span": "フレミングの左手の法則",
+      "reason_mode": "detailed",
       "covered_by": "reason-07"
     }
   ],
@@ -153,6 +153,23 @@
       "literal": "・",
       "meaning": "列挙または語の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-07",
+      "kind": "compare",
+      "title": "フレミングの左手と右手",
+      "rows": [
+        [
+          "左手",
+          "磁界と電流から力の向きを知る"
+        ],
+        [
+          "右手",
+          "磁界と動きから起電力の向きを知る"
+        ]
+      ]
     }
   ]
 }

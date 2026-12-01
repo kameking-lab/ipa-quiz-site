@@ -106,7 +106,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解は記号ロ。二条ねじのピッチは、一回転して進む距離である。",
+      "say": "正解は、記号ロ。二条ねじが1回転して進む距離をピッチとした点が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "一回転の進みはリードです。",
+      "say": "ロは、二条ねじのピッチを1回転の移動距離としています。ピッチは隣り合うねじ山の間隔です。1回転で進む距離はリードと呼びます。二条ねじには二つのらせんがあるので、リードはピッチの2倍です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -124,7 +124,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。同じ外径ならピッチが大きいほど有効径は小さくなります。",
+      "say": "イは、同じ呼び径でピッチが大きいほど有効径が小さいという説明です。有効径は、ねじ山の厚みと溝幅が等しくなる位置を通る直径です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -132,7 +132,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。おねじは外径を基準に呼びます。",
+      "say": "ハは、おねじの呼び径を外径で表すという説明です。ねじ山の外側で測る直径を基準に呼びます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -140,7 +140,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。細目ねじは有効断面積を大きく取れるため、引張りに有利です。",
+      "say": "ニは、同じ外径なら細目ねじが引張りに強いという説明です。細目は溝が浅く、引張りを受ける部分を太く残せます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -148,7 +148,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "二条ねじのリードはピッチの2倍なので、両者は一致しません。",
+      "say": "ねじ山の間隔と、ねじを1回転させたときの進みを区別します。",
       "transform_codes": [
         "number_unit"
       ],
@@ -161,7 +161,7 @@
       "verdict": "incorrect",
       "judgement_span": "同一呼び径のねじにおいて、有効径は、ねじ山のピッチが大きいほど小さい。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -169,7 +169,7 @@
       "verdict": "correct",
       "judgement_span": "二条ねじのピッチは、一回転して進む距離である。",
       "error_span": "二条ねじのピッチは、一回転して進む距離である。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
@@ -177,7 +177,7 @@
       "verdict": "incorrect",
       "judgement_span": "おねじの呼び径は、おねじの外径寸法で表す。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -209,6 +209,23 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "二条ねじの距離の読み方",
+      "rows": [
+        [
+          "ピッチ",
+          "隣の山までの間隔"
+        ],
+        [
+          "リード",
+          "1回転の進み、ピッチの2倍"
+        ]
+      ]
     }
   ]
 }

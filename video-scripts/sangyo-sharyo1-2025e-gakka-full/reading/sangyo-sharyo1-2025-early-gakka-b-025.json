@@ -126,7 +126,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解は記号ロ。15です。",
+      "say": "正解は、記号ロ。基準負荷状態で、勾配15パーセントの床面に停止したまま保てる必要があります。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "基準負荷状態で、こう配15パーセントの床面に停止したまま保持できる性能が必要です。",
+      "say": "ロは15パーセントです。勾配は、水平に進んだ距離に対して高さがどれだけ変わるかを割合で表します。問題はブレーキで止まるまでの距離ではなく、荷を積んで坂で停止を維持する性能を聞いています。",
       "transform_codes": [
         "number_unit"
       ],
@@ -146,7 +146,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "この条件は走行中の停止距離ではなく、停止後の保持を問うものです。",
+      "say": "停止を保つ性能は、荷を載せる条件と床の勾配を合わせて確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -156,7 +156,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "20",
-      "error_span": "20",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -165,14 +165,14 @@
       "verdict": "correct",
       "judgement_span": "15",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "10",
-      "error_span": "10",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -180,7 +180,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "5",
-      "error_span": "5",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     }
@@ -215,6 +215,29 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "停止状態を保持する制動装置",
+      "rows": [
+        [
+          "走行時の基準負荷状態",
+          "15%の勾配"
+        ],
+        [
+          "走行時の基準無負荷状態",
+          "20%の勾配"
+        ]
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "停止を保持する勾配は、走行時の基準負荷状態で15%、基準無負荷状態で20%。",
+      "source": "https://www.mhlw.go.jp/web/t_doc?dataId=74052000&dataType=0&pageNo=1"
     }
   ]
 }

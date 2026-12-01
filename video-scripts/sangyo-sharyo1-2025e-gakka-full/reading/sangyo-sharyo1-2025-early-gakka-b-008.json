@@ -106,7 +106,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は記号ハ。トランスタップの選定不良です。",
+      "say": "正解は、記号ハ。トランスのタップの選び方が、この設問で充電が始まらない原因に当たりません。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "タップの選定不良は充電電圧などに影響しますが、設問では開始しない原因として不適切なものです。",
+      "say": "ハは、タップの選定不良です。タップは、充電器の変圧器で電圧を選ぶ接続位置です。選ぶ場所がずれると電圧が変わります。設問のほかの肢のように、回路が切れて電流が流れない故障とは区別します。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -124,7 +124,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。入力電源が来なければ充電を開始できません。",
+      "say": "イは三相の入力が全て欠ける場合です。充電器に電力が来ないため、充電を始められません。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -132,7 +132,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。接触器が動作しないため、充電不能の原因になります。",
+      "say": "ロは、電磁接触器のコイルが切れる故障です。電気で接点を動かせないので、充電する回路がつながりません。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -140,7 +140,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。二次側回路が開くため充電電流を流せません。",
+      "say": "ニは、充電器の出力側のヒューズが溶けて切れた状態です。電池へ向かう電流が止まります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -148,7 +148,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "充電が始まらない場合は、まず充電電流の通り道が確保されているかが判断の手がかりです。",
+      "say": "この設問では、電圧の設定が違う場合と、回路に電流が流れない場合を分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,7 +159,7 @@
       "verdict": "incorrect",
       "judgement_span": "三相入力電源の全ての欠相",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -167,7 +167,7 @@
       "verdict": "incorrect",
       "judgement_span": "電磁接触器のコイル断線",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -175,7 +175,7 @@
       "verdict": "correct",
       "judgement_span": "トランスタップの選定不良",
       "error_span": "トランスタップの選定不良",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "二次側ヒューズの溶断",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
   ],
@@ -207,6 +207,31 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "充電が始まらない原因を区別",
+      "rows": [
+        [
+          "入力の欠相",
+          "電力が来ない"
+        ],
+        [
+          "接触器の断線",
+          "充電回路がつながらない"
+        ],
+        [
+          "ヒューズの溶断",
+          "出力回路が切れる"
+        ],
+        [
+          "タップ選定",
+          "充電器の電圧の設定"
+        ]
+      ]
     }
   ]
 }

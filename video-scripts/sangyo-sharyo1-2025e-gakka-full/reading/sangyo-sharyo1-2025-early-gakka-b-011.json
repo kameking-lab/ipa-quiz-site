@@ -127,7 +127,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解は記号ニ。5です。",
+      "say": "正解は、記号ニ。指定の無負荷条件での停止距離は、5メートル以下です。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "規格では、基準無負荷状態で、原則として時速20キロメートルから制動した場合の停止距離の上限は5メートルです。",
+      "say": "ニは5メートルです。測るのは、ブレーキが働き始めてから止まるまでの距離です。フォークリフト構造規格のこの行は、走行時に荷を積んでいない場合です。時速20キロメートルに届かない車両では、その車両の最高速度から測ります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -147,7 +147,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "最高速度が時速20キロメートル未満の場合は、その最高速度からの停止距離を見ます。",
+      "say": "停止距離の基準は、荷の有無とブレーキをかけ始める速度をそろえて読みます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -159,7 +159,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "2",
-      "error_span": "2",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -167,7 +167,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "3",
-      "error_span": "3",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -175,7 +175,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "4",
-      "error_span": "4",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -184,7 +184,7 @@
       "verdict": "correct",
       "judgement_span": "5",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     }
   ],
@@ -228,6 +228,29 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "無負荷のフォークリフトが停止する距離",
+      "rows": [
+        [
+          "制動初速度",
+          "20 km/h、最高速度が低ければその速度"
+        ],
+        [
+          "停止距離の上限",
+          "5 m"
+        ]
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "基準無負荷状態での停止距離の上限は5 m。",
+      "source": "https://www.mhlw.go.jp/web/t_doc?dataId=74052000&dataType=0&pageNo=1"
     }
   ]
 }

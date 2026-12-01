@@ -130,7 +130,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は記号イ。空欄1は、高くする、空欄2は、速くなる。",
+      "say": "正解は、記号イ。加える電圧を高くすると、回転が速くなります。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "負荷が変わらなければ、電圧を高くすると回転速度が上がります。",
+      "say": "イは、電圧を上げると直流モータの回転が速まるという組合せでした。同じ負荷を回すなら、電圧を高くすると、モータはより速く回る状態に落ち着きます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -148,7 +148,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。電圧と回転速度の変化の方向が逆です。",
+      "say": "ロは、電圧を上げると遅くなるという組合せです。負荷が同じなら、速度が変わる向きは逆です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。電圧を上げることを停止の条件とはしません。",
+      "say": "ハは、電圧を上げると止まるという組合せです。設問の正常な動作では、電圧を上げることは停止の条件になりません。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -164,7 +164,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "直流モータの回転では、空欄1は、高くする、空欄2は、速くなるという選択肢が答えです。",
+      "say": "負荷を変えずに比べると、直流モータは電圧が高い方が速く回ります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -177,30 +177,30 @@
       "verdict": "correct",
       "judgement_span": "①高くする　②速くなる",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "①高くする　②遅くなる",
-      "error_span": "①高くする　②遅くなる",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "①高くする　②止まる",
-      "error_span": "①高くする　②止まる",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "①低くする　②速くなる",
-      "error_span": "①低くする　②速くなる",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     }
@@ -255,6 +255,23 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "負荷が同じ直流モータ",
+      "rows": [
+        [
+          "電圧を上げる",
+          "回転が速くなる"
+        ],
+        [
+          "電圧を下げる",
+          "回転が遅くなる"
+        ]
+      ]
     }
   ]
 }

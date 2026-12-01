@@ -81,7 +81,7 @@
       "id": "reveal-06",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。この記述は正しいです。",
+      "say": "正解はまる。マストに対してフォークを前後に動かせるのがリーチフォークです。",
       "transform_codes": [
         "label"
       ],
@@ -91,7 +91,7 @@
       "id": "reason-07",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "リーチフォークはフォークを前後に伸縮させるためのアタッチメントです。",
+      "say": "設問は、フォークがマストに対して前後に移動するとしています。マストはフォークを上下に案内する柱です。リーチフォークを取り付けると、車体全体を動かさずにフォークを手前や奥へ動かせます。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -99,7 +99,7 @@
       "id": "summary-08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "マストに対するフォークの前後移動という説明は適切です。",
+      "say": "リーチフォークで加わるのは、マストに対する前後の動きです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -108,16 +108,16 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "日本産業規格(JIS)によれば、アタッチメントのリーチフォークは、フォークがマストに対して前後に移動できるアタッチメントである。",
+      "judgement_span": "フォークがマストに対して前後に移動できる",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-07"
     },
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "日本産業規格(JIS)によれば、アタッチメントのリーチフォークは、フォークがマストに対して前後に移動できるアタッチメントである。",
-      "error_span": "日本産業規格(JIS)によれば、アタッチメントのリーチフォークは、フォークがマストに対して前後に移動できるアタッチメントである。",
+      "judgement_span": "フォークがマストに対して前後に移動できる",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-07"
     }
@@ -152,6 +152,23 @@
       "literal": "×",
       "meaning": "選択肢の公式ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-07",
+      "kind": "compare",
+      "title": "フォークを動かす方向",
+      "rows": [
+        [
+          "マスト",
+          "フォークを上下に案内"
+        ],
+        [
+          "リーチフォーク",
+          "マストに対して前後に移動"
+        ]
+      ]
     }
   ]
 }

@@ -106,7 +106,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解は記号ニ。ブレーキを多用したような場合です。",
+      "say": "正解は、記号ニ。配管に気泡が生じる現象をフェードとした説明が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "配管内の気泡による不具合はベーパロックです。",
+      "say": "ニは、配管内の気泡をフェードと呼んでいます。ブレーキ液が沸き、気泡ができる現象はベーパロックです。気泡は押すと縮むので、ペダルの力がうまく伝わりません。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -124,7 +124,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。ドラムブレーキの自己倍力作用の説明です。",
+      "say": "イは、回転するドラムが摩擦材を引き込み、押し付ける力が増す説明です。これが自己倍力作用です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -132,7 +132,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。遊び不足は戻り不良や引きずりの原因になります。",
+      "say": "ロは、ペダルの遊びがないとブレーキが効き続ける場合があるという記述です。遊びという最初のわずかな動きがなければ、押す部品が戻りきらないことがあります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -140,7 +140,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。ライニングの過熱による摩擦係数低下はフェードと関係します。",
+      "say": "ハは、摩擦材が高温になると摩擦係数が下がるという説明です。同じ力で押しても止める力が小さくなります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -148,7 +148,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "摩擦係数低下によるフェードと混同しています。",
+      "say": "摩擦材の過熱で効きが落ちるのがフェード、液の沸騰がベーパロックです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,7 +159,7 @@
       "verdict": "incorrect",
       "judgement_span": "ブレーキドラムの回転にブレーキシューを押しつけることで、ブレーキドラムがブレーキシューを回転方向に引き込もうとするモーメントが発生し、ブレーキシューがブレーキドラムに当たる力が増加し、ブレーキ力を増加させる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -167,7 +167,7 @@
       "verdict": "incorrect",
       "judgement_span": "ブレーキペダルの遊びがないとブレーキの引っかかり、効きっぱなしなどの不具合を起こしやすい。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -175,7 +175,7 @@
       "verdict": "incorrect",
       "judgement_span": "ライニングの摩擦係数は、ライニングの温度に影響され、一般的に高温領域では、温度が上がると摩擦係数は低下する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -183,7 +183,7 @@
       "verdict": "correct",
       "judgement_span": "ブレーキを多用したような場合、ドラム又はライニングの摩擦熱で高温を出し、ブレーキ配管内に気泡が生じる現象をフェード現象という。",
       "error_span": "ブレーキを多用したような場合、ドラム又はライニングの摩擦熱で高温を出し、ブレーキ配管内に気泡が生じる現象をフェード現象という。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     }
   ],
@@ -207,6 +207,23 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "熱でブレーキの効きが悪くなる原因",
+      "rows": [
+        [
+          "フェード",
+          "摩擦材が過熱して滑りやすくなる"
+        ],
+        [
+          "ベーパロック",
+          "ブレーキ液にできた気泡が力の伝達を妨げる"
+        ]
+      ]
     }
   ]
 }

@@ -106,7 +106,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解は記号ニ。エフイーティーは、別名バイポーラトランジスタという。",
+      "say": "正解は、記号ニ。エフイーティーをバイポーラトランジスタと呼ぶ記述が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "エフイーティーは電界効果トランジスタです。",
+      "say": "ニは、エフイーティーがバイポーラトランジスタの別名だとしています。エフイーティーは電界効果トランジスタです。電気的な力のはたらきを変えて、内部に電流が通る量を調整します。",
       "transform_codes": [
         "label"
       ],
@@ -126,7 +126,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。ピーエヌ接合ダイオードの整流性の説明です。",
+      "say": "イはピー形とエヌ形の半導体をつないだダイオードです。順方向に電流が流れやすく、反対向きには流れにくい部品です。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。バイポーラトランジスタの二種類の構成です。",
+      "say": "ロはエヌピーエヌ形とピーエヌピー形です。バイポーラトランジスタの半導体の並び方を表します。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -144,7 +144,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。エスシーアールはゲートで制御できるサイリスタを指します。",
+      "say": "ハはエスシーアールです。電流を一方向に流すかを、制御用の端子から指示できる整流器です。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "バイポーラトランジスタとは異なります。",
+      "say": "エフイーティーとバイポーラトランジスタは、電流を調整するしくみが違います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -165,7 +165,7 @@
       "verdict": "incorrect",
       "judgement_span": "シリコンダイオードは、P形半導体とN形半導体を接合したもので、順方向に電流を流す性質を持つ。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -173,7 +173,7 @@
       "verdict": "incorrect",
       "judgement_span": "シリコントランジスタには、NPN形とPNP形がある。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -189,7 +189,7 @@
       "verdict": "correct",
       "judgement_span": "FETは、別名バイポーラトランジスタという。",
       "error_span": "FETは、別名バイポーラトランジスタという。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     }
   ],
@@ -248,6 +248,31 @@
       "literal": "PN",
       "meaning": "原文の英字記号、略語または単位",
       "reading": "ピーエヌ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "term_list",
+      "title": "半導体部品と電流の制御",
+      "rows": [
+        [
+          "ダイオード",
+          "一方向に流れやすい"
+        ],
+        [
+          "バイポーラ",
+          "主に入力電流で出力電流を調整"
+        ],
+        [
+          "FET",
+          "電界で電流を調整"
+        ],
+        [
+          "SCR",
+          "制御端子付きの整流器"
+        ]
+      ]
     }
   ]
 }

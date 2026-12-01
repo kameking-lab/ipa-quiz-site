@@ -81,7 +81,7 @@
       "id": "reveal-06",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。この記述は正しいです。",
+      "say": "正解はまる。0.5級は、最大目盛値に対してプラスマイナス0.5パーセントの範囲を表します。",
       "transform_codes": [
         "label"
       ],
@@ -91,7 +91,7 @@
       "id": "reason-07",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "指示計器の階級は最大目盛値に対する許容誤差を表します。",
+      "say": "問題は、誤差の基準に測定値でなく最大目盛値を使っています。階級は、計器が許容するずれの目安です。針が小さな値を指す場合でも、0.5パーセントを掛ける相手は最大目盛値です。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -99,7 +99,7 @@
       "id": "summary-08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "測定した値そのものの0.5パーセントではないことに注意します。",
+      "say": "計器の階級を割合で読むときは、割合の基準が最大目盛値であることを押さえます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -110,16 +110,16 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "電流計の階級における0.5級とは、測定時の誤差の範囲が定格値(最大目盛値)の±0.5%という意味である。",
+      "judgement_span": "定格値(最大目盛値)の±0.5%",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-07"
     },
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "電流計の階級における0.5級とは、測定時の誤差の範囲が定格値(最大目盛値)の±0.5%という意味である。",
-      "error_span": "電流計の階級における0.5級とは、測定時の誤差の範囲が定格値(最大目盛値)の±0.5%という意味である。",
+      "judgement_span": "定格値(最大目盛値)の±0.5%",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-07"
     }
@@ -159,6 +159,23 @@
       "literal": "×",
       "meaning": "選択肢の公式ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-07",
+      "kind": "table",
+      "title": "0.5級電流計の誤差",
+      "rows": [
+        [
+          "割合の基準",
+          "最大目盛値"
+        ],
+        [
+          "許容誤差",
+          "最大目盛値の±0.5%"
+        ]
+      ]
     }
   ]
 }

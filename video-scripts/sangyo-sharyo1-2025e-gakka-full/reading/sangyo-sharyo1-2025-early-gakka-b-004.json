@@ -110,7 +110,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は記号イ。全浮動式です。",
+      "say": "正解は、記号イ。軸が主に駆動力を伝える全浮動式です。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "車両の荷重をハウジング側で支え、シャフトは主として駆動トルクを伝える全浮動式です。",
+      "say": "イは全浮動式でした。車軸には、車体の重さを受ける役割と、車輪を回す力を伝える役割があります。この方式では車体の重さを外側の支持部で受け、内側の軸は主に回す力を伝えます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -128,7 +128,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。半浮動式とは荷重の受け持ち方が異なります。",
+      "say": "ニは半浮動式です。内側の車軸が回す力を伝えると同時に、車輪側で荷重を受け、曲げる力もかかります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -136,7 +136,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "アクスルシャフトの支持では、全浮動式という選択肢が答えです。",
+      "say": "全浮動式では、重さを支える部品と、回す力を伝える軸を分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -147,14 +147,14 @@
       "verdict": "correct",
       "judgement_span": "全浮動式",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "3/4浮動式",
-      "error_span": "3/4浮動式",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-09"
     },
@@ -162,7 +162,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "1/3浮動式",
-      "error_span": "1/3浮動式",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-09"
     },
@@ -170,8 +170,8 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "半浮動式",
-      "error_span": "半浮動式",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     }
   ],
@@ -200,6 +200,23 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "車軸が受け持つ作用",
+      "rows": [
+        [
+          "全浮動式",
+          "軸は主に駆動トルク"
+        ],
+        [
+          "半浮動式",
+          "軸は駆動トルクと曲げを受ける"
+        ]
+      ]
     }
   ]
 }

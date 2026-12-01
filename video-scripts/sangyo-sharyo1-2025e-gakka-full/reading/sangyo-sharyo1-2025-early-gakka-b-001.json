@@ -109,7 +109,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は記号ハ。トラクター、ショベルです。",
+      "say": "正解は、記号ハ。法令の区分に含まれないのは、トラクター・ショベルです。",
       "transform_codes": [
         "label"
       ],
@@ -119,7 +119,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "公式正答はトラクター、ショベルです。",
+      "say": "ハはトラクター・ショベルでした。法令では機械を主な作業で分けます。土を掘ったりすくったりするトラクター・ショベルは、荷役運搬機械とは別の区分です。",
       "transform_codes": [
         "format"
       ],
@@ -129,7 +129,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。車両系荷役運搬機械等に含まれる側の機械です。",
+      "say": "ロはストラドルキャリヤーです。荷をまたいで持ち上げて運ぶ車両で、荷役運搬機械に含まれます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -137,7 +137,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。トラクター、ショベルと名称が似ていますが、この分類に含まれます。",
+      "say": "ニはショベルローダーです。名前は似ていますが、積込みに使う荷役運搬機械の区分です。",
       "transform_codes": [
         "format"
       ],
@@ -147,7 +147,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "類似した名称のショベルローダーと区別します。",
+      "say": "車両の名前が似ていても、法令でどの作業に分類されるかを確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,7 +166,7 @@
       "verdict": "incorrect",
       "judgement_span": "ストラドルキャリヤー",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -174,7 +174,7 @@
       "verdict": "correct",
       "judgement_span": "トラクター・ショベル",
       "error_span": "トラクター・ショベル",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
@@ -221,6 +221,23 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "名称が似る2つの機械",
+      "rows": [
+        [
+          "トラクター・ショベル",
+          "車両系建設機械に分類"
+        ],
+        [
+          "ショベルローダー",
+          "車両系荷役運搬機械等に分類"
+        ]
+      ]
     }
   ]
 }

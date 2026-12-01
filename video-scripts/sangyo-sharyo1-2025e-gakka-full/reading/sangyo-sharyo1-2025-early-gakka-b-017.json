@@ -108,7 +108,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は記号イ。消泡作用です。",
+      "say": "正解は、記号イ。消泡作用は、この分類でいうエンジンオイルの6大作用に入りません。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "消泡性は必要な性能ですが、設問でいう6大作用の名称には含めません。",
+      "say": "イは泡を消す消泡作用でした。油の泡立ちを抑えるのは大切な性能ですが、この問題で数える主な働きは、部品を守り、動きを支える作用です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -128,7 +128,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。金属表面を保護する防錆作用は含まれます。",
+      "say": "ロの防さび作用は、油の膜で金属と水分などを触れにくくします。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -136,7 +136,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。汚れの付着や凝集を抑える清浄分散作用は含まれます。",
+      "say": "ハの清浄分散作用は、汚れを細かく分散させ、部品にたまるのを抑えます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -144,7 +144,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。ピストンとシリンダ間の密封を助ける作用は含まれます。",
+      "say": "ニの密封作用は、ピストンとシリンダの細いすき間を油が埋め、気体を漏れにくくします。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -152,7 +152,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "オイルの泡立ちを防ぐ性能と、すべり面の潤滑や密封などの主要な作用を区別します。",
+      "say": "オイルに備わる性能と、試験でまとめた主な作用の名称を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -163,7 +163,7 @@
       "verdict": "correct",
       "judgement_span": "消泡作用",
       "error_span": "消泡作用",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
@@ -171,7 +171,7 @@
       "verdict": "incorrect",
       "judgement_span": "防錆作用",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "清浄分散作用",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "密封作用",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
   ],
@@ -211,6 +211,27 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "term_list",
+      "title": "エンジンオイルの働き",
+      "rows": [
+        [
+          "防さび",
+          "金属の表面を守る"
+        ],
+        [
+          "清浄分散",
+          "汚れを付けず細かく散らす"
+        ],
+        [
+          "密封",
+          "ピストン周りのすき間を埋める"
+        ]
+      ]
     }
   ]
 }

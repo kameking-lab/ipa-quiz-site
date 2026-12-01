@@ -122,7 +122,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は記号イ。無負荷状態です。",
+      "say": "正解は、記号イ。荷を積まない状態で安定度を調べる、という部分が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "この前後安定度は、規格の基準負荷状態で評価します。設問の無負荷状態という箇所が誤りです。",
+      "say": "イは無負荷状態でした。前後に転倒しないかを見るこの試験では、規格で定める荷を載せます。フォークを最高位置に上げると荷の位置が高くなるので、その状態で斜面に置きます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -140,7 +140,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。この設問ではフォークを最高に上げる条件は正しい側の部分です。",
+      "say": "ロはフォークを最高に上げる条件です。荷を持ち上げた状態で前後の安定度を調べます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -148,7 +148,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。この条件下のこう配として記載された部分は正しい側です。",
+      "say": "ハは床面の勾配4パーセントです。この規格の前後安定度の基本の値です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -156,7 +156,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。最大荷重が大きい場合の区分として記載された部分は正しい側です。",
+      "say": "ニは3.5パーセントです。この値を使うのは、最大荷重が5トン以上の車両です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -164,7 +164,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "床面のこう配とともに、どの負荷状態で転倒しないかを確認します。",
+      "say": "安定度の問題では、フォークの高さと、荷を積む条件の両方を確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -253,6 +253,33 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "フォークを最高に上げたときの前後安定度",
+      "rows": [
+        [
+          "荷の条件",
+          "基準負荷状態"
+        ],
+        [
+          "原則の勾配",
+          "4%"
+        ],
+        [
+          "最大荷重5 t以上",
+          "3.5%"
+        ]
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "フォークを最高に上げた状態の前後安定度は、基準負荷状態で確認する。",
+      "source": "https://www.mhlw.go.jp/web/t_doc?dataId=74052000&dataType=0&pageNo=1"
     }
   ]
 }

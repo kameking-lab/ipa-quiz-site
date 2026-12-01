@@ -122,7 +122,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解は記号ニ。10秒以上経過してから電流値です。",
+      "say": "正解は、記号ニ。踏み込みから10秒以上経って電流を読む、という部分が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ロック状態で大電流を長時間流すことは機器の損傷につながります。",
+      "say": "ニは、モータを止めたまま大きな電流を10秒以上流す手順でした。止められたモータに大電流を流すと、熱が出やすくなります。測定では、安全な短い時間で読み取り、長くその状態を続けません。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -140,7 +140,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。駆動回路を作動させるための選択操作です。",
+      "say": "イは、前進か後進を選ぶ部分です。この測定では、走行用の電流が流れる条件を作ります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -148,7 +148,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。車輪を固定して規定の測定状態にします。",
+      "say": "ロは車輪を回さない条件です。駆動を止めた場合に、電流が制限されるかを調べます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -156,7 +156,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。制限電流を調べる操作として記述されています。",
+      "say": "ハはアクセルを最大まで踏む部分です。大きな電流を求める状態を作り、制限が働く値を測ります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -164,7 +164,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "10秒以上待つという部分が不適切です。",
+      "say": "動かないモータに大電流を流す時間を延ばすと、測定対象を傷めるおそれがあります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -177,7 +177,7 @@
       "verdict": "incorrect",
       "judgement_span": "前後進レバーを前進又は後進にシフト",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "車輪を回転しないようにする。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "アクセルペダルを最大まで",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
     {
@@ -201,7 +201,7 @@
       "verdict": "correct",
       "judgement_span": "10秒以上経過してから電流値",
       "error_span": "10秒以上経過してから電流値",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     }
   ],

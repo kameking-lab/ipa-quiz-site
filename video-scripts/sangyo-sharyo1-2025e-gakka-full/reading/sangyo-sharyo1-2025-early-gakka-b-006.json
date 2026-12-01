@@ -107,7 +107,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解は記号ニ。測定する電圧がどの程度か不明な場合はです。",
+      "say": "正解は、記号ニ。未知の電圧を小さい測定範囲から測る、という点が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "未知の電圧は高いレンジから測定します。",
+      "say": "ニは、電圧が分からないときに低いレンジを選ぶとしています。レンジは、計器が測れる値の範囲です。低い範囲を超える電圧で計器を傷めるおそれがあるので、大きいレンジから測ります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。機械的な指針の零点は零点調整ねじで合わせます。",
+      "say": "イは、針がゼロを指さないとき小ねじで調整する説明です。測る前の針のずれを直します。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。直流測定では端子の極性を合わせます。",
+      "say": "ロは直流のプラスとマイナスを同じ極性の端子につなぐ説明です。向きを逆にすると、針が反対へ動くことがあります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。電圧を測る二点間に並列に接続します。",
+      "say": "ハは電圧計を並列につなぐ説明です。調べたい二点に端子を当て、その間の電位の差を読みます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -149,7 +149,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "低いレンジからでは計器を損傷するおそれがあります。",
+      "say": "電圧が分からないときは、大きい測定範囲から必要に応じて下げます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -160,7 +160,7 @@
       "verdict": "incorrect",
       "judgement_span": "アナログテスタの0点が合っていない場合は、調整用小ねじを回して調整する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -168,7 +168,7 @@
       "verdict": "incorrect",
       "judgement_span": "直流電圧計は(＋)端子を電源側(＋)に接続し、(−)端子を電源側(−)に接続する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -176,7 +176,7 @@
       "verdict": "incorrect",
       "judgement_span": "電圧計は負荷及び回路に並列に接続して計測する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -184,7 +184,7 @@
       "verdict": "correct",
       "judgement_span": "測定する電圧がどの程度か不明な場合は、電圧目盛の低いレンジで測定し、その結果から適切なレンジを選定して再度測定する。",
       "error_span": "測定する電圧がどの程度か不明な場合は、電圧目盛の低いレンジで測定し、その結果から適切なレンジを選定して再度測定する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     }
   ],
@@ -218,6 +218,28 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "steps",
+      "title": "値が不明な電圧を測る",
+      "rows": [
+        [
+          "先に選ぶ",
+          "大きいレンジ"
+        ],
+        [
+          "大きさを確認",
+          "測定範囲に収まるかを見る"
+        ],
+        [
+          "必要なら",
+          "読み取りやすい範囲に下げる"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

@@ -134,7 +134,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解は記号ロ。60ニュートンメートルです。",
+      "say": "正解は、記号ロ。両側を合わせた締付けトルクは、60ニュートンメートルです。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "両側の力が同じ向きの回転を生むので、200かける0.15かける2イコール60ニュートンメートルです。",
+      "say": "ロは60ニュートンメートルです。条件は、中心から両側とも0.15メートル離れた位置に、200ニュートンずつ加えることです。回す力の作用は、力に中心からの距離を掛けます。片側が200かける0.15で30です。両側が同じ向きに回すので、30を足して60になります。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。片側の200かける0.15だけを計算した値です。",
+      "say": "イは30ニュートンメートルです。片方の腕で生じるトルクだけなら、この値です。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -166,7 +166,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。力の値200ニュートンをそのままトルクにはできません。",
+      "say": "ハは200ニュートンメートルです。200は力の値で、中心からの距離を掛けないとトルクにはなりません。",
       "transform_codes": [
         "number_unit"
       ],
@@ -176,7 +176,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。腕の長さ0.15メートルを考慮していません。",
+      "say": "ニは400ニュートンメートルです。二つの力の大きさの和を使っており、それぞれの腕の長さが入っていません。",
       "transform_codes": [
         "number_unit"
       ],
@@ -186,7 +186,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "左右の力が同じ方向に回そうとするので、二つのモーメントを足します。",
+      "say": "トルクを求めるときは、力と距離を掛けて、回す向きに合わせて足します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -196,8 +196,8 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "30N・m",
-      "error_span": "30N・m",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -205,23 +205,23 @@
       "verdict": "correct",
       "judgement_span": "60N・m",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "200N・m",
-      "error_span": "200N・m",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "400N・m",
-      "error_span": "400N・m",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-14"
     }
   ],
@@ -293,6 +293,38 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "T型レンチの2つの力が生むトルク",
+      "rows": [
+        [
+          "片側",
+          "200 N × 0.15 m = 30 N·m"
+        ],
+        [
+          "反対側",
+          "同方向に30 N·m"
+        ],
+        [
+          "合計",
+          "60 N·m"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "左右の力",
+          "各200 N"
+        ],
+        [
+          "軸から力までの距離",
+          "各0.15 m"
+        ]
+      ]
     }
   ]
 }

@@ -128,7 +128,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解は記号ニ。コンデンサです。",
+      "say": "正解は、記号ニ。向かい合う2枚の板の記号は、コンデンサです。",
       "transform_codes": [
         "label"
       ],
@@ -138,7 +138,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "向かい合う二枚の極板を表すコンデンサの記号です。",
+      "say": "ニはコンデンサです。コンデンサは、間を隔てた二枚の板に電気をためる部品です。回路図でも、すき間を空けた二本の線で、向かい合う板を表します。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -146,7 +146,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。開閉接点の記号とは形が異なります。",
+      "say": "ロはスイッチでした。スイッチの記号は接点と開閉する部分を示し、二枚の板で電気をためる記号とは形が違います。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -154,7 +154,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "電気用図記号では、コンデンサという選択肢が答えです。",
+      "say": "すき間を挟んで平行に向かい合う線は、コンデンサの板を表します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -164,7 +164,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "交流電源",
-      "error_span": "交流電源",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -172,15 +172,15 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "スイッチ",
-      "error_span": "スイッチ",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "PNPトランジスタ",
-      "error_span": "PNPトランジスタ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -189,7 +189,7 @@
       "verdict": "correct",
       "judgement_span": "コンデンサ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     }
   ],
@@ -226,6 +226,23 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "compare",
+      "title": "回路図で見る部品の構造",
+      "rows": [
+        [
+          "コンデンサ",
+          "向かい合う2枚の板"
+        ],
+        [
+          "スイッチ",
+          "開閉する接点"
+        ]
+      ]
     }
   ]
 }
