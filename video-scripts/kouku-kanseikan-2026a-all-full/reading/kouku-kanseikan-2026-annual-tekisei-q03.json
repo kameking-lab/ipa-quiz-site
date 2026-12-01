@@ -138,7 +138,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。ディー・エー・ティーのはち・さん・ゼロ。",
+      "say": "正解は、1番。ディー・エー・ティーのはち・さん・ゼロ。",
       "transform_codes": [
         "label"
       ],
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ディー・エー・ティーのはち・さん・ゼロは破線で分けられた3区にある。北が上の図で、機首が右上を向いているので北東方向です。",
+      "say": "1番は「ディー・エー・ティー830」です。区域は破線で区切ります。この機体は3区内で、機首は北東へ向きます。",
       "transform_codes": [
         "label"
       ],
@@ -158,7 +158,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。イー・ケー・ワイのに・さん・はちは図の中央より下の5区にあり、機首は東を向いている。",
+      "say": "2番のイー・ケー・ワイ238は5区で、東向きです。",
       "transform_codes": [
         "label"
       ],
@@ -168,7 +168,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。エイチ・キュー・エムのよん・ろく・きゅうがあるのは左下側の4区で、機首が左を向いているので西へ飛行している。",
+      "say": "3番のエイチ・キュー・エム469は4区にあり、西を向いています。",
       "transform_codes": [
         "label"
       ],
@@ -178,7 +178,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。ケー・シー・オーのいち・きゅう・には右上の2区に位置しており、機首はおおむね南を向いている。",
+      "say": "4番のケー・シー・オー192は2区に入り、向きは南寄りです。",
       "transform_codes": [
         "label"
       ],
@@ -188,7 +188,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。エル・エム・ビーのはち・ゼロ・には左下寄りの5区にあり、下向きの機首が示す方向は南です。",
+      "say": "5番のエル・エム・ビー802は5区で、南を向いています。",
       "transform_codes": [
         "label"
       ],
@@ -198,7 +198,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "先に指定の区域にある機体を絞り、次に機首が向く方角を見ます。",
+      "say": "飛行区域と進行方向の両方を満たす機体だけを選びます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -217,7 +217,7 @@
       "verdict": "incorrect",
       "judgement_span": "EKY－238",
       "error_span": "EKY－238",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -225,7 +225,7 @@
       "verdict": "incorrect",
       "judgement_span": "HQM－469",
       "error_span": "HQM－469",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -233,7 +233,7 @@
       "verdict": "incorrect",
       "judgement_span": "KCO－192",
       "error_span": "KCO－192",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s15"
     },
     {
@@ -241,7 +241,7 @@
       "verdict": "incorrect",
       "judgement_span": "LMB－802",
       "error_span": "LMB－802",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s16"
     }
   ],
@@ -281,6 +281,38 @@
       "image_urls": [
         "/questions/kouku-kanseikan/2026/tekisei/memory.webp"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "table",
+      "title": "3区かつ北東を向く機体",
+      "rows": [
+        [
+          "DAT-830",
+          "3区・北東"
+        ],
+        [
+          "EKY-238",
+          "5区・東"
+        ],
+        [
+          "HQM-469",
+          "4区・西"
+        ],
+        [
+          "KCO-192／LMB-802",
+          "2区・南寄り／5区・南"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

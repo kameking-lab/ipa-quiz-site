@@ -145,7 +145,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。4区、会園山、の北東側。",
+      "say": "正解は、3番。4区、会園山、の北東側。",
       "transform_codes": [
         "format"
       ],
@@ -155,7 +155,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エイチ・キュー・エムのよん・ろく・きゅうは図の左下側の4区にある。会園山の記号と比べると右上にあるため、北東側です。",
+      "say": "3番は「4区で会園山の北東」です。エイチ・キュー・エム469は、破線の境界の内側で4区にいます。会園山より北にあり、さらに東にもずれています。",
       "transform_codes": [
         "label"
       ],
@@ -165,7 +165,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。区域は4区で合っているが、エイチ・キュー・エムのよん・ろく・きゅうは探模の記号より図の左、すなわち西にある。",
+      "say": "1番は「4区で探模の東」です。区域は合いますが、探模から機体を見ると西側です。",
       "transform_codes": [
         "label"
       ],
@@ -175,7 +175,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。エイチ・キュー・エムのよん・ろく・きゅうは4区内にある。博念湖より図の上に描かれているので、湖の北側です。",
+      "say": "2番は「4区で博念湖の南」です。機体は湖より北にあります。",
       "transform_codes": [
         "label"
       ],
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。エイチ・キュー・エムのよん・ろく・きゅうの位置は、4区と5区を分ける破線の西側の4区です。",
+      "say": "4番は「5区で昭取川の北」です。区域の境界を確認すると、機体は5区の西側の4区です。",
       "transform_codes": [
         "label"
       ],
@@ -195,7 +195,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。エイチ・キュー・エムのよん・ろく・きゅうは英牧の記号より左上にあり、北西側です。区域も5区ではなく4区です。",
+      "say": "5番は「5区で英牧の北東」です。区域は4区で、英牧から見た機体は北西側です。",
       "transform_codes": [
         "label"
       ],
@@ -205,7 +205,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "区域を区切る境界と、地物から見た方角を別々に確かめます。",
+      "say": "区域は境界線、山に対する方角は山と機体の位置で判断します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -216,7 +216,7 @@
       "verdict": "incorrect",
       "judgement_span": "4区：「探模」の東側",
       "error_span": "4区：「探模」の東側",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -224,7 +224,7 @@
       "verdict": "incorrect",
       "judgement_span": "4区：「博念湖」の南側",
       "error_span": "4区：「博念湖」の南側",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -240,7 +240,7 @@
       "verdict": "incorrect",
       "judgement_span": "5区：「昭取川」の北側",
       "error_span": "5区：「昭取川」の北側",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s15"
     },
     {
@@ -248,7 +248,7 @@
       "verdict": "incorrect",
       "judgement_span": "5区：「英牧」の北東側",
       "error_span": "5区：「英牧」の北東側",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s16"
     }
   ],
@@ -273,6 +273,34 @@
       "image_urls": [
         "/questions/kouku-kanseikan/2026/tekisei/memory.webp"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "steps",
+      "title": "区域と方角を別々に判断",
+      "rows": [
+        [
+          "破線の区切り",
+          "4区"
+        ],
+        [
+          "会園山から機体へ",
+          "北と東にずれる"
+        ],
+        [
+          "組み合わせ",
+          "4区・会園山の北東"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

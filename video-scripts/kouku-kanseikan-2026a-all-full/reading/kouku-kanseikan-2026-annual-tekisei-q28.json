@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。左側と右側に1点ずつある。",
+      "say": "正解は、3番。左側と右側に1点ずつある。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "点アの位置は、原点から東と下にそれぞれ一辺分の所に始まり、1回目で東と上にそれぞれ一辺分、2回目で東と北にそれぞれ一辺分の所に移ります。点イの位置は、原点から上に一辺分の所に始まり、1回目で西に一辺分、2回目で南に一辺分の所に移ります。東側から見ると点アは右側、点イは左側に見えます。",
+      "say": "3番は「左側と右側に1点ずつ」です。点アは東・上の次に東・北へ移ります。点イは西の次に南へ移ります。東から見ると、北の点アは右で、南の点イは左です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -168,7 +168,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "まず三次元で位置を更新し、最後に視線方向の成分を除いて位置を判定します。",
+      "say": "東から見ると、高さのない2点は南北によって左右に分かれます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -247,6 +247,24 @@
       "image_urls": [
         "/questions/kouku-kanseikan/2026/tekisei/points-11.webp"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s13",
+      "kind": "table",
+      "title": "東から見た2点",
+      "rows": [
+        [
+          "点ア",
+          "東・北 → 右"
+        ],
+        [
+          "点イ",
+          "南 → 左"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

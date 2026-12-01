@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。15個。",
+      "say": "正解は、1番。15個。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -149,55 +149,15 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "新しく置いた記号から八つの方向を調べます。反対の記号が続き、その先に新しく置いたものと同じ記号がある列だけを反転します。番号1から5の順に置くと、上の行から丸が3個、3個、4個、3個、2個となり、合計15個です。",
+      "say": "1番は「丸が15個」です。盤面は縦横5マス、空きは5マスです。置くたびに、縦・横・斜めの8方向を確かめます。置いたものと同じ記号が先にあり、その間が反対の記号で続く列を反転します。5手が終わると、上の行から丸が3個、3個、4個、3個、2個です。足すと15個です。",
       "transform_codes": [],
       "choice_label": null
-    },
-    {
-      "id": "s13",
-      "role": "reason",
-      "source_ref": "choices[2]",
-      "say": "2番について。新しく置いた記号によって挟まれる列を全て反転すると16個にはならない。",
-      "transform_codes": [
-        "label"
-      ],
-      "choice_label": "2"
-    },
-    {
-      "id": "s14",
-      "role": "reason",
-      "source_ref": "choices[3]",
-      "say": "3番について。斜め方向も対象に含めて順番どおり更新すると17個にはならない。",
-      "transform_codes": [
-        "label"
-      ],
-      "choice_label": "3"
-    },
-    {
-      "id": "s15",
-      "role": "reason",
-      "source_ref": "choices[4]",
-      "say": "4番について。途中の盤面ではなく番号5まで更新した盤面では15個となります。",
-      "transform_codes": [
-        "label"
-      ],
-      "choice_label": "4"
-    },
-    {
-      "id": "s16",
-      "role": "reason",
-      "source_ref": "choices[5]",
-      "say": "5番について。置く前の盤面を固定して数えず、各手の反転を次の手へ引き継ぐ必要があります。",
-      "transform_codes": [
-        "label"
-      ],
-      "choice_label": "5"
     },
     {
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "一手ずつ盤面を更新し、最後の状態で丸の数を数えます。",
+      "say": "1手ごとに反転した盤面を確定し、次の手の出発点にします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -216,32 +176,32 @@
       "verdict": "incorrect",
       "judgement_span": "16個",
       "error_span": "16個",
-      "reason_mode": "detailed",
-      "covered_by": "s13"
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "17個",
       "error_span": "17個",
-      "reason_mode": "detailed",
-      "covered_by": "s14"
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "18個",
       "error_span": "18個",
-      "reason_mode": "detailed",
-      "covered_by": "s15"
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "19個",
       "error_span": "19個",
-      "reason_mode": "detailed",
-      "covered_by": "s16"
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
     }
   ],
   "symbols": [
@@ -269,6 +229,29 @@
       "gist_note": "",
       "image_urls": [
         "/questions/kouku-kanseikan/2026/q16-1.png"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s12",
+      "kind": "calc",
+      "title": "置き終えた後の丸の数",
+      "rows": [
+        [
+          "反転を確認",
+          "縦・横・斜めの8方向"
+        ],
+        [
+          "各行の丸",
+          "3 ＋ 3 ＋ 4 ＋ 3 ＋ 2 ＝ 15個"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "盤面 5 × 5",
+        "空き5マス",
+        "置く順 丸・ばつ・丸・ばつ・丸"
       ]
     }
   ]

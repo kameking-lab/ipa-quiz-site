@@ -146,7 +146,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。衣協、方面。",
+      "say": "正解は、5番。衣協、方面。",
       "transform_codes": [
         "format"
       ],
@@ -156,57 +156,17 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "エイチ・ダブリュー・エーのなな・に・いちは機首を右上に向けている。機首の向きに進路を延ばすと、図の右端の衣協方面に達します。",
+      "say": "5番は「衣協方面」です。エイチ・ダブリュー・エー721の機首は北東寄りを向いています。北と東のうち、進路の先が地図の東端に達するところが衣協です。",
       "transform_codes": [
         "label"
       ],
       "choice_label": null
     },
     {
-      "id": "s13",
-      "role": "reason",
-      "source_ref": "choices[1]",
-      "say": "1番について。貨帯は図の左側にある。エイチ・ダブリュー・エーのなな・に・いちの機首は図の右上を向いている。",
-      "transform_codes": [
-        "label"
-      ],
-      "choice_label": "1"
-    },
-    {
-      "id": "s14",
-      "role": "reason",
-      "source_ref": "choices[2]",
-      "say": "2番について。屋糸は南側の下辺にあり、機首が示す北東寄りの進路とは異なる。",
-      "transform_codes": [
-        "label"
-      ],
-      "choice_label": "2"
-    },
-    {
-      "id": "s15",
-      "role": "reason",
-      "source_ref": "choices[3]",
-      "say": "3番について。波住は左上端にあるが、エイチ・ダブリュー・エーのなな・に・いちの進路は図の右端へ向かう。",
-      "transform_codes": [
-        "label"
-      ],
-      "choice_label": "3"
-    },
-    {
-      "id": "s16",
-      "role": "reason",
-      "source_ref": "choices[4]",
-      "say": "4番について。主旅は図の下辺の左寄りにある。エイチ・ダブリュー・エーのなな・に・いちは図の右上へ飛行している。",
-      "transform_codes": [
-        "label"
-      ],
-      "choice_label": "4"
-    },
-    {
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "機首から先へ進路を延ばし、地図の端の方面名と対応させます。",
+      "say": "向かう方面を聞かれたら、機首の向きのまま先へ延ばします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -217,32 +177,32 @@
       "verdict": "incorrect",
       "judgement_span": "「貨帯」方面",
       "error_span": "「貨帯」方面",
-      "reason_mode": "detailed",
-      "covered_by": "s13"
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "「屋糸」方面",
       "error_span": "「屋糸」方面",
-      "reason_mode": "detailed",
-      "covered_by": "s14"
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "「波住」方面",
       "error_span": "「波住」方面",
-      "reason_mode": "detailed",
-      "covered_by": "s15"
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "「主旅」方面",
       "error_span": "「主旅」方面",
-      "reason_mode": "detailed",
-      "covered_by": "s16"
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
     },
     {
       "choice_label": "5",
@@ -269,6 +229,24 @@
       "image_urls": [
         "/questions/kouku-kanseikan/2026/tekisei/memory.webp"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s12",
+      "kind": "steps",
+      "title": "進行方向を地名に結ぶ",
+      "rows": [
+        [
+          "HWA-721の機首",
+          "北東寄り"
+        ],
+        [
+          "先に達する地名",
+          "東端の衣協"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

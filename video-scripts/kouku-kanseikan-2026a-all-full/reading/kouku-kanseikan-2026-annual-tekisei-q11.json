@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。1区。",
+      "say": "正解は、1番。1区。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -149,57 +149,17 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エイチ・ダブリュー・エーのなな・に・いちは右端から中央へ伸びる破線の下に位置します。図の右側でその破線より下の区域が1区です。",
+      "say": "1番は「1区」です。エイチ・ダブリュー・エー721は、東端から中央へ延びる破線の南側にあります。その場所は1区に入り、同じ破線の北側が2区です。",
       "transform_codes": [
         "label"
       ],
       "choice_label": null
     },
     {
-      "id": "s13",
-      "role": "reason",
-      "source_ref": "choices[2]",
-      "say": "2番について。図の右上の2区は、その破線の上側です。エイチ・ダブリュー・エーのなな・に・いちは反対の下側にある。",
-      "transform_codes": [
-        "label"
-      ],
-      "choice_label": "2"
-    },
-    {
-      "id": "s14",
-      "role": "reason",
-      "source_ref": "choices[3]",
-      "say": "3番について。3区は図の上部左寄りの区域であり、右端の秋鏡海側にいるエイチ・ダブリュー・エーのなな・に・いちは含まれない。",
-      "transform_codes": [
-        "label"
-      ],
-      "choice_label": "3"
-    },
-    {
-      "id": "s15",
-      "role": "reason",
-      "source_ref": "choices[4]",
-      "say": "4番について。4区は記憶図の左下にある。エイチ・ダブリュー・エーのなな・に・いちは図の右側にあるので4区ではありません。",
-      "transform_codes": [
-        "label"
-      ],
-      "choice_label": "4"
-    },
-    {
-      "id": "s16",
-      "role": "reason",
-      "source_ref": "choices[5]",
-      "say": "5番について。5区は図の中央より下にある区域であり、エイチ・ダブリュー・エーのなな・に・いちはその東側の境界を越えた1区にいる。",
-      "transform_codes": [
-        "label"
-      ],
-      "choice_label": "5"
-    },
-    {
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "区域は機体の向きでなく、機体の位置が境界のどちら側にあるかで決まります。",
+      "say": "区域は近くの地名より、境界のどちら側にいるかを見て判定します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -218,32 +178,32 @@
       "verdict": "incorrect",
       "judgement_span": "2区",
       "error_span": "2区",
-      "reason_mode": "detailed",
-      "covered_by": "s13"
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "3区",
       "error_span": "3区",
-      "reason_mode": "detailed",
-      "covered_by": "s14"
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "4区",
       "error_span": "4区",
-      "reason_mode": "detailed",
-      "covered_by": "s15"
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "5区",
       "error_span": "5区",
-      "reason_mode": "detailed",
-      "covered_by": "s16"
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
     }
   ],
   "symbols": [
@@ -262,6 +222,24 @@
       "image_urls": [
         "/questions/kouku-kanseikan/2026/tekisei/memory.webp"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s12",
+      "kind": "compare",
+      "title": "機体の近くの区域",
+      "rows": [
+        [
+          "境界の南側",
+          "1区・HWA-721がいる"
+        ],
+        [
+          "境界の北側",
+          "2区"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

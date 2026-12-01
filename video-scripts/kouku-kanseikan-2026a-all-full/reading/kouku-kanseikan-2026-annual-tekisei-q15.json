@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。箱岸、方面に向かっている航空機は5区を飛行中である。",
+      "say": "正解は、5番。箱岸、方面に向かっている航空機は5区を飛行中である。",
       "transform_codes": [
         "format"
       ],
@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "箱岸方面へ向くのは機首が東を向くイー・ケー・ワイのに・さん・はちです。機体は中央から下に広がる5区の内側に描かれている。",
+      "say": "5番は「箱岸方面へ向かう機体が5区にいる」です。イー・ケー・ワイ238は箱岸がある東を向き、現在位置は5区の境界内です。",
       "transform_codes": [
         "label"
       ],
@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。エイチ・キュー・エムのよん・ろく・きゅうの高度は、300、です。最も高い表示はケー・シー・オーのいち・きゅう・にの、350、です。",
+      "say": "1番は「最も高いのはエイチ・キュー・エム469」です。その高度表示は300で、ケー・シー・オー192の350が上回ります。",
       "transform_codes": [
         "label"
       ],
@@ -170,7 +170,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。ディー・エー・ティーのはち・さん・ゼロは探模より右上に位置します。探模より左の4区側にいる機体はエイチ・キュー・エムのよん・ろく・きゅうです。",
+      "say": "2番は「ディー・エー・ティー830は探模の西」です。この機体は探模から北東にいます。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。エル・エム・ビーのはち・ゼロ・には南向きに主旅方面へ飛行している。屋糸はそこから離れた図の右下にある。",
+      "say": "3番は「エル・エム・ビー802は屋糸へ向かう」です。機首は南向きで、主旅方面につながります。",
       "transform_codes": [
         "label"
       ],
@@ -190,7 +190,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。冊株山の三角形は昭取川より図の右に描かれているので、川の東側にある。",
+      "say": "4番は「冊株山が昭取川の西」です。山は、川から見て東にあります。",
       "transform_codes": [
         "label"
       ],
@@ -200,7 +200,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "飛行先は機首で、現在飛行している区域は境界で確認します。",
+      "say": "向かう方面と、現在いる区域は別の手掛かりから読みます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -211,7 +211,7 @@
       "verdict": "incorrect",
       "judgement_span": "最も高い高度で飛行中の航空機はHQM－469である。",
       "error_span": "最も高い高度で飛行中の航空機はHQM－469である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -219,7 +219,7 @@
       "verdict": "incorrect",
       "judgement_span": "「探模」の西側上空を飛行中の航空機はDAT－830である。",
       "error_span": "「探模」の西側上空を飛行中の航空機はDAT－830である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -227,7 +227,7 @@
       "verdict": "incorrect",
       "judgement_span": "「屋糸」方面に向かっている航空機はLMB－802である。",
       "error_span": "「屋糸」方面に向かっている航空機はLMB－802である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s15"
     },
     {
@@ -235,7 +235,7 @@
       "verdict": "incorrect",
       "judgement_span": "「冊株山」は「昭取川」の西側にある。",
       "error_span": "「冊株山」は「昭取川」の西側にある。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s16"
     },
     {
@@ -243,7 +243,7 @@
       "verdict": "correct",
       "judgement_span": "「箱岸」方面に向かっている航空機は5区を飛行中である。",
       "error_span": "",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     }
   ],
@@ -283,6 +283,34 @@
       "image_urls": [
         "/questions/kouku-kanseikan/2026/tekisei/memory.webp"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "table",
+      "title": "箱岸方面を向く機体",
+      "rows": [
+        [
+          "機体",
+          "EKY-238"
+        ],
+        [
+          "進行方向",
+          "東の箱岸方面"
+        ],
+        [
+          "現在の位置",
+          "5区"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }
