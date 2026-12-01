@@ -1,0 +1,268 @@
+{
+  "question_id": "cfp-3-2026-round1-gakka-q30",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_01_CFP03_q.pdf#page=29",
+    "answer_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_01_CFP03_a.pdf"
+  },
+  "original": {
+    "prompt": "(設問C)以下の<資料>に基づき、荒木幸二さんの2026年4月の医療費について給付される高額療養費(世帯合算)の額として、正しいものはどれか。なお、多数回該当および入院時の食事代等、記載のない事項については考慮しないものとする。\n<資料>",
+    "conditions": [
+      "公的医療保険に関する以下の設問A~Eについて、それぞれの答えを1~4の中から1つ選んでください。なお、以下、全国健康保険協会管掌健康保険を「協会けんぽ」とします。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "77,430円"
+      },
+      {
+        "label_official": "2",
+        "text": "164,430円"
+      },
+      {
+        "label_official": "3",
+        "text": "173,130円"
+      },
+      {
+        "label_official": "4",
+        "text": "196,330円"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q30.c01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問30。健康保険。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q30.c02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "公的医療保険に関する以下の設問Aからイーについて、それぞれの答えを1から4の中から1つ選んでください。なお、以下、全国健康保険協会管掌健康保険を「協会けんぽ」とします。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "設問C、以下の。資料。に基づき、荒木幸二さんの2026年4月の医療費について給付される高額療養費、世帯合算、の額として、正しいものはどれか。なお、多数回該当および入院時の食事代等、記載のない事項については考慮しないものとする。資料。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.c04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。77430円。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q30.c05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。164430円。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q30.c06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。173130円。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q30.c07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。196330円。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q30.c08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.c09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は、3番。3番は、173130円。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q30.c10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の要点は、「173130円」です。3の173130円です。70歳未満では原則として人別・医療機関別・入院外来別等で自己負担21000円以上のものを合算します。幸二さんの75000円、朱里さんの24000円と、信子さんの窓口限度額87430円・80430円を合算して266860円。対応する医療費は1630000円なので世帯の限度額は80100足す、1630000マイナス267000、かける1パーセントイコール93730円。266860マイナス93730イコール173130円です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q30.c11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の要点は、「77430円」です。77430円では、世帯合算の対象となる母の入院・外来などの負担額を適切に合計できていません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q30.c12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の要点は、「164430円」です。164430円にはなりません。本人の別の外来15000円と長男の9000円を除き、合算対象の窓口負担266860円から世帯の限度額93730円を差し引きます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q30.c13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の要点は、「196330円」です。196330円は本人の別の外来15000円を合算した場合の額です。原問では別医療機関で21000円未満のため合算対象外です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q30.c14",
+      "role": "summary",
+      "source_ref": null,
+      "say": "3の173130円です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "77,430円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q30.c11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "164,430円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q30.c12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "173,130円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q30.c10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "196,330円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q30.c13"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/cfp-3/2026-round1/q30-material.webp"
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "健康保険の計算",
+      "pinned_numbers": [
+        "173,130円",
+        "70歳",
+        "21,000円",
+        "75,000円",
+        "24,000円",
+        "87,430円",
+        "80,430円",
+        "266,860円"
+      ],
+      "rows": [
+        [
+          "手順1",
+          "3の173,130円です"
+        ],
+        [
+          "手順2",
+          "70歳未満では原則として人別・医療機関別・入院外来別等で自己負担21,000円以上のものを合算します"
+        ],
+        [
+          "手順3",
+          "幸二さんの75,000円、朱里さんの24,000円と、信子さんの窓口限度額87,430円・80,430円を合算して266,860円"
+        ],
+        [
+          "手順4",
+          "対応する医療費は1,630,000円なので世帯の限度額は80,100+(1,630,000−267,000)×1%=93,730円"
+        ]
+      ],
+      "caption": "条件と途中式",
+      "after_segment": "q30.c10"
+    }
+  ]
+}
