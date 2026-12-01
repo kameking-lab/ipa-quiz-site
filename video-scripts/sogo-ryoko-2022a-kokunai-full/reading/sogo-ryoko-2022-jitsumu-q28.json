@@ -1,0 +1,366 @@
+{
+  "question_id": "sogo-ryoko-2022-jitsumu-q28",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://static.jata-net.or.jp/wp/wp-content/uploads/kenshu/2022_eqq03.pdf",
+    "answer_url": "https://static.jata-net.or.jp/wp/wp-content/uploads/kenshu/2022_examsogo_correctan.pdf",
+    "law_reference_date": "2022-08-01"
+  },
+  "original": {
+    "prompt": "大人 1 人が長野発名古屋行の特急「しなの号」の普通車指定席に、途中下車しないで乗車する場合の特急料金に関する次の記述のうち、正しいものはどれか。",
+    "conditions": [
+      "[行程]特急｢しなの号｣　　長野　　(塩尻)　　名古屋ＪＲ東日本　　ＪＲ東海(会社境界)営業キロ 76.0 km　　営業キロ 174.8 km\n※長野〜名古屋間の通算の営業キロは 250.8 km である。",
+      "【Ａ特急料金（通常期）】営業キロ　　50 km まで 100 km まで 150 km まで 200 km まで 300 km まで指定席特急料金　　（略）　　1,730 円　　（略）　　2,730 円　　2,950 円"
+    ],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "8月 10 日に長野〜塩尻間を乗車した場合の特急料金は、1,730 円＋ 200 円＝1,930 円である。"
+      },
+      {
+        "label_official": "b",
+        "text": "8月 15 日に長野〜塩尻間を乗車した場合の特急料金は、1,730 円＋ 400 円＝2,130 円である。"
+      },
+      {
+        "label_official": "c",
+        "text": "8月 20 日に塩尻〜名古屋間を乗車した場合の特急料金は、2,730 円である。"
+      },
+      {
+        "label_official": "d",
+        "text": "8月 30 日に長野〜名古屋間を乗車した場合の特急料金は、2,950 円である。"
+      }
+    ],
+    "answer_official_label": "a"
+  },
+  "ask": {
+    "text": "区間と特急料金について、正しいものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q28.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問28。区間と特急料金。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q28.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q28.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "大人 1 人が長野発名古屋行の特急「しなの号」の普通車指定席に、途中下車しないで乗車する場合の特急料金に関する次の記述のうち、正しいものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q28.04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "行程特急「しなの号」 長野 、塩尻、 名古屋ジェーアール東日本ジェーアール東海、会社境界、営業キロ 76.0キロメートル営業キロ 174.8キロメートル注長野から名古屋間の通算の営業キロは 250.8キロメートルである。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q28.05",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "エー特急料金、通常期、営業キロ 50キロメートルまで 100キロメートルまで 150キロメートルまで 200キロメートルまで 300キロメートルまで指定席特急料金 、略、 1,730 円 、略、 2,730 円 2,950 円。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q28.06",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "長野、塩尻、名古屋の区間図と、エー特急料金表です。区間ごとの営業キロと、距離ごとの料金が示されています。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q28.07",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー。8月 10 日に長野から塩尻間を乗車した場合の特急料金は、1,730 円プラス 200 円イコール1,930 円である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": "a",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q28.08",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー。8月 15 日に長野から塩尻間を乗車した場合の特急料金は、1,730 円プラス 400 円イコール2,130 円である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": "b",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q28.09",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー。8月 20 日に塩尻から名古屋間を乗車した場合の特急料金は、2,730 円である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": "c",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q28.10",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー。8月 30 日に長野から名古屋間を乗車した場合の特急料金は、2,950 円である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": "d",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q28.11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "区間と特急料金について、正しいものはどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q28.12",
+      "role": "reveal",
+      "source_ref": "choices[a]",
+      "say": "正解はエー、1,730 円プラス 200 円イコール1,930 円であるです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "q28.13",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エーは「1,730 円プラス 200 円イコール1,930 円である」という内容でした。長野から塩尻の基準額1,730円に繁忙期の200円を加えると1,930円です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "q28.14",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "ビーは「1,730 円プラス 400 円イコール2,130 円である」という内容でした。長野から塩尻だけの区間に最繁忙期加算400円は適用しません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "q28.15",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シーは「8月 20 日に塩尻から名古屋間を乗車した場合の特急料金は、2,730 円である」という内容でした。8月20日のこの区間では、表の通常期額2,730円に所定の期間加算が必要です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "q28.16",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "ディーは「8月 30 日に長野から名古屋間を乗車した場合の特急料金は、2,950 円である」という内容でした。東日本・東海をまたぐ区間でも、乗車日に応じた季節別加算を考慮します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "q28.17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "長野から塩尻の基準額1,730円に繁忙期の200円を加えると1,930円です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "correct",
+      "judgement_span": "8月 10 日に長野〜塩尻間を乗車した場合の特急料金は、1,730 円＋ 200 円＝1,930 円である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q28.13"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "8月 15 日に長野〜塩尻間を乗車した場合の特急料金は、1,730 円＋ 400 円＝2,130 円である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q28.14"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "8月 20 日に塩尻〜名古屋間を乗車した場合の特急料金は、2,730 円である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q28.15"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "8月 30 日に長野〜名古屋間を乗車した場合の特急料金は、2,950 円である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q28.16"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q28.13",
+        "q28.14",
+        "q28.15",
+        "q28.16"
+      ],
+      "kind": "compare",
+      "title": "区間と特急料金",
+      "rows": [
+        [
+          "エー",
+          "長野から塩尻の基準額1,730円に繁忙期の200円を加えると1,930円です"
+        ],
+        [
+          "ビー",
+          "長野から塩尻だけの区間に最繁忙期加算400円は適用しません"
+        ],
+        [
+          "シー",
+          "8月20日のこの区間では、表の通常期額2,730円に所定の期間加算が必要です"
+        ],
+        [
+          "ディー",
+          "東日本・東海をまたぐ区間でも、乗車日に応じた季節別加算を考慮します"
+        ]
+      ],
+      "active": {
+        "q28.13": 0,
+        "q28.14": 1,
+        "q28.15": 2,
+        "q28.16": 3
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "＝",
+      "meaning": "イコール",
+      "reading": "イコール"
+    },
+    {
+      "literal": "＋",
+      "meaning": "プラス",
+      "reading": "プラス"
+    },
+    {
+      "literal": "※",
+      "meaning": "注",
+      "reading": "注"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "長野、塩尻、名古屋の区間図と、エー特急料金表です。区間ごとの営業キロと、距離ごとの料金が示されています。",
+      "imageUrls": [
+        "https://kakomon-ai.jp/images/questions/sogo-ryoko/2022-jitsumu-p13.webp"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://kakomon-ai.jp/images/questions/sogo-ryoko/2022-jitsumu-p13.webp"
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "imageUrls": [
+        "https://kakomon-ai.jp/images/questions/sogo-ryoko/2022-jitsumu-p13.webp"
+      ]
+    }
+  ]
+}

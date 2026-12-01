@@ -1,0 +1,406 @@
+{
+  "question_id": "sogo-ryoko-2022-jitsumu-q29",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://static.jata-net.or.jp/wp/wp-content/uploads/kenshu/2022_eqq03.pdf",
+    "answer_url": "https://static.jata-net.or.jp/wp/wp-content/uploads/kenshu/2022_examsogo_correctan.pdf",
+    "law_reference_date": "2022-08-01"
+  },
+  "original": {
+    "prompt": "以下の行程を大人1人が、途中下車しないで乗車する場合、戸畑〜備中高梁間の大人片道普通運賃で正しいものは次のうちどれか。",
+    "conditions": [
+      "［行程］鹿児島本線　　山陽新幹線　　山陽本線　　伯備線　　戸畑　　小倉　　岡山　　倉敷　　備中高梁営業キロ 6.2 km　　営業キロ 374.8 km　　営業キロ 15.9 km　　営業キロ 34.0 km運賃計算キロ 379.2 km\n※戸畑は北九州市内に属する駅である。\n※倉敷〜岡山間は「分岐駅を通過する列車に乗車する場合の特例」が適用される。\n＜参考＞",
+      "【本州内ＪＲ3社の幹線用普通運賃表】（抜粋）営業キロ（運賃計算キロ）　　片道運賃（基準額）31〜35 km　　590 円（略）　　（略）46〜50 km　　860 円（略）　　（略）361〜380 km　　6,380 円381〜400 km　　6,600 円",
+      "【ＪＲ九州の加算額表】（抜粋）営業キロ（運賃計算キロ）　　加算額7〜10 km　　30 円"
+    ],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "(379.2 km−15.9 km)＋34.0 km＝397.3 km　　6,600 円　　6,600 円"
+      },
+      {
+        "label_official": "b",
+        "text": "(379.2 km−15.9 km)＋34.0 km＝397.3 km　　6,600 円　　①6.2 km　　30 円　　②①＋②＝ 6,630 円"
+      },
+      {
+        "label_official": "c",
+        "text": "379.2 km　　6,380 円　　①34.0 km　　590 円　　②6.2 km　　30 円　　③①＋②＋③＝ 7,000 円"
+      },
+      {
+        "label_official": "d",
+        "text": "379.2 km　　6,380 円　　①15.9 km＋34.0 km＝49.9 km　　860 円　　②①＋②＝ 7,240 円"
+      }
+    ],
+    "answer_official_label": "a"
+  },
+  "ask": {
+    "text": "以下の行程を大人1人が、途中下車しないで乗車する場合、戸畑〜備中高梁間の大人片道普通運賃で正しいものは次のうちどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q29.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問29。JR九州の運賃加算。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q29.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q29.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "以下の行程を大人1人が、途中下車しないで乗車する場合、戸畑から備中高梁間の大人片道普通運賃で正しいものは次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q29.04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "行程鹿児島本線山陽新幹線山陽本線伯備線戸畑小倉岡山倉敷備中高梁営業キロ 6.2キロメートル営業キロ 374.8キロメートル営業キロ 15.9キロメートル営業キロ 34.0キロメートル運賃計算キロ 379.2キロメートル注戸畑は北九州市内に属する駅である。 注倉敷から岡山間は「分岐駅を通過する列車に乗車する場合の特例」が適用される。 未満参考超える。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q29.05",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "本州内ジェーアール3社の幹線用普通運賃表、抜粋、営業キロ、運賃計算キロ、 片道運賃、基準額、31から35キロメートル 590 円、略、 、略、46から50キロメートル 860 円、略、 、略、361から380キロメートル 6,380 円381から400キロメートル 6,600 円。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q29.06",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "ジェーアール九州の加算額表、抜粋、営業キロ、運賃計算キロ、 加算額7から10キロメートル 30 円。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q29.07",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "ジェーアール九州の基本運賃のほか、一部区間には、営業キロまたは運賃計算キロに合わせた加算額があります。7から10キロメートルの加算は30円です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q29.08",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー。379.2キロメートルマイナス15.9キロメートル、プラス34.0キロメートルイコール397.3キロメートル 6,600 円 6,600 円。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": "a",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q29.09",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー。379.2キロメートルマイナス15.9キロメートル、プラス34.0キロメートルイコール397.3キロメートル 6,600 円 16.2キロメートル 30 円 21プラス2イコール 6,630 円。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": "b",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q29.10",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー。379.2キロメートル 6,380 円 134.0キロメートル 590 円 26.2キロメートル 30 円 31プラス2プラス3イコール 7,000 円。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": "c",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q29.11",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー。379.2キロメートル 6,380 円 115.9キロメートルプラス34.0キロメートルイコール49.9キロメートル 860 円 21プラス2イコール 7,240 円。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": "d",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q29.12",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "以下の行程を大人1人が、途中下車しないで乗車する場合、戸畑から備中高梁間の大人片道普通運賃で正しいものは次のうちどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q29.13",
+      "role": "reveal",
+      "source_ref": "choices[a]",
+      "say": "正解はエー、379.2キロメートルマイナス15.9キロメートル、プラス34.0キロメートルイコール397.3キロメートル 6,600 円 6,600 円です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "q29.14",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "運賃は、移動そのものに対する料金です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q29.15",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エーは「379.2キロメートルマイナス15.9キロメートル、プラス34.0キロメートルイコール397.3キロメートル 6,600 円 6,600 円」という内容でした。岡山から倉敷は分岐駅の特例で重複を除き、397.3キロメートルとなります。北九州市内発としてジェーアール九州の30円は加えません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "q29.16",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "ビーは「379.2キロメートルマイナス15.9キロメートル、プラス34.0キロメートルイコール397.3キロメートル 6,600 円 16.2キロメートル 30 円 21プラス2イコール 6,630 円」という内容でした。運賃キロは合っていますが、北九州市内発の取扱いでは戸畑から小倉に30円を加算しません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "q29.17",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シーは「379.2キロメートル 6,380 円 134.0キロメートル 590 円 26.2キロメートル 30 円 31プラス2プラス3イコール 7,000 円」という内容でした。岡山から倉敷の重複区間を除いて、倉敷から先も通しの運賃で計算します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "q29.18",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "ディーは「379.2キロメートル 6,380 円 115.9キロメートルプラス34.0キロメートルイコール49.9キロメートル 860 円 21プラス2イコール 7,240 円」という内容でした。岡山から倉敷の折返し区間の重複を除く特例を適用し、区間別の普通運賃は合算しません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "q29.19",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "岡山から倉敷は分岐駅の特例で重複を除き、397.3キロメートルとなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "correct",
+      "judgement_span": "(379.2 km−15.9 km)＋34.0 km＝397.3 km　　6,600 円　　6,600 円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q29.15"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "(379.2 km−15.9 km)＋34.0 km＝397.3 km　　6,600 円　　①6.2 km　　30 円　　②①＋②＝ 6,630 円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q29.16"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "379.2 km　　6,380 円　　①34.0 km　　590 円　　②6.2 km　　30 円　　③①＋②＋③＝ 7,000 円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q29.17"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "379.2 km　　6,380 円　　①15.9 km＋34.0 km＝49.9 km　　860 円　　②①＋②＝ 7,240 円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q29.18"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q29.15",
+        "q29.16",
+        "q29.17",
+        "q29.18"
+      ],
+      "kind": "compare",
+      "title": "JR九州の運賃加算",
+      "rows": [
+        [
+          "エー",
+          "岡山から倉敷は分岐駅の特例で重複を除き、397.3キロメートルとなります"
+        ],
+        [
+          "ビー",
+          "運賃キロは合っていますが、北九州市内発の取扱いでは戸畑から小倉に30円を加算しません"
+        ],
+        [
+          "シー",
+          "岡山から倉敷の重複区間を除いて、倉敷から先も通しの運賃で計算します"
+        ],
+        [
+          "ディー",
+          "岡山から倉敷の折返し区間の重複を除く特例を適用し、区間別の普通運賃は合算しません"
+        ]
+      ],
+      "active": {
+        "q29.15": 0,
+        "q29.16": 1,
+        "q29.17": 2,
+        "q29.18": 3
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "＝",
+      "meaning": "イコール",
+      "reading": "イコール"
+    },
+    {
+      "literal": "＋",
+      "meaning": "プラス",
+      "reading": "プラス"
+    },
+    {
+      "literal": "−",
+      "meaning": "マイナス",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "※",
+      "meaning": "注",
+      "reading": "注"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "JR九州の基本運賃のほか、一部区間には、営業キロまたは運賃計算キロに合わせた加算額があります。7から10キロメートルの加算は30円です。",
+      "imageUrls": [
+        "https://kakomon-ai.jp/images/questions/sogo-ryoko/2022-jitsumu-p14.webp",
+        "https://kakomon-ai.jp/images/questions/sogo-ryoko/2022-jitsumu-p15.webp"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://kakomon-ai.jp/images/questions/sogo-ryoko/2022-jitsumu-p14.webp",
+    "https://kakomon-ai.jp/images/questions/sogo-ryoko/2022-jitsumu-p15.webp"
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "imageUrls": [
+        "https://kakomon-ai.jp/images/questions/sogo-ryoko/2022-jitsumu-p14.webp"
+      ]
+    },
+    {
+      "kind": "figure",
+      "imageUrls": [
+        "https://kakomon-ai.jp/images/questions/sogo-ryoko/2022-jitsumu-p15.webp"
+      ]
+    }
+  ]
+}
