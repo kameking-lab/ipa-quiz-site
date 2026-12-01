@@ -1,0 +1,218 @@
+{
+  "question_id": "kaiten-denki2-2023-early-gakka-b-019",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B39-%E9%9B%BB%E6%B0%97%E6%A9%9F%E5%99%A8%E7%B5%84%E7%AB%8B%E3%81%A6%EF%BC%88%E5%9B%9E%E8%BB%A2%E9%9B%BB%E6%A9%9F%E5%B7%BB%E7%B7%9A%E8%A3%BD%E4%BD%9C%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=7",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B39-%E9%9B%BB%E6%B0%97%E6%A9%9F%E5%99%A8%E7%B5%84%E7%AB%8B%E3%81%A6%EF%BC%88%E5%9B%9E%E8%BB%A2%E9%9B%BB%E6%A9%9F%E5%B7%BB%E7%B7%9A%E8%A3%BD%E4%BD%9C%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "コイル(銅線)温度が60℃において0.15Ωのとき、20℃における抵抗値として、次のうち最も適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "約0.11Ω"
+      },
+      {
+        "label_official": "ロ",
+        "text": "約0.13Ω"
+      },
+      {
+        "label_official": "ハ",
+        "text": "約0.15Ω"
+      },
+      {
+        "label_official": "ニ",
+        "text": "約0.17Ω"
+      }
+    ],
+    "answer_official_label": "ロ"
+  },
+  "ask": {
+    "text": "銅線の温度と抵抗について、適切なものはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。銅線の温度と抵抗。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "コイル、銅線、温度が60度においてれいてんいちごオームのとき、20度における抵抗値として、次のうち最も適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。約れいてんいちいちオーム。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。約れいてんいちさんオーム。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。約れいてんいちごオーム。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。約れいてんいちななオーム。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "銅線の温度と抵抗について、適切なものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ロ]",
+      "say": "正解はロ。約れいてんいちさんオームです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "60度での抵抗、れいてんいちごオームを20度へ換算します。銅の換算係数は、235に20を足した255を、235に60を足した295で割った値です。れいてんいちごオームにその係数を掛けると、約れいてんいちさんオームです。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s10",
+      "role": "summary",
+      "source_ref": "choices[ロ]",
+      "say": "銅線は、温度を下げると同じ長さでも抵抗が小さくなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "約0.11Ω",
+      "error_span": "約0.11Ω",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s09"
+      ]
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "correct",
+      "judgement_span": "約0.13Ω",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s09"
+      ]
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "約0.15Ω",
+      "error_span": "約0.15Ω",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s09"
+      ]
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "約0.17Ω",
+      "error_span": "約0.17Ω",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s09"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "℃",
+      "meaning": "数値に付く単位",
+      "reading": "度"
+    },
+    {
+      "literal": "Ω",
+      "meaning": "数値に付く単位",
+      "reading": "オーム"
+    },
+    {
+      "literal": "0.15",
+      "meaning": "小数の値",
+      "reading": "れいてんいちご"
+    },
+    {
+      "literal": "0.11",
+      "meaning": "小数の値",
+      "reading": "れいてんいちいち"
+    },
+    {
+      "literal": "0.13",
+      "meaning": "小数の値",
+      "reading": "れいてんいちさん"
+    },
+    {
+      "literal": "0.17",
+      "meaning": "小数の値",
+      "reading": "れいてんいちなな"
+    }
+  ]
+}
