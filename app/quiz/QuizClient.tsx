@@ -108,6 +108,7 @@ export function QuizClient({
     if (current || loadError) navigating.current = false;
   }, [index, current, loadError]);
   const cache = React.useRef<Map<string, Question>>(new Map());
+  const grants = React.useRef(new Map<string, PracticeAccess | null>());
   const initializedPool = React.useRef<string | null>(null);
 
   // Derive session pool once on mount (needs localStorage for history modes).
@@ -131,6 +132,7 @@ export function QuizClient({
       setIndex(currentId ? poolIds.indexOf(currentId) : 0);
       setLoadError(false);
       cache.current.clear();
+      grants.current.clear();
       return;
     }
     url.searchParams.delete("question");
@@ -170,6 +172,7 @@ export function QuizClient({
     setIndex(startIndex);
     setLoadError(false);
     cache.current.clear();
+    grants.current.clear();
     startSession(mode);
   }, [poolIds, mode, categoryById, wrongOnly, initialQuestionId, mockResultId, fixedBatch]);
 
@@ -197,8 +200,12 @@ export function QuizClient({
 
     const loadInto = async (id: string, setActive: boolean) => {
       // Gate off keeps the existing GET/cache path independent of the billing API.
-      if ((!setActive || !requiresGrant) && cache.current.has(id)) {
-        if (setActive && !controller.signal.aborted) setCurrent(cache.current.get(id)!);
+      if (cache.current.has(id) && (!setActive || !requiresGrant || grants.current.has(id))) {
+        if (setActive && !controller.signal.aborted) {
+          setCurrent(cache.current.get(id)!);
+          setAccess(grants.current.get(id) ?? null);
+          setAccessError(null);
+        }
         return;
       }
       try {
@@ -206,6 +213,7 @@ export function QuizClient({
         if (controller.signal.aborted) return;
         if (setActive && result.access?.feedbackBonus?.newlyUsed) posthogCapture("practice_feedback_bonus_used", { remaining: result.access.feedbackBonus.remaining });
         cache.current.set(id, result.question);
+        if (setActive && requiresGrant) grants.current.set(id, result.access);
         if (setActive) {
           // Keep the order of choices if the question is already on screen.
           setCurrent((shown) => shown?.id === result.question.id ? shown : result.question);
@@ -238,19 +246,20 @@ export function QuizClient({
     };
   }, [sessionIds, index, mode, retryCount, requiresGrant]);
 
-  const handleNext = React.useCallback(() => {
-    if (navigating.current) return;
+  const navigate = React.useCallback((offset: number) => {
+    const targetIndex = index + offset;
+    if (navigating.current || !sessionIds || targetIndex < 0 || targetIndex >= sessionIds.length) return;
     navigating.current = true;
     transitionHost.current?.scrollIntoView({ block: "start", behavior: "instant" });
-    const nextId = sessionIds?.[index + 1];
-    // Gated sessions used to blank the screen ("次の問題を読み込んでいます") for every
-    // question while the grant round-trip ran. When the last grant proves the
-    // next one is allowed, show the prefetched question at once.
-    setCurrent(!requiresGrant ? cache.current.get(nextId ?? "") ?? null : null);
-    setAccess(null);
+    const nextId = sessionIds[targetIndex];
+    setCurrent(!requiresGrant || grants.current.has(nextId) ? cache.current.get(nextId) ?? null : null);
+    setAccess(grants.current.get(nextId) ?? null);
+    setAccessError(null);
     setLoadError(false);
-    setIndex((i) => i + 1);
+    setIndex(targetIndex);
   }, [sessionIds, index, requiresGrant]);
+  const handleNext = React.useCallback(() => navigate(1), [navigate]);
+  const handlePrevious = React.useCallback(() => navigate(-1), [navigate]);
 
   if (!sessionIds) {
     return (
@@ -269,7 +278,7 @@ export function QuizClient({
     );
   }
 
-  if (loadError) {
+  const renderLoadError = () => {
     const reset = resetLabel(access);
     const loginHref = `/auth/signin?callbackUrl=${encodeURIComponent(window.location.pathname + window.location.search)}`;
     if (accessError === "daily_limit") {
@@ -302,10 +311,12 @@ export function QuizClient({
         <Link href={backHref} className="inline-flex min-h-11 items-center rounded-xl border border-border px-5 py-2 font-semibold">科目選択へ戻る</Link>
       </div>
     </div>;
-  }
+  };
 
   return (
-    <div ref={transitionHost} tabIndex={-1} aria-label={`${index + 1}問目 / ${sessionIds.length}問`} className="min-h-[100dvh] scroll-mt-24 outline-none">
+    <>
+    {loadError && <>{renderLoadError()}{index > 0 && <button type="button" onClick={handlePrevious} className="mx-auto mb-4 flex min-h-12 items-center rounded-xl border border-border px-5">前の問題</button>}</>}
+    <div hidden={loadError} ref={loadError ? undefined : transitionHost} tabIndex={-1} aria-label={`${index + 1}問目 / ${sessionIds.length}問`} className="min-h-[100dvh] scroll-mt-24 outline-none">
       {access?.feedbackBonus && <p role="status" className="mx-auto max-w-4xl px-4 py-3 text-sm">意見による追加10問を利用中です。追加枠は残り{access.feedbackBonus.remaining}問です。</p>}
       <QuizPlayer
       quiet
@@ -319,9 +330,11 @@ export function QuizClient({
       backLabel={backLabel}
       exam={exam}
       onNext={handleNext}
+      onPrevious={handlePrevious}
       onFinish={fixedBatch ? clearBatchQuestion : undefined}
       showPlanInstall={showPlanInstall}
       />
     </div>
+    </>
   );
 }

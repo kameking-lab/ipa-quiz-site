@@ -38,7 +38,7 @@ describe("QuizClient with the real player and local learning stores", () => {
 
     fireEvent.click((await screen.findAllByRole("radio"))[0]);
     expect(screen.getByRole("region", { name: /^(正解|不正解)の解説$/ })).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "次の問題へ" }));
+    fireEvent.click(screen.getByRole("button", { name: "次の問題" }));
 
     expect(screen.queryAllByRole("radio")).toHaveLength(0);
     fireEvent.keyDown(document.body, { key: "1" });
@@ -101,7 +101,7 @@ describe("QuizClient with the real player and local learning stores", () => {
       expect(getStudyReward()?.questionId).toBe(fe[i].id);
       // The cumulative count must survive every question transition.
       expect(screen.getByLabelText(new RegExp(`回答済み ${i + 1}（`))).toBeInTheDocument();
-      if (i < 4) fireEvent.click(screen.getByRole("button", { name: "次の問題へ" }));
+      if (i < 4) fireEvent.click(screen.getByRole("button", { name: "次の問題" }));
     }
     first.unmount();
     window.history.replaceState({}, "", "/quiz?mode=year&exam=fp3");
@@ -118,11 +118,11 @@ describe("QuizClient with the real player and local learning stores", () => {
       expect(screen.getByRole("region", { name: /^(正解|不正解)の解説$/ })).toBeInTheDocument();
       expect(screen.queryByTestId("achievement-toast")).toBeNull();
       expect(createHistoryStore().getAllEntries()).toHaveLength(i + 6);
-      if (i < 4) fireEvent.click(screen.getByRole("button", { name: "次の問題へ" }));
+      if (i < 4) fireEvent.click(screen.getByRole("button", { name: "次の問題" }));
     }
     const history = localStorage.getItem(LS_KEYS.history);
     const reward = sessionStorage.getItem(LS_KEYS.studyReward);
-    fireEvent.click(screen.getByRole("button", { name: "次の問題へ" }));
+    fireEvent.click(screen.getByRole("button", { name: "次の問題" }));
     const limit = await screen.findByRole("region", { name: "今日の無料10問はここまで" });
     const plan = screen.getByRole("link", { name: /月額プランに申し込む/ });
     const start = new URL(plan.getAttribute("href")!, window.location.origin);
@@ -217,7 +217,7 @@ it("submits feedback at the wall, answers bonus questions 11-20, stops at 21 and
     expect(screen.queryByText(/今日あと/)).toBeNull();
     fireEvent.click(screen.getAllByRole("radio")[0]);
     expect(createHistoryStore().getAllEntries()).toHaveLength(n + 1);
-    fireEvent.click(screen.getByRole("button", { name: "次の問題へ" }));
+    fireEvent.click(screen.getByRole("button", { name: "次の問題" }));
   }
   await screen.findByRole("region", { name: "今日の無料10問はここまで" });
   expect(bonus.size).toBe(10);

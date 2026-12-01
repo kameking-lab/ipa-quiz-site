@@ -26,7 +26,7 @@ interface Props {
   nativeBResult?: NativeBGrade;
   selected: string | undefined;
   isCorrect: boolean;
-  onNext: () => void;
+  onNext?: () => void;
   nextLabel?: string;
 }
 
@@ -44,7 +44,7 @@ export function ExplanationCard({
     <QuestionBody text={displayQuestionExplanation(question.exam, question.explanation)} linkReferences />
     <QuestionSourcePresentation question={question} phase="after" />
     <AiTransparencyDisclaimer question={question} />
-    <Button onClick={onNext} className="min-h-11">{nextLabel}<ArrowRight aria-hidden="true" className="h-4 w-4" /></Button>
+    {onNext && <Button onClick={onNext} className="min-h-11">{nextLabel}<ArrowRight aria-hidden="true" className="h-4 w-4" /></Button>}
   </div>;
   const selectedChoiceExplanation = selected && question.type !== "ordering"
     ? displayQuestionExplanation(question.exam, question.choiceExplanations?.[selected as ChoiceKey])
@@ -154,9 +154,9 @@ export function ExplanationCard({
       <QuestionAiFollowup key={question.id} question={question} selectedChoice={selected} isCorrect={isCorrect} />
       <AiTransparencyDisclaimer question={question} />
       <div className="mt-4">
-        <Button size="xl" onClick={onNext} className="min-w-11 whitespace-normal px-5 py-2.5">
+        {onNext && <Button size="xl" onClick={onNext} className="min-w-11 whitespace-normal px-5 py-2.5">
           {nextLabel}<ArrowRight aria-hidden="true" className="h-4 w-4" />
-        </Button>
+        </Button>}
       </div>
     </div>
   );
