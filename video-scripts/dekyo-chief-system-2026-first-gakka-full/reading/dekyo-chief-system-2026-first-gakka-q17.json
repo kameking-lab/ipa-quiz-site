@@ -1,0 +1,230 @@
+{
+  "question_id": "dekyo-chief-system-2026-first-gakka-q17",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2577/files25776a56c4863ba66.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2577/files25776a56c56cb3db8.pdf"
+  },
+  "original": {
+    "prompt": "3素子八木・宇田アンテナの各素子は、電波が放射される方向から見て、［　］の順に配置されている。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "放射器→導波器→反射器"
+      },
+      {
+        "label_official": "2",
+        "text": "導波器→放射器→反射器"
+      },
+      {
+        "label_official": "3",
+        "text": "放射器→反射器→導波器"
+      },
+      {
+        "label_official": "4",
+        "text": "導波器→反射器→放射器"
+      },
+      {
+        "label_official": "5",
+        "text": "反射器→導波器→放射器"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "電波が放射される方向から見た素子の順。空欄に最も適したものを一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。八木・宇田アンテナ。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "3素子八木・宇田アンテナの各素子は、電波が放射される方向から見て、空欄の順に配置されている。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice_1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、放射器、導波器、反射器の順。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice_2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、導波器、放射器、反射器の順。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice_3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、放射器、反射器、導波器の順。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice_4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、導波器、反射器、放射器の順。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice_5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、反射器、導波器、放射器の順。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "電波が放射される方向から見た素子の順。空欄に最も適したものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。導波器、放射器、反射器の順です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason_correct",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "放射方向側には導波器があり、その後ろに給電する放射器、さらに奥に反射器があります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "並びを答えるときは、電波が出ていく側から数えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "放射器→導波器→反射器",
+      "error_span": "放射器→導波器→反射器",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "導波器→放射器→反射器",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "放射器→反射器→導波器",
+      "error_span": "放射器→反射器→導波器",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "導波器→反射器→放射器",
+      "error_span": "導波器→反射器→放射器",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "反射器→導波器→放射器",
+      "error_span": "反射器→導波器→放射器",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "→",
+      "meaning": "並ぶ順番",
+      "reading": "並ぶ順番"
+    },
+    {
+      "literal": "[ ]",
+      "meaning": "解答欄",
+      "reading": "空欄"
+    },
+    {
+      "literal": "［　］",
+      "meaning": "解答欄",
+      "reading": "空欄"
+    }
+  ]
+}
