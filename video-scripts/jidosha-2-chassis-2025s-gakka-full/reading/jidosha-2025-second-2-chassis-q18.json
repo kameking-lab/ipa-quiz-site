@@ -112,7 +112,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "コンデンサは高温・高圧のガス冷媒を放熱・凝縮して液化する。",
+      "say": "1番のコンデンサは、熱い気体の冷媒を冷やし、液体にする部品です。冷媒は室内の熱を外へ運ぶ物質です。エアコンは、冷媒が気体から液体に戻るときに、外へ熱を逃がします。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -120,7 +120,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。レシーバは液冷媒の貯留などを担い、主な凝縮器ではありません。",
+      "say": "2番。レシーバは、凝縮した液体の冷媒を受けてためる容器です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -128,7 +128,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。エキスパンション・バルブは冷媒を絞って減圧する。",
+      "say": "3番。エキスパンション・バルブは膨張弁で、冷媒を細い通路に通して圧力を下げます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -136,7 +136,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。エバポレータは冷媒を蒸発させて車室側の熱を奪う。",
+      "say": "4番。エバポレータは蒸発器で、冷媒が気体になるときに室内の熱を受け取ります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -144,7 +144,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "コンデンサは高温・高圧のガス冷媒を放熱・凝縮して液化する。",
+      "say": "冷媒はコンデンサで熱を外へ出し、エバポレータで室内の熱を受け取ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -189,6 +189,32 @@
       "covered_by": [
         "reason-4"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "カーエアコンが熱を外へ運ぶ",
+      "rows": [
+        [
+          "コンデンサ",
+          "外へ放熱して冷媒が液になる"
+        ],
+        [
+          "レシーバ",
+          "液を受けてためる"
+        ],
+        [
+          "膨張弁",
+          "冷媒の圧力を下げる"
+        ],
+        [
+          "エバポレータ",
+          "室内の熱を受け取り蒸発"
+        ]
+      ],
+      "caption": "凝縮は気体から液体へ",
+      "after_segment": "reason"
     }
   ]
 }

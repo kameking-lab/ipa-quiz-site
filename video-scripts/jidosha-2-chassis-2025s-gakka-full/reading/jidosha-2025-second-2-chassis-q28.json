@@ -120,7 +120,7 @@
       "id": "reveal-2",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。空欄イ4.70、空欄ロ1.70です。",
+      "say": "正解は2番。イは4.70メートル、ロは1.70メートルです。",
       "transform_codes": [
         "format",
         "label"
@@ -131,7 +131,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "四輪小型自動車の長さは4.70メートル以下、幅は1.70メートル以下。",
+      "say": "2番は、長さ4.70メートル、幅1.70メートルの組合せです。四輪の小型自動車を大きさで区分するときは、長さと幅と高さの上限を別々に見ます。ここでは長さ4.70、幅1.70、高さ2.00メートル以下です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。長さ4.00メートル・幅1.48メートルは小型自動車の上限値ではありません。",
+      "say": "1番。長さ4.00、幅1.48メートルの組合せです。どちらも設問の小型自動車の上限より小さい値です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。長さ5.00メートル・幅1.80メートルは設問の小型自動車の上限を超える。",
+      "say": "3番。長さ5.00、幅1.80メートルの組合せです。長さも幅も、小型自動車の上限を超えています。",
       "transform_codes": [
         "number_unit"
       ],
@@ -161,7 +161,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。長さ5.40メートル・幅1.95メートルは設問の小型自動車の上限を超える。",
+      "say": "4番。長さ5.40、幅1.95メートルの組合せです。どちらも小型の範囲より大きな寸法です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -171,7 +171,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "四輪小型自動車の長さは4.70メートル以下、幅は1.70メートル以下。",
+      "say": "それぞれの寸法は「以下」なので、上限の値ちょうども範囲に入ります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -184,7 +184,7 @@
       "verdict": "incorrect",
       "judgement_span": "（イ）4.00／（ロ）1.48",
       "error_span": "（イ）4.00／（ロ）1.48",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-1"
       ]
@@ -204,7 +204,7 @@
       "verdict": "incorrect",
       "judgement_span": "（イ）5.00／（ロ）1.80",
       "error_span": "（イ）5.00／（ロ）1.80",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-3"
       ]
@@ -214,7 +214,7 @@
       "verdict": "incorrect",
       "judgement_span": "（イ）5.40／（ロ）1.95",
       "error_span": "（イ）5.40／（ロ）1.95",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-4"
       ]
@@ -255,6 +255,28 @@
     {
       "claim": "道路運送車両法における車両の寸法の判定根拠",
       "source": "https://laws.e-gov.go.jp/law/326AC0000000185"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "4輪の小型自動車の寸法の上限",
+      "rows": [
+        [
+          "長さ",
+          "4.70 m以下"
+        ],
+        [
+          "幅",
+          "1.70 m以下"
+        ],
+        [
+          "高さ",
+          "2.00 m以下"
+        ]
+      ],
+      "caption": "3つの寸法を別々に見る",
+      "after_segment": "reason"
     }
   ]
 }

@@ -113,7 +113,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "条件が同じなら、空気抵抗は車速の2乗に比例します。車速が2倍になれば、抵抗は2掛ける2で4倍です。",
+      "say": "3番は4倍です。条件は同じ車で、速さが2倍です。空気抵抗の大きさは、速さを2回掛けた値に比例します。比べる速さが2倍なので、2に2を掛けて4倍になります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -121,7 +121,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。空気抵抗は速度の二乗に比例するので2の平方根倍ではありません。",
+      "say": "1番。2の平方根倍という記述です。ここでは速さの平方根を取るのではなく、倍率を2回掛けます。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。速度が2倍なら抵抗は2倍ではなく4倍。",
+      "say": "2番。2倍という記述です。速さの変化と同じ割合で変わる量なら2倍ですが、空気抵抗は速さの2乗で変わります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -139,7 +139,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。8倍は速度の三乗に対応する倍率であり、抵抗力自体の倍率ではありません。",
+      "say": "4番。8倍という記述です。これは2を3回掛けた値です。空気抵抗だけを問うので、2回掛けます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -147,7 +147,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "空気抵抗の倍率は、車速の倍率を2乗して求めます。",
+      "say": "速度の倍率を2回掛けると、同じ条件での空気抵抗の倍率になります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -158,7 +158,7 @@
       "verdict": "incorrect",
       "judgement_span": "√2倍",
       "error_span": "√2倍",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-1"
       ]
@@ -168,7 +168,7 @@
       "verdict": "incorrect",
       "judgement_span": "2倍",
       "error_span": "2倍",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-2"
       ]
@@ -188,10 +188,32 @@
       "verdict": "incorrect",
       "judgement_span": "8倍",
       "error_span": "8倍",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-4"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "速度を倍にしたときの空気抵抗",
+      "rows": [
+        [
+          "新旧の速度の比",
+          "2"
+        ],
+        [
+          "空気抵抗の比",
+          "2² = 2 × 2 = 4"
+        ]
+      ],
+      "caption": "車の形や空気の条件は同じ",
+      "progressive": true,
+      "pinned_numbers": [
+        "車速 2倍"
+      ],
+      "after_segment": "reason"
     }
   ]
 }

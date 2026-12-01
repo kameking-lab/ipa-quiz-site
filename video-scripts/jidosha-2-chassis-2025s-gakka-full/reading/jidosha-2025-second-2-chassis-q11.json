@@ -106,7 +106,7 @@
       "id": "reveal-2",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ショック・アブソーバの低温時に発生しやすく、ショック・アブソーバのオイル漏れやガス抜けなどにより、不正な振動が発生し、コロコロ、ボコボコ、などボデー・パネル面で発生する音をいう。",
+      "say": "正解は2番。低温などで不自然な振動が出て、コロコロやボコボコと鳴るという記述です。",
       "transform_codes": [
         "format",
         "label"
@@ -117,7 +117,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "ショック・アブソーバの低温時やオイル漏れ・ガス抜けによる不正振動の打音を説明しています。",
+      "say": "2番は、冷えているときや油漏れなどで、車体側がコロコロ、ボコボコと鳴る話です。ダンパはサスペンションの揺れを抑える部品です。その動きが不安定になると、振動が車体に伝わり、打音になります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。オリフィス通過時の、シュッ、シュッ、はオイル流動音の説明です。",
+      "say": "1番。油が狭い穴を通るときのシュッ、シュッという音です。油そのものの流れが原因の音です。",
       "transform_codes": [
         "format"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。スプリング自体の振動による、ブーン、ビーン、はスプリングの共振音です。",
+      "say": "3番。スプリングがブーン、ビーンと振動する音です。ばねの揺れが強まる共振によるものです。",
       "transform_codes": [
         "format"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。スプリング同士の接触による金属音はスプリングの接触音です。",
+      "say": "4番。大きく縮んだばねからガチャンと出る音です。隣り合う巻きがぶつかる金属の音です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -153,7 +153,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "ショック・アブソーバの低温時やオイル漏れ・ガス抜けによる不正振動の打音を説明しています。",
+      "say": "音の聞こえ方と、どの部品で振動が起きたかを結び付けて判断します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -164,7 +164,7 @@
       "verdict": "incorrect",
       "judgement_span": "シュッ、シュッ",
       "error_span": "シュッ、シュッ",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-1"
       ]
@@ -184,7 +184,7 @@
       "verdict": "incorrect",
       "judgement_span": "ブーン",
       "error_span": "ブーン",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-3"
       ]
@@ -194,10 +194,36 @@
       "verdict": "incorrect",
       "judgement_span": "かなり荒れた道路でサスペンションが大きく上下にストロークする際、ピッチ間のクリアランスが減少して、スプリング同士が接触するために起こる「ガチャン」、「ガキン」などの金属音をいう。",
       "error_span": "かなり荒れた道路でサスペンションが大きく上下にストロークする際、ピッチ間のクリアランスが減少して、スプリング同士が接触するために起こる「ガチャン」、「ガキン」などの金属音をいう。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-4"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "term_list",
+      "title": "サスペンションの異音",
+      "rows": [
+        [
+          "コロコロ・ボコボコ",
+          "ダンパの打音"
+        ],
+        [
+          "シュッ・シュッ",
+          "油の流れ"
+        ],
+        [
+          "ブーン・ビーン",
+          "ばねの共振"
+        ],
+        [
+          "ガチャン・ガキン",
+          "ばねの巻きが接触"
+        ]
+      ],
+      "caption": "音と発生する場所を対応させる",
+      "after_segment": "reason"
     }
   ]
 }

@@ -105,7 +105,7 @@
       "id": "reveal-2",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。後退灯は、昼間にその後方30メートルの距離から点灯を確認できるものであること。",
+      "say": "正解は2番。昼間に後方30メートルから後退灯を確認できるとする記述です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -116,7 +116,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "後退灯の視認距離は昼間後方30メートルという規定ではありません。",
+      "say": "2番は、昼間に後ろ30メートルから見えればよいとする話です。後退灯は、車が後ろへ動くことを知らせます。保安基準の細目では、昼間の後方100メートルから点灯を確認できることが条件です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -126,7 +126,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。後退灯は白色とする基準に合う。",
+      "say": "1番。後退灯の色を白色とする記述です。白い灯りで、ブレーキなどの赤い灯りと見分けられます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -134,7 +134,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。灯器の損傷やレンズ面の著しい汚損がないことが求められる。",
+      "say": "3番。灯具に傷がなく、レンズがひどく汚れていないことを求める記述です。汚れは離れた場所からの確認の妨げになります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -142,7 +142,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。照射光線が他の交通を妨げないことが求められる。",
+      "say": "4番。光が他の交通を妨げないことを求める記述です。点灯が見えることと、ほかの車の邪魔をしないことの両方が必要です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -150,7 +150,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "後退灯の視認距離は昼間後方30メートルという規定ではありません。",
+      "say": "後退灯の点灯を確かめる距離は、昼間の後方100メートルです。",
       "transform_codes": [
         "number_unit"
       ],
@@ -163,7 +163,7 @@
       "verdict": "correct",
       "judgement_span": "後退灯の灯光の色は、白色であること。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-1"
       ]
@@ -171,8 +171,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "後退灯は、昼間にその後方30 mの距離から点灯を確認できるものであること。",
-      "error_span": "後退灯は、昼間にその後方30 mの距離から点灯を確認できるものであること。",
+      "judgement_span": "30 m",
+      "error_span": "30 m",
       "reason_mode": "detailed",
       "covered_by": [
         "reason"
@@ -183,7 +183,7 @@
       "verdict": "correct",
       "judgement_span": "後退灯は、灯器が損傷し又はレンズ面が著しく汚損しているものでないこと。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-3"
       ]
@@ -193,7 +193,7 @@
       "verdict": "correct",
       "judgement_span": "後退灯の照射光線は、他の交通を妨げないものであること。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-4"
       ]
@@ -222,6 +222,28 @@
     {
       "claim": "道路運送車両の保安基準の細目を定める告示における後退灯の基準の判定根拠",
       "source": "https://www.mlit.go.jp/jidosha/jidosha_fr7_000007.html"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "後退灯の細目基準",
+      "rows": [
+        [
+          "灯光",
+          "白色"
+        ],
+        [
+          "確認できる距離",
+          "昼間に後方100 m"
+        ],
+        [
+          "灯具",
+          "損傷や著しい汚れがない"
+        ]
+      ],
+      "caption": "点灯を確認でき、他の交通を妨げない",
+      "after_segment": "reason"
     }
   ]
 }

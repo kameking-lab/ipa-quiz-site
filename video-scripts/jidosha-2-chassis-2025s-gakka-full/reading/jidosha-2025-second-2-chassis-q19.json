@@ -118,7 +118,7 @@
       "id": "reveal-4",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。空欄イ横滑り量、空欄ロ移動量です。",
+      "say": "正解は4番。イは横滑り量、ロは踏み板の移動量です。",
       "transform_codes": [
         "format",
         "label"
@@ -129,7 +129,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "車輪の横滑り量を踏み板の移動量で測定する。",
+      "say": "4番は、タイヤの横滑りを、踏み板が動いた量で調べる組合せです。車が板の上をまっすぐ前に進んでも、車輪の向きなどで板が横に押されることがあります。その横向きの移動を読み取ります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -137,7 +137,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。測る量は横滑り量だが、踏み板のひずみ量ではなく移動量で求める。",
+      "say": "1番。横滑り量とひずみ量の組合せです。板が変形した量ではなく、板全体が横へずれた量を見ます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -145,7 +145,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。荷重変化を測る機器ではなく、踏み板の移動量から横滑り量を測る。",
+      "say": "2番。荷重変化と移動量の組合せです。板の動きから求めるのはタイヤの横滑りで、車の重さの変化ではありません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -153,7 +153,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。横滑り量でも踏み板の移動量でもない。",
+      "say": "3番。荷重変化とひずみ量の組合せです。横滑りを踏み板の移動から知る仕組みなので、どちらも当てはまりません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -161,7 +161,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "車輪の横滑り量を踏み板の移動量で測定する。",
+      "say": "測りたいのは車輪の横滑りで、読み取るのは踏み板が横へ動いた距離です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -172,7 +172,7 @@
       "verdict": "incorrect",
       "judgement_span": "（イ）横滑り量／（ロ）ひずみ量",
       "error_span": "（イ）横滑り量／（ロ）ひずみ量",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-1"
       ]
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "（イ）荷重変化／（ロ）移動量",
       "error_span": "（イ）荷重変化／（ロ）移動量",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-2"
       ]
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "（イ）荷重変化／（ロ）ひずみ量",
       "error_span": "（イ）荷重変化／（ロ）ひずみ量",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-3"
       ]
@@ -223,6 +223,28 @@
       "literal": "/",
       "meaning": "並記の区切り",
       "reading": ""
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "サイドスリップ・テスタの測定",
+      "rows": [
+        [
+          "車輪が踏み板を通る",
+          "横向きの力がかかる"
+        ],
+        [
+          "踏み板が横へ移動",
+          "移動量を測る"
+        ],
+        [
+          "結果",
+          "車輪の横滑り量"
+        ]
+      ],
+      "caption": "踏み板の曲がりではなく移動を読む",
+      "after_segment": "reason"
     }
   ]
 }

@@ -103,7 +103,7 @@
       "id": "reveal-4",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。熱可塑性樹脂は、加熱すると硬くなり、冷えると軟らかくなる樹脂である。",
+      "say": "正解は4番。熱可塑性樹脂は加熱で硬くなり、冷えると柔らかいという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -113,7 +113,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "熱可塑性樹脂は加熱すると軟化し、冷却すると硬化する。",
+      "say": "4番は、熱可塑性樹脂を熱くすると硬くなるという話でした。この樹脂は、温めると柔らかくなって形を変えられます。冷えるとその形で固まるので、温めて型に入れる加工などに使えます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -121,7 +121,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。エフアールエムは繊維で金属を強化した複合材で、記述の材料例は妥当です。",
+      "say": "1番。繊維強化金属に炭素繊維やアルミニウムなどを使うという記述です。金属に繊維を組み合わせて強さを補います。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。熱硬化性樹脂は硬化後の再加熱で軟化しない。",
+      "say": "2番。熱硬化性樹脂は、加熱して硬化した後は柔らかくならないという記述です。固まると中の構造がつながり、再び熱を加えても元には戻りません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -139,7 +139,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。合成樹脂の軽量性・耐食性と金属に対する機械的性質の一般的な差を述べている。",
+      "say": "3番。合成樹脂は軽く加工しやすいが金属より機械的性質が劣るという記述です。材料の選択では、軽さ、さびにくさ、強度といった条件を選び分けます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -147,7 +147,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "熱可塑性樹脂は加熱すると軟化し、冷却すると硬化する。",
+      "say": "熱可塑性は温めると柔らかくなり、熱硬化性は硬化すると再加熱でも形を変えにくくなります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -158,7 +158,7 @@
       "verdict": "correct",
       "judgement_span": "FRM（繊維強化金属）とは、強度を向上させるために繊維には炭素繊維などが、金属にはアルミニウムなどが用いられる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-1"
       ]
@@ -168,7 +168,7 @@
       "verdict": "correct",
       "judgement_span": "熱硬化性樹脂は、加熱すると硬くなり、再び軟化しない樹脂である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-2"
       ]
@@ -178,7 +178,7 @@
       "verdict": "correct",
       "judgement_span": "合成樹脂は、軽量で加工しやすく耐食性があるが、金属に比べ機械的性質が劣る。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-3"
       ]
@@ -199,6 +199,24 @@
       "literal": "FRM",
       "meaning": "英字の読み",
       "reading": "エフアールエム"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "温めたときの樹脂の変化",
+      "rows": [
+        [
+          "熱可塑性",
+          "温めると柔らかくなり、冷えると固まる"
+        ],
+        [
+          "熱硬化性",
+          "熱で硬化した後は再加熱しても軟化しにくい"
+        ]
+      ],
+      "caption": "温め直したときに形を変えられるか",
+      "after_segment": "reason"
     }
   ]
 }

@@ -105,7 +105,7 @@
       "id": "reveal-4",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ハイドロリック・ユニットは、イーシーユーからの駆動信号により各ブレーキの液圧の制御とエンジンの出力制御を行っている。",
+      "say": "正解は4番。油圧ユニットがブレーキに加えてエンジン出力も制御するという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "ハイドロリック・ユニットが制御するのは各ブレーキの液圧であり、エンジン出力は制御しない。",
+      "say": "4番は、液の圧力を扱うユニットでエンジンの力も変えるという話です。エービーエスは急ブレーキで車輪が止まり切るのを防ぐ装置です。ユニット内の弁やポンプで、各車輪のブレーキ液圧を調整します。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -123,7 +123,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。スリップ率約20パーセント前後で摩擦係数が最大となる特性を述べている。",
+      "say": "1番。タイヤの滑りが約20パーセントで摩擦が最大という記述です。設問は代表的な路面の特性で、完全に滑る前に止める力が大きくなります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。磁束変化から交流電圧を生む電磁誘導式の車輪速センサの説明です。",
+      "say": "2番。回る突起がコイルの磁気を変えて交流電圧を発生させるという記述です。電気の波の回数で車輪の速さが分かります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -141,7 +141,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。異常をランプで運転者へ知らせるエービーエスの自己診断の説明です。",
+      "say": "3番。制御やセンサの異常を警告灯で知らせるという記述です。コンピュータが信号を監視して、故障があれば運転者に知らせます。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "ハイドロリック・ユニットが制御するのは各ブレーキの液圧であり、エンジン出力は制御しない。",
+      "say": "液圧ユニットの役目は、各車輪のブレーキ液圧を調節することです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -162,7 +162,7 @@
       "verdict": "correct",
       "judgement_span": "ブレーキ特性については、おおよそタイヤのスリップ率が20％前後で摩擦係数が最大となる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-1"
       ]
@@ -172,7 +172,7 @@
       "verdict": "correct",
       "judgement_span": "ピックアップ・コイル式車輪速センサは、ロータが回転するとロータの突起部とコアにより、車輪速センサのコイルの磁束密度が変化して交流電圧が発生することを利用し、ホイールの車輪速度を検出する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-2"
       ]
@@ -182,7 +182,7 @@
       "verdict": "correct",
       "judgement_span": "ECUは、センサの信号系統、アクチュエータの作動信号系統及びECU自体に異常が発生した場合に、ABSウォーニング・ランプを点灯させ運転者に異常を知らせる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-3"
       ]
@@ -213,6 +213,28 @@
       "literal": "ECU",
       "meaning": "英字の読み",
       "reading": "イーシーユー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "ABSが車輪を監視して液圧を調節する",
+      "rows": [
+        [
+          "車輪速センサ",
+          "回転を電気信号にする"
+        ],
+        [
+          "ECU",
+          "滑り方や異常を判断"
+        ],
+        [
+          "液圧ユニット",
+          "車輪ごとのブレーキ液圧を調節"
+        ]
+      ],
+      "caption": "液圧を変える部品と判断する部品",
+      "after_segment": "reason"
     }
   ]
 }

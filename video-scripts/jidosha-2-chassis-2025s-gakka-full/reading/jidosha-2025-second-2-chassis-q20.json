@@ -104,7 +104,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。ジャイロ・センサは、車輪速度の変化をもとに進行方向を検出している。",
+      "say": "正解は1番。ジャイロ・センサが車輪の速度変化から方向を求めるという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -114,7 +114,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "ジャイロ・センサは車両の角速度・方位変化を検出し、車輪速度変化で方向を直接検出しない。",
+      "say": "1番は、ジャイロが車輪の速度で向きを知るという話です。ジャイロは、車がどれだけ速く向きを変えているかを測ります。車輪速センサは、車がどれだけ進んだかを推定する手がかりです。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -122,7 +122,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。走行軌跡を地図上の道路に照合して自車位置を補正する。",
+      "say": "2番。走った跡を地図の道路の形に当てて補正するという記述です。推定した位置と実際の道路のずれを小さくします。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -130,7 +130,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。人工衛星からの電波により位置を求めるジーピーエス航法の説明です。",
+      "say": "3番。衛星の電波で位置を求めるという記述です。電波が届くまでの時間から距離を求めます。高さと時計のずれも求める通常の受信では、少なくとも4個の衛星を使います。本問の公表正答は1番です。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。方位と車速の車載センサを組み合わせる自立航法の説明です。",
+      "say": "4番。車載の方位センサと車速センサで自分の位置を出すという記述です。向きと進んだ距離を積み重ねて位置を推定します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -148,7 +148,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "ジャイロ・センサは車両の角速度・方位変化を検出し、車輪速度変化で方向を直接検出しない。",
+      "say": "車の向きの変化と、前へ進んだ距離は、別のセンサから求められます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -169,7 +169,7 @@
       "verdict": "correct",
       "judgement_span": "マップ・マッチングとは、自車位置検出方法で算出した車両の走行軌跡と、電子地図上の道路形状を比較することにより、画面に表示する自車位置を補正するものである。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-2"
       ]
@@ -179,7 +179,7 @@
       "verdict": "correct",
       "judgement_span": "電波航法（GPS航法）とは、3個以上の人工衛星からの電波を受信し、三角測量の原理を利用して電波受信地点の位置を検出する航法をいう。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-3"
       ]
@@ -189,7 +189,7 @@
       "verdict": "correct",
       "judgement_span": "自立航法とは、車両自体に搭載された方位センサと車速センサ（車輪速センサ）を組み合わせ、自車位置を検出する航法をいう。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-4"
       ]
@@ -200,6 +200,38 @@
       "literal": "GPS",
       "meaning": "英字の読み",
       "reading": "ジーピーエス"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "ナビが位置を求める手がかり",
+      "rows": [
+        [
+          "ジャイロ",
+          "車の向きの変化"
+        ],
+        [
+          "車輪速",
+          "進んだ距離を推定"
+        ],
+        [
+          "GPS",
+          "衛星の電波を利用"
+        ],
+        [
+          "マップ・マッチング",
+          "推定した走行経路を道路に照合"
+        ]
+      ],
+      "caption": "測る量と位置の補正を分ける",
+      "after_segment": "reason"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "通常の衛星測位は伝播時間から求めた距離を使い、4機以上の衛星を用いる。",
+      "source": "https://qzss.go.jp/glossary/index.html"
     }
   ]
 }

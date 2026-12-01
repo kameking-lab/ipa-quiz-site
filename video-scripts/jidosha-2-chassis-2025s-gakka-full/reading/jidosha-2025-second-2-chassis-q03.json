@@ -102,7 +102,7 @@
       "id": "reveal-4",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。補強材は、確実に補強するためフレームの厚さよりも厚いものを使用する。",
+      "say": "正解は4番。補強材は常にフレームより厚くするという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -112,7 +112,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "補強材を単に元のフレームより厚くすると局所的な剛性差や応力集中を招く。補強方法と強度の均衡で選ぶ。",
+      "say": "4番は、元より厚い板を使えば確実に補強できるという話です。急に硬くなる境目には力が集中しやすくなります。フレームを補強する場合は、板の厚さだけでなく、力をどの範囲へ分散できるかを考えます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -120,7 +120,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。亀裂部だけに小さく当てると応力が集中するため、広い範囲で補強する。",
+      "say": "1番。亀裂よりも大きな面積へ平板を当てるという記述です。広い範囲で力を受けると、亀裂の周りだけに力が集中しにくくなります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -128,7 +128,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。片側のみの補強による左右の剛性差を避ける措置です。",
+      "say": "2番。片側が割れても左右を同様に補強するという記述です。片側だけが曲がりにくくなると、左右の硬さがそろわなくなります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -136,7 +136,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。リーマ・ボルトを用いると穴とボルトのがたを小さくできます。",
+      "say": "3番。板をボルトで留めるならリーマ・ボルトを使うという記述です。穴にぴったり合う軸で、ボルトと穴の間のがたを抑えます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -144,7 +144,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "補強材を単に元のフレームより厚くすると局所的な剛性差や応力集中を招く。",
+      "say": "補強材の端などに力が集まらないよう、補強する範囲や厚さを選びます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -155,7 +155,7 @@
       "verdict": "correct",
       "judgement_span": "亀裂があった箇所に平板を用いて補強する方法は、亀裂があった箇所に対し大きな面積に当てる必要がある。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-1"
       ]
@@ -165,7 +165,7 @@
       "verdict": "correct",
       "judgement_span": "サイド・メンバの片側だけに亀裂が発生した場合は、強度上のアンバランスを防ぐため、左右のサイド・メンバに同じような補強を施す。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-2"
       ]
@@ -175,7 +175,7 @@
       "verdict": "correct",
       "judgement_span": "補強材をボルト締めする場合は、確実な締め付けを行うためにリーマ・ボルトを使用する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-3"
       ]
@@ -190,5 +190,6 @@
         "reason"
       ]
     }
-  ]
+  ],
+  "visuals": []
 }
