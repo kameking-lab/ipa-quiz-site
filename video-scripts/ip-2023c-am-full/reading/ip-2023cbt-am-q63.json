@@ -9,7 +9,6 @@
     "prompt": "容量が500G バイトのHDDを2台使用して、RAID0, RAID1を構成したとき、実際に利用可能な記憶容量の組合せとして、適切なものはどれか。",
     "conditions": [
       "| RAID0 | RAID1",
-      "---|---|---",
       "ア | 1Tバイト | 1Tバイト",
       "イ | 1Tバイト | 500Gバイト",
       "ウ | 500Gバイト | 1Tバイト",
@@ -78,7 +77,7 @@
       "id": "q63.04",
       "role": "condition",
       "source_ref": "conditions[1]",
-      "say": "---、---、---。",
+      "say": "ア、1Tバイト、1Tバイト。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -89,7 +88,7 @@
       "id": "q63.05",
       "role": "condition",
       "source_ref": "conditions[2]",
-      "say": "ア、1Tバイト、1Tバイト。",
+      "say": "イ、1Tバイト、500Gバイト。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -100,7 +99,7 @@
       "id": "q63.06",
       "role": "condition",
       "source_ref": "conditions[3]",
-      "say": "イ、1Tバイト、500Gバイト。",
+      "say": "ウ、500Gバイト、1Tバイト。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -111,17 +110,6 @@
       "id": "q63.07",
       "role": "condition",
       "source_ref": "conditions[4]",
-      "say": "ウ、500Gバイト、1Tバイト。",
-      "transform_codes": [
-        "format",
-        "number_unit"
-      ],
-      "choice_label": null
-    },
-    {
-      "id": "q63.08",
-      "role": "condition",
-      "source_ref": "conditions[5]",
       "say": "エ、500Gバイト、500Gバイト。",
       "transform_codes": [
         "format",
@@ -130,7 +118,7 @@
       "choice_label": null
     },
     {
-      "id": "q63.09",
+      "id": "q63.08",
       "role": "choice",
       "source_ref": "choices[ア]",
       "say": "ア、アールエーアイディー0、 1Tバイト, アールエーアイディー1、 1Tバイト。",
@@ -142,7 +130,7 @@
       "choice_label": "ア"
     },
     {
-      "id": "q63.10",
+      "id": "q63.09",
       "role": "choice",
       "source_ref": "choices[イ]",
       "say": "イ、アールエーアイディー0、 1Tバイト, アールエーアイディー1、 500Gバイト。",
@@ -154,7 +142,7 @@
       "choice_label": "イ"
     },
     {
-      "id": "q63.11",
+      "id": "q63.10",
       "role": "choice",
       "source_ref": "choices[ウ]",
       "say": "ウ、アールエーアイディー0、 500Gバイト, アールエーアイディー1、 1Tバイト。",
@@ -166,7 +154,7 @@
       "choice_label": "ウ"
     },
     {
-      "id": "q63.12",
+      "id": "q63.11",
       "role": "choice",
       "source_ref": "choices[エ]",
       "say": "エ、アールエーアイディー0、 500Gバイト, アールエーアイディー1、 500Gバイト。",
@@ -178,7 +166,7 @@
       "choice_label": "エ"
     },
     {
-      "id": "q63.13",
+      "id": "q63.12",
       "role": "ask",
       "source_ref": "prompt",
       "say": "コンピュータシステムについて。適切なものの組合せはどれか。1つ選んでください。",
@@ -186,7 +174,7 @@
       "choice_label": null
     },
     {
-      "id": "q63.14",
+      "id": "q63.13",
       "role": "reveal",
       "source_ref": "choices[イ]",
       "say": "正解はイ。アールエーアイディー0、 1Tバイト, アールエーアイディー1、 500Gバイト。",
@@ -197,7 +185,7 @@
       "choice_label": "イ"
     },
     {
-      "id": "q63.15",
+      "id": "q63.14",
       "role": "reason",
       "source_ref": "choices[イ]",
       "say": "イは、アールエーアイディー0、 1Tバイト, アールエーアイディー1、 500Gバイト、という内容でした。RAID0は二台に異なる部分を書き分けて500Gバイト掛ける2イコール1Tバイトです。RAID1は同じ内容を両方に保存するので500Gバイトです。",
@@ -207,7 +195,7 @@
       "choice_label": "イ"
     },
     {
-      "id": "q63.16",
+      "id": "q63.15",
       "role": "reason",
       "source_ref": "choices[ア]",
       "say": "アは、アールエーアイディー0、 1Tバイト, アールエーアイディー1、 1Tバイト、という内容でした。二台をデータ専用に使うRAID0の1Tバイトは合っています。RAID1は二台に同じ内容を記録するため、利用できる容量は一台分です。",
@@ -217,7 +205,7 @@
       "choice_label": "ア"
     },
     {
-      "id": "q63.17",
+      "id": "q63.16",
       "role": "reason",
       "source_ref": "choices[ウ]",
       "say": "ウは、アールエーアイディー0、 500Gバイト, アールエーアイディー1、 1Tバイト、という内容でした。RAID0は二台をまとめてデータに使うため容量は1Tバイトです。RAID1は片方に同じ内容を複製するので、この組合せとは逆になります。",
@@ -227,7 +215,7 @@
       "choice_label": "ウ"
     },
     {
-      "id": "q63.18",
+      "id": "q63.17",
       "role": "reason",
       "source_ref": "choices[エ]",
       "say": "エは、アールエーアイディー0、 500Gバイト, アールエーアイディー1、 500Gバイト、という内容でした。RAID1の500Gバイトは合っています。ただし、RAID0は同じデータを両方に複製しないため、500Gバイトに制限されません。",
@@ -237,7 +225,7 @@
       "choice_label": "エ"
     },
     {
-      "id": "q63.19",
+      "id": "q63.18",
       "role": "summary",
       "source_ref": "choices[イ]",
       "say": "アールエーアイディー0、ストライピング、は複数のHDDの容量を合計して利用するため、500ギガバイト掛ける 2台イコール 1テラバイトの容量が利用可能です。",
@@ -255,7 +243,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "q63.16"
+        "q63.15"
       ]
     },
     {
@@ -265,7 +253,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "q63.15"
+        "q63.14"
       ]
     },
     {
@@ -275,7 +263,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "q63.17"
+        "q63.16"
       ]
     },
     {
@@ -285,7 +273,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "q63.18"
+        "q63.17"
       ]
     }
   ],
@@ -312,11 +300,6 @@
     },
     {
       "literal": " | ",
-      "meaning": "表の区切り",
-      "reading": "、"
-    },
-    {
-      "literal": "|",
       "meaning": "表の区切り",
       "reading": "、"
     },
@@ -349,10 +332,10 @@
   "visuals": [
     {
       "after_segment": [
+        "q63.14",
         "q63.15",
         "q63.16",
-        "q63.17",
-        "q63.18"
+        "q63.17"
       ],
       "kind": "compare",
       "title": "コンピュータシステム",
@@ -375,10 +358,10 @@
         ]
       ],
       "active": {
-        "q63.15": 0,
-        "q63.16": 1,
-        "q63.17": 2,
-        "q63.18": 3
+        "q63.14": 0,
+        "q63.15": 1,
+        "q63.16": 2,
+        "q63.17": 3
       }
     }
   ]

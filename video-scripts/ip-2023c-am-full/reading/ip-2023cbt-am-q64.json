@@ -47,7 +47,7 @@
       "id": "q64.01",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問64。関数 sigma。",
+      "say": "問64。整数の総和を返す関数。",
       "transform_codes": [
         "format"
       ],
@@ -68,9 +68,9 @@
       "id": "q64.03",
       "role": "condition",
       "source_ref": "conditions[0]",
-      "say": "プログラム。",
+      "say": "プログラムです。",
       "transform_codes": [
-        "format"
+        "formula"
       ],
       "choice_label": null
     },
@@ -78,10 +78,9 @@
       "id": "q64.04",
       "role": "condition",
       "source_ref": "conditions[1]",
-      "say": "まる整数型、 sigma、整数型、 max。",
+      "say": "関数シグマは整数型のマックスを受け取り、整数型を返します。",
       "transform_codes": [
-        "format",
-        "number_unit"
+        "formula"
       ],
       "choice_label": null
     },
@@ -89,10 +88,9 @@
       "id": "q64.05",
       "role": "condition",
       "source_ref": "conditions[2]",
-      "say": "整数型、calcX へ 0。",
+      "say": "整数型の変数カルクエックスを0にします。",
       "transform_codes": [
-        "format",
-        "number_unit"
+        "formula"
       ],
       "choice_label": null
     },
@@ -100,10 +98,9 @@
       "id": "q64.06",
       "role": "condition",
       "source_ref": "conditions[3]",
-      "say": "整数型、エヌ。",
+      "say": "整数型の変数エヌを使います。",
       "transform_codes": [
-        "format",
-        "number_unit"
+        "formula"
       ],
       "choice_label": null
     },
@@ -111,9 +108,9 @@
       "id": "q64.07",
       "role": "condition",
       "source_ref": "conditions[4]",
-      "say": "for 、nを1から max まで 1ずつ増やす。",
+      "say": "エヌを1からマックスまで、1ずつ増やして繰り返します。",
       "transform_codes": [
-        "format"
+        "formula"
       ],
       "choice_label": null
     },
@@ -121,10 +118,9 @@
       "id": "q64.08",
       "role": "condition",
       "source_ref": "conditions[5]",
-      "say": "エー。",
+      "say": "繰返しごとに、空欄エーの処理を実行します。",
       "transform_codes": [
-        "format",
-        "number_unit"
+        "formula"
       ],
       "choice_label": null
     },
@@ -132,9 +128,9 @@
       "id": "q64.09",
       "role": "condition",
       "source_ref": "conditions[6]",
-      "say": "endfor。",
+      "say": "繰返しはここまでです。",
       "transform_codes": [
-        "format"
+        "formula"
       ],
       "choice_label": null
     },
@@ -142,9 +138,9 @@
       "id": "q64.10",
       "role": "condition",
       "source_ref": "conditions[7]",
-      "say": "return calcX。",
+      "say": "カルクエックスの値を返します。",
       "transform_codes": [
-        "format"
+        "formula"
       ],
       "choice_label": null
     },
@@ -152,11 +148,11 @@
       "id": "q64.11",
       "role": "choice",
       "source_ref": "choices[ア]",
-      "say": "ア、calcX へ calcX 掛けるエヌ。",
+      "say": "ア、カルクエックスにエヌを掛けた結果を、カルクエックスに入れる。",
       "transform_codes": [
         "format",
         "label",
-        "number_unit"
+        "figure"
       ],
       "choice_label": "ア"
     },
@@ -164,11 +160,11 @@
       "id": "q64.12",
       "role": "choice",
       "source_ref": "choices[イ]",
-      "say": "イ、calcX へ calcX + 1。",
+      "say": "イ、カルクエックスに1を足した結果を、カルクエックスに入れる。",
       "transform_codes": [
         "format",
         "label",
-        "number_unit"
+        "figure"
       ],
       "choice_label": "イ"
     },
@@ -176,11 +172,11 @@
       "id": "q64.13",
       "role": "choice",
       "source_ref": "choices[ウ]",
-      "say": "ウ、calcX へ calcX + エヌ。",
+      "say": "ウ、カルクエックスにエヌを足した結果を、カルクエックスに入れる。",
       "transform_codes": [
         "format",
         "label",
-        "number_unit"
+        "figure"
       ],
       "choice_label": "ウ"
     },
@@ -188,11 +184,11 @@
       "id": "q64.14",
       "role": "choice",
       "source_ref": "choices[エ]",
-      "say": "エ、calcX へエヌ。",
+      "say": "エ、エヌの値を、そのままカルクエックスに入れる。",
       "transform_codes": [
         "format",
         "label",
-        "number_unit"
+        "figure"
       ],
       "choice_label": "エ"
     },
@@ -208,10 +204,9 @@
       "id": "q64.16",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。calcX へ calcX + エヌ。",
+      "say": "正解はウ。カルクエックスにエヌを足した結果を、カルクエックスに入れる。",
       "transform_codes": [
-        "label",
-        "number_unit"
+        "label"
       ],
       "choice_label": "ウ"
     },
@@ -219,27 +214,23 @@
       "id": "q64.17",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、calcX へ calcX + エヌ、という内容でした。現在の合計に、その時点のnを加えます。nが1からmaxまで一つずつ進むので、各整数を一度ずつ合計に加えられます。",
-      "transform_codes": [
-        "number_unit"
-      ],
+      "say": "ウは、カルクエックスにエヌを足した結果を、カルクエックスに入れる、という内容でした。現在の合計に、その時点のnを加えます。nが1からmaxまで一つずつ進むので、各整数を一度ずつ合計に加えられます。",
+      "transform_codes": [],
       "choice_label": "ウ"
     },
     {
       "id": "q64.18",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、calcX へ calcX 掛けるエヌ、という内容でした。0で初期化したcalcXにnを掛け続けると、結果は常に0です。求めるのは1からmaxまでの積ではなく、各値の和です。",
-      "transform_codes": [
-        "number_unit"
-      ],
+      "say": "アは、カルクエックスにエヌを掛けた結果を、カルクエックスに入れる、という内容でした。0で初期化したcalcXにnを掛け続けると、結果は常に0です。求めるのは1からmaxまでの積ではなく、各値の和です。",
+      "transform_codes": [],
       "choice_label": "ア"
     },
     {
       "id": "q64.19",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、calcX へ calcX + 1、という内容でした。1ずつ足すだけだと反復した回数、すなわちmaxが求まります。例えばmaxイコール3の場合、必要なのは1+2+3イコール6です。",
+      "say": "イは、カルクエックスに1を足した結果を、カルクエックスに入れる、という内容でした。1ずつ足すだけだと反復した回数、すなわちmaxが求まります。例えばmaxイコール3の場合、必要なのは1+2+3イコール6です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -249,10 +240,8 @@
       "id": "q64.20",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは、calcX へエヌ、という内容でした。calcXにnを直接代入すると、それまでの結果が毎回上書きされます。最後に残るのはmaxだけで、途中の値は合計されません。",
-      "transform_codes": [
-        "number_unit"
-      ],
+      "say": "エは、エヌの値を、そのままカルクエックスに入れる、という内容でした。calcXにnを直接代入すると、それまでの結果が毎回上書きされます。最後に残るのはmaxだけで、途中の値は合計されません。",
+      "transform_codes": [],
       "choice_label": "エ"
     },
     {
@@ -308,36 +297,6 @@
   ],
   "symbols": [
     {
-      "literal": "○",
-      "meaning": "原文の表記「○」",
-      "reading": "まる"
-    },
-    {
-      "literal": ":",
-      "meaning": "原文の表記「:」",
-      "reading": "、"
-    },
-    {
-      "literal": "←",
-      "meaning": "原文の表記「←」",
-      "reading": "へ"
-    },
-    {
-      "literal": "n",
-      "meaning": "原文の表記「n」",
-      "reading": "エヌ"
-    },
-    {
-      "literal": "a",
-      "meaning": "原文の表記「a」",
-      "reading": "エー"
-    },
-    {
-      "literal": "×",
-      "meaning": "原文の表記「×」",
-      "reading": "掛ける"
-    },
-    {
       "literal": "=",
       "meaning": "原文の表記「=」",
       "reading": "イコール"
@@ -352,7 +311,7 @@
         "q64.20"
       ],
       "kind": "compare",
-      "title": "関数 sigma",
+      "title": "整数の総和を返す関数",
       "rows": [
         [
           "ウ",

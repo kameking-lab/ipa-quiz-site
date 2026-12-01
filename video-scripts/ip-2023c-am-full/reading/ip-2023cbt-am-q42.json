@@ -12,7 +12,6 @@
       "b ソフトウェア間のインタフェースを確認する。",
       "c プログラムの内部パスを網羅的に確認する。",
       "| 単体テスト | 結合テスト | システムテスト",
-      "---|---|---|---",
       "ア | a | b | c",
       "イ | a | c | b",
       "ウ | b | a | c",
@@ -114,7 +113,7 @@
       "id": "q42.07",
       "role": "condition",
       "source_ref": "conditions[4]",
-      "say": "---、---、---、---。",
+      "say": "ア、エー、ビー、シー。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -125,7 +124,7 @@
       "id": "q42.08",
       "role": "condition",
       "source_ref": "conditions[5]",
-      "say": "ア、エー、ビー、シー。",
+      "say": "イ、エー、シー、ビー。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -136,7 +135,7 @@
       "id": "q42.09",
       "role": "condition",
       "source_ref": "conditions[6]",
-      "say": "イ、エー、シー、ビー。",
+      "say": "ウ、ビー、エー、シー。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -147,17 +146,6 @@
       "id": "q42.10",
       "role": "condition",
       "source_ref": "conditions[7]",
-      "say": "ウ、ビー、エー、シー。",
-      "transform_codes": [
-        "format",
-        "number_unit"
-      ],
-      "choice_label": null
-    },
-    {
-      "id": "q42.11",
-      "role": "condition",
-      "source_ref": "conditions[8]",
       "say": "エ、シー、ビー、エー。",
       "transform_codes": [
         "format",
@@ -166,7 +154,7 @@
       "choice_label": null
     },
     {
-      "id": "q42.12",
+      "id": "q42.11",
       "role": "choice",
       "source_ref": "choices[ア]",
       "say": "ア、単体テスト、 エー, 結合テスト、 ビー, システムテスト、 シー。",
@@ -178,7 +166,7 @@
       "choice_label": "ア"
     },
     {
-      "id": "q42.13",
+      "id": "q42.12",
       "role": "choice",
       "source_ref": "choices[イ]",
       "say": "イ、単体テスト、 エー, 結合テスト、 シー, システムテスト、 ビー。",
@@ -190,7 +178,7 @@
       "choice_label": "イ"
     },
     {
-      "id": "q42.14",
+      "id": "q42.13",
       "role": "choice",
       "source_ref": "choices[ウ]",
       "say": "ウ、単体テスト、 ビー, 結合テスト、 エー, システムテスト、 シー。",
@@ -202,7 +190,7 @@
       "choice_label": "ウ"
     },
     {
-      "id": "q42.15",
+      "id": "q42.14",
       "role": "choice",
       "source_ref": "choices[エ]",
       "say": "エ、単体テスト、 シー, 結合テスト、 ビー, システムテスト、 エー。",
@@ -214,7 +202,7 @@
       "choice_label": "エ"
     },
     {
-      "id": "q42.16",
+      "id": "q42.15",
       "role": "ask",
       "source_ref": "prompt",
       "say": "ソフトウェア開発について。適切な組合せはどれか。1つ選んでください。",
@@ -222,7 +210,7 @@
       "choice_label": null
     },
     {
-      "id": "q42.17",
+      "id": "q42.16",
       "role": "reveal",
       "source_ref": "choices[エ]",
       "say": "正解はエ。単体テスト、 シー, 結合テスト、 ビー, システムテスト、 エー。",
@@ -233,7 +221,7 @@
       "choice_label": "エ"
     },
     {
-      "id": "q42.18",
+      "id": "q42.17",
       "role": "reason",
       "source_ref": "choices[エ]",
       "say": "エは、単体テスト、 シー, 結合テスト、 ビー, システムテスト、 エー、という内容でした。単体では個別のプログラムの内部パスを確認し、結合ではソフトウェア間の接続を調べます。システム全体では、運用予定時間内に処理できるかを確かめます。",
@@ -243,7 +231,7 @@
       "choice_label": "エ"
     },
     {
-      "id": "q42.19",
+      "id": "q42.18",
       "role": "reason",
       "source_ref": "choices[ア]",
       "say": "アは、単体テスト、 エー, 結合テスト、 ビー, システムテスト、 シー、という内容でした。結合テストでソフトウェア間の接続を確かめるbは合っています。プログラム内部のパスを確認するcは単体テスト、システム全体の時間を測るaはシステムテストです。",
@@ -253,7 +241,7 @@
       "choice_label": "ア"
     },
     {
-      "id": "q42.20",
+      "id": "q42.19",
       "role": "reason",
       "source_ref": "choices[イ]",
       "say": "イは、単体テスト、 エー, 結合テスト、 シー, システムテスト、 ビー、という内容でした。システム全体が時間内に処理できるかはa、連携する機能のインタフェースを確認するのはbです。cの内部パスは単体のプログラムで確認します。",
@@ -263,7 +251,7 @@
       "choice_label": "イ"
     },
     {
-      "id": "q42.21",
+      "id": "q42.20",
       "role": "reason",
       "source_ref": "choices[ウ]",
       "say": "ウは、単体テスト、 ビー, 結合テスト、 エー, システムテスト、 シー、という内容でした。bは複数のソフトウェアをつないで確認する結合テストです。cは個々の内部処理を調べる単体テストで、運用を想定した全体の確認はaです。",
@@ -273,7 +261,7 @@
       "choice_label": "ウ"
     },
     {
-      "id": "q42.22",
+      "id": "q42.21",
       "role": "summary",
       "source_ref": "choices[エ]",
       "say": "したがって、それぞれの記述とテスト工程が正しく対応しているエが適切です。",
@@ -289,7 +277,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "q42.19"
+        "q42.18"
       ]
     },
     {
@@ -299,7 +287,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "q42.20"
+        "q42.19"
       ]
     },
     {
@@ -309,7 +297,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "q42.21"
+        "q42.20"
       ]
     },
     {
@@ -319,7 +307,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "q42.18"
+        "q42.17"
       ]
     }
   ],
@@ -355,11 +343,6 @@
       "reading": "、"
     },
     {
-      "literal": "|",
-      "meaning": "表の区切り",
-      "reading": "、"
-    },
-    {
       "literal": ":",
       "meaning": "原文の表記「:」",
       "reading": "、"
@@ -368,8 +351,8 @@
   "visuals": [
     {
       "after_segment": [
-        "q42.19",
-        "q42.21"
+        "q42.18",
+        "q42.20"
       ],
       "kind": "compare",
       "title": "ソフトウェア開発",
@@ -384,8 +367,8 @@
         ]
       ],
       "active": {
-        "q42.19": 0,
-        "q42.21": 1
+        "q42.18": 0,
+        "q42.20": 1
       }
     }
   ]

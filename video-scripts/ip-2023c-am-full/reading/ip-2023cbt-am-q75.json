@@ -12,7 +12,6 @@
       "(1)科目Xと科目Yの合計が120点以上である。",
       "(2)科目X又は科目Yのうち、少なくとも一つが100点である。",
       "A | B | C",
-      "---|---|---",
       "1 | 科目 X | 科目 Y | 合否",
       "2 | 50 | 80 | 合格"
     ],
@@ -46,7 +45,7 @@
       "id": "q75.01",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問75。基礎理論。",
+      "say": "問75。表計算での合否判定。",
       "transform_codes": [
         "format"
       ],
@@ -56,7 +55,7 @@
       "id": "q75.02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "表計算ソフトを用いて、二つの科目エックス, ワイの点数を評価して合否を判定する。それぞれの点数はワークシートのセルエー2, B2に入力する。合格判定条件 、1、 又は 、2、に該当するときはセルシーの2乗に“合格”,それ以外のときは“不合格”を表示する。セルシーの2乗に入力する式はどれか。",
+      "say": "表計算ソフトを用いて、二つの科目エックス, ワイの点数を評価して合否を判定する。それぞれの点数はワークシートのセルエー2, B2に入力する。合格判定条件 、1、 又は 、2、に該当するときはセルシーの2乗に、合格、それ以外のときは、不合格、を表示する。セルシーの2乗に入力する式はどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -68,9 +67,10 @@
       "id": "q75.03",
       "role": "condition",
       "source_ref": "conditions[0]",
-      "say": "〔合格判定条件〕。",
+      "say": "合格判定条件。",
       "transform_codes": [
-        "format"
+        "format",
+        "number_unit"
       ],
       "choice_label": null
     },
@@ -109,7 +109,7 @@
       "id": "q75.07",
       "role": "condition",
       "source_ref": "conditions[4]",
-      "say": "---、---、---。",
+      "say": "1、科目エックス、科目ワイ、合否。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -120,17 +120,6 @@
       "id": "q75.08",
       "role": "condition",
       "source_ref": "conditions[5]",
-      "say": "1、科目エックス、科目ワイ、合否。",
-      "transform_codes": [
-        "format",
-        "number_unit"
-      ],
-      "choice_label": null
-    },
-    {
-      "id": "q75.09",
-      "role": "condition",
-      "source_ref": "conditions[6]",
       "say": "2、50、80、合格。",
       "transform_codes": [
         "format",
@@ -139,55 +128,55 @@
       "choice_label": null
     },
     {
-      "id": "q75.10",
+      "id": "q75.09",
       "role": "choice",
       "source_ref": "choices[ア]",
-      "say": "ア、アイエフ(論理積(、エー2+ビー2、以上120, エー2イコール 100, ビー2イコール 100),'合格','不合格')。",
+      "say": "ア、アイエフ関数です。論理積で3つの条件をまとめます。セルA2とセルB2の合計が120以上。セルA2が100と等しい。セルB2が100と等しい。すべてを満たすとき合格、それ以外は不合格を表示します。",
       "transform_codes": [
         "format",
         "label",
-        "number_unit"
+        "figure"
       ],
       "choice_label": "ア"
     },
     {
-      "id": "q75.11",
+      "id": "q75.10",
       "role": "choice",
       "source_ref": "choices[イ]",
-      "say": "イ、アイエフ(論理積(、エー2+ビー2、以上120, エー2イコール 100, ビー2イコール 100),'不合格','合格')。",
+      "say": "イ、アイエフ関数です。論理積で3つの条件をまとめます。セルA2とセルB2の合計が120以上。セルA2が100と等しい。セルB2が100と等しい。すべてを満たすとき不合格、それ以外は合格を表示します。",
       "transform_codes": [
         "format",
         "label",
-        "number_unit"
+        "figure"
       ],
       "choice_label": "イ"
     },
     {
-      "id": "q75.12",
+      "id": "q75.11",
       "role": "choice",
       "source_ref": "choices[ウ]",
-      "say": "ウ、アイエフ(論理和(、エー2+ビー2、以上120, エー2イコール 100, ビー2イコール 100),'合格','不合格”)。",
+      "say": "ウ、アイエフ関数です。論理和で3つの条件をまとめます。セルA2とセルB2の合計が120以上。セルA2が100と等しい。セルB2が100と等しい。少なくとも1つ満たすとき合格、それ以外は不合格を表示します。",
       "transform_codes": [
         "format",
         "label",
-        "number_unit"
+        "figure"
       ],
       "choice_label": "ウ"
     },
     {
-      "id": "q75.13",
+      "id": "q75.12",
       "role": "choice",
       "source_ref": "choices[エ]",
-      "say": "エ、アイエフ(論理和(、エー2+ビー2、以上120, エー2イコール 100, ビー2イコール 100),'不合格','合格')。",
+      "say": "エ、アイエフ関数です。論理和で3つの条件をまとめます。セルA2とセルB2の合計が120以上。セルA2が100と等しい。セルB2が100と等しい。少なくとも1つ満たすとき不合格、それ以外は合格を表示します。",
       "transform_codes": [
         "format",
         "label",
-        "number_unit"
+        "figure"
       ],
       "choice_label": "エ"
     },
     {
-      "id": "q75.14",
+      "id": "q75.13",
       "role": "ask",
       "source_ref": "prompt",
       "say": "セルシーの2乗に入力する式はどれか。1つ選んでください。",
@@ -197,58 +186,49 @@
       "choice_label": null
     },
     {
-      "id": "q75.15",
+      "id": "q75.14",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。アイエフ(論理和(、エー2+ビー2、以上120, エー2イコール 100, ビー2イコール 100),'合格','不合格”)。",
+      "say": "正解はウ。アイエフ関数です。",
       "transform_codes": [
-        "label",
-        "number_unit"
+        "label"
       ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q75.15",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、アイエフ関数です、という内容でした。合計が120点以上、A2が100点、B2が100点のうち一つでも真なら、論理和が真になります。そのときIFが、合格、を表示します。",
+      "transform_codes": [],
       "choice_label": "ウ"
     },
     {
       "id": "q75.16",
       "role": "reason",
-      "source_ref": "choices[ウ]",
-      "say": "ウは、アイエフ(論理和(、エー2+ビー2、以上120, エー2イコール 100, ビー2イコール 100),'合格','不合格”)、という内容でした。合計が120点以上、A2が100点、B2が100点のうち一つでも真なら、論理和が真になります。そのときIFが、合格、を表示します。",
-      "transform_codes": [
-        "number_unit"
-      ],
-      "choice_label": "ウ"
+      "source_ref": "choices[ア]",
+      "say": "アは、アイエフ関数です、という内容でした。論理積では、合計120点以上に加え、両科目が100点でなければ合格しません。例えば50点と80点は合計で合格条件を満たしますが、この式では不合格です。",
+      "transform_codes": [],
+      "choice_label": "ア"
     },
     {
       "id": "q75.17",
       "role": "reason",
-      "source_ref": "choices[ア]",
-      "say": "アは、アイエフ(論理積(、エー2+ビー2、以上120, エー2イコール 100, ビー2イコール 100),'合格','不合格')、という内容でした。論理積では、合計120点以上に加え、両科目が100点でなければ合格しません。例えば50点と80点は合計で合格条件を満たしますが、この式では不合格です。",
-      "transform_codes": [
-        "number_unit"
-      ],
-      "choice_label": "ア"
+      "source_ref": "choices[イ]",
+      "say": "イは、アイエフ関数です、という内容でした。論理積が真になるのは全ての条件を満たす場合です。さらに真のときに不合格を表示するため、両科目が100点でも不合格になります。",
+      "transform_codes": [],
+      "choice_label": "イ"
     },
     {
       "id": "q75.18",
       "role": "reason",
-      "source_ref": "choices[イ]",
-      "say": "イは、アイエフ(論理積(、エー2+ビー2、以上120, エー2イコール 100, ビー2イコール 100),'不合格','合格')、という内容でした。論理積が真になるのは全ての条件を満たす場合です。さらに真のときに不合格を表示するため、両科目が100点でも不合格になります。",
-      "transform_codes": [
-        "number_unit"
-      ],
-      "choice_label": "イ"
-    },
-    {
-      "id": "q75.19",
-      "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは、アイエフ(論理和(、エー2+ビー2、以上120, エー2イコール 100, ビー2イコール 100),'不合格','合格')、という内容でした。条件を論理和でつなぐ点は合っていますが、表示結果が逆です。例えばA2が100点なら条件を満たすので、合格、を表示する必要があります。",
-      "transform_codes": [
-        "number_unit"
-      ],
+      "say": "エは、アイエフ関数です、という内容でした。条件を論理和でつなぐ点は合っていますが、表示結果が逆です。例えばA2が100点なら条件を満たすので、合格、を表示する必要があります。",
+      "transform_codes": [],
       "choice_label": "エ"
     },
     {
-      "id": "q75.20",
+      "id": "q75.19",
       "role": "summary",
       "source_ref": "choices[ウ]",
       "say": "原本では、不合格、も引用符で囲まれています。",
@@ -264,7 +244,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "q75.17"
+        "q75.16"
       ]
     },
     {
@@ -274,7 +254,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "q75.18"
+        "q75.17"
       ]
     },
     {
@@ -284,7 +264,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "q75.16"
+        "q75.15"
       ]
     },
     {
@@ -294,7 +274,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "q75.19"
+        "q75.18"
       ]
     }
   ],
@@ -320,6 +300,26 @@
       "reading": "エー2"
     },
     {
+      "literal": "“",
+      "meaning": "原文の表記「“」",
+      "reading": "、"
+    },
+    {
+      "literal": "”",
+      "meaning": "原文の表記「”」",
+      "reading": "、"
+    },
+    {
+      "literal": "〔",
+      "meaning": "原文の表記「〔」",
+      "reading": "、"
+    },
+    {
+      "literal": "〕",
+      "meaning": "原文の表記「〕」",
+      "reading": "、"
+    },
+    {
       "literal": "A",
       "meaning": "原文の表記「A」",
       "reading": "エー"
@@ -343,42 +343,17 @@
       "literal": " | ",
       "meaning": "表の区切り",
       "reading": "、"
-    },
-    {
-      "literal": "|",
-      "meaning": "表の区切り",
-      "reading": "、"
-    },
-    {
-      "literal": "IF",
-      "meaning": "原文の表記「IF」",
-      "reading": "アイエフ"
-    },
-    {
-      "literal": "B2",
-      "meaning": "原文の表記「B2」",
-      "reading": "ビー2"
-    },
-    {
-      "literal": "≥",
-      "meaning": "原文の表記「≥」",
-      "reading": "以上"
-    },
-    {
-      "literal": "=",
-      "meaning": "原文の表記「=」",
-      "reading": "イコール"
     }
   ],
   "visuals": [
     {
       "after_segment": [
+        "q75.16",
         "q75.17",
-        "q75.18",
-        "q75.19"
+        "q75.18"
       ],
       "kind": "compare",
-      "title": "基礎理論",
+      "title": "表計算での合否判定",
       "rows": [
         [
           "ア",
@@ -394,9 +369,9 @@
         ]
       ],
       "active": {
-        "q75.17": 0,
-        "q75.18": 1,
-        "q75.19": 2
+        "q75.16": 0,
+        "q75.17": 1,
+        "q75.18": 2
       }
     }
   ]

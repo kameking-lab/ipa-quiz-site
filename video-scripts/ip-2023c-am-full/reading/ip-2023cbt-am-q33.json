@@ -9,7 +9,6 @@
     "prompt": "製品を1個生産するのに部品aが2個、部品bが1個必要である。部品 aは1回の発注数量150個,調達期間1週間,部品 b は1回の発注数量100個,調達期間2週間の購買部品である。製品Aの6週間の生産計画と、部品a, 部品bの1週目の手持在庫が表のとおりであるとき、遅くとも何週目に部品を発注する必要があるか。ここで、部品の発注、納品はそれぞれ週の初めに行われるものとし、納品された部品はすぐに生産に利用できるものとする。",
     "conditions": [
       "週 | 1 | 2 | 3 | 4 | 5 | 6",
-      "---|---|---|---|---|---|---",
       "製品Aの生産個数 | 0 | 40 | 40 | 40 | 40 | 40",
       "部品a 所要数量 | 0 | 80 | 80 | 80 | 80 | 80",
       "部品a 手持在庫数量 | 250 | | | | |",
@@ -82,7 +81,7 @@
       "id": "q33.04",
       "role": "condition",
       "source_ref": "conditions[1]",
-      "say": "---、---、---、---、---、---、---。",
+      "say": "製品Aの生産個数、0、40、40、40、40、40。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -93,7 +92,7 @@
       "id": "q33.05",
       "role": "condition",
       "source_ref": "conditions[2]",
-      "say": "製品Aの生産個数、0、40、40、40、40、40。",
+      "say": "部品a 所要数量、0、80、80、80、80、80。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -104,7 +103,7 @@
       "id": "q33.06",
       "role": "condition",
       "source_ref": "conditions[3]",
-      "say": "部品a 所要数量、0、80、80、80、80、80。",
+      "say": "部品a 手持在庫数量、250。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -115,7 +114,7 @@
       "id": "q33.07",
       "role": "condition",
       "source_ref": "conditions[4]",
-      "say": "部品a 手持在庫数量、250。",
+      "say": "部品a 発注数量。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -126,7 +125,7 @@
       "id": "q33.08",
       "role": "condition",
       "source_ref": "conditions[5]",
-      "say": "部品a 発注数量。",
+      "say": "部品b 所要数量、0。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -137,7 +136,7 @@
       "id": "q33.09",
       "role": "condition",
       "source_ref": "conditions[6]",
-      "say": "部品b 所要数量、0。",
+      "say": "部品b 手持在庫数量、150。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -148,7 +147,7 @@
       "id": "q33.10",
       "role": "condition",
       "source_ref": "conditions[7]",
-      "say": "部品b 手持在庫数量、150。",
+      "say": "部品b 発注数量。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -159,17 +158,6 @@
       "id": "q33.11",
       "role": "condition",
       "source_ref": "conditions[8]",
-      "say": "部品b 発注数量。",
-      "transform_codes": [
-        "format",
-        "number_unit"
-      ],
-      "choice_label": null
-    },
-    {
-      "id": "q33.12",
-      "role": "condition",
-      "source_ref": "conditions[9]",
       "say": "注記網掛けの部分は、表示していない。",
       "transform_codes": [
         "format"
@@ -177,7 +165,7 @@
       "choice_label": null
     },
     {
-      "id": "q33.13",
+      "id": "q33.12",
       "role": "choice",
       "source_ref": "choices[ア]",
       "say": "ア、2。",
@@ -188,7 +176,7 @@
       "choice_label": "ア"
     },
     {
-      "id": "q33.14",
+      "id": "q33.13",
       "role": "choice",
       "source_ref": "choices[イ]",
       "say": "イ、3。",
@@ -199,7 +187,7 @@
       "choice_label": "イ"
     },
     {
-      "id": "q33.15",
+      "id": "q33.14",
       "role": "choice",
       "source_ref": "choices[ウ]",
       "say": "ウ、4。",
@@ -210,7 +198,7 @@
       "choice_label": "ウ"
     },
     {
-      "id": "q33.16",
+      "id": "q33.15",
       "role": "choice",
       "source_ref": "choices[エ]",
       "say": "エ、5。",
@@ -221,7 +209,7 @@
       "choice_label": "エ"
     },
     {
-      "id": "q33.17",
+      "id": "q33.16",
       "role": "ask",
       "source_ref": "prompt",
       "say": "ストラテジについて。条件に当てはまるものはどれか。1つ選んでください。",
@@ -229,7 +217,7 @@
       "choice_label": null
     },
     {
-      "id": "q33.18",
+      "id": "q33.17",
       "role": "reveal",
       "source_ref": "choices[イ]",
       "say": "正解はイ。3。",
@@ -239,7 +227,7 @@
       "choice_label": "イ"
     },
     {
-      "id": "q33.19",
+      "id": "q33.18",
       "role": "reason",
       "source_ref": "choices[イ]",
       "say": "イは、3、という内容でした。4週目終了時点で、部品bは150引く40掛ける3イコール30個です。5週目の40個に足りず、調達に2週間かかるので、遅くとも3週目に発注を始めます。",
@@ -249,7 +237,7 @@
       "choice_label": "イ"
     },
     {
-      "id": "q33.20",
+      "id": "q33.19",
       "role": "reason",
       "source_ref": "choices[ア]",
       "say": "アは、2、という内容でした。2週目に先に発注すれば間に合いますが、問われているのは最も遅い時期です。最初に期限を迎える部品bは3週目の発注で間に合います。",
@@ -257,7 +245,7 @@
       "choice_label": "ア"
     },
     {
-      "id": "q33.21",
+      "id": "q33.20",
       "role": "reason",
       "source_ref": "choices[ウ]",
       "say": "ウは、4、という内容でした。5週目に不足する部品aは、調達に1週間かかるため4週目の発注で間に合います。部品bは2週間かかるため、先に3週目に注文します。",
@@ -265,7 +253,7 @@
       "choice_label": "ウ"
     },
     {
-      "id": "q33.22",
+      "id": "q33.21",
       "role": "reason",
       "source_ref": "choices[エ]",
       "say": "エは、5、という内容でした。5週目は手持ちが初めて必要数に足りなくなる週です。週初に届くよう、部品aの注文は1週間、部品bの注文は2週間早めます。",
@@ -273,7 +261,7 @@
       "choice_label": "エ"
     },
     {
-      "id": "q33.23",
+      "id": "q33.22",
       "role": "summary",
       "source_ref": "choices[イ]",
       "say": "先に発注期限を迎えるbに合わせ、遅くとも3週目に部品の発注を始める必要があります。",
@@ -289,7 +277,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "q33.20"
+        "q33.19"
       ]
     },
     {
@@ -299,7 +287,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "q33.19"
+        "q33.18"
       ]
     },
     {
@@ -309,7 +297,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "q33.21"
+        "q33.20"
       ]
     },
     {
@@ -319,7 +307,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "q33.22"
+        "q33.21"
       ]
     }
   ],
@@ -335,12 +323,12 @@
       "reading": "、"
     },
     {
-      "literal": "|",
+      "literal": "| ",
       "meaning": "表の区切り",
       "reading": "、"
     },
     {
-      "literal": "| ",
+      "literal": "|",
       "meaning": "表の区切り",
       "reading": "、"
     },
@@ -363,10 +351,10 @@
   "visuals": [
     {
       "after_segment": [
+        "q33.18",
         "q33.19",
         "q33.20",
-        "q33.21",
-        "q33.22"
+        "q33.21"
       ],
       "kind": "compare",
       "title": "ストラテジ",
@@ -389,10 +377,10 @@
         ]
       ],
       "active": {
-        "q33.19": 0,
-        "q33.20": 1,
-        "q33.21": 2,
-        "q33.22": 3
+        "q33.18": 0,
+        "q33.19": 1,
+        "q33.20": 2,
+        "q33.21": 3
       }
     }
   ]

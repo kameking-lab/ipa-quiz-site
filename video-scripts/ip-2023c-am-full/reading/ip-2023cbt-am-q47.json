@@ -12,7 +12,6 @@
       "b ディスクの使用量が設定したしきい値に達したことを検出した後に、指定された担当者に通知するまでの時間",
       "c 不正アクセスの検知後に、指定された担当者に通知するまでの時間",
       "| サービス可用性管理 | 容量・能力管理 | 情報セキュリティ管理",
-      "---|---|---|---",
       "ア | a | b | c",
       "イ | a | c | b",
       "ウ | b | a | c",
@@ -114,7 +113,7 @@
       "id": "q47.07",
       "role": "condition",
       "source_ref": "conditions[4]",
-      "say": "---、---、---、---。",
+      "say": "ア、エー、ビー、シー。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -125,7 +124,7 @@
       "id": "q47.08",
       "role": "condition",
       "source_ref": "conditions[5]",
-      "say": "ア、エー、ビー、シー。",
+      "say": "イ、エー、シー、ビー。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -136,7 +135,7 @@
       "id": "q47.09",
       "role": "condition",
       "source_ref": "conditions[6]",
-      "say": "イ、エー、シー、ビー。",
+      "say": "ウ、ビー、エー、シー。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -147,17 +146,6 @@
       "id": "q47.10",
       "role": "condition",
       "source_ref": "conditions[7]",
-      "say": "ウ、ビー、エー、シー。",
-      "transform_codes": [
-        "format",
-        "number_unit"
-      ],
-      "choice_label": null
-    },
-    {
-      "id": "q47.11",
-      "role": "condition",
-      "source_ref": "conditions[8]",
       "say": "エ、シー、ビー、エー。",
       "transform_codes": [
         "format",
@@ -166,7 +154,7 @@
       "choice_label": null
     },
     {
-      "id": "q47.12",
+      "id": "q47.11",
       "role": "choice",
       "source_ref": "choices[ア]",
       "say": "ア、サービス可用性管理、 エー, 容量、能力管理、 ビー, 情報セキュリティ管理、 シー。",
@@ -178,7 +166,7 @@
       "choice_label": "ア"
     },
     {
-      "id": "q47.13",
+      "id": "q47.12",
       "role": "choice",
       "source_ref": "choices[イ]",
       "say": "イ、サービス可用性管理、 エー, 容量、能力管理、 シー, 情報セキュリティ管理、 ビー。",
@@ -190,7 +178,7 @@
       "choice_label": "イ"
     },
     {
-      "id": "q47.14",
+      "id": "q47.13",
       "role": "choice",
       "source_ref": "choices[ウ]",
       "say": "ウ、サービス可用性管理、 ビー, 容量、能力管理、 エー, 情報セキュリティ管理、 シー。",
@@ -202,7 +190,7 @@
       "choice_label": "ウ"
     },
     {
-      "id": "q47.15",
+      "id": "q47.14",
       "role": "choice",
       "source_ref": "choices[エ]",
       "say": "エ、サービス可用性管理、 シー, 容量、能力管理、 ビー, 情報セキュリティ管理、 エー。",
@@ -214,7 +202,7 @@
       "choice_label": "エ"
     },
     {
-      "id": "q47.16",
+      "id": "q47.15",
       "role": "ask",
       "source_ref": "prompt",
       "say": "マネジメントについて。適切な組合せはどれか。1つ選んでください。",
@@ -222,7 +210,7 @@
       "choice_label": null
     },
     {
-      "id": "q47.17",
+      "id": "q47.16",
       "role": "reveal",
       "source_ref": "choices[ア]",
       "say": "正解はア。サービス可用性管理、 エー, 容量、能力管理、 ビー, 情報セキュリティ管理、 シー。",
@@ -233,7 +221,7 @@
       "choice_label": "ア"
     },
     {
-      "id": "q47.18",
+      "id": "q47.17",
       "role": "reason",
       "source_ref": "choices[ア]",
       "say": "情報セキュリティは、情報が漏れたり、書き換えられたりするのを防ぎ、必要なとき使えるようにすることです。",
@@ -241,7 +229,7 @@
       "choice_label": "ア"
     },
     {
-      "id": "q47.19",
+      "id": "q47.18",
       "role": "reason",
       "source_ref": "choices[ア]",
       "say": "アは、サービス可用性管理、 エー, 容量、能力管理、 ビー, 情報セキュリティ管理、 シー、という内容でした。サーバの稼働時間は可用性、ディスク使用量のしきい値は容量、能力、不正アクセスの検知と連絡は情報セキュリティの管理に関係します。",
@@ -251,7 +239,7 @@
       "choice_label": "ア"
     },
     {
-      "id": "q47.20",
+      "id": "q47.19",
       "role": "reason",
       "source_ref": "choices[イ]",
       "say": "イは、サービス可用性管理、 エー, 容量、能力管理、 シー, 情報セキュリティ管理、 ビー、という内容でした。aは可用性管理ですが、cの不正アクセスは情報の安全に関わります。ディスク容量が足りなくなる前に担当者に知らせるbが容量、能力管理です。",
@@ -261,7 +249,7 @@
       "choice_label": "イ"
     },
     {
-      "id": "q47.21",
+      "id": "q47.20",
       "role": "reason",
       "source_ref": "choices[ウ]",
       "say": "ウは、サービス可用性管理、 ビー, 容量、能力管理、 エー, 情報セキュリティ管理、 シー、という内容でした。bはストレージの余裕を管理する取組です。利用者が使える状態にある時間を扱う可用性管理は、サーバの稼働時間を示すaです。",
@@ -271,7 +259,7 @@
       "choice_label": "ウ"
     },
     {
-      "id": "q47.22",
+      "id": "q47.21",
       "role": "reason",
       "source_ref": "choices[エ]",
       "say": "エは、サービス可用性管理、 シー, 容量、能力管理、 ビー, 情報セキュリティ管理、 エー、という内容でした。bの容量、能力管理は合っています。稼働時間を測るaが可用性であり、不正アクセスを検知して知らせるcが情報セキュリティです。",
@@ -281,7 +269,7 @@
       "choice_label": "エ"
     },
     {
-      "id": "q47.23",
+      "id": "q47.22",
       "role": "summary",
       "source_ref": "choices[ア]",
       "say": "この組合せが適切であるためアが正解です。",
@@ -297,7 +285,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "q47.19"
+        "q47.18"
       ]
     },
     {
@@ -307,7 +295,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "q47.20"
+        "q47.19"
       ]
     },
     {
@@ -317,7 +305,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "q47.21"
+        "q47.20"
       ]
     },
     {
@@ -327,7 +315,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "q47.22"
+        "q47.21"
       ]
     }
   ],
@@ -373,11 +361,6 @@
       "reading": "、"
     },
     {
-      "literal": "|",
-      "meaning": "表の区切り",
-      "reading": "、"
-    },
-    {
       "literal": ":",
       "meaning": "原文の表記「:」",
       "reading": "、"
@@ -386,9 +369,9 @@
   "visuals": [
     {
       "after_segment": [
+        "q47.19",
         "q47.20",
-        "q47.21",
-        "q47.22"
+        "q47.21"
       ],
       "kind": "compare",
       "title": "マネジメント",
@@ -407,9 +390,9 @@
         ]
       ],
       "active": {
-        "q47.20": 0,
-        "q47.21": 1,
-        "q47.22": 2
+        "q47.19": 0,
+        "q47.20": 1,
+        "q47.21": 2
       }
     }
   ]

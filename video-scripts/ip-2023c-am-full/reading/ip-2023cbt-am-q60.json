@@ -51,7 +51,7 @@
       "id": "q60.01",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問60。手続 printArray。",
+      "say": "問60。配列の並べ替え。",
       "transform_codes": [
         "format"
       ],
@@ -72,9 +72,9 @@
       "id": "q60.03",
       "role": "condition",
       "source_ref": "conditions[0]",
-      "say": "プログラム。",
+      "say": "プログラムを読みます。",
       "transform_codes": [
-        "format"
+        "formula"
       ],
       "choice_label": null
     },
@@ -82,9 +82,9 @@
       "id": "q60.04",
       "role": "condition",
       "source_ref": "conditions[1]",
-      "say": "まるprintArray。",
+      "say": "手続きの名前はプリント、アレイです。",
       "transform_codes": [
-        "format",
+        "formula",
         "number_unit"
       ],
       "choice_label": null
@@ -93,10 +93,9 @@
       "id": "q60.05",
       "role": "condition",
       "source_ref": "conditions[2]",
-      "say": "整数型、エヌ, エム。",
+      "say": "整数型の変数エヌとエムを使います。",
       "transform_codes": [
-        "format",
-        "number_unit"
+        "formula"
       ],
       "choice_label": null
     },
@@ -104,9 +103,9 @@
       "id": "q60.06",
       "role": "condition",
       "source_ref": "conditions[3]",
-      "say": "整数型の配列、 integerArray へ 、2, 4, 1, 3。",
+      "say": "整数型の配列インテジャー、アレイの初期値は、順に2、4、1、3です。",
       "transform_codes": [
-        "format",
+        "formula",
         "number_unit"
       ],
       "choice_label": null
@@ -115,9 +114,9 @@
       "id": "q60.07",
       "role": "condition",
       "source_ref": "conditions[4]",
-      "say": "for (nを1から 、integerArray の要素数 - 1、 まで1ずつ増やす)。",
+      "say": "エヌを1から、配列の要素数から1を引いた数まで、1ずつ増やして繰り返します。",
       "transform_codes": [
-        "format"
+        "formula"
       ],
       "choice_label": null
     },
@@ -125,10 +124,9 @@
       "id": "q60.08",
       "role": "condition",
       "source_ref": "conditions[5]",
-      "say": "for (mを1から 、integerArray の要素数 -エヌ、まで1ずつ増やす)。",
+      "say": "その中でエムを1から、配列の要素数からエヌを引いた数まで、1ずつ増やして繰り返します。",
       "transform_codes": [
-        "format",
-        "number_unit"
+        "formula"
       ],
       "choice_label": null
     },
@@ -136,10 +134,9 @@
       "id": "q60.09",
       "role": "condition",
       "source_ref": "conditions[6]",
-      "say": "if 、integerArray 、エム、 より大きい integerArray、エム + 1。",
+      "say": "配列のエム番目の値が、エムに1を足した番目の値より大きい場合にだけ、次の処理をします。",
       "transform_codes": [
-        "format",
-        "number_unit"
+        "formula"
       ],
       "choice_label": null
     },
@@ -147,10 +144,9 @@
       "id": "q60.10",
       "role": "condition",
       "source_ref": "conditions[7]",
-      "say": "integerArray、エム、 と integerArray 、エム + 1、の値を入れ替える。",
+      "say": "配列のエム番目と、エムに1を足した番目の値を入れ替えます。",
       "transform_codes": [
-        "format",
-        "number_unit"
+        "formula"
       ],
       "choice_label": null
     },
@@ -158,9 +154,9 @@
       "id": "q60.11",
       "role": "condition",
       "source_ref": "conditions[8]",
-      "say": "endif。",
+      "say": "大小を調べる条件分岐はここまでです。",
       "transform_codes": [
-        "format"
+        "formula"
       ],
       "choice_label": null
     },
@@ -168,9 +164,9 @@
       "id": "q60.12",
       "role": "condition",
       "source_ref": "conditions[9]",
-      "say": "endfor。",
+      "say": "エムについての繰返しはここまでです。",
       "transform_codes": [
-        "format"
+        "formula"
       ],
       "choice_label": null
     },
@@ -178,9 +174,9 @@
       "id": "q60.13",
       "role": "condition",
       "source_ref": "conditions[10]",
-      "say": "endfor。",
+      "say": "エヌについての繰返しはここまでです。",
       "transform_codes": [
-        "format"
+        "formula"
       ],
       "choice_label": null
     },
@@ -188,9 +184,9 @@
       "id": "q60.14",
       "role": "condition",
       "source_ref": "conditions[11]",
-      "say": "integerArray の全ての要素を先頭から順にコンマ区切りで出力する。",
+      "say": "配列の全ての要素を、先頭から順にコンマで区切って出力します。",
       "transform_codes": [
-        "format"
+        "formula"
       ],
       "choice_label": null
     },
@@ -341,34 +337,9 @@
   ],
   "symbols": [
     {
-      "literal": "○",
-      "meaning": "原文の表記「○」",
-      "reading": "まる"
-    },
-    {
-      "literal": "n",
-      "meaning": "原文の表記「n」",
-      "reading": "エヌ"
-    },
-    {
-      "literal": "m",
-      "meaning": "原文の表記「m」",
-      "reading": "エム"
-    },
-    {
-      "literal": ":",
-      "meaning": "原文の表記「:」",
+      "literal": "・",
+      "meaning": "原文の表記「・」",
       "reading": "、"
-    },
-    {
-      "literal": "←",
-      "meaning": "原文の表記「←」",
-      "reading": "へ"
-    },
-    {
-      "literal": ">",
-      "meaning": "原文の表記「>」",
-      "reading": "より大きい"
     }
   ],
   "visuals": [
@@ -379,7 +350,7 @@
         "q60.24"
       ],
       "kind": "compare",
-      "title": "手続 printArray",
+      "title": "配列の並べ替え",
       "rows": [
         [
           "ア",

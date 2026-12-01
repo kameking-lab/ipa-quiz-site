@@ -11,7 +11,6 @@
       "単位枚",
       "機械学習モデルによる判定",
       "| 不良品 | 良品",
-      "---|---|---",
       "品質管理担当者による判定 不良品 | 5 | 5",
       "品質管理担当者による判定 良品 | 15 | 75"
     ],
@@ -97,7 +96,7 @@
       "id": "q76.06",
       "role": "condition",
       "source_ref": "conditions[3]",
-      "say": "---、---、---。",
+      "say": "品質管理担当者による判定不良品、5、5。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -108,17 +107,6 @@
       "id": "q76.07",
       "role": "condition",
       "source_ref": "conditions[4]",
-      "say": "品質管理担当者による判定不良品、5、5。",
-      "transform_codes": [
-        "format",
-        "number_unit"
-      ],
-      "choice_label": null
-    },
-    {
-      "id": "q76.08",
-      "role": "condition",
-      "source_ref": "conditions[5]",
       "say": "品質管理担当者による判定良品、15、75。",
       "transform_codes": [
         "format",
@@ -127,7 +115,7 @@
       "choice_label": null
     },
     {
-      "id": "q76.09",
+      "id": "q76.08",
       "role": "choice",
       "source_ref": "choices[ア]",
       "say": "ア、0.05。",
@@ -138,7 +126,7 @@
       "choice_label": "ア"
     },
     {
-      "id": "q76.10",
+      "id": "q76.09",
       "role": "choice",
       "source_ref": "choices[イ]",
       "say": "イ、0.25。",
@@ -149,7 +137,7 @@
       "choice_label": "イ"
     },
     {
-      "id": "q76.11",
+      "id": "q76.10",
       "role": "choice",
       "source_ref": "choices[ウ]",
       "say": "ウ、0.50。",
@@ -160,7 +148,7 @@
       "choice_label": "ウ"
     },
     {
-      "id": "q76.12",
+      "id": "q76.11",
       "role": "choice",
       "source_ref": "choices[エ]",
       "say": "エ、0.80。",
@@ -171,7 +159,7 @@
       "choice_label": "エ"
     },
     {
-      "id": "q76.13",
+      "id": "q76.12",
       "role": "ask",
       "source_ref": "prompt",
       "say": "基礎理論について。条件に当てはまるものはどれか。1つ選んでください。",
@@ -179,7 +167,7 @@
       "choice_label": null
     },
     {
-      "id": "q76.14",
+      "id": "q76.13",
       "role": "reveal",
       "source_ref": "choices[ウ]",
       "say": "正解はウ。0.50。",
@@ -189,7 +177,7 @@
       "choice_label": "ウ"
     },
     {
-      "id": "q76.15",
+      "id": "q76.14",
       "role": "reason",
       "source_ref": "choices[ウ]",
       "say": "機械学習は、データの例から規則性を見つける技術です。",
@@ -197,7 +185,7 @@
       "choice_label": "ウ"
     },
     {
-      "id": "q76.16",
+      "id": "q76.15",
       "role": "reason",
       "source_ref": "choices[ウ]",
       "say": "ウは、0.50、という内容でした。担当者が不良品としたのは5+5イコール10枚です。この中でモデルも不良品と判定したのは5枚なので、再現率は5割る10イコール0.50です。",
@@ -207,7 +195,7 @@
       "choice_label": "ウ"
     },
     {
-      "id": "q76.17",
+      "id": "q76.16",
       "role": "reason",
       "source_ref": "choices[ア]",
       "say": "アは、0.05、という内容でした。0.05は正しく不良品と判定できた5枚を、テスト全体の100枚で割った値です。再現率の分母は、担当者が不良品と判定した10枚です。",
@@ -215,7 +203,7 @@
       "choice_label": "ア"
     },
     {
-      "id": "q76.18",
+      "id": "q76.17",
       "role": "reason",
       "source_ref": "choices[イ]",
       "say": "イは、0.25、という内容でした。0.25は、不良品と予測した20枚のうち正しかった5枚の割合で、適合率です。再現率では、担当者が不良品とした枚数を分母にします。",
@@ -223,7 +211,7 @@
       "choice_label": "イ"
     },
     {
-      "id": "q76.19",
+      "id": "q76.18",
       "role": "reason",
       "source_ref": "choices[エ]",
       "say": "エは、0.80、という内容でした。0.80は、モデルと担当者の判定が一致した5+75イコール80枚を全100枚で割った正解率です。見逃さなかった不良品の割合とは異なります。",
@@ -233,7 +221,7 @@
       "choice_label": "エ"
     },
     {
-      "id": "q76.20",
+      "id": "q76.19",
       "role": "summary",
       "source_ref": "choices[ウ]",
       "say": "このうち機械学習モデルが不良品と判定したのは5枚なので、再現率は10分の5イコール0.50となります。",
@@ -251,7 +239,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "q76.17"
+        "q76.16"
       ]
     },
     {
@@ -261,7 +249,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "q76.18"
+        "q76.17"
       ]
     },
     {
@@ -271,7 +259,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "q76.16"
+        "q76.15"
       ]
     },
     {
@@ -281,7 +269,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "q76.19"
+        "q76.18"
       ]
     }
   ],
@@ -293,11 +281,6 @@
     },
     {
       "literal": " | ",
-      "meaning": "表の区切り",
-      "reading": "、"
-    },
-    {
-      "literal": "|",
       "meaning": "表の区切り",
       "reading": "、"
     },
@@ -320,9 +303,9 @@
   "visuals": [
     {
       "after_segment": [
+        "q76.15",
         "q76.16",
-        "q76.17",
-        "q76.18"
+        "q76.17"
       ],
       "kind": "compare",
       "title": "基礎理論",
@@ -341,9 +324,9 @@
         ]
       ],
       "active": {
-        "q76.16": 0,
-        "q76.17": 1,
-        "q76.18": 2
+        "q76.15": 0,
+        "q76.16": 1,
+        "q76.17": 2
       }
     }
   ]

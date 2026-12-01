@@ -10,7 +10,6 @@
     "conditions": [
       "会員管理",
       "店舗コード | 店舗名 | 会員番号 | 会員名 | 会員種別コード | 会員種別名",
-      "---|---|---|---|---|---",
       "001 | 札幌 | 1 | 試験 花子 | 02 | ゴールド",
       "001 | 札幌 | 2 | 情報 太郎 | 02 | ゴールド",
       "002 | 東京 | 1 | 高度 次郎 | 03 | 一般",
@@ -18,22 +17,16 @@
       "003 | 大阪 | 1 | 午前 桜子 | 03 | 一般",
       "店舗",
       "店舗コード | 店舗名",
-      "---|---",
       "会員種別",
       "会員種別コード | 会員種別名",
-      "---|---",
       "ア",
       "会員番号 | 会員名",
-      "---|---",
       "イ",
       "会員番号 | 会員名 | 会員種別コード",
-      "---|---|---",
       "ウ",
       "会員番号 | 店舗コード | 会員名",
-      "---|---|---",
       "エ",
-      "会員番号 | 店舗コード | 会員名 | 会員種別コード",
-      "---|---|---|---"
+      "会員番号 | 店舗コード | 会員名 | 会員種別コード"
     ],
     "choices": [
       {
@@ -75,10 +68,11 @@
       "id": "q59.02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "関係データベースで管理された“会員管理”表を正規化して,“店舗”表,“会員種別”表及び“会員”表に分割した。“会員”表として、適切なものはどれか。ここで、表中の下線は主キーを表し、一人の会員が複数の店舗に登録した場合は、会員番号を店舗ごとに付与するものとする。",
+      "say": "関係データベースで管理された、会員管理、表を正規化して、店舗、表、会員種別、表及び、会員、表に分割した。、会員、表として、適切なものはどれか。ここで、表中の下線は主キーを表し、一人の会員が複数の店舗に登録した場合は、会員番号を店舗ごとに付与するものとする。",
       "transform_codes": [
         "format",
-        "oral_reference"
+        "oral_reference",
+        "number_unit"
       ],
       "choice_label": null
     },
@@ -107,7 +101,7 @@
       "id": "q59.05",
       "role": "condition",
       "source_ref": "conditions[2]",
-      "say": "---、---、---、---、---、---。",
+      "say": "001、札幌、1、試験花子、02、ゴールド。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -118,7 +112,7 @@
       "id": "q59.06",
       "role": "condition",
       "source_ref": "conditions[3]",
-      "say": "001、札幌、1、試験花子、02、ゴールド。",
+      "say": "001、札幌、2、情報太郎、02、ゴールド。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -129,7 +123,7 @@
       "id": "q59.07",
       "role": "condition",
       "source_ref": "conditions[4]",
-      "say": "001、札幌、2、情報太郎、02、ゴールド。",
+      "say": "002、東京、1、高度次郎、03、一般。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -140,7 +134,7 @@
       "id": "q59.08",
       "role": "condition",
       "source_ref": "conditions[5]",
-      "say": "002、東京、1、高度次郎、03、一般。",
+      "say": "002、東京、2、午前桜子、01、プラチナ。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -151,7 +145,7 @@
       "id": "q59.09",
       "role": "condition",
       "source_ref": "conditions[6]",
-      "say": "002、東京、2、午前桜子、01、プラチナ。",
+      "say": "003、大阪、1、午前桜子、03、一般。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -162,17 +156,6 @@
       "id": "q59.10",
       "role": "condition",
       "source_ref": "conditions[7]",
-      "say": "003、大阪、1、午前桜子、03、一般。",
-      "transform_codes": [
-        "format",
-        "number_unit"
-      ],
-      "choice_label": null
-    },
-    {
-      "id": "q59.11",
-      "role": "condition",
-      "source_ref": "conditions[8]",
       "say": "店舗。",
       "transform_codes": [
         "format"
@@ -180,9 +163,9 @@
       "choice_label": null
     },
     {
-      "id": "q59.12",
+      "id": "q59.11",
       "role": "condition",
-      "source_ref": "conditions[9]",
+      "source_ref": "conditions[8]",
       "say": "店舗コード、店舗名。",
       "transform_codes": [
         "format",
@@ -191,10 +174,20 @@
       "choice_label": null
     },
     {
+      "id": "q59.12",
+      "role": "condition",
+      "source_ref": "conditions[9]",
+      "say": "会員種別。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
       "id": "q59.13",
       "role": "condition",
       "source_ref": "conditions[10]",
-      "say": "---、---。",
+      "say": "会員種別コード、会員種別名。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -205,7 +198,7 @@
       "id": "q59.14",
       "role": "condition",
       "source_ref": "conditions[11]",
-      "say": "会員種別。",
+      "say": "ア。",
       "transform_codes": [
         "format"
       ],
@@ -215,7 +208,7 @@
       "id": "q59.15",
       "role": "condition",
       "source_ref": "conditions[12]",
-      "say": "会員種別コード、会員種別名。",
+      "say": "会員番号、会員名。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -226,10 +219,9 @@
       "id": "q59.16",
       "role": "condition",
       "source_ref": "conditions[13]",
-      "say": "---、---。",
+      "say": "イ。",
       "transform_codes": [
-        "format",
-        "number_unit"
+        "format"
       ],
       "choice_label": null
     },
@@ -237,17 +229,7 @@
       "id": "q59.17",
       "role": "condition",
       "source_ref": "conditions[14]",
-      "say": "ア。",
-      "transform_codes": [
-        "format"
-      ],
-      "choice_label": null
-    },
-    {
-      "id": "q59.18",
-      "role": "condition",
-      "source_ref": "conditions[15]",
-      "say": "会員番号、会員名。",
+      "say": "会員番号、会員名、会員種別コード。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -255,10 +237,20 @@
       "choice_label": null
     },
     {
+      "id": "q59.18",
+      "role": "condition",
+      "source_ref": "conditions[15]",
+      "say": "ウ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
       "id": "q59.19",
       "role": "condition",
       "source_ref": "conditions[16]",
-      "say": "---、---。",
+      "say": "会員番号、店舗コード、会員名。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -269,7 +261,7 @@
       "id": "q59.20",
       "role": "condition",
       "source_ref": "conditions[17]",
-      "say": "イ。",
+      "say": "エ。",
       "transform_codes": [
         "format"
       ],
@@ -279,70 +271,6 @@
       "id": "q59.21",
       "role": "condition",
       "source_ref": "conditions[18]",
-      "say": "会員番号、会員名、会員種別コード。",
-      "transform_codes": [
-        "format",
-        "number_unit"
-      ],
-      "choice_label": null
-    },
-    {
-      "id": "q59.22",
-      "role": "condition",
-      "source_ref": "conditions[19]",
-      "say": "---、---、---。",
-      "transform_codes": [
-        "format",
-        "number_unit"
-      ],
-      "choice_label": null
-    },
-    {
-      "id": "q59.23",
-      "role": "condition",
-      "source_ref": "conditions[20]",
-      "say": "ウ。",
-      "transform_codes": [
-        "format"
-      ],
-      "choice_label": null
-    },
-    {
-      "id": "q59.24",
-      "role": "condition",
-      "source_ref": "conditions[21]",
-      "say": "会員番号、店舗コード、会員名。",
-      "transform_codes": [
-        "format",
-        "number_unit"
-      ],
-      "choice_label": null
-    },
-    {
-      "id": "q59.25",
-      "role": "condition",
-      "source_ref": "conditions[22]",
-      "say": "---、---、---。",
-      "transform_codes": [
-        "format",
-        "number_unit"
-      ],
-      "choice_label": null
-    },
-    {
-      "id": "q59.26",
-      "role": "condition",
-      "source_ref": "conditions[23]",
-      "say": "エ。",
-      "transform_codes": [
-        "format"
-      ],
-      "choice_label": null
-    },
-    {
-      "id": "q59.27",
-      "role": "condition",
-      "source_ref": "conditions[24]",
       "say": "会員番号、店舗コード、会員名、会員種別コード。",
       "transform_codes": [
         "format",
@@ -351,18 +279,7 @@
       "choice_label": null
     },
     {
-      "id": "q59.28",
-      "role": "condition",
-      "source_ref": "conditions[25]",
-      "say": "---、---、---、---。",
-      "transform_codes": [
-        "format",
-        "number_unit"
-      ],
-      "choice_label": null
-    },
-    {
-      "id": "q59.29",
+      "id": "q59.22",
       "role": "choice",
       "source_ref": "choices[ア]",
       "say": "ア、会員番号, 会員名。",
@@ -373,7 +290,7 @@
       "choice_label": "ア"
     },
     {
-      "id": "q59.30",
+      "id": "q59.23",
       "role": "choice",
       "source_ref": "choices[イ]",
       "say": "イ、会員番号, 会員名, 会員種別コード。",
@@ -384,7 +301,7 @@
       "choice_label": "イ"
     },
     {
-      "id": "q59.31",
+      "id": "q59.24",
       "role": "choice",
       "source_ref": "choices[ウ]",
       "say": "ウ、会員番号, 店舗コード, 会員名。",
@@ -395,7 +312,7 @@
       "choice_label": "ウ"
     },
     {
-      "id": "q59.32",
+      "id": "q59.25",
       "role": "choice",
       "source_ref": "choices[エ]",
       "say": "エ、会員番号, 店舗コード, 会員名, 会員種別コード。",
@@ -406,15 +323,17 @@
       "choice_label": "エ"
     },
     {
-      "id": "q59.33",
+      "id": "q59.26",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "“会員”表として、適切なものはどれか。1つ選んでください。",
-      "transform_codes": [],
+      "say": "会員、表として、適切なものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "number_unit"
+      ],
       "choice_label": null
     },
     {
-      "id": "q59.34",
+      "id": "q59.27",
       "role": "reveal",
       "source_ref": "choices[エ]",
       "say": "正解はエ。会員番号, 店舗コード, 会員名, 会員種別コード。",
@@ -424,7 +343,7 @@
       "choice_label": "エ"
     },
     {
-      "id": "q59.35",
+      "id": "q59.28",
       "role": "reason",
       "source_ref": "choices[エ]",
       "say": "データベースは、後から探したり更新したりしやすく整理したデータの集まりです。",
@@ -432,7 +351,7 @@
       "choice_label": "エ"
     },
     {
-      "id": "q59.36",
+      "id": "q59.29",
       "role": "reason",
       "source_ref": "choices[エ]",
       "say": "エは、会員番号, 店舗コード, 会員名, 会員種別コード、という内容でした。店舗コードと会員番号を組み合わせて、店舗ごとの会員を特定します。さらに会員種別コードを残せば、種別表の名称などを参照できます。",
@@ -440,7 +359,7 @@
       "choice_label": "エ"
     },
     {
-      "id": "q59.37",
+      "id": "q59.30",
       "role": "reason",
       "source_ref": "choices[ア]",
       "say": "アは、会員番号, 会員名、という内容でした。会員番号は店舗ごとに割り当てられるので、番号だけでは例えば別の店舗の会員番号1を区別できません。店舗コードと会員種別コードも必要です。",
@@ -448,7 +367,7 @@
       "choice_label": "ア"
     },
     {
-      "id": "q59.38",
+      "id": "q59.31",
       "role": "reason",
       "source_ref": "choices[イ]",
       "say": "イは、会員番号, 会員名, 会員種別コード、という内容でした。会員種別コードがあれば種別表と結べますが、店舗コードがないため、店舗の異なる同じ会員番号を一意に識別できません。",
@@ -456,7 +375,7 @@
       "choice_label": "イ"
     },
     {
-      "id": "q59.39",
+      "id": "q59.32",
       "role": "reason",
       "source_ref": "choices[ウ]",
       "say": "ウは、会員番号, 店舗コード, 会員名、という内容でした。店舗コードと会員番号がそろうため会員を識別できます。ただし会員種別コードがないので、その会員の種別を会員種別表から取得できません。",
@@ -464,7 +383,7 @@
       "choice_label": "ウ"
     },
     {
-      "id": "q59.40",
+      "id": "q59.33",
       "role": "summary",
       "source_ref": "choices[エ]",
       "say": "元の、会員管理、表の主キーは、店舗コード、と、会員番号、の複合キーです。",
@@ -480,7 +399,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "q59.37"
+        "q59.30"
       ]
     },
     {
@@ -490,7 +409,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "q59.38"
+        "q59.31"
       ]
     },
     {
@@ -500,7 +419,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "q59.39"
+        "q59.32"
       ]
     },
     {
@@ -510,18 +429,23 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "q59.36"
+        "q59.29"
       ]
     }
   ],
   "symbols": [
     {
-      "literal": " | ",
-      "meaning": "表の区切り",
+      "literal": "“",
+      "meaning": "原文の表記「“」",
       "reading": "、"
     },
     {
-      "literal": "|",
+      "literal": "”",
+      "meaning": "原文の表記「”」",
+      "reading": "、"
+    },
+    {
+      "literal": " | ",
       "meaning": "表の区切り",
       "reading": "、"
     }
@@ -529,8 +453,8 @@
   "visuals": [
     {
       "after_segment": [
-        "q59.36",
-        "q59.39"
+        "q59.29",
+        "q59.32"
       ],
       "kind": "compare",
       "title": "データベース",
@@ -545,8 +469,8 @@
         ]
       ],
       "active": {
-        "q59.36": 0,
-        "q59.39": 1
+        "q59.29": 0,
+        "q59.32": 1
       }
     }
   ]
