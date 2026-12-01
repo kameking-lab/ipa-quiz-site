@@ -1,0 +1,270 @@
+{
+  "question_id": "kogai-taiki-gairon-2026-annual-gakka-q7",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R08_02.pdf#page=6",
+    "answer_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "石綿（アスベスト）に関する記述として、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "天然に産する繊維状けい酸塩鉱物のうち、6種類の鉱物が石綿とされている。"
+      },
+      {
+        "label_official": "2",
+        "text": "石綿暴露作業に従事すると、石綿肺、肺がん、胸膜等の中皮腫などの発生の危険度が高まる。"
+      },
+      {
+        "label_official": "3",
+        "text": "石綿暴露による肺がんの危険度は、喫煙が加わると有意に高まる。"
+      },
+      {
+        "label_official": "4",
+        "text": "アモサイトやクロシドライトは、クリソタイルに比べて、中皮腫発生の危険度が高いとされている。"
+      },
+      {
+        "label_official": "5",
+        "text": "我が国では、石綿及び石綿をその重量の0.05％を超えて含有する製剤その他の物の製造、輸入、譲渡、提供又は使用が原則禁止されている。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "石綿について、誤っている記述はどれですか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問七。石綿。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "石綿、アスベスト、に関する記述として、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番、天然に産する繊維状けい酸塩鉱物のうち、六種類の鉱物が石綿とされている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番、石綿暴露作業に従事すると、石綿肺、肺がん、胸膜等の中皮腫などの発生の危険度が高まる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番、石綿暴露による肺がんの危険度は、喫煙が加わると有意に高まる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番、アモサイトやクロシドライトは、クリソタイルに比べて、中皮腫発生の危険度が高いとされている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "五番、我が国では、石綿及び石綿をその重量のゼロ点ゼロ五パーセントを超えて含有する製剤その他の物の製造、輸入、譲渡、提供又は使用が原則禁止されている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "石綿について、誤っている記述はどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は五番。石綿をその重量のゼロ点ゼロ五パーセントを超えて含有するものが原則禁止とする記述です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "原則禁止の対象を定める含有率は重量のゼロ点一パーセントを超えるもの。ゼロ点ゼロ五パーセントへの置換えが誤り。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "一番は、石綿は天然の繊維状けい酸塩鉱物のうち六種類を総称する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "二番は、石綿へのばく露は、石綿肺、肺がん、中皮腫などの疾病と関連する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "三番は、石綿ばく露と喫煙が重なる場合の肺がんリスクに関する記述は適切。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "四番は、石綿の種類によって危険度に違いがあり、この比較は公式正答上適切な記述。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "石綿含有率の規制では、重量割合と、超える、という境界を確認します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "天然に産する繊維状けい酸塩鉱物のうち、6種類の鉱物が石綿とされている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "石綿暴露作業に従事すると、石綿肺、肺がん、胸膜等の中皮腫などの発生の危険度が高まる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "石綿暴露による肺がんの危険度は、喫煙が加わると有意に高まる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "アモサイトやクロシドライトは、クリソタイルに比べて、中皮腫発生の危険度が高いとされている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "我が国では、石綿及び石綿をその重量の0.05％を超えて含有する製剤その他の物の製造、輸入、譲渡、提供又は使用が原則禁止されている。",
+      "error_span": "我が国では、石綿及び石綿をその重量の0.05％を超えて含有する製剤その他の物の製造、輸入、譲渡、提供又は使用が原則禁止されている。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "百分率",
+      "reading": "パーセント"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "原則禁止の対象は重量の0.1％を超えて石綿を含有するもの。",
+      "source": "https://laws.e-gov.go.jp/law/347CO0000000318#Mp-At_16"
+    }
+  ]
+}

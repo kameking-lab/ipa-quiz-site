@@ -1,0 +1,240 @@
+{
+  "question_id": "kogai-taiki-gairon-2026-annual-gakka-q10",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R08_02.pdf#page=7",
+    "answer_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "大気汚染防止法に基づく規制対象の届出施設をその数（令和5年度末）の多い順に並べたとき、正しいものはどれか（環境省：令和6年度大気汚染防止法施行状況調査による）。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "一般粉じん発生施設 ＞ VOC排出施設 ＞ 水銀排出施設"
+      },
+      {
+        "label_official": "2",
+        "text": "一般粉じん発生施設 ＞ 水銀排出施設 ＞ VOC排出施設"
+      },
+      {
+        "label_official": "3",
+        "text": "VOC排出施設 ＞ 水銀排出施設 ＞ 一般粉じん発生施設"
+      },
+      {
+        "label_official": "4",
+        "text": "VOC排出施設 ＞ 一般粉じん発生施設 ＞ 水銀排出施設"
+      },
+      {
+        "label_official": "5",
+        "text": "水銀排出施設 ＞ 一般粉じん発生施設 ＞ VOC排出施設"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "大気汚染防止法に基づく令和五年度末の届出施設を、数の多い順に並べた正しいものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問十。大気汚染規制の施設数。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "大気汚染防止法に基づく規制対象の届出施設をその数、令和五年度末、の多い順に並べたとき、正しいものはどれか、環境省、令和六年度大気汚染防止法施行状況調査による。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番、一般粉じん発生施設、次いで、ブイオーシー排出施設、次いで、水銀排出施設。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番、一般粉じん発生施設、次いで、水銀排出施設、次いで、ブイオーシー排出施設。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番、ブイオーシー排出施設、次いで、水銀排出施設、次いで、一般粉じん発生施設。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番、ブイオーシー排出施設、次いで、一般粉じん発生施設、次いで、水銀排出施設。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "五番、水銀排出施設、次いで、一般粉じん発生施設、次いで、ブイオーシー排出施設。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "大気汚染防止法に基づく令和五年度末の届出施設を、数の多い順に並べた正しいものはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は二番。一般粉じん発生施設、次いで、水銀排出施設、次いで、ブイオーシー排出施設です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "出題の対象時点では、一般粉じん発生施設、水銀排出施設、ブイオーシー排出施設の順に多い。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary-11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "届出施設の順位を答えるときは、調査年度と集計時点をそろえます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "一般粉じん発生施設 ＞ VOC排出施設 ＞ 水銀排出施設",
+      "error_span": "一般粉じん発生施設 ＞ VOC排出施設 ＞ 水銀排出施設",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "一般粉じん発生施設 ＞ 水銀排出施設 ＞ VOC排出施設",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "VOC排出施設 ＞ 水銀排出施設 ＞ 一般粉じん発生施設",
+      "error_span": "VOC排出施設 ＞ 水銀排出施設 ＞ 一般粉じん発生施設",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "VOC排出施設 ＞ 一般粉じん発生施設 ＞ 水銀排出施設",
+      "error_span": "VOC排出施設 ＞ 一般粉じん発生施設 ＞ 水銀排出施設",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "水銀排出施設 ＞ 一般粉じん発生施設 ＞ VOC排出施設",
+      "error_span": "水銀排出施設 ＞ 一般粉じん発生施設 ＞ VOC排出施設",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": ":",
+      "meaning": "区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "VOC",
+      "meaning": "原文の記号・式・書面参照",
+      "reading": "ブイオーシー"
+    },
+    {
+      "literal": "＞",
+      "meaning": "原文の記号・式・書面参照",
+      "reading": "、次いで"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "令和５年度末の届出施設数は、一般粉じん発生施設、水銀排出施設、揮発性有機化合物排出施設の順。",
+      "source": "https://www.env.go.jp/content/000314500.pdf"
+    }
+  ]
+}
