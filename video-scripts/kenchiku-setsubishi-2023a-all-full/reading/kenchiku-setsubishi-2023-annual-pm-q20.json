@@ -1,0 +1,359 @@
+{
+  "question_id": "kenchiku-setsubishi-2023-annual-pm-q20",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2023-1st-mondai2.pdf#page=10",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2023-1st-kijyun.pdf",
+    "law_reference_date": "2023-01-01"
+  },
+  "original": {
+    "prompt": "体育館のシャワー室において、イ～リの条件によって計算した給湯流量として、最も適当なものは、次のうちどれか。",
+    "conditions": [
+      "条件",
+      "イ．設置器具：シャワー混合水栓のみ",
+      "ロ．器具の設置個数：10 個",
+      "ハ．器具の同時使用率：90 ％",
+      "ニ．器具の使用流量：13 L／（min･個）",
+      "ホ．器具の使用温度：42 ℃",
+      "ヘ．給水温度：５ ℃",
+      "ト．給湯温度：60 ℃",
+      "チ．配管等からの熱損失や余裕率は、考慮しないものとする。",
+      "リ．水・湯の温度変化に伴う密度と比熱の変化は、考慮しないものとする。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "80 L／ min"
+      },
+      {
+        "label_official": "2",
+        "text": "90 L／ min"
+      },
+      {
+        "label_official": "3",
+        "text": "120 L／ min"
+      },
+      {
+        "label_official": "4",
+        "text": "130 L／ min"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "給湯流量について、最も適当なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pm.q20.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。給湯流量。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "pm.q20.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "体育館のシャワー室において、イからリの条件によって計算した給湯流量として、最も適当なものは、次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q20.c03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "条件。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q20.c04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "い。設置器具。シャワー混合水栓のみ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q20.c05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "ろ。器具の設置個数。10個。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q20.c06",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "は。器具の同時使用率。90パーセント。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q20.c07",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "に。器具の使用流量。13リットル毎分、1個当たり。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q20.c08",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "ほ。器具の使用温度。42摂氏度。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q20.c09",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "へ。給水温度。5摂氏度。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q20.c10",
+      "role": "condition",
+      "source_ref": "conditions[7]",
+      "say": "と。給湯温度。60摂氏度。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q20.c11",
+      "role": "condition",
+      "source_ref": "conditions[8]",
+      "say": "ち。配管等からの熱損失や余裕率は、考慮しないものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q20.c12",
+      "role": "condition",
+      "source_ref": "conditions[9]",
+      "say": "リ.水、湯の温度変化に伴う密度と比熱の変化は、考慮しないものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q20.c13",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。80リットル毎分。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q20.c14",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。90リットル毎分。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q20.c15",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。120リットル毎分。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q20.c16",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。130リットル毎分。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q20.c17",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "給湯流量について、最も適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "pm.q20.c18",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。80リットル毎分。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q20.c19",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「80リットル毎分」という内容でした。シャワーの混合流量は13リットル毎分に10個と同時使用率0.90を掛け、117リットル毎分です。混合後の42度は、給水5度より37度高く、給湯60度は給水より55度高くなっています。混合流量117の55分の37が給湯なので、約78.7リットル毎分です。最も近い選択肢は80です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q20.c20",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "シャワーの温度と水温の差を、湯温と水温の差で割ると、湯が占める割合が出ます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "80 L／ min",
+      "error_span": null,
+      "covered_by": "pm.q20.c19",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "90 L／ min",
+      "error_span": null,
+      "covered_by": "pm.q20.c19",
+      "reason_mode": "omitted_trivial"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "120 L／ min",
+      "error_span": null,
+      "covered_by": "pm.q20.c19",
+      "reason_mode": "omitted_trivial"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "130 L／ min",
+      "error_span": null,
+      "covered_by": "pm.q20.c19",
+      "reason_mode": "omitted_trivial"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "meaning": "原文の読み",
+      "reading": "から"
+    },
+    {
+      "literal": ":",
+      "meaning": "原文の読み",
+      "reading": "。"
+    },
+    {
+      "literal": "%",
+      "meaning": "物理量の単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "L/(min・個)",
+      "meaning": "原文の読み",
+      "reading": "リットル毎分、1個当たり"
+    },
+    {
+      "literal": "°C",
+      "meaning": "物理量の単位",
+      "reading": "摂氏度"
+    },
+    {
+      "literal": "・",
+      "meaning": "原文の読み",
+      "reading": "、"
+    },
+    {
+      "literal": "L/min",
+      "meaning": "原文の読み",
+      "reading": "リットル毎分"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "pm.q20.c19",
+      "kind": "calc",
+      "title": "給湯流量",
+      "rows": [
+        [
+          "混合流量",
+          "13×10×0.90＝117 L/min"
+        ],
+        [
+          "湯の割合",
+          "(42−5)÷(60−5)＝37/55"
+        ],
+        [
+          "給湯流量",
+          "117×37÷55≒78.7 L/min"
+        ],
+        [
+          "最も近い値",
+          "80 L/min"
+        ]
+      ],
+      "pinned_numbers": [
+        "117 L/min",
+        "37 ℃",
+        "55 ℃",
+        "80 L/min"
+      ],
+      "progressive": true
+    }
+  ]
+}

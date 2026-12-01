@@ -1,0 +1,229 @@
+{
+  "question_id": "kenchiku-setsubishi-2023-annual-pm-q49",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2023-1st-mondai2.pdf#page=19",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2023-1st-kijyun.pdf",
+    "law_reference_date": "2023-01-01"
+  },
+  "original": {
+    "prompt": "低圧配線に用いる絶縁電線等の許容電流に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "複数の絶縁電線を同一金属管内に収める場合、許容電流は、収める電線数が多くなるほど小さくなる。"
+      },
+      {
+        "label_official": "2",
+        "text": "絶縁電線の許容電流を求める場合、周囲温度条件の最低温度は、30 ℃とする。"
+      },
+      {
+        "label_official": "3",
+        "text": "単相３線式のCVケーブルの許容電流は、導体の断面積が同じ場合、暗きょ布設より管路引入れ布設のほうが小さくなる。"
+      },
+      {
+        "label_official": "4",
+        "text": "単相３線式のVVケーブルの許容電流を求める場合、線心数は、中性線を含めて３心とする。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "許容電流について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pm.q49.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問49。許容電流。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "pm.q49.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "低圧配線に用いる絶縁電線等の許容電流に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q49.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。複数の絶縁電線を同一金属管内に収める場合、許容電流は、収める電線数が多くなるほど小さくなる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q49.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。絶縁電線の許容電流を求める場合、周囲温度条件の最低温度は、30摂氏度とする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q49.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。単相3線式のシーブイケーブルの許容電流は、導体の断面積が同じ場合、暗きょ布設より管路引入れ布設のほうが小さくなる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q49.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。単相3線式のブイブイケーブルの許容電流を求める場合、線心数は、中性線を含めて3心とする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q49.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "許容電流について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "pm.q49.c08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。単相3線式のブイブイケーブルの許容電流を求める場合、線心数は、中性線を含めて3心とする。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q49.c09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「単相3線式のブイブイケーブルの許容電流を求める場合、線心数は、中性線を含めて3心とする」という内容でした。単相3線式の中性線には外線間の不平衡電流が流れます。許容電流の算定では負荷電流を流す2本の外線を数え、中性線を含めた3心扱いにはしません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q49.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「複数の絶縁電線を同一金属管内に収める場合、許容電流は、収める電線数が多くなるほど小さくなる」という内容でした。管内の電線数が多いと発熱が集中して放熱しにくくなります。電線本数に応じた低減率を使って許容電流を下げます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q49.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「絶縁電線の許容電流を求める場合、周囲温度条件の最低温度は、30摂氏度とする」という内容でした。標準の許容電流表は周囲温度30摂氏度を基準とします。実際の周囲温度がそれを超える場合は、温度による低減を考慮します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q49.c12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「単相3線式のシーブイケーブルの許容電流は、導体の断面積が同じ場合、暗きょ布設より管路引入れ布設のほうが小さくなる」という内容でした。管路に引き入れると、暗きょ内の空間に敷く場合に比べて地中への放熱条件が異なり、同じ導体断面積でも許容電流が小さくなります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q49.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "単相3線式では、許容電流を求めるときに負荷電流を流す2本の外線を数えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "複数の絶縁電線を同一金属管内に収める場合、許容電流は、収める電線数が多くなるほど小さくなる。",
+      "error_span": null,
+      "covered_by": "pm.q49.c10",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "絶縁電線の許容電流を求める場合、周囲温度条件の最低温度は、30 ℃とする。",
+      "error_span": null,
+      "covered_by": "pm.q49.c11",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "単相３線式のCVケーブルの許容電流は、導体の断面積が同じ場合、暗きょ布設より管路引入れ布設のほうが小さくなる。",
+      "error_span": null,
+      "covered_by": "pm.q49.c12",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "単相３線式のVVケーブルの許容電流を求める場合、線心数は、中性線を含めて３心とする。",
+      "error_span": null,
+      "covered_by": "pm.q49.c09",
+      "reason_mode": "detailed"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "°C",
+      "meaning": "物理量の単位",
+      "reading": "摂氏度"
+    },
+    {
+      "literal": "CV",
+      "meaning": "物理量の単位",
+      "reading": "シーブイ"
+    },
+    {
+      "literal": "VV",
+      "meaning": "物理量の単位",
+      "reading": "ブイブイ"
+    }
+  ]
+}

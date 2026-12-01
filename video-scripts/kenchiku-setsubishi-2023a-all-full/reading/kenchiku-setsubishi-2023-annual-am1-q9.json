@@ -1,0 +1,244 @@
+{
+  "question_id": "kenchiku-setsubishi-2023-annual-am1-q9",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2023-1st-mondai1.pdf#page=5",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2023-1st-kijyun.pdf",
+    "law_reference_date": "2023-01-01"
+  },
+  "original": {
+    "prompt": "建築物の熱特性に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "窓ガラスの日射遮蔽係数は、その値が小さいほど、日射熱取得が少ない。"
+      },
+      {
+        "label_official": "2",
+        "text": "建築物の熱容量が大きい場合、空調をしない状態の室温の変化は、外気温の変化に対して時間遅れが生じたものとなる。"
+      },
+      {
+        "label_official": "3",
+        "text": "外皮平均熱貫流率（UA値）は、「単位温度差当たりの外皮総熱損失量」を「床面積の合計」で除した値である。"
+      },
+      {
+        "label_official": "4",
+        "text": "熱損失係数（Q値）は、「総合熱貫流率」を「床面積の合計」で除した値である。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "熱特性について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am1.q9.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。熱特性。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "am1.q9.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築物の熱特性に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "am1.q9.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。窓ガラスの日射遮蔽係数は、その値が小さいほど、日射熱取得が少ない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "am1.q9.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。建築物の熱容量が大きい場合、空調をしない状態の室温の変化は、外気温の変化に対して時間遅れが生じたものとなる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "am1.q9.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。外皮平均熱貫流率、ユーエー値、は、「単位温度差当たりの外皮総熱損失量」を「床面積の合計」で除した値である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "am1.q9.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。熱損失係数、キュー値、は、「総合熱貫流率」を「床面積の合計」で除した値である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "am1.q9.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "熱特性について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "am1.q9.c08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。外皮平均熱貫流率、ユーエー値、は、「単位温度差当たりの外皮総熱損失量」を「床面積の合計」で除した値である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "am1.q9.c09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「外皮平均熱貫流率、ユーエー値、は、「単位温度差当たりの外皮総熱損失量」を「床面積の合計」で除した値である」という内容でした。ユーエー値の分母は外皮面積です。床面積を使うのはキュー値の算定です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "am1.q9.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「窓ガラスの日射遮蔽係数は、その値が小さいほど、日射熱取得が少ない」という内容でした。日射遮蔽係数は基準ガラスに対して日射熱をどれだけ取得するかの比です。値が小さいほど室内に入る日射熱が少なくなります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "am1.q9.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「建築物の熱容量が大きい場合、空調をしない状態の室温の変化は、外気温の変化に対して時間遅れが生じたものとなる」という内容でした。熱容量が大きいと蓄熱や放熱に時間がかかります。外気温の上下に対して室温の変化が遅れ、変動も緩やかになります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "am1.q9.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「熱損失係数、キュー値、は、「総合熱貫流率」を「床面積の合計」で除した値である」という内容でした。キュー値は建物の熱損失を単位温度差及び床面積当たりで示すため、総合熱貫流率を床面積で割ります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "am1.q9.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ユーエー値では、熱の逃げやすさを外皮の面積で割ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "窓ガラスの日射遮蔽係数は、その値が小さいほど、日射熱取得が少ない。",
+      "error_span": null,
+      "covered_by": "am1.q9.c10",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "建築物の熱容量が大きい場合、空調をしない状態の室温の変化は、外気温の変化に対して時間遅れが生じたものとなる。",
+      "error_span": null,
+      "covered_by": "am1.q9.c11",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "外皮平均熱貫流率（UA値）は、「単位温度差当たりの外皮総熱損失量」を「床面積の合計」で除した値である。",
+      "error_span": null,
+      "covered_by": "am1.q9.c09",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "熱損失係数（Q値）は、「総合熱貫流率」を「床面積の合計」で除した値である。",
+      "error_span": null,
+      "covered_by": "am1.q9.c12",
+      "reason_mode": "brief"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "UA",
+      "meaning": "物理量の単位",
+      "reading": "ユーエー"
+    },
+    {
+      "literal": "Q",
+      "meaning": "物理量の単位",
+      "reading": "キュー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "am1.q9.c09",
+        "am1.q9.c13"
+      ],
+      "kind": "table",
+      "title": "熱特性",
+      "rows": [
+        [
+          "UA値",
+          "外皮面積で割る"
+        ],
+        [
+          "Q値",
+          "床面積で割る"
+        ]
+      ]
+    }
+  ]
+}

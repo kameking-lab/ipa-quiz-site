@@ -1,0 +1,240 @@
+{
+  "question_id": "kenchiku-setsubishi-2023-annual-pm-q16",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2023-1st-mondai2.pdf#page=8",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2023-1st-kijyun.pdf",
+    "law_reference_date": "2023-01-01"
+  },
+  "original": {
+    "prompt": "流体に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "給水管内の流れのレイノルズ数は、動粘度に比例する。"
+      },
+      {
+        "label_official": "2",
+        "text": "給水管の摩擦損失は、ダルシー・ワイスバッハの式によれば、平均流速の２乗に比例する。"
+      },
+      {
+        "label_official": "3",
+        "text": "排水横管の許容流量は、マニングの式を用いて算出できる。"
+      },
+      {
+        "label_official": "4",
+        "text": "管内流量は、オリフィスにより測定したオリフィス前後の圧力差を用いて算出できる。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "管内流れについて、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pm.q16.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。管内流れ。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "pm.q16.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "流体に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q16.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。給水管内の流れのレイノルズ数は、動粘度に比例する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q16.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。給水管の摩擦損失は、ダルシー、ワイスバッハの式によれば、平均流速の2乗に比例する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q16.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。排水横管の許容流量は、マニングの式を用いて算出できる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q16.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。管内流量は、オリフィスにより測定したオリフィス前後の圧力差を用いて算出できる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q16.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "管内流れについて、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "pm.q16.c08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。給水管内の流れのレイノルズ数は、動粘度に比例する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q16.c09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「給水管内の流れのレイノルズ数は、動粘度に比例する」という内容でした。管内流れのレイノルズ数は流速と代表長さの積を動粘度で割った値なので、動粘度には反比例します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q16.c10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「給水管の摩擦損失は、ダルシー、ワイスバッハの式によれば、平均流速の2乗に比例する」という内容でした。ダルシー、ワイスバッハ式では摩擦損失水頭は摩擦係数と管長に加え、速度水頭流速ブイの2乗を重力加速度ジーの2倍で割った値に比例します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q16.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「排水横管の許容流量は、マニングの式を用いて算出できる」という内容でした。排水横管を自由水面のある流れとして扱い、径深、勾配、粗度などを使うマニング式から流量を求められます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q16.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「管内流量は、オリフィスにより測定したオリフィス前後の圧力差を用いて算出できる」という内容でした。流れがオリフィスを通過すると流速が変わって差圧が生じます。その差圧と開口寸法等から流量を算出できます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q16.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "流速と管の径が同じなら、動粘度が大きいほどレイノルズ数は小さくなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "給水管内の流れのレイノルズ数は、動粘度に比例する。",
+      "error_span": null,
+      "covered_by": "pm.q16.c09",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "給水管の摩擦損失は、ダルシー・ワイスバッハの式によれば、平均流速の２乗に比例する。",
+      "error_span": null,
+      "covered_by": "pm.q16.c10",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "排水横管の許容流量は、マニングの式を用いて算出できる。",
+      "error_span": null,
+      "covered_by": "pm.q16.c11",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "管内流量は、オリフィスにより測定したオリフィス前後の圧力差を用いて算出できる。",
+      "error_span": null,
+      "covered_by": "pm.q16.c12",
+      "reason_mode": "detailed"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "原文の読み",
+      "reading": "、"
+    },
+    {
+      "literal": "v2/(2g)",
+      "meaning": "原文の読み",
+      "reading": "流速ブイの2乗を重力加速度ジーの2倍で割った値"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "pm.q16.c09",
+        "pm.q16.c13"
+      ],
+      "kind": "table",
+      "title": "管内流れ",
+      "rows": [
+        [
+          "レイノルズ数",
+          "流速×代表長÷動粘度"
+        ]
+      ]
+    }
+  ]
+}

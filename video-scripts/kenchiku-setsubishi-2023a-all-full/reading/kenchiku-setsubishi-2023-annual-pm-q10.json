@@ -1,0 +1,378 @@
+{
+  "question_id": "kenchiku-setsubishi-2023-annual-pm-q10",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2023-1st-mondai2.pdf#page=6",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2023-1st-kijyun.pdf",
+    "law_reference_date": "2023-01-01"
+  },
+  "original": {
+    "prompt": "図のような換気設備と空調機を設けた発熱のある居室において、イ～チの条件によって計算した換気設備の必要換気量として、最も適当なものは、次のうちどれか。",
+    "conditions": [
+      "条件",
+      "イ．室内の発生顕熱量：20 kW",
+      "ロ．空調機の顕熱冷却能力：10 kW",
+      "ハ．導入外気温度：20 ℃",
+      "ニ．室内温度：30 ℃",
+      "ホ．空気の比熱：1.0 kJ／（kg･K）",
+      "ヘ．空気の密度：1.2 kg／ m³",
+      "ト．換気設備の送風機と排風機の風量は同じとする。",
+      "チ．上記以外の熱取得及び熱損失はないものとする。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1,000 m³／ h"
+      },
+      {
+        "label_official": "2",
+        "text": "3,000 m³／ h"
+      },
+      {
+        "label_official": "3",
+        "text": "3,600 m³／ h"
+      },
+      {
+        "label_official": "4",
+        "text": "6,000 m³／ h"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "必要換気量について、最も適当なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pm.q10.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。必要換気量。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "pm.q10.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "pm.q10.c03",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "部屋の上部で左の送風機から外気を取り入れ、右の排風機から外へ排気します。室内の空調機は室内空気を取り込んで同じ部屋へ吹き出します。部屋の下部に発熱体があり、上へ熱を出します。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "pm.q10.c04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "説明した換気設備と空調機を設けた発熱のある居室において、いからちの条件によって計算した換気設備の必要換気量として、最も適当なものは、次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "pm.q10.c05",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "条件。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q10.c06",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "い。室内の発生顕熱量。20キロワット。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q10.c07",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "ろ。空調機の顕熱冷却能力。10キロワット。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q10.c08",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "は。導入外気温度。20摂氏度。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q10.c09",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "に。室内温度。30摂氏度。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q10.c10",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "ほ。空気の比熱。1.0キロジュール毎キログラム毎ケルビン。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q10.c11",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "へ。空気の密度。1.2キログラム毎立方メートル。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q10.c12",
+      "role": "condition",
+      "source_ref": "conditions[7]",
+      "say": "と。換気設備の送風機と排風機の風量は同じとする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q10.c13",
+      "role": "condition",
+      "source_ref": "conditions[8]",
+      "say": "ち。上記以外の熱取得及び熱損失はないものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q10.c14",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1000立方メートル毎時。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q10.c15",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。3000立方メートル毎時。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q10.c16",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。3600立方メートル毎時。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q10.c17",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。6000立方メートル毎時。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q10.c18",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "必要換気量について、最も適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "pm.q10.c19",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。3000立方メートル毎時。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q10.c20",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「3000立方メートル毎時」という内容でした。発熱20キロワットから空調機の冷却能力10キロワットを引くと、換気で除く熱は10キロワットです。温度差は30引く20で10度。10キロワットを、温度差10、比熱1.0、密度1.2の積で割ると、毎秒約0.833立方メートルです。1時間は3600秒なので、毎時3000立方メートルになります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q10.c21",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "空調機で除けない熱を、取り入れた外気が運び出せるようにします。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1,000 m³／ h",
+      "error_span": null,
+      "covered_by": "pm.q10.c20",
+      "reason_mode": "omitted_trivial"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "3,000 m³／ h",
+      "error_span": null,
+      "covered_by": "pm.q10.c20",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "3,600 m³／ h",
+      "error_span": null,
+      "covered_by": "pm.q10.c20",
+      "reason_mode": "omitted_trivial"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "6,000 m³／ h",
+      "error_span": null,
+      "covered_by": "pm.q10.c20",
+      "reason_mode": "omitted_trivial"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "イ~チ",
+      "meaning": "項目のラベル",
+      "reading": "いからち"
+    },
+    {
+      "literal": "kW",
+      "meaning": "物理量の単位",
+      "reading": "キロワット"
+    },
+    {
+      "literal": ":",
+      "meaning": "原文の読み",
+      "reading": "。"
+    },
+    {
+      "literal": "°C",
+      "meaning": "物理量の単位",
+      "reading": "摂氏度"
+    },
+    {
+      "literal": "kJ/(kg・K)",
+      "meaning": "物理量の単位",
+      "reading": "キロジュール毎キログラム毎ケルビン"
+    },
+    {
+      "literal": "kg/m3",
+      "meaning": "物理量の単位",
+      "reading": "キログラム毎立方メートル"
+    },
+    {
+      "literal": "m3/h",
+      "meaning": "原文の読み",
+      "reading": "立方メートル毎時"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "部屋の上部で左の送風機から外気を取り入れ、右の排風機から外へ排気します。室内の空調機は室内空気を取り込んで同じ部屋へ吹き出します。部屋の下部に発熱体があり、上へ熱を出します。"
+    }
+  ],
+  "imageUrls": [
+    "/questions/kenchiku-setsubishi/2023-annual/pm-q10.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "pm.q10.c20",
+      "kind": "calc",
+      "title": "必要換気量",
+      "rows": [
+        [
+          "換気で除く熱",
+          "20−10＝10 kW"
+        ],
+        [
+          "温度差",
+          "30−20＝10 ℃"
+        ],
+        [
+          "換気量",
+          "10÷(10×1.0×1.2)≒0.833 m³/s"
+        ],
+        [
+          "毎時換算",
+          "0.833…×3600＝3000 m³/h"
+        ]
+      ],
+      "pinned_numbers": [
+        "20 kW",
+        "10 kW",
+        "10 ℃",
+        "3000 m³/h"
+      ],
+      "progressive": true
+    }
+  ]
+}

@@ -1,0 +1,213 @@
+{
+  "question_id": "kenchiku-setsubishi-2023-annual-pm-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2023-1st-mondai2.pdf#page=3",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2023-1st-kijyun.pdf",
+    "law_reference_date": "2023-01-01"
+  },
+  "original": {
+    "prompt": "建築物及び建築設備の省エネルギー計画に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "最大熱負荷を基準に設計する空調システムにおいては、余裕率（安全率）を大きくすると、運転効率が下がりやすい。"
+      },
+      {
+        "label_official": "2",
+        "text": "建築物の単位床面積当たりの熱負荷は、床面積が同じ場合、建築物の平面形状が正方形に近くなるほど大きくなる。"
+      },
+      {
+        "label_official": "3",
+        "text": "窓が東西面に多く配置された建築物は、南北面に多く配置された建築物に比べて、部分負荷運転の割合が大きくなりやすい。"
+      },
+      {
+        "label_official": "4",
+        "text": "外気冷房を行う場合は、室内の温湿度設計条件の緩和について、関係者の理解を得ることが望ましい。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "省エネルギーについて、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pm.q1.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。省エネルギー。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "pm.q1.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築物及び建築設備の省エネルギー計画に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q1.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。最大熱負荷を基準に設計する空調システムにおいては、余裕率、安全率、を大きくすると、運転効率が下がりやすい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q1.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。建築物の単位床面積当たりの熱負荷は、床面積が同じ場合、建築物の平面形状が正方形に近くなるほど大きくなる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q1.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。窓が東西面に多く配置された建築物は、南北面に多く配置された建築物に比べて、部分負荷運転の割合が大きくなりやすい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q1.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。外気冷房を行う場合は、室内の温湿度設計条件の緩和について、関係者の理解を得ることが望ましい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q1.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "省エネルギーについて、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "pm.q1.c08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。建築物の単位床面積当たりの熱負荷は、床面積が同じ場合、建築物の平面形状が正方形に近くなるほど大きくなる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q1.c09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「建築物の単位床面積当たりの熱負荷は、床面積が同じ場合、建築物の平面形状が正方形に近くなるほど大きくなる」という内容でした。同じ床面積なら正方形に近い平面ほど外周が短くなります。外壁からの伝熱が減り、単位床面積当たりの熱負荷は一般に小さくなります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q1.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「最大熱負荷を基準に設計する空調システムにおいては、余裕率、安全率、を大きくすると、運転効率が下がりやすい」という内容でした。設備の容量を過大にすると、実際の負荷が容量に対して小さい時間が増えます。機器の部分負荷効率が低い領域で運転しやすくなります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q1.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「窓が東西面に多く配置された建築物は、南北面に多く配置された建築物に比べて、部分負荷運転の割合が大きくなりやすい」という内容でした。東西面の窓は朝夕の低い角度の日射を受け、熱負荷の変動が大きくなります。最大負荷で容量を決めると、部分負荷での運転時間が長くなりやすいです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q1.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「外気冷房を行う場合は、室内の温湿度設計条件の緩和について、関係者の理解を得ることが望ましい」という内容でした。外気冷房では外気温湿度に合わせて運用するため、冷房の設定条件にある程度の幅を持たせることで利用時間を増やせます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q1.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "床面積が同じなら、外周が短いほど外壁を通る熱を減らしやすくなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "最大熱負荷を基準に設計する空調システムにおいては、余裕率（安全率）を大きくすると、運転効率が下がりやすい。",
+      "error_span": null,
+      "covered_by": "pm.q1.c10",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "建築物の単位床面積当たりの熱負荷は、床面積が同じ場合、建築物の平面形状が正方形に近くなるほど大きくなる。",
+      "error_span": null,
+      "covered_by": "pm.q1.c09",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "窓が東西面に多く配置された建築物は、南北面に多く配置された建築物に比べて、部分負荷運転の割合が大きくなりやすい。",
+      "error_span": null,
+      "covered_by": "pm.q1.c11",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "外気冷房を行う場合は、室内の温湿度設計条件の緩和について、関係者の理解を得ることが望ましい。",
+      "error_span": null,
+      "covered_by": "pm.q1.c12",
+      "reason_mode": "brief"
+    }
+  ],
+  "symbols": []
+}

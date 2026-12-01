@@ -1,0 +1,249 @@
+{
+  "question_id": "kenchiku-setsubishi-2023-annual-am2-q15",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2023-1st-mondai1.pdf#page=17",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2023-1st-kijyun.pdf",
+    "law_reference_date": "2023-01-01"
+  },
+  "original": {
+    "prompt": "次の建築物又は建築物の部分のうち、消防法上、スプリンクラー設備を設置しなければならないものはどれか。ただし、いずれも無窓階はないものとし、また、指定可燃物の貯蔵又は取扱いはないものとする。なお、所定の措置によってスプリンクラー設備を設置しないことができる部分はないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "平屋建て、延べ面積 1,000 m²、天井の高さ９ mのラック式倉庫"
+      },
+      {
+        "label_official": "2",
+        "text": "２階建て、延べ面積 2,000 m²の幼保連携型認定こども園"
+      },
+      {
+        "label_official": "3",
+        "text": "４階建て、各階の床面積 900 m²の物品販売業を営む店舗の４階部分"
+      },
+      {
+        "label_official": "4",
+        "text": "４階建て、各階の床面積 1,200 m²の旅館の４階部分"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "消防法上、スプリンクラー設備を設置しなければならないものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am2.q15.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。スプリンクラー設備。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "am2.q15.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の建築物又は建築物の部分のうち、消防法上、スプリンクラー設備を設置しなければならないものはどれか。ただし、いずれも無窓階はないものとし、また、指定可燃物の貯蔵又は取扱いはないものとする。なお、所定の措置によってスプリンクラー設備を設置しないことができる部分はないものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "am2.q15.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。平屋建て、延べ面積1000平方メートル、天井の高さ9メートルのラック式倉庫。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "am2.q15.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。2階建て、延べ面積2000平方メートルの幼保連携型認定こども園。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "am2.q15.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。4階建て、各階の床面積900平方メートルの物品販売業を営む店舗の4階部分。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "am2.q15.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。4階建て、各階の床面積1200平方メートルの旅館の4階部分。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "am2.q15.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "消防法上、スプリンクラー設備を設置しなければならないものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "am2.q15.c08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。4階建て、各階の床面積900平方メートルの物品販売業を営む店舗の4階部分。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "am2.q15.c09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「4階建て、各階の床面積900平方メートルの物品販売業を営む店舗の4階部分」という内容でした。物品販売店舗の4階以上の部分には、床面積1000平方メートル以上が設置基準となる場合がありますが、この店舗は延べ面積3600平方メートルで店舗全体の3000平方メートル以上の基準にかかります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "am2.q15.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「平屋建て、延べ面積1000平方メートル、天井の高さ9メートルのラック式倉庫」という内容でした。ラック式倉庫の規定には天井高が10メートルを超える条件があります。この倉庫の天井高は9メートルなので該当しません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "am2.q15.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「2階建て、延べ面積2000平方メートルの幼保連携型認定こども園」という内容でした。幼保連携型認定こども園のこの規模、階数では、設問の設置要件に該当しません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "am2.q15.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「4階建て、各階の床面積1200平方メートルの旅館の4階部分」という内容でした。旅館の4階部分は1500平方メートルが基準で、この階は1200平方メートルです。建物全体の延べ面積4800平方メートルも旅館に適用される6000平方メートルの基準未満です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "am2.q15.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "店舗のスプリンクラーは、各部分に加えて店舗全体の床面積の基準も確認します。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "平屋建て、延べ面積 1,000 m²、天井の高さ９ mのラック式倉庫",
+      "error_span": null,
+      "covered_by": "am2.q15.c10",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "２階建て、延べ面積 2,000 m²の幼保連携型認定こども園",
+      "error_span": null,
+      "covered_by": "am2.q15.c11",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "４階建て、各階の床面積 900 m²の物品販売業を営む店舗の４階部分",
+      "error_span": null,
+      "covered_by": "am2.q15.c09",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "４階建て、各階の床面積 1,200 m²の旅館の４階部分",
+      "error_span": null,
+      "covered_by": "am2.q15.c12",
+      "reason_mode": "detailed"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m2",
+      "meaning": "物理量の単位",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "m",
+      "meaning": "物理量の単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "・",
+      "meaning": "原文の読み",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "am2.q15.c09",
+        "am2.q15.c13"
+      ],
+      "kind": "table",
+      "title": "スプリンクラー設備",
+      "rows": [
+        [
+          "店舗全体の基準",
+          "3000 m²以上"
+        ],
+        [
+          "設問",
+          "3600 m²"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,239 @@
+{
+  "question_id": "kenchiku-setsubishi-2023-annual-pm-q9",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2023-1st-mondai2.pdf#page=6",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2023-1st-kijyun.pdf",
+    "law_reference_date": "2023-01-01"
+  },
+  "original": {
+    "prompt": "換気計画に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "屋内駐車場の換気量は、床面積 1 m²につき 14 m³／ hとした。"
+      },
+      {
+        "label_official": "2",
+        "text": "冷房設備を併設した電気室の換気回数は、５回／ hとした。"
+      },
+      {
+        "label_official": "3",
+        "text": "外壁に設ける排気ガラリの有効開口面風速は、3.5 m／ sとした。"
+      },
+      {
+        "label_official": "4",
+        "text": "居室の出入口扉の下部に設けるドアガラリの有効開口面風速は、4.0 m／ sとした。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "換気計画について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pm.q9.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。換気計画。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "pm.q9.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "換気計画に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q9.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。屋内駐車場の換気量は、床面積1平方メートルにつき14立方メートル毎時とした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q9.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。冷房設備を併設した電気室の換気回数は、5回毎時とした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q9.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。外壁に設ける排気ガラリの有効開口面風速は、3.5メートル毎秒とした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q9.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。居室の出入口扉の下部に設けるドアガラリの有効開口面風速は、4.0メートル毎秒とした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q9.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "換気計画について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "pm.q9.c08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。居室の出入口扉の下部に設けるドアガラリの有効開口面風速は、4.0メートル毎秒とした。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q9.c09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「居室の出入口扉の下部に設けるドアガラリの有効開口面風速は、4.0メートル毎秒とした」という内容でした。居室扉のガラリで4.0メートル毎秒は、通過音や気流による不快感が生じやすい値です。より低い風速で必要な開口面積を確保します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q9.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「屋内駐車場の換気量は、床面積1平方メートルにつき14立方メートル毎時とした」という内容でした。屋内駐車場では床面積当たりの換気量で排気ガスの滞留を抑えます。14立方メートル毎時毎平方メートルは設問が想定する換気量に適合します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q9.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「冷房設備を併設した電気室の換気回数は、5回毎時とした」という内容でした。電気室の発熱は併設冷房で処理できるため、換気を毎時5回とすることができます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q9.c12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「外壁に設ける排気ガラリの有効開口面風速は、3.5メートル毎秒とした」という内容でした。外壁の排気ガラリは外部への排出に使い、有効開口面で3.5メートル毎秒を採用できます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q9.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "扉の通気口の風速を抑えるには、必要な開口面積を確保します。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "屋内駐車場の換気量は、床面積 1 m²につき 14 m³／ hとした。",
+      "error_span": null,
+      "covered_by": "pm.q9.c10",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "冷房設備を併設した電気室の換気回数は、５回／ hとした。",
+      "error_span": null,
+      "covered_by": "pm.q9.c11",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "外壁に設ける排気ガラリの有効開口面風速は、3.5 m／ sとした。",
+      "error_span": null,
+      "covered_by": "pm.q9.c12",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "居室の出入口扉の下部に設けるドアガラリの有効開口面風速は、4.0 m／ sとした。",
+      "error_span": null,
+      "covered_by": "pm.q9.c09",
+      "reason_mode": "detailed"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m3/h",
+      "meaning": "原文の読み",
+      "reading": "立方メートル毎時"
+    },
+    {
+      "literal": "m2",
+      "meaning": "物理量の単位",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "回/h",
+      "meaning": "原文の読み",
+      "reading": "回毎時"
+    },
+    {
+      "literal": "m/s",
+      "meaning": "物理量の単位",
+      "reading": "メートル毎秒"
+    },
+    {
+      "literal": "m3/(h·m2)",
+      "meaning": "物理量の単位",
+      "reading": "立方メートル毎時毎平方メートル"
+    }
+  ]
+}

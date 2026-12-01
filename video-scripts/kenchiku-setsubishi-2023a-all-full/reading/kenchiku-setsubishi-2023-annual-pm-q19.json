@@ -1,0 +1,314 @@
+{
+  "question_id": "kenchiku-setsubishi-2023-annual-pm-q19",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2023-1st-mondai2.pdf#page=9",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2023-1st-kijyun.pdf",
+    "law_reference_date": "2023-01-01"
+  },
+  "original": {
+    "prompt": "図のような男性用便所における給水管の系統において、表をもとに、イ～ニの条件により、器具利用から予測する方法を用いて計算した図中ⓐの箇所の瞬時最大給水流量として、最も適当なものは、次のうちどれか。",
+    "conditions": [
+      "条件",
+      "イ．大便器の瞬時最大給水流量：105 L／（min･個）",
+      "ロ．小便器の瞬時最大給水流量： 30 L／（min･個）",
+      "ハ．洗面器の瞬時最大給水流量： 10 L／（min･個）",
+      "ニ．表において、器具数が示されていない中間の値は、比例配分によって求めるものとする。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "176 L／ min"
+      },
+      {
+        "label_official": "2",
+        "text": "180 L／ min"
+      },
+      {
+        "label_official": "3",
+        "text": "207 L／ min"
+      },
+      {
+        "label_official": "4",
+        "text": "225 L／ min"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "瞬時最大給水流量について、最も適当なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pm.q19.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。瞬時最大給水流量。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "pm.q19.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "pm.q19.c03",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "給水管の分岐より上に地点エーがあります。その下で大便器が2個、別の枝で洗面器が3個、小便器が3個につながります。表は器具数1、2、4、8個での同時使用率をパーセントで示します。大便器では順に100、50、50、40です。その他の器具では順に100、100、70、55です。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "pm.q19.c04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "説明した男性用便所の給水管で、読み上げた表をもとに、いからにの条件により、器具利用から予測する方法を用いて計算したエー地点の瞬時最大給水流量として、最も適当なものは、次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "pm.q19.c05",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "条件。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q19.c06",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "い。大便器の瞬時最大給水流量。105リットル毎分、1個当たり。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q19.c07",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "ろ。小便器の瞬時最大給水流量。30リットル毎分、1個当たり。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q19.c08",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "は。洗面器の瞬時最大給水流量。10リットル毎分、1個当たり。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q19.c09",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "に。表において、器具数が示されていない中間の値は、比例配分によって求めるものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q19.c10",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。176リットル毎分。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q19.c11",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。180リットル毎分。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q19.c12",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。207リットル毎分。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q19.c13",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。225リットル毎分。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q19.c14",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "瞬時最大給水流量について、最も適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "pm.q19.c15",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。207リットル毎分。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q19.c16",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「207リットル毎分」という内容でした。大便器は2個なので同時使用率50パーセントを使い、105掛ける2掛ける0.50で105リットル毎分です。小便器と洗面器は各3個です。それぞれ同時使用率は、2個で100パーセント、4個で70パーセント、その中間の85パーセントとなります。小便器は30掛ける3、洗面器は10掛ける3。これらの合計120に0.85を掛けて102リットル毎分。大便器の105と合わせて207リットル毎分です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q19.c17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "器具の種類ごとに同時使用率をかけてから、分岐に流れる量を足し合わせます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "176 L／ min",
+      "error_span": null,
+      "covered_by": "pm.q19.c16",
+      "reason_mode": "omitted_trivial"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "180 L／ min",
+      "error_span": null,
+      "covered_by": "pm.q19.c16",
+      "reason_mode": "omitted_trivial"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "207 L／ min",
+      "error_span": null,
+      "covered_by": "pm.q19.c16",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "225 L／ min",
+      "error_span": null,
+      "covered_by": "pm.q19.c16",
+      "reason_mode": "omitted_trivial"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "L/(min・個)",
+      "meaning": "原文の読み",
+      "reading": "リットル毎分、1個当たり"
+    },
+    {
+      "literal": ":",
+      "meaning": "原文の読み",
+      "reading": "。"
+    },
+    {
+      "literal": "L/min",
+      "meaning": "原文の読み",
+      "reading": "リットル毎分"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "給水管の分岐より上に地点エーがあります。その下で大便器が2個、別の枝で洗面器が3個、小便器が3個につながります。表は器具数1、2、4、8個での同時使用率をパーセントで示します。大便器では順に100、50、50、40です。その他の器具では順に100、100、70、55です。"
+    }
+  ],
+  "imageUrls": [
+    "/questions/kenchiku-setsubishi/2023-annual/pm-q19.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "pm.q19.c16",
+      "kind": "calc",
+      "title": "瞬時最大給水流量",
+      "rows": [
+        [
+          "大便器",
+          "105×2×0.50＝105 L/min"
+        ],
+        [
+          "小便器と洗面器の同時使用率",
+          "(100%＋70%)÷2＝85%"
+        ],
+        [
+          "小便器と洗面器",
+          "(30×3＋10×3)×0.85＝102 L/min"
+        ],
+        [
+          "合計",
+          "105＋102＝207 L/min"
+        ]
+      ],
+      "pinned_numbers": [
+        "50 %",
+        "85 %",
+        "105 L/min",
+        "207 L/min"
+      ],
+      "progressive": true
+    }
+  ]
+}

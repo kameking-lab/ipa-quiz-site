@@ -1,0 +1,245 @@
+{
+  "question_id": "kenchiku-setsubishi-2023-annual-am1-q5",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2023-1st-mondai1.pdf#page=4",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2023-1st-kijyun.pdf",
+    "law_reference_date": "2023-01-01"
+  },
+  "original": {
+    "prompt": "建築物の計画に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "18 階建ての事務所ビルにおいて、エレベーターは、１階を出発階とし、２階から 9 階行き用のバンクと、９階から 18 階行き用のバンクとに分割した。"
+      },
+      {
+        "label_official": "2",
+        "text": "大規模量販店において、自走式の立体駐車場の車路における傾斜部の勾配は、安全性を考慮して、最大 1/8 とした。"
+      },
+      {
+        "label_official": "3",
+        "text": "公共建築物において、移動等円滑化経路を構成する高さ 50 cmの傾斜路の勾配は、 1/10 とした。"
+      },
+      {
+        "label_official": "4",
+        "text": "ビジネスホテルにおいて、客室部門の床面積は、延べ面積の 70 %とした。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "建築計画について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am1.q5.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。建築計画。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "am1.q5.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築物の計画に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "am1.q5.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。18階建ての事務所ビルにおいて、エレベーターは、1階を出発階とし、2階から9階行き用のバンクと、9階から18階行き用のバンクとに分割した。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "am1.q5.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。大規模量販店において、自走式の立体駐車場の車路における傾斜部の勾配は、安全性を考慮して、最大8分の1とした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "am1.q5.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。公共建築物において、移動等円滑化経路を構成する高さ50センチメートルの傾斜路の勾配は、10分の1とした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "am1.q5.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ビジネスホテルにおいて、客室部門の床面積は、延べ面積の70パーセントとした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "am1.q5.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築計画について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "am1.q5.c08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。公共建築物において、移動等円滑化経路を構成する高さ50センチメートルの傾斜路の勾配は、10分の1とした。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "am1.q5.c09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「公共建築物において、移動等円滑化経路を構成する高さ50センチメートルの傾斜路の勾配は、10分の1とした」という内容でした。高さ50センチメートルの移動等円滑化経路の傾斜路では、原則として勾配を12分の1以下にします。10分の1を認める低い段差の例外には該当しません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "am1.q5.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「18階建ての事務所ビルにおいて、エレベーターは、1階を出発階とし、2階から9階行き用のバンクと、9階から18階行き用のバンクとに分割した」という内容でした。高層ビルのエレベーターを低層、高層のバンクに分けると、停止階を減らし、輸送効率を上げられます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "am1.q5.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「大規模量販店において、自走式の立体駐車場の車路における傾斜部の勾配は、安全性を考慮して、最大8分の1とした」という内容でした。8分の1は12.5パーセントです。自走式駐車場の車路の安全性を考慮した勾配として採用できる値です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "am1.q5.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「ビジネスホテルにおいて、客室部門の床面積は、延べ面積の70パーセントとした」という内容でした。客室以外の共用部の割合が比較的小さいビジネスホテルでは、客室部門を延べ面積の70パーセントとする計画は適切です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "am1.q5.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "高さ50センチメートルの傾斜路には、低い段差の例外を適用できません。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "18 階建ての事務所ビルにおいて、エレベーターは、１階を出発階とし、２階から 9 階行き用のバンクと、９階から 18 階行き用のバンクとに分割した。",
+      "error_span": null,
+      "covered_by": "am1.q5.c10",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "大規模量販店において、自走式の立体駐車場の車路における傾斜部の勾配は、安全性を考慮して、最大 1/8 とした。",
+      "error_span": null,
+      "covered_by": "am1.q5.c11",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "公共建築物において、移動等円滑化経路を構成する高さ 50 cmの傾斜路の勾配は、 1/10 とした。",
+      "error_span": null,
+      "covered_by": "am1.q5.c09",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ビジネスホテルにおいて、客室部門の床面積は、延べ面積の 70 %とした。",
+      "error_span": null,
+      "covered_by": "am1.q5.c12",
+      "reason_mode": "brief"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "cm",
+      "meaning": "物理量の単位",
+      "reading": "センチメートル"
+    },
+    {
+      "literal": "%",
+      "meaning": "物理量の単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "・",
+      "meaning": "原文の読み",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "am1.q5.c09",
+        "am1.q5.c13"
+      ],
+      "kind": "table",
+      "title": "建築計画",
+      "rows": [
+        [
+          "傾斜路",
+          "勾配1/12以下が原則"
+        ]
+      ]
+    }
+  ]
+}

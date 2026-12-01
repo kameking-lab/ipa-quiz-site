@@ -1,0 +1,219 @@
+{
+  "question_id": "kenchiku-setsubishi-2023-annual-pm-q18",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2023-1st-mondai2.pdf#page=8",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2023-1st-kijyun.pdf",
+    "law_reference_date": "2023-01-01"
+  },
+  "original": {
+    "prompt": "給水設備に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "クロスコネクションとは、上水の給水・給湯系統とその他の系統が、配管・装置により直接接続されることをいう。"
+      },
+      {
+        "label_official": "2",
+        "text": "高置水槽方式において、揚水管の横引きは、ウォーターハンマーの発生原因となる水柱分離を防止するために、できるだけ低い位置で行う。"
+      },
+      {
+        "label_official": "3",
+        "text": "水道直結増圧方式の増圧ポンプは、吐出し圧力一定制御と台数制御によって運転される。"
+      },
+      {
+        "label_official": "4",
+        "text": "ポンプ直送方式における推定末端圧力一定制御は、使用流量が不安定な建築物に適している。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "給水方式について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pm.q18.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。給水方式。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "pm.q18.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "給水設備に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q18.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。クロスコネクションとは、上水の給水、給湯系統とその他の系統が、配管、装置により直接接続されることをいう。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q18.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。高置水槽方式において、揚水管の横引きは、ウォーターハンマーの発生原因となる水柱分離を防止するために、できるだけ低い位置で行う。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q18.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。水道直結増圧方式の増圧ポンプは、吐出し圧力一定制御と台数制御によって運転される。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q18.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ポンプ直送方式における推定末端圧力一定制御は、使用流量が不安定な建築物に適している。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q18.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "給水方式について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "pm.q18.c08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。水道直結増圧方式の増圧ポンプは、吐出し圧力一定制御と台数制御によって運転される。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q18.c09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「水道直結増圧方式の増圧ポンプは、吐出し圧力一定制御と台数制御によって運転される」という内容でした。水道直結増圧方式では流量を考慮して末端の圧力を推定し、末端圧力が一定になるように制御します。吐出し圧力を一律に一定にする説明は適切ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q18.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「クロスコネクションとは、上水の給水、給湯系統とその他の系統が、配管、装置により直接接続されることをいう」という内容でした。上水系統をほかの水系統と直接接続すると、逆流によって飲料水を汚染するおそれがあります。この接続がクロスコネクションです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q18.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「高置水槽方式において、揚水管の横引きは、ウォーターハンマーの発生原因となる水柱分離を防止するために、できるだけ低い位置で行う」という内容でした。揚水管を高い位置で長く横引きすると、ポンプ停止時に負圧や水柱分離が生じやすくなります。できるだけ低い位置で横引きします。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q18.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「ポンプ直送方式における推定末端圧力一定制御は、使用流量が不安定な建築物に適している」という内容でした。推定末端圧力一定制御では、流量変化に伴う圧力損失を見込んでポンプの吐出しを変えます。使用量の変動が大きい建物でも過加圧や圧力不足を抑えられます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q18.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "増圧給水では、使う水量が変わっても末端の圧力を保つように制御します。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "クロスコネクションとは、上水の給水・給湯系統とその他の系統が、配管・装置により直接接続されることをいう。",
+      "error_span": null,
+      "covered_by": "pm.q18.c10",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "高置水槽方式において、揚水管の横引きは、ウォーターハンマーの発生原因となる水柱分離を防止するために、できるだけ低い位置で行う。",
+      "error_span": null,
+      "covered_by": "pm.q18.c11",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "水道直結増圧方式の増圧ポンプは、吐出し圧力一定制御と台数制御によって運転される。",
+      "error_span": null,
+      "covered_by": "pm.q18.c09",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ポンプ直送方式における推定末端圧力一定制御は、使用流量が不安定な建築物に適している。",
+      "error_span": null,
+      "covered_by": "pm.q18.c12",
+      "reason_mode": "detailed"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "原文の読み",
+      "reading": "、"
+    }
+  ]
+}

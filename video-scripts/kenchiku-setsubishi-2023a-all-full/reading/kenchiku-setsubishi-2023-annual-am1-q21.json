@@ -1,0 +1,233 @@
+{
+  "question_id": "kenchiku-setsubishi-2023-annual-am1-q21",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2023-1st-mondai1.pdf#page=10",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2023-1st-kijyun.pdf",
+    "law_reference_date": "2023-01-01"
+  },
+  "original": {
+    "prompt": "鉄骨構造に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "座屈を拘束するための補剛材には、剛性と強度が必要である。"
+      },
+      {
+        "label_official": "2",
+        "text": "圧縮材の許容圧縮応力度は、その細長比が大きいものほど大きくなる。"
+      },
+      {
+        "label_official": "3",
+        "text": "高力ボルトと溶接とを併用した継手の許容耐力の計算において、溶接よりも先に高力ボルトを締め付ける場合には、両方の耐力を加算できる。"
+      },
+      {
+        "label_official": "4",
+        "text": "構造耐力上主要な部材の接合部に用いる高力ボルトのピッチは、ねじの呼び径の 2.5 倍以上とする。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "鉄骨構造について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am1.q21.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。鉄骨構造。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "am1.q21.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "鉄骨構造に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "am1.q21.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。座屈を拘束するための補剛材には、剛性と強度が必要である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "am1.q21.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。圧縮材の許容圧縮応力度は、その細長比が大きいものほど大きくなる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "am1.q21.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。高力ボルトと溶接とを併用した継手の許容耐力の計算において、溶接よりも先に高力ボルトを締め付ける場合には、両方の耐力を加算できる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "am1.q21.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。構造耐力上主要な部材の接合部に用いる高力ボルトのピッチは、ねじの呼び径の2.5倍以上とする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "am1.q21.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "鉄骨構造について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "am1.q21.c08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。圧縮材の許容圧縮応力度は、その細長比が大きいものほど大きくなる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "am1.q21.c09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「圧縮材の許容圧縮応力度は、その細長比が大きいものほど大きくなる」という内容でした。細長比が大きい圧縮材は小さな圧縮応力でも座屈しやすくなります。そのため許容圧縮応力度は小さくなります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "am1.q21.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「座屈を拘束するための補剛材には、剛性と強度が必要である」という内容でした。補剛材が変形し過ぎると座屈変形を抑えられず、補剛材自体の破壊も避ける必要があるため、剛性と強度の両方が必要です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "am1.q21.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「高力ボルトと溶接とを併用した継手の許容耐力の計算において、溶接よりも先に高力ボルトを締め付ける場合には、両方の耐力を加算できる」という内容でした。高力ボルトを先に締め付けた場合には、高力ボルト接合部と溶接部それぞれの耐力を考慮して継手の許容耐力を算定できます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "am1.q21.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「構造耐力上主要な部材の接合部に用いる高力ボルトのピッチは、ねじの呼び径の2.5倍以上とする」という内容でした。主要な接合部では強度確保や施工のために高力ボルトの間隔を確保し、ピッチは呼び径の2.5倍以上とします。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "am1.q21.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "長く細い圧縮材ほど、座屈しやすくなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "座屈を拘束するための補剛材には、剛性と強度が必要である。",
+      "error_span": null,
+      "covered_by": "am1.q21.c10",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "圧縮材の許容圧縮応力度は、その細長比が大きいものほど大きくなる。",
+      "error_span": null,
+      "covered_by": "am1.q21.c09",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "高力ボルトと溶接とを併用した継手の許容耐力の計算において、溶接よりも先に高力ボルトを締め付ける場合には、両方の耐力を加算できる。",
+      "error_span": null,
+      "covered_by": "am1.q21.c11",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "構造耐力上主要な部材の接合部に用いる高力ボルトのピッチは、ねじの呼び径の 2.5 倍以上とする。",
+      "error_span": null,
+      "covered_by": "am1.q21.c12",
+      "reason_mode": "brief"
+    }
+  ],
+  "symbols": [],
+  "visuals": [
+    {
+      "after_segment": [
+        "am1.q21.c09",
+        "am1.q21.c13"
+      ],
+      "kind": "table",
+      "title": "鉄骨構造",
+      "rows": [
+        [
+          "細長比が大きい",
+          "座屈しやすい"
+        ],
+        [
+          "設計上",
+          "許容圧縮応力度は小さい"
+        ]
+      ]
+    }
+  ]
+}

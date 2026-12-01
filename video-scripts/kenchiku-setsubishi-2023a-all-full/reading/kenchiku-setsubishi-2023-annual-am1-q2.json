@@ -1,0 +1,219 @@
+{
+  "question_id": "kenchiku-setsubishi-2023-annual-am1-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2023-1st-mondai1.pdf#page=3",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2023-1st-kijyun.pdf",
+    "law_reference_date": "2023-01-01"
+  },
+  "original": {
+    "prompt": "官庁施設の建築設備等の災害対策に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "非常時における飲料水の必要水量の算定において、飲料水使用量は、１人１日当たり４Ｌとした。"
+      },
+      {
+        "label_official": "2",
+        "text": "非常時における臨時排水槽の容量の算定において、排水量は、１人１日当たり 30 Ｌとした。"
+      },
+      {
+        "label_official": "3",
+        "text": "地下油タンクから発電機の燃料タンクへ送油する油ポンプは、吸込み揚程等に影響がなかったので、浸水のおそれのない位置に設けた。"
+      },
+      {
+        "label_official": "4",
+        "text": "防災センターを兼ねた中央管理室は、浸水のおそれがないように、建築物高層部に設けた。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "災害対策について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am1.q2.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。災害対策。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "am1.q2.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "官庁施設の建築設備等の災害対策に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "am1.q2.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。非常時における飲料水の必要水量の算定において、飲料水使用量は、1人1日当たり4リットルとした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "am1.q2.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。非常時における臨時排水槽の容量の算定において、排水量は、1人1日当たり30リットルとした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "am1.q2.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。地下油タンクから発電機の燃料タンクへ送油する油ポンプは、吸込み揚程等に影響がなかったので、浸水のおそれのない位置に設けた。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "am1.q2.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。防災センターを兼ねた中央管理室は、浸水のおそれがないように、建築物高層部に設けた。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "am1.q2.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "災害対策について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "am1.q2.c08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。防災センターを兼ねた中央管理室は、浸水のおそれがないように、建築物高層部に設けた。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "am1.q2.c09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「防災センターを兼ねた中央管理室は、浸水のおそれがないように、建築物高層部に設けた」という内容でした。防災センターを兼ねる中央管理室は、消防隊の進入と防災活動に対応できるよう、浸水対策を施した出入りしやすい階に置きます。浸水回避を理由に高層部へ設ける計画は不適当です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "am1.q2.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「非常時における飲料水の必要水量の算定において、飲料水使用量は、1人1日当たり4リットルとした」という内容でした。非常時の飲料水は、必要量を人数と備蓄日数から計算します。1人1日4リットルを見込む設定は不足を避ける計画として適切です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "am1.q2.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「非常時における臨時排水槽の容量の算定において、排水量は、1人1日当たり30リットルとした」という内容でした。排水を下水道へ排出できない間は、使用人数と日数に応じた臨時排水槽を確保します。1人1日30リットルは災害時の計画に用いる値です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "am1.q2.c12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「地下油タンクから発電機の燃料タンクへ送油する油ポンプは、吸込み揚程等に影響がなかったので、浸水のおそれのない位置に設けた」という内容でした。送油ポンプは非常用発電機に燃料を供給するので、ポンプ性能を確保できる範囲で水没のおそれのない位置に置きます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "am1.q2.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "防災センターは、浸水を防ぎつつ消防隊が入りやすくします。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "非常時における飲料水の必要水量の算定において、飲料水使用量は、１人１日当たり４Ｌとした。",
+      "error_span": null,
+      "covered_by": "am1.q2.c10",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "非常時における臨時排水槽の容量の算定において、排水量は、１人１日当たり 30 Ｌとした。",
+      "error_span": null,
+      "covered_by": "am1.q2.c11",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "地下油タンクから発電機の燃料タンクへ送油する油ポンプは、吸込み揚程等に影響がなかったので、浸水のおそれのない位置に設けた。",
+      "error_span": null,
+      "covered_by": "am1.q2.c12",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "防災センターを兼ねた中央管理室は、浸水のおそれがないように、建築物高層部に設けた。",
+      "error_span": null,
+      "covered_by": "am1.q2.c09",
+      "reason_mode": "detailed"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "L",
+      "meaning": "物理量の単位",
+      "reading": "リットル"
+    }
+  ]
+}

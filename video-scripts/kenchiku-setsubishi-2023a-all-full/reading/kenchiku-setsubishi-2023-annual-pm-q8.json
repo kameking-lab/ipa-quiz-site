@@ -1,0 +1,259 @@
+{
+  "question_id": "kenchiku-setsubishi-2023-annual-pm-q8",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2023-1st-mondai2.pdf#page=5",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2023-1st-kijyun.pdf",
+    "law_reference_date": "2023-01-01"
+  },
+  "original": {
+    "prompt": "図のようにダクトにおける各圧力が P_A、P_B 及び P_Cの値を示すとき、動圧及び静圧を示している値の組合せとして、最も適当なものは、次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "動圧：P_A、静圧：P_B"
+      },
+      {
+        "label_official": "2",
+        "text": "動圧：P_A、静圧：P_C"
+      },
+      {
+        "label_official": "3",
+        "text": "動圧：P_C、静圧：P_A"
+      },
+      {
+        "label_official": "4",
+        "text": "動圧：P_C、静圧：P_B"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "ダクトの圧力について、最も適当なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pm.q8.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。ダクトの圧力。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "pm.q8.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "pm.q8.c03",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "ダクト内を空気が左から右へ流れ、3本のユー字管が水面の高さの差を示しています。左のピーエーは気流に正面を向いた管と外気を比べます。中央のピービーはダクト壁の開口と外気を比べます。右のピーシーは気流に正面を向いた管とダクト壁の開口を比べます。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "pm.q8.c04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "説明したダクトの各圧力がピーエー、ピービー及びピーシーの値を示すとき、動圧及び静圧を示している値の組合せとして、最も適当なものは、次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "pm.q8.c05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。動圧はピーエー、静圧はピービー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q8.c06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。動圧はピーエー、静圧はピーシー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q8.c07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。動圧はピーシー、静圧はピーエー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q8.c08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。動圧はピーシー、静圧はピービー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q8.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ダクトの圧力について、最も適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "pm.q8.c10",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。動圧はピーシー、静圧はピービー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q8.c11",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「動圧はピーシー、静圧はピービー」という内容でした。単に壁に穴を設ける中央の管は、流れる空気の圧力のうち壁にもかかる静圧を測ります。正面を向いた管だけを使う左は、静圧と動圧が合わさった全圧です。右の管は全圧と静圧の差を測るので動圧です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q8.c12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「動圧はピーエー、静圧はピービー」という内容でした。入口を流れへ向けたピーエーは全圧です。静圧をピービーとする点は合っていますが、動圧にはピーエーとピービーの差を使います。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q8.c13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「動圧はピーエー、静圧はピーシー」という内容でした。ピーエーは全圧で、ピーシーは全圧と静圧との差を測っています。静圧は壁面に直角な取り出しのピービーです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q8.c14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「動圧はピーシー、静圧はピーエー」という内容でした。動圧はピーシーで合っています。ピーエーは流れをよどませた全圧で、静圧はピービーです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q8.c15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "気流に向けた口で全圧、壁の口で静圧を取り、その差が動圧です。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "動圧：P_A、静圧：P_B",
+      "error_span": null,
+      "covered_by": "pm.q8.c12",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "動圧：P_A、静圧：P_C",
+      "error_span": null,
+      "covered_by": "pm.q8.c13",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "動圧：P_C、静圧：P_A",
+      "error_span": null,
+      "covered_by": "pm.q8.c14",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "動圧：P_C、静圧：P_B",
+      "error_span": null,
+      "covered_by": "pm.q8.c11",
+      "reason_mode": "detailed"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "P_A",
+      "meaning": "原文の読み",
+      "reading": "ピーエー"
+    },
+    {
+      "literal": "P_B",
+      "meaning": "原文の読み",
+      "reading": "ピービー"
+    },
+    {
+      "literal": "P_C",
+      "meaning": "原文の読み",
+      "reading": "ピーシー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "ダクト内を空気が左から右へ流れ、3本のユー字管が水面の高さの差を示しています。左のピーエーは気流に正面を向いた管と外気を比べます。中央のピービーはダクト壁の開口と外気を比べます。右のピーシーは気流に正面を向いた管とダクト壁の開口を比べます。"
+    }
+  ],
+  "imageUrls": [
+    "/questions/kenchiku-setsubishi/2023-annual/pm-q8.png"
+  ]
+}
