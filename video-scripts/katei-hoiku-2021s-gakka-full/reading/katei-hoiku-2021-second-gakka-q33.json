@@ -1,0 +1,192 @@
+{
+  "question_id": "katei-hoiku-2021-second-gakka-q33",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.katei-ed.or.jp/custom_contents/cms_rwd/linkfile/R7kangoJ1_mondai.pdf#page=9",
+    "answer_url": "https://www.katei-ed.or.jp/custom_contents/cms_rwd/linkfile/R7kangoJ1_kaito.pdf#page=9"
+  },
+  "original": {
+    "prompt": "次の記述の正誤を答えなさい。\n乳児は，低年齢であるので心臓が小さい。そのため，1分間当たりの脈拍数は大人より少ない。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "○"
+      },
+      {
+        "label_official": "×",
+        "text": "×"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "記述は正しいですか、誤りですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q33.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問33。乳児。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q33.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述の正誤を答えなさい。乳児は、低年齢であるので心臓が小さい。そのため、1分間当たりの脈拍数は大人より少ない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q33.03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q33.04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q33.05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "記述は正しいですか、誤りですか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q33.06",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。記述は誤りです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q33.07",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "問題文は、乳児は、低年齢であるので心臓が小さい。そのため、1分間当たりの脈拍数は大人より少ない、と述べていました。乳児の1分当たりの脈拍は多くの場合成人より速い。年齢や活動、発熱などでも変わる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q33.08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "年齢や活動、発熱などでも変わる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "○",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q33.07"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "×",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q33.07"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q33.07"
+      ],
+      "kind": "compare",
+      "title": "乳児",
+      "rows": [
+        [
+          "ばつ",
+          "乳児の1分当たりの脈拍は多くの場合成人より速い"
+        ]
+      ],
+      "caption": "乳児の要点",
+      "progressive": false
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "×",
+      "meaning": "選択肢の記号",
+      "reading": "ばつ"
+    },
+    {
+      "literal": "○",
+      "meaning": "選択肢の記号",
+      "reading": "まる"
+    }
+  ]
+}
