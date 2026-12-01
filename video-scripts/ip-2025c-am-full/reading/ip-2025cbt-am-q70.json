@@ -1,0 +1,245 @@
+{
+  "question_id": "ip-2025cbt-am-q70",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
+    "attribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題"
+  },
+  "original": {
+    "prompt": "情報セキュリティにおける脅威のうち，脆弱性を是正するセキュリティパッチをソフトウェアに適用することが最も有効な対策になるものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "総当たり攻撃"
+      },
+      {
+        "label_official": "イ",
+        "text": "ソーシャルエンジニアリング"
+      },
+      {
+        "label_official": "ウ",
+        "text": "パスワードリスト攻撃"
+      },
+      {
+        "label_official": "エ",
+        "text": "バッファオーバーフロー"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "セキュリティパッチの適用が最も有効な対策になる脅威はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問70。ソフトウェアの脅威対策。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "情報セキュリティにおける脅威のうち、脆弱性を是正するセキュリティパッチをソフトウェアに適用することが最も有効な対策になるものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-ア",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。総当たり攻撃。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-イ",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ソーシャルエンジニアリング。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-ウ",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。パスワードリスト攻撃。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-エ",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。バッファオーバーフロー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "セキュリティパッチの適用が最も有効な対策になる脅威はどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。バッファオーバーフローです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "バッファオーバーフローは、用意された記憶領域を超えるデータの扱いなど、ソフトウェアの欠陥を悪用します。その脆弱性を修正するセキュリティパッチの適用が、直接の対策になります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-ア",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "総当たり攻撃は、パスワードなどの候補を次々に試す攻撃です。ソフトウェアの欠陥を修正するだけでなく、試行回数の制限や認証の強化が対策になります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-イ",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "ソーシャルエンジニアリングは、人の心理や行動につけ込んで情報を得る手口です。人への働き掛けなので、パッチ適用だけでは防げません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-ウ",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "パスワードリスト攻撃は、別のサービスなどから流出した識別情報とパスワードの組合せを使います。パスワードの使い回しを避けることや、多要素認証が対策になります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "欠陥を悪用する攻撃には、その欠陥を修正することが対策になります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "総当たり攻撃",
+      "error_span": "総当たり攻撃",
+      "reason_mode": "detailed",
+      "covered_by": "reason-ア"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "ソーシャルエンジニアリング",
+      "error_span": "ソーシャルエンジニアリング",
+      "reason_mode": "detailed",
+      "covered_by": "reason-イ"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "パスワードリスト攻撃",
+      "error_span": "パスワードリスト攻撃",
+      "reason_mode": "detailed",
+      "covered_by": "reason-ウ"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "バッファオーバーフロー",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "原文の条件と選択肢に基づく正解判定・計算。",
+      "source": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=33"
+    },
+    {
+      "claim": "解説で補う用語・対策・機能の確認資料。",
+      "source": "https://www.ipa.go.jp/security/guide/vuln/for_dev_user.html"
+    },
+    {
+      "claim": "解説で補う用語・対策・機能の確認資料。",
+      "source": "https://www.nic.ad.jp/ja/tech/glos-security.html"
+    }
+  ]
+}

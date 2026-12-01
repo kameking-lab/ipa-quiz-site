@@ -1,0 +1,470 @@
+{
+  "question_id": "ip-2025cbt-am-q66",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
+    "attribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題"
+  },
+  "original": {
+    "prompt": "関係データベースで管理している次の“ログイン記録”表及び“部署”表において，ログイン結果が失敗となったことのある，又は，2022年4月10日09:00:00以前にログイン結果が成功となったことのある従業員が所属する部署名だけを全て挙げたものはどれか。",
+    "conditions": [
+      "ログイン記録表の列は，日時，従業員番号，部署番号，ログイン結果。全行の日付は2022年4月10日。",
+      "08:50:42，10004，003，失敗。",
+      "08:53:15，10004，003，成功。",
+      "08:55:48，10002，002，成功。",
+      "09:00:15，10001，001，成功。",
+      "09:01:05，10012，002，成功。",
+      "09:03:01，10008，003，成功。",
+      "09:10:28，10007，001，成功。",
+      "09:32:19，10002，002，成功。",
+      "09:39:22，10005，003，失敗。",
+      "10:00:02，10011，001，失敗。",
+      "10:05:51，10011，001，成功。",
+      "10:30:45，10009，002，成功。",
+      "部署表の列は，部署番号，部署名。001は営業部。002はシステム部。003は人事部。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "営業部，システム部"
+      },
+      {
+        "label_official": "イ",
+        "text": "営業部，システム部，人事部"
+      },
+      {
+        "label_official": "ウ",
+        "text": "営業部，人事部"
+      },
+      {
+        "label_official": "エ",
+        "text": "システム部，人事部"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "失敗経験がある、又は指定時刻以前に成功経験がある従業員の部署名だけを全て挙げたものはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問66。ログイン記録と部署。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-1",
+      "role": "figure_notice",
+      "source_ref": "figure-66",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "関係データベースで管理しているこれから読み上げる「ログイン記録」表及び「部署」表において、ログイン結果が失敗となったことのある、又は、2022年4月10日9時00分00秒以前にログイン結果が成功となったことのある従業員が所属する部署名だけを全て挙げたものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-1",
+      "role": "figure_overview",
+      "source_ref": "figure-66",
+      "say": "日時と従業員、部署、ログイン結果を記録した表と、部署番号と部署名の対応表です。ログイン記録を日時順に読みます。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ログイン記録表の列は、日時、従業員番号、部署番号、ログイン結果。全行の日付は2022年4月10日。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "8時50分42秒。従業員番号10004、部署番号ゼロゼロサン、失敗。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "8時53分15秒。従業員番号10004、部署番号ゼロゼロサン、成功。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "8時55分48秒。従業員番号10ゼロゼロニ、部署番号ゼロゼロニ、成功。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "9時0分15秒。従業員番号10ゼロゼロイチ、部署番号ゼロゼロイチ、成功。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-6",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "9時1分5秒。従業員番号1ゼロゼロイチ2、部署番号ゼロゼロニ、成功。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-7",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "9時3分1秒。従業員番号10008、部署番号ゼロゼロサン、成功。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-8",
+      "role": "condition",
+      "source_ref": "conditions[7]",
+      "say": "9時10分28秒。従業員番号10007、部署番号ゼロゼロイチ、成功。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-9",
+      "role": "condition",
+      "source_ref": "conditions[8]",
+      "say": "9時32分19秒。従業員番号10ゼロゼロニ、部署番号ゼロゼロニ、成功。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-10",
+      "role": "condition",
+      "source_ref": "conditions[9]",
+      "say": "9時39分22秒。従業員番号10005、部署番号ゼロゼロサン、失敗。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-11",
+      "role": "condition",
+      "source_ref": "conditions[10]",
+      "say": "10時0分2秒。従業員番号1ゼロゼロイチ1、部署番号ゼロゼロイチ、失敗。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-12",
+      "role": "condition",
+      "source_ref": "conditions[11]",
+      "say": "10時5分51秒。従業員番号1ゼロゼロイチ1、部署番号ゼロゼロイチ、成功。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-13",
+      "role": "condition",
+      "source_ref": "conditions[12]",
+      "say": "10時30分45秒。従業員番号10009、部署番号ゼロゼロニ、成功。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-14",
+      "role": "condition",
+      "source_ref": "conditions[13]",
+      "say": "部署表の列は、部署番号、部署名。ゼロゼロイチは営業部。ゼロゼロニはシステム部。ゼロゼロサンは人事部。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。営業部、システム部。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。営業部、システム部、人事部。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。営業部、人事部。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。システム部、人事部。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "失敗経験がある、又は指定時刻以前に成功経験がある従業員の部署名だけを全て挙げたものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。営業部、システム部、人事部です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "条件は「失敗したことがある」、又は「2022年4月10日9時以前に成功したことがある」です。失敗の記録には部署ゼロゼロサンと部署ゼロゼロイチがあります。9時以前の成功には部署ゼロゼロサンと部署ゼロゼロニがあります。どちらか一方に該当すればよいので、部署ゼロゼロイチ、ゼロゼロニ、ゼロゼロサンの三つです。部署表に対応付けると、営業部、システム部、人事部になります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "「又は」の条件では、どちらかに当てはまる行を合わせ、部署の重複を除きます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "営業部，システム部",
+      "error_span": "営業部，システム部",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "営業部，システム部，人事部",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "営業部，人事部",
+      "error_span": "営業部，人事部",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "システム部，人事部",
+      "error_span": "システム部，人事部",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": ":",
+      "meaning": "時・分・秒の区切り",
+      "reading": "時、分、秒"
+    },
+    {
+      "literal": "001",
+      "meaning": "部署番号",
+      "reading": "ゼロゼロイチ"
+    },
+    {
+      "literal": "002",
+      "meaning": "部署番号",
+      "reading": "ゼロゼロニ"
+    },
+    {
+      "literal": "003",
+      "meaning": "部署番号",
+      "reading": "ゼロゼロサン"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-66",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正解の数値・部署は原文の条件及び全表データから算出。",
+      "source": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf"
+    }
+  ]
+}
