@@ -127,7 +127,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はビー、と、シー、と、ディー。修復。活動性。進行状態です。",
+      "say": "正解はビー、シー、ディーです。修復、活動性、進行状態を記録します。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "アイシーダスの記録では修復、シーラントの有無、病変の活動性、視診による進行状態を把握する。歯種や隣在歯の有無は齲蝕コードの構成要素ではない。",
+      "say": "アイシーダスでは、ビーの詰め物などの修復を確認します。シーの活動性は今進みやすい状態かです。ディーの進行状態は、歯の表面から見た病変の広がりです。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -156,7 +156,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。歯種は歯の位置情報であり、齲蝕コードそのものの構成要素ではない。",
+      "say": "エーの歯種は、前歯や奥歯など歯の種類です。どの歯を記録するかの情報に当たります。",
       "transform_codes": [
         "label"
       ],
@@ -166,7 +166,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イー。隣在歯の有無は齲蝕状態のコードではない。",
+      "say": "イーの隣の歯の有無は配置の情報で、対象の歯の病変を表す項目とは別です。",
       "transform_codes": [
         "label"
       ],
@@ -176,7 +176,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "歯種や隣在歯の有無は齲蝕コードの構成要素ではない。",
+      "say": "虫歯の記録では、修復の有無、その病変がいま進むか、どこまで進んだかを整理します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -188,7 +188,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "歯　種",
-      "error_span": "歯　種",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -220,7 +220,7 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "隣在歯の有無",
-      "error_span": "隣在歯の有無",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     }
@@ -230,6 +230,31 @@
       "literal": "ICDAS",
       "meaning": "う蝕の分類名",
       "reading": "アイシーダス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "ICDASで見る歯冠部う蝕",
+      "rows": [
+        [
+          "修復",
+          "詰め物・シーラントなど"
+        ],
+        [
+          "活動性",
+          "今進みやすいか"
+        ],
+        [
+          "進行状態",
+          "病変がどこまで進んだか"
+        ]
+      ]
     }
   ]
 }

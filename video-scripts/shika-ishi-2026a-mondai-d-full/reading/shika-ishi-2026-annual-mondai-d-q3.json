@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はビー。心機能、脳性ナトリウム利尿ペプチド、ビーエヌピーです。",
+      "say": "正解はビー。心臓の機能を評価する検査はビーエヌピーです。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "ビーエヌピーは心室壁への負荷に応じて分泌され、心不全などの心機能評価に用いる。ほかの組合せは臓器と検査の対応が異なる。",
+      "say": "ビーエヌピーは、特に心室が血液を送り出すときの負担で増える物質です。心不全などを評価する目安になります。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。シーシーアールは腎の濾過機能をみる指標であり、肝機能ではない。",
+      "say": "エーのクレアチニンクリアランスは、腎臓が血液をこし取る力を見る検査です。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。エフティー4は甲状腺ホルモンであり、腎機能を測らない。",
+      "say": "シーのエフティーフォーは、血液中にある甲状腺ホルモンの一つです。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディー。ピーティー、アイエヌアールは外因系凝固機能の指標であり、耐糖能ではない。",
+      "say": "ディーのピーティー・アイエヌアールは血液の固まり方を評価します。",
       "transform_codes": [
         "label",
         "format"
@@ -175,7 +175,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イー。エーエスオーは溶血性レンサ球菌感染の既往を示す抗体価であり、凝固能ではない。",
+      "say": "イーのエーエスオーは、特定の溶血性レンサ球菌に対する抗体の値です。",
       "transform_codes": [
         "label"
       ],
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "ほかの組合せは臓器と検査の対応が異なる。",
+      "say": "心臓の壁に負荷がかかると増える物質を測り、心臓の状態を見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -196,8 +196,8 @@
     {
       "choice_label": "a",
       "verdict": "incorrect",
-      "judgement_span": "肝機能  ",
-      "error_span": "肝機能  ",
+      "judgement_span": "肝機能",
+      "error_span": "肝機能",
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -212,24 +212,24 @@
     {
       "choice_label": "c",
       "verdict": "incorrect",
-      "judgement_span": "腎機能  ",
-      "error_span": "腎機能  ",
+      "judgement_span": "腎機能",
+      "error_span": "腎機能",
       "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "d",
       "verdict": "incorrect",
-      "judgement_span": "耐糖能  ",
-      "error_span": "耐糖能  ",
+      "judgement_span": "耐糖能",
+      "error_span": "耐糖能",
       "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "e",
       "verdict": "incorrect",
-      "judgement_span": "血液凝固能  ",
-      "error_span": "血液凝固能  ",
+      "judgement_span": "血液凝固能",
+      "error_span": "血液凝固能",
       "reason_mode": "brief",
       "covered_by": "s14"
     }
@@ -264,6 +264,37 @@
       "literal": "ASO",
       "meaning": "英字の読み",
       "reading": "エーエスオー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "検査でわかること",
+      "rows": [
+        [
+          "BNP",
+          "心臓の負荷"
+        ],
+        [
+          "CCr",
+          "腎臓の濾過機能"
+        ],
+        [
+          "FT4",
+          "甲状腺機能"
+        ],
+        [
+          "PT-INR",
+          "血液凝固"
+        ]
+      ]
     }
   ]
 }

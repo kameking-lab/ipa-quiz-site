@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はエー、と、ビー、と、シー。顎骨骨折。口角裂傷。歯冠破折です。",
+      "say": "正解はエー、ビー、シーです。あごの骨折、口角の裂傷、歯冠の破折です。",
       "transform_codes": [
         "label"
       ],
@@ -138,7 +138,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "身体的虐待では外力による顎骨骨折、口角裂傷、歯冠破折などが生じ得る。多数歯齲蝕や清掃不良は養育放棄を疑う所見として区別する。",
+      "say": "エーの顎骨骨折はあごの骨が折れた状態です。ビーは口角の傷、シーは歯の見える部分の折れです。どれも力が加わった外傷で、経緯と合わせて評価します。",
       "transform_codes": [],
       "choice_label": [
         "a",
@@ -150,7 +150,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディー。多数歯齲蝕は治療放置などネグレクトを疑う所見。",
+      "say": "ディーの多くの虫歯が治療されていないときは、必要な世話を受けられているかを確認します。",
       "transform_codes": [
         "label"
       ],
@@ -160,7 +160,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イー。口腔清掃不良は養育環境やネグレクトを疑う所見。",
+      "say": "イーの口の清掃不良も、日々の世話や適切な支援が受けられているかを考える所見です。",
       "transform_codes": [
         "label"
       ],
@@ -170,7 +170,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "多数歯齲蝕や清掃不良は養育放棄を疑う所見として区別する。",
+      "say": "外から力が加わった傷と、長く手入れを受けられなかった状態を分けて考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -206,7 +206,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "多数歯齲蝕",
-      "error_span": "多数歯齲蝕",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -214,9 +214,30 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "口腔清掃不良",
-      "error_span": "口腔清掃不良",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "口の所見から養育状況を評価",
+      "rows": [
+        [
+          "外傷",
+          "顎骨骨折・口角裂傷・歯冠破折"
+        ],
+        [
+          "養育の確認",
+          "多数歯の虫歯・口腔清掃不良"
+        ]
+      ]
     }
   ]
 }

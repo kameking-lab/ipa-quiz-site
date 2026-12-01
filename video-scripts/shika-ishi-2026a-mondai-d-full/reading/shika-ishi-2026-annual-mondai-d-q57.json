@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はビー。口腔衛生管理です。",
+      "say": "正解はビー。最初は口腔衛生管理を行います。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "口腔内写真では歯垢が多く、磨きにくい残根もあります。全介助で食事をとり誤嚥性肺炎の既往があるため、まず口腔衛生管理を行い、口腔内の細菌を減らします。",
+      "say": "食事は介助が必要で、以前に誤嚥性肺炎を起こしています。写真には歯垢が多く、清掃しにくい根も残っています。まず口の中を清潔にします。",
       "transform_codes": [],
       "choice_label": "b"
     },
@@ -158,7 +158,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。栄養評価も重要だが、写真で明らかな衛生問題への対応を先行する。",
+      "say": "エーの栄養評価も必要に応じて行います。この写真で見える清掃の問題にまず対応します。",
       "transform_codes": [
         "label"
       ],
@@ -168,7 +168,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。ミキサー食を全介助で摂取しており、まず咀嚼能率を測る状況ではない。",
+      "say": "シーの咀嚼機能の評価は、かむ力などを見ます。この人はミキサー食を全介助で取っています。",
       "transform_codes": [
         "label"
       ],
@@ -178,7 +178,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディー。認知症の診断、自立度が既に示され、最初の対応ではない。",
+      "say": "ディーの認知機能では、すでに認知症の診断と生活の自立度が示されています。",
       "transform_codes": [
         "label",
         "format"
@@ -189,7 +189,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イー。嚥下評価も検討するが、まず清掃不良の改善が必要である。",
+      "say": "イーの嚥下評価では飲み込む機能を見ます。ここでは、まず口にたまった歯垢への対応です。",
       "transform_codes": [
         "label"
       ],
@@ -199,7 +199,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "全介助で食事をとり誤嚥性肺炎の既往があるため、まず口腔衛生管理を行い、口腔内の細菌を減らします。",
+      "say": "口の中に歯垢が多く、以前に誤嚥性肺炎を起こした人では、口の細菌を減らすケアを優先します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -211,7 +211,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "栄養評価",
-      "error_span": "栄養評価",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -227,7 +227,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "咀嚼機能評価",
-      "error_span": "咀嚼機能評価",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     },
@@ -235,7 +235,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "認知機能評価",
-      "error_span": "認知機能評価",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s15"
     },
@@ -243,7 +243,7 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "嚥下障害のスクリーニング",
-      "error_span": "嚥下障害のスクリーニング",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s16"
     }
@@ -256,5 +256,36 @@
       "gist_note": "",
       "source_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02d_02.pdf"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "steps",
+      "title": "誤嚥性肺炎の既往がある人の口腔管理",
+      "rows": [
+        [
+          "写真",
+          "歯垢が多く清掃しにくい残根"
+        ],
+        [
+          "初手",
+          "口腔衛生管理"
+        ],
+        [
+          "目的",
+          "口の中の細菌を減らす"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/shika-ishi/119-d-appendix-p022.webp",
+    "https://www.kakomon-ai.jp/questions/shika-ishi/119-d-q057-original-p034.webp"
   ]
 }

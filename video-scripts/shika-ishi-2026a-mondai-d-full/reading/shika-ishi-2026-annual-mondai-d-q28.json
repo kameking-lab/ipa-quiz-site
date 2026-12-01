@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はシー。長、さです。",
+      "say": "正解はシー。大連結子の長さです。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "同じ荷重、同じ幅と厚さで比べると、梁のたわみは長さの三乗に比例します。長さが2倍なら、2を3回かけて8倍です。",
+      "say": "同じ荷重で、幅や厚さが同じとします。長さが二倍なら、たわみの倍率は二かける二かける二です。計算すると八倍です。",
       "transform_codes": [],
       "choice_label": "c"
     },
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。幅は断面二次モーメントを通じ、たわみと逆比例方向に働く。",
+      "say": "エーの幅を広げると、力を受ける面が広がり、たわみは小さくなります。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。厚さの3乗に反比例するため、2倍ならたわみは1割る8になる。",
+      "say": "ビーの厚さを二倍にすると、たわみは反対に八分の一になります。",
       "transform_codes": [
         "label",
         "formula"
@@ -162,7 +162,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディー。密度は静的荷重時の梁のたわみを決める主要式の因子ではない。",
+      "say": "ディーの密度は、決まった外力でたわむ大きさを求める式の主な項目ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -172,7 +172,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イー。弾性係数に反比例し、2倍ならたわみは半分になる。",
+      "say": "イーの弾性係数が二倍なら、同じ力をかけたときのたわみは半分になります。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "長さが2倍なら、2を3回かけて8倍です。",
+      "say": "長さだけが二倍になると、たわみは八倍になります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,7 +194,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "幅",
-      "error_span": "幅",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -202,7 +202,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "厚　さ",
-      "error_span": "厚　さ",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -218,7 +218,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "密　度",
-      "error_span": "密　度",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -226,7 +226,7 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "弾性係数",
-      "error_span": "弾性係数",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     }
@@ -236,6 +236,37 @@
       "literal": "/",
       "meaning": "除算または単位当たり",
       "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "calc",
+      "title": "長さとたわみの倍率",
+      "rows": [
+        [
+          "他の条件",
+          "荷重・幅・厚さは一定"
+        ],
+        [
+          "長さを2倍",
+          "2 × 2 × 2 = 8"
+        ],
+        [
+          "たわみ",
+          "8倍"
+        ]
+      ],
+      "pinned_numbers": [
+        "長さ 2倍",
+        "たわみ 8倍"
+      ]
     }
   ]
 }

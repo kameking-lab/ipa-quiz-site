@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はビー。ヘモグロビンです。",
+      "say": "正解はビー。ヘモグロビンが歯の内側の色を変えることがあります。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "ヘモグロビン由来の色素は歯髄出血、壊死などで象牙細管へ浸透し、歯質内部の変色を生じる。食物色素などによる外来性の着色とは区別する。公式個別通知は正解者のみ採点対象とした。",
+      "say": "歯髄で出血すると、赤血球にあるヘモグロビン由来の色素が象牙質の細い管に入ります。外から磨いても取れない内部の変色です。",
       "transform_codes": [
         "format"
       ],
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イー。歯の変色で問題となる薬剤性因子としてはテトラサイクリン系などを考え、ストレプトマイシンは典型ではない。",
+      "say": "イーのストレプトマイシンは、歯の内部の変色でよく知られるテトラサイクリン系とは違います。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。食用色素は歯面への外来性着色に関わるが、内部からの歯質変色とは区別する。",
+      "say": "エーの食用色素は主に歯の表面に付いて色を付けます。",
       "transform_codes": [
         "label"
       ],
@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。ポリフェノールは歯面への外来性着色に関わる。",
+      "say": "シーのポリフェノールは、茶などから歯の表面に色が付く原因になります。",
       "transform_codes": [
         "label"
       ],
@@ -170,7 +170,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディー。フッ化ジアンミン銀は齲蝕部を黒変させるが、本設問の内部変色の原因としての最適解ではない。",
+      "say": "ディーのフッ化ジアンミン銀では、塗った虫歯の部分が黒くなることがあります。歯髄の出血で起こる内部の変色とは仕組みが違います。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "食物色素などによる外来性の着色とは区別する。",
+      "say": "血液の色素の成分が象牙質に入り込み、歯の内側から色が変わることがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,7 +192,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "食用色素",
-      "error_span": "食用色素",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -208,7 +208,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "ポリフェノール",
-      "error_span": "ポリフェノール",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -216,7 +216,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "フッ化ジアンミン銀",
-      "error_span": "フッ化ジアンミン銀",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     },
@@ -224,9 +224,36 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "ストレプトマイシン硫酸塩",
-      "error_span": "ストレプトマイシン硫酸塩",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s11"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "内側の変色と表面の着色",
+      "rows": [
+        [
+          "ヘモグロビン",
+          "歯髄の血液由来・内部の変色"
+        ],
+        [
+          "食用色素・ポリフェノール",
+          "表面の着色"
+        ],
+        [
+          "フッ化ジアンミン銀",
+          "虫歯の部分が黒くなる"
+        ]
+      ]
     }
   ]
 }

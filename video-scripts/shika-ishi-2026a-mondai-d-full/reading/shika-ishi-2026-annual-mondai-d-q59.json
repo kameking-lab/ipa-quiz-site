@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はエー、と、ディー、と、イー。歯質削除量。補綴前処置の必要性。ポンティック基底面形態です。",
+      "say": "正解はエー、ディー、イーです。歯を削る量、前処置の必要性、人工歯の粘膜側の形がわかります。",
       "transform_codes": [
         "label"
       ],
@@ -138,7 +138,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "診断用ワックスアップで最終形態を模型上に再現すると、必要な歯質削除量、補綴前処置の要否、ポンティック基底面の形態を検討できる。",
+      "say": "ワックスアップは模型にろうを盛り、完成形を再現します。エーで削る量を見積もります。ディーで事前に必要な処置を考えます。イーで人工歯の粘膜に面する形を見ます。",
       "transform_codes": [],
       "choice_label": [
         "a",
@@ -150,7 +150,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。側方顆路角は下顎運動の記録、咬合器調節から求め、ワックスアップ単独では得られない。",
+      "say": "ビーの側方顆路角は、下あごを横へ動かすときの関節の動きを測って求めます。",
       "transform_codes": [
         "label",
         "format"
@@ -161,7 +161,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。クレンチングは患者の機能行動で、静的な模型のワックスアップから直接判定できない。",
+      "say": "シーのクレンチングは、歯を強く食いしばる動きです。静止した模型から患者の動きは直接わかりません。",
       "transform_codes": [
         "label"
       ],
@@ -171,7 +171,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "診断用ワックスアップで最終形態を模型上に再現すると、必要な歯質削除量、補綴前処置の要否、ポンティック基底面の形態を検討できる。",
+      "say": "模型で完成の形を作ると、元の歯や歯ぐきと比べて、治療の準備を考えられます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -191,7 +191,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "側方顆路角",
-      "error_span": "側方顆路角",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -199,7 +199,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "クレンチングの状態",
-      "error_span": "クレンチングの状態",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -218,6 +218,31 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "診断用ワックスアップで確認",
+      "rows": [
+        [
+          "歯",
+          "削る量"
+        ],
+        [
+          "治療前",
+          "必要な前処置"
+        ],
+        [
+          "ポンティック",
+          "粘膜に面する形"
+        ]
+      ]
     }
   ]
 }

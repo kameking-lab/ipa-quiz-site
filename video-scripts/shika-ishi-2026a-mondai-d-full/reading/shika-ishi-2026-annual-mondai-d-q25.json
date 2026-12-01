@@ -126,7 +126,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はビー、と、シー、と、ディー。多弁。耳鳴り。めまいです。",
+      "say": "正解はビー、シー、ディーです。話しすぎる、耳鳴り、めまいが初期に出ます。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "局所麻酔薬の血中濃度上昇による中枢神経症状が先行し、多弁、耳鳴り、めまいなどが現れる。循環抑制の徐脈、血圧低下はより重い段階でみられる。",
+      "say": "局所麻酔薬が血液に多く入ると、脳や神経の働きに影響します。ビーの多弁、シーの耳鳴り、ディーのめまいが早い段階の手がかりです。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。徐脈は重症化に伴う循環抑制の所見で、初期の中枢神経症状ではない。",
+      "say": "エーの徐脈は、心臓への影響が進み、拍動が遅くなる所見です。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イー。血圧低下は循環抑制が進んだ段階の所見である。",
+      "say": "イーの血圧低下は、循環への影響が強い段階で現れます。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "循環抑制の徐脈、血圧低下はより重い段階でみられる。",
+      "say": "局所麻酔薬の中毒では、初めに脳や神経の症状が出やすくなります。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -187,7 +187,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "徐　脈",
-      "error_span": "徐　脈",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -219,9 +219,30 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "血圧低下",
-      "error_span": "血圧低下",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "timeline",
+      "title": "局所麻酔薬中毒の所見",
+      "rows": [
+        [
+          "初期",
+          "多弁・耳鳴り・めまい"
+        ],
+        [
+          "重症化",
+          "徐脈・血圧低下"
+        ]
+      ]
     }
   ]
 }

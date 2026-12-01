@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はビー。偽膜性腸炎です。",
+      "say": "正解はビー。菌交代で起こる偽膜性腸炎です。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "抗菌薬投与により腸内細菌叢が変化するとクロストリディオイデスディフィシルが増殖し、偽膜性腸炎を生じることがある。",
+      "say": "抗菌薬で腸内の菌のバランスが変わることを、菌交代現象と呼びます。一部の菌が増えると、大腸に膜のようなものを伴う炎症が起こります。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。腸結核は結核菌感染による。",
+      "say": "エーの腸結核は、結核菌が腸に感染して起こります。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。クローン病は炎症性腸疾患であり、菌交代現象そのものではない。",
+      "say": "シーのクローン病は、消化管に炎症が続く病気です。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディー。潰瘍性大腸炎も炎症性腸疾患であり、菌交代現象そのものではない。",
+      "say": "ディーの潰瘍性大腸炎では、主に大腸の粘膜で炎症が続きます。",
       "transform_codes": [
         "label"
       ],
@@ -171,7 +171,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イー。急性感染性胃腸炎は多様な病原体による感染で、設問の典型例ではない。",
+      "say": "イーの急性感染性胃腸炎は、さまざまな病原体に感染して起こります。",
       "transform_codes": [
         "label"
       ],
@@ -181,7 +181,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "抗菌薬投与により腸内細菌叢が変化するとクロストリディオイデスディフィシルが増殖し、偽膜性腸炎を生じることがある。",
+      "say": "抗菌薬のあとに下痢などが起きたら、腸内の菌のバランスの変化も考えます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -195,7 +195,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "腸結核",
-      "error_span": "腸結核",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -211,7 +211,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "クローン病",
-      "error_span": "クローン病",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -219,7 +219,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "潰瘍性大腸炎",
-      "error_span": "潰瘍性大腸炎",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -227,7 +227,7 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "急性感染性胃腸炎",
-      "error_span": "急性感染性胃腸炎",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     }
@@ -237,6 +237,29 @@
       "literal": "Clostridioides difficile",
       "meaning": "菌種の学名",
       "reading": "クロストリディオイデス ディフィシル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "steps",
+      "title": "抗菌薬の使用と菌交代",
+      "rows": [
+        [
+          "薬の影響",
+          "腸内の菌のバランスが変わる"
+        ],
+        [
+          "結果の一例",
+          "偽膜性腸炎"
+        ]
+      ]
     }
   ]
 }

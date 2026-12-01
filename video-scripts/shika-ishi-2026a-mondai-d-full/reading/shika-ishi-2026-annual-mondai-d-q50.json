@@ -145,7 +145,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はイー。上顎左側と下顎左右の第一小臼歯と、ルフォー1型骨切り術および下顎枝矢状分割術です。",
+      "say": "正解はイー。上の左と下の両側の第一小臼歯を抜き、上下のあごに手術を行います。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "保存できない上顎右側第一大臼歯を抜去し、その空隙は固定源を使って閉鎖します。この側でさらに第一小臼歯を抜く必要はなく、上顎左側と下顎左右の第一小臼歯を抜きます。上下顎の骨格を修正するため、ルフォー1型骨切り術と下顎枝矢状分割術を併用します。",
+      "say": "歯が並ぶ幅は上で七ミリ、下で五ミリ不足しています。上の右の第一大臼歯はすでに抜く方針です。その側の小臼歯は残します。残りの側で場所を確保し、上あごと下あごを手術で調整します。",
       "transform_codes": [],
       "choice_label": "e"
     },
@@ -163,7 +163,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。上下顎左右4の4本を抜歯すると、保存不可能な上顎右側6の抜歯と重複して上顎右側の抜歯スペースが過大になる。さらに上顎前歯部のみの骨切りでは下顎骨格に対応しない。",
+      "say": "シーは抜く小臼歯の場所がイーと同じです。ただし上の前歯だけの骨切りでは、下あごの位置を調整できません。",
       "transform_codes": [
         "label"
       ],
@@ -173,7 +173,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディー。上下顎移動術は合うが、歯式は上顎片側4のみで下顎の叢生、前歯後退に必要な抜歯スペースを確保しない。",
+      "say": "ディーでは上下のあごの手術をしますが、上の片側の小臼歯だけ抜くため、下の歯列のための空間が足りません。",
       "transform_codes": [
         "label",
         "format"
@@ -184,7 +184,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。一部の小臼歯抜去と下顎のみの手術では、上下顎の叢生、口元突出と骨格的不調和の双方を扱えない。",
+      "say": "エーは上の片側だけ抜き、下あごだけ手術する組み合わせです。上あごの骨の位置の調整が含まれません。",
       "transform_codes": [
         "label",
         "format"
@@ -195,7 +195,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。上下顎の抜歯スペースを確保しても上顎だけの骨切りでは下顎の骨格的位置を調整できない。",
+      "say": "ビーは上の片側だけ抜き、ルフォー一型で上あごだけを手術します。",
       "transform_codes": [
         "label"
       ],
@@ -205,7 +205,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "上下顎の骨格を修正するため、ルフォー1型骨切り術と下顎枝矢状分割術を併用します。",
+      "say": "すでに抜く奥歯の場所と、上下それぞれで必要な空間や骨の位置を分けて考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -217,7 +217,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "4 　  ",
-      "error_span": "4 　  ",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s15"
     },
@@ -225,7 +225,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "4  ",
-      "error_span": "4  ",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s16"
     },
@@ -233,7 +233,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "4",
-      "error_span": "4",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s13"
     },
@@ -241,7 +241,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "4  ",
-      "error_span": "4  ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
@@ -262,5 +262,42 @@
       "gist_note": "",
       "source_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02d_02.pdf"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "table",
+      "title": "外科的矯正の抜歯と手術",
+      "rows": [
+        [
+          "既存の方針",
+          "上顎右側第1大臼歯を抜去"
+        ],
+        [
+          "追加の抜歯",
+          "上顎左側と下顎両側の第1小臼歯"
+        ],
+        [
+          "上顎",
+          "Le Fort Ⅰ型骨切り術"
+        ],
+        [
+          "下顎",
+          "下顎枝矢状分割術"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/shika-ishi/119-d-appendix-p016.webp",
+    "https://www.kakomon-ai.jp/questions/shika-ishi/119-d-appendix-p017.webp",
+    "https://www.kakomon-ai.jp/questions/shika-ishi/119-d-q050-original-p030.webp",
+    "https://www.kakomon-ai.jp/questions/shika-ishi/119-d-q050-original-p031.webp"
   ]
 }

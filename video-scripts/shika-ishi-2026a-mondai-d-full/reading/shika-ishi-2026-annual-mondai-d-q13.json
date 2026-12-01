@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はシー。急性単純性歯髄炎です。",
+      "say": "正解はシー。急性単純性歯髄炎では経過を見て判断します。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "急性単純性歯髄炎は症状が一過性で可逆性か不可逆性か判定が難しい場合があり、刺激除去後の経過観察による待機的診断が適用される。",
+      "say": "急性単純性歯髄炎の痛みは一時的なことがあります。刺激の原因を取り除いてから、歯髄が回復するかを確認するのが待機的診断です。",
       "transform_codes": [],
       "choice_label": "c"
     },
@@ -138,7 +138,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。上行性歯髄炎は感染、進行に対する処置を要し、待機的診断の適応例ではない。",
+      "say": "エーの上行性歯髄炎では根の先などから炎症が及び、感染源への処置を考えます。",
       "transform_codes": [
         "label",
         "format"
@@ -149,7 +149,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。急性化膿性歯髄炎は強い症状と不可逆的変化があり、直ちに診断、処置する。",
+      "say": "ビーの急性化膿性歯髄炎は、歯髄の中に膿ができる進んだ炎症です。早い処置が必要です。",
       "transform_codes": [
         "label",
         "format"
@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディー。慢性潰瘍性歯髄炎は歯髄露出などで診断し、待機的診断を要しない。",
+      "say": "ディーの慢性潰瘍性歯髄炎では、歯髄が露出して表面に傷があります。",
       "transform_codes": [
         "label"
       ],
@@ -170,7 +170,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イー。慢性増殖性歯髄炎は歯髄ポリープなど特徴的所見がある。",
+      "say": "イーの慢性増殖性歯髄炎では、歯髄がポリープのように盛り上がります。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "急性単純性歯髄炎は症状が一過性で可逆性か不可逆性か判定が難しい場合があり、刺激除去後の経過観察による待機的診断が適用される。",
+      "say": "軽い炎症なら、原因を取り除いたあとに歯の中が回復するか確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,7 +192,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "上行性歯髄炎",
-      "error_span": "上行性歯髄炎",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -200,7 +200,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "急性化膿性歯髄炎",
-      "error_span": "急性化膿性歯髄炎",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -216,7 +216,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "慢性潰瘍性歯髄炎",
-      "error_span": "慢性潰瘍性歯髄炎",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -224,9 +224,36 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "慢性増殖性歯髄炎",
-      "error_span": "慢性増殖性歯髄炎",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "歯髄炎と経過観察",
+      "rows": [
+        [
+          "急性単純性",
+          "刺激除去後に回復を見る"
+        ],
+        [
+          "急性化膿性",
+          "膿を伴う進んだ炎症"
+        ],
+        [
+          "慢性増殖性",
+          "歯髄ポリープ"
+        ]
+      ]
     }
   ]
 }
