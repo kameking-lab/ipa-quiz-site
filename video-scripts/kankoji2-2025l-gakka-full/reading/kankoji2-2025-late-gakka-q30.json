@@ -1,0 +1,327 @@
+{
+  "question_id": "kankoji2-2025-late-gakka-q30",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2025/11/20251117k_mondaia.pdf#page=12",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2025/11/20251117k_seitou.pdf"
+  },
+  "original": {
+    "prompt": "下図に示すネットワーク工程表に関する記述のうち、適当でないものはどれか。",
+    "conditions": [
+      "ただし、図中のイベント間のＡ～Ｈは作業内容、日数は作業日数を表す。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "作業Ｂ終了後、作業Ｅの着手が4日遅れたが、全体の所要日数は変わらない。"
+      },
+      {
+        "label_official": "2",
+        "text": "作業Ｇの所要日数が2日増えたが、クリティカルパスの本数は変わらない。"
+      },
+      {
+        "label_official": "3",
+        "text": "作業Ｃは、作業Ａが完了しても作業Ｂが完了しないと開始できない。"
+      },
+      {
+        "label_official": "4",
+        "text": "クリティカルパスの所要日数は、15 日である。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "適当でないものはどれですか。1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問30。ネットワーク工程表。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "prompt",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ネットワーク工程表に関する記述のうち、適当でないものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ただし、工程表の節点間のエーからエイチまでは作業内容、日数は作業日数を表す。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-5",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "開始の節点1から、作業エーは3日で節点3へ、ビーは4日で節点2へ進みます。節点2から3には0日の点線があり、3からシーとディーを各3日で経ると節点5です。節点5からはジーの3日で終点の節点7へ進むか、エフの3日で節点6を経て、エイチの2日で節点7へ進みます。節点2から節点6に向かうイーは5日です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、作業ビー終了後、作業イーの着手が4日遅れたが、全体の所要日数は変わらない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "figure"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、作業ジーの所要日数が2日増えたが、クリティカルパスの本数は変わらない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "figure"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、作業シーは、作業エーが完了しても作業ビーが完了しないと開始できない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "figure"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、クリティカルパスの所要日数は、15日である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "figure"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "適当でないものはどれですか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-11",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。作業ジーの所要日数が2日増えたが、クリティカルパスの本数は変わらないという内容です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "クリティカルパスは、工事の開始から終了までで最も日数のかかる経路です。最長が同じ経路があれば、どれも該当します。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「作業ジーの所要日数が2日増えたが、クリティカルパスの本数は変わらない」という内容でした。条件では、ビーが4日、シーとディーが各3日です。ジーは2日延びて5日になります。この経路は4足す3足す3足す5で15日です。元の最長経路と並ぶので、本数は1本から2本に増えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「作業ビー終了後、作業イーの着手が4日遅れたが、全体の所要日数は変わらない」という内容でした。作業ビーに4日、待ち時間に4日、作業イーに5日、エイチに2日です。合計15日で、元の最長経路を超えません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「作業シーは、作業エーが完了しても作業ビーが完了しないと開始できない」という内容でした。シーの開始点は節点3です。ここにはエーと、ビーの完了を伝える0日の矢印が入ります。両方が終わるまでシーは始められません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「クリティカルパスの所要日数は、15日である」という内容でした。ビー、シー、ディー、エフ、エイチの順に進む経路を足します。4日、3日、3日、3日、2日で、合計15日です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-17",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "最長経路と同じ日数になる経路が増えると、全体の日数が同じでも最長経路の本数は増えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "作業Ｂ終了後、作業Ｅの着手が4日遅れたが、全体の所要日数は変わらない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "作業Ｇの所要日数が2日増えたが、クリティカルパスの本数は変わらない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "作業Ｃは、作業Ａが完了しても作業Ｂが完了しないと開始できない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-15"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "クリティカルパスの所要日数は、15 日である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-16"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A~H",
+      "meaning": "記号の範囲",
+      "reading": "エーからエイチまで"
+    },
+    {
+      "literal": "B",
+      "meaning": "アルファベットの記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "E",
+      "meaning": "アルファベットの記号",
+      "reading": "イー"
+    },
+    {
+      "literal": "G",
+      "meaning": "アルファベットの記号",
+      "reading": "ジー"
+    },
+    {
+      "literal": "C",
+      "meaning": "アルファベットの記号",
+      "reading": "シー"
+    },
+    {
+      "literal": "A",
+      "meaning": "アルファベットの記号",
+      "reading": "エー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/kankoji2/2025-late/q30-official-figure.png",
+      "id": "figure-1"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "after_segment": "reason-13",
+      "title": "作業Gが2日延びた場合",
+      "rows": [
+        [
+          "当初の最長",
+          "4 ＋ 3 ＋ 3 ＋ 3 ＋ 2 ＝ 15日"
+        ],
+        [
+          "G経由",
+          "4 ＋ 3 ＋ 3 ＋ (3 ＋ 2) ＝ 15日"
+        ],
+        [
+          "結果",
+          "15日の経路が2本"
+        ]
+      ],
+      "pinned_numbers": [
+        "B 4日",
+        "C・D・F  各3日",
+        "G 3日 ＋ 2日",
+        "H 2日"
+      ],
+      "progressive": true
+    }
+  ]
+}

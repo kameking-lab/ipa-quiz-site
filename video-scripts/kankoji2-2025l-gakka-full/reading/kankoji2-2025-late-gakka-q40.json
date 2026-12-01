@@ -1,0 +1,218 @@
+{
+  "question_id": "kankoji2-2025-late-gakka-q40",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2025/11/20251117k_mondaia.pdf#page=16",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2025/11/20251117k_seitou.pdf"
+  },
+  "original": {
+    "prompt": "労働に関する記述のうち、「労働基準法」上、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "労働条件は、労働者と使用者が、対等の立場において決定すべきものである。"
+      },
+      {
+        "label_official": "2",
+        "text": "労働契約の締結の際に使用者から明示された労働条件が事実と相違する場合においては、労働者は、即時に労働契約を解除することができる。"
+      },
+      {
+        "label_official": "3",
+        "text": "未成年者の親権者又は後見人は、未成年者の賃金を代って受け取ってはならない。"
+      },
+      {
+        "label_official": "4",
+        "text": "出来高払制その他の請負制で使用する労働者については、使用者は、労働時間に応じ一定額の賃金の保障をする必要はない。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "労働に関する記述のうち、「労働基準法」上、誤っているものはどれか。1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問40。労働基準法。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "労働に関する記述のうち、「労働基準法」上、誤っているものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、労働条件は、労働者と使用者が、対等の立場において決定すべきものである。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、労働契約の締結の際に使用者から明示された労働条件が事実と相違する場合においては、労働者は、即時に労働契約を解除することができる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、未成年者の親権者又は後見人は、未成年者の賃金を代って受け取ってはならない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、出来高払制その他の請負制で使用する労働者については、使用者は、労働時間に応じ一定額の賃金の保障をする必要はない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "労働に関する記述のうち、「労働基準法」上、誤っているものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。出来高払制その他の請負制で使用する労働者については、使用者はという内容です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "労働基準法は、働く人に認められる最低限の条件を定めます。契約時の約束や賃金の扱いも含みます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「出来高払制その他の請負制で使用する労働者については、使用者は」という内容でした。請負制の労働者についても、使用者は労働時間に応じた一定額の賃金を保障しなければならない。保障が不要とする記述は法の定めと逆です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「労働条件は、労働者と使用者が、対等の立場において決定すべきものである」という内容でした。労働条件は、労働者と使用者が対等の立場で決定すべきものとする原則が、労働基準法に明記されている。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「労働契約の締結の際に使用者から明示された労働条件が事実と相違する場合においては、労働者は」という内容でした。労働契約の締結時に明示された労働条件が事実と異なる場合、労働者は即時に労働契約を解除できる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「未成年者の親権者又は後見人は、未成年者の賃金を代って受け取ってはならない」という内容でした。未成年者の賃金は本人に直接支払われるべきもので、親権者や後見人が代わって受け取ることは禁止されている。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-14",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "保障が不要とする記述は法の定めと逆です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "労働条件は、労働者と使用者が、対等の立場において決定すべきものである。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "労働契約の締結の際に使用者から明示された労働条件が事実と相違する場合においては、労働者は、即時に労働契約を解除することができる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "未成年者の親権者又は後見人は、未成年者の賃金を代って受け取ってはならない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "出来高払制その他の請負制で使用する労働者については、使用者は、労働時間に応じ一定額の賃金の保障をする必要はない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    }
+  ]
+}

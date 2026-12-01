@@ -1,0 +1,258 @@
+{
+  "question_id": "kankoji2-2025-late-gakka-q49",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2025/11/20251117k_mondaia.pdf#page=20",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2025/11/20251117k_seitou.pdf"
+  },
+  "original": {
+    "prompt": "工程表に関する記述のうち、適当でないものはどれか。適当でないものは二つあるので、二つとも答えなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "同一作業を繰り返し行う工事では、タクト工程表を作成する。"
+      },
+      {
+        "label_official": "2",
+        "text": "ガントチャート工程表は、縦軸に作業名、横軸に暦日（工期）をとったものである。"
+      },
+      {
+        "label_official": "3",
+        "text": "総合工程表の作成では、季節・天候についての考慮は必要ない。"
+      },
+      {
+        "label_official": "4",
+        "text": "ネットワーク工程表は、各作業の相互関係が把握しやすい。"
+      }
+    ],
+    "answer_official_label": [
+      "2",
+      "3"
+    ]
+  },
+  "ask": {
+    "text": "適当でないものはどれですか。2つとも選んでください。",
+    "direction": "incorrect",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問49。工程表。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "工程表に関する記述のうち、適当でないものはどれか。適当でないものは二つあるので、二つとも答えなさい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、同一作業を繰り返し行う工事では、タクト工程表を作成する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、ガントチャート工程表は、縦軸に作業名、横軸に暦日、工期、をとったものである。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、総合工程表の作成では、季節・天候についての考慮は必要ない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、ネットワーク工程表は、各作業の相互関係が把握しやすい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "適当でないものはどれですか。2つとも選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番と3番です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "工程表は、作業にかかる時間や作業同士の順番をまとめたものです。表の形式によって読み取れる情報が違います。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「ガントチャート工程表は、縦軸に作業名、横軸に暦日、工期、をとったものである」という内容でした。ガントチャート工程表の横軸は達成度、単位はパーセント、です。暦日を横軸にとるのはバーチャート工程表の特徴です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「総合工程表の作成では、季節・天候についての考慮は必要ない」という内容でした。総合工程表では、梅雨や寒冷期などの季節・天候が作業に与える影響を考慮する必要がある。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「同一作業を繰り返し行う工事では、タクト工程表を作成する」という内容でした。タクト工程表は、高層建物の基準階のように同じ作業を繰り返す工事に向いている。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「ネットワーク工程表は、各作業の相互関係が把握しやすい」という内容でした。ネットワーク工程表は、作業どうしの前後関係やクリティカルパスをつかみやすい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-14",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "暦日を横軸にとるのはバーチャート工程表の特徴です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "同一作業を繰り返し行う工事では、タクト工程表を作成する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "ガントチャート工程表は、縦軸に作業名、横軸に暦日（工期）をとったものである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "総合工程表の作成では、季節・天候についての考慮は必要ない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ネットワーク工程表は、各作業の相互関係が把握しやすい。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-13"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(%)",
+      "meaning": "括弧内の単位",
+      "reading": "、単位はパーセント、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-10",
+        "reason-12",
+        "reason-13"
+      ],
+      "kind": "compare",
+      "title": "工程表",
+      "rows": [
+        [
+          "2番",
+          "ガントチャート工程表の横軸は達成度（%）です"
+        ],
+        [
+          "1番",
+          "タクト工程表は、高層建物の基準階のように同じ作業を繰り返す工事に向いている"
+        ],
+        [
+          "4番",
+          "ネットワーク工程表は、作業どうしの前後関係やクリティカルパスをつかみやすい"
+        ]
+      ],
+      "active": {
+        "reason-10": 0,
+        "reason-12": 1,
+        "reason-13": 2
+      }
+    }
+  ]
+}

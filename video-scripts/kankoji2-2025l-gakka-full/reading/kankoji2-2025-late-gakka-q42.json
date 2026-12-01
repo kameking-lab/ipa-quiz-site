@@ -1,0 +1,242 @@
+{
+  "question_id": "kankoji2-2025-late-gakka-q42",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2025/11/20251117k_mondaia.pdf#page=17",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2025/11/20251117k_seitou.pdf"
+  },
+  "original": {
+    "prompt": "建築物に設ける配管設備に関する記述のうち、「建築基準法」上、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "水飲器の排水管は、建築物に設ける排水管に直接連結しなければならない。"
+      },
+      {
+        "label_official": "2",
+        "text": "給水立て主管からの各階への分岐管等主要な分岐管には、止水弁を設けなければならない。"
+      },
+      {
+        "label_official": "3",
+        "text": "雨水排水立て管は、汚水排水管若しくは通気管と兼用し、又はこれらの管に連結してはならない。"
+      },
+      {
+        "label_official": "4",
+        "text": "排水トラップは、二重トラップとしてはならない。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "建築物に設ける配管設備に関する記述のうち、「建築基準法」上、誤っているものはどれか。1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問42。建築物の配管設備。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築物に設ける配管設備に関する記述のうち、「建築基準法」上、誤っているものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、水飲器の排水管は、建築物に設ける排水管に直接連結しなければならない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、給水立て主管からの各階への分岐管等主要な分岐管には、止水弁を設けなければならない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、雨水排水立て管は、汚水排水管若しくは通気管と兼用し、又はこれらの管に連結してはならない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、排水トラップは、二重トラップとしてはならない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築物に設ける配管設備に関する記述のうち、「建築基準法」上、誤っているものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。水飲器の排水管は、建築物に設ける排水管に直接連結しなければならないという内容です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "給水管は水を送り、排水管は使った水を出します。配管をつなぐときは、汚れた水が逆流しない構造が必要です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「水飲器の排水管は、建築物に設ける排水管に直接連結しなければならない」という内容でした。水飲器や飲料用の水槽などの排水は、衛生上の理由から間接排水とすることが定められている。排水管に直接連結してはならない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「給水立て主管からの各階への分岐管等主要な分岐管には、止水弁を設けなければならない」という内容でした。給水立て主管から各階への分岐管など、主要な分岐管には、修理や維持管理のために止水弁を設けなければならない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「雨水排水立て管は、汚水排水管若しくは通気管と兼用し、又はこれらの管に連結してはならない」という内容でした。雨水排水立て管を汚水排水管や通気管と兼用・連結すると、豪雨時に汚水の逆流や通気機能の阻害が起こるおそれがある。このため、兼用・連結は禁止されている。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「排水トラップは、二重トラップとしてはならない」という内容でした。二重トラップにすると、トラップ間の空気が閉じ込められて排水の流れが悪くなり、封水が破れる原因にもなるため禁止されている。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-14",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "排水管に直接連結してはならない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "水飲器の排水管は、建築物に設ける排水管に直接連結しなければならない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "給水立て主管からの各階への分岐管等主要な分岐管には、止水弁を設けなければならない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "雨水排水立て管は、汚水排水管若しくは通気管と兼用し、又はこれらの管に連結してはならない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "排水トラップは、二重トラップとしてはならない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-10",
+        "reason-12"
+      ],
+      "kind": "compare",
+      "title": "建築物の配管設備",
+      "rows": [
+        [
+          "1番",
+          "排水管に直接連結してはならない"
+        ],
+        [
+          "3番",
+          "このため、兼用・連結は禁止されている"
+        ]
+      ],
+      "active": {
+        "reason-10": 0,
+        "reason-12": 1
+      }
+    }
+  ]
+}
