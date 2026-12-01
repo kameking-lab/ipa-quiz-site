@@ -1,0 +1,288 @@
+{
+  "question_id": "sa-2022h-am2-q24",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_sa_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_sa_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "t₁~t₁₀の時刻でスケジュールされたトランザクション T₁〜T₄がある。時刻t₁₀でT₁が commit を発行する直前の、トランザクションの待ちグラフを作成した。aに当てはまるトランザクションはどれか。ここで、select (X) は共有ロックを掛けて資源 Xを参照することを表し, update (X) は専有ロックを掛けて資源 X を更新することを表す。これらのロックは, commit された時にアンロックされるものとする。また、トランザクションの待ちグラフの矢印は, Tᵢ→Tⱼ としたとき、Tⱼがロックしている資源のアンロックを、Tᵢが待つことを表す。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "T₁"
+      },
+      {
+        "label_official": "イ",
+        "text": "T₂"
+      },
+      {
+        "label_official": "ウ",
+        "text": "T₃"
+      },
+      {
+        "label_official": "エ",
+        "text": "T₄"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "aに当てはまるトランザクションはどれですか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。ロックを待つ順序。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure[0]",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "時刻tの1からtの10でスケジュールされたトランザクションTの1からTの4がある。時刻tの10でTの1がコミットを発行する直前の、トランザクションの待ちグラフを作成した。aに当てはまるトランザクションはどれか。ここで、セレクトXは共有ロックを掛けて資源Xを参照することを表し、アップデートXは専有ロックを掛けて資源Xを更新することを表す。これらのロックはコミットされた時にアンロックされるものとする。また、トランザクションの待ちグラフでTのiからTのjに矢印が向くとき、Tのjがロックしている資源のアンロックを、Tのiが待つことを表す。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure[0]",
+      "say": "表には、時刻ごとに行う操作があります。時刻1はT1がAを参照、2はT2がBを参照、3はT3がBを参照。時刻4はT4がAを参照、5はT4がBを更新、6はT1がCを参照、7はT2がCを参照、8はT2がCを更新、9はT3がAを更新、10はT1がコミットです。これ以外の欄に操作はありません。待ちグラフは、aからd、bからa、bからc、cからb、cからdへ矢印が向いています。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。Tの1。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。Tの2。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。Tの3。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。Tの4。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "aに当てはまるトランザクションはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。Tの2です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「Tの2」という内容でした。T2はCの更新でT1の共有ロックを待ち、Bの共有ロックを持つのでT4から待たれます。aならばdとbならばaに対応します。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「Tの1」という内容でした。T1はAとCの共有ロックを保持し、T2とT3から待たれます。自身は他のロック解放を待っておらず、出る矢印がないdです。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「Tの3」という内容でした。T3はAの更新でT1とT4を待ち、BのロックをT4から待たれます。dとbに矢印が出てbからも矢印が入るcです。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「Tの4」という内容でした。T4はBの更新に際し、Bを共有ロックしているT2とT3の両方を待ちます。aとcへ矢印が出ているbです。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "T2はCの更新でT1の共有ロックを待ち、Bの共有ロックを持つのでT4から待たれます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "T₁",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "T₂",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "T₃",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "T₄",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure[0]",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/sa-2022h-am2-q24.png",
+      "page": 14
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(X)",
+      "meaning": "記号で指定された項目",
+      "reading": "、X、"
+    },
+    {
+      "literal": "→",
+      "meaning": "向きを示す矢印",
+      "reading": "ならば"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "compare",
+      "title": "ロックを待つ順序",
+      "rows": [
+        [
+          "選ぶ記述",
+          "T2"
+        ],
+        [
+          "判断の理由",
+          "T2はCの更新でT1の共有ロックを待ち、Bの共有ロックを持つのでT4から待たれます"
+        ]
+      ]
+    }
+  ]
+}
