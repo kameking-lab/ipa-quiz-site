@@ -132,7 +132,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、1番。圧力損失は1000から2000パスカル程度である、という選択肢です。",
+      "say": "正解は1番。乾式電気集じん装置の圧力損失を1000から2000パスカルとした記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -143,7 +143,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "電気集じん装置は、ガスをろ材に押し通さず、帯電させた粒子を電気力で集めるため、一般に圧力損失は小さくなります。1000から2000パスカル程度とする記述が誤りです。",
+      "say": "1番は、装置の前後で減る圧力が1000から2000パスカル程度だとしています。電気集じんでは、電気を帯びたダストを集じん板へ引き寄せます。ガスを布のようなろ材に押し通す必要がないため、一般に圧力損失は小さくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。放電による着火の危険を考慮する必要がある。",
+      "say": "2番は、爆発性のガスや燃える粉には適さないという説明です。装置内で起きる放電が、火の原因になるおそれがあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。粒子の荷電や捕集状態に電気抵抗率が影響する。",
+      "say": "3番は、粉が電気を通しにくい程度で性能が変わるという説明です。この性質は、板の上に捕まった粉が電気を放す速さに関係します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。この粒径域では部分集じん率が低下しやすい。",
+      "say": "4番は、直径0点1から1マイクロメートルの粒の捕集率が低くなりやすいという説明です。粒の大きさによって、電気の帯びやすさと板への移動のしやすさが違います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。粒子の移動と捕集に一定の滞留時間を要する。",
+      "say": "5番は、ダストを含むガスの処理が数秒から10秒程度かかるという説明です。帯電した粒が板まで移動する時間が必要です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -197,7 +197,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "集じんの駆動力がガスをろ過する圧力か、帯電粒子に働く電気力かを考えます。",
+      "say": "電気集じんでは、ガスを通す抵抗より、粒に電気を持たせて板へ移す仕組みが重要です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -218,7 +218,7 @@
       "verdict": "incorrect",
       "judgement_span": "爆発性ガスや可燃性ダストの処理には適さない。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -226,7 +226,7 @@
       "verdict": "incorrect",
       "judgement_span": "集じん性能は，ダストの見掛け電気抵抗率に依存する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -234,7 +234,7 @@
       "verdict": "incorrect",
       "judgement_span": "通常，粒子径0.1 ～1 μm の部分集じん率が低くなる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
     {
@@ -272,6 +272,32 @@
     {
       "claim": "正答ラベルと出題上の記述の判定",
       "source": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-10",
+        "reason-12",
+        "reason-14"
+      ],
+      "kind": "steps",
+      "title": "乾式電気集じんの流れ",
+      "rows": [
+        [
+          "荷電",
+          "粒に電気を帯びさせる"
+        ],
+        [
+          "移動",
+          "電気の力で粒を集じん板へ引く"
+        ],
+        [
+          "捕集",
+          "板の上に粒を集める"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

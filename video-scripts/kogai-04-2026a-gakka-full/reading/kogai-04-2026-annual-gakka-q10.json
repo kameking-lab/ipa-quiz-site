@@ -132,7 +132,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、3番。異常な増大。考えられる原因は、風量の減少です。",
+      "say": "正解は3番。風量が減って、差圧が異常に増大するという組合せです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -143,7 +143,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "マノメーターは、バグフィルターを通過する前後の圧力差を示します。ほかの条件が同じなら、風量が減ると圧力損失も小さくなるので、異常に増大するという組合せが誤りです。",
+      "say": "3番は、風量が減るとマノメーターの値が大きくなるとしています。マノメーターは、ろ布の前後の圧力の差を示す計器です。ろ布の状態が同じなら、通る空気が少なくなると抵抗も小さくなり、圧力差は下がります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。目詰まりで通気抵抗が増すと圧力差が大きくなる。",
+      "say": "1番は、ろ布の目が詰まって差圧が上がるという説明です。空気が同じ量だけ通ろうとすると、詰まった布ではより大きい圧力差が要ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。再飛散したダストがろ布に戻ると抵抗が増えうる。",
+      "say": "2番は、ホッパーの粉が舞い戻り、差圧が増えるという説明です。ホッパーは落とした粉を受ける容器です。粉が布に戻って層が厚くなると、空気が通りにくくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。破損部をガスが通り、圧力差が低下しうる。",
+      "say": "4番は、布が破れて粉が漏れ、差圧が減るという説明です。破れた所が空気の通り道になり、布を通る抵抗が減ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。ダスト層が薄くなり、圧力差が低下しうる。",
+      "say": "5番は、払い落とし過剰で差圧が減るという説明です。布のダストの層が薄くなると、空気が通りやすくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -197,7 +197,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "圧力差が変わったときは、風量とろ布の状態の両方を確認します。",
+      "say": "差圧が動いたら、通る風量が変わったのか、布の通りやすさが変わったのかを確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -218,7 +218,7 @@
       "verdict": "incorrect",
       "judgement_span": "異常な増大　　　　　ホッパー内ダストの再飛散",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -234,7 +234,7 @@
       "verdict": "incorrect",
       "judgement_span": "異常な減少　　　　　ろ布の破れによるダストの漏れ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
     {
@@ -250,6 +250,29 @@
     {
       "claim": "正答ラベルと出題上の記述の判定",
       "source": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-10",
+        "reason-11",
+        "reason-12",
+        "reason-13",
+        "reason-14"
+      ],
+      "kind": "compare",
+      "title": "差圧が変わる原因",
+      "rows": [
+        [
+          "上がる",
+          "目詰まりや粉の舞い戻り"
+        ],
+        [
+          "下がる",
+          "風量減少、布の破れ、払い落とし過剰"
+        ]
+      ]
     }
   ]
 }

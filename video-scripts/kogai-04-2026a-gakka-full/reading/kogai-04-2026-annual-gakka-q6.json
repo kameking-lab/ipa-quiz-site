@@ -132,7 +132,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、4番。反転式では一般に、ガスの方向転換の旋回半径が大きいほど、細かいダストを捕集できる、という選択肢です。",
+      "say": "正解は4番。反転式で、ガスが緩く曲がるほど細かなダストを取れるとする記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -143,7 +143,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "反転式ではガスが急に曲がるとき、慣性で直進しようとする粒子をガスの流れから分離します。旋回半径が大きいほど細かい粒子まで捕集できるとする記述は逆です。",
+      "say": "4番は、旋回半径が大きいほど細かな粒が取れると述べています。旋回半径は、流れが曲がるときの円の半径です。半径が小さいと、流れは急に向きを変えます。粒はそれまでの向きに進もうとするので、急に曲げる方がガスから離れやすくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。50パーセント分離粒子径は性能を比較する指標になる。",
+      "say": "1番の50パーセント分離粒子径は、その大きさの粒の半分を装置が捕まえられる直径です。装置どうしの性能を同じ尺度で比べられます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。粗い粒子を先に除く一次集じんに用いられる。",
+      "say": "2番は、高性能の装置より先に置くという説明です。最初に大きな粒を除くと、後ろの装置が処理する粉の量が減ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。衝突時の慣性を大きくし、分離後の再飛散を抑える。",
+      "say": "3番は、衝突の直前はガスを速く、出口は遅くするという説明です。速い流れでは粒が板にぶつかりやすく、遅い出口では取れた粒が再び飛びにくくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。ホッパーからの再同伴を避ける構造が必要である。",
+      "say": "5番のダストホッパーは、取れた粉を受ける容器です。粉が風に再び巻き込まれにくい形にします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -197,7 +197,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "反転式では、流れをどれだけ急に曲げるかが分離のしやすさを左右します。",
+      "say": "反転式は、空気だけを急に曲げ、直進する粒を流れから外します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -210,7 +210,7 @@
       "verdict": "incorrect",
       "judgement_span": "一般に，50 ％分離粒子径により集じん性能を評価する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -218,7 +218,7 @@
       "verdict": "incorrect",
       "judgement_span": "通常，高性能集じん装置に前置され，一次集じん装置として使用される。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -226,7 +226,7 @@
       "verdict": "incorrect",
       "judgement_span": "衝突式では一般に，衝突直前のガス速度が大きく，装置出口のガス速度が小さいほど，集じん率は高くなる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
     {
@@ -242,7 +242,7 @@
       "verdict": "incorrect",
       "judgement_span": "ダストホッパーは，分離したダストが容易にガスにより同伴されない形状とする。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-14"
     }
   ],
@@ -257,6 +257,23 @@
     {
       "claim": "正答ラベルと出題上の記述の判定",
       "source": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "反転式の旋回半径",
+      "rows": [
+        [
+          "半径が小さい",
+          "流れが急に曲がり、粒が離れやすい"
+        ],
+        [
+          "半径が大きい",
+          "流れが緩く曲がる"
+        ]
+      ]
     }
   ]
 }
