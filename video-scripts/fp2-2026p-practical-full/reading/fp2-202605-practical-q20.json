@@ -1,0 +1,201 @@
+{
+  "question_id": "fp2-202605-practical-q20",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jafp.or.jp/exam/mohan/files/j2_202605_q.pdf",
+    "answer_url": "https://www.jafp.or.jp/exam/mohan/files/j2_202605_a.pdf",
+    "law_reference_date": "公式問題に一律の記載なし"
+  },
+  "original": {
+    "prompt": "会社員の小谷さんが、配当所得のすべてについて総合課税を選択した場合、下記<資料>に基づく小\n谷さんの当年分の所得税における配当控除の金額として、正しいものはどれか。なお、記載のない事項\nについては一切考慮しないものとする。\n\n<資料>\n\n[小谷さんの当年分の給与所得の金額および所得控除額]\n給与所得の金額\n1,250万円\n所得控除額\n290万円\n\n[小谷さんが当年中に受け取った配当金]\n銘柄\n配当金の金額\n(税引前)\n左記の計算期間\n備考\n株式会社PA\n30万円\n12ヵ月\n内国法人から受け取った非上場株式に\n係る利益剰余金の配当で、少額配当に\n該当するものはない。\n株式会社PB\n23万円\n12ヵ月\n内国法人から受け取った上場株式に係\nる利益剰余金の配当である。\n\n[剰余金の配当等に係る配当控除の控除率]\n\n課税総所得金額等\n控除率\n1 その年分の課税総所得金額等が1,000万円\n以下である場合\n10%\n2\nその年分の課税総所得金額等が1,000万円\nを超え、かつ、課税総所得金額等から配当所得\nの金額を差し引いた金額が1,000万円以下\nである場合\n課税総所得金額等1,000万円以下の部\n分の配当所得:10%\n課税総所得金額等1,000万円超の部分\nの配当所得:5%\n3\nその年分の課税総所得金額等から配当所得の金\n額を差し引いた金額が1,000万円を超える\n場合\n5%\n",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "26,500円"
+      },
+      {
+        "label_official": "2",
+        "text": "33,000円"
+      },
+      {
+        "label_official": "3",
+        "text": "46,500円"
+      },
+      {
+        "label_official": "4",
+        "text": "53,000円"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "小谷さんの当年分の所得税で、配当控除の金額として正しいものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。所得税の配当控除。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "会社員の小谷さんが、配当所得のすべてについて総合課税を選択した場合、この後に読む資料に基づく小谷さんの当年分の所得税における配当控除の金額として、正しいものはどれか。なお、記載のない事項については一切考慮しないものとする。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "小谷さんの当年分の給与所得の金額は1250万円、所得控除額は290万円です。配当金は税引前です。株式会社ピーエーからの配当金は30万円、計算期間は12か月です。内国法人から受け取った非上場株式に係る利益剰余金の配当で、少額配当に該当するものはありません。株式会社ピービーからの配当金は23万円、計算期間は12か月です。内国法人から受け取った上場株式に係る利益剰余金の配当です。次に、剰余金の配当等に係る配当控除の控除率です。その年分の課税総所得金額等が1000万円以下の場合は、10パーセントです。課税総所得金額等が1000万円を超え、かつ、そこから配当所得を差し引いた金額が1000万円以下の場合は、1000万円以下の部分の配当所得が10パーセント、1000万円を超える部分が5パーセントです。課税総所得金額等から配当所得を差し引いた金額が1000万円を超える場合は、5パーセントです。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。26500円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。33000円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。46500円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。53000円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "小谷さんの当年分の所得税で、配当控除の金額として正しいものはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。46500円です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "配当所得は30万円と23万円を足して53万円です。給与所得1250万円に53万円を足し、所得控除290万円を引くと、課税総所得金額等は1013万円です。ここから配当所得を引くと960万円。1000万円以下の枠に入る40万円に10パーセントをかけると40000円です。1000万円を超えた13万円に5パーセントをかけると6500円です。合計は46500円です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "課税総所得金額等が境界をまたぐときは、その境界の上下で配当にかける控除率を分けます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "26,500円",
+      "error_span": "26,500円",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "33,000円",
+      "error_span": "33,000円",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "46,500円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "53,000円",
+      "error_span": "53,000円",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "所得税の配当控除の制度・評価方法の公式参照資料。",
+      "source": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1250.htm"
+    }
+  ]
+}

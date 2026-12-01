@@ -1,0 +1,227 @@
+{
+  "question_id": "fp2-202605-practical-q37",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jafp.or.jp/exam/mohan/files/j2_202605_q.pdf",
+    "answer_url": "https://www.jafp.or.jp/exam/mohan/files/j2_202605_a.pdf",
+    "law_reference_date": "公式問題に一律の記載なし"
+  },
+  "original": {
+    "prompt": "鶴見久明さんの家族構成等は下記<資料>のとおりである。久明さんが在職中に49歳で死亡した場\n合、久明さんの死亡時点において妻の友恵さんが受け取ることができる公的年金の遺族給付の組み合わ\nせとして、最も適切なものはどれか。なお、久明さんは、大学卒業後の22歳から死亡時まで継続して\n厚生年金保険の被保険者であったものとする。また、家族に障害者に該当する者はなく、記載以外の遺\n族給付の受給要件はすべて満たしているものとする。\n\n<資料>\n氏名\n続柄\n年齢\n備考\n年収(前年)\n鶴見 久明\n本人\n49歳\n会社員\n給与収入540万円\n友恵\n妻\n48歳\n会社員\n給与収入480万円\n彩華\n長女\n20歳\n大学生\nなし\n※当年3月31日時点のデータであるものとする。\n",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "遺族基礎年金+遺族厚生年金"
+      },
+      {
+        "label_official": "2",
+        "text": "遺族基礎年金+遺族厚生年金+中高齢寡婦加算"
+      },
+      {
+        "label_official": "3",
+        "text": "遺族基礎年金+中高齢寡婦加算"
+      },
+      {
+        "label_official": "4",
+        "text": "遺族厚生年金+中高齢寡婦加算"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "久明さんの死亡時点で友恵さんが受け取ることができる遺族給付の最も適切な組み合わせはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問37。公的年金の遺族給付。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "鶴見久明さんの家族構成等はこの後に読む資料のとおりである。久明さんが在職中に49歳で死亡した場合、久明さんの死亡時点において妻の友恵さんが受け取ることができる公的年金の遺族給付の組み合わせとして、最も適切なものはどれか。なお、久明さんは、大学卒業後の22歳から死亡時まで継続して厚生年金保険の被保険者であったものとする。また、家族に障害者に該当する者はなく、記載以外の遺族給付の受給要件はすべて満たしているものとする。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "家族の状況は当年3月31日時点です。鶴見久明さんは本人、49歳の会社員で、前年の給与収入は540万円。妻の友恵さんは48歳の会社員で、前年の給与収入は480万円。長女の彩華さんは20歳の大学生で、前年の収入はありません。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。遺族基礎年金と、遺族厚生年金。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。遺族基礎年金と、遺族厚生年金と、中高齢寡婦加算。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。遺族基礎年金と、中高齢寡婦加算。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。遺族厚生年金と、中高齢寡婦加算。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "久明さんの死亡時点で友恵さんが受け取ることができる遺族給付の最も適切な組み合わせはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。遺族厚生年金と、中高齢寡婦加算です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "遺族基礎年金は、子のある配偶者、または子が対象であり、ここでの子は18歳到達年度末、3月31日、までの者か、20歳未満で障害等級1、2級の者に限られる。長女の彩華さんは20歳で障害もないため該当せず、友恵さんは遺族基礎年金を受けられない。一方、厚生年金保険の被保険者が在職中に死亡しており、記載以外の受給要件は満たすとされているので、友恵さんは遺族厚生年金を受給できます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。不適切。20歳の長女は遺族基礎年金の対象となる子、18歳到達年度末まで、または障害のある20歳未満、に当たらないため、遺族基礎年金は支給されない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。不適切。遺族基礎年金が支給されない点が誤り。また中高齢寡婦加算は遺族基礎年金を受けられない40歳以上65歳未満の妻に対する遺族厚生年金への加算であり、遺族基礎年金と同時には支給されない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。不適切。中高齢寡婦加算は遺族厚生年金への加算であり、遺族厚生年金を受給しない場合には単独で支給されない。また遺族基礎年金の要件も満たさない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "さらに、遺族厚生年金の受給権取得時に40歳以上65歳未満で、遺族基礎年金を受けられる子のいない妻に当たるため中高齢寡婦加算も加算され、選択肢4が正しい。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "遺族基礎年金+遺族厚生年金",
+      "error_span": "遺族基礎年金+遺族厚生年金",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "遺族基礎年金+遺族厚生年金+中高齢寡婦加算",
+      "error_span": "遺族基礎年金+遺族厚生年金+中高齢寡婦加算",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "遺族基礎年金+中高齢寡婦加算",
+      "error_span": "遺族基礎年金+中高齢寡婦加算",
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "遺族厚生年金+中高齢寡婦加算",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公的年金の遺族給付の制度・評価方法の公式参照資料。",
+      "source": "https://www.nenkin.go.jp/service/jukyu/seido/izokunenkin/jukyu-yoken/20150401-03.html"
+    }
+  ]
+}

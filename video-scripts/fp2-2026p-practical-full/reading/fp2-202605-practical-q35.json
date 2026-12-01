@@ -1,0 +1,191 @@
+{
+  "question_id": "fp2-202605-practical-q35",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jafp.or.jp/exam/mohan/files/j2_202605_q.pdf",
+    "answer_url": "https://www.jafp.or.jp/exam/mohan/files/j2_202605_a.pdf",
+    "law_reference_date": "公式問題に一律の記載なし"
+  },
+  "original": {
+    "prompt": "湯川さんは、現在居住している自宅の住宅ローン(全期間固定金利、返済期間30年、元利均等返済、\nボーナス返済なし)の繰上げ返済を検討している。湯川さんが住宅ローンを120回返済後に、80万\n円以内で期間短縮型の繰上げ返済をする場合、この繰上げ返済により短縮される返済期間として、正し\nいものはどれか。なお、計算に当たっては、下記<資料>を使用し、繰上げ返済額は80万円を超えな\nい範囲での最大額とすること。また、繰上げ返済に伴う手数料等は考慮しないものとする。\n\n<資料:湯川さんの住宅ローンの償還予定表の一部>\n返済回数(回)\n毎月返済額(円)\nうち元金(円)\nうち利息(円)\n残高(円)\n120\n115,050\n65,608\n49,442\n21,124,151\n121\n115,050\n65,761\n49,289\n21,058,390\n122\n115,050\n65,914\n49,136\n20,992,476\n123\n115,050\n66,068\n48,982\n20,926,408\n124\n115,050\n66,222\n48,828\n20,860,186\n125\n115,050\n66,377\n48,673\n20,793,809\n126\n115,050\n66,532\n48,518\n20,727,277\n127\n115,050\n66,687\n48,363\n20,660,590\n128\n115,050\n66,842\n48,208\n20,593,748\n129\n115,050\n66,998\n48,052\n20,526,750\n130\n115,050\n67,155\n47,895\n20,459,595\n131\n115,050\n67,311\n47,739\n20,392,284\n132\n115,050\n67,469\n47,581\n20,324,815\n133\n115,050\n67,626\n47,424\n20,257,189\n134\n115,050\n67,784\n47,266\n20,189,405\n135\n115,050\n67,942\n47,108\n20,121,463\n",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "6ヵ月"
+      },
+      {
+        "label_official": "2",
+        "text": "1年0ヵ月"
+      },
+      {
+        "label_official": "3",
+        "text": "1年1ヵ月"
+      },
+      {
+        "label_official": "4",
+        "text": "1年2ヵ月"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "80万円以内で繰上げ返済をすると、短縮される返済期間として正しいものはどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問35。住宅ローンの繰上げ返済。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "湯川さんは、現在居住している自宅の住宅ローン、全期間固定金利、返済期間30年、元利均等返済、ボーナス返済なし、の繰上げ返済を検討している。湯川さんが住宅ローンを120回返済後に、80万円以内で期間短縮型の繰上げ返済をする場合、この繰上げ返済により短縮される返済期間として、正しいものはどれか。なお、計算に当たっては、この後に読む資料を使用し、繰上げ返済額は80万円を超えない範囲での最大額とすること。また、繰上げ返済に伴う手数料等は考慮しないものとする。",
+      "transform_codes": [
+        "oral_reference",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "償還予定表です。返済回数と、そのときの返済額、うち元金、うち利息、残高を読みます。すべて円です。120回目。115050、65608、49442、21124151。121回目。115050、65761、49289、21058390。122回目。115050、65914、49136、20992476。123回目。115050、66068、48982、20926408。124回目。115050、66222、48828、20860186。125回目。115050、66377、48673、20793809。126回目。115050、66532、48518、20727277。127回目。115050、66687、48363、20660590。128回目。115050、66842、48208、20593748。129回目。115050、66998、48052、20526750。130回目。115050、67155、47895、20459595。131回目。115050、67311、47739、20392284。132回目。115050、67469、47581、20324815。133回目。115050、67626、47424、20257189。134回目。115050、67784、47266、20189405。135回目。115050、67942、47108、20121463。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。6ヵ月。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。1年0ヵ月。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。1年1ヵ月。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。1年2ヵ月。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "80万円以内で繰上げ返済をすると、短縮される返済期間として正しいものはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。1年0ヵ月です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "期間短縮型では、各回の元金部分をまとめて返します。120回目の残高21124151円から132回目の残高20324815円を引くと、121回目から132回目までの元金の合計は799336円です。133回目の元金67626円まで加えると866962円で、80万円を超えます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "80万円で返せる元金は12回分で、返済期間は1年短縮されます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "6ヵ月",
+      "error_span": "6ヵ月",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "1年0ヵ月",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "1年1ヵ月",
+      "error_span": "1年1ヵ月",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "1年2ヵ月",
+      "error_span": "1年2ヵ月",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ]
+}

@@ -1,0 +1,296 @@
+{
+  "question_id": "fp2-202605-practical-q38",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jafp.or.jp/exam/mohan/files/j2_202605_q.pdf",
+    "answer_url": "https://www.jafp.or.jp/exam/mohan/files/j2_202605_a.pdf",
+    "law_reference_date": "公式問題に一律の記載なし"
+  },
+  "original": {
+    "prompt": "全国健康保険協会管掌健康保険(協会けんぽ)の傷病手当金に関する次の記述の空欄(ア)~(ウ)\nにあてはまる語句および数値の組み合わせとして、最も適切なものはどれか。なお、傷病手当金の支給\n要件はすべて満たしているものとする。また、記載のない事項については一切考慮しないものとする。\n\n[出勤状況]\n\n・ 傷病手当金は、病気(私傷病)療養のため休業した月の出勤状況が上記のとおりの場合、\n( ア )から支給される。\n・ 傷病手当金の1日当たりの額は、次の算式で計算される。\n[支給開始日以前の継続した12ヵ月間の各月の標準報酬月額の平均額]×1/30×( イ )\n・ 傷病手当金が支給される期間は、支給を開始した日から通算して、最長で( ウ )である。\n",
+    "conditions": [
+      "病気、私傷病の療養のために休業した月の出勤状況が、これから読む表のとおりの場合、傷病手当金は空欄アから支給されます。",
+      "傷病手当金の1日当たりの額は、支給開始日以前の継続した12か月間の各月の標準報酬月額の平均額に、30分の1をかけ、さらに空欄イをかけて求めます。",
+      "傷病手当金が支給される期間は、支給を開始した日から通算して、最長で空欄ウです。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "(ア) 8日 (イ)2/3 (ウ)1年6ヵ月間"
+      },
+      {
+        "label_official": "2",
+        "text": "(ア) 8日 (イ)3/4 (ウ)1年間"
+      },
+      {
+        "label_official": "3",
+        "text": "(ア)10日 (イ)2/3 (ウ)1年間"
+      },
+      {
+        "label_official": "4",
+        "text": "(ア)10日 (イ)3/4 (ウ)1年6ヵ月間"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "協会けんぽの傷病手当金で、空欄アからウの組み合わせとして最も適切なのはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問38。協会けんぽの傷病手当金。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "全国健康保険協会管掌健康保険、協会けんぽ、の傷病手当金に関する次の記述の空欄空欄アから空欄ウにあてはまる語句および数値の組み合わせとして、最も適切なものはどれか。なお、傷病手当金の支給要件はすべて満たしているものとする。また、記載のない事項については一切考慮しないものとする。",
+      "transform_codes": [
+        "oral_reference",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "病気、私傷病の療養のために休業した月の出勤状況が、これから読む表のとおりの場合、傷病手当金は空欄アから支給されます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "傷病手当金の1日当たりの額は、支給開始日以前の継続した12か月間の各月の標準報酬月額の平均額に、30分の1をかけ、さらに空欄イをかけて求めます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "傷病手当金が支給される期間は、支給を開始した日から通算して、最長で空欄ウです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "出勤状況は、1日火曜日が出勤。休業開始日は2日水曜日で、2日と3日木曜日は休業。4日金曜日は出勤。5日土曜日、6日日曜日、7日月曜日、8日火曜日、9日水曜日、10日木曜日は、すべて休業です。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。空欄アは、 8日。空欄イは、3分の2 。空欄ウは、1年6ヵ月間。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。空欄アは、 8日。空欄イは、4分の3 。空欄ウは、1年間。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。空欄アは、10日。空欄イは、3分の2 。空欄ウは、1年間。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。空欄アは、10日。空欄イは、4分の3 。空欄ウは、1年6ヵ月間。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "協会けんぽの傷病手当金で、空欄アからウの組み合わせとして最も適切なのはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s12",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。空欄アは、 8日。空欄イは、3分の2 。空欄ウは、1年6ヵ月間です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "最初の2日と3日は休業ですが、4日に出勤しているので待期は完成しません。5日、6日、7日の連続3日の休業で待期が完成し、8日から支給されます。1日当たりの額は、所定の平均標準報酬月額の30分の1に、3分の2をかけます。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。誤り。ア、8日は正しい、5日から7日の連続3日間で待期完成、8日から支給、が、イ、は2スラッシュ3であり3スラッシュ4ではありません。ウ、も支給開始日から通算して1年6ヵ月間であり、1年間ではありません。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。誤り。イ、2スラッシュ3は正しいが、ア、10日は誤り。待期は連続した3日間の休業で完成し、2日、3日の休業は4日の出勤で途切れるものの、5日から7日の連続3日間で待期が完成するため8日から支給される。ウ、も1年間ではなく通算1年6ヵ月間です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。誤り。ウ、1年6ヵ月間は正しいが、ア、は5日から7日の連続3日間で待期が完成するため8日からの支給であり10日ではありません。イ、も3スラッシュ4ではなく2スラッシュ3です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s17",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "支給期間の上限は、支給開始日から通算して1年6か月です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "(ア) 8日 (イ)2/3 (ウ)1年6ヵ月間",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "(ア) 8日 (イ)3/4 (ウ)1年間",
+      "error_span": "(ア) 8日 (イ)3/4 (ウ)1年間",
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "(ア)10日 (イ)2/3 (ウ)1年間",
+      "error_span": "(ア)10日 (イ)2/3 (ウ)1年間",
+      "reason_mode": "detailed",
+      "covered_by": "s15"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "(ア)10日 (イ)3/4 (ウ)1年6ヵ月間",
+      "error_span": "(ア)10日 (イ)3/4 (ウ)1年6ヵ月間",
+      "reason_mode": "detailed",
+      "covered_by": "s16"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(ア)",
+      "meaning": "空欄のラベル",
+      "reading": "空欄ア"
+    },
+    {
+      "literal": "(ウ)",
+      "meaning": "空欄のラベル",
+      "reading": "空欄ウ"
+    },
+    {
+      "literal": "～",
+      "meaning": "式・単位・順序などの記号",
+      "reading": "から"
+    },
+    {
+      "literal": "／",
+      "meaning": "式・単位・順序などの記号",
+      "reading": "スラッシュ"
+    },
+    {
+      "literal": "〜",
+      "meaning": "式・単位・順序などの記号",
+      "reading": "から"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "協会けんぽの傷病手当金の制度・評価方法の公式参照資料。",
+      "source": "https://www.kyoukaikenpo.or.jp/g3/sb3040/r139/"
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "question_id": "fp2-202605-practical-q14",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jafp.or.jp/exam/mohan/files/j2_202605_q.pdf",
+    "answer_url": "https://www.jafp.or.jp/exam/mohan/files/j2_202605_a.pdf",
+    "law_reference_date": "公式問題に一律の記載なし"
+  },
+  "original": {
+    "prompt": "小川さんが当年中に支払った保険料等は、下記<資料>のとおりである。下記<資料>に基づく小川\nさんの当年分の所得税の計算における生命保険料控除の金額として、正しいものはどれか。なお、いず\nれの契約も適正に保険料は支払われており、生命保険料控除の対象となる要件を満たしているものとす\nる。また、控除額が最も大きくなる組み合わせを用いるものとし、扶養親族や配当金など記載のない事\n項については一切考慮しないものとする。\n\n<資料>\n\n[小川さんが当年中に支払った保険料]\n契約\n保険種類\n契約年\n保険料\n払込方法\n年間正味払込保険料\n備考\n1\n医療保障保険(団体型) 2008年\n月払い\n48,000円\n(注1)\n2\n介護保障保険\n2016年\n月払い\n60,000円\n(注2)\n3\n個人年金保険\n2005年\n月払い\n120,000円\n(注3)\n(注1)毎年自動更新する1年契約のものであり特約の付加および死亡保障はない。\n(注2)死亡保険金額と介護保険金額が同額である。\n(注3)税制適格特約付個人年金保険である。また、当年中に保険料の自動振替貸付制度が適用さ\nれており、年間正味払込保険料のうち、30,000円は自動振替貸付により充当された金\n額である。\n\n[所得税の生命保険料控除の控除額の速算表]\n(1)2011年12月31日以前に締結した保険契約(旧契約)等に係る控除額\n年間の支払保険料の合計\n控除額\n\n25,000円 以下\n支払保険料の全額\n25,000円 超\n50,000円 以下\n支払保険料×1/2+12,500円\n50,000円 超\n100,000円 以下\n支払保険料×1/4+25,000円\n100,000円 超\n\n50,000円\n\n(2)2012年1月1日以後に締結した保険契約(新契約)等に係る控除額\n年間の支払保険料の合計\n控除額\n\n20,000円 以下\n支払保険料の全額\n20,000円 超\n40,000円 以下\n支払保険料×1/2+10,000円\n40,000円 超\n80,000円 以下\n支払保険料×1/4+20,000円\n80,000円 超\n\n40,000円\n\n(注)支払保険料とは、その年に支払った金額から、その年に受けた剰余金や割戻金を差し引いた\n残りの金額をいう。\n",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "90,000円"
+      },
+      {
+        "label_official": "2",
+        "text": "114,500円"
+      },
+      {
+        "label_official": "3",
+        "text": "117,000円"
+      },
+      {
+        "label_official": "4",
+        "text": "120,000円"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "小川さんの当年分の所得税の生命保険料控除として、正しい金額はどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。生命保険料控除。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "小川さんが当年中に支払った保険料等は、この後に読む資料のとおりである。この後に読む資料に基づく小川さんの当年分の所得税の計算における生命保険料控除の金額として、正しいものはどれか。なお、いずれの契約も適正に保険料は支払われており、生命保険料控除の対象となる要件を満たしているものとする。また、控除額が最も大きくなる組み合わせを用いるものとし、扶養親族や配当金など記載のない事項については一切考慮しないものとする。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "小川さんの当年中の保険料です。契約1は、団体型の医療保障保険。2008年契約で月払い、年間正味払込保険料は48000円です。毎年自動更新する1年契約で、特約の付加および死亡保障はありません。契約2は介護保障保険。2016年契約で月払い、年間正味払込保険料は60000円です。死亡保険金額と介護保険金額は同額です。契約3は個人年金保険。2005年契約で月払い、年間正味払込保険料は120000円です。税制適格特約付きで、年間正味払込保険料のうち30000円は当年の保険料の自動振替貸付で充当されました。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "condition",
+      "source_ref": "figure-2",
+      "say": "控除額の速算表です。2011年12月31日以前に締結した旧契約等。年間の支払保険料の合計が25000円以下なら全額。25000円を超え50000円以下なら、支払保険料の2分の1に12500円を加えます。50000円を超え100000円以下なら、4分の1に25000円を加えます。100000円を超えるなら50000円です。2012年1月1日以後に締結した新契約等。20000円以下なら全額。20000円を超え40000円以下なら、支払保険料の2分の1に10000円を加えます。40000円を超え80000円以下なら、4分の1に20000円を加えます。80000円を超えるなら40000円です。支払保険料とは、その年に支払った金額から、その年に受けた剰余金や割戻金を差し引いた残りの金額です。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。90000円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。114500円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。117000円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。120000円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "小川さんの当年分の所得税の生命保険料控除として、正しい金額はどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。117000円です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "契約1の医療保障保険は、毎年自動更新するため新契約の介護医療保険料です。48000円の4分の1に20000円を加え、32000円です。契約2は死亡保険金と介護保険金が同額で、新契約の一般生命保険料です。60000円の4分の1に20000円を加え、35000円です。契約3の個人年金保険は旧契約です。自動振替貸付で充当された30000円も含めて支払保険料は120000円なので、控除額は50000円です。三つを足すと117000円です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "旧契約と新契約、保険料の区分を先に分けてから、控除額を計算します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "90,000円",
+      "error_span": "90,000円",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "114,500円",
+      "error_span": "114,500円",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "117,000円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "120,000円",
+      "error_span": "120,000円",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    },
+    {
+      "id": "figure-2",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "生命保険料控除の制度・評価方法の公式参照資料。",
+      "source": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1140.htm"
+    }
+  ]
+}

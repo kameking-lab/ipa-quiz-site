@@ -1,0 +1,286 @@
+{
+  "question_id": "fp2-202605-practical-q3",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jafp.or.jp/exam/mohan/files/j2_202605_q.pdf",
+    "answer_url": "https://www.jafp.or.jp/exam/mohan/files/j2_202605_a.pdf",
+    "law_reference_date": "公式問題に一律の記載なし"
+  },
+  "original": {
+    "prompt": "長谷川さんはRM投資信託を新規募集時に100万口購入し、特定口座(源泉徴収選択口座)で保有\nして収益分配金を受け取っている。下記<資料>に基づき、長谷川さんが保有するRM投資信託に関す\nる次の記述の空欄(ア)、(イ)にあてはまる語句の組み合わせとして、最も適切なものはどれか。\n\n<資料>\n\n[RM投資信託の商品概要(新規募集時)]\n投資信託の分類:追加型投資信託/国内/株式\n決算および収益分配:毎年10月9日(休業日の場合には翌営業日)\n申込価格:1口当たり1円\n申込単位:1万口以上1口単位\n基準価額:当ファンドにおいては、1万口当たりの価額で表示\n購入時手数料(税込み):購入金額1,000万円未満 購入金額に対し3.3%\n購入金額1,000万円以上 購入金額に対し2.2%\n運用管理費用(信託報酬)(税込み):純資産総額に対し年1.650%\n信託財産留保額:1万口につき解約請求日の翌営業日の基準価額に0.3%を乗じた額\n\n[長谷川さんが保有するRM投資信託の収益分配金受取時の運用状況(1万口当たり)]\n収益分配前の個別元本:9,600円\n収益分配前の基準価額:10,000円\n収益分配金:1,000円\n収益分配後の基準価額:9,000円\n\n・ 長谷川さんが、RM投資信託を新規募集時に100万口購入した際に、支払った購入時手数料\n(税込み)は、( ア )である。\n・ 収益分配時に、長谷川さんに支払われた収益分配金のうち600円(1万口当たり)は( イ )\nである。\n",
+    "conditions": [
+      "長谷川さんが購入時に支払った税込みの購入時手数料は、空欄アです。",
+      "収益分配時に長谷川さんに支払われた収益分配金のうち、1万口当たり600円は、空欄イです。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "(ア)33,000円 (イ)元本払戻金(特別分配金)"
+      },
+      {
+        "label_official": "2",
+        "text": "(ア)33,000円 (イ)普通分配金"
+      },
+      {
+        "label_official": "3",
+        "text": "(ア)49,500円 (イ)元本払戻金(特別分配金)"
+      },
+      {
+        "label_official": "4",
+        "text": "(ア)49,500円 (イ)普通分配金"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "投資信託の購入時手数料と、収益分配金の区分の組み合わせとして、最も適切なのはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。投資信託の手数料と分配金。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "長谷川さんはアールエム投資信託を新規募集時に100万口購入し、特定口座、源泉徴収選択口座、で保有して収益分配金を受け取っている。この後に読む資料に基づき、長谷川さんが保有するアールエム投資信託に関する次の記述の空欄空欄ア、空欄イにあてはまる語句の組み合わせとして、最も適切なものはどれか。",
+      "transform_codes": [
+        "oral_reference",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "長谷川さんが購入時に支払った税込みの購入時手数料は、空欄アです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "収益分配時に長谷川さんに支払われた収益分配金のうち、1万口当たり600円は、空欄イです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "アールエム投資信託の商品概要です。投資信託の分類は、追加型投資信託、国内、株式。決算および収益分配は毎年10月9日で、休業日の場合は翌営業日です。申込価格は1口当たり1円、申込単位は1万口以上で1口単位です。基準価額は1万口当たりで表示します。税込みの購入時手数料は、購入金額が1000万円未満なら購入金額の3.3パーセント、1000万円以上なら2.2パーセントです。税込みの運用管理費用、つまり信託報酬は、純資産総額に対し年1.650パーセントです。信託財産留保額は1万口につき、解約請求日の翌営業日の基準価額に0.3パーセントを乗じた額です。長谷川さんが収益分配金を受け取ったときの運用状況を、1万口当たりで読みます。収益分配前の個別元本は9600円、収益分配前の基準価額は10000円、収益分配金は1000円、収益分配後の基準価額は9000円です。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。空欄アは、33000円。空欄イは、元本払戻金、特別分配金。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。空欄アは、33000円。空欄イは、普通分配金。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。空欄アは、49500円。空欄イは、元本払戻金、特別分配金。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。空欄アは、49500円。空欄イは、普通分配金。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "投資信託の購入時手数料と、収益分配金の区分の組み合わせとして、最も適切なのはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。空欄アは、33000円。空欄イは、元本払戻金、特別分配金。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "申込価格1円で100万口購入するので購入金額は100万円です。1000万円未満に適用する3.3パーセントをかけ、購入時手数料は33000円です。分配前の個別元本9600円から分配後の基準価額9000円を引くと600円です。この600円は元本払戻金で、残り400円は普通分配金です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。ア、は正しいが、600円は個別元本を下回った部分の払戻しであるため普通分配金ではありません。普通分配金は400円です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。イ、は正しいが、ア、49500円は購入金額1000000円に3.3パーセントを掛けた額と一致しない、1000000円かける、3.3パーセントは、33000円。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。ア、イ、とも誤り。手数料は33000円で、600円部分は元本払戻金、特別分配金、です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s16",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "分配金のうち、分配後の基準価額が個別元本を下回った分は元本の払戻しです。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "(ア)33,000円 (イ)元本払戻金(特別分配金)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "(ア)33,000円 (イ)普通分配金",
+      "error_span": "(ア)33,000円 (イ)普通分配金",
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "(ア)49,500円 (イ)元本払戻金(特別分配金)",
+      "error_span": "(ア)49,500円 (イ)元本払戻金(特別分配金)",
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "(ア)49,500円 (イ)普通分配金",
+      "error_span": "(ア)49,500円 (イ)普通分配金",
+      "reason_mode": "detailed",
+      "covered_by": "s15"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(ア)",
+      "meaning": "空欄のラベル",
+      "reading": "空欄ア"
+    },
+    {
+      "literal": "(イ)",
+      "meaning": "空欄のラベル",
+      "reading": "空欄イ"
+    },
+    {
+      "literal": "RM",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "アールエム"
+    },
+    {
+      "literal": "＝",
+      "meaning": "式・単位・順序などの記号",
+      "reading": "は、"
+    },
+    {
+      "literal": "×",
+      "meaning": "式・単位・順序などの記号",
+      "reading": "かける、"
+    },
+    {
+      "literal": "%",
+      "meaning": "式・単位・順序などの記号",
+      "reading": "パーセント"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ]
+}
