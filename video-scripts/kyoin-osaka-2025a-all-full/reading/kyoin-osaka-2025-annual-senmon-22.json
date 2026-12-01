@@ -1,0 +1,370 @@
+{
+  "question_id": "kyoin-osaka-2025-annual-senmon-22",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://kyoin-pref-osaka.com/wp/wp-content/uploads/2025/09/00_shougakkou_takuitsu_modai.pdf",
+    "answer_url": "https://kyoin-pref-osaka.com/wp/wp-content/uploads/2025/09/00_syougakkou_takuitsu_seitou.pdf"
+  },
+  "original": {
+    "prompt": "体積モル濃度※12 mol/L の濃塩酸がある。この濃塩酸を水で希釈し、3 mol/L に調製するときの操作として最も適切なものはどれか。あとの１～５から一つ選べ。\nただし、安全性も考慮するものとする。\n※体積モル濃度：溶液１L 中に含まれる溶質の物質量。\n　「12 mol/L の濃塩酸」とは、溶液１L 中に12モル（mol）の塩化水素（HCl）が含まれていることを表す。なお、モル（mol）とは物質量を表し、およそ6.02×10²³個を単位として分子や原子などの数を表したものである。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "水 40 mL に濃塩酸 10 mL を少量ずつ注ぎ入れ、かき混ぜる。"
+      },
+      {
+        "label_official": "2",
+        "text": "水 30 mL に濃塩酸 10 mL を少量ずつ注ぎ入れ、かき混ぜる。"
+      },
+      {
+        "label_official": "3",
+        "text": "濃塩酸 10 mL に水 40 mL を少量ずつ注ぎ入れ、かき混ぜる。"
+      },
+      {
+        "label_official": "4",
+        "text": "濃塩酸 10 mL に水 30 mL を少量ずつ注ぎ入れ、かき混ぜる。"
+      },
+      {
+        "label_official": "5",
+        "text": "濃塩酸 40 mL に水 10 mL を少量ずつ注ぎ入れ、かき混ぜる。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "体積について、最も適切なものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q22.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。体積。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "体積モル濃度※12モル割るエル の濃塩酸がある。この濃塩酸を水で希釈し、3モル割るエル に調製するときの操作として最も適切なものはどれか。あとの1番から5番の中から一つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q22.03",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "ただし、安全性も考慮するものとする。",
+      "transform_codes": [],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q22.04",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "※体積モル濃度、溶液1リットル 中に含まれる溶質の物質量。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q22.05",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "12モル割るエル の濃塩酸、とは、溶液1リットル 中に12モルかっこ、エム、オー、エル、の塩化水素かっこ、エイチ、シー、エル、が含まれていることを表す。なお、モルかっこ、エム、オー、エル、とは物質量を表し、およそ6.02かける10の23乗個を単位として分子や原子などの数を表したものである。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.06",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。水 40ミリリットル に濃塩酸 10ミリリットル を少量ずつ注ぎ入れ、かき混ぜる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q22.07",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。水 30ミリリットル に濃塩酸 10ミリリットル を少量ずつ注ぎ入れ、かき混ぜる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q22.08",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。濃塩酸 10ミリリットル に水 40ミリリットル を少量ずつ注ぎ入れ、かき混ぜる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q22.09",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。濃塩酸 10ミリリットル に水 30ミリリットル を少量ずつ注ぎ入れ、かき混ぜる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q22.10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。濃塩酸 40ミリリットル に水 10ミリリットル を少量ずつ注ぎ入れ、かき混ぜる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q22.11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "体積について、最も適切なものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.12",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。水 30ミリリットル に濃塩酸 10ミリリットル を少量ずつ注ぎ入れ、かき混ぜる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q22.13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の文を振り返ります。水 30ミリリットル に濃塩酸 10ミリリットル を少量ずつ注ぎ入れ、かき混ぜる。0.12モルを設問上の全体積40ミリリットルで割ると3モル割るエルになります。水に酸を少しずつ加える向きは、局所的な発熱と飛散を抑えるためです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q22.14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の文を振り返ります。水 40ミリリットル に濃塩酸 10ミリリットル を少量ずつ注ぎ入れ、かき混ぜる。塩化水素の物質量は0.12モルで、設問どおり体積を合計すると50ミリリットルなので濃度は2.4モル割るエルとなります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q22.15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の文を振り返ります。濃塩酸 10ミリリットル に水 40ミリリットル を少量ずつ注ぎ入れ、かき混ぜる。全体積50ミリリットルとすると濃度は2.4モル割るエルです。濃い酸への注水は急激な発熱や飛散の危険があります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q22.16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の文を振り返ります。濃塩酸 10ミリリットル に水 30ミリリットル を少量ずつ注ぎ入れ、かき混ぜる。全体積40ミリリットルで設問の濃度には達するが、濃い酸への注水は急激な発熱や飛散の危険があります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q22.17",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の文を振り返ります。濃塩酸 40ミリリットル に水 10ミリリットル を少量ずつ注ぎ入れ、かき混ぜる。0.48モルを全体積50ミリリットルで割ると9.6モル割るエルになります。酸へ水を加える向きにも問題があります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q22.18",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "水に酸を少しずつ加える向きは、局所的な発熱と飛散を抑えるためです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "水 40 mL に濃塩酸 10 mL を少量ずつ注ぎ入れ、かき混ぜる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q22.14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "水 30 mL に濃塩酸 10 mL を少量ずつ注ぎ入れ、かき混ぜる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q22.13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "濃塩酸 10 mL に水 40 mL を少量ずつ注ぎ入れ、かき混ぜる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q22.15"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "濃塩酸 10 mL に水 30 mL を少量ずつ注ぎ入れ、かき混ぜる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q22.16"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "濃塩酸 40 mL に水 10 mL を少量ずつ注ぎ入れ、かき混ぜる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q22.17"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": " mol",
+      "meaning": "数値の単位",
+      "reading": "モル"
+    },
+    {
+      "literal": "/L",
+      "meaning": "分母の変数",
+      "reading": "割るエル"
+    },
+    {
+      "literal": "~",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "L",
+      "meaning": "数値の単位",
+      "reading": "リットル"
+    },
+    {
+      "literal": "0²³",
+      "meaning": "累乗",
+      "reading": "0の23乗"
+    },
+    {
+      "literal": "×",
+      "meaning": "演算・関係・移動",
+      "reading": "かける"
+    },
+    {
+      "literal": "mol",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "エム、オー、エル"
+    },
+    {
+      "literal": "HCl",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "エイチ、シー、エル"
+    },
+    {
+      "literal": " mL",
+      "meaning": "数値の単位",
+      "reading": "ミリリットル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q22.13",
+        "q22.18"
+      ],
+      "kind": "compare",
+      "title": "体積",
+      "rows": [
+        [
+          "対象の選択肢",
+          "2番 水 30 mL に濃塩酸 10 mL を少量ずつ注ぎ入れ、かき混ぜる"
+        ],
+        [
+          "判断のポイント",
+          "0.12 molを設問上の全体積40 mLで割ると3 mol/Lになります"
+        ]
+      ]
+    }
+  ]
+}

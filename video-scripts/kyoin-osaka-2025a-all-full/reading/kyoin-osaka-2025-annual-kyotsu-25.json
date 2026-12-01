@@ -1,0 +1,266 @@
+{
+  "question_id": "kyoin-osaka-2025-annual-kyotsu-25",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://kyoin-pref-osaka.com/wp/wp-content/uploads/2025/09/r8kyosai1jimondai.pdf",
+    "answer_url": "https://kyoin-pref-osaka.com/wp/wp-content/uploads/2025/09/r8kyosai1jimondaiseito_kai.pdf"
+  },
+  "original": {
+    "prompt": "ＡさんとＢさんがＰ、Ｑの２地点を１往復する。ＡさんはＰ地点を、ＢさんはＱ地点をそれぞれ同時に出発したところ、ＡさんはＢさんがＰ地点を折り返した28分後にＰ地点に戻り、ＢさんはＡさんがＱ地点を折り返した16分後にＱ地点に戻った。このとき、Ａさんが PQ 間を往復するのにかかった時間は何分か。１～５から一つ選べ。ただし、PQ 間を往復する間、ＡさんとＢさんの速さはそれぞれ一定であるものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "40分"
+      },
+      {
+        "label_official": "2",
+        "text": "44分"
+      },
+      {
+        "label_official": "3",
+        "text": "48分"
+      },
+      {
+        "label_official": "4",
+        "text": "52分"
+      },
+      {
+        "label_official": "5",
+        "text": "56分"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "エーさんがピ―地点から出てピ―地点に戻るまで、何分ですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q25.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問25。往復時間と折り返し時刻。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q25.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーさんとビーさんがピー、キューの2地点を1往復する。エーさんはピー地点を、ビーさんはキュー地点をそれぞれ同時に出発したところ、エーさんはビーさんがピー地点を折り返した28分後にピー地点に戻り、ビーさんはエーさんがキュー地点を折り返した16分後にキュー地点に戻った。このとき、エーさんが ピー、キュー 間を往復するのにかかった時間は何分か。1番から5番の中から一つ選べ。ただし、ピー、キュー 間を往復する間、エーさんとビーさんの速さはそれぞれ一定であるものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q25.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。40分。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q25.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。44分。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q25.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。48分。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q25.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。52分。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q25.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。56分。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q25.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エーさんがピ―地点から出てピ―地点に戻るまで、何分ですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q25.09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。48分。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q25.10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の内容は、48分です。条件は、エーの帰着がビーの折り返しの28分後です。ビーの帰着はエーの折り返しの16分後です。エーの片道を小文字のエー分、ビーの片道を小文字のビー分とします。エーの往復はエーの2倍で、ビーの片道に28を足した値です。ビーの往復はビーの2倍で、エーの片道に16を足した値です。2つの式を解くと、エーの片道は24分です。往復は2倍の48分です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q25.11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "往復は2倍の48分です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "40分",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q25.10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "44分",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q25.10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "48分",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q25.10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "52分",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q25.10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "56分",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q25.10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "A",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "P",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "ピー"
+    },
+    {
+      "literal": "Q",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "キュー"
+    },
+    {
+      "literal": "PQ",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "ピー、キュー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q25.10",
+      "kind": "calc",
+      "title": "往復時間と折り返し時刻",
+      "rows": [
+        [
+          "片道をa、bと置く",
+          "2a ＝ b ＋ 28、2b ＝ a ＋ 16"
+        ],
+        [
+          "連立すると",
+          "3a ＝ 72、a ＝ 24分"
+        ],
+        [
+          "Aの往復",
+          "2 × 24 ＝ 48分"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "Aの帰着",
+          "Bの折り返しの28分後"
+        ],
+        [
+          "Bの帰着",
+          "Aの折り返しの16分後"
+        ]
+      ]
+    }
+  ]
+}

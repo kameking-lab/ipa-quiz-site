@@ -1,0 +1,379 @@
+{
+  "question_id": "kyoin-osaka-2025-annual-senmon-08",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://kyoin-pref-osaka.com/wp/wp-content/uploads/2025/09/00_shougakkou_takuitsu_modai.pdf",
+    "answer_url": "https://kyoin-pref-osaka.com/wp/wp-content/uploads/2025/09/00_syougakkou_takuitsu_seitou.pdf"
+  },
+  "original": {
+    "prompt": "下の表は、北海道、東北、関東、中部、近畿、中国、四国、九州沖縄地方の令和６年産の水稲収穫量、2023年の製造品出荷額、及び令和２年の地方別人口を、それぞれ数字の大きい順に並べたものである。表中のＡ～Ｅは、北海道、関東、中部、近畿、九州沖縄地方を示している。Ａ～Ｅのうち中部地方と近畿地方の組合せとして正しいものはどれか。１～５から一つ選べ。ただし、中部地方は新潟県、富山県、石川県、福井県、山梨県、長野県、岐阜県、静岡県、愛知県、三重県とする。近畿地方は滋賀県、京都府、大阪府、兵庫県、奈良県、和歌山県とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "中部：Ｂ　近畿：Ｅ"
+      },
+      {
+        "label_official": "2",
+        "text": "中部：Ａ　近畿：Ｂ"
+      },
+      {
+        "label_official": "3",
+        "text": "中部：Ｃ　近畿：Ｄ"
+      },
+      {
+        "label_official": "4",
+        "text": "中部：Ｂ　近畿：Ａ"
+      },
+      {
+        "label_official": "5",
+        "text": "中部：Ａ　近畿：Ｅ"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "1番から5番の中から一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q8.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。地域別の農業・工業・人口。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.02",
+      "role": "figure_notice",
+      "source_ref": "f1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "問題の表は、北海道、東北、関東、中部、近畿、中国、四国、九州沖縄地方の令和6年産の水稲収穫量、2023年の製造品出荷額、及び令和2年の地方別人口を、それぞれ数字の大きい順に並べたものである。表中のエーからイーは、北海道、関東、中部、近畿、九州沖縄地方を示している。エーからイーのうち中部地方と近畿地方の組合せとして正しいものはどれか。1番から5番の中から一つ選べ。ただし、中部地方は新潟県、富山県、石川県、福井県、山梨県、長野県、岐阜県、静岡県、愛知県、三重県とする。近畿地方は滋賀県、京都府、大阪府、兵庫県、奈良県、和歌山県とする。",
+      "transform_codes": [
+        "oral_reference",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.04",
+      "role": "figure_overview",
+      "source_ref": "f1",
+      "say": "表を列ごとに読みます。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q8.05",
+      "role": "figure_overview",
+      "source_ref": "f1",
+      "say": "水稲収穫量はトンで、東北1864700、エー1550600、ビー1077343、シー677820、ディー495500、中国463000、イー459600、四国203600、合計6792163です。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q8.06",
+      "role": "figure_overview",
+      "source_ref": "f1",
+      "say": "製造品出荷額は百万円で、エー115047471、ビー91108142、イー58789296、中国30272517、シー27999771、東北20595581、四国11320831、ディー6641259、合計361774868です。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q8.07",
+      "role": "figure_overview",
+      "source_ref": "f1",
+      "say": "人口は人で、ビー43653441、エー22918073、イー20541441、シー14985303、東北8611195、中国7254726、ディー5224614、四国3696171、合計126884964です。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q8.08",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。中部、ビー 近畿、イー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q8.09",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。中部、エー 近畿、ビー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q8.10",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。中部、シー 近畿、ディー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q8.11",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。中部、ビー 近畿、エー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q8.12",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。中部、エー 近畿、イー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q8.13",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "1番から5番の中から一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.14",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。中部、エー 近畿、イー。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q8.15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の内容は、中部、エー 近畿、イーです。中部地方は愛知県の工業や新潟県の稲作を含むエーに当たります。近畿地方は人口約2,054万人で製造品出荷額が3番目のイーです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q8.16",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の内容は、中部、ビー 近畿、イーです。ビーの人口約4,365万人は関東地方に当たります。中部地方は製造品出荷額が最も多いエーです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q8.17",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の内容は、中部、エー 近畿、ビーです。エーは中部地方に合う。近畿地方は人口約2,054万人のイーです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q8.18",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の内容は、中部、シー 近畿、ディーです。シーは九州沖縄地方、ディーは北海道に当たります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q8.19",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の内容は、中部、ビー 近畿、エーです。ビーは関東地方で、エーは中部地方です。近畿地方はイーに当たります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q8.20",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "近畿地方は人口約2,054万人で製造品出荷額が3番目のイーです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "中部：Ｂ　近畿：Ｅ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q8.16"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "中部：Ａ　近畿：Ｂ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q8.17"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "中部：Ｃ　近畿：Ｄ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q8.18"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "中部：Ｂ　近畿：Ａ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q8.19"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "中部：Ａ　近畿：Ｅ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q8.15"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "A",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "E",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "イー"
+    },
+    {
+      "literal": "B",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "ディー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "f1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "表を列ごとに読みます。水稲収穫量はトンで、東北1864700、エー1550600、ビー1077343、シー677820、ディー495500、中国463000、イー459600、四国203600、合計6792163です。製造品出荷額は百万円で、エー115047471、ビー91108142、イー58789296、中国30272517、シー27999771、東北20595581、四国11320831、ディー6641259、合計361774868です。人口は人で、ビー43653441、エー22918073、イー20541441、シー14985303、東北8611195、中国7254726、ディー5224614、四国3696171、合計126884964です。",
+      "imageUrls": [
+        "https://www.kakomon-ai.jp/questions/kyoin-osaka/2025/senmon-08.webp"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/kyoin-osaka/2025/senmon-08.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q8.15",
+        "q8.20"
+      ],
+      "kind": "table",
+      "title": "地域別の農業・工業・人口",
+      "rows": [
+        [
+          "判断のポイント",
+          "中部地方は愛知県の工業や新潟県の稲作を含むAに当たります。近畿地方は人口約2,054万人で製造品出荷額が3番目のEです"
+        ],
+        [
+          "該当する選択肢",
+          "5番 中部:A 近畿:E"
+        ]
+      ]
+    }
+  ]
+}

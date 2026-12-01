@@ -1,0 +1,352 @@
+{
+  "question_id": "kyoin-osaka-2025-annual-kyotsu-27",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://kyoin-pref-osaka.com/wp/wp-content/uploads/2025/09/r8kyosai1jimondai.pdf",
+    "answer_url": "https://kyoin-pref-osaka.com/wp/wp-content/uploads/2025/09/r8kyosai1jimondaiseito_kai.pdf"
+  },
+  "original": {
+    "prompt": "チェスにおいて、ナイトは１回の移動で「横に１マス、縦に２マス」または「横に２マス、縦に１マス」移動することができる。図１は、ナイトが１回で移動することのできる８か所（●）を示したものである。\n図２のような、45行×45列の計2025個の正方形のマスにおいて、左上端（１行めの１列め）のナイトが右下端（45行めの45列め）の☆の位置に行くには、ナイトの移動方法だと最低何回の移動が必要か。１～５から一つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "28回"
+      },
+      {
+        "label_official": "2",
+        "text": "29回"
+      },
+      {
+        "label_official": "3",
+        "text": "30回"
+      },
+      {
+        "label_official": "4",
+        "text": "31回"
+      },
+      {
+        "label_official": "5",
+        "text": "32回"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "45行45列の盤でナイトが対角の端まで進むには、最低何回必要ですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q27.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問27。チェスのナイトの移動。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q27.02",
+      "role": "figure_notice",
+      "source_ref": "f1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q27.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "チェスにおいて、ナイトは1回の移動で、横に1マス、縦に2マス、または、横に2マス、縦に1マス、移動することができる。図1は、ナイトが1回で移動することのできる8か所、黒いまる、を示したものである。",
+      "transform_codes": [
+        "oral_reference",
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q27.04",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "図2のような、45行かける45列の計2025個の正方形のマスにおいて、左上端、1行めの1列め、のナイトが右下端、45行めの45列め、の白い星の位置に行くには、ナイトの移動方法だと最低何回の移動が必要か。1番から5番の中から一つ選べ。",
+      "transform_codes": [
+        "oral_reference",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q27.05",
+      "role": "figure_overview",
+      "source_ref": "f1",
+      "say": "図1。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q27.06",
+      "role": "figure_overview",
+      "source_ref": "f1",
+      "say": "中央から上下左右に1マスと2マスを組み合わせて移動する、8通りの位置。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q27.07",
+      "role": "figure_overview",
+      "source_ref": "f1",
+      "say": "図2。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q27.08",
+      "role": "figure_overview",
+      "source_ref": "f1",
+      "say": "45行かける45列の盤。",
+      "transform_codes": [
+        "figure",
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q27.09",
+      "role": "figure_overview",
+      "source_ref": "f1",
+      "say": "左上の1行目1列目にナイト、右下の45行目45列目に目標の星がある。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q27.10",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。28回。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q27.11",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。29回。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q27.12",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。30回。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q27.13",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。31回。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q27.14",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。32回。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q27.15",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "45行45列の盤でナイトが対角の端まで進むには、最低何回必要ですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q27.16",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。30回。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q27.17",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の内容は、30回です。条件は45行45列で、右へ44、下へ44進みます。ナイトは1回で横と縦を合わせて最大3マス分進みます。29回だと最大87なので、少なくとも30回必要です。実際に、右1下2を16回、右2下1を13回、右2上1を1回で、右44、下44になります。上へ動く手は下へ動いた直後に行えば、途中で盤の外に出ません。よって30回です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q27.18",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "よって30回です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "28回",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q27.17"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "29回",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q27.17"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "30回",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q27.17"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "31回",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q27.17"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "32回",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q27.17"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "●",
+      "meaning": "図の形・マーク",
+      "reading": "黒いまる"
+    },
+    {
+      "literal": "~",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "×",
+      "meaning": "演算・関係・移動",
+      "reading": "かける"
+    },
+    {
+      "literal": "☆",
+      "meaning": "図の形・マーク",
+      "reading": "白い星"
+    }
+  ],
+  "figures": [
+    {
+      "id": "f1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "図1。中央から上下左右に1マスと2マスを組み合わせて移動する、8通りの位置。図2。45行×45列の盤。左上の1行目1列目にナイト、右下の45行目45列目に目標の星がある",
+      "imageUrls": [
+        "https://www.kakomon-ai.jp/questions/kyoin-osaka/2025/q27-1.webp",
+        "https://www.kakomon-ai.jp/questions/kyoin-osaka/2025/q27-2.webp"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/kyoin-osaka/2025/q27-1.webp",
+    "https://www.kakomon-ai.jp/questions/kyoin-osaka/2025/q27-2.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "q27.17",
+      "kind": "calc",
+      "title": "チェスのナイトの移動",
+      "rows": [
+        [
+          "下限",
+          "88 ÷ 3より、30手以上"
+        ],
+        [
+          "30手の組合せ",
+          "右1・下2を16手、右2・下1を13手、右2・上1を1手"
+        ],
+        [
+          "到達",
+          "右44、下44に一致"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "盤",
+          "45行 × 45列"
+        ],
+        [
+          "必要な変化",
+          "右44マス、下44マス"
+        ],
+        [
+          "1手の最大",
+          "横と縦の合計3マス"
+        ]
+      ]
+    }
+  ]
+}

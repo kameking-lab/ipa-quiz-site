@@ -1,0 +1,361 @@
+{
+  "question_id": "kyoin-osaka-2025-annual-kyotsu-19",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://kyoin-pref-osaka.com/wp/wp-content/uploads/2025/09/r8kyosai1jimondai.pdf",
+    "answer_url": "https://kyoin-pref-osaka.com/wp/wp-content/uploads/2025/09/r8kyosai1jimondaiseito_kai.pdf"
+  },
+  "original": {
+    "prompt": "Ａ～Ｄの４人に、札幌、仙台、名古屋、広島、福岡の５都市のうちから、旅行で行きたい都市を２か所選んでもらったところ、次のア～オのことが分かった。\nア　選んだ２都市の組合せは４人とも異なっている。\nイ　Ａが選んだ都市は、仙台と名古屋である。\nウ　札幌を選んだ人は２人、仙台を選んだ人は２人で、両方を選んだ人はいない。\nエ　Ｂが選んだ都市の１つは札幌で、もう１つはＤと同じであった。\nオ　福岡を選んだ人は１人だけである。\nこのとき、確実にいえるものはどれか。１～５から一つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Ｂは名古屋を選んだ。"
+      },
+      {
+        "label_official": "2",
+        "text": "Ｂは福岡を選んだ。"
+      },
+      {
+        "label_official": "3",
+        "text": "Ｃは札幌を選んでいない。"
+      },
+      {
+        "label_official": "4",
+        "text": "Ｃは福岡を選んでいない。"
+      },
+      {
+        "label_official": "5",
+        "text": "Ｄは広島を選んだ。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "旅行先の割り当てについて、当てはまるものを一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q19.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。旅行先の割り当て。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーからディーの4人に、札幌、仙台、名古屋、広島、福岡の5都市のうちから、旅行で行きたい都市を2か所選んでもらったところ、次のアからオのことが分かった。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q19.03",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "ア 選んだ2都市の組合せは4人とも異なっている。",
+      "transform_codes": [],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q19.04",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "イ エーが選んだ都市は、仙台と名古屋である。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q19.05",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "ウ 札幌を選んだ人は2人、仙台を選んだ人は2人で、両方を選んだ人はいない。",
+      "transform_codes": [],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q19.06",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "エ ビーが選んだ都市の1つは札幌で、もう1つはディーと同じであった。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q19.07",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "オ 福岡を選んだ人は1人だけである。",
+      "transform_codes": [],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q19.08",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "このとき、確実にいえるものはどれか。1番から5番の中から一つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.09",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ビーは名古屋を選んだ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q19.10",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ビーは福岡を選んだ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q19.11",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。シーは札幌を選んでいない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q19.12",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。シーは福岡を選んでいない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q19.13",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ディーは広島を選んだ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q19.14",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "旅行先の割り当てについて、当てはまるものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.15",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。ディーは広島を選んだ。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q19.16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の内容は、ディーは広島を選んだです。ビーとディーは札幌以外の一都市を共有し、福岡なら二人になり、名古屋ならディーがエーかビーと同じ二都市になります。したがって共通都市は広島で、ディーも広島を選んだ。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q19.17",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の内容は、ビーは名古屋を選んだです。ビーが名古屋を選ぶとディーも名古屋を選びます。残る一つは札幌ならビーと、仙台ならエーと同じ組合せになるため、名古屋は選べない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q19.18",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の内容は、ビーは福岡を選んだです。ビーの札幌以外の都市はディーと同じです。福岡をビーが選ぶと選んだ人が少なくとも二人になり、条件に反する。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q19.19",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番では、シーは札幌を選んでいないと述べていました。ビーとディーの共通都市は広島であり、ディーはビーと組が重ならないよう仙台を選びます。仙台二人はエー、ディーで埋まるため、シーはビーと同じく札幌を選びます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q19.20",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番では、シーは福岡を選んでいないと述べていました。エーは既に仙台と名古屋、ビーとディーの組には広島と札幌または仙台が入る。福岡を選ぶ一人はシーです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q19.21",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "したがって共通都市は広島で、ディーも広島を選んだ。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Ｂは名古屋を選んだ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q19.17"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "Ｂは福岡を選んだ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q19.18"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "Ｃは札幌を選んでいない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q19.19"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "Ｃは福岡を選んでいない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q19.20"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "Ｄは広島を選んだ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q19.16"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "D",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "ディー"
+    },
+    {
+      "literal": "B",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "~",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "C",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q19.16",
+        "q19.21"
+      ],
+      "kind": "compare",
+      "title": "旅行先の割り当て",
+      "rows": [
+        [
+          "判断のポイント",
+          "BとDは札幌以外の一都市を共有し"
+        ],
+        [
+          "該当する選択肢",
+          "5番 Dは広島を選んだ"
+        ]
+      ]
+    }
+  ]
+}

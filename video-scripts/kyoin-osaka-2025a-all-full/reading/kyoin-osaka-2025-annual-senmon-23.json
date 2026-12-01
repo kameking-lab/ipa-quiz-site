@@ -1,0 +1,392 @@
+{
+  "question_id": "kyoin-osaka-2025-annual-senmon-23",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://kyoin-pref-osaka.com/wp/wp-content/uploads/2025/09/00_shougakkou_takuitsu_modai.pdf",
+    "answer_url": "https://kyoin-pref-osaka.com/wp/wp-content/uploads/2025/09/00_syougakkou_takuitsu_seitou.pdf"
+  },
+  "original": {
+    "prompt": "図１のようなレールを用意し、スタート位置（Ｓ）から最下点（Ｂ）までの高さが３等分となるように A 点、C 点を定めた。スタート位置から小球を初速度０で放したとき、そのレール上を進む小球の運動から、以下のことが分かった。下の文中の【ア】【イ】にあてはまる組合せとして正しいものはどれか。あとの１～５から一つ選べ。\n　ただし、小球は必ずレールから離れず進み、小球の大きさや摩擦、空気抵抗は考えないものとする。\n　Ａ点、Ｂ点、Ｃ点における小球の速さをそれぞれはかると、最も速い点は【ア】となり、Ｂ点での小球の運動エネルギーはＣ点での小球の運動エネルギーの【イ】倍であった。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ア：Ａ　イ：２"
+      },
+      {
+        "label_official": "2",
+        "text": "ア：Ｂ　イ：２"
+      },
+      {
+        "label_official": "3",
+        "text": "ア：Ｃ　イ：３"
+      },
+      {
+        "label_official": "4",
+        "text": "ア：Ｃ　イ：1.5"
+      },
+      {
+        "label_official": "5",
+        "text": "ア：Ｂ　イ：1.5"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "小球が最も速い点と、ビーの運動エネルギーがシーの何倍かを選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q23.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。レール上の小球の運動。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.02",
+      "role": "figure_notice",
+      "source_ref": "f1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図1のようなレールを用意し、スタート位置かっこ、エス、から最下点空欄ビーまでの高さが3等分となるように エー 点、シー 点を定めた。スタート位置から小球を初速度0で放したとき、そのレール上を進む小球の運動から、以下のことが分かった。下の文中の空欄ア空欄イにあてはまる組合せとして正しいものはどれか。あとの1番から5番の中から一つ選べ。",
+      "transform_codes": [
+        "oral_reference",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q23.04",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "ただし、小球は必ずレールから離れず進み、小球の大きさや摩擦、空気抵抗は考えないものとする。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q23.05",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "エー点、ビー点、シー点における小球の速さをそれぞれはかると、最も速い点は空欄アとなり、ビー点での小球の運動エネルギーはシー点での小球の運動エネルギーの空欄イ倍であった。",
+      "transform_codes": [
+        "oral_reference",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.06",
+      "role": "figure_overview",
+      "source_ref": "f1",
+      "say": "エスと最下点ビーの高さの差を3等分する。",
+      "transform_codes": [
+        "figure",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.07",
+      "role": "figure_overview",
+      "source_ref": "f1",
+      "say": "エーはエスから1区間、シーはエスから2区間、ビーはエスから3区間下がった高さに位置する。",
+      "transform_codes": [
+        "figure",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.08",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ア、エー イ、2。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q23.09",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ア、ビー イ、2。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q23.10",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ア、シー イ、3。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q23.11",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ア、シー イ、1.5。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q23.12",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ア、ビー イ、1.5。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q23.13",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "小球が最も速い点と、ビーの運動エネルギーがシーの何倍かを選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.14",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。ア、ビー イ、1.5。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q23.15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の内容は、ア、ビー イ、1.5です。条件は、静かに小球を放し、摩擦などでエネルギーが減らないことです。スタートから下がった高さは、エー、ビー、シーで1対3対2です。下がって失った高さのエネルギーが、動きのエネルギーに変わります。最も低いビーで、動きのエネルギーも速さも最大です。ビーは高さ3つ分、シーは2つ分なので、動きのエネルギーは3割る2で1.5倍です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q23.16",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の内容は、ア、エー イ、2です。エーよりも低いビーで、位置エネルギーから転じた運動エネルギーが最大になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q23.17",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の内容は、ア、ビー イ、2です。最速点はビーです。落下高さの比はビー、シーイコール3対2なので、運動エネルギーは1.5倍になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q23.18",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の内容は、ア、シー イ、3です。シーからさらに低いビーで速さが最大になります。ビーとシーの運動エネルギーの比は3対2です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q23.19",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の内容は、ア、シー イ、1.5です。倍率1.5は正しいが、最下点ビーが最も速くなる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q23.20",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ビーは高さ3つ分、シーは2つ分なので、動きのエネルギーは3割る2で1.5倍です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ア：Ａ　イ：２",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q23.16"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ア：Ｂ　イ：２",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q23.17"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ア：Ｃ　イ：３",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q23.18"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ア：Ｃ　イ：1.5",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q23.19"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "ア：Ｂ　イ：1.5",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q23.15"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "S",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "エス"
+    },
+    {
+      "literal": "A",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "C",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "シー"
+    },
+    {
+      "literal": "B",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算・関係・移動",
+      "reading": "イコール"
+    }
+  ],
+  "figures": [
+    {
+      "id": "f1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "Ｓと最下点Ｂの高さの差を3等分する。ＡはＳから1区間、ＣはＳから2区間、ＢはＳから3区間下がった高さに位置する",
+      "imageUrls": [
+        "https://www.kakomon-ai.jp/questions/kyoin-osaka/2025/senmon-23.webp"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/kyoin-osaka/2025/senmon-23.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "q23.15",
+      "kind": "calc",
+      "title": "レール上の小球の運動",
+      "rows": [
+        [
+          "速さが最大",
+          "最も低いB"
+        ],
+        [
+          "運動エネルギー B : C",
+          "3 : 2"
+        ],
+        [
+          "BはCの",
+          "3 ÷ 2 ＝ 1.5倍"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "初速度",
+          "0"
+        ],
+        [
+          "摩擦と空気抵抗",
+          "無視"
+        ],
+        [
+          "下がった高さ A : B : C",
+          "1 : 3 : 2"
+        ]
+      ]
+    }
+  ]
+}

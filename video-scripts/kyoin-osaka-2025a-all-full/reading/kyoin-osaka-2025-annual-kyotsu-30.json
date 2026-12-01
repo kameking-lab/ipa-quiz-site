@@ -1,0 +1,446 @@
+{
+  "question_id": "kyoin-osaka-2025-annual-kyotsu-30",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://kyoin-pref-osaka.com/wp/wp-content/uploads/2025/09/r8kyosai1jimondai.pdf",
+    "answer_url": "https://kyoin-pref-osaka.com/wp/wp-content/uploads/2025/09/r8kyosai1jimondaiseito_kai.pdf"
+  },
+  "original": {
+    "prompt": "ＴさんとＮさんは、いくつかの質問をして誕生日を当てるゲームをしている。次の会話中の空欄Ａ・Ｂに入る質問の組合せとして適切なものはどれか。１～５から一つ選べ。\nＴさん： 誕生日を４桁の数字で表してください。たとえば、４月８日生まれなら0408です。また、４桁の中で最初の数字を１桁めとします。４月８日生まれなら１桁めは０です。\nＮさん：はい、わかりました。\nＴさん：では、質問をしていきます。まず、Ｎさんは２月29日生まれではありませんね？\nＮさん：はい、違います。\nＴさん：４桁めの数字は何ですか？\nＮさん：９です。\nＴさん：４桁の中で同じ数字はありますか？ある場合、その数字は９ですか？\nＮさん：２つだけ同じ数字です。９ではありません。\nＴさん：　Ａ\nＮさん：いいえ、違います。\nＴさん：　Ｂ\nＮさん：はい、そうです。\nＴさん：今の答えで、Ｎさんの誕生日が分かりました。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Ａ：１桁めは０ですか？　Ｂ：２桁めは０ですか？"
+      },
+      {
+        "label_official": "2",
+        "text": "Ａ：１桁めは０ですか？　Ｂ：２桁めは２ですか？"
+      },
+      {
+        "label_official": "3",
+        "text": "Ａ：１桁めは０ですか？　Ｂ：３桁めは１ですか？"
+      },
+      {
+        "label_official": "4",
+        "text": "Ａ：２桁めは２ですか？　Ｂ：１桁めと３桁めを足すと２ですか？"
+      },
+      {
+        "label_official": "5",
+        "text": "Ａ：２桁めは２ですか？　Ｂ：２桁めと３桁めを足すと１ですか？"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "1番から5番の中から一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q30.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問30。誕生日の推理。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ティーさんとエヌさんは、いくつかの質問をして誕生日を当てるゲームをしている。次の会話中の空欄エー、ビーに入る質問の組合せとして適切なものはどれか。1番から5番の中から一つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q30.03",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "ティーさん、 誕生日を4桁の数字で表してください。たとえば、4月8日生まれなら0408です。また、4桁の中で最初の数字を1桁めとします。4月8日生まれなら1桁めは0です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q30.04",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "エヌさん、はい、わかりました。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q30.05",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "ティーさん、では、質問をしていきます。まず、エヌさんは2月29日生まれではありませんね?",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q30.06",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "エヌさん、はい、違います。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q30.07",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "ティーさん、4桁めの数字は何ですか?",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q30.08",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "エヌさん、9です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q30.09",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "ティーさん、4桁の中で同じ数字はありますか?ある場合、その数字は9ですか?",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q30.10",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "エヌさん、2つだけ同じ数字です。9ではありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q30.11",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "ティーさん、 エー。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q30.12",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "エヌさん、いいえ、違います。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q30.13",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "ティーさん、 ビー。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q30.14",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "エヌさん、はい、そうです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q30.15",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "ティーさん、今の答えで、エヌさんの誕生日が分かりました。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.16",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エー、1桁めは0ですか? ビー、2桁めは0ですか?",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q30.17",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エー、1桁めは0ですか? ビー、2桁めは2ですか?",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q30.18",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エー、1桁めは0ですか? ビー、3桁めは1ですか?",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q30.19",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エー、2桁めは2ですか? ビー、1桁めと3桁めを足すと2ですか?",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q30.20",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エー、2桁めは2ですか? ビー、2桁めと3桁めを足すと1ですか?",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q30.21",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "1番から5番の中から一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.22",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。エー、2桁めは2ですか? ビー、1桁めと3桁めを足すと2ですか?",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q30.23",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の文を振り返ります。エー、2桁めは2ですか? ビー、1桁めと3桁めを足すと2ですか?9で終わり9以外の一組だけが重複する日付を取り、2桁めが2の候補を除く。残りで1桁めと3桁めの和が2になるのは1019だけで、10月19日と確定する。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q30.24",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の文を振り返ります。エー、1桁めは0ですか? ビー、2桁めは0ですか?エーへの、いいえ、で10から12月に絞られる。ビーへの、はい、で10月になるが、1009と1019の二つが残る。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q30.25",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の文を振り返ります。エー、1桁めは0ですか? ビー、2桁めは2ですか?エーへの、いいえ、で10から12月に絞り、2桁めが2なら12月となります。1219と1229はいずれも同じ数字が一組ある。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q30.26",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の文を振り返ります。エー、1桁めは0ですか? ビー、3桁めは1ですか?10から12月で3桁めが1、末尾が9という条件では、1019と1219が成り立つ。どちらも1が二度だけ出る。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q30.27",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の文を振り返ります。エー、2桁めは2ですか? ビー、2桁めと3桁めを足すと1ですか?2桁めが2でなく、2桁めと3桁めの和が1になる日付は、たとえば0109と1019があります。いずれも最初の条件を満たし、日付を一つに絞れない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q30.28",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "残りで1桁めと3桁めの和が2になるのは1019だけで、10月19日と確定する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Ａ：１桁めは０ですか？　Ｂ：２桁めは０ですか？",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q30.24"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "Ａ：１桁めは０ですか？　Ｂ：２桁めは２ですか？",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q30.25"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "Ａ：１桁めは０ですか？　Ｂ：３桁めは１ですか？",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q30.26"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "Ａ：２桁めは２ですか？　Ｂ：１桁めと３桁めを足すと２ですか？",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q30.23"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "Ａ：２桁めは２ですか？　Ｂ：２桁めと３桁めを足すと１ですか？",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q30.27"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "T",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "ティー"
+    },
+    {
+      "literal": "N",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "エヌ"
+    },
+    {
+      "literal": "B",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "A",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q30.23",
+        "q30.28"
+      ],
+      "kind": "compare",
+      "title": "誕生日の推理",
+      "rows": [
+        [
+          "判断のポイント",
+          "9で終わり9以外の一組だけが重複する日付を取り"
+        ],
+        [
+          "該当する選択肢",
+          "4番 A:2桁めは2ですか? B:1桁めと3桁めを足すと2ですか?"
+        ]
+      ]
+    }
+  ]
+}
