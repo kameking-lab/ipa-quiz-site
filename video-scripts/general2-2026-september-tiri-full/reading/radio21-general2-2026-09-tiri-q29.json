@@ -1,0 +1,251 @@
+{
+  "question_id": "radio21-general2-2026-09-tiri-q29",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kakomon-ai.jp/exam-library/nichimu/general2/2026-09/sogo-tu-2-tiri.pdf",
+    "answer_url": "https://www.kakomon-ai.jp/exam-library/nichimu/general2/2026-09/sogo-tu-2-tiri-kaito.pdf"
+  },
+  "original": {
+    "prompt": "[29] 9の半島",
+    "conditions": [
+      "下図により、下表の左欄の事項のそれぞれに該当するものの名称を右欄の語群から一つ選び、その番号で答えよ。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Minahasa Pen."
+      },
+      {
+        "label_official": "2",
+        "text": "Indochina Pen."
+      },
+      {
+        "label_official": "3",
+        "text": "Malay Pen."
+      },
+      {
+        "label_official": "4",
+        "text": "Kathiawar Pen."
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "9番の半島の名称に該当するものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問29。南アジアと東南アジアの半島。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "地図で指定された9番の半島。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "地図で指定された事項の名称を、語群から一つ選び、番号で答えてください。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "南アジアと東南アジアの地図です。番号9は、タイ南部からマレーシア西部に続き、南に細長く伸びています。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ミナハサ半島。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。インドシナ半島。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。マレー半島。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。カーティヤーワール半島。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "9番の半島の名称に該当するものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。マレー半島です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "タイから南へ伸びる細長い部分がマレー半島です。インドシナ半島はその付け根より北を含む大きな地域です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "広いインドシナ半島と、そこから南に伸びるマレー半島を分けます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Minahasa Pen.",
+      "error_span": "Minahasa Pen.",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "Indochina Pen.",
+      "error_span": "Indochina Pen.",
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "Malay Pen.",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "Kathiawar Pen.",
+      "error_span": "Kathiawar Pen.",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Minahasa Pen.",
+      "meaning": "地名・局名の読み",
+      "reading": "ミナハサ半島"
+    },
+    {
+      "literal": "Indochina Pen.",
+      "meaning": "地名・局名の読み",
+      "reading": "インドシナ半島"
+    },
+    {
+      "literal": "Malay Pen.",
+      "meaning": "地名・局名の読み",
+      "reading": "マレー半島"
+    },
+    {
+      "literal": "Kathiawar Pen.",
+      "meaning": "地名・局名の読み",
+      "reading": "カーティヤーワール半島"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "地理上の位置と設問の照合",
+      "source": "https://www.kakomon-ai.jp/exam-library/nichimu/general2/2026-09/sogo-tu-2-tiri.pdf#page=3"
+    },
+    {
+      "claim": "各候補が指す位置",
+      "source": "data/questions/general2/two-sittings.json#radio21-general2-2026-09-tiri-q29"
+    }
+  ]
+}

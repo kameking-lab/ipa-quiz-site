@@ -1,0 +1,271 @@
+{
+  "question_id": "radio21-general2-2026-09-tiri-q17",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kakomon-ai.jp/exam-library/nichimu/general2/2026-09/sogo-tu-2-tiri.pdf",
+    "answer_url": "https://www.kakomon-ai.jp/exam-library/nichimu/general2/2026-09/sogo-tu-2-tiri-kaito.pdf"
+  },
+  "original": {
+    "prompt": "[17] ● 印の7に位置する我が国の船舶の寄港地の 名称",
+    "conditions": [
+      "下図により、下表の左欄の事項のそれぞれに該当するものの名称を右欄の語群から一つ選び、その番号で答えよ。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Shenzhen(深圳)"
+      },
+      {
+        "label_official": "2",
+        "text": "Kaohsiung(高雄)"
+      },
+      {
+        "label_official": "3",
+        "text": "Keelung(基隆)"
+      },
+      {
+        "label_official": "4",
+        "text": "Tianjin(天津)"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "7番の寄港地の名称に該当するものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。東アジアの寄港地。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "地図で黒丸が付いた7番の地点に位置する我が国の船舶の寄港地の名称。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "地図で指定された事項の名称を、語群から一つ選び、番号で答えてください。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "東アジアの地図です。番号7は、台湾の南西岸で、大陸との間の海峡に面します。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。シェンチェン、シェンチェン。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。カオシュン、たかお。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ジーロン、きーるん。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ティエンチン、てんしん。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "7番の寄港地の名称に該当するものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。カオシュン、たかおです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "高雄は台湾の南西部です。基隆も台湾の港ですが、島の北東部にあります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "台湾の寄港地では、北の基隆と南西の高雄を区別します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Shenzhen(深圳)",
+      "error_span": "Shenzhen(深圳)",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "Kaohsiung(高雄)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "Keelung(基隆)",
+      "error_span": "Keelung(基隆)",
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "Tianjin(天津)",
+      "error_span": "Tianjin(天津)",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Shenzhen",
+      "meaning": "地名・局名の読み",
+      "reading": "シェンチェン"
+    },
+    {
+      "literal": "深圳",
+      "meaning": "地名・局名の読み",
+      "reading": "シェンチェン"
+    },
+    {
+      "literal": "Kaohsiung",
+      "meaning": "地名・局名の読み",
+      "reading": "カオシュン"
+    },
+    {
+      "literal": "高雄",
+      "meaning": "地名・局名の読み",
+      "reading": "たかお"
+    },
+    {
+      "literal": "Keelung",
+      "meaning": "地名・局名の読み",
+      "reading": "ジーロン"
+    },
+    {
+      "literal": "基隆",
+      "meaning": "地名・局名の読み",
+      "reading": "きーるん"
+    },
+    {
+      "literal": "Tianjin",
+      "meaning": "地名・局名の読み",
+      "reading": "ティエンチン"
+    },
+    {
+      "literal": "天津",
+      "meaning": "地名・局名の読み",
+      "reading": "てんしん"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "地理上の位置と設問の照合",
+      "source": "https://www.kakomon-ai.jp/exam-library/nichimu/general2/2026-09/sogo-tu-2-tiri.pdf#page=2"
+    },
+    {
+      "claim": "各候補が指す位置",
+      "source": "data/questions/general2/two-sittings.json#radio21-general2-2026-09-tiri-q17"
+    }
+  ]
+}
