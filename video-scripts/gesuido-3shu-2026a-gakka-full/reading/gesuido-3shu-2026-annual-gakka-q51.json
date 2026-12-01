@@ -1,0 +1,242 @@
+{
+  "question_id": "gesuido-3shu-2026-annual-gakka-q51",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jswa.go.jp/kentei/pdf/r8mondai_seito/mondai_3syu.pdf#page=25",
+    "answer_url": "https://www.jswa.go.jp/kentei/pdf/r8mondai_seito/seito_3syu.pdf",
+    "attribution": "出典：日本下水道事業団 令和8年度 第52回下水道技術検定 第3種。解説は過去問AIの独自作成。"
+  },
+  "original": {
+    "prompt": "次は、騒音規制法施行令で定める特定建設作業について述べたものです。最も不適切なものはどれですか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "空気圧縮機（電動機以外の原動機を用いるものであって、その原動機の定格出力が 7.5 kW 以上のものに限る。)を使用する作業（さく岩機の動力として使用する作業を除く。)"
+      },
+      {
+        "label_official": "2",
+        "text": "杭打機（もんけんを除く。)、杭抜機又は杭打杭抜機（圧入式杭打杭抜機を除く。) を使用する作業 （杭打機をアースオーガー と併用する作業を除く。)"
+      },
+      {
+        "label_official": "3",
+        "text": "バックホウ（一定の限度を超える大きさの騒音を発生しないものとして環境大臣が指定するものを除き、原動機の定格出力が 80 kW 以上のものに限る。) を使用する作業"
+      },
+      {
+        "label_official": "4",
+        "text": "特定建設作業を開始した日に終わるものを除く。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "最も不適切なものはどれですか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問51。騒音規制法施行令で定める特定建設作業。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次は、騒音規制法施行令で定める特定建設作業について述べたものです。最も不適切なものはどれですか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。空気圧縮機、電動機以外の原動機を用いるものであって、その原動機の定格出力が7点5キロワット以上のものに限る。を使用する作業、さく岩機の動力として使用する作業を除く。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。杭打機、もんけんを除く。杭抜機又は杭打杭抜機、圧入式杭打杭抜機を除く。を使用する作業、杭打機をアースオーガーと併用する作業を除く。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。バックホウ、一定の限度を超える大きさの騒音を発生しないものとして環境大臣が指定するものを除き、原動機の定格出力が80キロワット以上のものに限る。を使用する作業。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。特定建設作業を開始した日に終わるものを除く。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "最も不適切なものはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。空気圧縮機、電動機以外の原動機を用いるものであって、その原動機の定格出力が7点5キロワット以上のものに限る。という記述です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "対象となる非電動機式の空気圧縮機は原動機の定格出力15キロワット以上であり、7点5キロワット以上ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、杭打機などは、もんけんや圧入式、特定の併用作業などの例外を除いて対象となります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、低騒音型として指定されたものを除き、定格出力80キロワット以上のバックホウによる作業は対象となります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、作業を開始したその日のうちに終わるものは、政令上の特定建設作業から除かれる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "杭打機などは、もんけんや圧入式、特定の併用作業などの例外を除いて対象となります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "空気圧縮機（電動機以外の原動機を用いるものであって、その原動機の定格出力が 7.5 kW 以上のものに限る。)を使用する作業（さく岩機の動力として使用する作業を除く。)",
+      "error_span": "空気圧縮機（電動機以外の原動機を用いるものであって、その原動機の定格出力が 7.5 kW 以上のものに限る。)を使用する作業（さく岩機の動力として使用する作業を除く。)",
+      "reason_mode": "detailed",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "杭打機（もんけんを除く。)、杭抜機又は杭打杭抜機（圧入式杭打杭抜機を除く。) を使用する作業 （杭打機をアースオーガー と併用する作業を除く。)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "バックホウ（一定の限度を超える大きさの騒音を発生しないものとして環境大臣が指定するものを除き、原動機の定格出力が 80 kW 以上のものに限る。) を使用する作業",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "特定建設作業を開始した日に終わるものを除く。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": ".",
+      "meaning": "小数点",
+      "reading": "点"
+    },
+    {
+      "literal": " kW",
+      "meaning": "単位",
+      "reading": "キロワット"
+    },
+    {
+      "literal": "(",
+      "meaning": "挿入の始まり",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "挿入の終わり",
+      "reading": "、"
+    },
+    {
+      "literal": "kW",
+      "meaning": "単位",
+      "reading": "キロワット"
+    }
+  ]
+}

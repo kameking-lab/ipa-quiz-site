@@ -1,0 +1,237 @@
+{
+  "question_id": "gesuido-3shu-2026-annual-gakka-q15",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jswa.go.jp/kentei/pdf/r8mondai_seito/mondai_3syu.pdf#page=9",
+    "answer_url": "https://www.jswa.go.jp/kentei/pdf/r8mondai_seito/seito_3syu.pdf",
+    "attribution": "出典：日本下水道事業団 令和8年度 第52回下水道技術検定 第3種。解説は過去問AIの独自作成。"
+  },
+  "original": {
+    "prompt": "次は、水質試験項目の内容について述べたものです。最も不適切なものはどれですか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "水温は、水中の生物等の消長に関与し、低水温期には、生物の増殖速度及び有機物の分解速度が低下する。"
+      },
+      {
+        "label_official": "2",
+        "text": "流入下水の pH は、管きょ内で堆積汚泥が腐敗すると通常の値よりも下がることがある。"
+      },
+      {
+        "label_official": "3",
+        "text": "強熱減量とは、蒸発残留物を 600℃ で強熱して灰化したときに残った物質をいい、一般に強熱減量は無機物を、強熱残留物は有機物を表す。"
+      },
+      {
+        "label_official": "4",
+        "text": "透視度は、同一種類の流入下水あるいは処理水では、SS 濃度や BODと相関を示す場合が多い。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "最も不適切なものはどれですか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。水質試験項目の内容。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次は、水質試験項目の内容について述べたものです。最も不適切なものはどれですか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。水温は、水中の生物等の消長に関与し、低水温期には、生物の増殖速度及び有機物の分解速度が低下する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。流入下水のピーエイチは、管きょ内で堆積汚泥が腐敗すると通常の値よりも下がることがある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。強熱減量とは、蒸発残留物を600度で強熱して灰化したときに残った物質をいい、一般に強熱減量は無機物を、強熱残留物は有機物を表す。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。透視度は、同一種類の流入下水あるいは処理水では、エスエス濃度やビーオーディーと相関を示す場合が多い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "最も不適切なものはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。強熱減量とは、蒸発残留物を600度で強熱して灰化したときに残った物質をいい、一般に強熱減量は無機物を、強熱残留物は有機物を表す。という記述です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "強熱減量は灰化で失われた分で、一般に有機分の指標となります。無機分の目安は強熱残留物です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、水温が下がると微生物の増殖と有機物分解が遅くなるため、処理速度が低下し得る。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、堆積有機物の腐敗で有機酸が生じると、流入水のピーエイチが低下することがあります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、同じ種類の試料では、懸濁物質などが増えるほど見通しが悪くなり、エスエスやビーオーディーと相関する場合があります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "水温が下がると微生物の増殖と有機物分解が遅くなるため、処理速度が低下し得る。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "水温は、水中の生物等の消長に関与し、低水温期には、生物の増殖速度及び有機物の分解速度が低下する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "流入下水の pH は、管きょ内で堆積汚泥が腐敗すると通常の値よりも下がることがある。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "強熱減量とは、蒸発残留物を 600℃ で強熱して灰化したときに残った物質をいい、一般に強熱減量は無機物を、強熱残留物は有機物を表す。",
+      "error_span": "強熱減量とは、蒸発残留物を 600℃ で強熱して灰化したときに残った物質をいい、一般に強熱減量は無機物を、強熱残留物は有機物を表す。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "透視度は、同一種類の流入下水あるいは処理水では、SS 濃度や BODと相関を示す場合が多い。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "pH",
+      "meaning": "略語・単位",
+      "reading": "ピーエイチ"
+    },
+    {
+      "literal": "℃",
+      "meaning": "度",
+      "reading": "度"
+    },
+    {
+      "literal": "BOD",
+      "meaning": "略語・単位",
+      "reading": "ビーオーディー"
+    },
+    {
+      "literal": "SS",
+      "meaning": "略語・単位",
+      "reading": "エスエス"
+    }
+  ]
+}
