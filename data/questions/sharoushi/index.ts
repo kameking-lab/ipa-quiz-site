@@ -33,6 +33,8 @@ import ippan2026 from "./ippan-2026-annual.json";
 
 import remainingVerified from "./remaining-verified-20261011.json";
 
+import supplement2026 from "./2026-annual-supplement.json";
+
 
 /**
  * 第58・57回の既存択一式と、第56回の労基・安衛全10問。
@@ -56,4 +58,5 @@ export const SHAROUSHI_QUESTIONS: Question[] = [
   ...(kokunen2025 as Question[]),
   ...(kokunen2026 as Question[]),
   ...(remainingVerified as Question[]),
+  ...(supplement2026 as Question[]),
 ].sort((a, b) => b.year - a.year || a.session.localeCompare(b.session) || a.qNumber - b.qNumber);

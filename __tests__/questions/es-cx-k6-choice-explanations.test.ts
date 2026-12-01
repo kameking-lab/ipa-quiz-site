@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { ALL_QUESTIONS } from "@/data/questions";
 import { ES_QUESTIONS } from "@/data/questions/es";
@@ -5,6 +6,7 @@ import { BY_YEAR_QUESTIONS } from "@/data/questions/es/by-year";
 import { applyIpaCorrections } from "@/data/questions/corrections";
 import overlay from "@/data/questions/es/choice-explanations-cx-k6.json";
 import { applyChoiceExplanationOverlay } from "@/lib/questions/apply-choice-explanations";
+import { isPracticeReadyQuestion } from "@/lib/questions/filter";
 import { getQuestionsForExam } from "@/lib/questions/get-questions";
 
 describe("ES cx-k6 choice explanations", () => {
@@ -69,6 +71,18 @@ describe("ES cx-k6 choice explanations", () => {
         expect(text, id).toMatch(/に基づく解説です。$/u);
       }
     }
+  });
+
+  it("restores the 2025 autumn morning-II Q6 to the practice pool", async () => {
+    const questions = await getQuestionsForExam("es");
+    const paper = questions.filter(q => q.year === 2025 && q.season === "autumn" && q.session === "am2");
+    expect(paper).toHaveLength(25);
+
+    const question = paper.find(q => q.qNumber === 6)!;
+    expect(isPracticeReadyQuestion(question)).toBe(true);
+    expect(question.answer).toBe("イ");
+    expect(question.imageUrls).toHaveLength(1);
+    expect(existsSync("public" + question.imageUrls![0])).toBe(true);
   });
 
   it("exposes the overlay in both eager and lazy exam loaders", async () => {

@@ -1763,9 +1763,9 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
     officialQuestionsUrl: "https://www.sharosi-siken.or.jp/results/",
     officialReuseTermsUrl: "https://www.sharosi-siken.or.jp/results/",
     status: "live",
-    reuseSummary: "第58・57回の択一式130原問と、第56回（令和6年度）の労働基準法・労働安全衛生法全10原問を収録。択一式140原問・全700肢の解説、別掲載の選択式16原問・80空欄を演習できます。第56回は択一式70問中10問の部分収録で、基準日2024年4月12日の法令に基づきます。出典と試験時点を各問に表示し、解説は過去問AIの独自作成です。",
+    reuseSummary: "第58・57回の択一式134原問と、第56回（令和6年度）の労働基準法・労働安全衛生法全10原問を収録。択一式144原問・全720肢の解説、別掲載の選択式16原問・80空欄を演習できます。第56回は択一式70問中10問の部分収録で、基準日2024年4月12日の法令に基づきます。出典と試験時点を各問に表示し、解説は過去問AIの独自作成です。",
     attributionTemplate: "出典：全国社会保険労務士会連合会 試験センター 第○回（令和○年度）社会保険労務士試験 択一式・選択式（加工・解説）",
-    remainingWork: ["未収録10原問（択一式のみ）の原典・正答・試験時点資料を確認", "第56回の労基・安衛に続く科目の原典・正答・試験時点資料を確認"],
+    remainingWork: ["第57回の未収録6原問（択一式のみ）の原典・正答・試験時点資料を確認", "第56回の労基・安衛に続く科目の原典・正答・試験時点資料を確認"],
   },
   {
     slug: "sagyo-ryohoshi",
