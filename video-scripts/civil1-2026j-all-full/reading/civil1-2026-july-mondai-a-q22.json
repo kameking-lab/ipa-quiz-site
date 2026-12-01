@@ -113,7 +113,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。溶接割れの検査は、溶接線全線を対象として肉眼で行うのを原則とし、判定が困難な場合には、超音波探傷試験を行う、という選択肢です。",
+      "say": "正解は4番。目で溶接割れを判定しにくいときは、磁粉や浸透による表面の検査を使います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "溶接割れの検査は肉眼で行うのが原則です。判定が困難な場合は、表面の割れを検出できる磁粉探傷試験または浸透探傷試験を用います。",
+      "say": "溶接線を全部目で見て、分かりにくい場合には超音波を使うという記述です。目で全線を見るのは原則どおりです。表面の割れを確かめる追加の方法は、割れに粉が集まる磁粉探傷や、色の付いた液が入る浸透探傷です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。正しい記述です。組立て時の材片の組合せ精度は、ルート間隔や目違いを通じて溶接品質と応力伝達に直接影響する。継手性能を満足できる精度を確保しなければならない。",
+      "say": "材片を精度よく組み、継手で力を伝えられるようにします。ずれや隙間は溶接の品質に影響します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。正しい記述です。完全溶込み開先溶接では、初層側に溶込み不良などの欠陥が残りやすい。反対側を溶接する前に、健全な溶接層が現れるまで裏はつりを行うのが原則です。",
+      "say": "反対側から溶接する前に、健全な層まで裏側を削ります。溶け込みの悪い所を残さないためです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。正しい記述です。溶接線の途中で開先形状が急変すると、形状の不連続部に欠陥や応力集中が生じやすい。開先形状を滑らかに変化させる遷移区間を設ける必要がある。",
+      "say": "接合部の溝を開先といいます。溝の形が変わる場所では、急変して力が集中しないよう移行区間を設けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -164,7 +164,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "超音波探傷試験を行うとした記述が適当でなく、これが正答です。",
+      "say": "表面にある割れを見つけたいのか、内部の傷を調べたいのかで、検査を選びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -177,7 +177,7 @@
       "verdict": "incorrect",
       "judgement_span": "部材を組み立てる場合の材片の組合せ精度は，継手部の応力伝達が円滑に行われ，かつ継手性能を満足するものでなければならない。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "完全溶込み開先溶接による溶接継手は，原則として，反対側からの溶接を行う前に健全な溶接層まで裏はつりを行う。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "完全溶込み開先溶接からすみ肉溶接に変化する場合等，溶接線内で開先形状が変化する場合には，開先形状の遷移区間を設けなければならない。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -203,6 +203,23 @@
       "error_span": "溶接割れの検査は，溶接線全線を対象として肉眼で行うのを原則とし，判定が困難な場合には，超音波探傷試験を行う。",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "溶接線の表面割れを調べる",
+      "rows": [
+        [
+          "最初",
+          "溶接線全線を目で確認"
+        ],
+        [
+          "見分けにくい場合",
+          "磁粉探傷または浸透探傷"
+        ]
+      ]
     }
   ]
 }

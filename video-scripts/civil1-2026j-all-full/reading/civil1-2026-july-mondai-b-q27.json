@@ -122,7 +122,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。記述一。記述二。記述三。記述四です。",
+      "say": "正解は4番。記述1から4まで、すべて適当です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -133,7 +133,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "バーチャートでは、各作業の所要日数と、左から右への作業の流れによる大まかな作業間の関連がわかる。記述一。作成時の日程の割付け。記述二、予定と実績の比較に進捗百分率の併記が必要なこと。記述三、実績記入による遅延の査定と対策。記述四、も適当です。",
+      "say": "横向きの棒で作業日数や大まかな前後関係を見ます。所要時間と順番から日程を置き、進み具合の割合を数字で補います。施工中は実績を書き足して予定と比べ、遅れたら原因を調べます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -144,7 +144,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、誤りです。記述一、は適当だが。記述二、の日程割付け。記述三、の進捗百分率の併記。記述四、の実績記入と遅延対策もいずれも適当です。記述一、だけでは不足です。",
+      "say": "記述1だけを選んでいます。日程を割り付ける2、達成度を数字で補う3、実績から遅れに対処する4も成り立ちます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -155,7 +155,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、誤りです。記述一。記述二、は適当だが。記述三、の予定と実績を比較する工夫と。記述四、の進捗管理の手順も適当な記述です。これらが含まれていない。",
+      "say": "記述1と2を選んでいます。進み具合を数字で表示する3と、予実比較で遅れを調べる4も適当です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -166,7 +166,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、誤りです。記述二。記述三。記述四、は適当だが。記述一、も適当です。バーチャートは横軸が日数なので所要日数がわかり、左から右への流れで作業間の関連もおおよそ把握できます。",
+      "say": "記述2、3、4を選んでいます。横向きの棒から作業日数や前後の流れが大まかにわかるとした記述1も適当です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -177,7 +177,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "したがって。記述一。記述二。記述三。記述四、すべてをあげた組合せが正解です。",
+      "say": "横線式工程表は、予定を組むときと、進み具合を見て対応するときの両方で使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -191,7 +191,7 @@
       "verdict": "incorrect",
       "judgement_span": "①",
       "error_span": "①",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -199,7 +199,7 @@
       "verdict": "incorrect",
       "judgement_span": "①②",
       "error_span": "①②",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -207,7 +207,7 @@
       "verdict": "incorrect",
       "judgement_span": "②③④",
       "error_span": "②③④",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -254,6 +254,32 @@
       "literal": "）",
       "meaning": "書式または区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "steps",
+      "title": "バーチャートで工程を管理",
+      "rows": [
+        [
+          "日程",
+          "時間・施工期間・順序を割り付け"
+        ],
+        [
+          "表示",
+          "日数を横棒で、進み具合を数字で"
+        ],
+        [
+          "確認",
+          "予定と実績の差を見る"
+        ],
+        [
+          "対策",
+          "遅延の原因を調べる"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

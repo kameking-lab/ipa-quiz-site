@@ -121,7 +121,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。土量の変化率シーは、地山の土量に対する掘削した土量の体積比で示される、という選択肢です。",
+      "say": "正解は2番。変化率シーは、掘削した土ではなく、締め固めた後の体積を使います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -132,7 +132,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "変化率シーは地山の土量に対する締め固めた後の土量の比であり、掘削した、ほぐした、土量の比ではありません。この記述が適当でない。",
+      "say": "地山に対して掘削した土の体積の比をシーとする記述です。地山は掘る前の土です。掘ってほぐした体積を地山で割るのがエルです。盛土に締め固めた後の体積を地山で割るのがシーです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -143,7 +143,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、エルイコールほぐした土量割る地山の土量であり、記述は正しい。ほぐすと体積が増えるため、エルは通常1より大きい値になる。",
+      "say": "エルは、ほぐした土と地山の体積の比です。運搬するときの土の体積を考えるのに使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -154,7 +154,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、エルは運搬土量の算定に用いる。密度の大きい土は容積より先に積載重量の上限に達するため、運搬量は重量で決まる。記述は適当です。",
+      "say": "エルで運搬計画を立てます。密度が大きい土では、荷台がいっぱいになる前に積める重さの上限に届きます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、シーは試験での算定が難しく、施工中の各種損失も含まれるため、類似現場の実績値を用いるのが実用的です。記述は適当です。",
+      "say": "シーは工事で失う土も含めて、似た現場の実績から見積もる方法が実用的です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "この記述が適当でない。",
+      "say": "土は掘るとほぐれてふくらみ、締め固めると体積が変わります。どの状態を地山と比べるかを押さえます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -205,7 +205,7 @@
       "verdict": "incorrect",
       "judgement_span": "土量の変化率Lは，土の運搬計画を立てるときに用いられ，土の密度が大きい場合には積載重量によって運搬量が定まる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -213,7 +213,7 @@
       "verdict": "incorrect",
       "judgement_span": "土量の変化率Cは，各種の損失量を含めた変化率として，類似現場の実績を活用することが実用的である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -247,6 +247,27 @@
       "literal": "=",
       "meaning": "演算・比較または範囲",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "土量変化率の分子",
+      "rows": [
+        [
+          "変化率 L",
+          "掘ってほぐした土の体積"
+        ],
+        [
+          "変化率 C",
+          "締め固めた土の体積"
+        ],
+        [
+          "両方の分母",
+          "地山の体積"
+        ]
+      ]
     }
   ]
 }

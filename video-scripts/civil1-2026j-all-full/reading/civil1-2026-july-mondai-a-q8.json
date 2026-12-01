@@ -118,7 +118,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。盛土施工のまき出し厚や締固め回数は、複数の使用予定材料の中から代表的な材料を選定し事前に試験施工で決定する、という選択肢です。",
+      "say": "正解は3番。試験施工は代表材料だけでなく、使用する材料の種類ごとに行います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ティーエス、ジーエヌエスエスによる回数管理では、まき出し厚と締固め回数を試験施工で決めておく必要がある。その試験施工は、使用予定の材料の種類ごとに行う必要がある。",
+      "say": "複数の材料から代表を選んで、まき出し厚と締固め回数を決める、という記述です。土が違えば、同じ厚さで同じ回数を転圧しても密度はそろいません。種類ごとに試して、どれくらい広げ、何回通ればよいかを決めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -140,7 +140,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ティーエス、ジーエヌエスエスは地形や電波の状況によって測位できない場合がある。事前に適用性を確認してシステムを選び、適用困難な範囲では従来の品質管理を用いるのは適当です。",
+      "say": "地形や電波条件を事前に確認します。測位が難しい範囲では、従来の方法で品質を管理します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -151,7 +151,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、締固め管理システムは、機械の走行軌跡から締固め済みの範囲をブロック単位で表示し、累積の締固め回数を示す機能を持つ。記述は適当です。",
+      "say": "走った跡から場所を区画ごとに分け、通った回数を積み上げます。締め残しも調べられます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -161,7 +161,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、回数管理は、試験施工で決めたまき出し厚を前提として品質を担保する。そのため、施工範囲全面でまき出し厚をその値以下に管理する必要があり、記述は適当です。",
+      "say": "全面で試験施工の厚さ以下にします。厚くなれば、同じ回数の締固めで必要な密度に届かない場合があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -171,7 +171,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "代表的な材料だけで決めるとする記述が適当でない。",
+      "say": "本番では機械が通った回数を記録します。その回数に意味があるよう、先に材料ごとの条件を試します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -184,7 +184,7 @@
       "verdict": "incorrect",
       "judgement_span": "TS・GNSS を用いた盛土の締固め管理システムの適用にあたっては，地形条件や電波障害の有無等を事前に確認して採用するシステムを検討し，双方の適用が困難な範囲は従来の品質管理方法を用いる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "TS・GNSS を用いた盛土の締固め管理システムは，締固め機械の走行軌跡によって，締め固めたと判定される場所をブロック単位で示し，締固めの累積回数を示す機能を持つものとする。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -208,7 +208,7 @@
       "verdict": "incorrect",
       "judgement_span": "盛土材料をまき出す際には，盛土施工範囲の全面にわたって，試験施工で決定したまき出し厚以下となるよう，適切に管理する必要がある。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -237,6 +237,28 @@
       "literal": "・",
       "meaning": "記述の区切りまたは記号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "steps",
+      "title": "盛土の締固めを回数で管理",
+      "rows": [
+        [
+          "事前確認",
+          "測位できるか現場で調べる"
+        ],
+        [
+          "試験施工",
+          "材料ごとに厚さ・回数を決める"
+        ],
+        [
+          "本施工",
+          "厚さを守り、区画ごとに回数を記録"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

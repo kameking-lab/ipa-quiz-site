@@ -144,7 +144,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。湿潤密度、ロー添字ティーイコールエム割るブイ、乾燥密度、ロー添字ディーイコールエム添字エス割るブイです。",
+      "say": "正解は3番。湿潤密度はエム割るブイ、乾燥密度はエムエス割るブイです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -155,7 +155,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "湿潤密度は土全体の質量を全体積で割った値、乾燥密度は土粒子の質量を全体積で割った値です。したがって、ロー添字ティーイコールエム割るブイ、ロー添字ディーイコールエム添字エス割るブイの組合せが正しい。",
+      "say": "エム割るブイと、エムエス割るブイです。湿潤密度では、水を含む土の質量を、空気のすき間も含めた全体積で割ります。乾燥密度では、質量から水の分だけを除きます。どちらも元の土の全体積を使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -166,7 +166,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、湿潤密度をエム添字エス割るブイ添字エスとしている点が誤りです。エム添字エス割るブイ添字エスは土粒子の質量を土粒子の体積で割った値で、土粒子密度にあたる。乾燥密度のブイ添字ブイ割るブイ添字エスは間隙比であり、密度ではないので、両方とも誤りです。",
+      "say": "エムエス割るブイエスは土の粒だけの密度です。ブイブイ割るブイエスは体積どうしの比で密度になりません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -177,7 +177,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、湿潤密度をエム添字エス割るブイ添字エスとしている点が誤りです。これは土粒子密度であり、湿潤密度は水を含む全質量エムを全体積ブイで割ったエム割るブイです。乾燥密度のエム添字エス割るブイは正しいが、組合せとしては誤りです。",
+      "say": "乾燥密度は合います。湿潤密度では水も含め、全体の質量と体積を使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -188,7 +188,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、湿潤密度エム割るブイは正しい。しかし乾燥密度をブイ添字ブイ割るブイ添字エスとしている点が誤りです。ブイ添字ブイ割るブイ添字エスは間隙体積と土粒子体積の比である間隙比イーで、次元のない量であり、密度ではありません。",
+      "say": "湿潤密度は合います。間隙の体積割る粒の体積は、すき間の多さを表す間隙比です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -199,7 +199,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "湿潤密度には全体の質量を、乾燥密度には土粒子の質量を使い、どちらも全体積で割ります。",
+      "say": "分母は両方とも土全体の体積です。分子に水の質量を含めるかどうかが違います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -212,7 +212,7 @@
       "verdict": "incorrect",
       "judgement_span": "［湿潤密度］ρt＝ms／Vs ― ［乾燥密度］ρd＝Vv／Vs",
       "error_span": "［湿潤密度］ρt＝ms／Vs ― ［乾燥密度］ρd＝Vv／Vs",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -220,7 +220,7 @@
       "verdict": "incorrect",
       "judgement_span": "［湿潤密度］ρt＝ms／Vs ― ［乾燥密度］ρd＝ms／V",
       "error_span": "［湿潤密度］ρt＝ms／Vs ― ［乾燥密度］ρd＝ms／V",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -236,7 +236,7 @@
       "verdict": "incorrect",
       "judgement_span": "［湿潤密度］ρt＝m／V ― ［乾燥密度］ρd＝Vv／Vs",
       "error_span": "［湿潤密度］ρt＝m／V ― ［乾燥密度］ρd＝Vv／Vs",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     }
   ],
@@ -317,6 +317,38 @@
       "literal": "e",
       "meaning": "英字の記号または略号",
       "reading": "イー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "土の2つの密度",
+      "rows": [
+        [
+          "湿潤密度",
+          "ρt = m/V"
+        ],
+        [
+          "乾燥密度",
+          "ρd = mₛ/V"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "土全体の体積",
+          "V"
+        ],
+        [
+          "水を含む質量",
+          "m"
+        ],
+        [
+          "土粒子の質量",
+          "mₛ"
+        ]
+      ]
     }
   ]
 }

@@ -114,7 +114,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。3つです。",
+      "say": "正解は3番。適当なのは、記述2、3、4です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "記述一、は誤りです。工程管理は工期だけを最優先するものではなく、品質、原価、安全と調和させながら、決められた工期内に経済的に工事を完成させるためのものです。記述二。記述三。記述四、は適当であるため、適当なものの数は3つです。",
+      "say": "2の工程表は作業の順番や日数を図で示します。3は予定と実績を比べて進み具合を報告します。4は途中で計画を見直し、品質、費用、安全を調整します。1は早く終えることを最優先にしており、これらの条件を無視しています。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、適当なものを1つとする選択肢であり、誤りです。記述二、の図化手法。記述三、の進度管理。記述四、の改善機能はいずれも適当で、適当なものは3つある。",
+      "say": "適当な記述は1つとしています。図で計画する2、予定と実績を比べる3、計画へ改善を反映する4が成り立ちます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、適当なものを2つとする選択肢であり、誤りです。不適当なのは。記述一、だけで。記述二。記述三。記述四、の3つが適当であるから、2つでは数が足りない。",
+      "say": "適当なものを2つとしています。除くのは速さを最優先とする記述1だけなので、3つ残ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -158,7 +158,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、適当なものを4つとする選択肢であり、誤りです。記述一、の「早く完成させることを最優先」とする考え方は、品質、原価、安全との調和を欠くため不適当です。",
+      "say": "4つ全部を選ぶ答えです。記述1は作業員や機材や予算を、早く終えるため最優先に投入するとしており、費用や安全との調整を欠きます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -169,7 +169,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "記述二。記述三。記述四、は適当であるため、適当なものの数は3つです。",
+      "say": "工程管理は予定どおり進めるための仕事です。作業の質や安全、費用とのバランスも取ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "1 つ",
       "error_span": "1 つ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -191,7 +191,7 @@
       "verdict": "incorrect",
       "judgement_span": "2 つ",
       "error_span": "2 つ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -207,7 +207,7 @@
       "verdict": "incorrect",
       "judgement_span": "4 つ",
       "error_span": "4 つ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -241,6 +241,28 @@
       "literal": "・",
       "meaning": "記述の区切りまたは記号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "steps",
+      "title": "工程管理で行うこと",
+      "rows": [
+        [
+          "計画",
+          "順番や日数を図にする"
+        ],
+        [
+          "統制",
+          "予定と実績を比べて報告"
+        ],
+        [
+          "改善",
+          "計画に戻して品質・費用・安全を調整"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

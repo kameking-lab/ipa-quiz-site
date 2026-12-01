@@ -122,7 +122,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。記述一。記述三。記述四です。",
+      "say": "正解は4番。記述1、3、4が適当です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -133,7 +133,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "記述一。記述三。記述四、は原価管理の考え方として適当です。記述二、は、天災その他不可抗力による損害を考慮しなくてよいとしている点が誤りです。",
+      "say": "1は実際にかかった費用を工事の予算と比べます。3はどの費用を重点的に、どこまで細かく見るか決めます。4は設計や計画が変わったら予算を直して管理を続けます。2も挙げる災害などの損害は、費用に響くので考慮が必要です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -144,7 +144,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、適当でない。記述一、と。記述四、は正しい。しかし、管理の重点方針と原価計算の細かさを事前に決めておくという。記述三、も適当であり、これを欠いた組合せは不完全です。",
+      "say": "記述1と4だけを挙げています。重点や費用計算の細かさを前もって決める記述3も適当です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -155,7 +155,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、適当でない。記述三、は正しい。しかし。記述二、は誤りです。天災その他不可抗力による損害も、発注者と受注者の負担関係を含めて原価管理で考慮すべき事項です。また、正しい。記述一、と。記述四、が含まれていない。",
+      "say": "記述2と3を選んでいます。記述2は天災などによる損害を考えなくてよいとしており、1の予算比較と4の予算見直しも抜けています。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -166,7 +166,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、適当でない。記述一、と。記述四、は正しいが。記述二、を含んでいる点が誤りです。不可抗力による損害は工事原価に影響するため、考慮しなくてよいとはいえません。さらに、正しい。記述三、が抜けている。",
+      "say": "記述1、2、4を選んでいます。災害による損害の考慮を外す2は誤りで、管理の重点を決める3は必要です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -177,7 +177,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "したがって。記述一。記述三。記述四、の組合せが正答となります。",
+      "say": "工事費を見守るには、比べる基準を決め、増減を調べ、変更があれば予算を見直します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -191,7 +191,7 @@
       "verdict": "incorrect",
       "judgement_span": "①④",
       "error_span": "①④",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -199,7 +199,7 @@
       "verdict": "incorrect",
       "judgement_span": "②③",
       "error_span": "②③",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -207,7 +207,7 @@
       "verdict": "incorrect",
       "judgement_span": "①②④",
       "error_span": "①②④",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -249,6 +249,28 @@
       "literal": "・",
       "meaning": "記述の区切りまたは記号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "steps",
+      "title": "工事費を管理する流れ",
+      "rows": [
+        [
+          "方針",
+          "重点と計算の細かさを決める"
+        ],
+        [
+          "比較",
+          "実行予算と実際の費用を比べる"
+        ],
+        [
+          "更新",
+          "工法・設計の変更に合わせて予算を修正"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

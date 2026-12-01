@@ -113,7 +113,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。カプラーの配置にあたっては、カプラー端又はロックナット端が、鉄筋の嵌合マークの所定位置に一致しているかの確認を、継手の半数で行わなければならない、という選択肢です。",
+      "say": "正解は3番。鉄筋がカプラーに決められた深さまで入ったか、全ての継手で確認します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ねじ節鉄筋継手では、鉄筋が所定の長さまで挿入されているかを嵌合マークで確認する。継手性能を左右するため、この確認は全数で行う。",
+      "say": "嵌合マークとカプラーなどの端が合うか、継手の半分だけ確認するという記述です。カプラーは鉄筋どうしをつなぐ筒です。鉄筋が浅いままでは、力を十分に渡せません。差し込む位置のマークを全数で確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、適当です。トルク固定方式は、鉄筋やカプラーの両側に置いたロックナットをトルクで締め付ける方式です。締付けによって継手部に軸力を導入し、ねじのがたつきをなくして固定する。",
+      "say": "トルク固定はロックナットを回して締め、軸の向きに力をかけて固定します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、適当です。グラウト固定方式は、カプラー内の鉄筋のねじ節とカプラーのねじとの隙間にグラウトを充塡する方式です。グラウトが硬化することで、がたつきをなくして固定する。",
+      "say": "グラウト固定は、鉄筋のねじと筒の隙間を材料で埋め、硬化させて固定します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、適当です。グラウトがカプラーの両端から溢れ出れば、内部に空隙なく充塡されたと判断できます。充塡不良は外から見えないため、この確認は継手の全数で行う。",
+      "say": "グラウトが両端から出たかを全ての継手で調べます。中まで入ったことを確かめるためです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -164,7 +164,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "半数で行うとした記述が適当でない。",
+      "say": "鉄筋をつなぐ部分は、差込みの深さと中身の充塡を、どちらも全数で確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -177,7 +177,7 @@
       "verdict": "incorrect",
       "judgement_span": "ねじ節鉄筋継手のトルク固定方式とは，鉄筋又はカプラーの両側に配置されたロックナットにトルクを与えて締め付け，継手部に軸力を導入して固定する方式である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "ねじ節鉄筋継手のグラウト固定方式とは，カプラー内の鉄筋のねじ節とカプラーのねじとの隙間にグラウトを充塡硬化させて固定する方式である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -201,8 +201,25 @@
       "verdict": "incorrect",
       "judgement_span": "グラウトの充塡にあたっては，カプラーの両端からグラウトが溢出したことによる充塡完了の確認を，継手の全数で行わなければならない。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "ねじ節鉄筋継手を全数確認",
+      "rows": [
+        [
+          "差込み位置",
+          "カプラー端等と嵌合マークが一致"
+        ],
+        [
+          "グラウトの充塡",
+          "カプラーの両端から溢出"
+        ]
+      ]
     }
   ]
 }

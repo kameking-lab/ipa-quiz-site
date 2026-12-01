@@ -113,7 +113,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。地盤汚染対策工事においては、工事車両のタイヤ等に汚染土壌が付着し、場外に出ることのないよう車両の出口にタイヤ洗浄装置等を備え、洗浄水は直ちに場外に排水する、という選択肢です。",
+      "say": "正解は1番。タイヤを洗った水は、その場で集めて処理します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "タイヤ洗浄に使った水には汚染物質が含まれるおそれがある。そのため、直ちに場外へ排水せず、回収して適切に処理しなければならない。",
+      "say": "汚染された土がタイヤについて外に出ないよう、出口でタイヤを洗うのは適切です。ただし、その洗い水にも汚染物質が入ることがあります。すぐ場外へ流すと、汚れを水で運び出してしまいます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、適当です。屋外で掘削すると、乾燥した汚染土壌が風で飛散しやすい。飛散防止ネットの設置と散水は、粉じんとしての拡散を防ぐ対策として妥当です。",
+      "say": "屋外の掘削ではネットを張り、水をまきます。乾いた汚染土がほこりになり、風で飛ぶのを防ぎます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、適当です。運搬の途中で岩やコンクリートくずなどを分別すると、汚染土壌が露出して飛散、流出するおそれがある。このため、運搬の過程で分別を行ってはならないとされている。",
+      "say": "運搬の途中で岩やコンクリートくずを分けてはいけません。土を広げると、風で飛んだり水で流れたりします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、適当です。運搬の途中で汚染土壌を保管すると、飛散、流出や滞留のおそれが生じる。そのため、積替えを行う場合を除き、保管してはならないとされている。",
+      "say": "別の車に積み替えるとき以外は、運搬中の汚染土を保管できません。置き場所から汚れが周囲に広がるのを防ぎます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -166,7 +166,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "直ちに排水するとした記述が適当でない。",
+      "say": "土、水、ほこり。汚染されたものを、それぞれ現場の外に出さない対策が必要です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "地盤汚染対策工事における屋外掘削の場合，飛散防止ネットを設置し散水して飛散を防止する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -195,7 +195,7 @@
       "verdict": "incorrect",
       "judgement_span": "汚染土壌の運搬の過程において，汚染土壌から岩，コンクリートくずその他の物を分別してはならない。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -203,7 +203,7 @@
       "verdict": "incorrect",
       "judgement_span": "汚染土壌の保管は，汚染土壌の積替えを行う場合を除き，行ってはならない。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -212,6 +212,27 @@
       "literal": "・",
       "meaning": "記述の区切りまたは記号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "汚染を広げない対策",
+      "rows": [
+        [
+          "タイヤの泥",
+          "洗浄して水も回収"
+        ],
+        [
+          "掘削のほこり",
+          "ネットと散水"
+        ],
+        [
+          "運搬中",
+          "分別しない・原則保管しない"
+        ]
+      ]
     }
   ]
 }

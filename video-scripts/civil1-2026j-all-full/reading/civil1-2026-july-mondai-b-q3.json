@@ -144,7 +144,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。二番と三番です。",
+      "say": "正解は3番。たて壁の引張鉄筋は丸2、かかと版は丸3です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -155,7 +155,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "たて壁は、背面からの土圧を受ける片持ち梁として働き、背面側に引張が生じる。かかと版は、上に載る土の重量で下向きに曲げられ、上面側に引張が生じる。よって組合せは二番と三番です。",
+      "say": "丸2と丸3です。たて壁は後ろの土に前へ押されます。根元で曲がると、土に接する背面が伸びるため、そこにある丸2が引張を受けます。かかと版は壁の後ろへ張り出す板です。上の土の重さで下へ曲げられ、上面の丸3が伸びる側です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -166,7 +166,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、適当でない。三番はかかと版上面の引張鉄筋として正しい。しかし一番はたて壁前面側の鉄筋であり、土圧による引張側ではありません。たて壁の引張鉄筋は背面側の二番です。",
+      "say": "丸1と丸3です。かかと版の上の丸3は合いますが、たて壁は前面の丸1でなく背面の丸2です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -177,7 +177,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、適当でない。たて壁前面側の一番は引張側ではありません。また、底版下面の四番は、地盤反力で上向きに曲げられるつま先版側で効く鉄筋です。かかと版の主な引張側は上面です。",
+      "say": "丸1と丸4です。壁は背面、かかと版は上面が伸びるため、両方違います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -188,7 +188,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、適当でない。たて壁の二番は正しい。しかしかかと版は上載土の荷重で上面が引張となるため、下面の四番ではなく上面の三番が引張鉄筋です。",
+      "say": "丸2と丸4です。壁の丸2は合います。底版の下面の丸4でなく、かかと版の上面が引張側です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -199,7 +199,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "たて壁は土に接する背面側、かかと版は上面側が引張側になります。",
+      "say": "コンクリートが曲がると、伸びる面と縮む面ができます。鉄筋で伸びる側を支えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -212,7 +212,7 @@
       "verdict": "incorrect",
       "judgement_span": "①と③",
       "error_span": "①と③",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -220,7 +220,7 @@
       "verdict": "incorrect",
       "judgement_span": "①と④",
       "error_span": "①と④",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -236,7 +236,7 @@
       "verdict": "incorrect",
       "judgement_span": "②と④",
       "error_span": "②と④",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     }
   ],
@@ -277,6 +277,23 @@
       "literal": "②",
       "meaning": "丸付き番号",
       "reading": "二番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "compare",
+      "title": "逆T型擁壁で伸びる側",
+      "rows": [
+        [
+          "たて壁",
+          "背面側。鉄筋2"
+        ],
+        [
+          "かかと版",
+          "上面側。鉄筋3"
+        ]
+      ]
     }
   ]
 }
