@@ -82,7 +82,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しいです。",
+      "say": "正解はまる。有機溶剤が混合物の重さの5パーセントを超えることが条件です。",
       "transform_codes": [
         "label"
       ],
@@ -92,7 +92,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "混合物の総重量のうち、有機溶剤が5パーセントを超える場合です。ちょうど5パーセントは、超えるという条件に入りません。",
+      "say": "混ぜた物全体の重量に対し、溶剤が5パーセントを超える、という記述でした。比べる相手は、有機溶剤以外も含めた混合物全体です。有機溶剤中毒予防規則は「超えて」としているため、ちょうど5パーセントは入りません。",
       "transform_codes": [
         "oral_syntax",
         "format",
@@ -104,7 +104,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "有機溶剤含有物の定義では、混合物の重量に占める割合が5パーセントを超えるかを確認します。",
+      "say": "重さを基準にして、5パーセントちょうどと、それを超える場合を区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -115,7 +115,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "有機溶剤中毒予防規則によれば、有機溶剤含有物とは、有機溶剤と有機溶剤以外の物との混合物で、有機溶剤を当該混合物の重量の5％を超えて含有するものをいう。",
+      "judgement_span": "重量の5％を超えて",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s07"
@@ -123,7 +123,7 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "有機溶剤中毒予防規則によれば、有機溶剤含有物とは、有機溶剤と有機溶剤以外の物との混合物で、有機溶剤を当該混合物の重量の5％を超えて含有するものをいう。",
+      "judgement_span": "重量の5％を超えて",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
@@ -150,6 +150,23 @@
     {
       "claim": "有機溶剤含有物は重量の5パーセントを超えて有機溶剤を含む混合物です。有機溶剤中毒予防規則第1条。",
       "source": "https://www.mhlw.go.jp/web/t_doc?dataId=74090000"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "table",
+      "title": "有機溶剤含有物の境目",
+      "rows": [
+        [
+          "5%ちょうど",
+          "「超える」を満たさない"
+        ],
+        [
+          "5%を超える",
+          "重量の条件を満たす"
+        ]
+      ]
     }
   ]
 }

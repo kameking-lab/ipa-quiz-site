@@ -108,7 +108,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。節止めは、セラックニスを用いて行うという選択肢です。",
+      "say": "正解はニ。アールビー種でセラックニスによる節止めを行う、が不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "木部のアールビー種では、劣化した塗膜を除き、健全な塗膜を残します。セラックニスを用いる節止めはアールエー種の工程で、アールビー種では行いません。",
+      "say": "ニは「セラックニスで節止めする」でした。節止めは、木の節から出る成分が仕上げに影響しないよう覆う処理です。設問の仕様ではアールエー種の工程であり、アールビー種には入りません。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。劣化部分を除去して活膜を残す処理は適切です。",
+      "say": "イは「劣化した膜を除き、活膜を残す」でした。活膜とは、まだ下地によく付いている健全な塗膜です。アールビー種では、その部分を利用します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。木部を傷つけず清掃、脱脂する処理は適切です。",
+      "say": "ロは「木部を傷つけず、汚れや油を取る」でした。木の面を傷つけないように清掃し、油は溶剤などで拭き取ります。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。アールビー種の工程では穴埋めを行いません。アールエー種と区別します。",
+      "say": "ハは「穴埋めは必要ない」でした。穴埋めは下地の穴を詰めてならす作業です。この仕様のアールビー種の工程には入りません。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -161,7 +161,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "木部のアールビー種は、劣化部分を除去し、健全な既存塗膜を残す区分です。",
+      "say": "木部のアールビー種では残す塗膜と、行う下地処理を仕様で確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -174,7 +174,7 @@
       "verdict": "incorrect",
       "judgement_span": "既存塗膜は、劣化部分を全面除去し、活膜は残す。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -196,8 +196,8 @@
     {
       "choice_label": "ニ",
       "verdict": "correct",
-      "judgement_span": "節止めは、セラックニスを用いて行う。",
-      "error_span": "節止めは、セラックニスを用いて行う。",
+      "judgement_span": "節止めは、セラックニスを用いて行う",
+      "error_span": "節止めは、セラックニスを用いて行う",
       "reason_mode": "detailed",
       "covered_by": "s09"
     }
@@ -223,6 +223,32 @@
     {
       "claim": "木部のアールビー種では、劣化した塗膜を除き、健全な塗膜を残します。セラックニスを用いる節止めはアールエー種の工程で、アールビー種では行いません。",
       "source": "https://www.mlit.go.jp/gobuild/content/001888823.pdf#page=192"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "木部を塗り替えるRB種の処理",
+      "rows": [
+        [
+          "既存の膜",
+          "劣化部を除去し、健全部は残す"
+        ],
+        [
+          "下地の汚れ",
+          "木を傷つけずに除去"
+        ],
+        [
+          "工程外",
+          "穴埋め・セラックニスによる節止め"
+        ]
+      ]
     }
   ]
 }

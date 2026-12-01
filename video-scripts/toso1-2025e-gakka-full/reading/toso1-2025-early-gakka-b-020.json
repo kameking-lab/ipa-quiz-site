@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。溶接部位は、中和処理を施すことにより、さびやすくなることがあるという選択肢です。",
+      "say": "正解はロ。中和処理でさびやすくなる、が不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "中和処理をさびやすくする原因とした記述が不適切です。",
+      "say": "ロの「中和処理によってさびやすくなる」が不適切です。中和は、酸性やアルカリ性の残留物の性質を弱めるための処理です。塗装する面への悪影響を防ぐのが目的です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。凹凸によって膜厚が不均一になることはあります。",
+      "say": "イは「溶接部の凹凸で膜厚が不均一になる」でした。盛り上がった場所とへこんだ場所では塗料の付き方が違い、膜の厚さに差が出ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。巣穴の内部には塗料が届きにくいことがあります。",
+      "say": "ハは「巣穴に塗料が入りにくい」でした。巣穴とは溶接した所に残る小さい空洞です。入口が狭いため、外から塗っても奥まで届かないことがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -146,7 +146,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。アルカリ性の残留物が塗膜に悪影響を与えることがあります。",
+      "say": "ニは「アルカリ性が塗膜に悪影響を与える」でした。溶接部に残ったアルカリ性の物質が、塗膜を傷めることがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "溶接部には凹凸や巣穴があり、塗り残しや膜厚のばらつきに注意します。",
+      "say": "溶接部の塗装では、表面の形と、表面に残った物質の両方を確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -175,8 +175,8 @@
     {
       "choice_label": "ロ",
       "verdict": "correct",
-      "judgement_span": "溶接部位は、中和処理を施すことにより、さびやすくなることがある。",
-      "error_span": "溶接部位は、中和処理を施すことにより、さびやすくなることがある。",
+      "judgement_span": "中和処理を施すことにより、さびやすくなる",
+      "error_span": "中和処理を施すことにより、さびやすくなる",
       "reason_mode": "detailed",
       "covered_by": "s09"
     },
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "溶接部位には巣穴が多いため、内部に塗料が浸透しにくいことがある。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -193,8 +193,34 @@
       "verdict": "incorrect",
       "judgement_span": "溶接部位がアルカリ性を示す場合があり、塗膜に悪影響を与えることがある。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "溶接部の塗膜に影響するもの",
+      "rows": [
+        [
+          "凹凸",
+          "膜厚がそろいにくい"
+        ],
+        [
+          "巣穴",
+          "塗料が奥に届きにくい"
+        ],
+        [
+          "残留物",
+          "アルカリ性が塗膜に影響することがある"
+        ]
+      ]
     }
   ]
 }

@@ -114,7 +114,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。空欄1、5アール。空欄2、2.5アールです。",
+      "say": "正解はイ。代表的な赤は5アール、紫みの赤は2.5アールです。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "代表的な赤は5アールです。アールの前の数値が小さい方へ行くと赤紫に近づくので、5アールよりも紫味の赤は2.5アールです。",
+      "say": "イは「5アールと2.5アール」でした。アールは赤、アールピーは赤紫の色みです。赤の代表は5アールです。同じ赤の中で数字を小さくすると、赤紫に近づきます。だから2.5アールは5アールよりも紫みがあります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -135,7 +135,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。7.5アールは5アールよりも数値が大きく、赤紫と反対の黄赤側に寄ります。",
+      "say": "ロは「5アールと7.5アール」でした。7.5アールのように数字を大きくすると、赤紫から離れ、黄赤の側に近づきます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -146,7 +146,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "マンセルの赤は5アールが代表で、2.5アールはそこから赤紫寄りです。",
+      "say": "赤の範囲では、5アールより小さい数字は赤紫側、大きい数字は黄赤側です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -157,7 +157,7 @@
     {
       "choice_label": "イ",
       "verdict": "correct",
-      "judgement_span": "① 5R　② 2.5R",
+      "judgement_span": "② 2.5R",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s09"
@@ -167,7 +167,7 @@
       "verdict": "incorrect",
       "judgement_span": "① 5R　② 7.5R",
       "error_span": "① 5R　② 7.5R",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -202,6 +202,30 @@
       "literal": "RP",
       "meaning": "赤紫を表す色相の記号",
       "reading": "アールピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "table",
+      "title": "赤の色みの並び",
+      "rows": [
+        [
+          "2.5R",
+          "赤紫寄り"
+        ],
+        [
+          "5R",
+          "代表的な赤"
+        ],
+        [
+          "7.5R",
+          "黄赤寄り"
+        ]
+      ]
     }
   ]
 }

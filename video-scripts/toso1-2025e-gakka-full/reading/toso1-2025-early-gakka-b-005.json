@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。下塗りを侵さない塗料を使用するという選択肢です。",
+      "say": "正解はロ。下塗りを侵さない塗料を使います。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "下塗りの成分が溶け出しにくい塗料を選んでにじみを防ぎます。",
+      "say": "ロは「下塗りを侵さない塗料を使う」でした。ブリードは、下にある色などが上の膜ににじむ欠陥です。上から塗る塗料が下塗りを溶かすと、にじみが起きやすくなります。下塗りを溶かしにくい組合せを選べば、その原因を減らせます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ブリードは下層の成分が上層へにじむ現象なので、下層を侵さない塗料を選びます。",
+      "say": "にじみを防ぐには、上から塗る塗料と下塗りの相性を確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -145,7 +145,7 @@
     {
       "choice_label": "ロ",
       "verdict": "correct",
-      "judgement_span": "下塗りを侵さない塗料を使用する。",
+      "judgement_span": "下塗りを侵さない塗料",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s09"
@@ -165,6 +165,23 @@
       "error_span": "下塗りを、厚塗りする。",
       "reason_mode": "omitted_trivial",
       "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "steps",
+      "title": "ブリードの原因と対策",
+      "rows": [
+        [
+          "原因",
+          "上塗りの影響で下塗りの成分が溶け出す"
+        ],
+        [
+          "対策",
+          "下塗りを侵しにくい塗料を選ぶ"
+        ]
+      ]
     }
   ]
 }
