@@ -33,7 +33,7 @@
     "answer_official_label": "4"
   },
   "ask": {
-    "text": "第74回について、該当するものはどれか。",
+    "text": "空間周波数と振幅について、該当するものはどれか。",
     "direction": "other",
     "selection": "one"
   },
@@ -42,7 +42,7 @@
       "id": "q94.01",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問94。第74回。",
+      "say": "問94。空間周波数と振幅。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "q94.09",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "第74回について、該当するものはどれか。",
+      "say": "空間周波数と振幅について、該当するものはどれか。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -176,6 +176,16 @@
     {
       "id": "q94.11",
       "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件を整理します。周波数2 cycles スラッシュ mm、入力振幅3、エムティーエフ 0.4、平均10。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q94.12",
+      "role": "reason",
       "source_ref": "choices[4]",
       "say": "4番は「1.2」という内容でした。エムティーエフは、指定した空間周波数における変調の伝達割合である。平均値が同じなら、出力の振幅は入力振幅にエムティーエフを掛ければよい。3かける0.4イコール1.2となり、平均10はこの振幅計算には足し合わせない。",
       "transform_codes": [
@@ -185,7 +195,7 @@
       "choice_label": "4"
     },
     {
-      "id": "q94.12",
+      "id": "q94.13",
       "role": "reason",
       "source_ref": "choices[1]",
       "say": "1番は「0.4」という内容でした。エムティーエフそのものの値で、出力振幅ではない。",
@@ -196,7 +206,7 @@
       "choice_label": "1"
     },
     {
-      "id": "q94.13",
+      "id": "q94.14",
       "role": "reason",
       "source_ref": "choices[2]",
       "say": "2番は「0.8」という内容でした。入力振幅3に対する計算値と合わない。",
@@ -207,7 +217,7 @@
       "choice_label": "2"
     },
     {
-      "id": "q94.14",
+      "id": "q94.15",
       "role": "reason",
       "source_ref": "choices[3]",
       "say": "3番は「1.0」という内容でした。出力振幅の計算値1.2とは異なる。",
@@ -218,7 +228,7 @@
       "choice_label": "3"
     },
     {
-      "id": "q94.15",
+      "id": "q94.16",
       "role": "reason",
       "source_ref": "choices[5]",
       "say": "5番は「2.0」という内容でした。出力振幅の計算値より大きい。",
@@ -229,7 +239,7 @@
       "choice_label": "5"
     },
     {
-      "id": "q94.16",
+      "id": "q94.17",
       "role": "summary",
       "source_ref": "prompt",
       "say": "エムティーエフは、指定した空間周波数における変調の伝達割合である。",
@@ -246,7 +256,7 @@
       "judgement_span": "0.4",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "q94.12"
+      "covered_by": "q94.13"
     },
     {
       "choice_label": "2",
@@ -254,7 +264,7 @@
       "judgement_span": "0.8",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "q94.13"
+      "covered_by": "q94.14"
     },
     {
       "choice_label": "3",
@@ -262,7 +272,7 @@
       "judgement_span": "1.0",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "q94.14"
+      "covered_by": "q94.15"
     },
     {
       "choice_label": "4",
@@ -270,7 +280,7 @@
       "judgement_span": "1.2",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "q94.11"
+      "covered_by": "q94.12"
     },
     {
       "choice_label": "5",
@@ -278,7 +288,7 @@
       "judgement_span": "2.0",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "q94.15"
+      "covered_by": "q94.16"
     }
   ],
   "visuals": [
@@ -288,44 +298,33 @@
         "q94.12",
         "q94.13",
         "q94.14",
-        "q94.15"
+        "q94.15",
+        "q94.16",
+        "q94.17"
       ],
-      "kind": "compare",
-      "title": "第74回",
+      "kind": "calc",
+      "title": "空間周波数と振幅",
       "rows": [
         [
-          "4番",
-          "エムティーエフは、指定した空間周波数における変調の伝達割合である"
+          "振幅の残る割合",
+          "0.4"
         ],
         [
-          "1番",
-          "エムティーエフそのものの値で、出力振幅ではない"
-        ],
-        [
-          "2番",
-          "入力振幅3に対する計算値と合わない"
-        ],
-        [
-          "3番",
-          "出力振幅の計算値1.2とは異なる"
-        ],
-        [
-          "5番",
-          "出力振幅の計算値より大きい"
+          "出力振幅",
+          "3 × 0.4 ＝ 1.2"
         ]
       ],
-      "active": {
-        "q94.11": 0,
-        "q94.12": 1,
-        "q94.13": 2,
-        "q94.14": 3,
-        "q94.15": 4
-      }
+      "pinned_numbers": [
+        "周波数2 cycles/mm",
+        "入力振幅3",
+        "MTF 0.4",
+        "平均10"
+      ]
     }
   ],
   "evidence": [
     {
-      "claim": "第74回の出題時点の制度・数値の参照資料",
+      "claim": "空間周波数と振幅の出題時点の制度・数値の参照資料",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp220421-06.html"
     }
   ]

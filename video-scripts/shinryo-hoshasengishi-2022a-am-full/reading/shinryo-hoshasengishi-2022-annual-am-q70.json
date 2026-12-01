@@ -42,7 +42,7 @@
       "id": "q70.01",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問70。第74回。",
+      "say": "問70。電子の運動と静止エネルギー。",
       "transform_codes": [
         "label"
       ],
@@ -176,6 +176,16 @@
     {
       "id": "q70.11",
       "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件を整理します。加速電圧1 エムブイ、電子の静止エネルギー0.511メガ電子ボルト。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q70.12",
+      "role": "reason",
       "source_ref": "choices[3]",
       "say": "3番は「2.0」という内容でした。1 エムブイで加速された電子の運動エネルギーは1メガ電子ボルトとなる。電子の静止エネルギーは約0.511メガ電子ボルトなので、イー、スラッシュ、イーの下付き0イコール0分の1.511約等しい1.96。最も近い値は2.0である。電圧の値をそのまま無次元の比にしない。",
       "transform_codes": [
@@ -185,7 +195,7 @@
       "choice_label": "3"
     },
     {
-      "id": "q70.12",
+      "id": "q70.13",
       "role": "reason",
       "source_ref": "choices[1]",
       "say": "1番は「0.5」という内容でした。運動エネルギーと静止エネルギーの比より小さい。",
@@ -196,7 +206,7 @@
       "choice_label": "1"
     },
     {
-      "id": "q70.13",
+      "id": "q70.14",
       "role": "reason",
       "source_ref": "choices[2]",
       "say": "2番は「1.0」という内容でした。静止エネルギーを1メガ電子ボルトとした場合の値に相当し、適切でない。",
@@ -207,7 +217,7 @@
       "choice_label": "2"
     },
     {
-      "id": "q70.14",
+      "id": "q70.15",
       "role": "reason",
       "source_ref": "choices[4]",
       "say": "4番は「3.3」という内容でした。計算値より大きい。",
@@ -218,7 +228,7 @@
       "choice_label": "4"
     },
     {
-      "id": "q70.15",
+      "id": "q70.16",
       "role": "reason",
       "source_ref": "choices[5]",
       "say": "5番は「8.2」という内容でした。電子の静止エネルギーとの比から得られない。",
@@ -229,7 +239,7 @@
       "choice_label": "5"
     },
     {
-      "id": "q70.16",
+      "id": "q70.17",
       "role": "summary",
       "source_ref": "prompt",
       "say": "1 エムブイで加速された電子の運動エネルギーは1メガ電子ボルトとなる。",
@@ -246,7 +256,7 @@
       "judgement_span": "0.5",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "q70.12"
+      "covered_by": "q70.13"
     },
     {
       "choice_label": "2",
@@ -254,7 +264,7 @@
       "judgement_span": "1.0",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "q70.13"
+      "covered_by": "q70.14"
     },
     {
       "choice_label": "3",
@@ -262,7 +272,7 @@
       "judgement_span": "2.0",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "q70.11"
+      "covered_by": "q70.12"
     },
     {
       "choice_label": "4",
@@ -270,7 +280,7 @@
       "judgement_span": "3.3",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "q70.14"
+      "covered_by": "q70.15"
     },
     {
       "choice_label": "5",
@@ -278,7 +288,7 @@
       "judgement_span": "8.2",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "q70.15"
+      "covered_by": "q70.16"
     }
   ],
   "visuals": [
@@ -288,44 +298,35 @@
         "q70.12",
         "q70.13",
         "q70.14",
-        "q70.15"
+        "q70.15",
+        "q70.16",
+        "q70.17"
       ],
-      "kind": "compare",
-      "title": "第74回",
+      "kind": "calc",
+      "title": "電子の運動と静止エネルギー",
       "rows": [
         [
-          "3番",
-          "1 エムブイで加速された電子の運動エネルギーは1メガ電子ボルトとなる"
+          "運動エネルギー",
+          "1 MeV"
         ],
         [
-          "1番",
-          "運動エネルギーと静止エネルギーの比より小さい"
+          "比",
+          "1 ÷ 0.511 ≒ 1.96"
         ],
         [
-          "2番",
-          "静止エネルギーを1メガ電子ボルトとした場合の値に相当し、適切でない"
-        ],
-        [
-          "4番",
-          "計算値より大きい"
-        ],
-        [
-          "5番",
-          "電子の静止エネルギーとの比から得られない"
+          "最も近い値",
+          "2.0"
         ]
       ],
-      "active": {
-        "q70.11": 0,
-        "q70.12": 1,
-        "q70.13": 2,
-        "q70.14": 3,
-        "q70.15": 4
-      }
+      "pinned_numbers": [
+        "加速電圧1 MV",
+        "電子の静止エネルギー0.511 MeV"
+      ]
     }
   ],
   "evidence": [
     {
-      "claim": "第74回の出題時点の制度・数値の参照資料",
+      "claim": "電子の運動と静止エネルギーの出題時点の制度・数値の参照資料",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp220421-06.html"
     }
   ]

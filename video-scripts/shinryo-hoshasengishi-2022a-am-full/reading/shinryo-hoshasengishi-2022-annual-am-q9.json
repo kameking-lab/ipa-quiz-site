@@ -42,7 +42,7 @@
       "id": "q9.01",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問9。第74回。",
+      "say": "問9。X線投影の位置関係。",
       "transform_codes": [
         "label"
       ],
@@ -209,6 +209,16 @@
     {
       "id": "q9.14",
       "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件を整理します。焦点移動左右各5センチメートル、投影像の差1センチメートル、焦点と受像器の間100センチメートル。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.15",
+      "role": "reason",
       "source_ref": "choices[2]",
       "say": "2番は「9.1」という内容でした。左右の焦点間隔は5プラス5イコール10センチメートル、図の像の移動量は1センチメートルである。受像器から点ティーまでをエイチ cmとすると相似から1 スラッシュ 10イコールエイチ、スラッシュ、100マイナスエイチ。11エイチイコール100となり、エイチイコール約9.1センチメートルを得る。",
       "transform_codes": [
@@ -218,7 +228,7 @@
       "choice_label": "2"
     },
     {
-      "id": "q9.15",
+      "id": "q9.16",
       "role": "reason",
       "source_ref": "choices[1]",
       "say": "1番は「7.2」という内容でした。7.2センチメートルでは相似関係を満たさない。",
@@ -229,7 +239,7 @@
       "choice_label": "1"
     },
     {
-      "id": "q9.16",
+      "id": "q9.17",
       "role": "reason",
       "source_ref": "choices[3]",
       "say": "3番は「11.8」という内容でした。11.8センチメートルは計算値より大きい。",
@@ -240,7 +250,7 @@
       "choice_label": "3"
     },
     {
-      "id": "q9.17",
+      "id": "q9.18",
       "role": "reason",
       "source_ref": "choices[4]",
       "say": "4番は「13.7」という内容でした。13.7センチメートルは像の移動量と焦点間隔の比に合わない。",
@@ -251,7 +261,7 @@
       "choice_label": "4"
     },
     {
-      "id": "q9.18",
+      "id": "q9.19",
       "role": "reason",
       "source_ref": "choices[5]",
       "say": "5番は「16.7」という内容でした。16.7センチメートルは本図の幾何学関係から得られない。",
@@ -262,7 +272,7 @@
       "choice_label": "5"
     },
     {
-      "id": "q9.19",
+      "id": "q9.20",
       "role": "summary",
       "source_ref": "prompt",
       "say": "左右の焦点間隔は5プラス5イコール10センチメートル、図の像の移動量は1センチメートルである。",
@@ -279,7 +289,7 @@
       "judgement_span": "7.2",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "q9.15"
+      "covered_by": "q9.16"
     },
     {
       "choice_label": "2",
@@ -287,7 +297,7 @@
       "judgement_span": "9.1",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "q9.14"
+      "covered_by": "q9.15"
     },
     {
       "choice_label": "3",
@@ -295,7 +305,7 @@
       "judgement_span": "11.8",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "q9.16"
+      "covered_by": "q9.17"
     },
     {
       "choice_label": "4",
@@ -303,7 +313,7 @@
       "judgement_span": "13.7",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "q9.17"
+      "covered_by": "q9.18"
     },
     {
       "choice_label": "5",
@@ -311,7 +321,7 @@
       "judgement_span": "16.7",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "q9.18"
+      "covered_by": "q9.19"
     }
   ],
   "visuals": [
@@ -321,39 +331,31 @@
         "q9.15",
         "q9.16",
         "q9.17",
-        "q9.18"
+        "q9.18",
+        "q9.19",
+        "q9.20"
       ],
-      "kind": "compare",
-      "title": "第74回",
+      "kind": "calc",
+      "title": "X線投影の位置関係",
       "rows": [
         [
-          "2番",
-          "左右の焦点間隔は5プラス5イコール10センチメートル、図の像の移動量は1センチメートルである"
+          "焦点間隔",
+          "5 ＋ 5 ＝ 10 cm"
         ],
         [
-          "1番",
-          "7.2センチメートルでは相似関係を満たさない"
+          "相似な三角形",
+          "1/10 ＝ h/(100 − h)"
         ],
         [
-          "3番",
-          "11.8センチメートルは計算値より大きい"
-        ],
-        [
-          "4番",
-          "13.7センチメートルは像の移動量と焦点間隔の比に合わない"
-        ],
-        [
-          "5番",
-          "16.7センチメートルは本図の幾何学関係から得られない"
+          "距離h",
+          "100/11 ≒ 9.1 cm"
         ]
       ],
-      "active": {
-        "q9.14": 0,
-        "q9.15": 1,
-        "q9.16": 2,
-        "q9.17": 3,
-        "q9.18": 4
-      }
+      "pinned_numbers": [
+        "焦点移動 左右各5 cm",
+        "投影像の差1 cm",
+        "焦点と受像器の間100 cm"
+      ]
     }
   ],
   "figures": [
@@ -380,11 +382,11 @@
   ],
   "evidence": [
     {
-      "claim": "第74回の出題時点の制度・数値の参照資料",
+      "claim": "X線投影の位置関係の出題時点の制度・数値の参照資料",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp220421-06.html"
     },
     {
-      "claim": "第74回の出題時点の制度・数値の参照資料",
+      "claim": "X線投影の位置関係の出題時点の制度・数値の参照資料",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-06a_01.pdf#page=8"
     }
   ]

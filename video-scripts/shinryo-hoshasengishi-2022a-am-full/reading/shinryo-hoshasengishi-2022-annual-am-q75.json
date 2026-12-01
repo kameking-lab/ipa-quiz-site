@@ -33,7 +33,7 @@
     "answer_official_label": "1"
   },
   "ask": {
-    "text": "第74回について、該当するものはどれか。",
+    "text": "交流回路の電流について、該当するものはどれか。",
     "direction": "other",
     "selection": "one"
   },
@@ -42,7 +42,7 @@
       "id": "q75.01",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問75。第74回。",
+      "say": "問75。交流回路の電流。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "q75.11",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "第74回について、該当するものはどれか。",
+      "say": "交流回路の電流について、該当するものはどれか。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -201,6 +201,16 @@
     {
       "id": "q75.13",
       "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件を整理します。電圧の最大値100ボルト、抵抗10 オーム、周波数100ヘルツ、位相マイナスパイ、スラッシュ、6。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q75.14",
+      "role": "reason",
       "source_ref": "choices[1]",
       "say": "1番は「10 サイン、200パイティーマイナスパイ、スラッシュ、6」という内容でした。図の電圧の最大値は100ボルトで、抵抗10 オームには最大10 エーが流れる。周波数100ヘルツから角周波数は200パイ rad、スラッシュ、エス。波形の位相はマイナスパイ、スラッシュ、6であり、抵抗では電流と電圧が同相なので10 サイン、200パイティーマイナスパイ、スラッシュ、6、となる。",
       "transform_codes": [
@@ -210,7 +220,7 @@
       "choice_label": "1"
     },
     {
-      "id": "q75.14",
+      "id": "q75.15",
       "role": "reason",
       "source_ref": "choices[2]",
       "say": "2番は「10 サインかっこ、200パイティープラスパイ、スラッシュ、6、かっことじ」という内容でした。位相の符号が図の波形と逆である。",
@@ -221,7 +231,7 @@
       "choice_label": "2"
     },
     {
-      "id": "q75.15",
+      "id": "q75.16",
       "role": "reason",
       "source_ref": "choices[3]",
       "say": "3番は「10平方根2 サインかっこ、100パイティープラスパイ、スラッシュ、6、かっことじ」という内容でした。最大値と角周波数、位相が合わない。",
@@ -232,7 +242,7 @@
       "choice_label": "3"
     },
     {
-      "id": "q75.16",
+      "id": "q75.17",
       "role": "reason",
       "source_ref": "choices[4]",
       "say": "4番は「10、スラッシュ、平方根2、サイン、100パイティーマイナスパイ、スラッシュ、6」という内容でした。最大値と角周波数が図の条件に合わない。",
@@ -243,7 +253,7 @@
       "choice_label": "4"
     },
     {
-      "id": "q75.17",
+      "id": "q75.18",
       "role": "reason",
       "source_ref": "choices[5]",
       "say": "5番は「10、スラッシュ、平方根2、サインかっこ、200パイティープラスパイ、スラッシュ、6、かっことじ」という内容でした。最大値と位相の符号が合わない。",
@@ -254,7 +264,7 @@
       "choice_label": "5"
     },
     {
-      "id": "q75.18",
+      "id": "q75.19",
       "role": "summary",
       "source_ref": "prompt",
       "say": "図の電圧の最大値は100ボルトで、抵抗10 オームには最大10 エーが流れる。",
@@ -271,7 +281,7 @@
       "judgement_span": "10 sin（200πt − π/6）",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "q75.13"
+      "covered_by": "q75.14"
     },
     {
       "choice_label": "2",
@@ -279,7 +289,7 @@
       "judgement_span": "10 sin（200πt ＋ π/6）",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "q75.14"
+      "covered_by": "q75.15"
     },
     {
       "choice_label": "3",
@@ -287,7 +297,7 @@
       "judgement_span": "10√2 sin（100πt ＋ π/6）",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "q75.15"
+      "covered_by": "q75.16"
     },
     {
       "choice_label": "4",
@@ -295,7 +305,7 @@
       "judgement_span": "（10/√2）sin（100πt − π/6）",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "q75.16"
+      "covered_by": "q75.17"
     },
     {
       "choice_label": "5",
@@ -303,7 +313,7 @@
       "judgement_span": "（10/√2）sin（200πt ＋ π/6）",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "q75.17"
+      "covered_by": "q75.18"
     }
   ],
   "visuals": [
@@ -313,39 +323,32 @@
         "q75.14",
         "q75.15",
         "q75.16",
-        "q75.17"
+        "q75.17",
+        "q75.18",
+        "q75.19"
       ],
-      "kind": "compare",
-      "title": "第74回",
+      "kind": "calc",
+      "title": "交流回路の電流",
       "rows": [
         [
-          "1番",
-          "図の電圧の最大値は100ボルトで、抵抗10 オームには最大10 エーが流れる"
+          "最大電流",
+          "100 ÷ 10 ＝ 10 A"
         ],
         [
-          "2番",
-          "位相の符号が図の波形と逆である"
+          "角周波数",
+          "2π × 100 ＝ 200π rad/s"
         ],
         [
-          "3番",
-          "最大値と角周波数、位相が合わない"
-        ],
-        [
-          "4番",
-          "最大値と角周波数が図の条件に合わない"
-        ],
-        [
-          "5番",
-          "最大値と位相の符号が合わない"
+          "電流の式",
+          "10 sin(200πt − π/6)"
         ]
       ],
-      "active": {
-        "q75.13": 0,
-        "q75.14": 1,
-        "q75.15": 2,
-        "q75.16": 3,
-        "q75.17": 4
-      }
+      "pinned_numbers": [
+        "電圧の最大値100 V",
+        "抵抗10 Ω",
+        "周波数100 Hz",
+        "位相 −π/6"
+      ]
     }
   ],
   "symbols": [
@@ -404,11 +407,11 @@
   ],
   "evidence": [
     {
-      "claim": "第74回の出題時点の制度・数値の参照資料",
+      "claim": "交流回路の電流の出題時点の制度・数値の参照資料",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp220421-06.html"
     },
     {
-      "claim": "第74回の出題時点の制度・数値の参照資料",
+      "claim": "交流回路の電流の出題時点の制度・数値の参照資料",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-06a_01.pdf#page=32"
     }
   ]

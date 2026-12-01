@@ -42,7 +42,7 @@
       "id": "q72.01",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問72。第74回。",
+      "say": "問72。アルミニウム中の電子の飛程。",
       "transform_codes": [
         "label"
       ],
@@ -176,6 +176,16 @@
     {
       "id": "q72.11",
       "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件を整理します。電子線12メガ電子ボルト、アルミニウムの密度2.7グラム、スラッシュ、cmの3乗。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q72.12",
+      "role": "reason",
       "source_ref": "choices[2]",
       "say": "2番は「2.2」という内容でした。電子線の飛程を質量厚で概算すると、12メガ電子ボルトでは約12 スラッシュ 2イコール6グラム、スラッシュ、cmの2乗となる。長さへ換算するには密度で割り、2分の6.7約等しい2.2センチメートルを得る。ジー、スラッシュ、cmの2乗とcmを混同しないことが重要である。",
       "transform_codes": [
@@ -185,7 +195,7 @@
       "choice_label": "2"
     },
     {
-      "id": "q72.12",
+      "id": "q72.13",
       "role": "reason",
       "source_ref": "choices[1]",
       "say": "1番は「1.1」という内容でした。飛程の概算値6グラム、スラッシュ、cmの2乗を密度で割った値より小さい。",
@@ -196,7 +206,7 @@
       "choice_label": "1"
     },
     {
-      "id": "q72.13",
+      "id": "q72.14",
       "role": "reason",
       "source_ref": "choices[3]",
       "say": "3番は「3.3」という内容でした。計算した概算値より大きい。",
@@ -207,7 +217,7 @@
       "choice_label": "3"
     },
     {
-      "id": "q72.14",
+      "id": "q72.15",
       "role": "reason",
       "source_ref": "choices[4]",
       "say": "4番は「4.7」という内容でした。質量厚から長さへの換算に合わない。",
@@ -218,7 +228,7 @@
       "choice_label": "4"
     },
     {
-      "id": "q72.15",
+      "id": "q72.16",
       "role": "reason",
       "source_ref": "choices[5]",
       "say": "5番は「5.9」という内容でした。密度を考慮した長さとしては大きすぎる。",
@@ -229,7 +239,7 @@
       "choice_label": "5"
     },
     {
-      "id": "q72.16",
+      "id": "q72.17",
       "role": "summary",
       "source_ref": "prompt",
       "say": "電子線の飛程を質量厚で概算すると、12メガ電子ボルトでは約12 スラッシュ 2イコール6グラム、スラッシュ、cmの2乗となる。",
@@ -246,7 +256,7 @@
       "judgement_span": "1.1",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "q72.12"
+      "covered_by": "q72.13"
     },
     {
       "choice_label": "2",
@@ -254,7 +264,7 @@
       "judgement_span": "2.2",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "q72.11"
+      "covered_by": "q72.12"
     },
     {
       "choice_label": "3",
@@ -262,7 +272,7 @@
       "judgement_span": "3.3",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "q72.13"
+      "covered_by": "q72.14"
     },
     {
       "choice_label": "4",
@@ -270,7 +280,7 @@
       "judgement_span": "4.7",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "q72.14"
+      "covered_by": "q72.15"
     },
     {
       "choice_label": "5",
@@ -278,7 +288,7 @@
       "judgement_span": "5.9",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "q72.15"
+      "covered_by": "q72.16"
     }
   ],
   "visuals": [
@@ -288,44 +298,31 @@
         "q72.12",
         "q72.13",
         "q72.14",
-        "q72.15"
+        "q72.15",
+        "q72.16",
+        "q72.17"
       ],
-      "kind": "compare",
-      "title": "第74回",
+      "kind": "calc",
+      "title": "アルミニウム中の電子の飛程",
       "rows": [
         [
-          "2番",
-          "電子線の飛程を質量厚で概算すると"
+          "質量の厚さ",
+          "12 ÷ 2 ≒ 6 g/cm²"
         ],
         [
-          "1番",
-          "飛程の概算値6グラム、スラッシュ、cmの2乗を密度で割った値より小さい"
-        ],
-        [
-          "3番",
-          "計算した概算値より大きい"
-        ],
-        [
-          "4番",
-          "質量厚から長さへの換算に合わない"
-        ],
-        [
-          "5番",
-          "密度を考慮した長さとしては大きすぎる"
+          "飛程の長さ",
+          "6 ÷ 2.7 ≒ 2.2 cm"
         ]
       ],
-      "active": {
-        "q72.11": 0,
-        "q72.12": 1,
-        "q72.13": 2,
-        "q72.14": 3,
-        "q72.15": 4
-      }
+      "pinned_numbers": [
+        "電子線12 MeV",
+        "アルミニウムの密度2.7 g/cm³"
+      ]
     }
   ],
   "evidence": [
     {
-      "claim": "第74回の出題時点の制度・数値の参照資料",
+      "claim": "アルミニウム中の電子の飛程の出題時点の制度・数値の参照資料",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp220421-06.html"
     }
   ]
