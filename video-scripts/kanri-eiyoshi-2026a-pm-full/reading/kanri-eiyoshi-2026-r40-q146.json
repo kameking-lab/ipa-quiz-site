@@ -170,7 +170,7 @@
       "id": "reveal-4",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。中央値が最も高いのは、シー地域である。",
+      "say": "正解は4番。中央値が最も高いのはシー地域であるです。",
       "transform_codes": [
         "format",
         "label"
@@ -181,7 +181,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "中央値は、箱の途中に引かれた線です。エー地域が約170グラム、ビー地域が約225グラム、シー地域が約275グラムなので、最も高いのはシー地域です。",
+      "say": "4番です。箱ひげ図の箱の中にある線が中央値です。野菜摂取量の中央値はエーで約170グラム、ビーで約225グラム、シーで約275グラムなので、シーが最も高くなります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -191,7 +191,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ビー地域の第3四分位点は約285グラムで300グラム未満であるため、300グラム以上の者は上位25パーセント、25人、より少ない。50人以上ではありません。",
+      "say": "2番。ビーでは300グラム以上が50人以上としています。上位四分の一との境目を表す箱の上端が、300グラムを下回ります。",
       "transform_codes": [
         "format",
         "label",
@@ -203,7 +203,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。エー地域の中央値は約170グラムで200グラム未満のため、200グラム未満の者が半数、50人、以上いる。200グラム未満の者の方が多い。",
+      "say": "3番。エーでは200グラム未満の人の方が少ないとしています。中央値は約170グラムで、少なくとも半数は200グラム未満です。",
       "transform_codes": [
         "format",
         "label",
@@ -215,7 +215,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。四分位範囲は第3四分位点から第1四分位点を引きます。ビー地域は約85グラム、シー地域は約200グラムなので、シー地域の方が大きくなります。",
+      "say": "5番。ビーの四分位範囲が大きいとしています。箱自体の幅はシーの方が広くなっています。",
       "transform_codes": [
         "number_unit"
       ],
@@ -225,7 +225,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。エー地域の最大値は約275グラムで300グラムに届かず、エー地域には300グラム以上の者はいない。",
+      "say": "1番。すべての地域に300グラム以上の人がいるとしています。エーでは最大値を表す上側のひげでも300グラムに届きません。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -236,7 +236,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "中央値は箱の内側の線で読み、ばらつきは箱の上下の幅で比べます。",
+      "say": "箱の中の線は中央値で、箱の両端の差は四分位範囲です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -247,7 +247,7 @@
       "verdict": "incorrect",
       "judgement_span": "全ての地域において、摂取量が300 g 以上の者が存在する。",
       "error_span": "全ての地域において、摂取量が300 g 以上の者が存在する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-1"
       ]
@@ -337,5 +337,43 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
-  ]
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "箱ひげ図の3地域の中央値",
+      "rows": [
+        [
+          "A",
+          "約170 g"
+        ],
+        [
+          "B",
+          "約225 g"
+        ],
+        [
+          "C",
+          "約275 g"
+        ],
+        [
+          "読む場所",
+          "箱の中に引かれた線"
+        ]
+      ],
+      "caption": "第1四分位点から第3四分位点までが四分位範囲",
+      "after_segment": "reason"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/kanri-eiyoshi/40-pm-p26.webp"
+  ],
+  "figure_regions": [
+    [
+      0.06,
+      0.345,
+      0.965,
+      0.76
+    ]
+  ],
+  "figure_min_font_px": 15.3
 }

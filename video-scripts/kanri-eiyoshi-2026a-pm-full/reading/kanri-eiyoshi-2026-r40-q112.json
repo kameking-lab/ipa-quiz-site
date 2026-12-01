@@ -132,7 +132,7 @@
       "id": "reveal-5",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。他の職種の処置を把握できる。",
+      "say": "正解は5番。他の職種の処置を把握できるという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -142,7 +142,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "クリニカルパスは、特定の疾患や治療について、入院から退院までの検査・処置・ケアなどを時間軸に沿って標準化した計画表です。各職種の役割と実施内容が一覧できるため、他職種の処置を把握でき、チーム医療の連携に役立つ。",
+      "say": "5番は、クリニカルパスで他の職種が行う処置が分かるという記述です。検査、治療、食事やリハビリなどの予定を、入院から退院までの時間に沿って並べるので、各職種がいつ何をするかを共有できます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -150,7 +150,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。標準化された経過から逸脱するケースはバリアンスという。アウトカムは達成目標を指します。",
+      "say": "3番。標準的な経過から外れることをアウトカムとしています。外れることはバリアンスで、アウトカムは達成目標などです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -158,7 +158,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。急性疾患に限らず、慢性疾患や地域連携、地域連携クリニカルパス、などにも用いられる。",
+      "say": "1番。急性疾患だけに使うという記述です。慢性疾患や地域での連携にも使います。",
       "transform_codes": [
         "format"
       ],
@@ -168,7 +168,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。患者用パスを作成して開示し、治療の見通しを患者と共有することが一般的です。",
+      "say": "2番。患者に開示しないという記述です。患者向けの計画表で治療の見通しを共有できます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -176,7 +176,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。医療の標準化・効率化により、在院日数は短縮されることが期待されます。",
+      "say": "4番。導入で入院が長くなるという記述です。流れを共有して医療を効率化し、在院日数の短縮などにつなげます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -184,7 +184,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "標準から外れることはバリアンス、達成すべき目標はアウトカムと呼ぶ。",
+      "say": "予定と達成したい状態を共有し、予定との差が出たら対応を考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -195,7 +195,7 @@
       "verdict": "incorrect",
       "judgement_span": "急性疾患にのみ使用する。",
       "error_span": "急性疾患にのみ使用する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-1"
       ]
@@ -205,7 +205,7 @@
       "verdict": "incorrect",
       "judgement_span": "患者には開示しない。",
       "error_span": "患者には開示しない。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-2"
       ]
@@ -225,7 +225,7 @@
       "verdict": "incorrect",
       "judgement_span": "導入により、在院日数は延長される。",
       "error_span": "導入により、在院日数は延長される。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-4"
       ]
@@ -239,6 +239,28 @@
       "covered_by": [
         "reason"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "クリニカルパスで共有する内容",
+      "rows": [
+        [
+          "計画",
+          "検査・処置・食事などを時系列で示す"
+        ],
+        [
+          "アウトカム",
+          "目指す到達点"
+        ],
+        [
+          "バリアンス",
+          "計画した経過や目標とのずれ"
+        ]
+      ],
+      "caption": "他の職種や患者と治療の見通しを共有",
+      "after_segment": "reason"
     }
   ]
 }

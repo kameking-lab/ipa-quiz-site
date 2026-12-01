@@ -136,7 +136,7 @@
       "id": "reveal-3",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。安静時エネルギー消費量が増加する。",
+      "say": "正解は3番。安静時エネルギー消費量が増加するという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "一酸化炭素ピーディーでは気流閉塞により呼吸筋の仕事量が増え、安静時エネルギー消費量が増加する。",
+      "say": "3番は、安静時エネルギー消費量が増えるという記述です。シーオーピーディーでは息を吐き出しにくく、じっとしているときも呼吸筋の仕事が増えます。呼吸に多くのエネルギーを使うので、摂取が追いつかないと体重が落ちやすくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。筋たんぱく質の異化が進みやすいため、たんぱく質は制限せず十分に、1.2から1.5グラム、ケージー程度、摂取する。",
+      "say": "4番。たんぱく質を減らすという記述です。呼吸筋を含む筋肉を維持できるよう、不足を防ぎます。",
       "transform_codes": [
         "format",
         "label",
@@ -169,7 +169,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。リンはエーティーピー産生や呼吸筋の収縮に必要であり、一酸化炭素ピーディーでは十分に摂取させる。制限する理由はない。",
+      "say": "5番。リンを制限するという記述です。この疾患そのものを理由にリンを制限するわけではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -180,7 +180,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。換気障害により低酸素血症となり、動脈血酸素分圧、ピーエーオー2、は低下する。",
+      "say": "1番。動脈血酸素分圧が上昇するとしています。換気とガス交換の障害により、低下しやすくなります。",
       "transform_codes": [
         "format",
         "label"
@@ -191,7 +191,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。一酸化炭素ピーディーは閉塞性換気障害であり、1秒率は低下する、70パーセント未満が診断基準の一つ。",
+      "say": "2番。一秒率が上昇するとしています。最初の一秒で吐ける割合は、気流が妨げられるため低下します。",
       "transform_codes": [
         "format",
         "label",
@@ -204,7 +204,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "体重減少・筋量減少をきたしやすいため、高エネルギー・高たんぱく質の食事とし、呼吸筋の機能維持に必要なリンなどのミネラルも十分に摂取する。",
+      "say": "休んでいる間も、呼吸にかかるエネルギーは増えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -215,7 +215,7 @@
       "verdict": "incorrect",
       "judgement_span": "動脈血酸素分圧が上昇する。",
       "error_span": "動脈血酸素分圧が上昇する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-1"
       ]
@@ -225,7 +225,7 @@
       "verdict": "incorrect",
       "judgement_span": "１秒率が上昇する。",
       "error_span": "１秒率が上昇する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-2"
       ]
@@ -311,6 +311,28 @@
       "literal": "P",
       "meaning": "英字の読み",
       "reading": "ピー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "COPDで安静時の消費が増える理由",
+      "rows": [
+        [
+          "気流閉塞",
+          "息を吐き出しにくい"
+        ],
+        [
+          "呼吸筋",
+          "呼吸を維持する仕事が増える"
+        ],
+        [
+          "エネルギー",
+          "安静時の消費量が増える"
+        ]
+      ],
+      "caption": "気流閉塞では1秒率は低下",
+      "after_segment": "reason"
     }
   ]
 }

@@ -138,7 +138,7 @@
       "id": "reveal-3",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。アイエヌエフエルエーエムエムエーティーオーアールワイです。",
+      "say": "正解は3番。インフラマトリーです。",
       "transform_codes": [
         "label"
       ],
@@ -148,7 +148,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "アイビーディーはインフラマトリービーオーダブリューイーエルディーアイエスイーエーエスイー、炎症性腸疾患、の略で、クローン病と潰瘍性大腸炎の総称です。",
+      "say": "3番のインフラマトリー、炎症性の、という語です。アイビーディーは、インフラマトリー・バウエル・ディジーズ、炎症性腸疾患の略称で、クローン病や潰瘍性大腸炎が含まれます。",
       "transform_codes": [
         "format",
         "label",
@@ -160,7 +160,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。アイアールアールアイティーエービーエルイーは過敏性腸症候群、アイビーエス、イリタブルビーオーダブリューイーエルエスワイエヌディーアールオーエムイー、の、アイ、です。",
+      "say": "4番。イリタブルは過敏性腸症候群、アイビーエスに使う語です。",
       "transform_codes": [
         "format",
         "label",
@@ -172,7 +172,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。アイエムエムユーエヌイーは、免疫の、という意味で、アイビーディーの、アイ、ではありません。",
+      "say": "1番。イミューンは免疫の、という意味です。炎症性腸疾患の英語名には入りません。",
       "transform_codes": [
         "format",
         "label"
@@ -183,7 +183,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。アイエヌエフイーシーティーアイオーユーエスは、感染性の、という意味で、アイビーディーの、アイ、ではありません。",
+      "say": "2番。インフェクシャスは感染性の、という意味です。ここでまとめて呼ぶ二つの病気は炎症性腸疾患です。",
       "transform_codes": [
         "format",
         "label"
@@ -194,7 +194,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。アイエヌティーイーエヌエスアイブイイーは、集中的な、という意味で、アイビーディーとは関係しない。",
+      "say": "5番。インテンシブは集中的な、という意味で、疾患名の炎症性を表す語ではありません。",
       "transform_codes": [
         "format",
         "label"
@@ -205,7 +205,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "似た略語にアイビーエス、イリタブルビーオーダブリューイーエルエスワイエヌディーアールオーエムイー、過敏性腸症候群、があり、区別が必要です。",
+      "say": "疾患名が表す炎症と、英語の頭文字を対応させます。",
       "transform_codes": [
         "format",
         "label",
@@ -220,7 +220,7 @@
       "verdict": "incorrect",
       "judgement_span": "immune",
       "error_span": "immune",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-1"
       ]
@@ -230,7 +230,7 @@
       "verdict": "incorrect",
       "judgement_span": "infectious",
       "error_span": "infectious",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-2"
       ]
@@ -250,7 +250,7 @@
       "verdict": "incorrect",
       "judgement_span": "irritable",
       "error_span": "irritable",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-4"
       ]
@@ -321,6 +321,24 @@
       "literal": "Syndrome",
       "meaning": "英字の読み",
       "reading": "エスワイエヌディーアールオーエムイー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "似た略語と疾患名",
+      "rows": [
+        [
+          "IBD",
+          "Inflammatory Bowel Disease・炎症性腸疾患"
+        ],
+        [
+          "IBS",
+          "Irritable Bowel Syndrome・過敏性腸症候群"
+        ]
+      ],
+      "caption": "IBDのIはInflammatory",
+      "after_segment": "reason"
     }
   ]
 }

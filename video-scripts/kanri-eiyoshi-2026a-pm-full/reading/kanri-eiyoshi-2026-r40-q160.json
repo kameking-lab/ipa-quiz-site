@@ -133,7 +133,7 @@
       "id": "reveal-4",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。料理の選択状況を、販売データから把握する。",
+      "say": "正解は4番。料理の選択状況を販売データから把握するです。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "栄養・食事計画のアセスメントでは、把握したい情報ごとに適切な資料を用いる。",
+      "say": "4番です。社員食堂でどの料理が何食売れたかを集計すると、利用者が実際に選んだ料理とその頻度が分かります。販売数は、料理をどれだけ食べ切ったかまでは表しません。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -151,7 +151,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。年齢階級別人員構成表からは性・年齢の構成がわかるが、ビーエムアイの分布は健康診断データ等から把握する。",
+      "say": "2番。年齢別の人員構成表が示すのは年齢ごとの人数です。体格指数の分布は健康診断などの身長と体重から把握します。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。栄養出納表は提供、給与、した食品・栄養量を集計するもので、実際の摂取量は残菜調査や摂取量調査で把握する。",
+      "say": "3番。栄養出納表が集計するのは提供した食品や栄養量です。摂取量を知るには残菜なども調べます。",
       "transform_codes": [
         "format"
       ],
@@ -171,7 +171,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。高血圧の有所見者割合は健康状態の指標であり、嗜好は嗜好調査などで把握する。",
+      "say": "1番。高血圧の有所見者割合は健康状態の情報です。何を好むかを知るには嗜好調査などを使います。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -179,7 +179,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。顧客満足度調査は給食への評価を把握するもので、生活習慣は生活習慣調査などで把握する。",
+      "say": "5番。顧客満足度調査で分かるのは給食に対する評価です。食事以外も含めた生活習慣は専用の調査で把握します。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -187,7 +187,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "カフェテリア方式などの事業所給食では、料理ごとの販売データから利用者がどの料理を選んでいるかを把握できます。",
+      "say": "選んだ量、提供した量、食べた量はそれぞれ資料を使い分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -198,7 +198,7 @@
       "verdict": "incorrect",
       "judgement_span": "利用者の嗜好を、高血圧の有所見者割合から把握する。",
       "error_span": "利用者の嗜好を、高血圧の有所見者割合から把握する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-1"
       ]
@@ -238,7 +238,7 @@
       "verdict": "incorrect",
       "judgement_span": "利用者の生活習慣を、顧客満足度調査から把握する。",
       "error_span": "利用者の生活習慣を、顧客満足度調査から把握する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-5"
       ]
@@ -249,6 +249,32 @@
       "literal": "BMI",
       "meaning": "英字の読み",
       "reading": "ビーエムアイ"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "社員食堂で調べる内容と資料",
+      "rows": [
+        [
+          "料理の選択",
+          "販売データ"
+        ],
+        [
+          "食べた量",
+          "摂取量調査や残菜調査"
+        ],
+        [
+          "BMIの分布",
+          "健康診断データ"
+        ],
+        [
+          "利用者の嗜好",
+          "嗜好調査"
+        ]
+      ],
+      "caption": "栄養出納表は提供した食品や栄養量の資料",
+      "after_segment": "reason"
     }
   ]
 }

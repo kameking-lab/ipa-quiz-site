@@ -239,7 +239,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "表では牛肉料理の摂食率が80パーセントから67パーセントへ大きく低下し、嗜好調査でも、肉が硬い、肉の味が落ちた、という回答が多い。原因は食材の品質か調理方法にあると考えられるため、食材、検収記録簿、調理手順、作業工程表、加熱状況、加熱温度記録表、出来上がりの評価、検食簿、を確認する。",
+      "say": "誤りは4番の作業動線図です。牛肉料理を実際に食べた割合は80パーセントから67パーセントに下がり、硬さや味への指摘が出ています。作業動線図は食材の通り道を示すため、硬さや味の原因を確認する資料としては優先されません。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -250,7 +250,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。作業工程表で調理手順や時間配分に変化がないかを確認でき、硬さや味の変化の原因を検討できます。",
+      "say": "2番。作業工程表では、どの順序と時間で調理するかを確かめられます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -258,7 +258,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。過加熱は肉が硬くなる原因となるため、加熱温度記録表で加熱温度・時間を確認する必要があります。",
+      "say": "3番。加熱温度記録表では、火の通し方が硬さに影響していないかを調べられます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -266,7 +266,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。検収記録簿で納品された肉の品質・状態を確認でき、食材の品質低下が原因かどうかを調べられる。",
+      "say": "1番。検収記録簿では、作る前の肉の規格や納品時の状態を確認できます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -274,7 +274,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。検食簿には提供前の味・硬さなどの評価が記録されており、出来上がりの品質変化を確認できます。",
+      "say": "5番。検食簿には提供前の味や硬さなどの評価が残ります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -282,7 +282,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "作業動線図は衛生管理上の動線を示すもので、味や硬さの原因究明には用いない。",
+      "say": "食べ残しの原因を探すときは、利用者が指摘した硬さや味に結びつく記録をたどります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -303,7 +303,7 @@
       "verdict": "correct",
       "judgement_span": "作業工程表",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-2"
       ]
@@ -313,7 +313,7 @@
       "verdict": "correct",
       "judgement_span": "加熱温度記録表",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-3"
       ]
@@ -368,5 +368,43 @@
       "audio_mode": "full",
       "gist_note": ""
     }
-  ]
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "牛肉料理の硬さや味を調べる帳簿",
+      "rows": [
+        [
+          "食材の状態",
+          "検収記録簿"
+        ],
+        [
+          "調理手順",
+          "作業工程表"
+        ],
+        [
+          "加熱",
+          "加熱温度記録表"
+        ],
+        [
+          "仕上がり",
+          "検食簿"
+        ]
+      ],
+      "caption": "作業動線図は調理場内の食品の移動を見る資料",
+      "after_segment": "reason"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/kanri-eiyoshi/40-pm-p51.webp"
+  ],
+  "figure_regions": [
+    [
+      0.195,
+      0.423,
+      0.8,
+      0.625
+    ]
+  ],
+  "figure_min_font_px": 15.3
 }

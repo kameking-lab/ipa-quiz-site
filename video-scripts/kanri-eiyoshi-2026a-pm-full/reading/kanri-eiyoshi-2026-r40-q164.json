@@ -156,7 +156,7 @@
       "id": "reveal-3",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。シーです。",
+      "say": "正解は3番。施設シーです。",
       "transform_codes": [
         "label"
       ],
@@ -166,7 +166,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "人数から延べ労働時間を求め、提供食数をそれで割ります。エーは2400を72で割って約33.3食、ビーは2000を56で割って約35.7食、シーは1800を36で割って50食、ディーは1600を40で割って40食、イーは1400を36で割って約38.9食です。いずれも1時間当たりで、シーが最も高くなります。",
+      "say": "3番の施設シーです。正社員2人は一人8時間、パート5人は一人4時間なので、16時間と20時間を足して延べ36時間です。1800食を36時間で割ると一時間当たり50食で、最も高くなります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -174,7 +174,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。エーは総労働時間72時間で2400食、約33.3食、時間となり、5施設で最も低い。",
+      "say": "1番。施設エーは正社員4人とパート10人で延べ72時間です。2400食を割ると一時間当たり約33.3食です。",
       "transform_codes": [
         "format",
         "label",
@@ -186,7 +186,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ビーは総労働時間56時間で2000食、約35.7食、時間です。",
+      "say": "2番。施設ビーは正社員3人とパート8人で延べ56時間です。2000食を割ると一時間当たり約35.7食です。",
       "transform_codes": [
         "format",
         "label",
@@ -198,7 +198,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ディーは総労働時間40時間で1600食、40食、時間です。",
+      "say": "4番。施設ディーは正社員3人とパート4人で延べ40時間です。1600食を割ると一時間当たり40食です。",
       "transform_codes": [
         "format",
         "label",
@@ -210,7 +210,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。イーは総労働時間36時間で1400食、約38.9食、時間です。",
+      "say": "5番。施設イーはシーと同じ延べ36時間です。1400食を割ると一時間当たり約38.9食です。",
       "transform_codes": [
         "format",
         "label",
@@ -222,7 +222,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "提供食数だけでなく、従業員の人数と勤務時間から求めた延べ労働時間で比べます。",
+      "say": "従業員の人数をそのまま使わず、全員の労働時間を足してから食数を割ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -233,7 +233,7 @@
       "verdict": "incorrect",
       "judgement_span": "A",
       "error_span": "A",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-1"
       ]
@@ -243,7 +243,7 @@
       "verdict": "incorrect",
       "judgement_span": "B",
       "error_span": "B",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-2"
       ]
@@ -263,7 +263,7 @@
       "verdict": "incorrect",
       "judgement_span": "D",
       "error_span": "D",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-4"
       ]
@@ -273,7 +273,7 @@
       "verdict": "incorrect",
       "judgement_span": "E",
       "error_span": "E",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-5"
       ]
@@ -328,5 +328,51 @@
       "audio_mode": "full",
       "gist_note": ""
     }
-  ]
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "給食施設の1時間当たり提供食数",
+      "rows": [
+        [
+          "Cの延べ労働時間",
+          "2×8＋5×4＝36時間"
+        ],
+        [
+          "Cの生産性",
+          "1,800÷36＝50食/時間"
+        ],
+        [
+          "A・B",
+          "2,400÷72≒33.3、2,000÷56≒35.7"
+        ],
+        [
+          "D・E",
+          "1,600÷40＝40、1,400÷36≒38.9"
+        ]
+      ],
+      "caption": "正社員8時間、パート4時間を合算",
+      "progressive": true,
+      "pinned_numbers": [
+        "8 時間",
+        "4 時間",
+        "36 時間",
+        "1800 食",
+        "50 食/時間"
+      ],
+      "after_segment": "reason"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/kanri-eiyoshi/40-pm-p34.webp"
+  ],
+  "figure_regions": [
+    [
+      0.14,
+      0.37,
+      0.85,
+      0.61
+    ]
+  ],
+  "figure_min_font_px": 15.3
 }

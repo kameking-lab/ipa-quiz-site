@@ -150,7 +150,7 @@
       "id": "reveal-3",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。1000です。",
+      "say": "正解は3番。売上高千万円です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -161,7 +161,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "変動費600万円を売上高1200万円で割ると、変動費率は0.5です。売上高のうち残る割合も0.5なので、固定費500万円を0.5で割ると、損益分岐点売上高は1000万円です。",
+      "say": "3番の1000万円です。売上1200万円のうち変動費が600万円なので、売上の半分が変動費です。残りの半分で固定費500万円をまかなえれば利益はゼロです。500万円を0.5で割ると1000万円になります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -169,7 +169,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "固定費を、売上から変動費を引いた割合で割ると損益分岐点売上高です。",
+      "say": "損益分岐点では、売上から変動費を差し引いた残りが固定費に一致します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -245,5 +245,46 @@
       "audio_mode": "full",
       "gist_note": ""
     }
-  ]
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "K社員食堂の損益分岐点",
+      "rows": [
+        [
+          "変動費率",
+          "600÷1,200＝0.50"
+        ],
+        [
+          "限界利益率",
+          "1−0.50＝0.50"
+        ],
+        [
+          "損益分岐点売上高",
+          "固定費500÷0.50＝1,000万円"
+        ]
+      ],
+      "caption": "売上の半分で固定費をまかなう",
+      "progressive": true,
+      "pinned_numbers": [
+        "1200 万円",
+        "600 万円",
+        "500 万円",
+        "1000 万円"
+      ],
+      "after_segment": "reason"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/kanri-eiyoshi/40-pm-p31.webp"
+  ],
+  "figure_regions": [
+    [
+      0.3,
+      0.59,
+      0.7,
+      0.752
+    ]
+  ],
+  "figure_min_font_px": 15.3
 }

@@ -137,7 +137,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。メトトレキサート、葉酸代謝の阻害です。",
+      "say": "正解は1番。メトトレキサートと葉酸代謝の阻害です。",
       "transform_codes": [
         "format",
         "label"
@@ -148,7 +148,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "医薬品は栄養素の代謝・吸収・排泄に影響を及ぼす。メトトレキサートはジヒドロ葉酸還元酵素を阻害する葉酸代謝拮抗薬で、葉酸代謝を阻害する。他の組合せは、作用の向きが逆になっている。",
+      "say": "1番のメトトレキサートと葉酸代謝の阻害です。この薬は、葉酸の代謝に必要なジヒドロ葉酸還元酵素の働きを抑えます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -156,7 +156,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ループ利尿薬はナトリウムとともにカリウムの尿中排泄を促進し、低カリウム血症の原因となります。",
+      "say": "2番。ループ利尿薬はカリウムを尿に出にくくするとしています。実際は尿への排泄を増やします。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -164,7 +164,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ミネラルコルチコイド受容体拮抗薬、スピロノラクトンなど、はカリウムの尿中排泄を抑制し、高カリウム血症を起こしうる。",
+      "say": "3番。ミネラルコルチコイド受容体拮抗薬は、カリウムを尿へ出やすくするとしています。これらの薬はカリウムの排泄を抑えます。",
       "transform_codes": [
         "format"
       ],
@@ -174,7 +174,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。エスジーエルティー2阻害薬は近位尿細管でのグルコース再吸収を阻害し、尿中グルコース排泄を促進する。",
+      "say": "4番。エスジーエルティーツー阻害薬は糖の尿への排泄を抑えるとしています。腎臓で糖を血液側に戻す過程を抑えるので、尿に出る糖は増えます。",
       "transform_codes": [
         "label"
       ],
@@ -184,7 +184,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。アルファ・グルコシダーゼ阻害薬は二糖類の分解を阻害し、小腸でのグルコース吸収を遅らせる。",
+      "say": "5番。アルファグルコシダーゼ阻害薬は糖の吸収を速めるとしています。炭水化物の分解を遅らせ、小腸からの糖の吸収を緩やかにします。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -194,7 +194,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "メトトレキサートはジヒドロ葉酸還元酵素を阻害し、葉酸の活性型への代謝を妨げる。",
+      "say": "尿へ出る量、小腸から吸収する速さ、代謝で使われる仕組みを区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -235,7 +235,7 @@
       "verdict": "incorrect",
       "judgement_span": "SGLT２阻害薬　―　尿中グルコース排泄の抑制",
       "error_span": "SGLT２阻害薬　―　尿中グルコース排泄の抑制",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-4"
       ]
@@ -245,7 +245,7 @@
       "verdict": "incorrect",
       "judgement_span": "α ─グルコシダーゼ阻害薬　―　小腸グルコース吸収の促進",
       "error_span": "α ─グルコシダーゼ阻害薬　―　小腸グルコース吸収の促進",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-5"
       ]
@@ -266,6 +266,32 @@
       "literal": "α─グルコシダーゼ",
       "meaning": "ギリシャ文字を含む酵素名",
       "reading": "アルファ・グルコシダーゼ"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "薬が栄養素に及ぼす作用",
+      "rows": [
+        [
+          "メトトレキサート",
+          "葉酸代謝を阻害"
+        ],
+        [
+          "ループ利尿薬",
+          "尿中カリウム排泄を促進"
+        ],
+        [
+          "受容体拮抗薬",
+          "尿中カリウム排泄を抑制"
+        ],
+        [
+          "SGLT2阻害薬",
+          "尿中グルコース排泄を促進"
+        ]
+      ],
+      "caption": "薬によって変化する場所と方向が異なる",
+      "after_segment": "reason"
     }
   ]
 }

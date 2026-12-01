@@ -244,7 +244,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "心不全が悪化すると体液貯留が進み、重力の影響で下肢に浮腫が生じやすい。下腿周囲長は筋肉量の指標だが、浮腫があると実際の筋肉量より大きく測定され、筋肉量減少を見逃すおそれがあります。この患者はすでに浮腫を認めており、特に注意が必要な項目です。",
+      "say": "4番の下腿周囲長です。心不全が悪化して足に水分がたまると、ふくらはぎの周囲が大きく測れます。筋肉が増えたためか、むくみのためかを数値だけで区別しにくくなります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -252,7 +252,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。総リンパ球数は免疫能の指標で、感染やストレスの影響は受けるが、心不全悪化に伴う体液貯留の影響を直接受けやすい項目ではありません。",
+      "say": "1番。総リンパ球数は感染や身体への負荷でも変動しますが、足のむくみで直接大きく測定される指標ではありません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -260,7 +260,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。血中総コレステロール値は栄養状態の補助指標になるが、心不全悪化時の体液貯留で評価が困難になる代表的な項目ではありません。",
+      "say": "2番。血中総コレステロール値も栄養評価に使えますが、心不全の下肢のむくみによって直接評価が難しくなる項目としては下腿周囲長が当てはまります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -268,7 +268,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。上腕三頭筋皮下脂肪厚は体脂肪量の指標であり、上肢は下肢ほど浮腫の影響を受けにくい。",
+      "say": "3番。上腕三頭筋皮下脂肪厚は上腕の脂肪の指標です。この患者で重力の影響を受けてむくみやすいのは下肢です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -276,7 +276,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "心不全悪化時の体液貯留で下肢に浮腫が生じると下腿周囲長は過大に測定され、筋肉量の適切な評価が難しくなる。",
+      "say": "心不全に伴う下肢のむくみが、筋肉量の評価を見かけ上変えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -287,7 +287,7 @@
       "verdict": "incorrect",
       "judgement_span": "総リンパ球数",
       "error_span": "総リンパ球数",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-1"
       ]
@@ -297,7 +297,7 @@
       "verdict": "incorrect",
       "judgement_span": "血中総コレステロール値",
       "error_span": "血中総コレステロール値",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-2"
       ]
@@ -307,7 +307,7 @@
       "verdict": "incorrect",
       "judgement_span": "上腕三頭筋皮下脂肪厚",
       "error_span": "上腕三頭筋皮下脂肪厚",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-3"
       ]
@@ -399,5 +399,6 @@
       "meaning": "ギリシャ文字を含む薬剤の分類",
       "reading": "ベータ遮断薬"
     }
-  ]
+  ],
+  "visuals": []
 }

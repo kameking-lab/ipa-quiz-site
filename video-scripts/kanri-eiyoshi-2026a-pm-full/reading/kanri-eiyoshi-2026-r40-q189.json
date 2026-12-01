@@ -163,7 +163,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "今回のインシデントは、生の鶏肉に触れた手袋を調理台に放置したことであり、調理工程における二次汚染の問題です。したがって、手袋の交換・廃棄、調理台や器具の使い分けと消毒など、二次汚染を防ぐ方法を教育するのが最も適切です。",
+      "say": "4番です。今回の事例は、生の鶏肉を扱った手袋を調理台に置いた場面でした。使用後の手袋をすぐ廃棄し、手を洗い、加熱前と加熱後で作業台や器具を分ける方法を研修で扱います。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -171,7 +171,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。検収と保管の方法は食材料受け入れ時の管理であり、今回の手袋放置のインシデントとは直接関係しない。",
+      "say": "1番。検収と保管は食材を受け入れる段階の管理です。この事例は調理中に起きました。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -179,7 +179,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。洗浄・殺菌方法は衛生管理の一部だが、今回の問題の本質は汚染源を作業場所に持ち込んだ行為であり、二次汚染防止の観点で教育すべきです。",
+      "say": "2番。洗浄と殺菌は予防の一部ですが、手袋や作業台を介して食品へ汚染を移さない工程管理まで含めて教えます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -187,7 +187,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。調理後の温度管理は加熱後の菌の増殖防止に関わる内容で、今回のインシデントとは関連が薄い。",
+      "say": "3番。調理後の温度管理は別の管理点です。手袋を調理台に置いたことで生じる汚染を防ぐ方法にはなりません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -195,7 +195,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "生肉を扱った手袋を調理台に放置する行為は二次汚染の典型であり、調理工程での手袋や器具の取り扱い、作業区分など二次汚染防止の方法を教育すべきです。",
+      "say": "発生しかけた問題の工程を特定し、同じ状況での行動を練習します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -216,7 +216,7 @@
       "verdict": "incorrect",
       "judgement_span": "食材料と器具等の洗浄・殺菌方法",
       "error_span": "食材料と器具等の洗浄・殺菌方法",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-2"
       ]
@@ -226,7 +226,7 @@
       "verdict": "incorrect",
       "judgement_span": "調理後の食品の温度管理",
       "error_span": "調理後の食品の温度管理",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-3"
       ]
@@ -247,6 +247,28 @@
       "literal": "K",
       "meaning": "英字の読み",
       "reading": "ケー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "生の鶏肉を扱った後の二次汚染を防ぐ",
+      "rows": [
+        [
+          "起きたこと",
+          "使用済み手袋を調理台に放置"
+        ],
+        [
+          "予防",
+          "使用後は廃棄し手を洗う"
+        ],
+        [
+          "工程管理",
+          "加熱前と加熱後で作業台や器具を分ける"
+        ]
+      ],
+      "caption": "汚染を器具や別の食品へ移さない",
+      "after_segment": "reason"
     }
   ]
 }

@@ -151,7 +151,7 @@
       "id": "reveal-5",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。地域のフードバンクへの登録をお手伝いしましょう。",
+      "say": "正解は5番。フードバンクへの登録を手伝う発言です。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "ソーシャルサポートは、情緒的サポート、道具的サポート、情報的サポート、評価的サポートに分類されます。道具的サポートは、物やお金、サービスなど具体的な資源や手助けを提供するものです。",
+      "say": "5番は、食材を提供する地域のフードバンクへの登録を手伝うという発言です。この保護者は食費を切り詰めています。具体的なサービスにつながる手続きを一緒に進めるので、道具的サポートです。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -169,7 +169,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。身体発育曲線をもとに子どもの状態を評価して伝える発言であり、評価的、または情報的、サポートに当たります。",
+      "say": "2番。発育曲線を使って伸び方を伝えています。子どもの状態の評価を伝えています。",
       "transform_codes": [
         "format"
       ],
@@ -179,7 +179,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。保護者の心配に共感を示す発言であり、情緒的サポートに当たります。",
+      "say": "1番。体重が増えない心配を受け止めています。気持ちに寄り添う情緒的サポートです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -187,7 +187,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。保護者の苦労に共感を示す発言であり、情緒的サポートに当たります。",
+      "say": "3番。食材の値上がりによる苦労に共感しています。情緒的サポートです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -195,7 +195,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。食材の工夫で栄養が摂れるという助言は、知識や情報を提供する情報的サポートに当たります。",
+      "say": "4番。食材を工夫して栄養をとることを伝えています。知識や助言を渡す情報的サポートです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -203,7 +203,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "経済的に困窮している保護者にフードバンクへの登録を手伝うことは、食料という具体的資源につなぐ道具的サポートに当たります。",
+      "say": "気持ちを支える、情報を伝える、具体的な手助けをする、という違いを見ます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -214,7 +214,7 @@
       "verdict": "incorrect",
       "judgement_span": "体重が増えないのは心配ですね。",
       "error_span": "体重が増えないのは心配ですね。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-1"
       ]
@@ -234,7 +234,7 @@
       "verdict": "incorrect",
       "judgement_span": "最近は米や野菜の値段が上がって大変ですよね。",
       "error_span": "最近は米や野菜の値段が上がって大変ですよね。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-3"
       ]
@@ -244,7 +244,7 @@
       "verdict": "incorrect",
       "judgement_span": "食材を工夫すれば、お子さんに必要な栄養は摂れますよ。",
       "error_span": "食材を工夫すれば、お子さんに必要な栄養は摂れますよ。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-4"
       ]
@@ -265,6 +265,28 @@
       "literal": "K",
       "meaning": "英字の読み",
       "reading": "ケー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "相談でのサポートの違い",
+      "rows": [
+        [
+          "情緒的",
+          "心配や苦労を受け止める"
+        ],
+        [
+          "評価的・情報的",
+          "発育の状況や食材の工夫を伝える"
+        ],
+        [
+          "道具的",
+          "フードバンクの登録を手伝う"
+        ]
+      ],
+      "caption": "具体的な資源につながる手助け",
+      "after_segment": "reason"
     }
   ]
 }

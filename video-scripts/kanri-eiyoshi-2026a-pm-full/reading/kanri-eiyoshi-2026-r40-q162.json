@@ -147,7 +147,7 @@
       "id": "reveal-3",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。356です。",
+      "say": "正解は3番。356万円です。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "6月に使った食材料の金額は、5月末から持ち越した8万円に、6月に支払った358万円を足し、6月末に残った10万円を引いて求めます。計算は8たす358ひく10で356万円です。",
+      "say": "3番の356万円です。六月の初めにある在庫は五月末の8万円です。これに六月の支払額358万円を足すと366万円になります。六月末に10万円分が残ったので、366万円から10万円を引きます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -165,7 +165,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "食材料費は、前月末の在庫に当月の購入を加え、当月末の在庫を引いた金額です。",
+      "say": "支払った額に月初分を足し、使わずに残った月末分を引きます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -241,5 +241,50 @@
       "audio_mode": "full",
       "gist_note": ""
     }
-  ]
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "6月に使った食材料の金額",
+      "rows": [
+        [
+          "6月の期首在庫",
+          "5月末の8万円"
+        ],
+        [
+          "6月の仕入れ",
+          "358万円"
+        ],
+        [
+          "6月の期末在庫",
+          "10万円"
+        ],
+        [
+          "食材料費",
+          "8＋358−10＝356万円"
+        ]
+      ],
+      "caption": "5月の支払額と7月の欄は計算に使わない",
+      "progressive": true,
+      "pinned_numbers": [
+        "8 万円",
+        "358 万円",
+        "10 万円",
+        "356 万円"
+      ],
+      "after_segment": "reason"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/kanri-eiyoshi/40-pm-p33.webp"
+  ],
+  "figure_regions": [
+    [
+      0.19,
+      0.32,
+      0.81,
+      0.48
+    ]
+  ],
+  "figure_min_font_px": 15.3
 }

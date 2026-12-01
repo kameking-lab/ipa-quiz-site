@@ -174,7 +174,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。やせ・肥満者の割合の把握です。",
+      "say": "正解は1番。やせと肥満の人の割合の把握です。",
       "transform_codes": [
         "label"
       ],
@@ -184,7 +184,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "目標は、食事の提供を通じて利用者の身体状況、特に男性壮年期の肥満、の改善を図る施設を増やすことです。そのためにはまず、利用者の身体状況を把握し、それに基づいて給与栄養目標量を設定する必要があります。",
+      "say": "1番です。市の課題には壮年期男性の肥満があり、給食を通して利用者の体格を改善する施設を増やす方針です。やせや肥満の割合を把握しているのは25施設中10施設です。これをまず把握すると、給与栄養目標量の設定やその後の評価に使えます。",
       "transform_codes": [
         "format"
       ],
@@ -194,7 +194,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。生活習慣病の有病率の把握も有用だが、ケー市の課題である肥満の改善に向けては、まず直接の指標となる肥満者の割合の把握が優先されます。",
+      "say": "2番。生活習慣病の有病率も参考になりますが、今回の課題は利用者の体格なので、やせや肥満の割合を優先します。",
       "transform_codes": [
         "label"
       ],
@@ -204,7 +204,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。嗜好の把握は満足度向上には役立つが、身体状況の改善という目標達成のための優先事項ではありません。",
+      "say": "3番。何を好むかは献立や満足度の参考ですが、体格を把握したことにはなりません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -212,7 +212,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。摂取量の把握は給食評価に必要だが、まず身体状況を把握して適切な栄養計画を立てることが先であり、優先順位は低い。",
+      "say": "4番。どれだけ摂取しているかは給食の評価に役立ちますが、まず目標の基準となる利用者の体格を把握します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -220,7 +220,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "集計結果では、やせ・肥満者の割合を把握している施設は10施設、40パーセント、にとどまり、肥満対策の出発点となるこの項目の把握を優先して促すのが適切です。",
+      "say": "給食で改善したい身体状況そのものを先に測ります。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -244,7 +244,7 @@
       "verdict": "incorrect",
       "judgement_span": "生活習慣病の有病率の把握",
       "error_span": "生活習慣病の有病率の把握",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-2"
       ]
@@ -254,7 +254,7 @@
       "verdict": "incorrect",
       "judgement_span": "嗜好の把握",
       "error_span": "嗜好の把握",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-3"
       ]
@@ -264,7 +264,7 @@
       "verdict": "incorrect",
       "judgement_span": "摂取量の把握",
       "error_span": "摂取量の把握",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-4"
       ]
@@ -289,5 +289,43 @@
       "audio_mode": "full",
       "gist_note": ""
     }
-  ]
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "身体状況を給食に反映する順序",
+      "rows": [
+        [
+          "地域の課題",
+          "壮年期男性の肥満"
+        ],
+        [
+          "施設で把握",
+          "利用者のやせ・肥満の割合"
+        ],
+        [
+          "計画",
+          "身体状況に応じて給与栄養目標量を設定"
+        ],
+        [
+          "評価",
+          "給食を通した身体状況の変化を確認"
+        ]
+      ],
+      "caption": "優先するのは利用者の体格の把握",
+      "after_segment": "reason"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/kanri-eiyoshi/40-pm-p55.webp"
+  ],
+  "figure_regions": [
+    [
+      0.05,
+      0.49,
+      0.945,
+      0.89
+    ]
+  ],
+  "figure_min_font_px": 9.9
 }

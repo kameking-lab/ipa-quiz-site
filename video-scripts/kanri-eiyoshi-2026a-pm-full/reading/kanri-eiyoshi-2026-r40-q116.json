@@ -135,7 +135,7 @@
       "id": "reveal-5",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。脂肪乳剤は、末梢静脈から投与できる。",
+      "say": "正解は5番。脂肪乳剤は末梢静脈から投与できるという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "静脈栄養には末梢静脈栄養と中心静脈栄養があります。末梢静脈では浸透圧の高い輸液を投与できないため、投与エネルギーはおおむね1000キロカロリー毎日程度が限度とされます。",
+      "say": "5番は、脂肪乳剤を末梢静脈から投与できるという記述です。脂肪を細かな粒に分散させた製剤で、末梢静脈からもエネルギーや必須脂肪酸を補えます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -157,7 +157,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。末梢静脈栄養は投与できる糖濃度・浸透圧に制約があり、2000キロカロリー毎日の投与は困難で、おおむね1000キロカロリー毎日程度が限度とされます。",
+      "say": "1番。末梢静脈から一日二千キロカロリーを投与できるとしています。高濃度の糖液が使いにくく、一般にこの量をまかなう方法には向きません。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -169,7 +169,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。中心静脈栄養ではカテーテル関連血流感染症のリスクがあり、感染管理が重要です。",
+      "say": "2番。中心静脈には感染のリスクがないとしています。留置したカテーテルが血流感染の経路になりえます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -177,7 +177,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。開始液、1号液、は、腎機能や病態が不明な段階でも使えるよう、カリウムを含まない組成です。",
+      "say": "3番。開始液にカリウムが入るとしています。一般に開始液と呼ぶ一号液はカリウムを含みません。",
       "transform_codes": [
         "format"
       ],
@@ -187,7 +187,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。維持液、3号液、は、開始液よりナトリウム濃度が低く、カリウムを含む組成です。",
+      "say": "4番。維持液のほうがナトリウムが多いとしています。一般的な三号液は、一号液よりナトリウム濃度が低い組成です。",
       "transform_codes": [
         "format"
       ],
@@ -197,7 +197,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "脂肪乳剤は浸透圧が低くエネルギー密度が高いため、末梢静脈から投与できます。",
+      "say": "末梢静脈では浸透圧が投与量を制約します。脂肪乳剤は末梢から使える製剤です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -218,7 +218,7 @@
       "verdict": "incorrect",
       "judgement_span": "中心静脈栄養では、感染リスクがない。",
       "error_span": "中心静脈栄養では、感染リスクがない。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-2"
       ]
@@ -228,7 +228,7 @@
       "verdict": "incorrect",
       "judgement_span": "開始液には、カリウムが含まれる。",
       "error_span": "開始液には、カリウムが含まれる。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-3"
       ]
@@ -238,7 +238,7 @@
       "verdict": "incorrect",
       "judgement_span": "維持液には、開始液よりもナトリウムが多く含まれる。",
       "error_span": "維持液には、開始液よりもナトリウムが多く含まれる。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-4"
       ]
@@ -252,6 +252,32 @@
       "covered_by": [
         "reason"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "静脈栄養の投与経路と輸液",
+      "rows": [
+        [
+          "末梢静脈",
+          "高浸透圧の液に制約がある・脂肪乳剤は投与可能"
+        ],
+        [
+          "中心静脈",
+          "高濃度の栄養輸液が可能・カテーテル感染に注意"
+        ],
+        [
+          "開始液",
+          "一般にカリウムなし"
+        ],
+        [
+          "維持液",
+          "一般に開始液よりナトリウムが少ない"
+        ]
+      ],
+      "caption": "投与経路と製剤の組成を区別",
+      "after_segment": "reason"
     }
   ]
 }
