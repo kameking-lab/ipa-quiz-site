@@ -104,7 +104,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつ。穴の深さは、先端の円すいの頂点までではなく、円筒部が終わるところまでです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "穴の深さは穴軸に沿って、入口から円筒部の終端まで示します。",
+      "say": "「図ビーが穴の深さを正しく示す」とありました。止まり穴は、材料を突き抜けない穴です。穴の奥のとがった部分はドリルの先端の形です。深さは、穴の軸に沿い、同じ太さの円筒部が終わる位置までを測ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "図ビーはドリル先端の円すい部分まで含めているため不適切です。",
+      "say": "入口から軸に沿って測り、奥のとがった部分を深さの数字に含めません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -136,15 +136,15 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "傾斜した穴について、穴の深さを適切に指示しているのは図Bである。",
-      "error_span": "傾斜した穴について、穴の深さを適切に指示しているのは図Bである。",
+      "judgement_span": "指示しているのは図B",
+      "error_span": "指示しているのは図B",
       "reason_mode": "omitted_trivial",
       "covered_by": "s09"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "傾斜した穴について、穴の深さを適切に指示しているのは図Bである。",
+      "judgement_span": "指示しているのは図B",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s09"
@@ -173,6 +173,23 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "止まり穴の深さの読み方",
+      "rows": [
+        [
+          "方向",
+          "傾いた穴の軸と平行"
+        ],
+        [
+          "終点",
+          "円筒部の終わり、円すいの先端を除く"
+        ]
+      ]
     }
   ]
 }

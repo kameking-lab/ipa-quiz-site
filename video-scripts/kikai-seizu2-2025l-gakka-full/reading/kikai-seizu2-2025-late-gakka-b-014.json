@@ -112,7 +112,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。かみ合う一対のハイポイドギヤです。",
+      "say": "正解はニ。ハイポイドギヤでは、2本の中心軸が同じ平面上にありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ハイポイドギヤは軸が交差しない食い違い軸の歯車です。",
+      "say": "ニの「ハイポイドギヤ」は、2本の軸が平行でも交差でもない食い違い軸です。一方の軸をずらすため、同じ平面に収まりません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -133,7 +133,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。かさ歯車は交差する軸間で用います。",
+      "say": "イの「かさ歯車」は、円すいに似た形で軸が交差します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -143,7 +143,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。まがりばかさ歯車も交差する軸間で用います。",
+      "say": "ロの「まがりばかさ歯車」も、歯は曲がっていますが軸は交差します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。平歯車は平行軸間で用います。",
+      "say": "ハの「平歯車」は、軸同士が平行です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "平行軸、同じ平面上で交差する軸、同じ平面にない食い違い軸を区別します。",
+      "say": "軸が平行か交差するなら同じ平面にあり、ハイポイドの軸は食い違っています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -200,8 +200,29 @@
       "verdict": "correct",
       "judgement_span": "かみ合う一対のハイポイドギヤ",
       "error_span": "かみ合う一対のハイポイドギヤ",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "歯車の中心軸の位置",
+      "rows": [
+        [
+          "かさ歯車・まがりばかさ歯車",
+          "交差"
+        ],
+        [
+          "平歯車",
+          "平行"
+        ],
+        [
+          "ハイポイドギヤ",
+          "食い違い"
+        ]
+      ]
     }
   ]
 }
