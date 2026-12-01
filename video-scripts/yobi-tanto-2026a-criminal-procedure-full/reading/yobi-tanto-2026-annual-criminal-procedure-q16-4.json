@@ -154,7 +154,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。誤っている、という選択肢です。",
+      "say": "正解は2番。灰皿を示すのに裁判長の許可が必要だという記述は誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "誤り。書面又は物の成立、同一性その他これに準ずる事項について証人を尋問する場合において必要があるときは、裁判長の許可なくその書面又は物を示すことができる、刑事訴訟規則199条の10第1項。証拠調べを終えていない物は、あらかじめ相手方に閲覧の機会を与える必要があるが、同条2項、灰皿は弁護人に開示済みです。",
+      "say": "エは、証人に灰皿を見せ、事件で使われたものと同じかを聞く場面です。品物を特定するために必要なら、裁判長の許可を受けずに示せます。まだ裁判所が調べ終えていない品物なら、相手側に先に見せる必要があります。この事例では、灰皿は弁護側に開示されています。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -176,7 +176,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "主尋問の例外と、物や供述を証人に示す手続は別々に判断します。",
+      "say": "品物が同じものかを確かめる提示では、相手に前もって見る機会を与えたかを確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -187,7 +187,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "正しい",
+      "judgement_span": "裁判長の許可がなければ許されない",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
@@ -195,10 +195,28 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "誤っている",
+      "judgement_span": "裁判長の許可がなければ許されない",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "灰皿の同一性を確かめる",
+      "rows": [
+        [
+          "事前",
+          "弁護側は灰皿を確認できる"
+        ],
+        [
+          "尋問",
+          "証人に同じ灰皿かを確かめる"
+        ]
+      ],
+      "caption": "同一性を確認する提示には裁判長の許可は不要"
     }
   ]
 }

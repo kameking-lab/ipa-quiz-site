@@ -154,7 +154,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。誤っている、という選択肢です。",
+      "say": "正解は2番。裁判長が許可しても、記憶を戻すために供述調書は見せられません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "誤り。記憶喚起のための提示は裁判長の許可を受けて行うが、示すことができる書面からは、供述を録取した書面、が除かれている、刑事訴訟規則199条の11第1項。ブイの検察官に対する供述調書は供述録取書であり、その内容が証言に不当な影響を及ぼすおそれがあるから、裁判長の許可があっても記憶喚起のために示すことはできない。",
+      "say": "オは、証人が思い出せないことを、以前に検察官へ話した内容の記録を見せて思い出させる場面です。記憶を呼び起こす資料を示すには、原則として裁判長の許可がいります。ただし、話した内容を書き取った供述調書は、その資料には含まれません。見せた内容に、証人の答えが引っ張られるおそれがあるためです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -176,7 +176,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "主尋問の例外と、物や供述を証人に示す手続は別々に判断します。",
+      "say": "記憶を確かめる資料には、証人自身の以前の供述を書き取った書面を使えません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -187,7 +187,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "正しい",
+      "judgement_span": "裁判長の許可があれば許される",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
@@ -195,7 +195,7 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "誤っている",
+      "judgement_span": "裁判長の許可があれば許される",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -206,6 +206,24 @@
       "literal": "V",
       "meaning": "英字の記号または略語",
       "reading": "ブイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "証人の記憶を呼び起こす資料",
+      "rows": [
+        [
+          "許可がある場合",
+          "資料を示せることがある"
+        ],
+        [
+          "供述調書",
+          "記憶喚起のためには提示できない"
+        ]
+      ],
+      "caption": "過去の供述の記録には別の制限がある"
     }
   ]
 }

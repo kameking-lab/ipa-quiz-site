@@ -130,7 +130,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。正しいです。",
+      "say": "正解は1番。事件のことを知っていると認められる人にも、職務質問ができます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -141,7 +141,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "正しい。警察官職務執行法2条1項は、犯罪を犯した等と疑うに足りる相当な理由のある者のほか、既に行われた犯罪について、若しくは犯罪が行われようとしていることについて知つていると認められる者、も職務質問の対象としている。",
+      "say": "イは、すでに起きた犯罪について事情を知る人にも、警察官が質問できるという記述です。職務質問は、疑われている本人だけを対象にした仕組みではありません。例えば、現場の様子を見ていたと認められる人にも、事情を聞けます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -152,7 +152,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "職務質問の要件と、それに付随する措置の限度を分けて考えます。",
+      "say": "職務質問の対象には、犯罪を疑われる人と、犯罪の事情を知っていると認められる人が含まれます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "正しい",
+      "judgement_span": "既に行われた犯罪について知っていると認められる者",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -171,10 +171,28 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "誤っている",
+      "judgement_span": "既に行われた犯罪について知っていると認められる者",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "職務質問を受ける人",
+      "rows": [
+        [
+          "疑われる人",
+          "犯罪に関わったと疑う相当な理由がある"
+        ],
+        [
+          "事情を知る人",
+          "犯罪について知っていると認められる"
+        ]
+      ],
+      "caption": "本人が犯罪を疑われているとは限らない"
     }
   ]
 }

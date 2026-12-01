@@ -324,7 +324,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ウ、エの組合せです。",
+      "say": "正解は4番。窃盗も含めた勾留請求のウと、前科を考慮できるというエが正しいです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -335,7 +335,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ウの記述。逮捕前置主義、刑事訴訟法207条1項、204条以下、は勾留請求の対象事実について逮捕が先行していることを求めるが、逮捕事実、住居侵入、に未逮捕の事実、窃盗、を付加して勾留を請求することは、逮捕事実について司法審査を経る機会が確保され、被疑者に不利益もないから許されると解されている。エの記述。甲は住居侵入、窃盗罪の実刑前科があり、刑の執行終了後わずか1か月で同種犯行に及んでいるから、再犯として刑が加重され、刑法56条、57条、重い実刑が見込まれる。",
+      "say": "勾留は、捜査や裁判に必要なとき、裁判官の判断で身柄を拘束する手続です。4番のウでは、住居侵入で逮捕された後、同じ機会の窃盗も分かりました。この事例では、逮捕の理由だった住居侵入を含めた上で、密接に関係する窃盗も加えて勾留を求められます。エは、以前の同種の事件で刑を終えてから1か月しか経っていないことです。また重い刑になる可能性があり、逃げるおそれを判断するときの事情の1つにできます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -346,7 +346,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ア、現行犯逮捕に事前の被疑事実告知義務はない、イ、48時間は身体拘束時から起算、はいずれも誤り。",
+      "say": "1番のアは、現行犯でも逮捕前に犯罪事実の要点を告げなければならないという記述です。その事前の告知は必要ありません。イは、先に身柄を拘束され、その後に担当の警察官が受け取った場合に、後の時点から48時間を数えるとしています。48時間は、身体を拘束した時から数えます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -357,7 +357,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、アは現行犯逮捕に事前告知の義務がない点、オは延長回数を1回に限る点で誤り。",
+      "say": "2番は、現行犯逮捕の前に告知するというアと、勾留を1回しか延長できないというオです。やむを得ないとき、延長は合計10日までです。その範囲で、延長は複数回になることもあります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -368,7 +368,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、エは正しいが、イは48時間の起算点をワイが受け取った時とする点で刑事訴訟法203条1項に反する。",
+      "say": "3番は、引き渡されてから48時間を数えるというイと、逃げるおそれの判断についてのエです。エは正しいですが、イの時計が動き出すのは、最初に身柄を拘束した時です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -379,7 +379,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、ウは正しいが、オは勾留延長を1回に限る点で刑事訴訟法208条2項に反する、通算10日以内なら複数回可。",
+      "say": "5番は、窃盗を含めて勾留を求めるウと、勾留の延長を1回に限るオです。ウは正しいですが、オの延長の限度は回数ではなく、合計の日数で決まります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -390,7 +390,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "逮捕に入った根拠と、続く勾留の要件や時間の制約を順に確かめます。",
+      "say": "逮捕から勾留に進むときは、対象となる事実、時間の起点、延長できる日数を確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -402,23 +402,23 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア イ",
-      "error_span": "ア イ",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア オ",
-      "error_span": "ア オ",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イ エ",
-      "error_span": "イ エ",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-4"
     },
@@ -434,7 +434,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ウ オ",
-      "error_span": "ウ オ",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-5"
     }
@@ -454,6 +454,31 @@
       "literal": "Y",
       "meaning": "英字の記号または略語",
       "reading": "ワイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "timeline",
+      "title": "逮捕後の時間の数え方",
+      "rows": [
+        [
+          "身体拘束",
+          "警察から検察官への送致は48時間以内"
+        ],
+        [
+          "勾留請求",
+          "起訴前の勾留は請求から原則10日"
+        ],
+        [
+          "やむを得ない場合",
+          "延長は通算10日以内"
+        ]
+      ],
+      "caption": "送致の時計は最初の身体拘束から進む"
     }
   ]
 }

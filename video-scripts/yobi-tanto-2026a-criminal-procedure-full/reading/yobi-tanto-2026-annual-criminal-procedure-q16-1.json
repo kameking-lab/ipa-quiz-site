@@ -466,7 +466,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。正しいです。",
+      "say": "正解は1番。証人が被告人の妻かを確かめる質問は許されます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -477,7 +477,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "正しい。主尋問では原則として誘導尋問は許されないが、証人の身分、経歴、交友関係等で、実質的な尋問に入るに先立って明らかにする必要のある準備的な事項に関するときは例外的に許される、刑事訴訟規則199条の3第3項ただし書1号。被告人の妻であるかという身分の確認はこれに当たります。",
+      "say": "尋問した側が望む答えを示す質問を、誘導尋問といいます。アは、証人に、被告人の妻ですねと聞く場面です。証人を呼んだ側が質問するとき、誘導は原則として認められません。ただし、本題に入る前に身分や関係を確かめる質問は許されます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -488,7 +488,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "主尋問の例外と、物や供述を証人に示す手続は別々に判断します。",
+      "say": "答えを含む質問でも、本題の前に証人の身分を確認する場合は例外です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -499,7 +499,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "正しい",
+      "judgement_span": "実質的な尋問に入るに先立って明らかにする必要のある準備的な事項",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -507,7 +507,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "誤っている",
+      "judgement_span": "実質的な尋問に入るに先立って明らかにする必要のある準備的な事項",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
@@ -528,6 +528,24 @@
       "literal": "V",
       "meaning": "英字の記号または略語",
       "reading": "ブイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "証人への誘導尋問",
+      "rows": [
+        [
+          "本題の主尋問",
+          "原則として禁止"
+        ],
+        [
+          "身分などの準備事項",
+          "必要なら例外として可能"
+        ]
+      ],
+      "caption": "妻かどうかは準備として答えを示して聞ける"
     }
   ]
 }

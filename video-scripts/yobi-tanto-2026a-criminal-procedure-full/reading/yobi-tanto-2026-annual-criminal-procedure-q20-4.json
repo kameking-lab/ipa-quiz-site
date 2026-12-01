@@ -130,7 +130,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。誤っている、という選択肢です。",
+      "say": "正解は2番。場合によっては、近くの警察署などに同行を求められます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -141,7 +141,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "誤り。警察官は、その場で質問することが本人に対して不利であり、又は交通の妨害になると認められる場合には、付近の警察署、派出所、駐在所に同行することを求めることができる、警察官職務執行法2条2項。もっとも、本人は意に反して連行されず、答弁を強要されない、同条3項。",
+      "say": "エは、その場で質問はできても、近くの警察署に一緒に来てほしいとは言えない、としています。人前で質問すると本人に不利になったり、交通の妨げになったりする場合があります。そのときは、近くの警察署などへの同行を求められます。応じるかどうかは、本人が決めます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -152,7 +152,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "職務質問の要件と、それに付随する措置の限度を分けて考えます。",
+      "say": "同行を求められる場合でも、本人の意思に反して連れて行くことはできません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "正しい",
+      "judgement_span": "付近の警察署に同行することを求めることはできない",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
@@ -171,10 +171,28 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "誤っている",
+      "judgement_span": "付近の警察署に同行することを求めることはできない",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "職務質問と同行の求め",
+      "rows": [
+        [
+          "その場での質問",
+          "本人に不利でなく、交通の妨げにならない場合"
+        ],
+        [
+          "同行の求め",
+          "その場では本人に不利、または交通の妨げになる場合"
+        ]
+      ],
+      "caption": "本人の意思に反する連行はできない"
     }
   ]
 }
