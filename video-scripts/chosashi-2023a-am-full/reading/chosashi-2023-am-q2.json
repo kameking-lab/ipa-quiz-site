@@ -1,0 +1,505 @@
+{
+  "question_id": "chosashi-2023-am-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.moj.go.jp/content/001408935.pdf",
+    "answer_url": "https://www.moj.go.jp/content/001406404.pdf"
+  },
+  "original": {
+    "prompt": "次の〔図〕のとおりの地積測量図が備え付けられた土地を測量したところ、次の〔表〕のとおりの結果を得た。〔図〕の辺長及び形状により亡失点Ｐを復元した場合において、亡失点Ｐの座標値として最も近いものは、後記1から5までのうち、どれか。",
+    "conditions": [
+      "ただし、〔図〕は地積測量図の抜粋であり、Ｅ点はＡ点とＤ点を結ぶ直線上の点である。",
+      "〔表〕",
+      "| 点名 | Ｘ座標（ｍ） | Ｙ座標（ｍ） |",
+      "| Ａ | 51.22 | 53.46 |",
+      "| Ｂ | 81.22 | 61.46 |",
+      "| Ｃ | 省略 | 省略 |",
+      "| Ｄ | 省略 | 省略 |",
+      "| Ｅ | 省略 | 省略 |",
+      "| Ｐ | 亡失 | 亡失 |"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Ｘ＝69.21ｍ、Ｙ＝77.45ｍ"
+      },
+      {
+        "label_official": "2",
+        "text": "Ｘ＝69.21ｍ、Ｙ＝77.47ｍ"
+      },
+      {
+        "label_official": "3",
+        "text": "Ｘ＝69.22ｍ、Ｙ＝77.49ｍ"
+      },
+      {
+        "label_official": "4",
+        "text": "Ｘ＝69.23ｍ、Ｙ＝77.46ｍ"
+      },
+      {
+        "label_official": "5",
+        "text": "Ｘ＝69.23ｍ、Ｙ＝77.47ｍ"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "亡失点ピーの座標値として最も近いものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。亡失点の復元。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "figures[fig1]",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の、図、のとおりの地積測量図が備え付けられた土地を測量したところ、次の、表、のとおりの結果を得た。図、の辺長及び形状により亡失点Pを復元した場合において、亡失点Pの座標値として最も近いものは、後記1から5までのうち、どれか。",
+      "transform_codes": [
+        "oral_reference",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ただし、図、は地積測量図の抜粋であり、E点はA点とD点を結ぶ直線上の点である。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "問題の表です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-6",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "点名、X座標、m、Y座標、m。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-7",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "A、51点22、53点46。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-8",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "B、81点22、61点46。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-9",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "C、省略、省略。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-10",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "D、省略、省略。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-11",
+      "role": "condition",
+      "source_ref": "conditions[7]",
+      "say": "E、省略、省略。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-12",
+      "role": "condition",
+      "source_ref": "conditions[8]",
+      "say": "P、亡失、亡失。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-13",
+      "role": "figure_overview",
+      "source_ref": "figures[fig1]",
+      "say": "地積測量図。A、E、Dは一直線上。AE19点07メートル、ED16点80メートル、PE25点94メートル、PD32点79メートル、AB31点04メートル。Bから破線APに下ろした垂線長は19点21メートル。",
+      "transform_codes": [
+        "figure",
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-14",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、Xイコール69点21メートル、Yイコール77点45メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-15",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、Xイコール69点21メートル、Yイコール77点47メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-16",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、Xイコール69点22メートル、Yイコール77点49メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-17",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、Xイコール69点23メートル、Yイコール77点46メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-18",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、Xイコール69点23メートル、Yイコール77点47メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-19",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "亡失点ピーの座標値として最も近いものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-20",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。Xイコール69点21メートル、Yイコール77点47メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-21",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "地積は、登記に載る土地の面積です。方向角は、基準の方向から測った角度です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-22",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件です。エーの座標は51点22と53点46、ビーは81点22と61点46メートルです。辺エーイーは19点07、イーディーは16点80、ピーイーは25点94、ピーディーは32点79、エービーは31点04メートルです。ビーからエーピーまでの垂線は19点21メートルです。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-23",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、Xイコール69点21メートル、Yイコール77点47メートルという内容でした。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-24",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "なくなった境界点ピーは、イーとディーからの距離が分かります。イーを基準に2つの円を描きます。交点の位置を使うと、エーからピーは約30点00443メートルです。エービーの方向は座標の差から約14点93142度。ビーからエーピーへの垂線とエービーで角度を求めると約38点23431度です。両者を足すとエーピーの方向です。その距離を縦と横に分け、エーの座標に加えます。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-25",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、Xイコール69点21メートル、Yイコール77点45メートルという内容でした。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-26",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "該当しない。Xイコール69点20773メートル、Yイコール77点47473メートルに対し、Xイコール69点21メートル、Yイコール77点45メートルは一致せず、公式正答の2を選びます。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-27",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、Xイコール69点22メートル、Yイコール77点49メートルという内容でした。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-28",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "該当しない。Xイコール69点20773メートル、Yイコール77点47473メートルに対し、Xイコール69点22メートル、Yイコール77点49メートルは一致せず、公式正答の2を選びます。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-29",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、Xイコール69点23メートル、Yイコール77点46メートルという内容でした。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-30",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "該当しない。Xイコール69点20773メートル、Yイコール77点47473メートルに対し、Xイコール69点23メートル、Yイコール77点46メートルは一致せず、公式正答の2を選びます。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-31",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、Xイコール69点23メートル、Yイコール77点47メートルという内容でした。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-32",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "該当しない。Xイコール69点20773メートル、Yイコール77点47473メートルに対し、Xイコール69点23メートル、Yイコール77点47メートルは一致せず、公式正答の2を選びます。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-33",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "亡失点は分かっている点からの距離と方向で復元します。",
+      "transform_codes": [],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Ｘ＝69.21ｍ、Ｙ＝77.45ｍ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-25",
+        "reason-26"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "Ｘ＝69.21ｍ、Ｙ＝77.47ｍ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-23",
+        "reason-24"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "Ｘ＝69.22ｍ、Ｙ＝77.49ｍ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-27",
+        "reason-28"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "Ｘ＝69.23ｍ、Ｙ＝77.46ｍ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-29",
+        "reason-30"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "Ｘ＝69.23ｍ、Ｙ＝77.47ｍ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-31",
+        "reason-32"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": ".",
+      "meaning": "小数点",
+      "reading": "点"
+    },
+    {
+      "literal": "=",
+      "meaning": "式・単位・公表ラベルの読み",
+      "reading": "イコール"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "地積測量図。Ａ・Ｅ・Ｄは一直線上。ＡＥ19.07ｍ、ＥＤ16.80ｍ、ＰＥ25.94ｍ、ＰＤ32.79ｍ、ＡＢ31.04ｍ。Ｂから破線ＡＰに下ろした垂線長は19.21ｍ。",
+      "imageUrls": [
+        "/images/questions/chosashi/2023-am-q2-figure.png"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/chosashi/2023-am-q2-figure.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-22",
+        "reason-23",
+        "reason-24"
+      ],
+      "kind": "calc",
+      "title": "亡失点の復元",
+      "rows": [
+        [
+          "三角形から距離を復元",
+          "AP ≈ 30.00443 m"
+        ],
+        [
+          "APの方向角",
+          "14.93142° + 38.23431° ≈ 53.16573°"
+        ],
+        [
+          "Pの座標",
+          "X ≈ 69.20773 m、Y ≈ 77.47473 m"
+        ]
+      ],
+      "progressive": true,
+      "caption": "条件と求める値を順に確認",
+      "pinned_numbers": [
+        "A (51.22, 53.46) m",
+        "B (81.22, 61.46) m",
+        "AE 19.07 m",
+        "ED 16.80 m",
+        "PE 25.94 m",
+        "PD 32.79 m",
+        "AB 31.04 m",
+        "BからAP 19.21 m"
+      ]
+    }
+  ]
+}

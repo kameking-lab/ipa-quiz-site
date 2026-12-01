@@ -1,0 +1,433 @@
+{
+  "question_id": "chosashi-2023-am-q8",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.moj.go.jp/content/001408935.pdf",
+    "answer_url": "https://www.moj.go.jp/content/001406404.pdf"
+  },
+  "original": {
+    "prompt": "既知点Ａ、Ｂ、Ｃ、Ｄ及びＥから多角測量により新点Ｐの座標を求めたところ、次の〔表〕のとおりの結果を得た。新点ＰのＸ座標を簡易水平網平均計算で求めた最確値と最も近くなる路線は、後記1から5までのうち、どれか。",
+    "conditions": [
+      "ただし、水平角の閉合差の補正量については配分済みである。",
+      "〔表〕",
+      "| 路線 | Ｘ座標（ｍ） | 距離（ｍ） |",
+      "| Ａ→Ｐ | 1084.39 | 270 |",
+      "| Ｂ→Ｐ | 1084.43 | 450 |",
+      "| Ｃ→Ｐ | 1084.40 | 120 |",
+      "| Ｄ→Ｐ | 1084.42 | 360 |",
+      "| Ｅ→Ｐ | 1084.36 | 180 |"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Ａ→Ｐ"
+      },
+      {
+        "label_official": "2",
+        "text": "Ｂ→Ｐ"
+      },
+      {
+        "label_official": "3",
+        "text": "Ｃ→Ｐ"
+      },
+      {
+        "label_official": "4",
+        "text": "Ｄ→Ｐ"
+      },
+      {
+        "label_official": "5",
+        "text": "Ｅ→Ｐ"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "ピーのエックス座標の最確値に最も近い路線はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。簡易水平網平均。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "既知点A、B、C、D及びEから多角測量により新点Pの座標を求めたところ、次の、表、のとおりの結果を得た。新点PのX座標を簡易水平網平均計算で求めた最確値と最も近くなる路線は、後記1から5までのうち、どれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ただし、水平角の閉合差の補正量については配分済みである。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "問題の表です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "路線、X座標、m、距離、m。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-6",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "AからP、1084点39、270。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-7",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "BからP、1084点43、450。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-8",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "CからP、1084点40、120。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-9",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "DからP、1084点42、360。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-10",
+      "role": "condition",
+      "source_ref": "conditions[7]",
+      "say": "EからP、1084点36、180。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-11",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、AからP。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-12",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、BからP。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-13",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、CからP。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-14",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、DからP。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-15",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、EからP。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-16",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ピーのエックス座標の最確値に最も近い路線はどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-17",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。AからP。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-18",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件です。路線長はエー270、ビー450、シー120、ディー360、イー180メートルです。対応するエックス座標は、1084点39、1084点43、1084点40、1084点42、1084点36メートルです。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-19",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、AからPという内容でした。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-20",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "重みをつけるとは、平均への影響の大きさを変えることです。短い路線ほど影響を大きくするため、重みは1を路線長で割った値です。各エックス座標に重みを掛けて足します。重みの合計で割ると約1084点393934メートルです。最も近い1084点39メートルは、エーからピーへの路線です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-21",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、BからPという内容でした。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-22",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "BからPのX座標と最確値1084点393934メートルとの差は約0点036066メートル。AからPの差約0点003934メートルより大きいため該当しない。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-23",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、CからPという内容でした。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-24",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "CからPのX座標と最確値1084点393934メートルとの差は約0点006066メートル。AからPの差約0点003934メートルより大きいため該当しない。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-25",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、DからPという内容でした。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-26",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "DからPのX座標と最確値1084点393934メートルとの差は約0点026066メートル。AからPの差約0点003934メートルより大きいため該当しない。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-27",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、EからPという内容でした。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-28",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "EからPのX座標と最確値1084点393934メートルとの差は約0点033934メートル。AからPの差約0点003934メートルより大きいため該当しない。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-29",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "各路線の座標を、距離の逆数を重みにして平均します。",
+      "transform_codes": [],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "Ａ→Ｐ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-19",
+        "reason-20"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "Ｂ→Ｐ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-21",
+        "reason-22"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "Ｃ→Ｐ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-23",
+        "reason-24"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "Ｄ→Ｐ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-25",
+        "reason-26"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "Ｅ→Ｐ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-27",
+        "reason-28"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": ".",
+      "meaning": "小数点",
+      "reading": "点"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-18",
+        "reason-19",
+        "reason-20"
+      ],
+      "kind": "calc",
+      "title": "簡易水平網平均",
+      "rows": [
+        [
+          "重み",
+          "各路線について 1 ÷ 路線長"
+        ],
+        [
+          "重み付き平均",
+          "約1,084.393934 m"
+        ],
+        [
+          "差が最小",
+          "A：|1,084.39 − 1,084.393934| ≈ 0.003934 m"
+        ]
+      ],
+      "progressive": true,
+      "caption": "条件と求める値を順に確認",
+      "pinned_numbers": [
+        "A 270 m",
+        "B 450 m",
+        "C 120 m",
+        "D 360 m",
+        "E 180 m"
+      ]
+    }
+  ]
+}

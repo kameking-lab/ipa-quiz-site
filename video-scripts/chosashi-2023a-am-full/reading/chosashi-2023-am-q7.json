@@ -1,0 +1,371 @@
+{
+  "question_id": "chosashi-2023-am-q7",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.moj.go.jp/content/001408935.pdf",
+    "answer_url": "https://www.moj.go.jp/content/001406404.pdf"
+  },
+  "original": {
+    "prompt": "新点Ａの標高を求めるため、新点Ａから既知点Ｂに対して高低角＋3°00′及び斜距離384 . 00 ｍの観測結果を得た。新点Ａの標高に最も近い値は、後記1 から5 までのうち、どれか。ただし、新点Ａの機械高は1.60 ｍ、既知点Ｂの目標高は1.50 ｍ、既知点Ｂの標高は100.00 ｍ、両差は0.01 ｍとする。なお、ジオイドの起伏は考慮しないものとし、斜距離は、気象補正、器械定数補正及び反射定数補正が行われているものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "79.79ｍ"
+      },
+      {
+        "label_official": "2",
+        "text": "79.80ｍ"
+      },
+      {
+        "label_official": "3",
+        "text": "79.81ｍ"
+      },
+      {
+        "label_official": "4",
+        "text": "79.99ｍ"
+      },
+      {
+        "label_official": "5",
+        "text": "80.01ｍ"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "新点エーの標高に最も近い値はどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。間接水準測量。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "新点Aの標高を求めるため、新点Aから既知点Bに対して高低角プラス3度00分及び斜距離384点00メートルの観測結果を得た。新点Aの標高に最も近い値は、後記1から5までのうち、どれか。ただし、新点Aの機械高は1点60メートル、既知点Bの目標高は1点50メートル、既知点Bの標高は100点00メートル、両差は0点01メートルとする。なお、ジオイドの起伏は考慮しないものとし、斜距離は、気象補正、器械定数補正及び反射定数補正が行われているものとする。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、79点79メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、79点80メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、79点81メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、79点99メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、80点01メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "新点エーの標高に最も近い値はどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。79点79メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件です。エーからビーを見た角度はプラス3度、斜距離384メートル。機械高1点60メートル、目標高1点50メートル、ビーの標高100メートル、両差0点01メートルです。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、79点79メートルという内容でした。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "斜めの距離に3度のサインを掛けると、視線の上下の差になります。その約20点09701メートルに機械高を足し、目標高を引き、両差0点01メートルを足します。ビーの地面はエーより約20点20701メートル高いと分かりました。ビーの標高100メートルから引くと、エーは約79点79メートルです。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、79点80メートルという内容でした。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "該当しない。Aの標高79点79299メートルに対し、79点80メートルは一致せず、公式正答の1を選びます。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、79点81メートルという内容でした。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "該当しない。Aの標高79点79299メートルに対し、79点81メートルは一致せず、公式正答の1を選びます。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-17",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、79点99メートルという内容でした。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-18",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "該当しない。Aの標高79点79299メートルに対し、79点99メートルは一致せず、公式正答の1を選びます。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-19",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、80点01メートルという内容でした。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-20",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "該当しない。Aの標高79点79299メートルに対し、80点01メートルは一致せず、公式正答の1を選びます。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-21",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "高低角が正なので、観測先のBの方が高いことにも注意します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "79.79ｍ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11",
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "79.80ｍ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13",
+        "reason-14"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "79.81ｍ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-15",
+        "reason-16"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "79.99ｍ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-17",
+        "reason-18"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "80.01ｍ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-19",
+        "reason-20"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": ".",
+      "meaning": "小数点",
+      "reading": "点"
+    },
+    {
+      "literal": "°",
+      "meaning": "式・単位・公表ラベルの読み",
+      "reading": "度"
+    },
+    {
+      "literal": "′",
+      "meaning": "式・単位・公表ラベルの読み",
+      "reading": "分"
+    },
+    {
+      "literal": "+",
+      "meaning": "式・単位・公表ラベルの読み",
+      "reading": "プラス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-10",
+        "reason-11",
+        "reason-12"
+      ],
+      "kind": "calc",
+      "title": "間接水準測量",
+      "rows": [
+        [
+          "視線の高さの差",
+          "384 × sin 3° ≈ 20.09701 m"
+        ],
+        [
+          "2地点の標高差",
+          "20.09701 + 1.60 − 1.50 + 0.01 ≈ 20.20701 m"
+        ],
+        [
+          "Aの標高",
+          "100 − 20.20701 ≈ 79.79 m"
+        ]
+      ],
+      "progressive": true,
+      "caption": "条件と求める値を順に確認",
+      "pinned_numbers": [
+        "高低角 +3°00′",
+        "斜距離 384.00 m",
+        "Aの機械高 1.60 m",
+        "Bの目標高 1.50 m",
+        "Bの標高 100.00 m",
+        "両差 0.01 m"
+      ]
+    }
+  ]
+}
