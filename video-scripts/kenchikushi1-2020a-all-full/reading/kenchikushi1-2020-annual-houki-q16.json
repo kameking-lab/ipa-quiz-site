@@ -7,31 +7,31 @@
     "law_reference_date": "2020-01-01"
   },
   "original": {
-    "prompt": "No.16　準耐火建築物の建蔽率",
+    "prompt": "図のような敷地において、準耐火建築物を新築する場合、建築基準法上、建築することができる建築面積の最大のものは、次のうちどれか。ただし、図に記載されているものを除き、地域、地区等及び特定行政庁の指定、許可等は考慮しないものとする。",
     "conditions": [],
     "choices": [
       {
         "label_official": "1",
-        "text": "323 m2"
+        "text": "323 m²"
       },
       {
         "label_official": "2",
-        "text": "380 m2"
+        "text": "380 m²"
       },
       {
         "label_official": "3",
-        "text": "437 m2"
+        "text": "437 m²"
       },
       {
         "label_official": "4",
-        "text": "460 m9"
+        "text": "460 m²"
       }
     ],
     "answer_official_label": "3"
   },
   "ask": {
-    "text": "準耐火建築物の建蔽率について、条件に合うものを1つ選んでください。",
-    "direction": "other",
+    "text": "建築基準法について、できるものを1つ選んでください。",
+    "direction": "correct",
     "selection": "one"
   },
   "segments": [
@@ -59,7 +59,7 @@
       "id": "q16.03",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "No.16 準耐火建築物の建蔽率。",
+      "say": "図のような敷地において、準耐火建築物を新築する場合、建築基準法上、建築することができる建築面積の最大のものは、次のうちどれか。ただし、図に記載されているものを除き、地域、地区等及び特定行政庁の指定、許可等は考慮しないものとする。",
       "transform_codes": [
         "format",
         "label",
@@ -72,7 +72,7 @@
       "id": "q16.04",
       "role": "figure_overview",
       "source_ref": "figure-1",
-      "say": "学科III、法規、 No.16 公式問題冊子 10ページ。",
+      "say": "敷地は東西30メートル、南北20メートルです。西側20メートル分が建蔽率60パーセントの準住居地域と準防火地域、東側10メートル分が建蔽率50パーセントの第一種住居地域です。西側は幅8メートルの道路に接し、南側は幅2メートルの42条2項道路に接します。特定行政庁の角地の指定があり、南の道路は現況の中心線が基準です。",
       "transform_codes": [
         "figure",
         "oral_reference"
@@ -122,7 +122,7 @@
       "id": "q16.08",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。460 エム9。",
+      "say": "4番。460 平方メートル。",
       "transform_codes": [
         "label",
         "format",
@@ -135,7 +135,7 @@
       "id": "q16.09",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "準耐火建築物の建蔽率について、条件に合うものを1つ選んでください。",
+      "say": "建築基準法について、できるものを1つ選んでください。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -157,7 +157,7 @@
       "id": "q16.11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、437 平方メートル、という内容でした。指定建蔽率が異なる区域ごとに敷地面積を分け、準防火地域での緩和条件を考慮してから、建築可能な面積を合計します。",
+      "say": "3番は、437 平方メートル、という内容でした。建蔽率は、敷地に対して建物が地面を覆ってよい割合です。南側は幅2メートルの道路の中心から2メートル下がるため、敷地から1メートル分を引きます。残る奥行きは19メートルです。西側は20掛ける19で380平方メートルです。東側は10掛ける19で190平方メートルです。敷地の過半が準防火地域で、準耐火の緩和を受けます。角地の緩和も加わり、建蔽率は西側80パーセント、東側70パーセントです。380の80パーセントは304、190の70パーセントは133です。304と133を足して437平方メートルです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -181,7 +181,7 @@
       "id": "q16.13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "指定建蔽率が異なる区域ごとに敷地面積を分け、準防火地域での緩和条件を考慮してから、建築可能な面積を合計します。",
+      "say": "304と133を足して437平方メートルです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -194,8 +194,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "323 m2",
-      "error_span": "323 m2",
+      "judgement_span": "323 m²",
+      "error_span": "323 m²",
       "reason_mode": "detailed",
       "covered_by": [
         "q16.12"
@@ -204,7 +204,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "380 m2",
+      "judgement_span": "380 m²",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
@@ -214,7 +214,7 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "437 m2",
+      "judgement_span": "437 m²",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -224,7 +224,7 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "460 m9",
+      "judgement_span": "460 m²",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
@@ -234,19 +234,14 @@
   ],
   "symbols": [
     {
-      "literal": "(法規)",
-      "meaning": "補足を区切って読む",
-      "reading": "法規"
+      "literal": "²",
+      "meaning": "指数",
+      "reading": "の2乗"
     },
     {
-      "literal": "m2",
+      "literal": "mの2乗",
       "meaning": "単位",
       "reading": "平方メートル"
-    },
-    {
-      "literal": "m",
-      "meaning": "文字の読み方",
-      "reading": "エム"
     },
     {
       "literal": "「",
@@ -284,7 +279,7 @@
         ],
         [
           "判断の根拠",
-          "指定建蔽率が異なる区域ごとに敷地面積を分け、準防火地域での緩和条件を考慮してから"
+          "建蔽率は、敷地に対して建物が地面を覆ってよい割合です"
         ]
       ]
     },
@@ -293,7 +288,7 @@
       "kind": "compare",
       "title": "準耐火建築物の建蔽率",
       "rows": [],
-      "error_span": "323 m2",
+      "error_span": "323 m²",
       "caption": "準耐火建築物の建蔽率について、原本の設問で選ぶべき条件と記述が一致しません"
     }
   ]
