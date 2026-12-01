@@ -76,7 +76,7 @@
       "id": "reveal-6",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。架構式構造は、柱と梁などの骨組みで力を支える構造です。",
       "transform_codes": [
         "label"
       ],
@@ -86,7 +86,7 @@
       "id": "reason-7",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "架構式構造は柱と梁などで骨組を構成して荷重を支える構造形式です。鉄筋と型枠を組んでコンクリートを打つという施工手順を指す名称ではありません。",
+      "say": "問題は、鉄筋と型枠を組んでからコンクリートを流す手順を説明しています。架構式という言葉で決まるのは、どんな骨組みで建物を支えるかです。材料を流す順番が同じでも、柱や梁で支えるかは別に確かめます。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -94,7 +94,7 @@
       "id": "summary-8",
       "role": "summary",
       "source_ref": "choices[×]",
-      "say": "架構式は、柱や梁の骨組で荷重を支える構造形式です。",
+      "say": "架構式構造を判断するときは、骨組みでどのように力を受けるかを見ます。",
       "transform_codes": [],
       "choice_label": "×"
     }
@@ -103,8 +103,8 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "正しい",
-      "error_span": "正しい",
+      "judgement_span": "鉄筋や型枠で組み、コンクリートを流し込んで",
+      "error_span": "鉄筋や型枠で組み、コンクリートを流し込んで",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-7"
@@ -113,11 +113,28 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "誤り",
+      "judgement_span": "鉄筋や型枠で組み、コンクリートを流し込んで",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-7"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-7",
+      "kind": "compare",
+      "title": "建築物の構造と施工の違い",
+      "rows": [
+        [
+          "架構式",
+          "柱と梁などの骨組みで力を支える"
+        ],
+        [
+          "記述の施工手順",
+          "鉄筋と型枠を組んでコンクリートを流す"
+        ]
       ]
     }
   ]

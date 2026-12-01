@@ -125,7 +125,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。35です。",
+      "say": "正解はロ。特記がなければ、直線に埋め込む長さは直径の35倍以上です。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "設計基準強度が21ニュートン毎平方ミリメートルのコンクリートで、エスディー345の異形鉄筋を直線定着します。この条件で特記がなければ、定着長さは鉄筋の径ディーの35倍以上です。",
+      "say": "定着とは、鉄筋が抜けずに力を伝えられるよう、コンクリートに埋め込むことです。問題は、強度が21ニュートン毎平方ミリメートルのコンクリートに、エスディー345を直線で埋めます。この組合せで特記がなければ、鉄筋の径の35倍以上を取ります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -143,7 +143,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "直線定着に必要な長さは、鉄筋の種類とコンクリートの設計基準強度で変わります。",
+      "say": "定着長さの倍率は、コンクリートの強度と鉄筋の種類を組み合わせて読みます。",
       "transform_codes": [],
       "choice_label": "ロ"
     }
@@ -153,7 +153,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "40",
-      "error_span": "40",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -173,7 +173,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "30",
-      "error_span": "30",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -183,7 +183,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "25",
-      "error_span": "25",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -230,6 +230,27 @@
       "literal": "/",
       "reading": "、",
       "meaning": "記号の読み"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "SD345の直線定着",
+      "rows": [
+        [
+          "コンクリートの設計基準強度",
+          "21 N/mm²"
+        ],
+        [
+          "鉄筋",
+          "SD345"
+        ],
+        [
+          "特記がない場合の定着長さ",
+          "35d以上"
+        ]
+      ]
     }
   ]
 }

@@ -76,7 +76,7 @@
       "id": "reveal-6",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しいです。",
+      "say": "正解はまる。型枠の板の間隔を保つために、セパレータを使います。",
       "transform_codes": [
         "label"
       ],
@@ -86,7 +86,7 @@
       "id": "reason-7",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "セパレータは相対する型枠の間隔を保持し、コンクリート部材の所定の厚さを確保する金物です。型枠寸法を保つ用途という説明は適切です。",
+      "say": "型枠は、コンクリートが固まる前に形を保つ板です。向かい合う板の間隔が変わると、できる壁などの厚さも変わります。セパレータは、板の間が広がったり狭まったりしないように使う部品です。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -94,7 +94,7 @@
       "id": "summary-8",
       "role": "summary",
       "source_ref": "choices[○]",
-      "say": "セパレータは、向かい合う型枠の間隔を所定の寸法に保ちます。",
+      "say": "コンクリートの厚さを予定どおりにするため、型枠の板の間隔を保ちます。",
       "transform_codes": [],
       "choice_label": "○"
     }
@@ -103,7 +103,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "正しい",
+      "judgement_span": "型枠寸法を正しく保つ",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -113,11 +113,28 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "誤り",
-      "error_span": "誤り",
+      "judgement_span": "型枠寸法を正しく保つ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-7"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-7",
+      "kind": "steps",
+      "title": "型枠どうしの間隔を保つ",
+      "rows": [
+        [
+          "流し込む前",
+          "向かい合う型枠を所定の距離に置く"
+        ],
+        [
+          "セパレータ",
+          "板の間隔を保ち、部材の厚さを確保"
+        ]
       ]
     }
   ]

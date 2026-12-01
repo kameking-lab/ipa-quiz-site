@@ -106,7 +106,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。つり足場の上では、脚立を用いて作業してもよいです。",
+      "say": "正解はロ。つり足場の上で脚立を使って作業することはできません。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "つり足場上で脚立を用いてよいとする記述が誤りです。不安定な足場の上でさらに足元を高くしません。",
+      "say": "つり足場は、上からつった足場です。ロは、その上に脚立を置いて作業してもよいという記述です。足場の上でさらに足元を高くすると、安定しにくくなり、落ちる危険が増します。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -124,7 +124,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "つり足場の床幅とすき間についての条件は適切です。",
+      "say": "イのつり足場の床幅40センチメートル以上、すき間なしは、安全に立てる床の条件です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -132,7 +132,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "単管足場の建地間の積載荷重の限度として、本問では適切です。",
+      "say": "ハは単管足場の建地間の積載荷重を400キログラムまでとしています。設問で問う上限です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -140,7 +140,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "建地間の積載荷重が対象とする範囲の説明は適切です。",
+      "say": "ニの建地とは、足場の縦向きの支柱です。隣り合う4本の範囲にある床で、どれだけ載せるかを示します。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -148,7 +148,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "足場では作業方法、作業床の寸法、積載荷重をそれぞれ確認します。",
+      "say": "つり足場の上では、脚立を加えて作業する方法は認められていません。",
       "transform_codes": [],
       "choice_label": "ロ"
     }
@@ -158,8 +158,8 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "つり足場の作業床は、幅を40cm以上とし、かつ、すき間がないようにする。",
-      "error_span": "つり足場の作業床は、幅を40cm以上とし、かつ、すき間がないようにする。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
       ]
@@ -178,8 +178,8 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "単管足場の建地間の積載荷重は、400kgを限度とする。",
-      "error_span": "単管足場の建地間の積載荷重は、400kgを限度とする。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
       ]
@@ -188,8 +188,8 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "単管足場の建地間の積載荷重とは、隣合う4本の建地で囲まれた作業床に積載し得る荷重をいう。",
-      "error_span": "単管足場の建地間の積載荷重とは、隣合う4本の建地で囲まれた作業床に積載し得る荷重をいう。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
       ]
@@ -205,6 +205,27 @@
       "literal": "0kg",
       "reading": "0キログラム",
       "meaning": "数値の単位"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "つり足場と単管足場の条件",
+      "rows": [
+        [
+          "つり足場の作業床",
+          "幅40 cm以上、すき間なし"
+        ],
+        [
+          "つり足場の上",
+          "脚立は使用しない"
+        ],
+        [
+          "単管足場の建地間",
+          "設問の積載荷重の限度は400 kg"
+        ]
+      ]
     }
   ]
 }

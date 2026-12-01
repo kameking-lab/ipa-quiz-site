@@ -108,7 +108,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。鉄筋の最外径の1.25倍以上とするという記述です。",
+      "say": "正解はロ。鉄筋の最外径に1.25を掛けるとした説明が不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "鉄筋の最外径の1.25倍という条件は不適切です。粗骨材の最大寸法に掛ける倍率と混同しています。",
+      "say": "鉄筋のあきとは、となりの鉄筋の表面との間のすき間です。コンクリートが間を通るようにつくります。ロは最外径に1.25を掛けていますが、1.25を掛ける対象は、コンクリートの中で大きい石などの最大寸法です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -126,7 +126,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "呼び名の数値の1.5倍という条件は、本問では適切です。",
+      "say": "イの、鉄筋の呼び名の数値の1.5倍以上という条件は、この設問では適切です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -134,7 +134,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "粗骨材の最大寸法の1.25倍以上という条件は適切です。",
+      "say": "ハの粗骨材の最大寸法は、通す石の大きさです。1.25倍以上のあきが必要という説明は適切です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -142,7 +142,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "25ミリメートル以上を確保するという条件は適切です。",
+      "say": "ニの25ミリメートル以上は、鉄筋のあきそのものの下限です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -152,7 +152,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "異形鉄筋のあきは、呼び名、骨材寸法、絶対寸法による条件を合わせて確認します。",
+      "say": "倍率だけで覚えず、鉄筋の太さと、骨材の最大寸法のどちらに掛けるかを確認します。",
       "transform_codes": [],
       "choice_label": "ロ"
     }
@@ -162,8 +162,8 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "鉄筋の呼び名の数値の1.5倍以上とする。",
-      "error_span": "鉄筋の呼び名の数値の1.5倍以上とする。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
       ]
@@ -182,8 +182,8 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "コンクリートの粗骨材の最大寸法の1.25倍以上とする。",
-      "error_span": "コンクリートの粗骨材の最大寸法の1.25倍以上とする。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
       ]
@@ -192,8 +192,8 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "25mm以上とする。",
-      "error_span": "25mm以上とする。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
       ]
@@ -219,6 +219,27 @@
       "literal": "5mm",
       "reading": "5ミリメートル",
       "meaning": "数値の単位"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "compare",
+      "title": "異形鉄筋のあきの条件",
+      "rows": [
+        [
+          "鉄筋の呼び名",
+          "数値の1.5倍以上"
+        ],
+        [
+          "粗骨材の最大寸法",
+          "1.25倍以上"
+        ],
+        [
+          "寸法の下限",
+          "25 mm以上"
+        ]
+      ]
     }
   ]
 }

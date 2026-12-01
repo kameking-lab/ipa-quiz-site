@@ -105,7 +105,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。透水性の大きいせき板による被覆を行い、コンクリート面を保護するという記述です。",
+      "say": "正解はロ。水を通しやすいせき板で覆うという説明が不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "透水性の大きいせき板を養生用の被覆にするという記述が不適切です。水分が失われないように保護します。",
+      "say": "初期養生とは、打ち込んだコンクリートが強くなるまで、水分や温度などを保つことです。ロのように水を通しやすい材料で覆うと、コンクリートから水分が逃げやすくなります。固まる反応には水が必要なので、表面の水分を保つようにします。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -123,7 +123,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "直射日光による乾燥を防ぐ養生は適切です。",
+      "say": "イの直射日光を受ける面は、表面が乾きやすくなります。乾燥を防ぐ養生が必要です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -131,7 +131,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "温度の確保に関する記述は、この設問では適切とされています。",
+      "say": "ハは5日間以上、2度以上に保つ条件です。設問では、硬化に必要な温度を保つ説明として適切です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -139,7 +139,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "打込み直後のコンクリートに作業の負担をかけない記述は適切です。",
+      "say": "ニの少なくとも1日間は上で作業しないという条件は、固まっていないコンクリートを傷めないためです。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -147,7 +147,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "打込み後の養生では、水分と温度を保ち、早期の荷重を避けます。",
+      "say": "打込み直後は、覆う材が水分を保てるかが大切です。",
       "transform_codes": [],
       "choice_label": "ロ"
     }
@@ -157,8 +157,8 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "直射日光を受ける場合は、コンクリート面が乾燥することがないように養生を行う。",
-      "error_span": "直射日光を受ける場合は、コンクリート面が乾燥することがないように養生を行う。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
       ]
@@ -177,8 +177,8 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "5日間以上、コンクリートの温度を2℃以上に保つ。",
-      "error_span": "5日間以上、コンクリートの温度を2℃以上に保つ。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
       ]
@@ -187,8 +187,8 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "少なくとも1日間は、打込みしたコンクリートの上で作業をしない。",
-      "error_span": "少なくとも1日間は、打込みしたコンクリートの上で作業をしない。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
       ]
@@ -199,6 +199,27 @@
       "literal": "2℃",
       "reading": "2度",
       "meaning": "数値の単位"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "steps",
+      "title": "打ち込んだばかりのコンクリートを守る",
+      "rows": [
+        [
+          "水分",
+          "直射日光や乾燥から守る"
+        ],
+        [
+          "温度",
+          "設問の条件では5日間以上、2 ℃以上"
+        ],
+        [
+          "打込み後",
+          "少なくとも1日間は上で作業しない"
+        ]
+      ]
     }
   ]
 }

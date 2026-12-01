@@ -104,7 +104,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。アンカーボルトは、柱と梁の接合部分を補強するという記述です。",
+      "say": "正解はハ。アンカーボルトを、柱と梁の接合部分を補強するものとする説明は不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -114,7 +114,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "アンカーボルトは柱脚などを基礎に固定するもので、柱梁接合部の補強とする説明は不適切です。",
+      "say": "アンカーは、材料の位置を固定するための金物です。ハのアンカーボルトは、鉄骨柱の一番下の柱脚を基礎に固定するなどして使います。使う位置が、柱と梁の継目とは違います。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -122,7 +122,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "ベースプレートを柱脚に使う説明は適切です。",
+      "say": "イのベースプレートは、柱の一番下に付ける板です。柱から基礎へ力を伝えます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -130,7 +130,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "鉄骨とコンクリートを一体として働かせる用途の説明として適切です。",
+      "say": "ロのスタッドボルトは、鋼とコンクリートのずれを抑え、一体に働かせます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -138,7 +138,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "高力ボルトを鉄骨接合に使う説明は適切です。",
+      "say": "ニのハイテンションボルトは高力ボルトのことです。鉄骨部材同士の接合に使います。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -146,7 +146,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "アンカーボルトは、主に柱脚などを基礎へ固定するために使います。",
+      "say": "アンカーボルトのアンカーは、柱脚などを基礎につなぎ止める役割です。",
       "transform_codes": [],
       "choice_label": "ハ"
     }
@@ -156,8 +156,8 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "ベースプレートは、柱の柱脚に使用する。",
-      "error_span": "ベースプレートは、柱の柱脚に使用する。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
       ]
@@ -166,8 +166,8 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "スタッドボルトは、鉄骨とコンクリートの付着を高める。",
-      "error_span": "スタッドボルトは、鉄骨とコンクリートの付着を高める。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
       ]
@@ -186,10 +186,31 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "ハイテンションボルトは、鉄骨の接合に使用する。",
-      "error_span": "ハイテンションボルトは、鉄骨の接合に使用する。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "compare",
+      "title": "鉄骨工事の固定に使う金物",
+      "rows": [
+        [
+          "柱脚と基礎",
+          "アンカーボルト"
+        ],
+        [
+          "鋼とコンクリート",
+          "スタッドボルト"
+        ],
+        [
+          "鉄骨部材同士",
+          "高力ボルト"
+        ]
       ]
     }
   ]

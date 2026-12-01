@@ -120,7 +120,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。空欄1は4、空欄2は0.8です。",
+      "say": "正解はニ。主筋は4本以上で、断面積の合計はコンクリートの0.8パーセント以上です。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "柱主筋4本以上、主筋断面積の和がコンクリート断面積の0.8パーセント以上の組合せです。",
+      "say": "主筋は柱に沿って入る鉄筋です。問題には本数の条件と、鉄筋の太さの条件があります。4本以上あっても、細い鉄筋だけでは断面積が足りないことがあります。鉄筋の断面積を全部足すと、コンクリート断面積の0.8パーセント以上が必要です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -140,7 +140,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "柱の主筋には、本数とコンクリート断面に対する断面積の割合の下限があります。",
+      "say": "柱の主筋は、何本あるかと、全部合わせた太さの両方を確認します。",
       "transform_codes": [],
       "choice_label": "ニ"
     }
@@ -150,7 +150,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "①8　②0.4",
-      "error_span": "①8　②0.4",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -160,7 +160,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "①8　②0.8",
-      "error_span": "①8　②0.8",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -170,7 +170,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "①4　②0.4",
-      "error_span": "①4　②0.4",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -223,6 +223,23 @@
     {
       "claim": "柱主筋は4本以上かつ柱のコンクリート断面積の0.8パーセント以上",
       "source": "建築基準法施行令第77条"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "鉄筋コンクリートの柱の主筋",
+      "rows": [
+        [
+          "本数",
+          "4本以上"
+        ],
+        [
+          "太さの条件",
+          "主筋断面積の合計がコンクリート断面積の0.8%以上"
+        ]
+      ]
     }
   ]
 }

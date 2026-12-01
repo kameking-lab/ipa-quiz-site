@@ -76,7 +76,7 @@
       "id": "reveal-6",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。壁式鉄筋コンクリート造は、力を受ける壁が中心の構造です。",
       "transform_codes": [
         "label"
       ],
@@ -86,7 +86,7 @@
       "id": "reason-7",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "壁式構造では耐力壁が主要な構造体として働きます。柱梁のラーメンに耐震壁を配置する構造を壁式とする説明は、構造形式を取り違えています。",
+      "say": "問題は、柱と梁のラーメンの間に耐震壁を入れる形でした。ラーメンは、柱と梁のつなぎ目が回転しにくい骨組みです。この間に壁を加えても、説明している基本は柱と梁の骨組みです。壁式では、床の重さや横からの力を壁で受けます。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -94,7 +94,7 @@
       "id": "summary-8",
       "role": "summary",
       "source_ref": "choices[×]",
-      "say": "壁式では、鉛直荷重や水平力を負担する壁が構造の中心です。",
+      "say": "柱と梁の骨組みが中心か、力を受ける壁が中心かで見分けます。",
       "transform_codes": [],
       "choice_label": "×"
     }
@@ -103,8 +103,8 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "正しい",
-      "error_span": "正しい",
+      "judgement_span": "ラーメンの間に耐震壁を配した",
+      "error_span": "ラーメンの間に耐震壁を配した",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-7"
@@ -113,11 +113,28 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "誤り",
+      "judgement_span": "ラーメンの間に耐震壁を配した",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-7"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-7",
+      "kind": "compare",
+      "title": "柱と梁で支える構造と壁式構造",
+      "rows": [
+        [
+          "ラーメン構造",
+          "柱と梁を硬くつないだ骨組み"
+        ],
+        [
+          "壁式",
+          "力を受ける壁が中心"
+        ]
       ]
     }
   ]

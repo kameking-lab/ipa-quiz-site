@@ -120,7 +120,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。空欄1は3.5、空欄2は2.0です。",
+      "say": "正解はロ。高さが3.5メートルを超えるときは、2.0メートル以内ごとに水平つなぎを設けます。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "高さ3.5メートルを超える場合に、高さ2.0メートル以内ごとの水平つなぎが必要です。二方向の設置条件も確認します。",
+      "say": "型枠支保工は、コンクリートなどを下から支える仮の設備です。支柱が高くなると横へ動きやすいため、水平方向に部材を入れて支柱をつなぎます。3.5メートルを超える場合は、高さ2.0メートル以内ごとに2方向をつなぎ、つなぎが動かないようにします。",
       "transform_codes": [
         "number_unit"
       ],
@@ -140,7 +140,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "パイプサポートの高さと、水平つなぎを繰り返し設ける間隔は別の数値です。",
+      "say": "3.5メートルは措置が必要な高さの境目、2メートルはつなぎ同士の間隔です。",
       "transform_codes": [],
       "choice_label": "ロ"
     }
@@ -150,7 +150,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "①3.5　②3.0",
-      "error_span": "①3.5　②3.0",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -170,7 +170,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "①3.0　②3.0",
-      "error_span": "①3.0　②3.0",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -180,7 +180,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "①3.0　②2.0",
-      "error_span": "①3.0　②2.0",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -228,6 +228,27 @@
     {
       "claim": "パイプサポートの高さが3.5メートルを超える場合は2メートル以内ごとに水平つなぎを設ける",
       "source": "労働安全衛生規則第242条"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "パイプサポートを横につなぐ基準",
+      "rows": [
+        [
+          "対象になる高さ",
+          "3.5 m超"
+        ],
+        [
+          "つなぎの間隔",
+          "高さ2.0 m以内ごと"
+        ],
+        [
+          "つなぐ向き",
+          "水平に2方向"
+        ]
+      ]
     }
   ]
 }

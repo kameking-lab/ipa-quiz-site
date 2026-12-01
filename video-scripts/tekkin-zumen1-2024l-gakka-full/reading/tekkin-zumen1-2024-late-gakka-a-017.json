@@ -80,7 +80,7 @@
       "id": "reveal-6",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しいです。",
+      "say": "正解はまる。横線の間隔に50ミリメートルを足し、150ミリメートルの条件も満たします。",
       "transform_codes": [
         "label"
       ],
@@ -90,7 +90,7 @@
       "id": "reason-7",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "応力を伝える溶接金網では、重なった部分の最も外側の横線どうしの距離を見ます。横線間隔に50ミリメートルを足した長さと、150ミリメートルのうち、大きい方以上を確保します。",
+      "say": "条件は、力を伝える溶接金網で、重ねた部分の外側の横線どうしを測ることです。まず横線の間隔に50ミリメートルを足します。さらに、仕上がる距離が150ミリメートル以上かも確かめます。もし足した結果が150より小さくても、150は必要です。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -98,7 +98,7 @@
       "id": "summary-8",
       "role": "summary",
       "source_ref": "choices[○]",
-      "say": "溶接金網では横線間隔を基準にした条件と、絶対寸法の下限を両方満たします。",
+      "say": "足し算で出る寸法と150ミリメートルを比べ、両方を満たす大きい方を使います。",
       "transform_codes": [],
       "choice_label": "○"
     }
@@ -107,7 +107,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "正しい",
+      "judgement_span": "横線間隔＋50mmかつ150mm以上",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -117,8 +117,8 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "誤り",
-      "error_span": "誤り",
+      "judgement_span": "横線間隔＋50mmかつ150mm以上",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-7"
@@ -135,6 +135,37 @@
       "literal": "+",
       "reading": "足す",
       "meaning": "演算子または関係記号"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-7",
+      "kind": "calc",
+      "title": "溶接金網の重ねの必要寸法",
+      "rows": [
+        [
+          "測る区間",
+          "重ね部分の最外縁どうしの横線間"
+        ],
+        [
+          "条件1",
+          "横線間隔 + 50 mm以上"
+        ],
+        [
+          "条件2",
+          "150 mm以上"
+        ],
+        [
+          "必要な距離",
+          "2条件の大きい方以上"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "横線間隔",
+        "加える寸法 50 mm",
+        "下限 150 mm"
+      ]
     }
   ]
 }

@@ -113,7 +113,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。520掛ける4足す12掛けるディー、イコール2200です。",
+      "say": "正解はニ。切断寸法は2200ミリメートルです。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "520ミリメートルの辺が4本なので、合計2080ミリメートルです。135度のフック分として、呼び名ディー10に対して12倍分の120ミリメートルを足すので、切断寸法は2200ミリメートルです。",
+      "say": "条件は、ディー10の鉄筋と、1辺520ミリメートルの四角形、135度のフックです。まず四角の4辺は520を4倍して、2080ミリメートルです。選択肢の式で、このフック分に使うのは12ディーです。ディー10の呼び名の数値10を入れると120ミリメートルです。全部で2200ミリメートルになります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -131,7 +131,7 @@
       "id": "summary-10",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "帯筋の切断寸法には、各辺の長さとフック分の余長が入ります。",
+      "say": "4辺の長さを出した後に、フックに使う鉄筋の長さを足します。",
       "transform_codes": [],
       "choice_label": "ニ"
     }
@@ -141,7 +141,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "520×4＋6d＝2140",
-      "error_span": "520×4＋6d＝2140",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-9"
@@ -151,7 +151,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "520×4＋8d＝2160",
-      "error_span": "520×4＋8d＝2160",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-9"
@@ -161,7 +161,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "520×4＋10d＝2180",
-      "error_span": "520×4＋10d＝2180",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-9"
@@ -213,6 +213,34 @@
       "literal": "+",
       "reading": "足す",
       "meaning": "演算子または関係記号"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "calc",
+      "title": "閉鎖形の帯筋を切る長さ",
+      "rows": [
+        [
+          "4辺の合計",
+          "520 × 4 ＝ 2,080 mm"
+        ],
+        [
+          "フック分",
+          "12 × 10 ＝ 120 mm"
+        ],
+        [
+          "切断寸法",
+          "2,080 + 120 ＝ 2,200 mm"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "D10",
+        "各辺 520 mm",
+        "フック 135°",
+        "加える長さ 12d"
+      ]
     }
   ]
 }

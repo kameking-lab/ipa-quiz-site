@@ -124,7 +124,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。中央に横線があり、その両端から縦線と斜線が出る図を片流れ屋根とした組合せです。",
+      "say": "正解はハ。中央に棟があるその屋根を、片流れとした組合せが不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "片流れ屋根は、屋根面が一方向に傾く形です。ハには中央の棟と、両側に縦線や隅に向かう斜線があって、一方向へ傾く一面の屋根を表していません。",
+      "say": "屋根伏図は、屋根を上から見た図です。棟は、傾いた屋根の面が上で出会う場所です。片流れ屋根では、1枚の面が片方へ向かって傾きます。ハには中央の棟や角へ向かう線があり、複数の面が読み取れます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -142,7 +142,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イの伏図と切妻屋根の組合せは適切です。",
+      "say": "イの切妻屋根は、中央の棟から両側へ、2枚の面が傾きます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -150,7 +150,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは棟と隅棟を持つ寄せ棟屋根に対応します。",
+      "say": "ロの寄せ棟屋根は、中央の棟と、四隅へ向かう斜めの棟があります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -158,7 +158,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニの中心へ集まる線と方形屋根の組合せは適切です。",
+      "say": "ニの方形屋根は、複数の屋根の面が中央の頂点に集まります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -166,7 +166,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "屋根伏図では、棟や隅棟の位置から屋根面がどちらへ流れるかを読み取ります。",
+      "say": "傾く向きが一つだけかを見れば、片流れかどうかを判断できます。",
       "transform_codes": [],
       "choice_label": "ハ"
     }
@@ -176,8 +176,8 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "切妻屋根",
-      "error_span": "切妻屋根",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
       ]
@@ -186,8 +186,8 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "寄せ棟屋根",
-      "error_span": "寄せ棟屋根",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
       ]
@@ -206,8 +206,8 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "方形屋根",
-      "error_span": "方形屋根",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
       ]
@@ -219,6 +219,31 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "compare",
+      "title": "屋根伏図の棟と屋根の形",
+      "rows": [
+        [
+          "切妻",
+          "中央の棟から2方向へ傾く"
+        ],
+        [
+          "寄せ棟",
+          "中央の棟と四隅へ向かう線"
+        ],
+        [
+          "片流れ",
+          "1方向にだけ傾く"
+        ],
+        [
+          "方形",
+          "中央の頂点に面が集まる"
+        ]
+      ]
     }
   ]
 }

@@ -104,7 +104,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。梁です。",
+      "say": "正解はハ。梁は、建築基準法でいう主要構造部に含まれます。",
       "transform_codes": [
         "label"
       ],
@@ -114,7 +114,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "梁は主要構造部に含まれます。建物の荷重を支える骨組の部材です。",
+      "say": "梁は、床や屋根などから受けた力を柱へ伝える横向きの部材です。法律では、壁、柱、床、梁、屋根、階段などのうち、所定のものを主要構造部とします。ハの梁はこの部位に入ります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -122,7 +122,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "間柱は本問の主要構造部に含まれるものとして選びません。",
+      "say": "イの間柱は、柱の間に入れて壁を支える細い材です。この法令の主要構造部からは除かれます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -130,7 +130,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ひさしは本問の主要構造部に該当する選択肢ではありません。",
+      "say": "ロのひさしは建物の外へ張り出す部分で、ここで選ぶ主要構造部には含まれません。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -138,7 +138,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "間仕切壁は、本問の選択肢の中で主要構造部として選ぶものではありません。",
+      "say": "ニの間仕切壁のうち、構造上重要でないものは、主要構造部から除かれます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -146,7 +146,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "主要構造部の区分は、法律に示された部位と除外される部位で判断します。",
+      "say": "法律の主要構造部の部位に、梁は明記されています。",
       "transform_codes": [],
       "choice_label": "ハ"
     }
@@ -156,8 +156,8 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "間柱",
-      "error_span": "間柱",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
       ]
@@ -166,8 +166,8 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "ひさし",
-      "error_span": "ひさし",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
       ]
@@ -186,10 +186,27 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "間仕切壁",
-      "error_span": "間仕切壁",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "建築基準法の主要構造部",
+      "rows": [
+        [
+          "該当する選択肢",
+          "梁"
+        ],
+        [
+          "除かれる例",
+          "間柱・ひさし・構造上重要でない間仕切壁"
+        ]
       ]
     }
   ]

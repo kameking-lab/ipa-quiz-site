@@ -100,7 +100,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。エス3、マイナス80、220は、床などの板状部材であるスラブの表示です。",
       "transform_codes": [
         "label"
       ],
@@ -110,7 +110,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "エスで始まる符号はスラブを示します。右上のマイナス80は基準の高さより低いこと、右下の220はスラブの厚さを表す表示です。梁の幅とせいを表すものとは異なります。",
+      "say": "問題は、三つの欄を大梁の寸法だとしています。エスで始まる符号はスラブです。右上のマイナス80は基準の高さより低いこと、右下の220はスラブの厚さを示します。この数字を梁の幅やせいとしては読みません。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -118,7 +118,7 @@
       "id": "summary-10",
       "role": "summary",
       "source_ref": "choices[×]",
-      "say": "スラブと梁では、符号と寸法を読む位置が異なります。",
+      "say": "まず部材の符号を読み、それを手がかりに高さと厚さを区別します。",
       "transform_codes": [],
       "choice_label": "×"
     }
@@ -127,8 +127,8 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "正しい",
-      "error_span": "正しい",
+      "judgement_span": "大梁の部材寸法等",
+      "error_span": "大梁の部材寸法等",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-9"
@@ -137,7 +137,7 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "誤り",
+      "judgement_span": "大梁の部材寸法等",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -151,6 +151,27 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "term_list",
+      "title": "施工図のスラブ表示",
+      "rows": [
+        [
+          "S3",
+          "スラブの符号"
+        ],
+        [
+          "−80",
+          "基準より低い高さ"
+        ],
+        [
+          "220",
+          "スラブの厚さ"
+        ]
+      ]
     }
   ]
 }

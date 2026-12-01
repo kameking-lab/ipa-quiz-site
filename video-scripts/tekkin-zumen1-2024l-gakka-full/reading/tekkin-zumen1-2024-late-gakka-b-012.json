@@ -107,7 +107,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。施工者は、工事内容に関する報告書を作成しておき、工事監理者の要求により提出するという記述です。",
+      "say": "正解はニ。工事内容の報告書を準備し、工事監理者の求めに応じて出します。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "工事内容の報告書を作成しておき、工事監理者の要求に応じて提出する記述が適切です。",
+      "say": "工事監理者は、施工が図面などに沿って行われているか確認します。ニは施工者が工事内容を報告書として用意するという内容です。必要なときに監理者が確認できるように、求めに応じて提出します。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "承認を受ける相手を設計者とする点が不適切です。設計と工事監理の役割を区別します。",
+      "say": "イは施工計画書の承認を設計者から受けるとしています。現場の工事を確認する工事監理者の役割です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "工程表を含めないという記述は不適切です。",
+      "say": "ロは施工計画書に工程表を含めないとしています。作業の順番と時期を示す工程表は計画の一部です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "管理値から外れた場合の措置も、品質管理計画で定める必要があります。",
+      "say": "ハは管理値を外れたときの対応が不要としています。品質を守るため、外れたときに何をするかもあらかじめ決めます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -149,7 +149,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "施工計画の作成と承認、工事内容の報告のそれぞれに、担当する立場があります。",
+      "say": "施工の予定を決める書類と、行った工事の内容を伝える書類を用意します。",
       "transform_codes": [],
       "choice_label": "ニ"
     }
@@ -159,7 +159,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "施工者は、鉄筋コンクリート工事に先立ち、鉄筋コンクリート工事に関する工種別施工計画書を作成し、設計者の承認を受ける。",
-      "error_span": "施工者は、鉄筋コンクリート工事に先立ち、鉄筋コンクリート工事に関する工種別施工計画書を作成し、設計者の承認を受ける。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
@@ -169,8 +169,8 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "工種別施工計画書には、工程表は含まれない。",
-      "error_span": "工種別施工計画書には、工程表は含まれない。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
       ]
@@ -179,8 +179,8 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "品質管理計画には、管理値を外れた場合の措置に関する項目は含まれない。",
-      "error_span": "品質管理計画には、管理値を外れた場合の措置に関する項目は含まれない。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
       ]
@@ -211,6 +211,27 @@
       "literal": ")",
       "reading": "、",
       "meaning": "補足・括弧の区切り"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "steps",
+      "title": "施工計画と工事内容の報告",
+      "rows": [
+        [
+          "着工前",
+          "工種別の施工計画書と工程表を用意"
+        ],
+        [
+          "品質管理",
+          "管理値を外れた場合の措置も定める"
+        ],
+        [
+          "報告",
+          "工事監理者が求めたとき提出"
+        ]
+      ]
     }
   ]
 }

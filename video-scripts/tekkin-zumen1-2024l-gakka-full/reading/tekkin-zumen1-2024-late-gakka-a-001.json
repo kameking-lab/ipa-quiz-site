@@ -76,7 +76,7 @@
       "id": "reveal-6",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。火災で鉄筋を守るのは、その外側を覆うコンクリートです。",
       "transform_codes": [
         "label"
       ],
@@ -86,7 +86,7 @@
       "id": "reason-7",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "鉄筋自体が熱に強いためではありません。鉄筋を覆うコンクリートが熱の伝わりを遅らせ、火災時の鉄筋の温度上昇を抑える働きがあります。",
+      "say": "問題は、鉄筋そのものが熱に強いから耐火構造になるとしています。鉄筋は高温になると力を支える強さが落ちます。コンクリートで包むと、火の熱が内部に伝わるのに時間がかかり、鉄筋の温度が上がるのを抑えられます。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -94,7 +94,7 @@
       "id": "summary-8",
       "role": "summary",
       "source_ref": "choices[×]",
-      "say": "コンクリートのかぶりは、火災時の鉄筋の温度上昇を遅らせます。",
+      "say": "鉄筋コンクリートでは、外側のコンクリートが内側の鉄筋を熱から守ります。",
       "transform_codes": [],
       "choice_label": "×"
     }
@@ -103,8 +103,8 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "正しい",
-      "error_span": "正しい",
+      "judgement_span": "鉄筋が熱に対して強い",
+      "error_span": "鉄筋が熱に対して強い",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-7"
@@ -113,11 +113,28 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "誤り",
+      "judgement_span": "鉄筋が熱に対して強い",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-7"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-7",
+      "kind": "steps",
+      "title": "鉄筋コンクリートが火を受けたとき",
+      "rows": [
+        [
+          "外側のコンクリート",
+          "熱が内部へ伝わるのを遅らせる"
+        ],
+        [
+          "内側の鉄筋",
+          "温度の上昇が抑えられる"
+        ]
       ]
     }
   ]

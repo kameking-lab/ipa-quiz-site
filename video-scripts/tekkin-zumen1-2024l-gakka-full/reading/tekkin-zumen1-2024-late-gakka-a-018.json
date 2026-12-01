@@ -82,7 +82,7 @@
       "id": "reveal-6",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。エスディー390の圧延マークには突起が2個あります。",
       "transform_codes": [
         "label"
       ],
@@ -92,7 +92,7 @@
       "id": "reason-7",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "圧延マークで1個の突起が対応するのはエスディー345です。設問のエスディー390は2個で区別します。",
+      "say": "問題は、エスディー390の印が1個という内容です。圧延マークは、鉄筋を作るときに付く、種類を見分ける印です。突起が1個なのはエスディー345で、エスディー390は2個です。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -100,7 +100,7 @@
       "id": "summary-8",
       "role": "summary",
       "source_ref": "choices[×]",
-      "say": "異形棒鋼は、圧延で付けた突起の数などで鋼種を区別します。",
+      "say": "突起の数で見分けるなら、345が1個、390が2個です。",
       "transform_codes": [],
       "choice_label": "×"
     }
@@ -109,8 +109,8 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "正しい",
-      "error_span": "正しい",
+      "judgement_span": "1個の突起",
+      "error_span": "1個の突起",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-7"
@@ -119,7 +119,7 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "誤り",
+      "judgement_span": "1個の突起",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -153,6 +153,23 @@
     {
       "claim": "エスディー390を区別する圧延マーク",
       "source": "JIS G 3112 鉄筋コンクリート用棒鋼"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-7",
+      "kind": "compare",
+      "title": "異形棒鋼の圧延マーク",
+      "rows": [
+        [
+          "SD345",
+          "突起1個"
+        ],
+        [
+          "SD390",
+          "突起2個"
+        ]
+      ]
     }
   ]
 }

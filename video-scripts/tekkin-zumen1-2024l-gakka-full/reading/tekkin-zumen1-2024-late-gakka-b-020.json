@@ -104,7 +104,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。基礎梁、エフジーです。",
+      "say": "正解はニ。基礎梁を示す符号はエフジーです。",
       "transform_codes": [
         "label"
       ],
@@ -114,7 +114,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "基礎梁をエフ・ジーで表す組合せが適切です。部材の名称と図面上の記号を対応させます。",
+      "say": "梁は横向きの部材です。そのうち基礎梁は、建物の下の基礎をつなぎます。図面では部材の種類を短い文字で表し、基礎梁にはエフジーを使います。梁の名前だけでなく、設置する位置も手がかりです。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "柱の一般的な符号とイー・ダブリューの組合せは一致しません。",
+      "say": "イは柱とイーダブリューの組合せです。柱を指す符号としては適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "片持梁とシー・エスの組合せは一致しません。",
+      "say": "ロは片持梁とシーエスです。片持ちでも、梁と床の板を示す記号は区別します。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "小梁とシー・ジーの組合せは一致しません。",
+      "say": "ハは小梁とシージーの組合せです。小梁の符号として適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "部材の符号は、構造図で部材の種類を照合する手がかりです。",
+      "say": "基礎のところをつなぐ梁と、エフジーを対応させます。",
       "transform_codes": [],
       "choice_label": "ニ"
     }
@@ -164,8 +164,8 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "柱・・・EW",
-      "error_span": "柱・・・EW",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
       ]
@@ -174,8 +174,8 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "片持梁・・・CS",
-      "error_span": "片持梁・・・CS",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
       ]
@@ -184,8 +184,8 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "小梁・・・CG",
-      "error_span": "小梁・・・CG",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
       ]
@@ -221,6 +221,27 @@
       "literal": "FG",
       "reading": "エフ・ジー",
       "meaning": "アルファベット表記"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "term_list",
+      "title": "部材と図面に書く符号",
+      "rows": [
+        [
+          "基礎梁",
+          "基礎の部分をつなぐ梁"
+        ],
+        [
+          "設問の符号",
+          "FG"
+        ],
+        [
+          "読む順番",
+          "先に部材名、次に対応する符号"
+        ]
+      ]
     }
   ]
 }

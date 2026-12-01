@@ -76,7 +76,7 @@
       "id": "reveal-6",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しいです。",
+      "say": "正解はまる。クレーンのつり上げ荷重には、フックなどのつり具の重さを含みます。",
       "transform_codes": [
         "label"
       ],
@@ -86,7 +86,7 @@
       "id": "reason-7",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "つり上げ荷重は、フックなどのつり具の重量を含めた最大荷重です。実際につれる荷の重量を示す定格荷重との違いを確認します。",
+      "say": "問題は、荷そのものと、荷を支える道具のどちらまで数えるかでした。クレーンはフックやバケットも一緒に持ち上げます。つり上げ荷重ではそれらを含めます。荷物として持ち上げられる重さを考えるときには、つり具の重さを分けます。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -94,7 +94,7 @@
       "id": "summary-8",
       "role": "summary",
       "source_ref": "choices[○]",
-      "say": "つり上げ荷重には、実際の荷に加えてつり具の重さが含まれます。",
+      "say": "つり上げ荷重の数字には、クレーンが一緒に持ち上げるつり具も含まれます。",
       "transform_codes": [],
       "choice_label": "○"
     }
@@ -103,7 +103,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "正しい",
+      "judgement_span": "つり具の重量を含んで",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -113,11 +113,28 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "誤り",
-      "error_span": "誤り",
+      "judgement_span": "つり具の重量を含んで",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-7"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-7",
+      "kind": "compare",
+      "title": "クレーンの荷重の用語",
+      "rows": [
+        [
+          "つり上げ荷重",
+          "荷とフックなどのつり具を含む"
+        ],
+        [
+          "定格荷重",
+          "つり具などを考慮した、荷としてつれる重さ"
+        ]
       ]
     }
   ]

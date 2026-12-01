@@ -122,7 +122,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。14です。",
+      "say": "正解はニ。1日あたり14人の作業員が必要です。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "35トンに1トン当たり2人工を掛けると70人工です。5日で工事を終えるので、70を5で割り、1日14人を配置します。",
+      "say": "条件は、鉄筋工事が35トン、1トンに2人工、工期は5日です。人工とは、1人が1日働く量です。全体は35に2を掛けて、70人工かかります。この量を5日に等しく分けるので、70を5で割ります。1日に14人です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -140,7 +140,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "トン当たりの人工に工事量を掛けた後、日数で割ると1日当たりの人数が分かります。",
+      "say": "最初に全体で何人日かを出し、その後で日数を使って人数へ直します。",
       "transform_codes": [],
       "choice_label": "ニ"
     }
@@ -150,7 +150,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "8",
-      "error_span": "8",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -160,7 +160,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "10",
-      "error_span": "10",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -170,7 +170,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "12",
-      "error_span": "12",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -202,6 +202,29 @@
       "literal": "/",
       "reading": "、",
       "meaning": "記号の読み"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "calc",
+      "title": "鉄筋工事に必要な1日あたりの人数",
+      "rows": [
+        [
+          "必要な作業量",
+          "35 t × 2人工/t ＝ 70人工"
+        ],
+        [
+          "5日で割る",
+          "70 ÷ 5 ＝ 14人/日"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "鉄筋 35 t",
+        "歩掛り 2人工/t",
+        "工期 5日"
+      ]
     }
   ]
 }

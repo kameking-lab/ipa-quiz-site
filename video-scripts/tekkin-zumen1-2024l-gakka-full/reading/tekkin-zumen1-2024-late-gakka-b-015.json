@@ -107,7 +107,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。呼び名はディー25、単位質量は3.04キログラム毎メートルです。",
+      "say": "正解はハ。ディー25を1メートルあたり3.04キログラムとした組合せが不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "日本産業規格で、ディー25の単位質量は1メートル当たり約3.98キログラムです。3.04キログラムはディー22に対応するので、ディー25と組み合わせたハが適切でないものです。",
+      "say": "単位質量は、鉄筋を1メートルの長さにしたときの質量です。太い鉄筋ほど、同じ長さでも重くなります。ハのディー25は、規格では約3.98キログラムです。3.04キログラムは、それより細いディー22に対応します。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "ディー10と約0.56キログラム、エムの組合せは適切です。",
+      "say": "イのディー10は細い鉄筋で、1メートルあたり約0.56キログラムです。",
       "transform_codes": [
         "format",
         "label",
@@ -137,7 +137,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ディー16と約1.56キログラム、エムの組合せは適切です。",
+      "say": "ロのディー16は1メートルあたり約1.56キログラムです。",
       "transform_codes": [
         "format",
         "label",
@@ -149,7 +149,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ディー29と約5.04キログラム、エムの組合せは適切です。",
+      "say": "ニのディー29は、ディー25より太く、1メートルあたり約5.04キログラムです。",
       "transform_codes": [
         "format",
         "label",
@@ -161,7 +161,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "単位質量は、棒鋼の長さ1メートル当たりの質量です。",
+      "say": "3.04キログラム毎メートルはディー22なので、ディー25と取り違えないようにします。",
       "transform_codes": [],
       "choice_label": "ハ"
     }
@@ -171,8 +171,8 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "D10・・・0.56",
-      "error_span": "D10・・・0.56",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
       ]
@@ -181,8 +181,8 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "D16・・・1.56",
-      "error_span": "D16・・・1.56",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
       ]
@@ -201,8 +201,8 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "D29・・・5.04",
-      "error_span": "D29・・・5.04",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
       ]
@@ -254,6 +254,27 @@
     {
       "claim": "異形棒鋼の呼び名に応じた単位質量",
       "source": "JIS G 3112 鉄筋コンクリート用棒鋼"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "D25とD22の単位質量",
+      "rows": [
+        [
+          "単位質量",
+          "鉄筋1 mあたりの質量"
+        ],
+        [
+          "D25",
+          "約3.98 kg/m"
+        ],
+        [
+          "D22",
+          "約3.04 kg/m"
+        ]
+      ]
     }
   ]
 }

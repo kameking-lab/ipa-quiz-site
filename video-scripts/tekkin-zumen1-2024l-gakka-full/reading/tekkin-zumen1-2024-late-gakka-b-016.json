@@ -104,7 +104,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。鉄筋格子とは、エポキシ樹脂を静電塗装した鉄筋をいうです。",
+      "say": "正解はニ。エポキシ樹脂で塗装した鉄筋を、鉄筋格子とは呼びません。",
       "transform_codes": [
         "label"
       ],
@@ -114,7 +114,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "エポキシ樹脂を塗装した鉄筋を鉄筋格子とは呼びません。材料の表面処理と格子状の組立てを区別します。",
+      "say": "格子とは、縦横に材を組んだ形です。ニのエポキシ樹脂の塗装は、鉄筋の表面を覆う処理です。複数の鉄筋を縦横に組むことと、1本ずつの表面に処理をすることは別です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -122,7 +122,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "ミルシートを鋼材の規格や検査の証明書とする説明は適切です。",
+      "say": "イのミルシートは、材料の規格や検査結果などを示す鋼材の証明書です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -130,7 +130,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "スペーサの材料に関する記述は、本問では適切です。",
+      "say": "ロのスペーサは鉄筋の位置を保つ部品です。材料には鋼製、プラスチック製、ステンレス製などがあります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -138,7 +138,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "端部ねじ加工継手でカップラーを使う説明は適切です。",
+      "say": "ハのカップラーは、ねじを付けた鉄筋の端どうしをつなぐ継手の部品です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -146,7 +146,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "証明書、組立て用の金物、鉄筋の表面処理は別のものです。",
+      "say": "格子の名前は鉄筋の組み方を指し、樹脂塗装は表面の処理を指します。",
       "transform_codes": [],
       "choice_label": "ニ"
     }
@@ -156,8 +156,8 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "鉄筋のミルシートとは、鋼材規格証明書又は鋼材検査証明書のことをいう。",
-      "error_span": "鉄筋のミルシートとは、鋼材規格証明書又は鋼材検査証明書のことをいう。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
       ]
@@ -166,8 +166,8 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "鉄筋の組立てに用いられるスペーサには、鋼製、プラスチック製、ステンレス製等のものがある。",
-      "error_span": "鉄筋の組立てに用いられるスペーサには、鋼製、プラスチック製、ステンレス製等のものがある。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
       ]
@@ -176,8 +176,8 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "端部ねじ加工継手では、鉄筋を接合する部品として、カップラーを使用する。",
-      "error_span": "端部ねじ加工継手では、鉄筋を接合する部品として、カップラーを使用する。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
       ]
@@ -190,6 +190,23 @@
       "reason_mode": "detailed",
       "covered_by": [
         "reason-9"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "compare",
+      "title": "鉄筋の組立てと表面処理",
+      "rows": [
+        [
+          "鉄筋格子",
+          "縦横の鉄筋を組む"
+        ],
+        [
+          "エポキシ樹脂の塗装",
+          "個々の鉄筋を樹脂で覆う"
+        ]
       ]
     }
   ]

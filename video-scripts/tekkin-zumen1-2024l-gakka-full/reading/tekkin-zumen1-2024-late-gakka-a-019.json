@@ -82,7 +82,7 @@
       "id": "reveal-6",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。エスディー345の降伏点または耐力の下限は、345ニュートン毎平方ミリメートルです。",
       "transform_codes": [
         "label"
       ],
@@ -92,7 +92,7 @@
       "id": "reason-7",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "エスディー345の規定で、降伏点又は耐力の下限は345ニュートン毎平方ミリメートルです。問題文の295はこの鋼種の下限ではありません。",
+      "say": "降伏点は、力を取り除いても元に戻らない変形が始まる目安です。問題は295から345までとしています。エスディー345の規格では、345が下限なので、295を下限にはできません。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -100,7 +100,7 @@
       "id": "summary-8",
       "role": "summary",
       "source_ref": "choices[×]",
-      "say": "異形棒鋼の規格では、鋼種ごとに降伏点または耐力の範囲が決まっています。",
+      "say": "345という種類名に対応して、降伏点や耐力の下限も345です。",
       "transform_codes": [],
       "choice_label": "×"
     }
@@ -109,8 +109,8 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "正しい",
-      "error_span": "正しい",
+      "judgement_span": "295～345N/mm²",
+      "error_span": "295～345N/mm²",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-7"
@@ -119,7 +119,7 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "誤り",
+      "judgement_span": "295～345N/mm²",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -167,6 +167,23 @@
       "literal": ")",
       "reading": "、",
       "meaning": "補足・括弧の区切り"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-7",
+      "kind": "table",
+      "title": "SD345の降伏点または耐力",
+      "rows": [
+        [
+          "設問の範囲",
+          "295～345 N/mm²"
+        ],
+        [
+          "規格の下限",
+          "345 N/mm²"
+        ]
+      ]
     }
   ]
 }

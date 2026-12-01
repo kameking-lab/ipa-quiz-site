@@ -105,7 +105,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。構造図の伏図は、上から見下ろした、いわゆる、見下げ、によってのみ表現されるという記述です。",
+      "say": "正解はイ。伏図を見下げからだけ表すという説明は不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "見下げ、のみとする限定が不適切です。伏図では表現する部材や図の目的に応じて読み方を確認します。",
+      "say": "伏図は、床や梁などを水平方向の配置として示す図です。イは上から見る見下げだけで表すとしています。構造図では、見せたい部材や図の目的に合わせて、下から見る見上げを使うこともあります。",
       "transform_codes": [
         "format"
       ],
@@ -125,7 +125,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "線種の種類に関する記述は、本問では適切です。",
+      "say": "ロの実線、破線、点線などは、対象や目的によって使い分ける線です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "寸法線に沿って横書きする原則の説明は適切です。",
+      "say": "ハでは寸法線に沿って数字を書くので、どの長さの値かが分かります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "鉄筋径や本数も施工に必要な情報であり、記載する説明は適切です。",
+      "say": "ニの鉄筋の径や本数も、場所や切断の長さとともに、鉄筋を正しく配置するのに必要です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -149,7 +149,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "伏図の見方は、記載対象や図の目的に合わせて確認します。",
+      "say": "伏図の名前で見る向きを決めつけず、図面に示す部材や読み方を確かめます。",
       "transform_codes": [],
       "choice_label": "イ"
     }
@@ -169,8 +169,8 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "線の種類は、一般に、実線、破線、点線、一点鎖線、二点鎖線の5種類が使用される。",
-      "error_span": "線の種類は、一般に、実線、破線、点線、一点鎖線、二点鎖線の5種類が使用される。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
       ]
@@ -179,8 +179,8 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "寸法を記入するには、原則として、寸法線にそって横書きとする。",
-      "error_span": "寸法を記入するには、原則として、寸法線にそって横書きとする。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
       ]
@@ -189,8 +189,8 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "鉄筋施工図には、鉄筋の位置や切断寸法だけでなく、鉄筋の径や本数なども書く必要がある。",
-      "error_span": "鉄筋施工図には、鉄筋の位置や切断寸法だけでなく、鉄筋の径や本数なども書く必要がある。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
       ]
@@ -206,6 +206,27 @@
       "literal": "」",
       "reading": "、",
       "meaning": "引用・括弧の区切り"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "compare",
+      "title": "構造図で見る向きと記す情報",
+      "rows": [
+        [
+          "伏図",
+          "図面の目的に応じて見下げや見上げを確認"
+        ],
+        [
+          "寸法",
+          "原則として寸法線に沿って書く"
+        ],
+        [
+          "鉄筋施工図",
+          "径・本数・位置・切断寸法を示す"
+        ]
+      ]
     }
   ]
 }

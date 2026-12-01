@@ -76,7 +76,7 @@
       "id": "reveal-6",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しいです。",
+      "say": "正解はまる。関連する業種の作業の順やつながりは、ネットワーク工程表の方が読み取りやすいです。",
       "transform_codes": [
         "label"
       ],
@@ -86,7 +86,7 @@
       "id": "reason-7",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "ネットワーク工程表は作業間の先行・後続関係を線でつなぐため、関連作業のつながりを読み取りやすい形式です。単に期間を棒で示す形式と区別します。",
+      "say": "問題の工程表は、各作業をいつ行うかを示します。バーチャートでは作業期間を棒で示します。ネットワーク工程表では、先に終える作業と、その後に始められる作業を線でつなぎます。どの業種が他の作業を待つかを追えます。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -94,7 +94,7 @@
       "id": "summary-8",
       "role": "summary",
       "source_ref": "choices[○]",
-      "say": "ネットワーク工程表では、ある作業が始まる前に終えるべき作業が分かります。",
+      "say": "期間を知る表と、前の作業が次にどうつながるかを知る表を使い分けます。",
       "transform_codes": [],
       "choice_label": "○"
     }
@@ -103,7 +103,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "正しい",
+      "judgement_span": "作業の相互関係が分かりやすい",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -113,11 +113,28 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "誤り",
-      "error_span": "誤り",
+      "judgement_span": "作業の相互関係が分かりやすい",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-7"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-7",
+      "kind": "compare",
+      "title": "2種類の工程表で分かること",
+      "rows": [
+        [
+          "バーチャート",
+          "棒の長さや位置から期間が分かる"
+        ],
+        [
+          "ネットワーク",
+          "作業の前後関係を線でたどれる"
+        ]
       ]
     }
   ]

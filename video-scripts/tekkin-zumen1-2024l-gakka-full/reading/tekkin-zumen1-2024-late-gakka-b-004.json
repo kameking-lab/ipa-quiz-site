@@ -126,7 +126,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。固定端エーで最大、先端ビーでゼロの三角形です。",
+      "say": "正解はハ。自由端ビーでゼロ、固定端エーで最大となる三角形です。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "先端ビーでは荷重点からの距離がゼロなので、曲げモーメントもゼロです。固定端エーへ向かって、荷重点から離れる距離に比例して大きくなります。このため、図はビーでゼロ、エーで最大となる三角形です。",
+      "say": "条件は、左のエーを固定し、右の先端ビーに下向きの荷重ピーをかけることです。曲げモーメントは、力が梁を曲げようとする働きです。ある位置での大きさは荷重ピーと、そこから荷重点までの距離を掛けます。ビーでは距離がゼロで、エーに近づくほど同じ割合で大きくなります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -144,7 +144,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "途中で符号が変わる図は、先端集中荷重のみを受ける片持ち梁の分布と異なります。",
+      "say": "イの線では途中で符号が変わります。先端に1つの荷重があるときは、梁の途中で曲げの向きは変わりません。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -152,7 +152,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "曲線状の分布ではありません。荷重点からの距離に比例してモーメントが変化します。",
+      "say": "ロは途中で基線を横切る曲線です。荷重点からの距離にそのまま比例するので、示す線は直線です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -160,7 +160,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "全長で同じモーメントを示す長方形の分布ではありません。",
+      "say": "ニは梁のどこでも同じ値を示します。荷重点のビーでは、距離も曲げの大きさもゼロです。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -168,7 +168,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "先端荷重による曲げモーメントは、荷重点から離れるほど大きくなります。",
+      "say": "荷重が先端の1か所なので、離れる距離に比例して曲げの大きさが増えます。",
       "transform_codes": [],
       "choice_label": "ハ"
     }
@@ -178,7 +178,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "エー側では基線の下、ビー側では基線の上にあり、直線が途中で基線と交わります。",
-      "error_span": "エー側では基線の下、ビー側では基線の上にあり、直線が途中で基線と交わります。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
@@ -188,7 +188,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "エー側では基線の下、ビー側では基線の上にあり、途中で基線と交わる曲線です。",
-      "error_span": "エー側では基線の下、ビー側では基線の上にあり、途中で基線と交わる曲線です。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
@@ -208,8 +208,8 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "エーからビーまで基線の上の高さが一定の長方形です。",
-      "error_span": "エーからビーまで基線の上の高さが一定の長方形です。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
       ]
@@ -233,6 +233,33 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "先端に荷重がある片持ち梁",
+      "rows": [
+        [
+          "自由端B",
+          "荷重点までの距離0なのでモーメント0"
+        ],
+        [
+          "途中",
+          "荷重点までの距離 x に比例して Px"
+        ],
+        [
+          "固定端A",
+          "距離が最大なので曲げの大きさも最大"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "先端荷重 P",
+        "自由端 B",
+        "固定端 A"
+      ]
     }
   ]
 }

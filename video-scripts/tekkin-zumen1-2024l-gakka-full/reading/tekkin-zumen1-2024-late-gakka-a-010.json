@@ -78,7 +78,7 @@
       "id": "reveal-6",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。梁の中央で腹筋を継ぐ長さを、一律に直径の40倍以上とする説明は誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "reason-7",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "本問の公式正答は誤りです。梁中間部の腹筋の継手条件を、一律に40ディー以上とする記述は採りません。主筋などの継手条件と区別して読みます。",
+      "say": "腹筋は梁の側面に沿う鉄筋です。重ね継手は、二つの鉄筋の端を横に重ねてつなぐ方法です。重ねる長さは、鉄筋が受け持つ力や位置の条件に合った規定を読みます。腹筋の継手を、別の鉄筋の継手と同じ条件で扱うと誤ります。",
       "transform_codes": [
         "label"
       ],
@@ -98,7 +98,7 @@
       "id": "summary-8",
       "role": "summary",
       "source_ref": "choices[×]",
-      "say": "梁の腹筋の継手は、梁の主筋とは用途と継手の条件が異なります。",
+      "say": "梁のどの鉄筋を、どの位置で重ねるかを先に確かめます。",
       "transform_codes": [],
       "choice_label": "×"
     }
@@ -107,8 +107,8 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "正しい",
-      "error_span": "正しい",
+      "judgement_span": "40d以上",
+      "error_span": "40d以上",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-7"
@@ -117,7 +117,7 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "誤り",
+      "judgement_span": "40d以上",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -130,6 +130,27 @@
       "literal": "d",
       "reading": "ディー",
       "meaning": "アルファベットのラベルまたは変数"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-7",
+      "kind": "term_list",
+      "title": "梁の中間で継ぐ腹筋",
+      "rows": [
+        [
+          "腹筋",
+          "梁の側面に沿う鉄筋"
+        ],
+        [
+          "重ね継手",
+          "鉄筋の端を並べて重ねる"
+        ],
+        [
+          "確認する条件",
+          "対象が腹筋か主筋か、梁のどの位置か"
+        ]
+      ]
     }
   ]
 }
