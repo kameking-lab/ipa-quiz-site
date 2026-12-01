@@ -199,7 +199,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[③]",
-      "say": "正解は3番。空欄エー 3917千トン。空欄ビー 22.0キログラム。空欄シー 123.1千人。空欄ディー 61千経営体の肢です。",
+      "say": "正解は3番。生産量は三百九十一万七千トン、消費量は一人年二十二キログラム、就業者は十二万三千百人、経営体は六万一千です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -210,7 +210,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "4欄とも一致する。",
+      "say": "三番は、二千二十二年の生産、消費、就業者、経営体の四つを正しく組み合わせます。生産量は漁業と養殖の合計で、消費量は一人一年当たりです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -220,7 +220,7 @@
       "id": "reason-correct-2",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "人数、経営体数、重量の単位を混同しない。",
+      "say": "就業者は働く人の数です。経営体は漁業を営む世帯や会社などの単位なので、人数の合計とは別です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -230,7 +230,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[③]",
-      "say": "原問表は2022年の列だが、ビーの1人1年当たり消費量は2022年度集計です。",
+      "say": "生産量と消費量の単位、働く人と経営体の数を分けて表を読みます。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -261,7 +261,7 @@
       "judgement_span": "［A］ 3917千トン。［B］ 22.0キログラム。［C］ 123.1千人。［D］ 61千経営体。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-correct"
+      "covered_by": "reason-correct-2"
     },
     {
       "choice_label": "④",
@@ -319,5 +319,36 @@
       "claim": "2022年の漁業生産量、魚介類消費量、漁業就業者数と漁業経営体数。",
       "source": "水産庁 令和5年度水産白書 概要 漁業・養殖業生産量、漁業就業者数等の変化"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-correct",
+        "reason-correct-2"
+      ],
+      "kind": "compare",
+      "title": "2022年の水産統計",
+      "rows": [
+        [
+          "生産量",
+          "391万7,000 t"
+        ],
+        [
+          "消費量",
+          "1人年22.0 kg"
+        ],
+        [
+          "就業者",
+          "12万3,100人"
+        ],
+        [
+          "経営体",
+          "6万1,000"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/exam-library/pe-first-fisheries-2025/7187f7004c46ab26f080.png"
   ]
 }

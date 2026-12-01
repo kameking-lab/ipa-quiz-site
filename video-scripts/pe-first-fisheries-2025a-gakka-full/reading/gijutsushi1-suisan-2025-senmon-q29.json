@@ -127,7 +127,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[①]",
-      "say": "正解は1番。方法がないの肢です。",
+      "say": "正解は1番。海に潜らずに藻場を調べる方法がない、とした一番です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "方法がないが誤り。",
+      "say": "一番は、潜水できない場合には、藻場を調べられないとします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -148,7 +148,7 @@
       "id": "reason-correct-2",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "箱めがね等を用いる船上からの景観被度観察や、船から投入するカメラ等で情報を得られる。",
+      "say": "船から、箱めがねでのぞいたり、海にカメラを入れたりして、藻場の様子を調べる方法があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -158,7 +158,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "2番。定めた面積を直接観察して種別データをとれる反面、潜水、同定の技能が必要。",
+      "say": "二番は、決めた広さを直接調べ、海藻の種類ごとのデータが取れる一方で、潜水や見分ける技能が必要とします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -169,7 +169,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "3番。本問の景観被度法の説明。観察可能な情報と分類の粗さを区別し、種別の詳細な枠内計測とは使い分ける。",
+      "say": "三番は、景観被度法で、見える範囲の藻の覆い方を大まかに記録する方法です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -180,7 +180,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "4番。本問のカメラ法の能力範囲。撮影だけで実寸の葉体長を正確に計測できるとはしない。",
+      "say": "四番は、カメラの画像だけで海藻の葉の長さが分かるとは限らないという説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -191,7 +191,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "5番。枠内を直接詳しく観察でき、検証用データにも向く。ただし調査点の代表性や作業者間差の管理は必要。",
+      "say": "五番は、決めた枠を詳しく観察でき、ほかの調べ方を確かめるデータにもなるという説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -202,7 +202,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[①]",
-      "say": "船上観察、潜水、カメラの情報量、費用、安全性を比較して方法を選ぶ。",
+      "say": "どの方法を使うかは、広く見たいか、種類や大きさまで知りたいかで選びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -216,7 +216,7 @@
       "judgement_span": "方法がない",
       "error_span": "方法がない",
       "reason_mode": "detailed",
-      "covered_by": "reason-correct"
+      "covered_by": "reason-correct-2"
     },
     {
       "choice_label": "②",
@@ -249,6 +249,30 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-correct",
+        "reason-correct-2"
+      ],
+      "kind": "compare",
+      "title": "藻場を調べる方法",
+      "rows": [
+        [
+          "箱めがね・カメラ",
+          "船から見る"
+        ],
+        [
+          "景観被度法",
+          "広がりや覆う割合を調べる"
+        ],
+        [
+          "枠内調査",
+          "種類などを詳しく見る"
+        ]
+      ]
     }
   ]
 }
