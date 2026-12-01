@@ -175,13 +175,45 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番の最遅開始は、工期に遅れず仕事を始められる最後の時刻です。所要日数を前から足すと、ビー、イー、エイチ、アイを通る最長経路は21日です。点8の後に作業ケーが3日かかるので、点8は21引く3で18日までです。作業ジーは9日かかるので、さかのぼって18引く9で9日です。",
+      "say": "5番は、作業ジーの最遅開始が8日だとしています。最遅開始は、工期に間に合う最後の開始時刻です。最長の経路は作業ビー、イー、エイチ、ジェイ、ケーで、5日、4日、4日、5日、3日を足して21日です。点8の後には作業ケーが3日かかるので、点8は18日までです。作業ジーは9日かかるので、18から9を引き、作業ジーの最遅開始は9日です。",
       "transform_codes": [
         "format",
         "number_unit",
         "oral_syntax"
       ],
       "choice_label": "5"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、工期を決める一番長い経路が1つだけという記述です。作業ジェイとケーを通る枝は合計8日です。点7から直接進む作業アイは7日なので、同じ長さの別の経路はありません。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、作業ディーに3日の余裕があるという記述です。作業ディーは点2の4日目に始まり、2日で終わります。点6に間に合う最も遅い時刻は9日目なので、余裕は3日です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、作業エフに1日の余裕があるという記述です。作業エフは3日目に始めると8日目に終わります。点5は9日目までなので、余裕は1日です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、作業イーを遅らせると、次の作業の最早開始も遅れるという記述です。作業イーが終わる9日目に、次の作業エイチが始まります。その間の余裕は0日です。",
+      "transform_codes": [],
+      "choice_label": "4"
     },
     {
       "id": "summary",
@@ -200,32 +232,32 @@
       "verdict": "incorrect",
       "judgement_span": "クリティカルパスは一つだけである。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason"
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "作業Ｄのトータルフロートは３日である。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason"
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "作業Ｆのトータルフロートは１日である。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason"
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "作業Ｅのフリーフロートはゼロである。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason"
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
@@ -281,8 +313,8 @@
       "title": "工期を決めて作業Gの期限を逆算",
       "rows": [
         [
-          "最長経路 B → E → H → I",
-          "5 + 4 + 4 + 7 = 21日"
+          "最長経路 B → E → H → J → K",
+          "5 + 4 + 4 + 5 + 3 = 21日"
         ],
         [
           "点8の最遅時刻",
@@ -295,10 +327,8 @@
       ],
       "caption": "8日は点5に最も早く着く時刻",
       "pinned_numbers": [
-        "工期21日",
-        "K：3日",
-        "G：9日",
-        "点8：18日"
+        "経路の所要日数 B：5日、E：4日、H：4日、J：5日、K：3日",
+        "Gの所要日数：9日"
       ],
       "progressive": true
     }
