@@ -125,7 +125,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。「利用者を取り巻く環境の情報を収集し、分析する」という選択肢です。",
+      "say": "資源のアセスメントに当たるのは四番です。利用者の周りにある情報を集め、分析します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -136,7 +136,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "家族、住居、地域の機関、制度など、利用者を取り巻く環境の情報を集めて分析することが資源のアセスメントです。活用できる資源や不足している資源を把握し、支援計画の基礎にする。",
+      "say": "四番は利用者を取り巻く環境を調べる内容でした。資源とは、家族、地域の支援機関、制度など、使える支えです。アセスメントは、情報を集めて何が使え、何が足りないかを見立てる段階です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番について。職場実習を通じて職業能力を評価するのは、利用者本人の能力をみる職業評価、個人のアセスメント、です。本人を取り巻く資源のアセスメントには当たらない。",
+      "say": "一番は職場実習で職業能力を評価する内容でした。調べるのは本人の力なので、環境の資源を調べることとは区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番について。利用者のニーズと社会資源を結び付けるのは、仲介、ブローカー、や連結の機能です。アセスメントの結果を踏まえて行う介入の段階であり、資源のアセスメントそのものではありません。",
+      "say": "二番は利用者の希望や必要に合う資源をつなぐ内容でした。まず何が使えるかを調べた後で、必要な支援を紹介します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,7 +166,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番について。既存の社会資源を利用者が使いやすいように調整するのは、資源の調整・修正という介入です。アセスメントの後に行う支援にあたります。",
+      "say": "三番は既存の資源を使いやすく調整する内容でした。情報を集めたうえで、実際に利用できるように働きかける段階です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -176,7 +176,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "五番について。地域にない就労支援機関の設置を行政に働きかけるのは、社会資源の開発やソーシャルアクションです。資源の不足が分かった後に行う活動で、アセスメントではありません。",
+      "say": "五番は地域にない機関を作るよう求める内容でした。足りない資源があると分かった後に、その資源を増やす活動です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,7 +186,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "資源のアセスメントでは、どのような資源があり、どう利用できるかを把握します。",
+      "say": "資源のアセスメントは実際につなぐ前に、どんな支えがあるかを調べて考えることです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -198,7 +198,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "利用者の職場実習を行い，職業能力を評価する。",
-      "error_span": "利用者の職場実習を行い，職業能力を評価する。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-1"
@@ -208,7 +208,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "利用者のニーズと社会資源を結び付ける。",
-      "error_span": "利用者のニーズと社会資源を結び付ける。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-2"
@@ -218,7 +218,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "既存の社会資源を利用者が使いやすいように調整する。",
-      "error_span": "既存の社会資源を利用者が使いやすいように調整する。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-3"
@@ -238,7 +238,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "地域に就労支援機関がないので，行政機関に設置を働きかける。",
-      "error_span": "地域に就労支援機関がないので，行政機関に設置を働きかける。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-5"
@@ -270,6 +270,43 @@
       "literal": "5",
       "meaning": "公式の選択肢ラベル",
       "reading": "五番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-4",
+        "reason-2",
+        "reason-3",
+        "reason-5"
+      ],
+      "kind": "timeline",
+      "title": "調査と働きかけの違い",
+      "rows": [
+        [
+          "アセスメント",
+          "周囲の資源を調べて分析"
+        ],
+        [
+          "仲介",
+          "本人に合う資源をつなぐ"
+        ],
+        [
+          "調整",
+          "使いやすくする"
+        ],
+        [
+          "開発",
+          "足りない資源を増やす"
+        ]
+      ],
+      "caption": "資源のアセスメントは環境を調べる段階",
+      "active": {
+        "reason-4": 0,
+        "reason-2": 1,
+        "reason-3": 2,
+        "reason-5": 3
+      }
     }
   ]
 }
