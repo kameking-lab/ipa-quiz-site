@@ -1,0 +1,229 @@
+{
+  "question_id": "gijutsushi1-information-2025-annual-senmon-q16",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.engineer.or.jp/c_topics/011/attached/attach_11458_7.pdf",
+    "answer_url": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf#page=18"
+  },
+  "original": {
+    "prompt": "ソフトウェアのテストの中で，ホワイトボックステストとして，最も適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "①",
+        "text": "組合せテスト"
+      },
+      {
+        "label_official": "②",
+        "text": "同値クラステスト"
+      },
+      {
+        "label_official": "③",
+        "text": "負荷テスト"
+      },
+      {
+        "label_official": "④",
+        "text": "制御パステスト"
+      },
+      {
+        "label_official": "⑤",
+        "text": "アドホックテスト"
+      }
+    ],
+    "answer_official_label": "④"
+  },
+  "ask": {
+    "text": "ソフトウェアのテストの中で、ホワイトボックステストとして、最も適切なものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問16。ソフトウェアのテスト。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ソフトウェアのテストの中で、ホワイトボックステストとして、最も適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[①]",
+      "say": "1番。組合せテスト。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "①"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[②]",
+      "say": "2番。同値クラステスト。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[③]",
+      "say": "3番。負荷テスト。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[④]",
+      "say": "4番。制御パステスト。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "④"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[⑤]",
+      "say": "5番。アドホックテスト。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "⑤"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ソフトウェアのテストの中で、ホワイトボックステストとして、最も適切なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[④]",
+      "say": "正解は4番。制御パステストです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "④"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[④]",
+      "say": "ホワイトボックステストは内部構造を使ってテストを設計する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "④"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[③]",
+      "say": "3番について。処理量、応答時間等を負荷の下で確かめるテスト。負荷という目的だけでは内部構造に基づくホワイトボックスとはなりません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[⑤]",
+      "say": "5番について。計画、体系に厳密に従わない探索的な実施を指します。内部構造の網羅に基づく方法であるとは限らない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "⑤"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "choices[④]",
+      "say": "制御パステストはプログラムの分岐や経路を対象とします。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "④"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "①",
+      "verdict": "incorrect",
+      "judgement_span": "組合せテスト",
+      "error_span": "組合せテスト",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "②",
+      "verdict": "incorrect",
+      "judgement_span": "同値クラステスト",
+      "error_span": "同値クラステスト",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "③",
+      "verdict": "incorrect",
+      "judgement_span": "負荷テスト",
+      "error_span": "負荷テスト",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "④",
+      "verdict": "correct",
+      "judgement_span": "制御パステスト",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "⑤",
+      "verdict": "incorrect",
+      "judgement_span": "アドホックテスト",
+      "error_span": "アドホックテスト",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    }
+  ]
+}

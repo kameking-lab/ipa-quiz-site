@@ -1,0 +1,246 @@
+{
+  "question_id": "gijutsushi1-information-2025-annual-senmon-q10",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.engineer.or.jp/c_topics/011/attached/attach_11458_7.pdf",
+    "answer_url": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf#page=18"
+  },
+  "original": {
+    "prompt": "整数を8ビットの，2の補数表現で表しているとする。次のうち最も適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "①",
+        "text": "値を2倍にするのに，オーバーフローが起こらない限り，1ビット左シフトで実現できる。"
+      },
+      {
+        "label_official": "②",
+        "text": "21と−21の2の補数表現は，全ビットの0と1を交換したものである。"
+      },
+      {
+        "label_official": "③",
+        "text": "01110101₂＋00001100₂はオーバーフローしないで計算できる。"
+      },
+      {
+        "label_official": "④",
+        "text": "表現できる範囲は，−128から128までである。"
+      },
+      {
+        "label_official": "⑤",
+        "text": "最も小さい値は11111111₂である。"
+      }
+    ],
+    "answer_official_label": "①"
+  },
+  "ask": {
+    "text": "八ビットの二の補数の説明として、最も適切なものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問10。二の補数の八ビット表現。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "整数を8ビットの、2の補数表現で表しているとする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のうち最も適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[①]",
+      "say": "1番。値を2倍にするのに、オーバーフローが起こらない限り、1ビット左シフトで実現できる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "①"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[②]",
+      "say": "2番。21とマイナス21の2の補数表現は、全ビットの0と1を交換したものである。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[③]",
+      "say": "3番。二進数のゼロ、一、一、一、ゼロ、一、ゼロ、一に、二進数のゼロ、ゼロ、ゼロ、ゼロ、一、一、ゼロ、ゼロを足すと、オーバーフローしないで計算できる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[④]",
+      "say": "4番。表現できる範囲は、マイナス128から128までである。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "④"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[⑤]",
+      "say": "5番。最も小さい値は二進数の一、一、一、一、一、一、一、一である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "⑤"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "八ビットの二の補数の説明として、最も適切なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[①]",
+      "say": "正解は1番。値を2倍にするのに、オーバーフローが起こらない限り、1ビット左シフトで実現できる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "①"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[①]",
+      "say": "オーバーフローしない範囲では、左へ一ビットずらすと各ビットの重みが二倍になります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "①"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[①]",
+      "say": "表せるのはマイナス128から127までです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "①"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[①]",
+      "say": "符号を反転するには、全ビットを反転してから一を足します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "①"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "choices[①]",
+      "say": "三番の和は117足す12で129となり、上限を超えます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "①"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "①",
+      "verdict": "correct",
+      "judgement_span": "値を2倍にするのに，オーバーフローが起こらない限り，1ビット左シフトで実現できる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "②",
+      "verdict": "incorrect",
+      "judgement_span": "21と−21の2の補数表現は，全ビットの0と1を交換したものである。",
+      "error_span": "21と−21の2の補数表現は，全ビットの0と1を交換したものである。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "③",
+      "verdict": "incorrect",
+      "judgement_span": "01110101₂＋00001100₂はオーバーフローしないで計算できる。",
+      "error_span": "01110101₂＋00001100₂はオーバーフローしないで計算できる。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "④",
+      "verdict": "incorrect",
+      "judgement_span": "表現できる範囲は，−128から128までである。",
+      "error_span": "表現できる範囲は，−128から128までである。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "⑤",
+      "verdict": "incorrect",
+      "judgement_span": "最も小さい値は11111111₂である。",
+      "error_span": "最も小さい値は11111111₂である。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ]
+}
