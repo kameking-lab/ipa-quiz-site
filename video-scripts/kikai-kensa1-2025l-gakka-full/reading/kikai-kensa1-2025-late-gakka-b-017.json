@@ -128,6 +128,36 @@
       "choice_label": "ハ"
     },
     {
+      "id": "reason-rev03-10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、ホブ盤に加えて円筒研削盤を選びます。円筒研削盤は円筒面の仕上げに使い、内側のキー溝を削る立削り盤とは役割が違います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-rev03-11",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロは、溝に使う立削り盤がありますが、歯を刃と材料のかみ合いで作るホブ盤がありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "reason-rev03-12",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニは、円筒研削盤と立削り盤を使いますが、歯を創成するホブ盤が入っていません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
@@ -143,17 +173,17 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "ホブ盤、円筒研削盤、普通旋盤",
-      "error_span": "ホブ盤、円筒研削盤、普通旋盤",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason_correct"
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-rev03-10"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "普通旋盤、立削り盤、立て旋盤",
-      "error_span": "普通旋盤、立削り盤、立て旋盤",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason_correct"
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-rev03-11"
     },
     {
       "choice_label": "ハ",
@@ -167,9 +197,9 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "円筒研削盤、普通旋盤、立削り盤",
-      "error_span": "円筒研削盤、普通旋盤、立削り盤",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason_correct"
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-rev03-12"
     }
   ],
   "visuals": [
