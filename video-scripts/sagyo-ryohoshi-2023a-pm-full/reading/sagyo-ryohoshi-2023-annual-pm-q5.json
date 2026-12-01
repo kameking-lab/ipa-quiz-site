@@ -1,0 +1,268 @@
+{
+  "question_id": "sagyo-ryohoshi-2023-annual-pm-q5",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-09b_01.pdf#page=10",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-09seitou.pdf"
+  },
+  "original": {
+    "prompt": "70 歳の男性。右中大脳動脈領域のアテローム血栓性脳梗塞後に重度の左片麻痺と感覚障害が残存し、4 週後、回復期リハビリテーション病院に転院した。転院時のバイタルサインに異常なく自発痛の訴えは無かった。左上下肢は随意性が乏しく、浮腫を認めた。血液検査ではD ダイマーが高値以外は正常範囲であった。最も考えられる疾患はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "心不全"
+      },
+      {
+        "label_official": "2",
+        "text": "蜂窩織炎"
+      },
+      {
+        "label_official": "3",
+        "text": "肩手症候群"
+      },
+      {
+        "label_official": "4",
+        "text": "深部静脈血栓症"
+      },
+      {
+        "label_official": "5",
+        "text": "ネフローゼ症候群"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "最も考えられる疾患はどれですか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。片麻痺。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "70歳の男性。右中大脳動脈領域のアテローム血栓性脳梗塞後に重度の左片麻痺と感覚障害が残存し、4週後、回復期リハビリテーション病院に転院した。転院時のバイタルサインに異常なく自発痛の訴えは無かった。左上下肢は随意性が乏しく、浮腫を認めた。血液検査ではDダイマーが高値以外は正常範囲であった。最も考えられる疾患はどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。心不全。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。蜂窩織炎。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。肩手症候群。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。深部静脈血栓症。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ネフローゼ症候群。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "最も考えられる疾患はどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。深部静脈血栓症です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「深部静脈血栓症」という内容でした。片麻痺は、体の左右どちらかの側が動かしにくくなる状態です。片麻痺による不動に、浮腫とDダイマー高値が重なっていることが血栓を疑う根拠になります。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「心不全」という内容でした。心不全による浮腫では両側の下肢など広い範囲のうっ血を考えます。設問の症例では麻痺側に偏っています。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「蜂窩織炎」という内容でした。蜂窩織炎では局所の発赤や熱感、痛みなどの炎症所見を確認します。設問ではDダイマー高値が手掛かりです。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「肩手症候群」という内容でした。肩手症候群は肩の痛みや手の浮腫が中心で、麻痺側下肢を含む浮腫の説明としては合いません。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「ネフローゼ症候群」という内容でした。ネフローゼ症候群では蛋白尿や血清アルブミン低下に伴う浮腫を考えます。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "片麻痺による不動に、浮腫とDダイマー高値が重なっていることが血栓を疑う根拠になります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "心不全",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "蜂窩織炎",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "肩手症候群",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "深部静脈血栓症",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ネフローゼ症候群",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "語句の区切り",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "term_list",
+      "title": "片麻痺",
+      "rows": [
+        [
+          "片麻痺",
+          "体の左右どちらかの側が動かしにくくなる状態"
+        ]
+      ]
+    }
+  ]
+}

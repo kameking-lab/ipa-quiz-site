@@ -1,0 +1,278 @@
+{
+  "question_id": "sagyo-ryohoshi-2023-annual-pm-q34",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-09b_01.pdf#page=24",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-09seitou.pdf"
+  },
+  "original": {
+    "prompt": "介護保険制度で正しいのはどれか。2 つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "体位変換器は特定福祉用具販売で購入する。"
+      },
+      {
+        "label_official": "2",
+        "text": "第2 号被保険者の対象に慢性心不全がある。"
+      },
+      {
+        "label_official": "3",
+        "text": "介護保険料の支払いは40 歳以上が対象である。"
+      },
+      {
+        "label_official": "4",
+        "text": "要介護認定結果は申請から60 日以内に通知される。"
+      },
+      {
+        "label_official": "5",
+        "text": "訪問リハビリテーションの対象は要介護1 以上である。"
+      }
+    ],
+    "answer_official_label": "3・5",
+    "answer_official_labels": [
+      "3",
+      "5"
+    ]
+  },
+  "ask": {
+    "text": "作業療法士について、正しいものはどれですか。2つ選んでください。",
+    "direction": "correct",
+    "selection": "count"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問34。作業療法士。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "介護保険制度で正しいのはどれか。2つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。体位変換器は特定福祉用具販売で購入する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。第2号被保険者の対象に慢性心不全がある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。介護保険料の支払いは40歳以上が対象である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。要介護認定結果は申請から60日以内に通知される。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。訪問リハビリテーションの対象は要介護1以上である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "作業療法士について、正しいものはどれですか。2つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": [
+        "choices[3]",
+        "choices[5]"
+      ],
+      "say": "正解は、3番の介護保険料の支払いは40歳以上が対象である、5番の訪問リハビリテーションの対象は要介護1以上であるです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3・5"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「介護保険料の支払いは40歳以上が対象である」という内容でした。第2号被保険者になる40歳から保険料を負担します。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「訪問リハビリテーションの対象は要介護1以上である」という内容でした。介護給付としての訪問リハビリテーションの対象は居宅要介護者です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「体位変換器は特定福祉用具販売で購入する」という内容でした。体位変換器は福祉用具貸与の対象です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「第2号被保険者の対象に慢性心不全がある」という内容でした。慢性心不全それ自体は第2号被保険者の特定疾病に含まれない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「要介護認定結果は申請から60日以内に通知される」という内容でした。認定の処分は申請日から原則30日以内です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "第2号被保険者になる40歳から保険料を負担します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "体位変換器は特定福祉用具販売で購入する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "第2 号被保険者の対象に慢性心不全がある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "介護保険料の支払いは40 歳以上が対象である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "要介護認定結果は申請から60 日以内に通知される。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "訪問リハビリテーションの対象は要介護1 以上である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "作業療法士",
+      "rows": [
+        [
+          "選ぶ記述",
+          "介護保険料の支払いは40 歳以上が対象である"
+        ],
+        [
+          "判断の理由",
+          "第2号被保険者になる40歳から保険料を負担します"
+        ]
+      ]
+    }
+  ]
+}
