@@ -122,7 +122,7 @@
       "id": "s9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。吸光光度分析法に比べ、定量下限濃度が高いです。",
+      "say": "正解は5番。誤りは、蛍光光度分析法の方が、定量下限濃度が高いという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "蛍光光度分析法は、暗い背景の中で発する蛍光を直接検出する。透過光のわずかな減少を測る吸光光度分析法より一般に高感度で、定量下限濃度は低い。定量下限濃度が高い、は誤りであり、これが正答となります。",
+      "say": "5番は、蛍光の方法では薄い試料を測りにくい、としています。定量下限は、量を測れる最も低い濃度です。蛍光は暗い背景から出る光を直接測ります。透過する光の弱まりを測る方法より、一般に低い濃度まで測れます。",
       "transform_codes": [
         "format"
       ],
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。モリン蛍光法では、捕集試料を酸で溶解し、共存元素をイーディーティーエー等でマスキングする。そのうえで水酸化ナトリウムでアルカリ性にしてからモリン溶液を加え、ベリリウム、モリン錯体の蛍光を測る。アルカリ性にした後にモリンを加えるという記述は手順として妥当です。",
+      "say": "1番のモリンは、条件を整えたベリリウムと結びついて蛍光を出す試薬です。",
       "transform_codes": [
         "label",
         "format"
@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。蛍光は、励起状態に上がった分子が振動緩和でエネルギーの一部を失ってから光を放出する現象です。そのため放出光のエネルギーは吸収光より小さく、波長は励起光より長くなる、ストークスシフト。記述は正しい。",
+      "say": "2番の蛍光を出す段階では受け取ったエネルギーの一部が失われているので、出す光の波長は長くなります。",
       "transform_codes": [
         "format"
       ],
@@ -163,7 +163,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。蛍光光度計では、励起光の透過光や散乱光が検出器に直接入らないよう、入射光に対して直角、90度、方向に放射される蛍光を測定する配置が一般的です。記述は正しく、誤りの肢ではありません。",
+      "say": "3番の入射光と直角の方向を測ると、試料をまっすぐ通った光が測定に入りにくくなります。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -174,7 +174,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。蛍光強度は、ピーエイチによって錯体の生成やモリンの解離状態が変わることで変化する。温度が上がると無放射失活、温度消光、が増えることでも変化する。このため標準液と試料の条件をそろえて測定する。記述は正しい。",
+      "say": "4番の液の酸性やアルカリ性、温度の違いは、蛍光の強さに影響します。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "蛍光光度分析法は吸光光度分析法より高感度で定量下限が低いため、高い、とする5が誤りです。",
+      "say": "蛍光を直接見る分析は低い濃度まで測りやすく、光の方向や試料条件をそろえて測ります。",
       "transform_codes": [
         "format"
       ],
@@ -198,7 +198,7 @@
       "verdict": "incorrect",
       "judgement_span": "試料液をアルカリ性にした後、モリンを加えて、最終試料液とする。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "蛍光の波長は、励起光の波長より長い。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -214,7 +214,7 @@
       "verdict": "incorrect",
       "judgement_span": "入射光に対して直角方向の蛍光を測定する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -222,14 +222,14 @@
       "verdict": "incorrect",
       "judgement_span": "試料溶液のpH や温度は、蛍光強度に影響を及ぼす。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "吸光光度分析法に比べ、定量下限濃度が高い。",
-      "error_span": "吸光光度分析法に比べ、定量下限濃度が高い。",
+      "judgement_span": "定量下限濃度が高い",
+      "error_span": "定量下限濃度が高い",
       "reason_mode": "detailed",
       "covered_by": "s10"
     }
@@ -254,6 +254,38 @@
       "literal": "°",
       "meaning": "温度・角度の単位",
       "reading": "度"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "蛍光光度分析で見る条件",
+      "rows": [
+        [
+          "定量下限",
+          "吸光光度分析より一般に低い"
+        ],
+        [
+          "蛍光の波長",
+          "励起光より長い"
+        ],
+        [
+          "観測方向",
+          "入射光と直角"
+        ],
+        [
+          "試料条件",
+          "pH・温度が影響"
+        ]
+      ]
     }
   ]
 }

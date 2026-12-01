@@ -121,7 +121,7 @@
       "id": "s9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。試料の溶解には、硫酸を用いることができる。",
+      "say": "正解は2番。誤りは、この粉状ニッケルの原子吸光分析で、試料の溶解に硫酸を使えるという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "粉状ニッケルのろ紙からの溶解、抽出、には硝酸、必要により塩酸との混酸を用いるとされる。硫酸は溶液の粘性を高めてフレームへの噴霧効率を下げ、分析値に影響するため用いない扱いです。",
+      "say": "2番は、粉状ニッケルの試料を硫酸で溶かしてよいとしています。原子吸光分析では、溶液を細かい霧にして装置に入れる場合があります。硫酸を使うと液の粘りが変わり、霧になって入る量に影響します。本問の前処理では、硫酸を使う方法は適切ではありません。",
       "transform_codes": [
         "format"
       ],
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。出題上は正しい記述として扱う。作業環境測定基準は、粉状のニッケル化合物の捕集をろ過捕集方法と定めている。ガラス繊維ろ紙は、吸湿性が低く粒子の捕集効率が高いろ過材として用いられます。",
+      "say": "1番のガラス繊維ろ紙は、試料空気に含まれる粉をこし取るために使います。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -149,7 +149,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。記述自体は正しい。酸を加えたろ紙試料は温浴、ウォーターバス、で穏やかに加温して抽出する。直火やホットプレートで強く加熱すると突沸や乾固による損失が起こりうるため、温度が安定する温浴が用いられます。",
+      "say": "3番の温浴は、温めた水の熱で試料の容器を加温する方法です。",
       "transform_codes": [
         "format"
       ],
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。記述自体は正しい。溶解操作後に残るろ紙繊維などの不溶物は、定量用ろ紙でろ別してから定容する。不溶物を残したまま噴霧すると、ネブライザーやバーナーの目詰まりや吸光度の不安定化を招くためです。",
+      "say": "4番の溶かした後に残る不溶物は、装置に入る前に定量用ろ紙で取り除きます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -167,7 +167,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。出題上は正しい記述として扱われる。硫酸ニッケルのような可溶性ニッケル化合物は酸で容易に溶けるため、ろ紙からの抽出率は95パーセント程度と高いとされる。",
+      "say": "5番の硫酸ニッケルなどの抽出率95パーセント程度は、設問で扱う条件で、ろ紙から液へ移った割合です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -177,7 +177,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "粉状ニッケルをろ紙から溶解する酸は硝酸、必要により混酸、とされ、硫酸を用いることができるとした。",
+      "say": "粉状ニッケルの分析では、溶けることに加えて、試料の粘りや残った固形物の影響を考えます。",
       "transform_codes": [
         "format"
       ],
@@ -190,14 +190,14 @@
       "verdict": "incorrect",
       "judgement_span": "試料の捕集には、ガラス繊維ろ紙を用いる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "試料の溶解には、硫酸を用いることができる。",
-      "error_span": "試料の溶解には、硫酸を用いることができる。",
+      "judgement_span": "硫酸を用いることができる",
+      "error_span": "硫酸を用いることができる",
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "試料の溶解には、温浴を用いる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -214,7 +214,7 @@
       "verdict": "incorrect",
       "judgement_span": "溶解操作後の不溶物は、定量用ろ紙で除去する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -222,7 +222,7 @@
       "verdict": "incorrect",
       "judgement_span": "硫酸ニッケル等のニッケル化合物のろ紙からの酸による抽出率は、95 ％程度である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -242,6 +242,38 @@
     {
       "claim": "粉状ニッケルをろ紙から溶解する酸は硝酸（必要により混酸）とされ、硫酸を用いることができるとした肢2が誤り",
       "source": "https://www.mhlw.go.jp/web/t_doc?dataId=74087000"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "粉状ニッケルの試料の扱い",
+      "rows": [
+        [
+          "捕集",
+          "ガラス繊維ろ紙"
+        ],
+        [
+          "加温",
+          "温浴を使う"
+        ],
+        [
+          "不溶物",
+          "定量用ろ紙で除く"
+        ],
+        [
+          "測定への影響",
+          "溶液の粘りに注意"
+        ]
+      ]
     }
   ]
 }

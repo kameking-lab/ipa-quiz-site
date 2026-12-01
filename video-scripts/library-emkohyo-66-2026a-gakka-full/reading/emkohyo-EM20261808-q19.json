@@ -139,7 +139,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。283ミリグラムです。",
+      "say": "正解は4番。必要な二クロム酸カリウムは約283ミリグラムです。",
       "transform_codes": [
         "number_unit",
         "label"
@@ -150,7 +150,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "標準液は1000ミリリットルなので、必要なクロムは100ミリグラムです。二クロム酸カリウムの式量は、39点1の2倍、52点0の2倍、16点0の7倍の和で、294点2です。うちクロムは104点0ですから、質量分率は104点0割る294点2です。100をこの分率で割ると、約282点9ミリグラムです。",
+      "say": "4番は283ミリグラムです。条件は、1ミリリットル当たり100マイクログラムのクロムを、1000ミリリットル分です。100に1000を掛け、必要なクロムは100ミリグラムです。化学式では、カリウム2個、クロム2個、酸素7個です。原子量を個数分ずつ足すと、化合物全体の式量は294.2です。そのうちクロムは52を2倍した104です。100に294.2を掛けて104で割ると、約283ミリグラムです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -158,7 +158,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "標準液に必要な元素の質量を、試薬中のその元素の質量分率で割ります。",
+      "say": "必要なクロムの質量を先に求め、二クロム酸カリウムの中でクロムが占める質量の割合で割ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -168,7 +168,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "93.5 mg",
-      "error_span": "93.5 mg",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     },
@@ -176,7 +176,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "141 mg",
-      "error_span": "141 mg",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     },
@@ -184,7 +184,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "187 mg",
-      "error_span": "187 mg",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     },
@@ -200,7 +200,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "374 mg",
-      "error_span": "374 mg",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     }
@@ -251,6 +251,39 @@
     {
       "claim": "Cr 100 mgをK₂Cr₂O₇（式量294.2、Cr2原子）で割り戻すと282.9 mg≒283 mgとなる計算問題",
       "source": "https://www.env.go.jp/hourei/05/000178.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12"
+      ],
+      "kind": "calc",
+      "title": "クロムの質量から化合物の質量へ",
+      "rows": [
+        [
+          "必要なクロム",
+          "100 µg/mL × 1,000 mL = 100 mg"
+        ],
+        [
+          "K₂Cr₂O₇の式量",
+          "2 × 39.1 ＋ 2 × 52.0 ＋ 7 × 16.0 = 294.2"
+        ],
+        [
+          "クロムの割合",
+          "104.0 ÷ 294.2"
+        ],
+        [
+          "必要な化合物",
+          "100 mg ÷ (104.0/294.2) ≈ 283 mg"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "100 µg/mL・1.00 L",
+        "原子量 K 39.1、Cr 52.0、O 16.0"
+      ]
     }
   ]
 }

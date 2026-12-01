@@ -120,7 +120,7 @@
       "id": "s9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。クロム酸カリウム水溶液は、酸性を示すです。",
+      "say": "正解は4番。誤りは、クロム酸カリウム水溶液を酸性とする記述です。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "クロム酸カリウムの水溶液はアルカリ性を示します。クロム酸イオンは水から水素イオンを受け取り、水酸化物イオンが生じるためです。",
+      "say": "4番は、クロム酸カリウムの水溶液を酸性としています。水に溶けるとクロム酸イオンができ、水から水素イオンを受け取ります。その結果、水酸化物イオンが増えるので、液はアルカリ性です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -138,7 +138,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。酢酸イオンは酢酸という弱酸に由来し、水溶液はアルカリ性になります。",
+      "say": "1番の酢酸ナトリウムでは、酢酸イオンが水から水素イオンを受け取るため、アルカリ性になります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -146,7 +146,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。水素化ホウ素ナトリウムは水と反応して分解し、弱酸であるホウ酸系の塩、メタホウ酸ナトリウム等を生じるので、水溶液はアルカリ性を示します。水素化物発生で使う溶液は、分解を抑えるため水酸化ナトリウム溶液に溶かして調製する。記述は正しい。",
+      "say": "2番の水素化ホウ素ナトリウムは、この設問でアルカリ性になる試薬です。",
       "transform_codes": [
         "format"
       ],
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。塩化ナトリウムは、強酸の塩酸と強塩基の水酸化ナトリウムからなる塩です。Na、電荷プラス1もCl、電荷マイナス1も加水分解しないため、水溶液は中性を示します。記述は正しいので、誤っているものを選ぶ本問の正答にはならない。",
+      "say": "3番の塩化ナトリウムは、強い酸と強い塩基に由来する塩で、水溶液は中性です。",
       "transform_codes": [
         "formula"
       ],
@@ -166,7 +166,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。塩化アンモニウムでは、アンモニウムイオンが水に水素イオンを渡すため酸性になります。",
+      "say": "5番のアンモニウムイオンは水に水素イオンを渡すので、塩化アンモニウムの水溶液は酸性です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -174,7 +174,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "塩の水溶液の酸性、アルカリ性は、イオンが水とどう反応するかで決まります。",
+      "say": "塩を水に溶かしたときは、できたイオンが水素イオンを受け取るか渡すかで液の性質を考えます。",
       "transform_codes": [
         "format"
       ],
@@ -195,7 +195,7 @@
       "verdict": "incorrect",
       "judgement_span": "水素化ホウ素ナトリウム水溶液は、アルカリ性を示す。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -203,14 +203,14 @@
       "verdict": "incorrect",
       "judgement_span": "塩化ナトリウム水溶液は、中性を示す。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "クロム酸カリウム水溶液は、酸性を示す。",
-      "error_span": "クロム酸カリウム水溶液は、酸性を示す。",
+      "judgement_span": "酸性を示す",
+      "error_span": "酸性を示す",
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
@@ -233,6 +233,34 @@
       "literal": "⁻",
       "meaning": "上付き文字",
       "reading": "、電荷マイナス1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "水溶液の酸性・中性・アルカリ性",
+      "rows": [
+        [
+          "クロム酸カリウム・酢酸ナトリウム",
+          "アルカリ性"
+        ],
+        [
+          "塩化ナトリウム",
+          "中性"
+        ],
+        [
+          "塩化アンモニウム",
+          "酸性"
+        ]
+      ]
     }
   ]
 }
