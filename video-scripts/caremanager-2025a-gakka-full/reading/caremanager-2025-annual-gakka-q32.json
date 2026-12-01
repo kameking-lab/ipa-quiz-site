@@ -132,7 +132,7 @@
         "choices[3]",
         "choices[5]"
       ],
-      "say": "正解は1番、3番、5番です。1番。医学的な根拠に基づき行うことが重要であるという記述です。3番。検査は、患者の身体的負担も考慮して行うという記述です。5番。治療は、診断に基づき行うことが重要であるという記述です。",
+      "say": "正解は1番、3番、5番。医学的な根拠、検査の負担への配慮、診断に基づく治療です。",
       "transform_codes": [
         "format"
       ],
@@ -142,7 +142,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "診断や治療は、科学的根拠、エビデンス、に基づいて行うことが重要であり、根拠に基づく医療、イービーエム、と呼ばれる考え方の基本です。",
+      "say": "1番は、医学的な根拠を使うという内容です。研究などで確かめられた知識を使い、診断や治療を判断します。",
       "transform_codes": [
         "number_unit"
       ],
@@ -152,7 +152,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "検査には苦痛や合併症などの負担を伴うものもあるため、得られる情報の必要性と患者の身体的負担を比べて、実施するかどうかや方法を判断します。",
+      "say": "3番は、検査が体に与える負担も考えるという説明です。結果が必要かを、痛みや危険と合わせて判断します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -160,7 +160,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "病態を正しく診断したうえで、その診断に基づいて治療方針を決めることが基本です。診断があいまいなままの治療は効果が乏しく危険も伴う。",
+      "say": "5番は、診断を踏まえて治療するという内容です。病気や体の状態を正しく捉え、それに合う治療を選びます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -168,7 +168,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "予後とは、病気や治療の経過について今後どうなるかという見通しのことであり、現在の状態のことではありません。",
+      "say": "2番は、予後を病気の現在の状態としています。予後は、これからどんな経過になるかの見通しです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -176,7 +176,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "検査についても、目的、方法、危険性などを説明し、本人の理解と同意を得て行う必要があります。インフォームド、コンセントは治療に限らない。",
+      "say": "4番は、検査に説明と同意はいらないという記述です。目的や方法などを説明し、本人が理解して同意することが必要です。",
       "transform_codes": [
         "format"
       ],
@@ -186,7 +186,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "検査や治療では、医学的な根拠と本人にかかる負担の両方を考えます。",
+      "say": "診療では根拠を使って状態を判断し、本人に説明したうえで、負担も考えて方法を選びます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -197,7 +197,7 @@
       "verdict": "correct",
       "judgement_span": "医学的な根拠に基づき行うことが重要である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -205,7 +205,7 @@
       "verdict": "incorrect",
       "judgement_span": "疾病の現在の状態のことを予後という。",
       "error_span": "疾病の現在の状態のことを予後という。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -213,7 +213,7 @@
       "verdict": "correct",
       "judgement_span": "検査は，患者の身体的負担も考慮して行う。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -221,7 +221,7 @@
       "verdict": "incorrect",
       "judgement_span": "検査を行う際には，インフォームド・コンセントは不要である。",
       "error_span": "検査を行う際には，インフォームド・コンセントは不要である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -229,7 +229,7 @@
       "verdict": "correct",
       "judgement_span": "治療は，診断に基づき行うことが重要である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     }
   ],
@@ -238,6 +238,33 @@
       "literal": "EBM",
       "meaning": "根拠に基づく医療の略称",
       "reading": "イービーエム"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "steps",
+      "title": "診断から治療まで",
+      "rows": [
+        [
+          "根拠",
+          "医学的な知識を使って判断"
+        ],
+        [
+          "検査",
+          "必要性と負担を考え、説明し同意を得る"
+        ],
+        [
+          "治療",
+          "診断に合わせて選ぶ"
+        ]
+      ]
     }
   ]
 }

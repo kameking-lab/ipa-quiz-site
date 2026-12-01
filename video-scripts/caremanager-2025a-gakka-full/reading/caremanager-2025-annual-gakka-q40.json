@@ -131,7 +131,7 @@
         "choices[4]",
         "choices[5]"
       ],
-      "say": "正解は4番、5番です。4番。話し合った内容は、文書にまとめておくことが望ましいという記述です。5番。認知症の人の意思を適切に反映できるよう、医療、ケアチームが支援するという記述です。",
+      "say": "正解は4番と5番。話した内容を書き残し、認知症の人の意思も反映できるように支援します。",
       "transform_codes": [
         "format"
       ],
@@ -141,7 +141,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "話し合った内容はその都度文書にまとめておき、本人、家族等、医療、ケアチームで共有することが望ましいとされている。",
+      "say": "4番は、話した内容を書き残すという内容です。本人が望む医療やケアを関係者で共有し、次の話し合いにも使います。",
       "transform_codes": [
         "format"
       ],
@@ -151,7 +151,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "認知症の人も意思を持っており、本人の意思が適切に反映されるよう、医療、ケアチームが分かりやすい説明などで意思決定を支援します。",
+      "say": "5番は、認知症がある人の意思が伝わるよう支えることです。分かりやすく説明し、本人が大切にしたいことを確かめます。",
       "transform_codes": [
         "format"
       ],
@@ -161,7 +161,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エーシーピーは、死が差し迫った時点だけでなく、心身の状態が変わる前の早い段階から、これからの医療やケアについて話し合っておく取組です。",
+      "say": "1番は、死の直前だけに話し合うという説明です。本人が自分の考えを伝えられる早い段階から話します。",
       "transform_codes": [
         "format"
       ],
@@ -171,7 +171,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "本人の気持ちは病状や生活の変化によって変わり得るため、話合いは一度で終わらせず、繰り返し行うことが大切とされている。",
+      "say": "3番は、一度でよいという内容です。気持ちは状態や暮らしに応じて変わるので、繰り返し話し合います。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -179,7 +179,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "アドバンスケアプランニングは、本人の希望を中心に、家族や支援者が繰り返し話し合う過程です。",
+      "say": "アドバンス・ケア・プランニングでは、本人が大切にしたいことを早めに話し合い、変化に合わせて見直します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "本人が死の直前になったときにのみ話し合う。",
       "error_span": "本人が死の直前になったときにのみ話し合う。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "話合いは，一度だけ行えばよい。",
       "error_span": "話合いは，一度だけ行えばよい。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -214,7 +214,7 @@
       "verdict": "correct",
       "judgement_span": "話し合った内容は，文書にまとめておくことが望ましい。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -222,7 +222,7 @@
       "verdict": "correct",
       "judgement_span": "認知症の人の意思を適切に反映できるよう，医療・ケアチームが支援する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     }
   ],
@@ -237,6 +237,32 @@
     {
       "claim": "この問の判断に用いた法令・公的資料",
       "source": "https://www.mhlw.go.jp/file/05-Shingikai-12601000-Seisakutoukatsukan-Sanjikanshitsu_Shakaihoshoutantou/0000203223.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "steps",
+      "title": "ACPで本人の希望を共有する",
+      "rows": [
+        [
+          "早めに話す",
+          "元気なうちから希望を確かめる"
+        ],
+        [
+          "書き残す",
+          "関係者が共有できるようにする"
+        ],
+        [
+          "見直す",
+          "本人の気持ちや体調の変化に合わせる"
+        ]
+      ]
     }
   ]
 }

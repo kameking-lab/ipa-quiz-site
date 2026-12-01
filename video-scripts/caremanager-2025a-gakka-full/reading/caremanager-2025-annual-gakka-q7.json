@@ -130,7 +130,7 @@
         "choices[4]",
         "choices[5]"
       ],
-      "say": "正解は4番、5番です。4番。食費は、支給対象に含まれるという記述です。5番。居住費は、支給対象に含まれるという記述です。",
+      "say": "正解は4番と5番。補足給付の対象は、食費と居住費です。",
       "transform_codes": [
         "format"
       ],
@@ -140,7 +140,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "特定入所者介護サービス費は、食費の基準費用額から食費の負担限度額を控除した額を支給するものであり、食費は支給対象に含まれる、第51条の3第2項第1号。",
+      "say": "4番は、食費が支給の対象という内容です。基準の費用と、本人が払う上限との差を補います。",
       "transform_codes": [
         "format"
       ],
@@ -150,7 +150,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "居住費、短期入所では滞在費、も、居住費の基準費用額から居住費の負担限度額を控除した額が支給される、第51条の3第2項第2号。基準費用額等は厚生労働大臣が定め、改定されることがあります。",
+      "say": "5番は、居住費が対象という記述です。介護施設での部屋代や、短期入所での滞在費にかかる負担を支えます。",
       "transform_codes": [
         "format"
       ],
@@ -160,7 +160,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "補足給付は所得、資産の状況等から厚生労働省令で定める低所得の要介護者が対象であり、生活保護受給者も負担限度額が最も低い段階に区分され、支給対象に含まれます。",
+      "say": "1番は、生活保護を受ける人は対象外としています。生活保護を受ける人も、低所得の区分に含まれます。",
       "transform_codes": [
         "format"
       ],
@@ -170,7 +170,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "短期入所生活介護は、短期入所療養介護とともに特定入所者介護サービス費の対象となるサービスである、介護保険法第51条の3第1項第5号、第6号。",
+      "say": "2番は、短期入所生活介護が対象外という内容です。短期間施設に泊まるこのサービスも対象に含まれます。",
       "transform_codes": [
         "format"
       ],
@@ -180,7 +180,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "地域密着型介護老人福祉施設入所者生活介護も対象サービスに含まれる、第51条の3第1項第4号。介護保険施設3種類、短期入所2種類とあわせて計6種類が対象となります。",
+      "say": "3番は、地域密着型の介護老人福祉施設に入る場合は対象外としています。この種類の入所サービスも対象です。",
       "transform_codes": [
         "format"
       ],
@@ -190,7 +190,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "補足給付では、どのサービスの、どの費用が軽減されるかを確認します。",
+      "say": "補足給付は、所得などの条件を満たす人の、対象施設での食費と部屋代を軽くします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "生活保護受給者は，支給対象者に含まれない。",
       "error_span": "生活保護受給者は，支給対象者に含まれない。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -209,7 +209,7 @@
       "verdict": "incorrect",
       "judgement_span": "短期入所生活介護は，対象となるサービスではない。",
       "error_span": "短期入所生活介護は，対象となるサービスではない。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -217,7 +217,7 @@
       "verdict": "incorrect",
       "judgement_span": "地域密着型介護老人福祉施設入所者生活介護は，対象となるサービスではない。",
       "error_span": "地域密着型介護老人福祉施設入所者生活介護は，対象となるサービスではない。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -225,7 +225,7 @@
       "verdict": "correct",
       "judgement_span": "食費は，支給対象に含まれる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -233,7 +233,7 @@
       "verdict": "correct",
       "judgement_span": "居住費は，支給対象に含まれる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     }
   ],
@@ -241,6 +241,33 @@
     {
       "claim": "この問の判断に用いた法令・公的資料",
       "source": "https://laws.e-gov.go.jp/law/409AC0000000123"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "補足給付で確認すること",
+      "rows": [
+        [
+          "対象費用",
+          "食費と居住費・滞在費"
+        ],
+        [
+          "対象者",
+          "低所得などの要件。生活保護受給者を含む"
+        ],
+        [
+          "対象サービス",
+          "介護保険施設や短期入所など"
+        ]
+      ]
     }
   ]
 }

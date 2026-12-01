@@ -132,7 +132,7 @@
         "choices[2]",
         "choices[4]"
       ],
-      "say": "正解は1番、2番、4番です。1番。介護給付費等審査委員会の設置です。2番。市町村から委託を受けて行う第三者行為求償事務です。4番。指定居宅サービス事業者に対する必要な指導及び助言です。",
+      "say": "正解は1番、2番、4番。審査委員会の設置、委託された損害賠償の事務、事業者への指導や助言です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -140,7 +140,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "国保連は、市町村から委託を受けて介護給付費請求書等の審査を行うため、介護給付費等審査委員会を置く、介護保険法第179条。",
+      "say": "1番は、介護給付費などを審査する委員会です。国保連は、事業者からの費用の請求を確認する委員会を置きます。",
       "transform_codes": [
         "format"
       ],
@@ -150,7 +150,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "市町村は、第三者行為により取得した損害賠償請求権に係る損害賠償金の徴収、収納の事務を国保連に委託でき、第21条第3項、国保連はこの業務を行うことができる、第176条第2項第1号。",
+      "say": "2番は、第三者行為の求償を市町村から任される事務です。第三者が介護の原因を作ったとき、その相手から支払われる賠償金を扱います。",
       "transform_codes": [
         "format"
       ],
@@ -160,7 +160,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "国保連は、指定居宅サービス等の質の向上に関する調査並びに指定居宅サービス事業者等に対する必要な指導及び助言を行う、第176条第1項第3号。利用者等からの苦情処理の一環として行われる。",
+      "say": "4番は、指定居宅サービス事業者への指導や助言です。苦情などから問題を調べ、サービスを良くするよう助言します。",
       "transform_codes": [
         "format"
       ],
@@ -170,7 +170,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "介護給付費交付金は、医療保険者から徴収した納付金を財源に市町村へ交付されるもので、試験時点では社会保険診療報酬支払基金の業務である、第125条。なお、同基金は2026年10月に医療情報基盤、診療報酬審査支払機構へ改組された。",
+      "say": "3番は、介護給付費交付金を交付する業務です。出題時は、社会保険診療報酬支払基金が担う仕事でした。",
       "transform_codes": [
         "format"
       ],
@@ -180,7 +180,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "福祉用具貸与の対象となる種目は、厚生労働大臣が告示で定めるものです。国保連が指定するものではありません。",
+      "say": "5番は、貸せる福祉用具の種類を指定するとしています。対象となる用具を告示で定めるのは厚生労働大臣です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -188,7 +188,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "国民健康保険団体連合会の業務には、請求の審査だけでなく、介護サービスに関する支援もあります。",
+      "say": "国保連は、市町村の事務を受けたり、介護事業所のサービス改善を支えたりします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -199,7 +199,7 @@
       "verdict": "correct",
       "judgement_span": "介護給付費等審査委員会の設置",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -207,7 +207,7 @@
       "verdict": "correct",
       "judgement_span": "市町村から委託を受けて行う第三者行為求償事務",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -215,7 +215,7 @@
       "verdict": "incorrect",
       "judgement_span": "介護給付費交付金の交付",
       "error_span": "介護給付費交付金の交付",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -223,7 +223,7 @@
       "verdict": "correct",
       "judgement_span": "指定居宅サービス事業者に対する必要な指導及び助言",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -231,7 +231,7 @@
       "verdict": "incorrect",
       "judgement_span": "福祉用具貸与の種目の指定",
       "error_span": "福祉用具貸与の種目の指定",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -239,6 +239,33 @@
     {
       "claim": "この問の判断に用いた法令・公的資料",
       "source": "https://laws.e-gov.go.jp/law/409AC0000000123"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "国保連が行う介護保険の仕事",
+      "rows": [
+        [
+          "請求の審査",
+          "介護給付費等審査委員会を置く"
+        ],
+        [
+          "委託事務",
+          "第三者行為の求償に関わる事務"
+        ],
+        [
+          "質の向上",
+          "事業者への指導と助言"
+        ]
+      ]
     }
   ]
 }

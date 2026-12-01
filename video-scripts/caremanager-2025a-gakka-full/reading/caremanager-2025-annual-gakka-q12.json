@@ -130,7 +130,7 @@
         "choices[2]",
         "choices[5]"
       ],
-      "say": "正解は2番、5番です。2番。介護予防把握事業です。5番。地域リハビリテーション活動支援事業です。",
+      "say": "正解は2番と5番。介護予防把握事業と、地域リハビリテーション活動支援事業です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -138,7 +138,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "介護予防把握事業は、地域の実情に応じて収集した情報等を活用し、閉じこもり等の何らかの支援を要する者を早期に把握して、住民主体の介護予防活動へつなげる一般介護予防事業の一つです。",
+      "say": "2番は、介護予防把握事業です。閉じこもりがちな人などに気づき、地域での介護予防の活動につなげます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -146,7 +146,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "地域リハビリテーション活動支援事業は、リハビリテーション専門職等が通所、訪問の事業、地域ケア会議、住民運営の通いの場などに関与し、地域の介護予防の取組を強化する一般介護予防事業です。",
+      "say": "5番は、地域リハビリテーション活動支援です。体の動きなどの専門家が、住民の集まる場などで介護予防を助けます。",
       "transform_codes": [
         "format"
       ],
@@ -156,7 +156,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "権利擁護業務、虐待の防止、早期発見、成年後見制度の活用支援など、は、包括的支援事業に位置付けられ、地域包括支援センターが担う業務である、介護保険法第115条の45第2項第2号。",
+      "say": "1番は、権利擁護です。虐待を防ぐなど、本人の権利を守る仕事で、包括的支援事業です。",
       "transform_codes": [
         "format"
       ],
@@ -166,7 +166,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "認知症総合支援事業、認知症初期集中支援推進事業、認知症地域支援、ケア向上事業など、は、包括的支援事業に位置付けられている、介護保険法第115条の45第2項第6号。",
+      "say": "3番は、認知症総合支援事業です。認知症の早い段階からの支援などを行う包括的支援事業です。",
       "transform_codes": [
         "format"
       ],
@@ -176,7 +176,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "介護給付等費用適正化事業は、市町村が地域支援事業として行うことができる任意事業の一つである、第115条の45第3項第1号。一般介護予防事業には含まれない。",
+      "say": "4番は、給付費用を適正にする事業です。市町村が必要に応じて行う任意事業に当たります。",
       "transform_codes": [
         "format"
       ],
@@ -186,7 +186,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "総合事業では、一般介護予防事業と、要支援者などを対象とするサービス事業を区別します。",
+      "say": "一般介護予防事業は、支援を必要とする人に早く気づき、地域で続けられる活動につなげます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -197,7 +197,7 @@
       "verdict": "incorrect",
       "judgement_span": "権利擁護業務",
       "error_span": "権利擁護業務",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -205,7 +205,7 @@
       "verdict": "correct",
       "judgement_span": "介護予防把握事業",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -213,7 +213,7 @@
       "verdict": "incorrect",
       "judgement_span": "認知症総合支援事業",
       "error_span": "認知症総合支援事業",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -221,7 +221,7 @@
       "verdict": "incorrect",
       "judgement_span": "介護給付等費用適正化事業",
       "error_span": "介護給付等費用適正化事業",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -229,7 +229,7 @@
       "verdict": "correct",
       "judgement_span": "地域リハビリテーション活動支援事業",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     }
   ],
@@ -237,6 +237,33 @@
     {
       "claim": "この問の判断に用いた法令・公的資料",
       "source": "https://laws.e-gov.go.jp/law/409AC0000000123"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "地域支援事業の区分",
+      "rows": [
+        [
+          "一般介護予防",
+          "支援の必要を把握、地域リハビリを支援"
+        ],
+        [
+          "包括的支援",
+          "権利擁護や認知症への総合支援"
+        ],
+        [
+          "任意事業",
+          "介護給付費用の適正化など"
+        ]
+      ]
     }
   ]
 }

@@ -132,7 +132,7 @@
         "choices[2]",
         "choices[4]"
       ],
-      "say": "正解は1番、2番、4番です。1番。体重減少は、低栄養の徴候の一つであるという記述です。2番。食事の介護のためのアセスメントでは、摂食動作を確認するという記述です。4番。誤嚥性肺炎の予防のためには、口腔ケアが重要であるという記述です。",
+      "say": "正解は1番、2番、4番。体重減少の確認、食べる動作の確認、肺炎を防ぐ口のケアです。",
       "transform_codes": [
         "format"
       ],
@@ -142,7 +142,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "意図しない体重減少は、低栄養を見つけるための代表的な指標です。定期的に体重を測り、一定期間での減少率を確認することが大切です。",
+      "say": "1番は、体重の減少が低栄養の手がかりという内容です。食事が不足すると体の組織が減ることがあり、定期的に体重を見ます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -150,7 +150,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "食事介護のアセスメントでは、食べ物を口へ運ぶ、かむ、飲み込むといった摂食、嚥下の動作や姿勢を確認し、必要な介助や工夫を考える。",
+      "say": "2番は、食事の支援で食べる動作を確かめるという説明です。口へ運ぶ、かむ、飲み込む動作を見て必要な支援を考えます。",
       "transform_codes": [
         "format"
       ],
@@ -160,7 +160,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "口の中の細菌を含む唾液などが気道に入ることが誤嚥性肺炎の原因となるため、口腔ケアで口の中を清潔に保つことが予防に役立つ。",
+      "say": "4番は、飲み込みの際に細菌などが肺に入る肺炎を、口のケアで予防する内容です。口を清潔にすると、細菌を減らせます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -168,7 +168,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "頭を後ろに反らす姿勢は、飲み込みを助ける姿勢ではありません。本人が安全に飲み込めるよう、姿勢や介助方法を個別に調整します。",
+      "say": "3番は、介助のとき頭を後ろへそらすという内容です。その姿勢を一律に取らせず、本人の飲み込みに合う姿勢にします。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -176,7 +176,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "食間とは食事と食事の間、一般には食後2時間程度たった空腹時を指します。食事中に服用するという意味ではありません。",
+      "say": "5番は、薬の食間を食べている間としています。食間とは、食事と次の食事の間です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -184,7 +184,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "食事の支援では、体重の変化、食べる動作、口腔内の状態を確かめます。",
+      "say": "食事の介護では、食べる量と体重、かむ動作と飲み込み、口の清潔を確かめます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -195,7 +195,7 @@
       "verdict": "correct",
       "judgement_span": "体重減少は，低栄養の徴候の一つである。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -203,7 +203,7 @@
       "verdict": "correct",
       "judgement_span": "食事の介護のためのアセスメントでは，摂食動作を確認する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -211,7 +211,7 @@
       "verdict": "incorrect",
       "judgement_span": "食事介助では，本人に頭部後屈の姿勢をとらせることが望ましい。",
       "error_span": "食事介助では，本人に頭部後屈の姿勢をとらせることが望ましい。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -219,7 +219,7 @@
       "verdict": "correct",
       "judgement_span": "誤嚥性肺炎の予防のためには，口腔ケアが重要である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -227,8 +227,35 @@
       "verdict": "incorrect",
       "judgement_span": "薬の服用時間における食間とは，食事中に服用することである。",
       "error_span": "薬の服用時間における食間とは，食事中に服用することである。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "食事の介護での確認",
+      "rows": [
+        [
+          "体重",
+          "意図しない減少は低栄養の目安"
+        ],
+        [
+          "摂食動作",
+          "口に運ぶ、かむ、飲み込む"
+        ],
+        [
+          "口腔ケア",
+          "口内の細菌を減らして誤嚥性肺炎を予防"
+        ]
+      ]
     }
   ]
 }

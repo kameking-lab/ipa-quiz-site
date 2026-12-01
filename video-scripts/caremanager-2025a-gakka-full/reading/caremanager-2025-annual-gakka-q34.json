@@ -132,7 +132,7 @@
         "choices[4]",
         "choices[5]"
       ],
-      "say": "正解は1番、4番、5番です。1番。在宅医療では、医師、看護師、介護支援専門員など多職種の連携が重要であるという記述です。4番。中心静脈栄養法は、点滴栄養剤を中心静脈に入れる方法であるという記述です。5番。パルスオキシメーターは、血液中の酸素飽和度を測定する機器であるという記述です。",
+      "say": "正解は1番、4番、5番。在宅医療の多職種連携、太い静脈からの栄養、血液の酸素を測る機器です。",
       "transform_codes": [
         "format"
       ],
@@ -142,7 +142,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "在宅医療では、医師、看護師、薬剤師、リハビリ職、介護支援専門員、介護職などがそれぞれの役割を担い、情報を共有して連携することが重要です。",
+      "say": "1番は、医師、看護師、介護支援専門員などの協力です。職種が違っても、本人に必要な支援の情報を共有します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -150,7 +150,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "中心静脈栄養法は、心臓に近い太い静脈、中心静脈、にカテーテルを留置し、高カロリーの輸液を入れて栄養を補給する方法です。",
+      "say": "4番は、太い静脈へ点滴で栄養を入れる方法です。心臓に近い太い血管を、中心静脈と呼びます。",
       "transform_codes": [
         "format"
       ],
@@ -160,7 +160,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "パルスオキシメーターは指先などに装着して、血液中の酸素飽和度、エスピーオーツー、と脈拍数を皮膚の上から測定する機器です。",
+      "say": "5番は、パルスオキシメーターで酸素飽和度を測るという説明です。指先などで、血液がどの程度酸素を運べているかを測ります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -170,7 +170,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "腹膜透析は、透析液の交換を患者や家族が自宅などで行う在宅向きの方法であり、通院回数を減らせる利点があります。",
+      "say": "2番は、腹膜透析は家で行えないという内容です。腹膜を使って体の老廃物を除く方法で、自宅で行う場合もあります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -178,7 +178,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "胃ろうがあっても、ろう孔の状態が安定していれば入浴は可能です。入浴後に周囲の水分を拭き取り清潔を保つなど、管理の注意点を守ればよい。",
+      "say": "3番は、胃ろうがあると入浴が禁止という内容です。胃まで栄養を送るためのおなかの入口の状態が安定していれば、入浴できます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -186,7 +186,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "在宅医療では、各職種が処置の目的や本人の生活上の注意点を共有します。",
+      "say": "在宅医療では、専門職が役割を分けながら、体の状態と生活の両方を支えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -197,7 +197,7 @@
       "verdict": "correct",
       "judgement_span": "在宅医療では，医師，看護師，介護支援専門員など多職種の連携が重要である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -205,7 +205,7 @@
       "verdict": "incorrect",
       "judgement_span": "腹膜透析は，患者の自宅で行われることはない。",
       "error_span": "腹膜透析は，患者の自宅で行われることはない。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -213,7 +213,7 @@
       "verdict": "incorrect",
       "judgement_span": "胃ろうがある場合には，原則として，入浴は禁止されている。",
       "error_span": "胃ろうがある場合には，原則として，入浴は禁止されている。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -221,7 +221,7 @@
       "verdict": "correct",
       "judgement_span": "中心静脈栄養法は，点滴栄養剤を中心静脈に入れる方法である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -229,7 +229,7 @@
       "verdict": "correct",
       "judgement_span": "パルスオキシメーターは，血液中の酸素飽和度を測定する機器である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     }
   ],
@@ -238,6 +238,33 @@
       "literal": "SpO2",
       "meaning": "経皮的動脈血酸素飽和度",
       "reading": "エスピーオーツー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "在宅医療で使う方法と機器",
+      "rows": [
+        [
+          "腹膜透析",
+          "患者が自宅で行う方法もある"
+        ],
+        [
+          "中心静脈栄養",
+          "心臓に近い太い静脈へ点滴"
+        ],
+        [
+          "パルスオキシメーター",
+          "血液の酸素飽和度を測る"
+        ]
+      ]
     }
   ]
 }

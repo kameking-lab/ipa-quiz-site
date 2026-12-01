@@ -132,7 +132,7 @@
         "choices[3]",
         "choices[4]"
       ],
-      "say": "正解は1番、3番、4番です。1番。感染を伴って敗血症の原因となることがあるという記述です。3番。低栄養は、発生要因の一つであるという記述です。4番。排泄物による皮膚の湿潤が加わることで、より生じやすくなるという記述です。",
+      "say": "正解は1番、3番、4番。感染による敗血症、低栄養、排泄物による皮膚の湿りです。",
       "transform_codes": [
         "format"
       ],
@@ -142,7 +142,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "褥瘡は皮膚の防御機能が破綻した創であり、細菌感染を伴うと蜂窩織炎や骨髄炎を起こし、さらに敗血症に至ることがあります。",
+      "say": "1番は、床ずれが感染して敗血症につながる場合です。敗血症は、感染で全身の働きに危険が及ぶ状態です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -150,7 +150,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "低栄養は、皮下脂肪や筋肉の減少による骨の突出、皮膚の脆弱化、創傷治癒の遅れなどを招き、褥瘡発生の重要な要因の一つです。",
+      "say": "3番は、低栄養が床ずれの原因になるという内容です。皮下の脂肪や筋肉が減ると、骨の出っ張った所に圧力が集中します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -158,7 +158,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "尿や便などの排泄物による皮膚の湿潤は、皮膚をふやけさせて脆弱にし、摩擦やずれにも弱くするため、褥瘡がより生じやすくなる。",
+      "say": "4番は、排泄物で皮膚がぬれると床ずれができやすいという説明です。皮膚がふやけると、こすれやずれに弱くなります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -166,7 +166,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "半座位や座位でも、仙骨部、尾骨部や坐骨部に圧迫やずれの力が加わるため、褥瘡は生じる。特にベッドの頭側を挙上したときに生じるずれは発生要因となります。",
+      "say": "2番は、体を起こした姿勢や座った姿勢ではできないとしています。お尻の骨などへ圧力が集中し、座っていても起こります。",
       "transform_codes": [
         "format"
       ],
@@ -176,7 +176,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "褥瘡があっても入浴は禁止されない。全身状態や創の状態に配慮すれば、皮膚の清潔保持や血行促進の観点から、入浴やシャワー浴は有効です。",
+      "say": "5番は、床ずれがあると入浴できないという内容です。全身や傷の状態に合わせて、入浴やシャワーで清潔を保てます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -184,7 +184,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "褥瘡は、圧迫やずれに加え、皮膚の状態や栄養状態にも注意します。",
+      "say": "床ずれは、皮膚への長い圧迫に、栄養不足や湿りが重なると起こりやすくなります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -195,7 +195,7 @@
       "verdict": "correct",
       "judgement_span": "感染を伴って敗血症の原因となることがある。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -203,7 +203,7 @@
       "verdict": "incorrect",
       "judgement_span": "半座位や座位では，生じない。",
       "error_span": "半座位や座位では，生じない。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -211,7 +211,7 @@
       "verdict": "correct",
       "judgement_span": "低栄養は，発生要因の一つである。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -219,7 +219,7 @@
       "verdict": "correct",
       "judgement_span": "排泄物による皮膚の湿潤が加わることで，より生じやすくなる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -227,8 +227,39 @@
       "verdict": "incorrect",
       "judgement_span": "入浴をさせてはならない。",
       "error_span": "入浴をさせてはならない。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "床ずれを起こしやすくするもの",
+      "rows": [
+        [
+          "圧迫・ずれ",
+          "座った姿勢でも起きる"
+        ],
+        [
+          "低栄養",
+          "皮下脂肪や筋肉が減り、骨の部分に力が集中"
+        ],
+        [
+          "湿り",
+          "皮膚がふやけ摩擦に弱くなる"
+        ],
+        [
+          "感染",
+          "重症化して敗血症に至ることがある"
+        ]
+      ]
     }
   ]
 }

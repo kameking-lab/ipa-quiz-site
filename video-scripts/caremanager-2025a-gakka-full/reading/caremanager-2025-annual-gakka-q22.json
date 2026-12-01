@@ -132,7 +132,7 @@
         "choices[3]",
         "choices[5]"
       ],
-      "say": "正解は1番、3番、5番です。1番。友人の家を訪ねていますか、という質問です。3番。椅子に座った状態から何もつかまらずに立ち上がっていますか、という質問です。5番。今日が何月何日かわからない時がありますか、という質問です。",
+      "say": "正解は1番、3番、5番。友人の家への訪問、椅子からの立ち上がり、今日の日付が分からないことです。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -140,7 +140,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "友人の家を訪ねていますか、は基本チェックリストの質問項目であり、日常生活関連動作や社会参加の状況を確認する冒頭の項目群、番号.1から5、の一つです。",
+      "say": "1番は、友人の家を訪ねるかという質問です。自分から外へ出て人と関わる機会を確認します。",
       "transform_codes": [
         "number_unit"
       ],
@@ -150,7 +150,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "椅子に座った状態から何もつかまらずに立ち上がっていますか、は、運動器の機能に関する質問項目、番号.6から10、の一つです。",
+      "say": "3番は、何にもつかまらずに椅子から立てるかという質問です。足の力など、運動の機能を見る項目です。",
       "transform_codes": [
         "format"
       ],
@@ -160,7 +160,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "今日が何月何日かわからない時がありますか、は、認知機能に関する質問項目、番号.18から20、の一つです。",
+      "say": "5番は、今日の日付が分からないことがあるかという質問です。時間を把握する力など、認知機能の確認です。",
       "transform_codes": [
         "format"
       ],
@@ -170,7 +170,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "住居が持ち家かどうかといった所有形態は、基本チェックリストの質問項目にない。基本チェックリストは、生活機能の低下の有無を把握するための25項目で構成されている。",
+      "say": "2番は、住まいを所有しているかという質問です。持ち家かどうかは、生活機能を確認するこの質問票には入りません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -178,7 +178,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "褥瘡の有無は基本チェックリストの質問項目にない。栄養状態、体重減少、ビーエムアイ、や口腔機能は問われるが、皮膚の状態を直接問う項目は含まれていない。",
+      "say": "4番は、床ずれがあるかという質問です。皮膚の状態を直接問う項目は、この質問票にはありません。",
       "transform_codes": [
         "number_unit"
       ],
@@ -188,7 +188,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "基本チェックリストは、日常生活の具体的な行動から生活機能の低下を把握します。",
+      "say": "基本チェックリストは、体の動き、社会参加、記憶など、暮らしの機能が落ちていないかを尋ねます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -199,7 +199,7 @@
       "verdict": "correct",
       "judgement_span": "友人の家を訪ねていますか",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -207,7 +207,7 @@
       "verdict": "incorrect",
       "judgement_span": "自宅は持ち家ですか",
       "error_span": "自宅は持ち家ですか",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -215,7 +215,7 @@
       "verdict": "correct",
       "judgement_span": "椅子に座った状態から何もつかまらずに立ち上がっていますか",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -223,7 +223,7 @@
       "verdict": "incorrect",
       "judgement_span": "褥瘡はありますか",
       "error_span": "褥瘡はありますか",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -231,7 +231,7 @@
       "verdict": "correct",
       "judgement_span": "今日が何月何日かわからない時がありますか",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     }
   ],
@@ -250,6 +250,33 @@
       "literal": "BMI",
       "meaning": "設問にある略語",
       "reading": "ビーエムアイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "基本チェックリストの質問例",
+      "rows": [
+        [
+          "社会参加",
+          "友人の家を訪ねるか"
+        ],
+        [
+          "運動",
+          "何もつかまず椅子から立てるか"
+        ],
+        [
+          "認知機能",
+          "今日の日付が分からないことがあるか"
+        ]
+      ]
     }
   ]
 }
