@@ -1,0 +1,339 @@
+{
+  "question_id": "gijutsushi-first-aerospace-2025-q32",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.engineer.or.jp/c_topics/011/attached/attach_11457_5.pdf",
+    "answer_url": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf#page=5"
+  },
+  "original": {
+    "prompt": "PAPI(Precision Approach Path Indicator)の灯火について、着陸進入中操縦室からPAPIを見た場合、滑走路への進入角がやや高い条件下で、最も適切な4灯の見え方はどれか。",
+    "conditions": [
+      "ただしPAPIは滑走路の左側に設置されているものとし、〇は白色点灯、●は赤色点灯を示すものとする。"
+    ],
+    "choices": [
+      {
+        "label_official": "①",
+        "text": "○○●●"
+      },
+      {
+        "label_official": "②",
+        "text": "●○○○"
+      },
+      {
+        "label_official": "③",
+        "text": "●●●○"
+      },
+      {
+        "label_official": "④",
+        "text": "○○○●"
+      },
+      {
+        "label_official": "⑤",
+        "text": "○●●●"
+      }
+    ],
+    "answer_official_label": "④"
+  },
+  "ask": {
+    "text": "進入角指示灯の表示。最も適切な4灯の見え方はどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問32。進入角指示灯の表示。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "パピ、プレシジョン アプローチ パス インジケーター、の灯火について、着陸進入中操縦室からパピを見た場合、滑走路への進入角がやや高い条件下で、最も適切な4灯の見え方はどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ただしパピは滑走路の左側に設置されているものとし、白丸は白色点灯、黒丸は赤色点灯を示すものとする。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "各選択肢は、操縦室から滑走路の左側に並ぶ四つの灯火を見たときの色の並びです。どの選択肢も左の灯火から順に読みます。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[①]",
+      "say": "1番。白、白、赤、赤。",
+      "transform_codes": [
+        "label",
+        "format",
+        "figure"
+      ],
+      "choice_label": "①"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[②]",
+      "say": "2番。赤、白、白、白。",
+      "transform_codes": [
+        "label",
+        "format",
+        "figure"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[③]",
+      "say": "3番。赤、赤、赤、白。",
+      "transform_codes": [
+        "label",
+        "format",
+        "figure"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[④]",
+      "say": "4番。白、白、白、赤。",
+      "transform_codes": [
+        "label",
+        "format",
+        "figure"
+      ],
+      "choice_label": "④"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[⑤]",
+      "say": "5番。白、赤、赤、赤。",
+      "transform_codes": [
+        "label",
+        "format",
+        "figure"
+      ],
+      "choice_label": "⑤"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "進入角指示灯の表示。最も適切な4灯の見え方はどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[④]",
+      "say": "正解は4番。白、白、白、赤の肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "④"
+    },
+    {
+      "id": "reason-correct",
+      "role": "reason",
+      "source_ref": "choices[④]",
+      "say": "左設置のパピを機上から見ると、やや高いときは左から白、白、白、赤。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "④"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[①]",
+      "say": "1番。白2灯、赤2灯は適正な進入角を示す。やや高い条件では白が3灯になる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "①"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[②]",
+      "say": "2番。白3灯の数は合うが、滑走路左側設置を操縦席から見た配列が逆。赤1灯は滑走路に近い右端に見える。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[③]",
+      "say": "3番。赤が3灯、白1灯なので高い条件ではなく低い側。配列も左設置時の標準と逆になる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[⑤]",
+      "say": "5番。白1灯、赤3灯はやや低い進入を表す。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "⑤"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[④]",
+      "say": "白3灯と右端の赤をともに確認する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "④"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "①",
+      "verdict": "incorrect",
+      "judgement_span": "○○●●",
+      "error_span": "○○●●",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "②",
+      "verdict": "incorrect",
+      "judgement_span": "●○○○",
+      "error_span": "●○○○",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "③",
+      "verdict": "incorrect",
+      "judgement_span": "●●●○",
+      "error_span": "●●●○",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "④",
+      "verdict": "correct",
+      "judgement_span": "○○○●",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-correct"
+    },
+    {
+      "choice_label": "⑤",
+      "verdict": "incorrect",
+      "judgement_span": "○●●●",
+      "error_span": "○●●●",
+      "reason_mode": "brief",
+      "covered_by": "reason-5"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Precision Approach Path Indicator",
+      "meaning": "原文の式・単位・略語の読み",
+      "reading": "プレシジョン アプローチ パス インジケーター"
+    },
+    {
+      "literal": "PAPI",
+      "meaning": "英字・略語",
+      "reading": "パピ"
+    },
+    {
+      "literal": "〇",
+      "meaning": "原図での丸印",
+      "reading": "白丸"
+    },
+    {
+      "literal": "●",
+      "meaning": "原図での丸印",
+      "reading": "黒丸"
+    },
+    {
+      "literal": "○○●●",
+      "meaning": "原図での丸印",
+      "reading": "白、白、赤、赤"
+    },
+    {
+      "literal": "●○○○",
+      "meaning": "原図での丸印",
+      "reading": "赤、白、白、白"
+    },
+    {
+      "literal": "●●●○",
+      "meaning": "原図での丸印",
+      "reading": "赤、赤、赤、白"
+    },
+    {
+      "literal": "○○○●",
+      "meaning": "原図での丸印",
+      "reading": "白、白、白、赤"
+    },
+    {
+      "literal": "○●●●",
+      "meaning": "原図での丸印",
+      "reading": "白、赤、赤、赤"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ]
+}
