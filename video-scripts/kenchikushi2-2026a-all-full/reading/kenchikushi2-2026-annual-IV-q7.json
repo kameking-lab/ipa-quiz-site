@@ -1,0 +1,281 @@
+{
+  "question_id": "kenchikushi2-2026-annual-IV-q7",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/R8_2k_3_4.pdf",
+    "answer_url": "https://www.jaeic.or.jp/.assets/R08_2k_gokakukizyun.pdf",
+    "paper_page": 16,
+    "question_path": "data/qualification-staging/kenchikushi2/2026-IV.ts",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "土工事等に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "根切りにおいて、布掘りとしたので、法面下部と型枠組立材料との間隔は、500mmとした。"
+      },
+      {
+        "label_official": "2",
+        "text": "埋戻しに当たり、埋戻し土が透水性の悪い山砂であったので、ローラー及びランマーによりまき出し厚さ約300mmごとに締め固めた。"
+      },
+      {
+        "label_official": "3",
+        "text": "地盤の平板載荷試験における載荷板は、直径250mm、厚さ20mmの鋼板を用いた。"
+      },
+      {
+        "label_official": "4",
+        "text": "セメントミルク工法による既製コンクリート杭工事において、特記がなかったので、支持地盤への掘削深さについては1.5mとし、杭の支持地盤への根入れ深さについては1.0mとした。"
+      },
+      {
+        "label_official": "5",
+        "text": "基礎スラブの床下防湿層には、特記がなかったので、厚さ0.15mmのポリエチレンフィルムを用いた。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "土工事等について、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。土工事等。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "土工事等に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、根切りにおいて、布掘りとしたので、法面下部と型枠組立材料との間隔は、500ミリメートルとした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、埋戻しに当たり、埋戻し土が透水性の悪い山砂であったので、ローラー及びランマーによりまき出し厚さ約300ミリメートルごとに締め固めた。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、地盤の平板載荷試験における載荷板は、直径250ミリメートル、厚さ20ミリメートルの鋼板を用いた。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、セメントミルク工法による既製コンクリート杭工事において、特記がなかったので、支持地盤への掘削深さについては1.5メートルとし、杭の支持地盤への根入れ深さについては1.0メートルとした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、基礎スラブの床下防湿層には、特記がなかったので、厚さ0.15ミリメートルのポリエチレンフィルムを用いた。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "土工事等について、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。地盤の平板載荷試験における載荷板は、直径250ミリメートル、厚さ20ミリメートルの鋼板を用いた。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "地盤の平板載荷試験の標準的な載荷板は直径300ミリメートル、厚さ25ミリメートル以上の鋼板。直径250ミリメートル、厚さ20ミリメートルとする3は規定の寸法を満たさない。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。布掘りの作業余裕として、法面下部と型枠組立材料との間隔500ミリメートルを確保するのは、基礎工事を施工する空間の取り方として妥当である。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。透水性が悪い埋戻し材料は、水締めに頼らず適切なまき出し厚さで機械締固めする。約300ミリメートルごとの締固めは妥当である。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。セメントミルク工法の既製コンクリート杭では、特記がない場合の支持地盤への掘削1.5メートル、杭の根入れ1.0メートルは標準的な値である。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。床下防湿層には連続したポリエチレンフィルム等を用いる。厚さ0.15ミリメートルは標準的な防湿フィルムの厚さに該当する。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "地盤の平板載荷試験の標準的な載荷板は直径300ミリメートル、厚さ25ミリメートル以上の鋼板。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "根切りにおいて、布掘りとしたので、法面下部と型枠組立材料との間隔は、500mmとした。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "埋戻しに当たり、埋戻し土が透水性の悪い山砂であったので、ローラー及びランマーによりまき出し厚さ約300mmごとに締め固めた。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "地盤の平板載荷試験における載荷板は、直径250mm、厚さ20mmの鋼板を用いた。",
+      "error_span": "地盤の平板載荷試験における載荷板は、直径250mm、厚さ20mmの鋼板を用いた。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "セメントミルク工法による既製コンクリート杭工事において、特記がなかったので、支持地盤への掘削深さについては1.5mとし、杭の支持地盤への根入れ深さについては1.0mとした。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "基礎スラブの床下防湿層には、特記がなかったので、厚さ0.15mmのポリエチレンフィルムを用いた。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mm",
+      "meaning": "測定単位",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "m",
+      "meaning": "測定単位",
+      "reading": "メートル"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "地盤の平板載荷試験の標準的な載荷板は直径300 mm、厚さ25 mm以上の鋼板。直径250 mm・厚さ20 mmとする3は規定の寸法を満たさない。",
+      "source": "https://www.mlit.go.jp/gobuild/content/001888816.pdf"
+    }
+  ]
+}

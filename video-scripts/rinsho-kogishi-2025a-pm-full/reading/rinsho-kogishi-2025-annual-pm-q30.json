@@ -1,0 +1,271 @@
+{
+  "question_id": "rinsho-kogishi-2025-annual-pm-q30",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/39pm.pdf",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/39ans.pdf",
+    "question_path": "data/questions/rinsho-kogishi/footer-only-followup.json"
+  },
+  "original": {
+    "prompt": "MRI について誤っているのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "窒素原子の分布を画像化している。"
+      },
+      {
+        "label_official": "2",
+        "text": "自由な角度で断面像を構築できる。"
+      },
+      {
+        "label_official": "3",
+        "text": "血流のある組織の画像化ができる。"
+      },
+      {
+        "label_official": "4",
+        "text": "超伝導MRI には液体ヘリウムを用いる。"
+      },
+      {
+        "label_official": "5",
+        "text": "位置情報を得るために傾斜磁場を用いる。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "エムアールアイについて誤っているのはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問30。エムアールアイ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エムアールアイについて誤っているのはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、窒素原子の分布を画像化している。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、自由な角度で断面像を構築できる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、血流のある組織の画像化ができる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、超伝導エムアールアイには液体ヘリウムを用いる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、位置情報を得るために傾斜磁場を用いる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エムアールアイについて誤っているのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。窒素原子の分布を画像化している。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "通常のエムアールアイは、生体に多く含まれる水や脂肪の水素原子核、プロトン、の核磁気共鳴信号を画像化する。窒素原子の分布を画像化するとした1が誤りで。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。傾斜磁場の組合せにより、任意の断面方向の像を得られる。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。エムアールアンギオグラフィなどにより、血流の画像化ができる。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。超伝導磁石のコイルを超伝導状態に保つため、液体ヘリウムで冷却する。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。傾斜磁場により位置ごとに共鳴周波数や位相を変え、位置情報を得る。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "通常のエムアールアイは、生体に多く含まれる水や脂肪の水素原子核、プロトン、の核磁気共鳴信号を画像化する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "窒素原子の分布を画像化している。",
+      "error_span": "窒素原子の分布を画像化している。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "自由な角度で断面像を構築できる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "血流のある組織の画像化ができる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "超伝導MRI には液体ヘリウムを用いる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "位置情報を得るために傾斜磁場を用いる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "MRI",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エムアールアイ"
+    },
+    {
+      "literal": "MR",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エムアール"
+    }
+  ]
+}

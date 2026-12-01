@@ -1,0 +1,281 @@
+{
+  "question_id": "kenchikushi2-2026-annual-IV-q5",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/R8_2k_3_4.pdf",
+    "answer_url": "https://www.jaeic.or.jp/.assets/R08_2k_gokakukizyun.pdf",
+    "paper_page": 15,
+    "question_path": "data/qualification-staging/kenchikushi2/2026-IV.ts",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "仮設工事に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "鉄骨造2階建ての建築物の新築工事において、高さ3.0mの鋼板製の仮囲いを設けた。"
+      },
+      {
+        "label_official": "2",
+        "text": "200Vの配電線の付近で移動式クレーンを使用するので、配電線からの離隔距離(安全距離)を0.8mとした。"
+      },
+      {
+        "label_official": "3",
+        "text": "事前に監理者の承諾を得て、施工中の建築物のうち、施工済みの一部を現場事務所として使用した。"
+      },
+      {
+        "label_official": "4",
+        "text": "高さが9.0mの登り桟橋において、高さ4.5mの位置に踊場を設置した。"
+      },
+      {
+        "label_official": "5",
+        "text": "ベンチマークを2箇所設けて、相互にチェックが行えるようにした。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "仮設工事について、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。仮設工事。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "仮設工事に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、鉄骨造2階建ての建築物の新築工事において、高さ3.0メートルの鋼板製の仮囲いを設けた。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、200ボルトの配電線の付近で移動式クレーンを使用するので、配電線からの離隔距離、安全距離、を0.8メートルとした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、事前に監理者の承諾を得て、施工中の建築物のうち、施工済みの一部を現場事務所として使用した。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、高さが9.0メートルの登り桟橋において、高さ4.5メートルの位置に踊場を設置した。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、ベンチマークを2箇所設けて、相互にチェックが行えるようにした。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "仮設工事について、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。200ボルトの配電線の付近で移動式クレーンを使用するので、配電線からの離隔距離、安全距離、を0.8メートルとした。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "200ボルトの低圧配電線付近で移動式クレーンを使用する場合、一般に離隔距離は少なくとも1メートル以上を確保する。0.8メートルでは不足し、必要に応じ防護等の感電防止措置も講じる。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。鉄骨造2階建ての新築工事では周囲の危害防止のため所定の仮囲いを設ける。高さ3.0メートルの鋼板製仮囲いは最低高さ1.8メートルを満たす。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。施工済み部分を現場事務所等へ使用する場合は、工事や品質確保に支障がないことを確認し、事前に監理者の承諾を受ける。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。高い登り桟橋は高さ7メートル以内ごとに踊場を設ける。高さ9メートルの途中4.5メートルに設ければ、各区間の高さは7メートル以内となる。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。ベンチマークを2か所設けると、工事中の沈下や移動等の有無を相互に確認し、基準高さの信頼性を確保しやすい。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "200ボルトの低圧配電線付近で移動式クレーンを使用する場合、一般に離隔距離は少なくとも1メートル以上を確保する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "鉄骨造2階建ての建築物の新築工事において、高さ3.0mの鋼板製の仮囲いを設けた。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "200Vの配電線の付近で移動式クレーンを使用するので、配電線からの離隔距離(安全距離)を0.8mとした。",
+      "error_span": "200Vの配電線の付近で移動式クレーンを使用するので、配電線からの離隔距離(安全距離)を0.8mとした。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "事前に監理者の承諾を得て、施工中の建築物のうち、施工済みの一部を現場事務所として使用した。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "高さが9.0mの登り桟橋において、高さ4.5mの位置に踊場を設置した。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ベンチマークを2箇所設けて、相互にチェックが行えるようにした。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m",
+      "meaning": "測定単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "V",
+      "meaning": "測定単位",
+      "reading": "ボルト"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "200 Vの低圧配電線付近で移動式クレーンを使用する場合、一般に離隔距離は少なくとも1 m以上を確保する。0.8 mでは不足し、必要に応じ防護等の感電防止措置も講じる。",
+      "source": "https://www.mlit.go.jp/gobuild/content/001888816.pdf"
+    }
+  ]
+}

@@ -1,0 +1,291 @@
+{
+  "question_id": "kenchikushi2-2026-annual-IV-q6",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/R8_2k_3_4.pdf",
+    "answer_url": "https://www.jaeic.or.jp/.assets/R08_2k_gokakukizyun.pdf",
+    "paper_page": 16,
+    "question_path": "data/qualification-staging/kenchikushi2/2026-IV.ts",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "木造住宅の基礎工事等に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1階の外周部及び内部の耐力壁の直下に基礎を設けた。"
+      },
+      {
+        "label_official": "2",
+        "text": "布基礎の底盤部分の主筋にはD13を用い、その間隔を250mmとした。"
+      },
+      {
+        "label_official": "3",
+        "text": "基礎に用いるコンクリートについて、特記がなかったので、スランプは18cmとし、呼び強度は24N/mm²とした。"
+      },
+      {
+        "label_official": "4",
+        "text": "アンカーボルトのコンクリートへの埋込み長さは、200mmとした。"
+      },
+      {
+        "label_official": "5",
+        "text": "コンクリート打込み終了後は、直射日光、寒気、風雨などを避けるために、シートを用いて養生した。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "木造住宅の基礎工事等について、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。木造住宅の基礎工事等。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "木造住宅の基礎工事等に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、1階の外周部及び内部の耐力壁の直下に基礎を設けた。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、布基礎の底盤部分の主筋にはディー13を用い、その間隔を250ミリメートルとした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、基礎に用いるコンクリートについて、特記がなかったので、スランプは18センチメートルとし、呼び強度は24ニュートン毎平方ミリメートルとした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、アンカーボルトのコンクリートへの埋込み長さは、200ミリメートルとした。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、コンクリート打込み終了後は、直射日光、寒気、風雨などを避けるために、シートを用いて養生した。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "木造住宅の基礎工事等について、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。アンカーボルトのコンクリートへの埋込み長さは、200ミリメートルとした。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "一般的な土台用アンカーボルトのコンクリートへの埋込みは250ミリメートル以上を確保する。200ミリメートルでは必要な定着を確保する標準的な長さに不足する。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。外周部と内部耐力壁の下に基礎を設け、壁からの鉛直力、水平力を連続した経路で地盤へ伝える。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。布基礎底盤の主筋にディー13を用い250ミリメートル間隔とするのは、一般的な木造住宅の基礎配筋の仕様に沿った配置である。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。特記がない木造住宅基礎のコンクリートについて、スランプ18センチメートル、呼び強度24ニュートン毎平方ミリメートルとする仕様は妥当である。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。打込み後のコンクリートは急激な乾燥、低温、風雨等から保護し、水分、温度条件を保つためシート等で養生する。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "一般的な土台用アンカーボルトのコンクリートへの埋込みは250ミリメートル以上を確保する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1階の外周部及び内部の耐力壁の直下に基礎を設けた。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "布基礎の底盤部分の主筋にはD13を用い、その間隔を250mmとした。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "基礎に用いるコンクリートについて、特記がなかったので、スランプは18cmとし、呼び強度は24N/mm²とした。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "アンカーボルトのコンクリートへの埋込み長さは、200mmとした。",
+      "error_span": "アンカーボルトのコンクリートへの埋込み長さは、200mmとした。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "コンクリート打込み終了後は、直射日光、寒気、風雨などを避けるために、シートを用いて養生した。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mm",
+      "meaning": "測定単位",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "D",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "ディー"
+    },
+    {
+      "literal": "cm",
+      "meaning": "測定単位",
+      "reading": "センチメートル"
+    },
+    {
+      "literal": "N/mm²",
+      "meaning": "測定単位",
+      "reading": "ニュートン毎平方ミリメートル"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "一般的な土台用アンカーボルトのコンクリートへの埋込みは250 mm以上を確保する。200 mmでは必要な定着を確保する標準的な長さに不足する。",
+      "source": "https://www.kaneshin.co.jp/catalogue/dl/?f=0215_sekou-02_202410.pdf"
+    }
+  ]
+}

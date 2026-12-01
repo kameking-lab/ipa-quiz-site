@@ -1,0 +1,328 @@
+{
+  "question_id": "rinsho-kogishi-2025-annual-pm-q83",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/39pm.pdf",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/39ans.pdf",
+    "question_path": "data/questions/rinsho-kogishi/source-clean-followup.json"
+  },
+  "original": {
+    "prompt": "観血式血圧測定においてトランスデューサの高さを心臓より30 cm 低い位置で測定した場合の血圧は133／93 mmHg であった。心臓の位置で測定した血圧［mmHg］はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "103／63"
+      },
+      {
+        "label_official": "2",
+        "text": "110／47"
+      },
+      {
+        "label_official": "3",
+        "text": "110／70"
+      },
+      {
+        "label_official": "4",
+        "text": "133／70"
+      },
+      {
+        "label_official": "5",
+        "text": "133／93"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "心臓の位置で測定した血圧、単位はミリメートル水銀柱、はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問83。血圧と測定位置。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "観血式血圧測定においてトランスデューサの高さを心臓より30センチメートル低い位置で測定した場合の血圧は93分の133ミリメートル水銀柱であった。心臓の位置で測定した血圧、単位はミリメートル水銀柱、はどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、63分の103。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、47分の110。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、70分の110。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、70分の133。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、93分の133。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "心臓の位置で測定した血圧、単位はミリメートル水銀柱、はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。70分の110です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "トランスデューサが心臓より低いと、その高さ差の水柱圧が加わって高く測定されます。30センチメートルの水柱は300エムエムエイチ2オーで、水銀の比重13.6で割ると約22ミリメートル水銀柱です。選択肢に合わせて約23ミリメートル水銀柱と見積もると、収縮期は133マイナス23イコール110、拡張期は93マイナス23イコール70となり、心臓位置での血圧は70分の110ミリメートル水銀柱です。収縮期と拡張期の両方から同じ値を引きます。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。誤りです。30ミリメートル水銀柱を引いています。30センチメートルを30ミリメートル水銀柱と取り違えた値で、水柱を水銀柱に換算していません。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。誤りです。収縮期だけを補正しています。拡張期は47になり、脈圧が不自然に変わります。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。誤りです。拡張期だけを補正しています。静水圧は収縮期にも同じく加わります。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。誤りです。補正をしていません。トランスデューサが低いと実際より高く測定されます。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "トランスデューサが心臓より低いと、その高さ差の水柱圧が加わって高く測定されます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "103／63",
+      "error_span": "103／63",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "110／47",
+      "error_span": "110／47",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "110／70",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "133／70",
+      "error_span": "133／70",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "133／93",
+      "error_span": "133／93",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mmHg",
+      "meaning": "測定単位",
+      "reading": "ミリメートル水銀柱"
+    },
+    {
+      "literal": "cm",
+      "meaning": "測定単位",
+      "reading": "センチメートル"
+    },
+    {
+      "literal": "133/93",
+      "meaning": "分子と分母を持つ分数",
+      "reading": "93分の133"
+    },
+    {
+      "literal": "103/63",
+      "meaning": "分子と分母を持つ分数",
+      "reading": "63分の103"
+    },
+    {
+      "literal": "110/47",
+      "meaning": "分子と分母を持つ分数",
+      "reading": "47分の110"
+    },
+    {
+      "literal": "110/70",
+      "meaning": "分子と分母を持つ分数",
+      "reading": "70分の110"
+    },
+    {
+      "literal": "133/70",
+      "meaning": "分子と分母を持つ分数",
+      "reading": "70分の133"
+    },
+    {
+      "literal": "-",
+      "meaning": "範囲または演算",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "mmH",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エムエムエイチ"
+    },
+    {
+      "literal": "O",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "オー"
+    }
+  ]
+}

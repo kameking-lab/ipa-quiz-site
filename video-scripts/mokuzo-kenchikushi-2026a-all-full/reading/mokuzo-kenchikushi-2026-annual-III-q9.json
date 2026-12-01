@@ -1,0 +1,296 @@
+{
+  "question_id": "mokuzo-kenchikushi-2026-annual-III-q9",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/R8_mk_3_4.pdf",
+    "answer_url": "https://www.jaeic.or.jp/.assets/R08_mk_gokakukizyun.pdf",
+    "paper_page": 6,
+    "question_path": "data/qualification-staging/kenchikushi2/mokuzo-2026-III.ts",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "図のような立面をもつ木造建築物において、1階及び2階に必要な軸組(耐力壁)の長さを計算する場合の見付面積(斜線部分)の組合せとして、正しいものは、次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "2階用：A、1階用：D"
+      },
+      {
+        "label_official": "2",
+        "text": "2階用：B、1階用：E"
+      },
+      {
+        "label_official": "3",
+        "text": "2階用：B、1階用：F"
+      },
+      {
+        "label_official": "4",
+        "text": "2階用：C、1階用：E"
+      },
+      {
+        "label_official": "5",
+        "text": "2階用：C、1階用：F"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "風圧用見付面積について、組合せとして、正しいものは、どれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。風圧用見付面積。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のような立面をもつ木造建築物において、1階及び2階に必要な軸組、耐力壁、の長さを計算する場合の見付面積、斜線部分、の組合せとして、正しいものは、次のうちどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-4",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "2階建て切妻建物、1階床から2階床3メートル、2階床から軒3メートル、軒から棟1メートル。2階候補エーは2階床から軒まで、ビーは2階床から棟まで、シーは2階床プラス1.35メートルから棟まで。1階候補ディーは1階床から軒まで、イーは1階床から棟まで、エフは1階床プラス1.35メートルから棟までを網掛け。選択肢表はエー、ディー、ビー、イー、ビー、エフ、シー、イー、シー、エフ。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、2階用、エー、1階用、ディー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、2階用、ビー、1階用、イー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、2階用、ビー、1階用、エフ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、2階用、シー、1階用、イー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、2階用、シー、1階用、エフ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "風圧用見付面積について、組合せとして、正しいものは、どれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-11",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。2階用、シー、1階用、エフです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "風圧に対する壁量は、各階床面から1.35メートルを超える部分の屋根を含む見付面積で算定する。2階はシー、1階はエフ。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[5]",
+      "say": "風圧に対する壁量は、各階床面から1.35メートルを超える部分の屋根を含む見付面積で算定する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "2階用：A、1階用：D",
+      "error_span": "2階用：A、1階用：D",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "2階用：B、1階用：E",
+      "error_span": "2階用：B、1階用：E",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "2階用：B、1階用：F",
+      "error_span": "2階用：B、1階用：F",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "2階用：C、1階用：E",
+      "error_span": "2階用：C、1階用：E",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "2階用：C、1階用：F",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m",
+      "meaning": "測定単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "+",
+      "meaning": "加算または正符号",
+      "reading": "プラス"
+    },
+    {
+      "literal": "A",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "ディー"
+    },
+    {
+      "literal": "E",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "イー"
+    },
+    {
+      "literal": "F",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エフ"
+    },
+    {
+      "literal": "-",
+      "meaning": "項目・型番の区切り",
+      "reading": "、"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "風圧に対する壁量は、各階床面から1.35 mを超える部分の屋根を含む見付面積で算定する。2階はC、1階はF。",
+      "source": "https://laws.e-gov.go.jp/law/325CO0000000338_20251201_507CO0000000377"
+    }
+  ]
+}

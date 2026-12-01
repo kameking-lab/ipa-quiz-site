@@ -1,0 +1,281 @@
+{
+  "question_id": "kenchikushi2-2026-annual-IV-q16",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/R8_2k_3_4.pdf",
+    "answer_url": "https://www.jaeic.or.jp/.assets/R08_2k_gokakukizyun.pdf",
+    "paper_page": 19,
+    "question_path": "data/qualification-staging/kenchikushi2/2026-IV.ts",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "木工事に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "胴差と通し柱との仕口の補強には、羽子板ボルトを用いた。"
+      },
+      {
+        "label_official": "2",
+        "text": "非耐力壁の厚さ12mmの合板の留付けには、長さ32mmの釘を用いた。"
+      },
+      {
+        "label_official": "3",
+        "text": "垂木の継手の位置は、母屋上端で乱に配置した。"
+      },
+      {
+        "label_official": "4",
+        "text": "筋かいと間柱が取合う部分については、間柱を筋かいの厚さだけ欠き取り、釘打ちとした。"
+      },
+      {
+        "label_official": "5",
+        "text": "梁は、腹を上端にして取り付けた。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "木工事について、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。木工事。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "木工事に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、胴差と通し柱との仕口の補強には、羽子板ボルトを用いた。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、非耐力壁の厚さ12ミリメートルの合板の留付けには、長さ32ミリメートルの釘を用いた。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、垂木の継手の位置は、もや上端で乱に配置した。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、筋かいと間柱が取合う部分については、間柱を筋かいの厚さだけ欠き取り、釘打ちとした。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、梁は、腹を上端にして取り付けた。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "木工事について、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。梁は、腹を上端にして取り付けた。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "木材の梁は、そりの背を上端にして取り付ける。腹を上端にすると、荷重による下向きのたわみとそりが重なる方向となり不適当。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。胴差と通し柱の仕口は羽子板ボルト等で補強し、胴差の抜出し等を防ぐ。仕口の形状と必要耐力に応じた金物を用いる。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。非耐力壁の厚さ12ミリメートル合板に長さ32ミリメートルの釘を用いるのは、合板厚に対する必要な留付け長さを確保する標準的な扱いである。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。垂木の継手は支持部となるもや上に置き、隣接材の継手位置が一列へ集中しないよう乱に配置する。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。筋かいと間柱が交差する箇所は間柱側を欠き取り、筋かいを切り欠かない。耐力を負担する筋かいの断面を確保するためである。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[5]",
+      "say": "木材の梁は、そりの背を上端にして取り付ける。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "胴差と通し柱との仕口の補強には、羽子板ボルトを用いた。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "非耐力壁の厚さ12mmの合板の留付けには、長さ32mmの釘を用いた。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "垂木の継手の位置は、母屋上端で乱に配置した。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "筋かいと間柱が取合う部分については、間柱を筋かいの厚さだけ欠き取り、釘打ちとした。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "梁は、腹を上端にして取り付けた。",
+      "error_span": "梁は、腹を上端にして取り付けた。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mm",
+      "meaning": "測定単位",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "母屋",
+      "meaning": "原典のルビ",
+      "reading": "もや"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "木材の梁は、そりの背を上端にして取り付ける。腹を上端にすると、荷重による下向きのたわみとそりが重なる方向となり不適当。",
+      "source": "https://www.mlit.go.jp/gobuild/moku_hyoushi.html"
+    }
+  ]
+}

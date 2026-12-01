@@ -1,0 +1,268 @@
+{
+  "question_id": "mokuzo-kenchikushi-2026-annual-I-q20",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/R8_mk_1_2.pdf",
+    "answer_url": "https://www.jaeic.or.jp/.assets/R08_mk_gokakukizyun.pdf",
+    "paper_page": 7,
+    "question_path": "data/qualification-staging/kenchikushi2/mokuzo-2026-I.ts",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "空気調和設備に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "再熱除湿機能を有するルームエアコンは、通常の冷房除湿運転と比べて消費電力量は増加するが、室温をあまり下げずに除湿できるので、快適性は向上する。"
+      },
+      {
+        "label_official": "2",
+        "text": "ダクト式セントラル空調機は、ヒートポンプ式熱源機等により空調された空気をダクトにより住戸内の居室等へ供給し、住戸全体を空調することができる。"
+      },
+      {
+        "label_official": "3",
+        "text": "地下水を熱源とする水熱源ヒートポンプは、一般に、地下水温が外気温度よりも、夏期は低く冬期は高くなるので、空気熱源ヒートポンプに比べて、COPが低くなる。"
+      },
+      {
+        "label_official": "4",
+        "text": "タスク・アンビエント空調方式は、人の居住域に限定して適温にコントロールするので、一般に、省エネルギーを図ることができる。"
+      },
+      {
+        "label_official": "5",
+        "text": "放射冷房は、気流や温度むらによる不快感が少なく、設定温度を高くしても、快適な室内環境を得やすい。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "空気調和設備について、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。空気調和設備。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "空気調和設備に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、再熱除湿機能を有するルームエアコンは、通常の冷房除湿運転と比べて消費電力量は増加するが、室温をあまり下げずに除湿できるので、快適性は向上する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、ダクト式セントラル空調機は、ヒートポンプ式熱源機等により空調された空気をダクトにより住戸内の居室等へ供給し、住戸全体を空調することができる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、地下水を熱源とする水熱源ヒートポンプは、一般に、地下水温が外気温度よりも、夏期は低く冬期は高くなるので、空気熱源ヒートポンプに比べて、シーオーピーが低くなる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、タスク、アンビエント空調方式は、人の居住域に限定して適温にコントロールするので、一般に、省エネルギーを図ることができる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、放射冷房は、気流や温度むらによる不快感が少なく、設定温度を高くしても、快適な室内環境を得やすい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "空気調和設備について、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。地下水を熱源とする水熱源ヒートポンプは、一般に、地下水温が外気温度よりも、夏期は低く冬期は高くなるのでという記述です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "地下水は夏に外気より低温、冬に外気より高温で、熱源として有利。一般に空気熱源よりシーオーピーが高くなる。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。再熱除湿は冷却除湿後に再加熱するため電力が増えるが、室温を過度に下げず除湿でき、快適性を確保しやすい。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。ダクト式セントラル空調は中央で処理した空気をダクトで各室へ供給し、住戸全体の空調を行う。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。タスク、アンビエント空調は人のいる領域を重点的に調整し、全体を一律に強く空調する負荷を減らす。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。放射冷房は周囲表面との熱交換で涼しさを得られ、気流や温度むらを抑えながら高めの室温設定が可能。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "地下水は夏に外気より低温、冬に外気より高温で、熱源として有利。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "再熱除湿機能を有するルームエアコンは、通常の冷房除湿運転と比べて消費電力量は増加するが、室温をあまり下げずに除湿できるので、快適性は向上する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ダクト式セントラル空調機は、ヒートポンプ式熱源機等により空調された空気をダクトにより住戸内の居室等へ供給し、住戸全体を空調することができる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "地下水を熱源とする水熱源ヒートポンプは、一般に、地下水温が外気温度よりも、夏期は低く冬期は高くなるので、空気熱源ヒートポンプに比べて、COPが低くなる。",
+      "error_span": "地下水を熱源とする水熱源ヒートポンプは、一般に、地下水温が外気温度よりも、夏期は低く冬期は高くなるので、空気熱源ヒートポンプに比べて、COPが低くなる。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "タスク・アンビエント空調方式は、人の居住域に限定して適温にコントロールするので、一般に、省エネルギーを図ることができる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "放射冷房は",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "COP",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "シーオーピー"
+    }
+  ]
+}

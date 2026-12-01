@@ -1,0 +1,275 @@
+{
+  "question_id": "mokuzo-kenchikushi-2026-annual-III-q24",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/R8_mk_3_4.pdf",
+    "answer_url": "https://www.jaeic.or.jp/.assets/R08_mk_gokakukizyun.pdf",
+    "paper_page": 13,
+    "question_path": "data/qualification-staging/kenchikushi2/mokuzo-2026-III.ts",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "鉄筋コンクリートに関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "コンクリートの乾燥収縮は、一般に、水セメント比の大きなコンクリートほど小さくなる。"
+      },
+      {
+        "label_official": "2",
+        "text": "コンクリートの引張強度・せん断強度・付着強度は、圧縮強度から推定できる。"
+      },
+      {
+        "label_official": "3",
+        "text": "AE剤などの混和剤は、ワーカビリティーの向上など、コンクリートの品質を改善する目的で使用する。"
+      },
+      {
+        "label_official": "4",
+        "text": "高強度コンクリートとは、設計基準強度が48N/mm²を超えるコンクリートをいう。"
+      },
+      {
+        "label_official": "5",
+        "text": "コンクリートは、アルカリ骨材反応を起こすと、骨材が膨張し、ひび割れが発生する。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "鉄筋コンクリートについて、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。鉄筋コンクリート。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "鉄筋コンクリートに関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、コンクリートの乾燥収縮は、一般に、水セメント比の大きなコンクリートほど小さくなる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、コンクリートの引張強度、せん断強度、付着強度は、圧縮強度から推定できる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、エーイー剤などの混和剤は、ワーカビリティーの向上など、コンクリートの品質を改善する目的で使用する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、高強度コンクリートとは、設計基準強度が48ニュートン毎平方ミリメートルを超えるコンクリートをいう。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、コンクリートは、アルカリ骨材反応を起こすと、骨材が膨張し、ひび割れが発生する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "鉄筋コンクリートについて、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。コンクリートの乾燥収縮は、一般に、水セメント比の大きなコンクリートほど小さくなる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "一般に水セメント比が大きいと乾燥収縮も大きくなる。小さくなるとする1が誤り。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。コンクリートの引張、せん断、付着等の強度には圧縮強度との相関があり、経験式等で推定する。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。エーイー剤等の混和剤は微細な気泡等によって施工性や耐凍害性などの品質を改善するために用いる。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。本問の区分では設計基準強度48ニュートン毎平方ミリメートルを超えるコンクリートを高強度コンクリートとする。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。アルカリ骨材反応では反応生成物の吸水膨張等により内部応力が生じ、コンクリートにひび割れを起こす。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "一般に水セメント比が大きいと乾燥収縮も大きくなる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "コンクリートの乾燥収縮は、一般に、水セメント比の大きなコンクリートほど小さくなる。",
+      "error_span": "コンクリートの乾燥収縮は、一般に、水セメント比の大きなコンクリートほど小さくなる。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "コンクリートの引張強度・せん断強度・付着強度は、圧縮強度から推定できる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "AE剤などの混和剤は、ワーカビリティーの向上など、コンクリートの品質を改善する目的で使用する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "高強度コンクリートとは、設計基準強度が48N/mm²を超えるコンクリートをいう。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "コンクリートは、アルカリ骨材反応を起こすと、骨材が膨張し、ひび割れが発生する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "AE",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エーイー"
+    },
+    {
+      "literal": "N/mm²",
+      "meaning": "測定単位",
+      "reading": "ニュートン毎平方ミリメートル"
+    }
+  ]
+}

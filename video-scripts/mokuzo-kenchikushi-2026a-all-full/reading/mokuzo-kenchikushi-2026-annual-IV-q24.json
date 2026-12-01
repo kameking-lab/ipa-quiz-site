@@ -1,0 +1,268 @@
+{
+  "question_id": "mokuzo-kenchikushi-2026-annual-IV-q24",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/R8_mk_3_4.pdf",
+    "answer_url": "https://www.jaeic.or.jp/.assets/R08_mk_gokakukizyun.pdf",
+    "paper_page": 26,
+    "question_path": "data/qualification-staging/kenchikushi2/mokuzo-2026-IV.ts",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "建築積算に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "諸経費は、共通仮設費、現場管理費及び一般管理費等を合わせたものである。"
+      },
+      {
+        "label_official": "2",
+        "text": "計画数量は、設計図書に基づいた施工計画により求めた数量をいい、仮設、土工等の数量がこれに該当する。"
+      },
+      {
+        "label_official": "3",
+        "text": "設計数量は、設計図書に記載されている個数や設計寸法から求めた正味の数量である。"
+      },
+      {
+        "label_official": "4",
+        "text": "複合単価は、材料費や労務費など、二種類以上の費用を合わせたものの単価である。"
+      },
+      {
+        "label_official": "5",
+        "text": "材料としての木材の所要数量を求める場合、木材の断面寸法は挽立て寸法とする。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "建築積算について、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。建築積算。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築積算に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、諸経費は、共通仮設費、現場管理費及び一般管理費等を合わせたものである。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、計画数量は、設計図書に基づいた施工計画により求めた数量をいい、仮設、土工等の数量がこれに該当する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、設計数量は、設計図書に記載されている個数や設計寸法から求めた正味の数量である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、複合単価は、材料費や労務費など、二種類以上の費用を合わせたものの単価である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、材料としての木材の所要数量を求める場合、木材の断面寸法はひき立て寸法とする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築積算について、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。諸経費は、共通仮設費、現場管理費及び一般管理費等を合わせたものである。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "共通仮設費は純工事費の一部。諸経費は現場管理費と一般管理費等の合計で、共通仮設費を含めた1は誤り。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。計画数量は施工計画に基づく数量で、仮設、土工等の施工方法によって変わる数量が該当する。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。設計数量は図面寸法や記載個数から求めた正味の数量で、施工上の損耗等を含む所要数量と区別する。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。複合単価は材料、労務、機械等の二種類以上の費用を組み合わせた、施工単位当たりの単価である。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。材料としての木材所要数量では、仕上がり寸法でなくひき立て寸法の断面により算定する。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "共通仮設費は純工事費の一部。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "諸経費は、共通仮設費、現場管理費及び一般管理費等を合わせたものである。",
+      "error_span": "諸経費は、共通仮設費、現場管理費及び一般管理費等を合わせたものである。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "計画数量は",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "設計数量は、設計図書に記載されている個数や設計寸法から求めた正味の数量である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "複合単価は、材料費や労務費など、二種類以上の費用を合わせたものの単価である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "材料としての木材の所要数量を求める場合、木材の断面寸法は挽立て寸法とする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "挽",
+      "meaning": "原典のルビ",
+      "reading": "ひき"
+    }
+  ]
+}

@@ -1,0 +1,262 @@
+{
+  "question_id": "rinsho-kogishi-2025-annual-pm-q76",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/39pm.pdf",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/39ans.pdf",
+    "question_path": "data/questions/rinsho-kogishi/2025-annual-pm-qf10.json"
+  },
+  "original": {
+    "prompt": "図の条件で透析が行われた。透析液出口側クレアチニン濃度［mg/dL］はどれか。\nただし、回路、膜へのクレアチニンの吸着はないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "4"
+      },
+      {
+        "label_official": "2",
+        "text": "5"
+      },
+      {
+        "label_official": "3",
+        "text": "8"
+      },
+      {
+        "label_official": "4",
+        "text": "10"
+      },
+      {
+        "label_official": "5",
+        "text": "12"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "条件に示した透析で、透析液出口側のクレアチニン濃度はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問76。透析液中の濃度。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図の条件で透析が行われた。透析液出口側クレアチニン濃度、単位はミリグラム毎デシリットル、はどれか。ただし、回路、膜へのクレアチニンの吸着はないものとする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-4",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "ダイアライザの血液流量は入口、出口ともに200ミリリットル毎分、クレアチニン濃度は12と2ミリグラム毎デシリットル。透析液は入口、出口ともに400ミリリットル毎分、入口濃度は0ミリグラム毎デシリットル。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、4。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、5。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、8。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、10。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、12。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "条件に示した透析で、透析液出口側のクレアチニン濃度はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-11",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。5です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "血液は毎分200ミリリットルで、濃度が12から2へ、10ミリグラム毎デシリットル低下します。膜への吸着はないので、この減少分が透析液へ移ります。透析液は血液の2倍の流量なので、入口のゼロから5ミリグラム毎デシリットル上がります。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "濃度の変化と流量の積を、血液側と透析液側で等しく置きます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "4",
+      "error_span": "4",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "5",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "8",
+      "error_span": "8",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "10",
+      "error_span": "10",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "12",
+      "error_span": "12",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mg/dL",
+      "meaning": "測定単位",
+      "reading": "ミリグラム毎デシリットル"
+    },
+    {
+      "literal": "mL/min",
+      "meaning": "測定単位",
+      "reading": "ミリリットル毎分"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "血液は毎分200ミリリットルで、濃度が12から2へ、10ミリグラム毎デシリットル低下します。膜への吸着はないので、この減少分が透析液へ移ります。透析液は血液の2倍の流量なので、入口のゼロから5ミリグラム毎デシリットル上がります。",
+      "source": "https://www.jaame.or.jp/ce/past-test.html"
+    }
+  ]
+}

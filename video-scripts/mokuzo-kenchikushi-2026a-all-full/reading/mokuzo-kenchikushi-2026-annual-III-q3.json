@@ -1,0 +1,227 @@
+{
+  "question_id": "mokuzo-kenchikushi-2026-annual-III-q3",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/R8_mk_3_4.pdf",
+    "answer_url": "https://www.jaeic.or.jp/.assets/R08_mk_gokakukizyun.pdf",
+    "paper_page": 2,
+    "question_path": "data/qualification-staging/kenchikushi2/mokuzo-2026-III.ts",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "木造建築物における部材の名称とそれを使用する部位等との組合せとして、最も不適当なものは、次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "鼻隠 ― 屋根"
+      },
+      {
+        "label_official": "2",
+        "text": "格縁 ― 天井"
+      },
+      {
+        "label_official": "3",
+        "text": "方立 ― 開口部"
+      },
+      {
+        "label_official": "4",
+        "text": "長押 ― 床"
+      },
+      {
+        "label_official": "5",
+        "text": "敷目板 ― 壁"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "木造建築物における部材の名称とそれを使用する部位等との組合せとして、最も不適当なものは、どれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。木造建築の部材と使用箇所。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "木造建築物における部材の名称とそれを使用する部位等との組合せとして、最も不適当なものは、次のうちどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、鼻隠、屋根。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、ごう縁、天井。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、方立、開口部。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、長押、床。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、敷目板、壁。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "木造建築物における部材の名称とそれを使用する部位等との組合せとして、最も不適当なものは、どれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。長押、床です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "長押は柱間に水平に取り付ける壁面等の部材であり、床に用いるという組合せは不適当。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-11",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "長押は柱間に水平に取り付ける壁面等の部材であり、床に用いるという組合せは不適当。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "鼻隠 ― 屋根",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "格縁 ― 天井",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "方立 ― 開口部",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "長押 ― 床",
+      "error_span": "長押 ― 床",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "敷目板 ― 壁",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "-",
+      "meaning": "項目・型番の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "格",
+      "meaning": "原典のルビ",
+      "reading": "ごう"
+    }
+  ]
+}

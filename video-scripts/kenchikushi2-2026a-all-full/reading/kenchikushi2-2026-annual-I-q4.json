@@ -1,0 +1,278 @@
+{
+  "question_id": "kenchikushi2-2026-annual-I-q4",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/R8_2k_1_2.pdf",
+    "answer_url": "https://www.jaeic.or.jp/.assets/R08_2k_gokakukizyun.pdf",
+    "paper_page": 3,
+    "question_path": "data/qualification-staging/kenchikushi2/2026-I.ts",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "換気に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "換気回数は、室の換気量が一定の場合、その室の容積の大小によって変化する。"
+      },
+      {
+        "label_official": "2",
+        "text": "複数の開口部を合成した総合開口面積は、並列合成の場合、各相当開口面積の和で求められる。"
+      },
+      {
+        "label_official": "3",
+        "text": "温度差による換気量は、室内外の温度差の平方根に比例する。"
+      },
+      {
+        "label_official": "4",
+        "text": "開口部に風圧力が作用したときの換気量は、外部風速と開口条件が一定の場合、風上側と風下側の風圧係数の差に比例する。"
+      },
+      {
+        "label_official": "5",
+        "text": "浴室においては、排気側のみに設置した送風機によって強制的に排気する、第３種換気方式が適している。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "換気について、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。換気。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "換気に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、換気回数は、室の換気量が一定の場合、その室の容積の大小によって変化する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、複数の開口部を合成した総合開口面積は、並列合成の場合、各相当開口面積の和で求められる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、温度差による換気量は、室内外の温度差の平方根に比例する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、開口部に風圧力が作用したときの換気量は、外部風速と開口条件が一定の場合、風上側と風下側の風圧係数の差に比例する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、浴室においては、排気側のみに設置した送風機によって強制的に排気する、第3種換気方式が適している。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "換気について、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。開口部に風圧力が作用したときの換気量は、外部風速と開口条件が一定の場合、風上側と風下側の風圧係数の差に比例する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "風圧換気量は、外部風速と開口条件が一定なら、風上、風下の風圧係数差の平方根に比例する。係数差そのものに比例するわけではない。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。換気回数は単位時間の換気量キューを室容積ブイで割ったキュー割るブイである。同じ換気量でも室が大きくなるほど換気回数は小さくなる。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。同じ圧力差を受ける並列の開口では各開口の通気量を加算できるため、総合開口面積は各相当開口面積の和となる。直列合成とは扱いが異なる。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。温度差換気では浮力による圧力差が室内外温度差に対応し、開口通過流量は圧力差の平方根に比例するため、他条件一定なら温度差の平方根に比例する。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。浴室を機械排気によって周囲より負圧にする第3種換気は、湿気が隣室へ流出するのを抑えるのに適している。給気経路も確保する。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "風圧換気量は、外部風速と開口条件が一定なら、風上、風下の風圧係数差の平方根に比例する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "換気回数は、室の換気量が一定の場合、その室の容積の大小によって変化する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "複数の開口部を合成した総合開口面積は、並列合成の場合、各相当開口面積の和で求められる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "温度差による換気量は、室内外の温度差の平方根に比例する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "開口部に風圧力が作用したときの換気量は、外部風速と開口条件が一定の場合、風上側と風下側の風圧係数の差に比例する。",
+      "error_span": "開口部に風圧力が作用したときの換気量は、外部風速と開口条件が一定の場合、風上側と風下側の風圧係数の差に比例する。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "浴室においては、排気側のみに設置した送風機によって強制的に排気する、第３種換気方式が適している。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "/",
+      "meaning": "商",
+      "reading": "割る"
+    },
+    {
+      "literal": "Q",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "キュー"
+    },
+    {
+      "literal": "V",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "ブイ"
+    }
+  ]
+}

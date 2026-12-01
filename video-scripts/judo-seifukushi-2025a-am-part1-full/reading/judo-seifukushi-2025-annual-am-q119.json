@@ -1,0 +1,198 @@
+{
+  "question_id": "judo-seifukushi-2025-annual-am-q119",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.zaijusei.com/doc/2026_34_gozen.pdf#page=35",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken16/dl/seitou.pdf#page=1",
+    "question_path": "data/questions/judo-seifukushi/questions.json"
+  },
+  "original": {
+    "prompt": "疾患・症状と原因の組合せで正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ウイルソン（Wilson）病―鉄過剰"
+      },
+      {
+        "label_official": "2",
+        "text": "ヘモクロマトーシス―銅過剰"
+      },
+      {
+        "label_official": "3",
+        "text": "高血圧―ナトリウム不足"
+      },
+      {
+        "label_official": "4",
+        "text": "テタニー―カルシウム不足"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "疾患、症状と原因の組合せで正しいのはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問119。疾患と原因の組合せ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "疾患、症状と原因の組合せで正しいのはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、ウイルソン、ウィルソン、病、鉄過剰。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、ヘモクロマトーシス、銅過剰。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、高血圧、ナトリウム不足。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、テタニー、カルシウム不足。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "疾患、症状と原因の組合せで正しいのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。テタニー、カルシウム不足です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "血中カルシウム低下は神経、筋の興奮性を高め、テタニーを起こす。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-10",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "血中カルシウム低下は神経、筋の興奮性を高め、テタニーを起こす。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ウイルソン（Wilson）病―鉄過剰",
+      "error_span": "ウイルソン（Wilson）病―鉄過剰",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-9"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ヘモクロマトーシス―銅過剰",
+      "error_span": "ヘモクロマトーシス―銅過剰",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-9"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "高血圧―ナトリウム不足",
+      "error_span": "高血圧―ナトリウム不足",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-9"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "テタニー―カルシウム不足",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-9"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Wilson",
+      "meaning": "略語・用語の読み",
+      "reading": "ウィルソン"
+    },
+    {
+      "literal": "-",
+      "meaning": "項目・型番の区切り",
+      "reading": "、"
+    }
+  ]
+}

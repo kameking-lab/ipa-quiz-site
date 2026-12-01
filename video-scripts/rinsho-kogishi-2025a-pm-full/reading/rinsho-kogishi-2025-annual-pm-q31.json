@@ -1,0 +1,349 @@
+{
+  "question_id": "rinsho-kogishi-2025-annual-pm-q31",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/39pm.pdf",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/39ans.pdf",
+    "question_path": "data/questions/rinsho-kogishi/2025-annual-pm-qf10.json"
+  },
+  "original": {
+    "prompt": "RI を用いた核医学イメージングについて正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "空間分解能は0.1 mm 程度である。"
+      },
+      {
+        "label_official": "2",
+        "text": "体外から放射線を照射し画像化する。"
+      },
+      {
+        "label_official": "3",
+        "text": "SPECT はγ線を検出する。"
+      },
+      {
+        "label_official": "4",
+        "text": "PET で使用するポジトロン核種の半減期は数日である。"
+      },
+      {
+        "label_official": "5",
+        "text": "PET ではガンマカメラを被検者の周囲で一周させる。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "アールアイを用いた核医学イメージングについて正しいのはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問31。核医学イメージング。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アールアイを用いた核医学イメージングについて正しいのはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、空間分解能は0.1ミリメートル程度である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、体外から放射線を照射し画像化する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、エスピーイーシーティーはガンマ線を検出する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、ピーイーティーで使用するポジトロン核種の半減期は数日である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、ピーイーティーではガンマカメラを被検者の周囲で一周させる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "アールアイを用いた核医学イメージングについて正しいのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。エスピーイーシーティーはガンマ線を検出する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "核医学イメージングは、体内に投与した放射性医薬品から放出される放射線を体外の検出器で測定して画像化する。エスピーイーシーティーは単光子放出核種が出すガンマ線をガンマカメラで検出し、断層像を再構成する。したがって3が正しい。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。核医学画像の空間分解能はエスピーイーシーティー、ピーイーティーとも数エムエムから十数エムエム程度である。0.1ミリメートル程度というのはエックス線画像などの分解能に近い値で、核医学には当てはまらない。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。体外から放射線を照射して画像化するのはエックス線シーティーなどである。核医学は、体内に投与したアールアイから出る放射線を体外で検出する方法である。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。ピーイーティーで使うポジトロン核種は11シー、約20分、13ニュートン、約10分、15オー、約2分、18エフ、約110分、など、半減期が数分から2時間程度と短い。数日ではない。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。ピーイーティーは被検者の周囲に多数の検出器をリング状に固定配置し、陽電子消滅で生じる511ケーイーブイの対向ガンマ線を同時計数で検出する。ガンマカメラを一周させるのはエスピーイーシーティーの方式である。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "核医学イメージングは、体内に投与した放射性医薬品から放出される放射線を体外の検出器で測定して画像化する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "空間分解能は0.1 mm 程度である。",
+      "error_span": "空間分解能は0.1 mm 程度である。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "体外から放射線を照射し画像化する。",
+      "error_span": "体外から放射線を照射し画像化する。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "SPECT はγ線を検出する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "PET で使用するポジトロン核種の半減期は数日である。",
+      "error_span": "PET で使用するポジトロン核種の半減期は数日である。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "PET ではガンマカメラを被検者の周囲で一周させる。",
+      "error_span": "PET ではガンマカメラを被検者の周囲で一周させる。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "RI",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "アールアイ"
+    },
+    {
+      "literal": "mm",
+      "meaning": "測定単位",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "γ",
+      "meaning": "変数・ギリシャ文字",
+      "reading": "ガンマ"
+    },
+    {
+      "literal": "SPECT",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エスピーイーシーティー"
+    },
+    {
+      "literal": "PET",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "ピーイーティー"
+    },
+    {
+      "literal": "〜",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "mm",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エムエム"
+    },
+    {
+      "literal": "X",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エックス"
+    },
+    {
+      "literal": "CT",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "シーティー"
+    },
+    {
+      "literal": "N",
+      "meaning": "測定単位",
+      "reading": "ニュートン"
+    },
+    {
+      "literal": "C",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "シー"
+    },
+    {
+      "literal": "O",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "オー"
+    },
+    {
+      "literal": "F",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エフ"
+    },
+    {
+      "literal": "keV",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "ケーイーブイ"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "核医学イメージングは、体内に投与した放射性医薬品から放出される放射線を体外の検出器で測定して画像化する。SPECT は単光子放出核種が出すγ線をガンマカメラで検出し、断層像を再構成する。したがって3が正しい。",
+      "source": "https://www.jaame.or.jp/ce/past-test.html"
+    }
+  ]
+}

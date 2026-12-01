@@ -1,0 +1,268 @@
+{
+  "question_id": "kenchikushi2-2026-annual-I-q5",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/R8_2k_1_2.pdf",
+    "answer_url": "https://www.jaeic.or.jp/.assets/R08_2k_gokakukizyun.pdf",
+    "paper_page": 3,
+    "question_path": "data/qualification-staging/kenchikushi2/2026-I.ts",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "伝熱に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "稠密な固体や静止している流体の中では、熱伝導、熱対流、熱放射のうち、熱伝導のみが生じる。"
+      },
+      {
+        "label_official": "2",
+        "text": "対流熱伝達は、固体の表面とその固体に接する流体との間で熱が移動する現象をいう。"
+      },
+      {
+        "label_official": "3",
+        "text": "中空層の熱抵抗は、一般に、その厚さが同じ場合、半密閉中空層より密閉中空層のほうが大きい。"
+      },
+      {
+        "label_official": "4",
+        "text": "断熱材の熱伝導抵抗は、一般に、水分を含むと小さくなる。"
+      },
+      {
+        "label_official": "5",
+        "text": "壁体の屋外側表面の総合熱伝達率は、一般に、室内側表面の総合熱伝達率よりも小さい。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "伝熱について、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。伝熱。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "伝熱に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、ちゅう密な固体や静止している流体の中では、熱伝導、熱対流、熱放射のうち、熱伝導のみが生じる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、対流熱伝達は、固体の表面とその固体に接する流体との間で熱が移動する現象をいう。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、中空層の熱抵抗は、一般に、その厚さが同じ場合、半密閉中空層より密閉中空層のほうが大きい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、断熱材の熱伝導抵抗は、一般に、水分を含むと小さくなる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、壁体の屋外側表面の総合熱伝達率は、一般に、室内側表面の総合熱伝達率よりも小さい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "伝熱について、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。壁体の屋外側表面の総合熱伝達率は、一般に、室内側表面の総合熱伝達率よりも小さい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "屋外側は風の影響で対流熱伝達が大きく、一般に総合熱伝達率は室内側より大きい。表面熱抵抗は熱伝達率の逆数なので、大小関係が逆になる。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。本問の通常の伝熱モデルでは、ちゅう密な固体内部や巨視的な流動のない流体内部の熱移動を熱伝導として扱う。流体の移動による熱輸送である対流と区別する。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。対流熱伝達は固体表面と接する流体の間の熱移動で、流体の流速や性質、表面の状態などによって熱伝達率が変化する。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。密閉中空層は外部との空気交換が抑えられる。同じ厚さなら、半密閉で空気が移動する中空層より一般に熱抵抗が大きい。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。断熱材が水分を含むと、空隙中の空気が水に置き換わるなどして熱を伝えやすくなる。厚さが同じなら熱伝導抵抗は小さくなる。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[5]",
+      "say": "屋外側は風の影響で対流熱伝達が大きく、一般に総合熱伝達率は室内側より大きい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "稠密な固体や静止している流体の中では、熱伝導、熱対流、熱放射のうち、熱伝導のみが生じる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "対流熱伝達は、固体の表面とその固体に接する流体との間で熱が移動する現象をいう。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "中空層の熱抵抗は、一般に、その厚さが同じ場合、半密閉中空層より密閉中空層のほうが大きい。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "断熱材の熱伝導抵抗は、一般に、水分を含むと小さくなる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "壁体の屋外側表面の総合熱伝達率は、一般に、室内側表面の総合熱伝達率よりも小さい。",
+      "error_span": "壁体の屋外側表面の総合熱伝達率は、一般に、室内側表面の総合熱伝達率よりも小さい。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "稠",
+      "meaning": "原典のルビ",
+      "reading": "ちゅう"
+    }
+  ]
+}

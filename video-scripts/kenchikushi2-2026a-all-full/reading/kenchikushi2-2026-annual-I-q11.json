@@ -1,0 +1,275 @@
+{
+  "question_id": "kenchikushi2-2026-annual-I-q11",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/R8_2k_1_2.pdf",
+    "answer_url": "https://www.jaeic.or.jp/.assets/R08_2k_gokakukizyun.pdf",
+    "paper_page": 6,
+    "question_path": "data/qualification-staging/kenchikushi2/2026-I.ts",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "住宅の計画に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "調理などの作業効率を高めるために、パントリーをキッチンに隣接させた。"
+      },
+      {
+        "label_official": "2",
+        "text": "車椅子使用者が利用する直線の廊下は、有効幅を1,000 mmとし、段差がない計画とした。"
+      },
+      {
+        "label_official": "3",
+        "text": "省エネルギーに配慮した計画において、建築的な工夫によって、自然の熱、風及び光を積極的に活用して、暖房効果や冷却効果、照明効果等を得るアクティブデザインの設計手法を取り入れた。"
+      },
+      {
+        "label_official": "4",
+        "text": "食器棚（幅1,800 mm、奥行450 mm）と６人掛けの食卓（椅子式）があるダイニングの広さを、内法面積で13 m²とした。"
+      },
+      {
+        "label_official": "5",
+        "text": "和室を江戸間（田舎間）とするに当たり、柱心間の寸法を、基準寸法（910 mm）の整数倍とした。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "住宅の計画について、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。住宅の計画。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "住宅の計画に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、調理などの作業効率を高めるために、パントリーをキッチンに隣接させた。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、車椅子使用者が利用する直線の廊下は、有効幅を1000ミリメートルとし、段差がない計画とした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、省エネルギーに配慮した計画において、建築的な工夫によって、自然の熱、風及び光を積極的に活用して、暖房効果や冷却効果、照明効果等を得るアクティブデザインの設計手法を取り入れた。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、食器棚、幅1800ミリメートル、奥行450ミリメートル、と6人掛けの食卓、椅子式、があるダイニングの広さを、内法面積で13平方メートルとした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、和室を江戸間、田舎間、とするに当たり、柱心間の寸法を、基準寸法、910ミリメートル、の整数倍とした。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "住宅の計画について、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。省エネルギーに配慮した計画において、建築的な工夫によって、自然の熱、風及び光を積極的に活用してという記述です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "建築的な工夫によって自然の熱、風、光を活用する手法はパッシブデザインという。アクティブデザインとの名称の取り違えである。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。食品や調理用品を保管するパントリーをキッチンの近くに設けると、保管、準備、調理の動線を短くできる。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。直線廊下の有効幅1000ミリメートルと段差の解消は、車椅子の一方向の移動に配慮した計画である。すれ違いや方向転換に必要な幅は別に確保する。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。幅1800ミリメートル、奥行450ミリメートルの食器棚、6人掛け食卓、椅子の引きしろや通行動線を考慮すると、内法13平方メートル程度はこれらを配置する計画として妥当である。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。江戸間は柱割りを基準とする形式で、柱心間寸法を910ミリメートルの整数倍とする。畳寸法を先に固定する畳割りとは基準が異なる。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "アクティブデザインとの名称の取り違えである。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "調理などの作業効率を高めるために、パントリーをキッチンに隣接させた。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "車椅子使用者が利用する直線の廊下は、有効幅を1,000 mmとし、段差がない計画とした。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "省エネルギーに配慮した計画において、建築的な工夫によって、自然の熱、風及び光を積極的に活用して、暖房効果や冷却効果、照明効果等を得るアクティブデザインの設計手法を取り入れた。",
+      "error_span": "省エネルギーに配慮した計画において、建築的な工夫によって、自然の熱、風及び光を積極的に活用して、暖房効果や冷却効果、照明効果等を得るアクティブデザインの設計手法を取り入れた。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "食器棚（幅1,800 mm、奥行450 mm）と６人掛けの食卓（椅子式）があるダイニングの広さを、内法面積で13 m²とした。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "和室を江戸間（田舎間）とするに当たり、柱心間の寸法を、基準寸法（910 mm）の整数倍とした。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mm",
+      "meaning": "測定単位",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "m²",
+      "meaning": "測定単位",
+      "reading": "平方メートル"
+    }
+  ]
+}

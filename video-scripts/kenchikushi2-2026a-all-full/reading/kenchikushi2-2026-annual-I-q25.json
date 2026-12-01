@@ -1,0 +1,285 @@
+{
+  "question_id": "kenchikushi2-2026-annual-I-q25",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/R8_2k_1_2.pdf",
+    "answer_url": "https://www.jaeic.or.jp/.assets/R08_2k_gokakukizyun.pdf",
+    "paper_page": 10,
+    "question_path": "data/qualification-staging/kenchikushi2/2026-I.ts",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "省エネルギー等に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "分電盤の二次側配線距離が長くなると、電圧降下のため配線サイズを太くする必要があるので、分電盤は電力負荷の中心に配置することが望ましい。"
+      },
+      {
+        "label_official": "2",
+        "text": "夏期の冷房時において、南面よりも東西面の窓に水平ルーバーを設けるほうが、窓面からの日射負荷の低減に有効である。"
+      },
+      {
+        "label_official": "3",
+        "text": "照明設備における人感センサによる制御は、人の動きを熱線センサにより感知し、トイレなどでは必要時だけ点灯するので、省エネルギー効果を期待できる。"
+      },
+      {
+        "label_official": "4",
+        "text": "電気設備において、配電電圧が高いほうが、配電線路における電力損失が少ない。"
+      },
+      {
+        "label_official": "5",
+        "text": "空気熱源マルチパッケージ型空調機は、COP（成績係数）の大きい機器を採用すると省エネルギー効果を期待できる。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "省エネルギー等について、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問25。省エネルギー等。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "省エネルギー等に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、分電盤の二次側配線距離が長くなると、電圧降下のため配線サイズを太くする必要があるので、分電盤は電力負荷の中心に配置することが望ましい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、夏期の冷房時において、南面よりも東西面の窓に水平ルーバーを設けるほうが、窓面からの日射負荷の低減に有効である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、照明設備における人感センサによる制御は、人の動きを熱線センサにより感知し、トイレなどでは必要時だけ点灯するので、省エネルギー効果を期待できる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、電気設備において、配電電圧が高いほうが、配電線路における電力損失が少ない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、空気熱源マルチパッケージ型空調機は、シーオーピー、成績係数、の大きい機器を採用すると省エネルギー効果を期待できる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "省エネルギー等について、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。夏期の冷房時において、南面よりも東西面の窓に水平ルーバーを設けるほうが、窓面からの日射負荷の低減に有効である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "夏の南面の高い太陽からの日射には水平ルーバーが有効で、東西面の低い角度からの日射には鉛直ルーバーなどを検討する。水平ルーバーの効果を東西面のほうが大きいとしている点が逆である。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。分電盤を負荷の中心に置いて配線距離を短くすると、電圧降下や配線の電力損失を抑えられ、過度に太い電線を必要としにくくなる。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。人感センサで在室、利用時だけ点灯するように制御すると、トイレなど使用時間が断続的な場所の無駄な点灯を減らせる。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。同じ電力を送る条件なら電圧を高くすると電流を小さくできる。配線抵抗が同じ場合の損失はアイの2乗アールなので、配電損失を減らせる。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。シーオーピーは供給する冷暖房能力を消費電力で割った値で、同じ負荷、評価条件ならシーオーピーの大きい機器ほど少ない電力で空調できる。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "夏の南面の高い太陽からの日射には水平ルーバーが有効で、東西面の低い角度からの日射には鉛直ルーバーなどを検討する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "分電盤の二次側配線距離が長くなると、電圧降下のため配線サイズを太くする必要があるので、分電盤は電力負荷の中心に配置することが望ましい。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "夏期の冷房時において、南面よりも東西面の窓に水平ルーバーを設けるほうが、窓面からの日射負荷の低減に有効である。",
+      "error_span": "夏期の冷房時において、南面よりも東西面の窓に水平ルーバーを設けるほうが、窓面からの日射負荷の低減に有効である。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "照明設備における人感センサによる制御は、人の動きを熱線センサにより感知し、トイレなどでは必要時だけ点灯するので、省エネルギー効果を期待できる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "電気設備において、配電電圧が高いほうが、配電線路における電力損失が少ない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "空気熱源マルチパッケージ型空調機は、COP（成績係数）の大きい機器を採用すると省エネルギー効果を期待できる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "COP",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "シーオーピー"
+    },
+    {
+      "literal": "²",
+      "meaning": "指数",
+      "reading": "の2乗"
+    },
+    {
+      "literal": "I",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "アイ"
+    },
+    {
+      "literal": "R",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "アール"
+    }
+  ]
+}

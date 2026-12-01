@@ -1,0 +1,254 @@
+{
+  "question_id": "judo-seifukushi-2025-annual-pm-q107",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.zaijusei.com/doc/2026_34_gogo.pdf#page=34",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken16/dl/seitou.pdf#page=2",
+    "question_path": "data/questions/judo-seifukushi/questions.json"
+  },
+  "original": {
+    "prompt": "14歳の女子。バレーボール部。1週前からジャンプの着地の際に右下腿に痛みを自覚し来所した。右下腿前部中央に限局した腫脹と圧痛がみられる。整形外科を紹介し、単純エックス線検査を行ったが明瞭な陽性所見はなかった。考えられるのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ハンター（Hunter）管症候群"
+      },
+      {
+        "label_official": "2",
+        "text": "脛骨疲労骨折"
+      },
+      {
+        "label_official": "3",
+        "text": "オスグッド・シュラッター（Osgood-Schlatter）病"
+      },
+      {
+        "label_official": "4",
+        "text": "コンパートメント症候群"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "考えられるのはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問107。運動時の下腿痛。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "14歳の女子。バレーボール部。1週前からジャンプの着地の際に右下腿に痛みを自覚し来所した。右下腿前部中央に限局した腫脹と圧痛がみられる。整形外科を紹介し、単純エックス線検査を行ったが明瞭な陽性所見はなかった。考えられるのはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、ハンター、エイチユーエヌティーイーアール、管症候群。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、脛骨疲労骨折。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、オスグッド、シュラッター、オーエスジーオーオーディー、エスシーエイチエルエーティーティーイーアール、病。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、コンパートメント症候群。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "考えられるのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。脛骨疲労骨折です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "脛骨疲労骨折は反復着地負荷で下腿前面に限局圧痛を生じ、初期エックス線では写らないことがある。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。ハンター管症候群は伏在神経の絞扼による感覚症状が主で骨の限局圧痛とは合わない。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。オスグッド、シュラッター病は脛骨粗面の痛みで、下腿前部中央ではない。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。コンパートメント症候群は運動時の広い筋区画痛や張り、神経症状が主である。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "脛骨疲労骨折は反復着地負荷で下腿前面に限局圧痛を生じ、初期エックス線では写らないことがある。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ハンター（Hunter）管症候群",
+      "error_span": "ハンター（Hunter）管症候群",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "脛骨疲労骨折",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-9"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "オスグッド・シュラッター（Osgood-Schlatter）病",
+      "error_span": "オスグッド・シュラッター（Osgood-Schlatter）病",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "コンパートメント症候群",
+      "error_span": "コンパートメント症候群",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Hunter",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エイチユーエヌティーイーアール"
+    },
+    {
+      "literal": "Osgood",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "オーエスジーオーオーディー"
+    },
+    {
+      "literal": "Schlatter",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エスシーエイチエルエーティーティーイーアール"
+    },
+    {
+      "literal": "-",
+      "meaning": "項目・型番の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "X",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エックス"
+    }
+  ]
+}

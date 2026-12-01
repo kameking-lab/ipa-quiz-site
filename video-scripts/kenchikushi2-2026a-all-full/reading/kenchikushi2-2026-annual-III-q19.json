@@ -1,0 +1,268 @@
+{
+  "question_id": "kenchikushi2-2026-annual-III-q19",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/R8_2k_3_4.pdf",
+    "answer_url": "https://www.jaeic.or.jp/.assets/R08_2k_gokakukizyun.pdf",
+    "paper_page": 11,
+    "question_path": "data/qualification-staging/kenchikushi2/2026-III.ts",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "建築物の耐震設計に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "建築物の固有周期と地震の揺れの周期が一致すると、建築物の揺れが増幅されて徐々に大きくなる共振現象が起き、建築物が激しく揺れ、被害が発生する場合がある。"
+      },
+      {
+        "label_official": "2",
+        "text": "建築物には振動エネルギーを吸収することで揺れを減少させる性質があり、この減少の度合いを表す指標として、減衰定数を用いる。"
+      },
+      {
+        "label_official": "3",
+        "text": "一般に、壁の多い鉄筋コンクリート造やブレースの多い鉄骨造の建築物は強度を大きくして地震力に抵抗する「強度指向型の構造」であり、ラーメン構造の建築物は弾性限を超えて大きな変形を生じることのできる「靱性指向型の構造」である。"
+      },
+      {
+        "label_official": "4",
+        "text": "鉄筋コンクリート造のスラブなどにより床の一体性の確保が図られた剛床仮定のもとでは、建築物の各層の地震力は、一般に、柱や耐震壁などにそれらの水平剛性が比例して分配される。"
+      },
+      {
+        "label_official": "5",
+        "text": "鉄骨造の建築物において、保有耐力接合の検討は、柱及び梁部材の局部座屈を防止するために行う。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "建築物の耐震設計について、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。建築物の耐震設計。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築物の耐震設計に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、建築物の固有周期と地震の揺れの周期が一致すると、建築物の揺れが増幅されて徐々に大きくなる共振現象が起き、建築物が激しく揺れ、被害が発生する場合がある。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、建築物には振動エネルギーを吸収することで揺れを減少させる性質があり、この減少の度合いを表す指標として、減衰定数を用いる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、一般に、壁の多い鉄筋コンクリート造やブレースの多い鉄骨造の建築物は強度を大きくして地震力に抵抗する強度指向型の構造であり、ラーメン構造の建築物は弾性限を超えて大きな変形を生じることのできるじん性指向型の構造である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、鉄筋コンクリート造のスラブなどにより床の一体性の確保が図られた剛床仮定のもとでは、建築物の各層の地震力は、一般に、柱や耐震壁などにそれらの水平剛性が比例して分配される。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、鉄骨造の建築物において、保有耐力接合の検討は、柱及び梁部材の局部座屈を防止するために行う。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築物の耐震設計について、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。鉄骨造の建築物において、保有耐力接合の検討は、柱及び梁部材の局部座屈を防止するために行う。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "保有耐力接合は部材が十分に塑性変形するまで接合部が先行破断しないようにする設計。柱、梁部材そのものの局部座屈を防ぐ検討とは異なる。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。入力地震動の周期と建築物の固有周期が近づくと共振で応答が大きくなり、大きな損傷につながる場合がある。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。減衰定数は振動エネルギーの散逸による揺れの減少の度合いを表す。減衰が大きいほど一般に振動の収まりがよい。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。耐震壁、ブレースの多い構造は強度の確保を主とし、ラーメンは部材の塑性変形能力を活用するじん性指向の設計と関係が深い。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。剛床かつ並進応答の基本的な扱いでは、各層の水平力は柱、耐震壁等の水平剛性に比例して分配する。剛性の偏りがある場合はねじれも考慮する。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[5]",
+      "say": "保有耐力接合は部材が十分に塑性変形するまで接合部が先行破断しないようにする設計。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "建築物の固有周期と地震の揺れの周期が一致すると、建築物の揺れが増幅されて徐々に大きくなる共振現象が起き、建築物が激しく揺れ、被害が発生する場合がある。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "建築物には振動エネルギーを吸収することで揺れを減少させる性質があり、この減少の度合いを表す指標として、減衰定数を用いる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "一般に、壁の多い鉄筋コンクリート造やブレースの多い鉄骨造の建築物は強度を大きくして地震力に抵抗する「強度指向型の構造」であり、ラーメン構造の建築物は弾性限を超えて大きな変形を生じることのできる「靱性指向型の構造」である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "鉄筋コンクリート造のスラブなどにより床の一体性の確保が図られた剛床仮定のもとでは、建築物の各層の地震力は、一般に、柱や耐震壁などにそれらの水平剛性が比例して分配される。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "鉄骨造の建築物において、保有耐力接合の検討は、柱及び梁部材の局部座屈を防止するために行う。",
+      "error_span": "鉄骨造の建築物において、保有耐力接合の検討は、柱及び梁部材の局部座屈を防止するために行う。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "靱",
+      "meaning": "原典のルビ",
+      "reading": "じん"
+    }
+  ]
+}

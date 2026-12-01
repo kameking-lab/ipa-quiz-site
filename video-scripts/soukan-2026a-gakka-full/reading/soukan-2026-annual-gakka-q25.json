@@ -1,0 +1,304 @@
+{
+  "question_id": "soukan-2026-annual-gakka-q25",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.engineer.or.jp/c_topics/011/attached/attach_11991_1.pdf",
+    "answer_url": "https://www.engineer.or.jp/c_topics/003/attached/attach_3935_2.pdf",
+    "question_path": "data/questions/soukan/2026-annual.json",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "AからEまでの5つの製品の生産台数，生産期間，生産終了後現在までの経過年数，生産開始から現在までに発生した稼働中の事故件数は下表に示すとおりである。事故発生頻度（件／台・年）が最も小さい製品はどれか。なお，生産開始から現在までの稼働台数は，下図のように，生産開始から生産終了までは期間に比例し，生産終了後は一定で推移するものとする。",
+    "conditions": [
+      "| 製品 | A | B | C | D | E |\n| --- | --- | --- | --- | --- | --- |\n| 生産台数（台）：n | 50,000 | 40,000 | 50,000 | 40,000 | 50,000 |\n| 生産期間（年）：y1 | 5 | 5 | 4 | 5 | 5 |\n| 生産終了後経過年数（年）：y2 | 2 | 3 | 2 | 2 | 1 |\n| 事故件数（件） | 3 | 3 | 3 | 3 | 3 |",
+      "（原図：縦軸が稼働台数、横軸が年数。稼働台数は生産開始の0台から生産終了（y1年後）のn台まで直線的に増え、生産終了から現在（その y2年後）まではn台で一定。）"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "A"
+      },
+      {
+        "label_official": "2",
+        "text": "B"
+      },
+      {
+        "label_official": "3",
+        "text": "C"
+      },
+      {
+        "label_official": "4",
+        "text": "D"
+      },
+      {
+        "label_official": "5",
+        "text": "E"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "1台、1年当たりの事故発生頻度が最も小さい製品はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問25。製品の事故発生頻度。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーからイーまでの5つの製品について、生産台数、生産期間、生産終了後現在までの経過年数、生産開始から現在までに発生した稼働中の事故件数を読みます。事故発生頻度、つまり1台、1年当たりの件数が最も小さい製品はどれか。なお、稼働台数は、生産開始から生産終了までは期間に比例し、生産終了後は一定で推移するものとする。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "製品ごとに、生産台数、生産期間、生産終了後の経過年数、事故件数を読みます。エーは5万台、5年、2年、3件。ビーは4万台、5年、3年、3件。シーは5万台、4年、2年、3件。ディーは4万台、5年、2年、3件。イーは5万台、5年、1年、3件です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-5",
+      "role": "figure_overview",
+      "source_ref": "conditions[1]",
+      "say": "折れ線グラフの縦軸は稼働台数、横軸は年数です。生産開始時の0台から、生産期間ワイ1の終了時点のエヌ台まで直線で増えます。その後、現在までの経過年数ワイ2の間は、エヌ台のままです。",
+      "transform_codes": [
+        "figure",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、エー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、ビー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、シー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、ディー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、イー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "1台、1年当たりの事故発生頻度が最も小さい製品はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-12",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。エーです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "生産期間中は0台から生産台数まで直線的に増えるので、平均は生産台数の半分です。生産期間の半分に終了後の年数を足し、生産台数を掛けると、期間全体の稼働台数の累計が出ます。エーは5万台に4.5年を掛けて22万5千台年です。どの製品も事故は3件なので、累計が最大のエーで事故発生頻度が最も小さくなります。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "summary-14",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "事故発生頻度の分母は、対象期間全体の稼働台数と年数を積み上げた量です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "A",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "B",
+      "error_span": "B",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "C",
+      "error_span": "C",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "D",
+      "error_span": "D",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "E",
+      "error_span": "E",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-13"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "ディー"
+    },
+    {
+      "literal": "E",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "イー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    },
+    {
+      "id": "figure-2",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "生産期間中は0台から生産台数まで直線的に増えるので、平均は生産台数の半分です。生産期間の半分に終了後の年数を足し、生産台数を掛けると、期間全体の稼働台数の累計が出ます。エーは5万台に4.5年を掛けて22万5千台年です。どの製品も事故は3件なので、累計が最大のエーで事故発生頻度が最も小さくなります。",
+      "source": "https://www.engineer.or.jp/c_categories/index02022241.html"
+    }
+  ]
+}
