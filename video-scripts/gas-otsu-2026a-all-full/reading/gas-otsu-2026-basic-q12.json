@@ -1,0 +1,330 @@
+{
+  "question_id": "gas-otsu-2026-basic-q12",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jia-page.or.jp/files/user/doc/exam/q_otsu_R8.pdf",
+    "answer_url": "https://www.jia-page.or.jp/files/user/doc/exam/a_otsu_R8.pdf"
+  },
+  "original": {
+    "prompt": "熱交換器において、低温流体の温度効率は40 %であり、高温流体の入口温度が200 ℃で出口温度が50 ℃であった。低温流体の入口温度が20 ℃であったときの低温流体の出口温度(℃)として、最も近い値はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "72"
+      },
+      {
+        "label_official": "2",
+        "text": "80"
+      },
+      {
+        "label_official": "3",
+        "text": "92"
+      },
+      {
+        "label_official": "4",
+        "text": "100"
+      },
+      {
+        "label_official": "5",
+        "text": "110"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "低温流体の出口温度として、最も近い値はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。熱交換器の温度効率。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "熱交換器において、低温流体の温度効率は40パーセントであり、高温流体の入口温度が200度で出口温度が50度であった。低温流体の入口温度が20度であったときの低温流体の出口温度、度、として、最も近い値はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。72度。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。80度。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。92度。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。100度。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。110度。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "低温流体の出口温度として、最も近い値はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。92度です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "低温流体の温度効率は、かっこ開く、低温側出口マイナス低温側入口、かっこ閉じる、割る、かっこ開く、高温側入口マイナス低温側入口、かっこ閉じる。したがって0点40イコール、かっこ開く、ティー出マイナス20、かっこ閉じる、割る、かっこ開く、200マイナス20、かっこ閉じる、で、ティー出イコール20プラス72イコール92度。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、72度は温度上昇分72ケルビンであり、入口20度を加えていない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、80度は0点40かける、かっこ開く、200マイナス20、かっこ閉じる、プラス20に一致しない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、100度は必要な上昇72ケルビンではなく80ケルビンを加えている。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、110度なら上昇90ケルビンで温度効率50パーセントとなります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "高温側出口50度を最大温度差の分母には用いない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "72",
+      "error_span": "72",
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "80",
+      "error_span": "80",
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "92",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "100",
+      "error_span": "100",
+      "reason_mode": "brief",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "110",
+      "error_span": "110",
+      "reason_mode": "brief",
+      "covered_by": "reason-14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "数値の単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "℃",
+      "meaning": "書式または区切り",
+      "reading": "度"
+    },
+    {
+      "literal": "(",
+      "meaning": "書式または区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "書式または区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "T",
+      "meaning": "英字の記号または略号",
+      "reading": "ティー"
+    },
+    {
+      "literal": ".",
+      "meaning": "小数点",
+      "reading": "点"
+    },
+    {
+      "literal": "/",
+      "meaning": "除算",
+      "reading": "割る"
+    },
+    {
+      "literal": "(低温側出口−低温側入口)",
+      "meaning": "式の括弧の範囲",
+      "reading": "、かっこ開く、低温側出口−低温側入口、かっこ閉じる、"
+    },
+    {
+      "literal": "(高温側入口−低温側入口)",
+      "meaning": "式の括弧の範囲",
+      "reading": "、かっこ開く、高温側入口−低温側入口、かっこ閉じる、"
+    },
+    {
+      "literal": "(ティー出−20)",
+      "meaning": "式の括弧の範囲",
+      "reading": "、かっこ開く、ティー出−20、かっこ閉じる、"
+    },
+    {
+      "literal": "(200−20)",
+      "meaning": "式の括弧の範囲",
+      "reading": "、かっこ開く、200−20、かっこ閉じる、"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算・比較または範囲",
+      "reading": "イコール"
+    },
+    {
+      "literal": "+",
+      "meaning": "演算・比較または範囲",
+      "reading": "プラス"
+    },
+    {
+      "literal": "−",
+      "meaning": "演算・比較または範囲",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "K",
+      "meaning": "数値の単位",
+      "reading": "ケルビン"
+    },
+    {
+      "literal": "×",
+      "meaning": "演算・比較または範囲",
+      "reading": "かける"
+    }
+  ]
+}

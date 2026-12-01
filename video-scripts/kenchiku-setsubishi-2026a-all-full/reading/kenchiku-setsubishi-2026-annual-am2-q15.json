@@ -1,0 +1,255 @@
+{
+  "question_id": "kenchiku-setsubishi-2026-annual-am2-q15",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-mondai1.pdf#page=18",
+    "answer_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-kijyun.pdf",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "次の建築物又は建築物の部分のうち、消防法上、スプリンクラー設備を設置しなくてもよいものはどれか。ただし、無窓階はないものとし、また、指定可燃物の貯蔵又は取扱いはないものとする。なお、所定の措置によってスプリンクラー設備を設置しないことができる部分はないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "延べ面積1,000 m２の地下街"
+      },
+      {
+        "label_official": "2",
+        "text": "平屋建て、延べ面積1,000 m２、天井の高さ10 mのラック式倉庫"
+      },
+      {
+        "label_official": "3",
+        "text": "3階建て、各階の床面積1,100 m２の物品販売業を営む店舗の３階部分"
+      },
+      {
+        "label_official": "4",
+        "text": "4階建て、各階の床面積1,500 m２のホテルの２階部分"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "消防法上、スプリンクラー設備を設置しなくてもよいものはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。スプリンクラー設備。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の建築物又は建築物の部分のうち、消防法上、スプリンクラー設備を設置しなくてもよいものはどれか。ただし、無窓階はないものとし、また、指定可燃物の貯蔵又は取扱いはないものとする。なお、所定の措置によってスプリンクラー設備を設置しないことができる部分はないものとする。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。延べ面積1000平方メートルの地下街。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。平屋建て、延べ面積1000平方メートル、天井の高さ10メートルのラック式倉庫。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。3階建て、各階の床面積1100平方メートルの物品販売業を営む店舗の3階部分。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。4階建て、各階の床面積1500平方メートルのホテルの2階部分。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "消防法上、スプリンクラー設備を設置しなくてもよいものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。平屋建て、延べ面積1000平方メートル、天井の高さ10メートルのラック式倉庫です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "ラック式倉庫は天井高さが「10メートルを超え」、かつ延べ面積700平方メートル以上の場合が基準。1000平方メートルでも高さがちょうど10メートルなので対象外。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、消防法施行令12条の地下街の基準は延べ面積1000平方メートル以上であり、ちょうど1000平方メートルの本件は設置対象となります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、物品販売店舗の3階は床面積が1000平方メートル以上で設置対象となり、1100平方メートルはこれを超える。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、ホテルは延べ面積6000平方メートル以上で設置対象。各階1500平方メートルかける4階イコール6000平方メートルなので、2階にも設置を要する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "1000平方メートルでも高さがちょうど10メートルなので対象外。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "延べ面積1,000 m２の地下街",
+      "error_span": "延べ面積1,000 m２の地下街",
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "平屋建て、延べ面積1,000 m２、天井の高さ10 mのラック式倉庫",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "3階建て、各階の床面積1,100 m２の物品販売業を営む店舗の３階部分",
+      "error_span": "3階建て、各階の床面積1,100 m２の物品販売業を営む店舗の３階部分",
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "4階建て、各階の床面積1,500 m２のホテルの２階部分",
+      "error_span": "4階建て、各階の床面積1,500 m２のホテルの２階部分",
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m２",
+      "meaning": "この問での記号または書面参照",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "m",
+      "meaning": "数値の単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "m²",
+      "meaning": "数値の単位",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算・比較または範囲",
+      "reading": "イコール"
+    },
+    {
+      "literal": "×",
+      "meaning": "演算・比較または範囲",
+      "reading": "かける"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "1,000 m²でも高さがちょうど10 mなので対象外。",
+      "source": "https://laws.e-gov.go.jp/law/336CO0000000037?occasion_date=20260101"
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "question_id": "jokaso-setsubishi-2026-annual-gakka-q26",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jeces.or.jp/files/libs/4387/202607140947083453.pdf",
+    "answer_url": "https://www.jeces.or.jp/files/libs/4388/202607140947168145.pdf"
+  },
+  "original": {
+    "prompt": "工程表に関する記述として、最も不適当なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "バーチャート工程表に記入される予定進度曲線は、一般に、Ｓ字カーブとなる。"
+      },
+      {
+        "label_official": "2",
+        "text": "ネットワーク工程表において、人員、機械、資材の平準化を図るためにネットワーク上のフロートを使用する。"
+      },
+      {
+        "label_official": "3",
+        "text": "ガントチャート工程表では、各作業の前後関係が把握できない。"
+      },
+      {
+        "label_official": "4",
+        "text": "総合工程表には、仮設計画から完成時の試運転調整までの工程を記載し、後片付けは含めない。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "工程表について、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問26。工程表の種類と用途。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "工程表に関する記述として、最も不適当なものは次のうちどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。バーチャート工程表に記入される予定進度曲線は、一般に、エス字カーブとなる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ネットワーク工程表において、人員、機械、資材の平準化を図るためにネットワーク上のフロートを使用する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ガントチャート工程表では、各作業の前後関係が把握できない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。総合工程表には、仮設計画から完成時の試運転調整までの工程を記載し、後片付けは含めない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "工程表について、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。総合工程表には、仮設計画から完成時の試運転調整までの工程を記載し、後片付けは含めない、という選択肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "総合工程表は試運転調整だけでなく後片付けまで含め、工事全体の完了に必要な工程を示します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、累積出来高の予定進度は、着手、終盤の緩やかな進捗と中間の高い進捗を示すエス字形が一般的です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、工期に影響しないフロート内で作業時期を動かし、人員、機械、資材の集中を緩和する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、ガントチャートは作業ごとの進み具合を見やすくする一方、依存関係や前後関係の把握には向かない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "総合工程表は試運転調整だけでなく後片付けまで含め、工事全体の完了に必要な工程を示します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "バーチャート工程表に記入される予定進度曲線は、一般に、Ｓ字カーブとなる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ネットワーク工程表において、人員、機械、資材の平準化を図るためにネットワーク上のフロートを使用する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ガントチャート工程表では、各作業の前後関係が把握できない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "総合工程表には、仮設計画から完成時の試運転調整までの工程を記載し、後片付けは含めない。",
+      "error_span": "総合工程表には、仮設計画から完成時の試運転調整までの工程を記載し、後片付けは含めない。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "S",
+      "meaning": "英字の記号または略号",
+      "reading": "エス"
+    },
+    {
+      "literal": "・",
+      "meaning": "記述の区切りまたは記号",
+      "reading": "、"
+    }
+  ]
+}

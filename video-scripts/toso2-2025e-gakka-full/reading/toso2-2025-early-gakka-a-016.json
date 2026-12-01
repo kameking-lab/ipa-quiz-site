@@ -1,0 +1,151 @@
+{
+  "question_id": "toso2-2025-early-gakka-a-016",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B87-%E5%A1%97%E8%A3%85%EF%BC%88%E5%BB%BA%E7%AF%89%E5%A1%97%E8%A3%85%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B87-%E5%A1%97%E8%A3%85%EF%BC%88%E5%BB%BA%E7%AF%89%E5%A1%97%E8%A3%85%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf",
+    "law_reference_date": "2025-08-24"
+  },
+  "original": {
+    "prompt": "労働安全衛生法関係法令によれば、アセトンは、その容器等に名称等を表示すべき危険物及び有害物に含まれていない。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "労働安全衛生法関係法令の表示対象に、アセトンは含まれていないか。この記述は正しいか、誤っているか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。アセトンの名称表示。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "労働安全衛生法関係法令によれば、アセトンは、その容器等に名称等を表示すべき危険物及び有害物に含まれていない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask-05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "労働安全衛生法関係法令の表示対象に、アセトンは含まれていないか。この記述は正しいか、誤っているか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-06",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。誤りです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "reason-07",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "アセトンは名称等の表示対象に含まれます。含まれていないとして表示対象から除いた部分が誤りです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "summary-08",
+      "role": "summary",
+      "source_ref": "choices[×]",
+      "say": "アセトンは名称等を表示すべき危険物及び有害物に含まれます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "正しい",
+      "error_span": "正しい",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-07"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "誤り",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-07"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "ばつ"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "アセトンは名称等を表示すべき危険物及び有害物に含まれます。",
+      "source": "https://laws.e-gov.go.jp/law/347CO0000000318"
+    }
+  ]
+}

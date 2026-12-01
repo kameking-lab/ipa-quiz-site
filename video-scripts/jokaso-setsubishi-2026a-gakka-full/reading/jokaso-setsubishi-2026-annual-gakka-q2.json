@@ -1,0 +1,216 @@
+{
+  "question_id": "jokaso-setsubishi-2026-annual-gakka-q2",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jeces.or.jp/files/libs/4387/202607140947083453.pdf",
+    "answer_url": "https://www.jeces.or.jp/files/libs/4388/202607140947168145.pdf"
+  },
+  "original": {
+    "prompt": "汚泥処理に関する記述として、最も不適当なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "浄化槽から引き抜かれた汚泥は、必要に応じて脱水機によって処理される。"
+      },
+      {
+        "label_official": "2",
+        "text": "汚泥の濃縮槽や貯留槽などは嫌気状態になり、悪臭を発生することが多い。"
+      },
+      {
+        "label_official": "3",
+        "text": "ベルトプレス型脱水機は、油圧式加圧によって脱水するものである。"
+      },
+      {
+        "label_official": "4",
+        "text": "浄化槽での汚泥の濃縮には、一般に、重力濃縮法が用いられる。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "汚泥処理について、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。汚泥の処理。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "汚泥処理に関する記述として、最も不適当なものは次のうちどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。浄化槽から引き抜かれた汚泥は、必要に応じて脱水機によって処理される。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。汚泥の濃縮槽や貯留槽などは嫌気状態になり、悪臭を発生することが多い。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ベルトプレス型脱水機は、油圧式加圧によって脱水するものである。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。浄化槽での汚泥の濃縮には、一般に、重力濃縮法が用いられる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "汚泥処理について、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。ベルトプレス型脱水機は、油圧式加圧によって脱水するものである、という選択肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "ベルトプレス型は、二枚の濾布で汚泥を挟み、ローラーとベルトの張力で圧搾する。油圧式加圧の説明はフィルタープレス等と混同している。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、引き抜いた汚泥は、その後の運搬や処分をしやすくするため、処理施設で必要に応じて脱水する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、汚泥を静置して濃縮、貯留すると酸素が消費され、嫌気化して硫化水素等の臭気を生じやすい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、重力濃縮は汚泥の沈降性を利用して上澄水と分ける方式で、浄化槽の汚泥濃縮に一般に用いられる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "油圧式加圧の説明はフィルタープレス等と混同している。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "浄化槽から引き抜かれた汚泥は、必要に応じて脱水機によって処理される。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "汚泥の濃縮槽や貯留槽などは嫌気状態になり、悪臭を発生することが多い。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "ベルトプレス型脱水機は、油圧式加圧によって脱水するものである。",
+      "error_span": "ベルトプレス型脱水機は、油圧式加圧によって脱水するものである。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "浄化槽での汚泥の濃縮には、一般に、重力濃縮法が用いられる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "記述の区切りまたは記号",
+      "reading": "、"
+    }
+  ]
+}

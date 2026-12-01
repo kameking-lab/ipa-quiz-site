@@ -1,0 +1,267 @@
+{
+  "question_id": "jokaso-setsubishi-2026-annual-gakka-q4",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jeces.or.jp/files/libs/4387/202607140947083453.pdf",
+    "answer_url": "https://www.jeces.or.jp/files/libs/4388/202607140947168145.pdf"
+  },
+  "original": {
+    "prompt": "BOD除去率90％及びT-N除去率60％の処理性能を有する浄化槽の放流水質の組み合わせとして、最も適当なものは次のうちどれか。\nただし、流入汚水のBOD濃度200mg/L、T-N濃度50mg/Lとし、流入汚水量と放流水量はともに0.8m³/日とする。",
+    "conditions": [
+      "ただし、流入汚水のBOD濃度200mg/L、T-N濃度50mg/Lとし、流入汚水量と放流水量はともに0.8m³/日とする。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "16 ─ 16"
+      },
+      {
+        "label_official": "2",
+        "text": "16 ─ 20"
+      },
+      {
+        "label_official": "3",
+        "text": "20 ─ 20"
+      },
+      {
+        "label_official": "4",
+        "text": "20 ─ 24"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "処理後の放流水質の組み合わせで、最も適当なものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。放流水の濃度。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ビーオーディー除去率90パーセント及びティーエヌ除去率60パーセントの処理性能を有する浄化槽の放流水質の組み合わせとして、最も適当なものは次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ただし、流入汚水のビーオーディー濃度200ミリグラム毎リットル、ティーエヌ濃度50ミリグラム毎リットルとし、流入汚水量と放流水量はともに0点8立方メートル毎日とする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ビーオーディーは16ミリグラム毎リットル、ティーエヌは16ミリグラム毎リットル。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ビーオーディーは16ミリグラム毎リットル、ティーエヌは20ミリグラム毎リットル。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ビーオーディーは20ミリグラム毎リットル、ティーエヌは20ミリグラム毎リットル。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ビーオーディーは20ミリグラム毎リットル、ティーエヌは24ミリグラム毎リットル。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "処理後の放流水質の組み合わせで、最も適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。ビーオーディーは20ミリグラム毎リットル、ティーエヌは20ミリグラム毎リットルです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "流入量と放流量が同じなので、濃度に残存率を掛けます。ビーオーディーは200に残りの10パーセントを掛けて20。ティーエヌは50に残りの40パーセントを掛けて20です。単位はどちらもミリグラム毎リットルです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、流量が等しいのでビーオーディーは200かける0点10イコール20ミリグラム毎リットル、ティーエヌは50かける0点40イコール20ミリグラム毎リットルとなり、両方の16が違います。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、ティーエヌの20ミリグラム毎リットルは正しいが、ビーオーディーの残存率は10パーセントなので16ミリグラム毎リットルではなく20ミリグラム毎リットルになる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、ビーオーディー20ミリグラム毎リットルは正しいが、ティーエヌ除去率60パーセントから残存率40パーセントとなるため、24ミリグラム毎リットルではなく20ミリグラム毎リットルになる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-14",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "流入量と放流量が等しいときは、除去された割合を百パーセントから引いて濃度に掛けます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "16 ─ 16",
+      "error_span": "16 ─ 16",
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "16 ─ 20",
+      "error_span": "16 ─ 20",
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "20 ─ 20",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "20 ─ 24",
+      "error_span": "20 ─ 24",
+      "reason_mode": "detailed",
+      "covered_by": "reason-13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "T-N",
+      "meaning": "この問での記号または書面参照",
+      "reading": "ティーエヌ"
+    },
+    {
+      "literal": "BOD",
+      "meaning": "この問での記号または書面参照",
+      "reading": "ビーオーディー"
+    },
+    {
+      "literal": "％",
+      "meaning": "数値の単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "m³/日",
+      "meaning": "この問での記号または書面参照",
+      "reading": "立方メートル毎日"
+    },
+    {
+      "literal": "mg/L",
+      "meaning": "この問での記号または書面参照",
+      "reading": "ミリグラム毎リットル"
+    },
+    {
+      "literal": ".",
+      "meaning": "小数点",
+      "reading": "点"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算・比較または範囲",
+      "reading": "イコール"
+    },
+    {
+      "literal": "×",
+      "meaning": "演算・比較または範囲",
+      "reading": "かける"
+    }
+  ]
+}

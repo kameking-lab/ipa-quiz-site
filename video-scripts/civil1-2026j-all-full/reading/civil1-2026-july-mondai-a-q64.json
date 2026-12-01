@@ -1,0 +1,232 @@
+{
+  "question_id": "civil1-2026-july-mondai-a-q64",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/07/20260706d_mondaia.pdf#page=28",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/07/20260706d_seitou.pdf"
+  },
+  "original": {
+    "prompt": "騒音規制法令上，指定地域内で行う次の建設作業のうち，特定建設作業に該当しないものはどれか。ただし，当該作業がその作業を開始した日に終わるもの，及び使用する機械が一定の限度を超える大きさの騒音を発生しないものとして環境大臣が指定するものを除く。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "原動機の定格出力が 80 kW 以上のバックホウを使用して行う掘削積込み作業"
+      },
+      {
+        "label_official": "2",
+        "text": "アースオーガを併用しないディーゼルハンマを使用して行うくい打ち作業"
+      },
+      {
+        "label_official": "3",
+        "text": "路面切削機を使用して行う道路の切削オーバーレイ作業"
+      },
+      {
+        "label_official": "4",
+        "text": "原動機の定格出力が 40 kW 以上のブルドーザを使用して行う盛土の敷均し作業"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "騒音規制法令上、指定地域内で行う次の建設作業のうち、特定建設作業に該当しないものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問64。騒音と特定建設作業。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "騒音規制法令上、指定地域内で行う次の建設作業のうち、特定建設作業に該当しないものはどれか。ただし、当該作業がその作業を開始した日に終わるもの、及び使用する機械が一定の限度を超える大きさの騒音を発生しないものとして環境大臣が指定するものを除く。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。原動機の定格出力が80キロワット以上のバックホウを使用して行う掘削積込み作業。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。アースオーガを併用しないディーゼルハンマを使用して行うくい打ち作業。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。路面切削機を使用して行う道路の切削オーバーレイ作業。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。原動機の定格出力が40キロワット以上のブルドーザを使用して行う盛土の敷均し作業。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "騒音規制法令上、指定地域内で行う次の建設作業のうち、特定建設作業に該当しないものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。路面切削機を使用して行う道路の切削オーバーレイ作業です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "騒音規制法の特定建設作業には、くい打機、アースオーガ併用を除く、一定出力以上のバックホウやブルドーザなどを使う作業が定められている。路面切削機を使う作業は含まれていないため、該当しないのは道路の切削オーバーレイ作業です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、該当する。原動機の定格出力が80キロワット以上のバックホウを使用する作業は、騒音規制法の特定建設作業に定められている。ただし、環境大臣が指定する低騒音型の機械を使う場合は除かれる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、該当する。くい打機を使う作業は特定建設作業であり、除外されるのはもんけんとアースオーガを併用する場合です。アースオーガを併用しないディーゼルハンマのくい打ちは該当する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、該当する。原動機の定格出力が40キロワット以上のブルドーザを使用する作業は特定建設作業に定められている。ただし、環境大臣が指定する低騒音型の機械を使う場合は除かれる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "路面切削機を使う作業は含まれていないため、該当しないのは道路の切削オーバーレイ作業です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "原動機の定格出力が 80 kW 以上のバックホウを使用して行う掘削積込み作業",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "アースオーガを併用しないディーゼルハンマを使用して行うくい打ち作業",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "路面切削機を使用して行う道路の切削オーバーレイ作業",
+      "error_span": "路面切削機を使用して行う道路の切削オーバーレイ作業",
+      "reason_mode": "detailed",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "原動機の定格出力が 40 kW 以上のブルドーザを使用して行う盛土の敷均し作業",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "kW",
+      "meaning": "数値の単位",
+      "reading": "キロワット"
+    },
+    {
+      "literal": "（",
+      "meaning": "書式または区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "）",
+      "meaning": "書式または区切り",
+      "reading": "、"
+    }
+  ]
+}

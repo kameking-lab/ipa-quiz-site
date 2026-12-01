@@ -1,0 +1,332 @@
+{
+  "question_id": "keiryoshi-soon-2025-annual-measurement-sound-q14",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/00_download/4_R07kanon.pdf",
+    "answer_url": "https://www.meti.go.jp/information/license/data/pdf/c251215aj.pdf"
+  },
+  "original": {
+    "prompt": "ある変動騒音の騒音レベルを一定時間間隔で読み取って、それらの数値の累積百分率曲線を求めたところ、横軸が騒音レベル(dB)、縦軸が騒音レベルの累積百分率(%)の下図が得られた。この変動騒音の時間率騒音レベルL_A5,F,T（90 %レンジの上端の値）は何dBか。次の中から最も近い数値を一つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "55"
+      },
+      {
+        "label_official": "2",
+        "text": "56"
+      },
+      {
+        "label_official": "3",
+        "text": "59"
+      },
+      {
+        "label_official": "4",
+        "text": "67"
+      },
+      {
+        "label_official": "5",
+        "text": "70"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "九十パーセントレンジの上端の時間率騒音レベルに最も近い値を一つ選べ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。時間率騒音レベル。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある変動騒音の騒音レベルを一定時間間隔で読み取って、それらの数値の累積百分率曲線を求めたところ、横軸が騒音レベル、ディービー、縦軸が騒音レベルの累積百分率、パーセント、のグラフが得られた。この変動騒音の時間率騒音レベルエル、添字エー五、エフ、ティー、90パーセントレンジの上端の値、は何デシベルか。次の中から最も近い数値を一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "横軸はデシベルで表した騒音レベル、縦軸は累積百分率です。横軸の五十から八十デシベルの範囲で、曲線はゼロパーセント付近から百パーセント付近まで上昇します。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。55デシベル。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。56デシベル。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。59デシベル。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。67デシベル。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。70デシベル。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "九十パーセントレンジの上端の時間率騒音レベルに最も近い値を一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-11",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。70デシベルです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "90パーセントレンジ上端は超過5パーセント点エル添字五。低い側からの累積百分率では95パーセント点を読み、約70デシベルとなります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、55デシベルは累積約5パーセントに対応し、上端ではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、下側の累積値を読んだ値です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、59デシベル付近は中央値に近い。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、67デシベル付近は累積約90パーセントであり、必要な95パーセント点ではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-17",
+      "role": "summary",
+      "source_ref": "choices[5]",
+      "say": "九十パーセントレンジの上端は、低い側から数えると累積九十五パーセントです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "55",
+      "error_span": "55",
+      "reason_mode": "brief",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "56",
+      "error_span": "56",
+      "reason_mode": "brief",
+      "covered_by": "reason-14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "59",
+      "error_span": "59",
+      "reason_mode": "brief",
+      "covered_by": "reason-15"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "67",
+      "error_span": "67",
+      "reason_mode": "brief",
+      "covered_by": "reason-16"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "70",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "L_A5,F,T",
+      "meaning": "この問での記号または書面参照",
+      "reading": "エル、添字エー五、エフ、ティー"
+    },
+    {
+      "literal": "の下図",
+      "meaning": "この問での記号または書面参照",
+      "reading": "のグラフ"
+    },
+    {
+      "literal": "何dB",
+      "meaning": "この問での記号または書面参照",
+      "reading": "何デシベル"
+    },
+    {
+      "literal": "%",
+      "meaning": "書式または区切り",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "dB",
+      "meaning": "英字の記号または略号",
+      "reading": "ディービー"
+    },
+    {
+      "literal": "(",
+      "meaning": "書式または区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "書式または区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "（",
+      "meaning": "書式または区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "）",
+      "meaning": "書式または区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "₅",
+      "meaning": "添字",
+      "reading": "添字五"
+    },
+    {
+      "literal": "L",
+      "meaning": "英字の記号または略号",
+      "reading": "エル"
+    }
+  ]
+}

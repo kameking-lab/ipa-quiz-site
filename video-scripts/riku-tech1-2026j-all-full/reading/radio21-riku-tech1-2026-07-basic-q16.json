@@ -1,0 +1,345 @@
+{
+  "question_id": "radio21-riku-tech1-2026-07-basic-q16",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kakomon-ai.jp/exam-library/nichimu/riku-tech1/2026-07/riku-gi-1-kiso.pdf",
+    "answer_url": "https://www.kakomon-ai.jp/exam-library/nichimu/riku-tech1/2026-07/riku-gi-1-kiso-kaito.pdf"
+  },
+  "original": {
+    "prompt": "次に示す真理値表と異なる動作をする論理回路を下の番号から選べ。ただし、正論理とし、A 及び B をそれぞれ入力、S 及びC をそれぞれ出力とする。\n1             2              3真理値表空欄A  空欄A               A空欄B          S 空欄B  空欄B            S入力出力                              S空欄A  空欄B        S   C 0         0   0   0 空欄C  空欄C                          C 0         1   1   0 1         0   1   0 1         1   0   1          4                                   5 S                                        S",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "番号1の模式図"
+      },
+      {
+        "label_official": "2",
+        "text": "番号2の模式図"
+      },
+      {
+        "label_official": "3",
+        "text": "番号3の模式図"
+      },
+      {
+        "label_official": "4",
+        "text": "番号4の模式図"
+      },
+      {
+        "label_official": "5",
+        "text": "番号5の模式図"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "真理値表と異なる動作をする論理回路を一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。真理値表と論理回路。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "真理値表と異なる動作をする論理回路を選べ。ただし正論理とし、エーとビーを入力、エスとシーを出力とする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "入力エーとビーから、出力エスとシーを作る二出力の回路が五つあります。各選択肢ではゲートの接続を、まずエス、次にシーの順で述べます。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-05",
+      "role": "condition",
+      "source_ref": "table-1",
+      "say": "真理値表の列は入力エー、入力ビー、出力エス、出力シーです。エーとビーがゼロ、ゼロなら、エスとシーはゼロ、ゼロ。ゼロ、一なら一、ゼロ。一、ゼロなら一、ゼロ。一、一ならゼロ、一です。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エスは、否定したエーとビーの論理積、またはエーと否定したビーの論理積。シーは、エーとビーの論理積。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-07",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エスは、否定したエーと否定したビーの論理積、またはエーとビーの論理積の否定。シーは、否定したエーと否定したビーの論理和を否定した値。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-08",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エスは、エーとビーの論理和と、同じ二つの入力の論理積を否定した値との論理積。シーは、エーとビーの論理積。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-09",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エスは、エーとビーの排他的論理和。シーは、エーとビーの論理積。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エスは、エーとビーの排他的論理和。シーは、否定したエーと否定したビーの論理和を否定した値。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "真理値表と異なる動作をする論理回路を一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-12",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。エスは、否定したエーと否定したビーの論理積、またはエーとビーの論理積の否定。シーは、否定したエーと否定したビーの論理和を否定した値です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "異なる動作。図の2ではエス側にエヌエーエヌディー出力が入るため、エーイコールビーイコール0の場合のエスが真理値表0と一致しない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、正しい動作。上側はエーの反転とビー、下側はエーとビーの反転を組み、エスはエーとビーの排他的論理和、シーはエーとビーの論理積となります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、正しい動作。図の反転出力と積回路を追うとエスはエーとビーの排他的論理和、シーはエーとビーの論理積。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、正しい動作。排他的論理和がエス、論理積がシーで真理値表に一致する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-17",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、正しい動作。シーは反転入力をエヌオーアールに入れたド、モルガン形でエーとビーの論理積となり、エスは排他的論理和。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-18",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "論理回路の動作は、エーとビーがともにゼロのときも含め、入力の組合せごとに二つの出力を確かめます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "番号1の模式図",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "番号2の模式図",
+      "error_span": "番号2の模式図",
+      "reason_mode": "detailed",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "番号3の模式図",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-15"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "番号4の模式図",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-16"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "番号5の模式図",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-17"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    },
+    {
+      "id": "table-1",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "S",
+      "meaning": "英字の記号または略号",
+      "reading": "エス"
+    },
+    {
+      "literal": "NAND",
+      "meaning": "英字の記号または略号",
+      "reading": "エヌエーエヌディー"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字の記号または略号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字の記号または略号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算・比較または範囲",
+      "reading": "イコール"
+    },
+    {
+      "literal": "・",
+      "meaning": "記述の区切りまたは記号",
+      "reading": "、"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字の記号または略号",
+      "reading": "シー"
+    },
+    {
+      "literal": "NOR",
+      "meaning": "英字の記号または略号",
+      "reading": "エヌオーアール"
+    },
+    {
+      "literal": "⊕",
+      "meaning": "排他的論理和",
+      "reading": "排他的論理和"
+    },
+    {
+      "literal": "∧",
+      "meaning": "論理積",
+      "reading": "論理積"
+    }
+  ]
+}
