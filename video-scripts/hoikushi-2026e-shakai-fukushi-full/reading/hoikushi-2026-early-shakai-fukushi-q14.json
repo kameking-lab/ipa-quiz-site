@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エー、まる、ビー、ばつ、シー、まる、ディー、まる。",
+      "say": "正解は2番。後見の目的、選任される人、日常の買い物に関するエー、シー、ディーが適切です。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エーは成年後見制度の趣旨として適切です。ビーは任意後見制度の説明なので、掛ける、です。シーのとおり、後見人等には専門職や法人のほか親族などが選ばれることもあります。",
+      "say": "2番は、成年後見制度の目的を示すエーを適切としています。判断が難しい人の契約などを手助けし、権利を守る仕組みです。シーのとおり、家庭裁判所は専門職や法人のほか、親族などからも援助者を選べます。ディーのとおり、成年後見人に取消権があっても、普段の買い物などの日常生活の行為は取り消せません。",
       "transform_codes": [
         "formula"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ビーをまるとした点が誤りです。ビーの、あらかじめ自分で信頼できる人と委任契約をしておく制度、は任意後見制度の説明で、法定後見制度ではありません。また、シーは正しい記述、ディーは日常生活に関する行為が取消しの対象外であるという正しい記述なので、どちらもまるが正解です。",
+      "say": "1番は、あらかじめ本人が援助者と契約するビーを法定後見としています。自分で選び契約を結んで備えるのは任意後見です。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ディーを、掛ける、とした点が誤りです。日用品の購入など日常生活に関する行為は、本人の自己決定を尊重する観点から取消しの対象外とされており、ディーの記述は適切です。",
+      "say": "3番は、日用品の購入を取り消せないというディーを不適切としています。日常生活の行為は、本人が自由にできるように扱います。",
       "transform_codes": [
         "formula"
       ],
@@ -163,7 +163,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、エーをばつ、ビーをまるとした点が誤りです。エーは成年後見制度の説明として適切で、ビーは任意後見制度の説明なので法定後見制度としては不適切です。",
+      "say": "4番は、事前に自分で契約するというビーを適切とし、日常の行為を取り消せないというディーを不適切としています。事前に契約するのは任意後見の説明で、日用品の購入には取消権が及びません。",
       "transform_codes": [
         "label"
       ],
@@ -173,7 +173,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、エーとシーを、掛ける、とした点が誤りです。エーは制度の趣旨として適切で、シーのとおり親族やその他の第三者が後見人等に選ばれることもあります。",
+      "say": "5番は、判断が難しい人のために援助者を選ぶというエーを不適切としています。この記述は、制度の目的に当たります。",
       "transform_codes": [
         "formula"
       ],
@@ -183,7 +183,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ディーのとおり、成年後見人は被後見人の法律行為を取り消せますが、日用品の購入など日常生活に関する行為は取り消せません。",
+      "say": "後見は契約などで本人を支えながら、日常生活で本人が選ぶ機会も守ります。",
       "transform_codes": [
         "label"
       ],
@@ -194,8 +194,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "Ａ○ Ｂ○ Ｃ× Ｄ×",
-      "error_span": "Ａ○ Ｂ○ Ｃ× Ｄ×",
+      "judgement_span": "Ｂ○",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -210,24 +210,24 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "Ａ○ Ｂ× Ｃ○ Ｄ×",
-      "error_span": "Ａ○ Ｂ× Ｃ○ Ｄ×",
+      "judgement_span": "Ｄ×",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "Ａ× Ｂ○ Ｃ○ Ｄ×",
-      "error_span": "Ａ× Ｂ○ Ｃ○ Ｄ×",
+      "judgement_span": "Ｂ○",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "Ａ× Ｂ× Ｃ× Ｄ○",
-      "error_span": "Ａ× Ｂ× Ｃ× Ｄ○",
+      "judgement_span": "Ａ×",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
@@ -262,6 +262,32 @@
       "literal": "×",
       "meaning": "式または演算",
       "reading": "、掛ける、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-1"
+      ],
+      "kind": "compare",
+      "title": "法定後見と任意後見",
+      "rows": [
+        [
+          "法定後見",
+          "判断が難しくなった後に家庭裁判所が選任"
+        ],
+        [
+          "任意後見",
+          "将来に備えて本人が相手を選び契約"
+        ],
+        [
+          "日常生活の行為",
+          "日用品の購入は取消しの対象外"
+        ]
+      ],
+      "progressive": true,
+      "caption": "援助者を選ぶ方法と時期に注目"
     }
   ]
 }

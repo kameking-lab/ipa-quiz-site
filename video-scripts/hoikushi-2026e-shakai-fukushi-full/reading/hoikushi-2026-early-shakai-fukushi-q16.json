@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エー、まる、ビー、ばつ、シー、ばつ、ディー、ばつ。",
+      "say": "正解は3番。事業者に苦情の解決に努めるよう求めるエーだけが適切です。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エーは、社会福祉事業の経営者が苦情の適切な解決に努めるべきことを示した適切な記述です。",
+      "say": "3番は、サービスの事業者が、利用者の苦情を適切に解決するよう努めるというエーを選んでいます。利用者の意見を受け、サービスで起きた問題を放置しないための決まりです。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、エーは社会福祉法に基づく経営者の努力義務として適切ですが、ビーは不適切です。苦情解決責任者は運営適正化委員会が選ぶのではなく、事業者が施設長や理事などを充てるものです。",
+      "say": "1番は、運営適正化委員会が苦情解決責任者を選ぶというビーを適切としています。事業者が施設長などを責任者にします。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、シーとディーをまるとした点が誤りです。苦情受付担当者は事業者の職員の中から選ぶものとされています。第三者委員は苦情解決の社会性・客観性を確保するための立場で、評議員・監事や社会福祉士、民生委員などから選ぶのが一般的であり、利用者や家族の代表が担うものではありません。",
+      "say": "2番は、外部の弁護士などが苦情を受け付けるというシーを適切としています。受付担当者は事業者の職員から選びます。",
       "transform_codes": [
         "label"
       ],
@@ -163,7 +163,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、エーを、掛ける、とした点が誤りです。経営者が苦情の適切な解決に努めることは法律上求められています。また、ビーとシーはいずれも不適切な記述です。",
+      "say": "4番は、事業者が解決に努めるというエーを不適切としています。適切な解決に努めることは社会福祉法に定められています。",
       "transform_codes": [
         "formula"
       ],
@@ -173,7 +173,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、エーをばつ、ディーをまるとした点が誤りです。エーは適切な記述です。第三者委員は、中立性・客観性を確保できる第三者が担うものです。",
+      "say": "5番は、利用者や家族の代表が第三者委員を担うというディーを適切としています。第三者委員は、苦情に対して客観的に関われる人が担います。",
       "transform_codes": [
         "label"
       ],
@@ -183,7 +183,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ビーは責任者を運営適正化委員会が選ぶとしている点、シーは受付担当者を外部の弁護士などが担うとしている点、ディーは第三者委員を利用者・家族の代表としている点が、それぞれ不適切です。",
+      "say": "受付担当者、解決を進める責任者、客観的な立場の第三者委員は、それぞれ役割が違います。",
       "transform_codes": [
         "label"
       ],
@@ -194,16 +194,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "Ａ○ Ｂ○ Ｃ× Ｄ×",
-      "error_span": "Ａ○ Ｂ○ Ｃ× Ｄ×",
+      "judgement_span": "Ｂ○",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "Ａ○ Ｂ× Ｃ○ Ｄ○",
-      "error_span": "Ａ○ Ｂ× Ｃ○ Ｄ○",
+      "judgement_span": "Ｃ○",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
@@ -218,16 +218,16 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "Ａ× Ｂ○ Ｃ○ Ｄ×",
-      "error_span": "Ａ× Ｂ○ Ｃ○ Ｄ×",
+      "judgement_span": "Ａ×",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "Ａ× Ｂ× Ｃ× Ｄ○",
-      "error_span": "Ａ× Ｂ× Ｃ× Ｄ○",
+      "judgement_span": "Ｄ○",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
@@ -262,6 +262,29 @@
       "literal": "×",
       "meaning": "式または演算",
       "reading": "、掛ける、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "福祉サービスの苦情解決の担当",
+      "rows": [
+        [
+          "解決責任者",
+          "事業者が施設長などを充てる"
+        ],
+        [
+          "受付担当者",
+          "事業者の職員から選ぶ"
+        ],
+        [
+          "第三者委員",
+          "客観的な立場で関わる"
+        ]
+      ],
+      "progressive": true,
+      "caption": "事業者は適切な解決に努める"
     }
   ]
 }

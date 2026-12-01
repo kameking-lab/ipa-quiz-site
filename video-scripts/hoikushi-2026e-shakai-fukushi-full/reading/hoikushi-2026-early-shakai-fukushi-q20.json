@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。エー、ばつ、ビー、ばつ、シー、ばつ、ディー、まる。",
+      "say": "正解は5番。市町村審査会について述べたディーだけが適切です。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "エーは発達障害者を除外している点が、掛ける、です。ビーは旧障害程度区分の定義に近く、現行の障害支援区分の定義と異なるため、掛ける、です。シーは行動援護の説明なので、掛ける、です。",
+      "say": "5番が選ぶディーは、市町村の審査会が障害支援区分を審査し判定するという記述です。市町村がサービスを支給するか検討するときにも、審査会から意見を聴きます。",
       "transform_codes": [
         "formula"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、エーをまるとした点が誤りです。この法律の対象となる障害者には発達障害者も含まれます、精神障害者に含まれる形で位置づけられています。また、ビーは障害支援区分の定義として不正確で、ディーは市町村審査会の説明として適切です。",
+      "say": "1番は、発達障害を対象外とするエーを適切としています。発達障害のある人もこの法律の対象です。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、エーとシーをまるとした点が誤りです。発達障害者はこの法律の対象に含まれます。シーの内容は、行動援護、の説明で、同行援護は視覚障害によって移動に著しい困難がある人の外出を支援するサービスです。",
+      "say": "2番は、行動上の困難がある人への外出の援護を、同行援護と呼ぶシーを含めています。これは行動援護です。同行援護は、視覚障害で移動が難しい人の外出を支えます。",
       "transform_codes": [
         "label"
       ],
@@ -163,7 +163,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、エーをまるとした点が誤りです。発達障害者はこの法律の対象となる障害者に含まれます。",
+      "say": "3番は、エーの発達障害を対象外とする記述を含めています。ディーの審査会の説明は適切ですが、エーの対象の説明が異なります。",
       "transform_codes": [
         "label"
       ],
@@ -173,7 +173,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ビーとシーをまるとした点が誤りです。ビーは旧、障害程度区分、に近い定義です。現行の障害支援区分は、障害の多様な特性その他の心身の状態に応じて必要とされる標準的な支援の度合を総合的に示すもの、と定義されています。シーは同行援護ではなく行動援護の説明です。",
+      "say": "4番は、支援区分が心身の状態を示すというビーを適切としています。支援区分は、その人の状態や特性に応じて、標準的にどの程度の支援が必要かを示します。",
       "transform_codes": [
         "label"
       ],
@@ -183,7 +183,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ディーの市町村審査会は、障害支援区分の審査・判定を行い、支給要否決定にあたって市町村が意見を聴く機関なのでまるです。",
+      "say": "障害支援区分は必要な支援の度合いを示し、審査会が基準に照らして判定します。",
       "transform_codes": [
         "label"
       ],
@@ -194,7 +194,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "Ａ○ Ｂ○ Ｃ× Ｄ×",
+      "judgement_span": "Ａ○",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -202,7 +202,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "Ａ○ Ｂ× Ｃ○ Ｄ×",
+      "judgement_span": "Ｃ○",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
@@ -210,7 +210,7 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "Ａ○ Ｂ× Ｃ× Ｄ○",
+      "judgement_span": "Ａ○",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -218,7 +218,7 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "Ａ× Ｂ○ Ｃ○ Ｄ○",
+      "judgement_span": "Ｂ○",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
@@ -262,6 +262,37 @@
       "literal": "×",
       "meaning": "式または演算",
       "reading": "、掛ける、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-2",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "障害福祉の支援区分と外出支援",
+      "rows": [
+        [
+          "市町村審査会",
+          "支援区分を審査・判定する"
+        ],
+        [
+          "同行援護",
+          "視覚障害で移動が難しい人の外出支援"
+        ],
+        [
+          "行動援護",
+          "行動上の困難が大きい人への援護"
+        ],
+        [
+          "障害支援区分",
+          "標準的に必要な支援の度合い"
+        ]
+      ],
+      "progressive": true,
+      "caption": "誰をどのように支えるかを確認"
     }
   ]
 }

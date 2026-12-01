@@ -127,7 +127,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。主任児童委員の任期は3年である。5番。厚生労働大臣は、児童委員のうちから、主任児童委員を指名する。",
+      "say": "正解は2番の任期が3年と、5番の厚生労働大臣が児童委員から指名する、です。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "適切です。児童委員は民生委員が兼ねるもので、主任児童委員もその児童委員の中から指名されます。そのため、任期は民生委員と同じ3年です。適切です。",
+      "say": "2番は、主任児童委員の任期が3年という記述です。5番のとおり、厚生労働大臣が児童委員の中から指名します。主任児童委員は、子どもや家庭を支える人や機関が連携できるように働きます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、不適切です。児童委員と主任児童委員の職務は、児童福祉法、で定められています。民生委員法、は民生委員の制度について定めた法律です。",
+      "say": "1番は、職務が民生委員法にあるという記述です。主任児童委員の職務を定めるのは児童福祉法です。",
       "transform_codes": [
         "format"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、不適切です。児童委員や主任児童委員は、地域の住民の立場から活動する民間の奉仕者で、市町村の区域に置かれます。児童相談所に配置される職員ではありません。",
+      "say": "3番は、都道府県が児童相談所に主任児童委員を置くという記述です。主任児童委員は、地域で児童委員や関係機関をつなぐ役割です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -163,7 +163,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、不適切です。主任児童委員も、民生委員・児童委員と同じく給与は支給されない無報酬の民間奉仕者です。",
+      "say": "4番は、主任児童委員に給与が支給されるという記述です。民生委員や児童委員と同様、給与は支給されません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -171,7 +171,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "主任児童委員は、厚生労働大臣が児童委員の中から指名します。",
+      "say": "主任児童委員は任期3年で、厚生労働大臣が児童委員の中から指名します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -180,15 +180,15 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "主任児童委員の職務は、「民生委員法」に定められている。",
-      "error_span": "主任児童委員の職務は、「民生委員法」に定められている",
+      "judgement_span": "「民生委員法」",
+      "error_span": "「民生委員法」",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "主任児童委員の任期は3年である。",
+      "judgement_span": "任期は3年",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -196,26 +196,53 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "都道府県は、その設置する児童相談所に、主任児童委員を置かなければならない。",
-      "error_span": "都道府県は、その設置する児童相談所に、主任児童委員を置かなければならない",
+      "judgement_span": "児童相談所に、主任児童委員を置かなければならない",
+      "error_span": "児童相談所に、主任児童委員を置かなければならない",
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "民生委員・児童委員とは異なり、主任児童委員には給与が支給されている。",
-      "error_span": "民生委員・児童委員とは異なり、主任児童委員には給与が支給されている",
+      "judgement_span": "給与が支給されている",
+      "error_span": "給与が支給されている",
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "厚生労働大臣は、児童委員のうちから、主任児童委員を指名する。",
+      "judgement_span": "児童委員のうちから、主任児童委員を指名",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "主任児童委員の仕組み",
+      "rows": [
+        [
+          "根拠法",
+          "児童福祉法"
+        ],
+        [
+          "任期",
+          "3年"
+        ],
+        [
+          "指名",
+          "厚生労働大臣が児童委員から指名"
+        ],
+        [
+          "働く場",
+          "地域で児童委員や関係機関と連携"
+        ]
+      ],
+      "progressive": true,
+      "caption": "地域で子どもと家庭を支援する役割"
     }
   ]
 }

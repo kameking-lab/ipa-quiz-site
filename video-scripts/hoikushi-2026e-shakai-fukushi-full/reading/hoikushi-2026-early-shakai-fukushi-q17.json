@@ -124,7 +124,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エー、まる、ビー、ばつ、シー、まる、ディー、まる。",
+      "say": "正解は2番。子育て支援、介護保険、重層的支援のエー、シー、ディーが適切です。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エーの市町村子ども・子育て支援事業計画は子ども・子育て支援法、シーの市町村介護保険事業計画は介護保険法、ディーの重層的支援体制整備事業実施計画は社会福祉法に基づきます。",
+      "say": "2番のエーは、市町村の子ども・子育て支援事業計画の根拠を子ども・子育て支援法としています。シーの介護保険事業計画は介護保険法に基づきます。ディーの重層的支援体制整備事業は、複数の困り事をまとめて受け止める支援で、根拠は社会福祉法です。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ビーをまるとした点が誤りです。市町村障害福祉計画の根拠は障害者総合支援法で、障害者基本法が根拠とするのは市町村障害者計画です。また、シーの介護保険事業計画、介護保険法、とディーの重層的支援体制整備事業実施計画、社会福祉法は、どちらも正しい組み合わせです。",
+      "say": "1番は、障害福祉計画の根拠を障害者基本法とするビーを適切としています。障害福祉計画は、障害者総合支援法に基づきます。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ディーを、掛ける、とした点が誤りです。重層的支援体制整備事業は社会福祉法に位置づけられた事業で、その実施計画も同じく社会福祉法に基づきます。",
+      "say": "3番は、重層的支援の計画と社会福祉法の組み合わせを不適切としています。重層的支援の計画は、市町村が複数分野の支援を組み合わせて進めるためのものです。",
       "transform_codes": [
         "formula"
       ],
@@ -164,7 +164,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、エーをばつ、ビーをまる、シーをばつとした点が誤りです。エーとシーは正しい組み合わせで、ビーは根拠法が障害者総合支援法なので不適切です。",
+      "say": "4番は、子ども・子育て支援事業計画と子ども・子育て支援法の組み合わせを不適切としています。この法律が市町村の計画を定めています。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、エーを、掛ける、とした点が誤りです。市町村子ども・子育て支援事業計画は、子ども・子育て支援法に基づく計画です。",
+      "say": "5番は、子育て支援のエーを不適切としています。制度をどのように地域で進めるかを決める計画は、子ども・子育て支援法に基づきます。",
       "transform_codes": [
         "formula"
       ],
@@ -184,7 +184,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ビーの市町村障害福祉計画は障害者総合支援法に基づく計画なので、掛ける、です。",
+      "say": "名称が似た障害者計画と障害福祉計画は、根拠となる法律を分けて覚えます。",
       "transform_codes": [
         "formula"
       ],
@@ -195,8 +195,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "Ａ○ Ｂ○ Ｃ× Ｄ×",
-      "error_span": "Ａ○ Ｂ○ Ｃ× Ｄ×",
+      "judgement_span": "Ｂ○",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -211,24 +211,24 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "Ａ○ Ｂ× Ｃ○ Ｄ×",
-      "error_span": "Ａ○ Ｂ× Ｃ○ Ｄ×",
+      "judgement_span": "Ｄ×",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "Ａ× Ｂ○ Ｃ× Ｄ○",
-      "error_span": "Ａ× Ｂ○ Ｃ× Ｄ○",
+      "judgement_span": "Ａ×",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "Ａ× Ｂ× Ｃ○ Ｄ○",
-      "error_span": "Ａ× Ｂ× Ｃ○ Ｄ○",
+      "judgement_span": "Ａ×",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
@@ -268,6 +268,33 @@
       "literal": "×",
       "meaning": "式または演算",
       "reading": "、掛ける、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "市町村の福祉計画と根拠法",
+      "rows": [
+        [
+          "子ども・子育て支援事業計画",
+          "子ども・子育て支援法"
+        ],
+        [
+          "障害福祉計画",
+          "障害者総合支援法"
+        ],
+        [
+          "介護保険事業計画",
+          "介護保険法"
+        ],
+        [
+          "重層的支援体制整備事業実施計画",
+          "社会福祉法"
+        ]
+      ],
+      "progressive": true,
+      "caption": "障害福祉計画と障害者計画を区別"
     }
   ]
 }

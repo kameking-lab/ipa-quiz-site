@@ -127,7 +127,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。都道府県は、女性自立支援施設における自立支援を社会福祉法人に委託することができる。5番。女性自立支援施設の所管省庁は、厚生労働省である。",
+      "say": "正解は3番の社会福祉法人への委託と、5番の厚生労働省が所管するという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "適切です。都道府県は、女性自立支援施設で行う自立支援を、社会福祉法人などに委託することができます。適切です。",
+      "say": "3番は、都道府県が女性自立支援施設で行う支援を、社会福祉法人に委託できるという記述です。委託とは、制度を担当する自治体が支援の実施を別の団体に任せることです。5番のとおり、制度を担当する国の役所は厚生労働省です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、不適切です。女性自立支援施設の根拠法は、困難な問題を抱える女性への支援に関する法律、です。以前の、婦人保護施設は、売春防止法、に基づく施設でしたが、新しい法律の施行に伴って女性自立支援施設になりました。",
+      "say": "1番は、売春防止法を根拠にしています。女性自立支援施設の根拠は、困難な問題を抱える女性への支援に関する法律です。",
       "transform_codes": [
         "format"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、不適切です。都道府県は、女性自立支援施設を、設置することができる、とされています。設置が義務づけられているわけではありません。",
+      "say": "2番は、都道府県が設置しなければならないとしています。法律では設置することができると定めています。",
       "transform_codes": [
         "format"
       ],
@@ -165,7 +165,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、不適切です。女性自立支援施設では、入所者が同伴する子どもの支援も行われます。子どもと一緒に入所することは可能です。",
+      "say": "4番は、子どもと一緒には入所できないとしています。子どもを伴って入所する場合もあります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -173,7 +173,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "女性自立支援施設は、女性への支援施策の一環として厚生労働省が所管しています。",
+      "say": "女性自立支援施設は、困難を抱える女性の生活と自立を支え、必要に応じて子どもも一緒に受け入れます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -182,23 +182,23 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "「売春防止法」を法的根拠とする社会福祉施設である。",
-      "error_span": "「売春防止法」を法的根拠とする社会福祉施設である",
+      "judgement_span": "「売春防止法」",
+      "error_span": "「売春防止法」",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "都道府県は、女性自立支援施設を設置しなければならない。",
-      "error_span": "都道府県は、女性自立支援施設を設置しなければならない",
+      "judgement_span": "設置しなければならない",
+      "error_span": "設置しなければならない",
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "都道府県は、女性自立支援施設における自立支援を社会福祉法人に委託することができる。",
+      "judgement_span": "社会福祉法人に委託することができる",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -206,18 +206,19 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "女性自立支援施設の入所対象者は、自身の子どもと一緒に入所することはできない。",
-      "error_span": "女性自立支援施設の入所対象者は、自身の子どもと一緒に入所することはできない",
+      "judgement_span": "一緒に入所することはできない",
+      "error_span": "一緒に入所することはできない",
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "女性自立支援施設の所管省庁は、厚生労働省である。",
+      "judgement_span": "厚生労働省",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
     }
-  ]
+  ],
+  "visuals": []
 }
