@@ -1,0 +1,200 @@
+{
+  "question_id": "kikenbutsu-hei-2026-published-q9",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.shoubo-shiken.or.jp/content/kikenbutsu_hei.pdf#page=5",
+    "answer_url": "https://www.shoubo-shiken.or.jp/content/kikenbutsu_hei.pdf#page=16",
+    "law_reference_date": null
+  },
+  "original": {
+    "prompt": "第5種の消火設備の基準について、次の文の【　】に当てはまる法令に定められている数値はどれか。\n「第5種の消火設備は、製造所にあっては防護対象物の各部分から一の消火設備に至る歩行距離が【　】m以下となるように設けなければならない。\nただし、第1種から第4種までの消火設備と併置する場合にあっては、この限りでない。」",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "5"
+      },
+      {
+        "label_official": "2",
+        "text": "10"
+      },
+      {
+        "label_official": "3",
+        "text": "15"
+      },
+      {
+        "label_official": "4",
+        "text": "20"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "第5種の消火設備の基準について、法令で定められた空欄の数値を一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問9。第5種の消火設備。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "第5種の消火設備の基準について、次の文の空欄に当てはまる法令に定められている数値はどれか。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "第5種の消火設備は、製造所にあっては防護対象物の各部分から一の消火設備に至る歩行距離が空欄エム以下となるように設けなければならない。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ただし、第1種から第4種までの消火設備と併置する場合にあっては、この限りでない。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。5。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。10。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。15。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。20。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "第5種の消火設備の基準について、法令で定められた空欄の数値を一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。20です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "防護対象物の各部分から一の設備までの歩行距離は20メートル以下。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s12",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "原問には併置時の例外もある。",
+      "transform_codes": [],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "5",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "10",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "15",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "20",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "【 】",
+      "meaning": "識別記号",
+      "reading": "空欄"
+    },
+    {
+      "literal": "m",
+      "meaning": "英字・変数",
+      "reading": "エム"
+    }
+  ]
+}

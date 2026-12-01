@@ -1,0 +1,201 @@
+{
+  "question_id": "kikenbutsu-hei-2026-published-q22",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.shoubo-shiken.or.jp/content/kikenbutsu_hei.pdf#page=13",
+    "answer_url": "https://www.shoubo-shiken.or.jp/content/kikenbutsu_hei.pdf#page=16"
+  },
+  "original": {
+    "prompt": "軽油の性状等について、次のうち妥当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "家庭用暖房燃料やジェット燃料として使用される。"
+      },
+      {
+        "label_official": "2",
+        "text": "原油の蒸留過程においてガソリンより先に得られる。"
+      },
+      {
+        "label_official": "3",
+        "text": "液温が100℃になると発火する。"
+      },
+      {
+        "label_official": "4",
+        "text": "不完全燃焼により一酸化炭素などの有毒ガスを発生する。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "軽油の性状等について、次のうち妥当なものはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問22。軽油の性状。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "軽油の性状等について、次のうち妥当なものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。家庭用暖房燃料やジェット燃料として使用される。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。原油の蒸留過程においてガソリンより先に得られる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。液温が100度セルシウスになると発火する。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。不完全燃焼により一酸化炭素などの有毒ガスを発生する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "軽油の性状等について、次のうち妥当なものはどれか。一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。不完全燃焼により一酸化炭素などの有毒ガスを発生する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "軽油も酸素不足等で不完全燃焼すると、一酸化炭素などの有毒ガスを生じるため正しい。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。家庭用暖房やジェット燃料という説明は灯油に対応する。軽油の主用途と取り違えている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。蒸留ではガソリンの方が低い沸点範囲で得られ、軽油が先という順序は逆です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。100度セルシウスで自ら発火するという説明は誤り。引火と発火は別の現象です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "軽油の性状の設問の答えは4番です。",
+      "transform_codes": [],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "家庭用暖房燃料やジェット燃料として使用される。",
+      "error_span": "家庭用暖房燃料やジェット燃料として使用される。",
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "原油の蒸留過程においてガソリンより先に得られる。",
+      "error_span": "原油の蒸留過程においてガソリンより先に得られる。",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "液温が100℃になると発火する。",
+      "error_span": "液温が100℃になると発火する。",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "不完全燃焼により一酸化炭素などの有毒ガスを発生する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "℃",
+      "meaning": "数値、単位又は核種",
+      "reading": "度セルシウス"
+    }
+  ]
+}
