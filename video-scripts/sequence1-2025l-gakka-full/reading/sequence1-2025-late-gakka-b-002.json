@@ -117,7 +117,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。エスティー言語です。",
+      "say": "正解は、いです。数式を文字で書くにはエスティー言語を選びます。",
       "transform_codes": [
         "label"
       ],
@@ -127,7 +127,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "エスティー言語、ストラクチャード・テキストでは、代入文や数式をテキストで記述できます。",
+      "say": "選択肢、イ。ストラクチャード・テキストです。数式や、計算結果を入れる命令を文字で書けるので、この設問の処理に向きます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -135,7 +135,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。エルディー言語は、接点やコイルを図式で表すラダー言語です。",
+      "say": "選択肢、ロ。エルディー言語です。ラダーという、接点とコイルを並べる図で処理を表します。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -143,7 +143,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。エフビーディー言語では、機能ブロックとその接続で処理を表します。",
+      "say": "選択肢、ハ。エフビーディー言語です。機能をまとめたブロックと、それらをつなぐ線で信号の流れを表します。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "計算式を文字の並びで書く用途には、テキスト形式の言語が適しています。",
+      "say": "文字と数式で書くエスティーと、図で書くラダーやブロックの方式を分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -169,23 +169,23 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "LD言語",
-      "error_span": "LD言語",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "FBD言語",
-      "error_span": "FBD言語",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "SFC",
-      "error_span": "SFC",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s09"
     }
@@ -215,6 +215,31 @@
       "literal": "SFC",
       "meaning": "原文の英字表記",
       "reading": "エスエフシー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "term_list",
+      "title": "PLCの記述方法",
+      "rows": [
+        [
+          "ST",
+          "文字で数式や処理を書く"
+        ],
+        [
+          "LD",
+          "接点とコイルを図に描く"
+        ],
+        [
+          "FBD",
+          "ブロックを信号線でつなぐ"
+        ]
+      ]
     }
   ]
 }

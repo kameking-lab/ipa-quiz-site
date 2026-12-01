@@ -83,7 +83,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "まるです。有効電力を皮相電力で割ると力率です。",
       "transform_codes": [
         "label"
       ],
@@ -93,7 +93,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "力率を求めるときは、有効電力を分子、皮相電力を分母にとります。両者を逆にすると、力率の定義から外れます。",
+      "say": "力率は皮相電力に対する有効電力の割合、という記述です。有効電力は、実際に熱や動きに変わる電力です。皮相電力は電圧と電流から見た全体の大きさです。電気がどの程度有効な仕事に使われるかを割合で表します。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -101,7 +101,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "皮相電力のうち、有効電力が占める割合が力率です。",
+      "say": "実際の仕事に使われる電力を上に、電圧と電流から決まる大きさを下にして割ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -110,7 +110,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "力率とは、皮相電力に対する有効電力の比である。",
+      "judgement_span": "皮相電力に対する有効電力の比",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s07"
@@ -118,7 +118,7 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "力率とは、皮相電力に対する有効電力の比である。",
+      "judgement_span": "皮相電力に対する有効電力の比",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
@@ -134,6 +134,23 @@
       "literal": "×",
       "meaning": "誤りを選ぶ公式ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "table",
+      "title": "力率の分子と分母",
+      "rows": [
+        [
+          "分子",
+          "有効電力"
+        ],
+        [
+          "分母",
+          "皮相電力"
+        ]
+      ]
     }
   ]
 }

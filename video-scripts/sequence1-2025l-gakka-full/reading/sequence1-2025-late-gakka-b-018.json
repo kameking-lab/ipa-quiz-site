@@ -114,7 +114,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。波目を鋼や鋳鉄などの硬質金属の荒削りに使う組合せです。",
+      "say": "正解は、にです。波目は硬い金属の荒削り用とする組合せが誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "波目は目詰まりしやすい軟質材料などを削るのに向く形です。鋼や鋳鉄などの硬い金属の荒削り用とする組合せが誤りです。",
+      "say": "選択肢、ニ。波目を鋼や鋳鉄の荒削りに使うという内容です。波目は、削りくずが歯に詰まりやすいやわらかい材料などを削るのに向く形です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。単目と設問の仕上げ用途の対応は正しいものです。",
+      "say": "選択肢、イ。単目を軟らかい金属や薄板の縁の仕上げに使います。歯の線がおおむね一方向に並びます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。複目と鋼や鋳鉄の対応は、この設問では正しいものです。",
+      "say": "選択肢、ロ。複目を硬い金属に使います。二方向の溝が交差して、細かい刃が多くできます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。鬼目と非金属などの荒削りの対応は正しいものです。",
+      "say": "選択肢、ハ。鬼目を木や皮などの荒削りに使います。間隔を空けた大きい歯で削ります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "やすり目は、材料の硬さと荒削りか仕上げかに合わせます。",
+      "say": "材料の硬さと、削りくずが歯にたまるかを考えて、やすり目を選びます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -167,7 +167,7 @@
       "verdict": "incorrect",
       "judgement_span": "単目 ― 鉛、すず、アルミニウムなど軟質金属の仕上げ、薄板の縁の仕上げなどに適している。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -175,7 +175,7 @@
       "verdict": "incorrect",
       "judgement_span": "複目 ― 鋼、鋳鉄など特に硬い材料に適している。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "鬼目 ― 木、皮、ファイバなど非金属、軽金属の荒削り用に適している。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
@@ -200,6 +200,36 @@
       "literal": "―",
       "meaning": "組合せの二つの項目の区切り",
       "reading": "。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "term_list",
+      "title": "やすり目と主な用途",
+      "rows": [
+        [
+          "単目",
+          "軟質金属・薄板の仕上げ"
+        ],
+        [
+          "複目",
+          "鋼や鋳鉄を削る"
+        ],
+        [
+          "鬼目",
+          "木や皮などを荒削り"
+        ],
+        [
+          "波目",
+          "目詰まりしやすい軟質材など"
+        ]
+      ]
     }
   ]
 }

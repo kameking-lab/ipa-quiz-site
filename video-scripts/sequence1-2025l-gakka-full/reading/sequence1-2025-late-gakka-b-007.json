@@ -133,7 +133,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。トランジスタが直流電源の正側、負荷エルが負側にある回路です。",
+      "say": "正解は、いです。電源のプラス側から負荷に電流を送り出します。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イの回路では、電源の正側にあるトランジスタを通って、負荷エルへ電流が供給されます。この位置関係がソース出力です。",
+      "say": "選択肢、イ。電源のプラス側と負荷エルの間にトランジスタがある回路です。トランジスタが入ると、そこを通って負荷へ電流が出るので、ソース出力です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。直流の負側にトランジスタを置いて負荷から電流を引き込むのは、シンク出力です。",
+      "say": "選択肢、ロ。負荷から電源のマイナス側へ電流を引き込む回路です。トランジスタが負荷より下流のシンク出力です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。トライアックを用いる交流出力です。",
+      "say": "選択肢、ハ。交流をトライアックという半導体で切り替える回路です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -167,7 +167,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。機械接点で開閉する交流出力です。",
+      "say": "選択肢、ニ。交流を機械的に開閉する接点を使う回路です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -175,7 +175,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ソース出力を判断する目印は、電源に対する負荷とスイッチの並びです。",
+      "say": "直流の回路では、負荷に電流を送る側か、負荷から吸い込む側かで見分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -193,7 +193,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "図ロ",
-      "error_span": "図ロ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s12"
     },
@@ -201,16 +201,16 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "図ハ",
-      "error_span": "図ハ",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s13"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "図ニ",
-      "error_span": "図ニ",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s14"
     }
   ],
@@ -233,6 +233,28 @@
       "audio_mode": "overview",
       "gist_note": "",
       "source_image": "/images/questions/sequence1/sequence1-2025-late-032.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "直流出力の電流の流れ",
+      "rows": [
+        [
+          "ソース",
+          "電源の正側から負荷へ送る"
+        ],
+        [
+          "シンク",
+          "負荷から電源の負側へ引く"
+        ]
+      ]
     }
   ]
 }

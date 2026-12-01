@@ -115,7 +115,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。ピーエルシーの電源を単巻トランスから引き込むという記述です。",
+      "say": "正解は、にです。単巻トランスでは電源側と機器側を電気的に分離できません。",
       "transform_codes": [
         "label"
       ],
@@ -125,7 +125,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "単巻トランスでは一次側と二次側が電気的につながっています。電源経由の影響を抑える目的で使う絶縁トランスのような分離がありません。",
+      "say": "選択肢、ニ。ピーエルシーの電源を単巻トランスから引くという内容です。単巻は、入る側と出る側で巻線の一部を共用します。電源側で生じた電気的な影響から分離するなら、絶縁トランスと考え方が違います。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -133,7 +133,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。シーピーユーとエーシー入出力の配置を考慮する記述は適切です。",
+      "say": "選択肢、イ。シーピーユーのすぐ隣に交流入出力を置かないという内容です。制御の中枢を電気的な雑音の影響から守ります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。エーシーとディーシーの入出力の混在を避ける記述は適切です。",
+      "say": "選択肢、ロ。直流と交流の入出力を混在させないという内容です。配線同士への影響を減らします。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -149,7 +149,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。接触器やリレー類を離して配置する記述は適切です。",
+      "say": "選択肢、ハ。電磁接触器やリレーを離すという内容です。電流が切り替わる部品からの雑音を受けにくくします。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -157,7 +157,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "動力機器の配置と電源配線の両方で、雑音の影響を抑えます。",
+      "say": "配線の場所だけでなく、電源から雑音が入り込む経路も考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -168,7 +168,7 @@
       "verdict": "incorrect",
       "judgement_span": "CPUモジュールに隣接させたAC入出力モジュールの配置は避ける。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -176,7 +176,7 @@
       "verdict": "incorrect",
       "judgement_span": "DC入出力モジュールとAC入出力モジュールの混在配置は避ける。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -184,7 +184,7 @@
       "verdict": "incorrect",
       "judgement_span": "電磁接触器やリレー類は、PLCから離して配置する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
@@ -216,6 +216,28 @@
       "literal": "DC",
       "meaning": "原文の英字表記",
       "reading": "ディーシー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "トランスの巻線",
+      "rows": [
+        [
+          "単巻トランス",
+          "入る側と出る側で巻線を共用"
+        ],
+        [
+          "絶縁トランス",
+          "別の巻線を使い電気的に分離"
+        ]
+      ]
     }
   ]
 }

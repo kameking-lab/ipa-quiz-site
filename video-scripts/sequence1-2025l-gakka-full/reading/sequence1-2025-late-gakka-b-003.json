@@ -113,7 +113,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。シーケンシャル・ファンクション・チャートです。",
+      "say": "正解は、にです。工程をステップに分けるエスエフシーです。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "シーケンシャル・ファンクション・チャートでは、ステップは工程の状態、アクションは実行内容、トランジションはステップを移る条件を表します。",
+      "say": "選択肢、ニ。シーケンシャル・ファンクション・チャートです。ステップは今の工程、アクションはその工程で行う動作、トランジションは次の工程へ移る条件です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。ファンクション・ブロック・ダイアグラムでは、ブロック間の信号の流れを表します。",
+      "say": "選択肢、ロ。ファンクション・ブロック・ダイアグラムです。いくつかの機能を、信号が流れる線で結びます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。フローチャートでは、処理や分岐を矢印でつなぎます。",
+      "say": "選択肢、イ。フローチャートです。処理や分岐を記号と矢印でつなぐ一般的な図です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "手順の段階、実行する動作、移行条件が組になっています。",
+      "say": "今どの工程にいて、そこで何をし、何を満たせば次へ移るかを分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -157,15 +157,15 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "フローチャート",
-      "error_span": "フローチャート",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "ファンクション・ブロック・ダイアグラム",
-      "error_span": "ファンクション・ブロック・ダイアグラム",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
@@ -173,7 +173,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "ストラクチャード・テキスト",
-      "error_span": "ストラクチャード・テキスト",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s09"
     },
@@ -184,6 +184,31 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "term_list",
+      "title": "SFCの3要素",
+      "rows": [
+        [
+          "ステップ",
+          "今の工程"
+        ],
+        [
+          "アクション",
+          "その工程の動作"
+        ],
+        [
+          "トランジション",
+          "次へ移る条件"
+        ]
+      ]
     }
   ]
 }

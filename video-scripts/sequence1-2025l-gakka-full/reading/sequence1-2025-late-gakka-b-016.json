@@ -114,7 +114,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。外部機器ディーシー電源のリップル率増加です。",
+      "say": "正解は、いです。直流の波が大きくなることは、電源が一瞬途切れることとは違います。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "リップルは直流電圧に重なる周期的な変動を指します。外部機器の直流電源のリップル率が増えても、それだけで瞬時停電の要因とはいえません。",
+      "say": "選択肢、イ。外部の直流電源のリップル率が増えるという内容です。リップルは、直流電圧に残る規則的な上下の波です。これだけでは入力への電力が一瞬なくなったとは言えません。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。落雷は、この設問では瞬時停電の要因に含まれます。",
+      "say": "選択肢、ロ。落雷です。電源の系統や保護装置に影響して、電力が一時的に途切れる場合があります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。電源モジュールの寿命は、この設問では要因に含まれます。",
+      "say": "選択肢、ハ。電源モジュールの寿命です。電気を安定して送る部品が傷むと、短い供給の不調が起こり得ます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。一時的な過負荷は、この設問では要因に含まれます。",
+      "say": "選択肢、ニ。一時的な過負荷です。必要な量を超えて流れると、保護で出力が切れることがあります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "電圧の小さな周期変動と、電力供給が途切れることを分けて考えます。",
+      "say": "供給が途切れる現象と、供給は続いていて電圧が細かく上下する現象を分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -175,7 +175,7 @@
       "verdict": "incorrect",
       "judgement_span": "落雷の影響",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "電源モジュールの寿命",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -191,7 +191,7 @@
       "verdict": "incorrect",
       "judgement_span": "一時的な過負荷",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     }
   ],
@@ -200,6 +200,28 @@
       "literal": "DC",
       "meaning": "原文の英字表記",
       "reading": "ディーシー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "直流電圧の不調",
+      "rows": [
+        [
+          "瞬時停電",
+          "電気の供給が一時的に途切れる"
+        ],
+        [
+          "リップル",
+          "供給中の電圧に周期的な波が重なる"
+        ]
+      ]
     }
   ]
 }

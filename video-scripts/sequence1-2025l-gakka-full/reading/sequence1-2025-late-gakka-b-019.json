@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。サンプリングが速すぎると考えて、サンプリングを遅くしたという対処です。",
+      "say": "正解は、ろです。短い信号を見るために、取り込む間隔を長くする判断は適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "サンプリングを遅くすると、短いオン時間や切り替わりを捉えにくくなります。この状況で、速すぎると決めて遅くする対処は適切でありません。",
+      "say": "選択肢、ロ。測定器のサンプリングを遅くしたという内容です。サンプリングとは、一定の間隔で信号を記録することです。間隔を長くすると、短い時間だけ入っている信号や切り替わりを見逃しやすくなります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。スキャンタイムの変動を調べる考え方は適切です。",
+      "say": "選択肢、イ。スキャン時間がばらついたという考え方です。処理を一巡する時間が違えば、切り替わるまでの時間も変わり得ます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。計測器の異常の可能性を確認する考え方は適切です。",
+      "say": "選択肢、ハ。測定器を確かめるという内容です。まず、信号を正しく記録できる条件かを調べられます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -168,7 +168,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。毎スキャンの処理対象かを調べる考え方は適切です。",
+      "say": "選択肢、ニ。毎回処理されていない可能性です。処理を飛ばすことがあれば、出力がその分長く保たれます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -176,7 +176,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "短いパルスの観測には、その変化を捉えられるサンプリング間隔が必要です。",
+      "say": "信号を作る側の処理間隔と、測定器が読み取る間隔を、それぞれ確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "設備動作の変動で、PLCの処理（スキャンタイム）がばらついていると考えた。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
@@ -203,7 +203,7 @@
       "verdict": "incorrect",
       "judgement_span": "波形の観測を行った計測器に異常があるかもしれないと考え、計測器を確認した。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s13"
     },
     {
@@ -211,7 +211,7 @@
       "verdict": "incorrect",
       "judgement_span": "追加したラダーが毎スキャン処理されていない可能性があると考えた。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s14"
     }
   ],
@@ -239,6 +239,28 @@
       "audio_mode": "overview",
       "gist_note": "",
       "source_image": "/images/questions/sequence1/sequence1-2025-late-044.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "出力時間がばらつくとき",
+      "rows": [
+        [
+          "PLC側",
+          "各スキャンの処理時間・実行の有無"
+        ],
+        [
+          "計測器側",
+          "短い波形を捉える記録間隔"
+        ]
+      ]
     }
   ]
 }

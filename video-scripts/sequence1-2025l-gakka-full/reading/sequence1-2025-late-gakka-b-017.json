@@ -114,7 +114,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。負荷と並列にシーアール保護回路を接続する方法です。",
+      "say": "正解は、にです。交流ではシーアール保護回路を負荷と並列につなぎます。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "コイルなどの交流誘導負荷を切るとサージ電圧が生じます。コンデンサと抵抗からなるシーアール保護回路を負荷と並列につなぐと、電圧の急変を抑えられます。",
+      "say": "選択肢、ニ。負荷と並列のシーアール保護回路です。コイルの電流を切ると、急に高い電圧が出ることがあります。コンデンサと抵抗の回路を負荷の両端につなぎ、変化を和らげます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。シーアール回路は負荷に並列に接続して、サージ電圧を抑える経路を作ります。",
+      "say": "選択肢、ロ。シーアール回路を直列にするという内容です。負荷の両端に電圧の逃げ道を作るには、並列にします。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。ダイオードだけの保護は直流の誘導負荷の場合に使う方式です。交流では電圧の極性が交互に変わります。",
+      "say": "選択肢、ハ。ダイオードだけの回路を並列にするという内容です。一定の向きに電流が流れる直流では使えますが、交流は向きが交互に変わります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "接点が開くときのサージ対策は、交流で使える回路を負荷に並列に入れます。",
+      "say": "急な電圧を和らげる回路を、負荷の両端に作ります。交流か直流かで使う部品を選びます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -158,7 +158,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "負荷と直列にダイオード保護回路を接続する。",
-      "error_span": "負荷と直列にダイオード保護回路を接続する。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s09"
     },
@@ -166,7 +166,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "負荷と直列にCR保護回路を接続する。",
-      "error_span": "負荷と直列にCR保護回路を接続する。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
@@ -174,7 +174,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "負荷と並列にダイオード保護回路を接続する。",
-      "error_span": "負荷と並列にダイオード保護回路を接続する。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s11"
     },
@@ -192,6 +192,31 @@
       "literal": "CR",
       "meaning": "原文の英字表記",
       "reading": "シーアール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "table",
+      "title": "誘導負荷の接点保護",
+      "rows": [
+        [
+          "接続位置",
+          "負荷と並列"
+        ],
+        [
+          "交流の例",
+          "コンデンサと抵抗を使うCR回路"
+        ],
+        [
+          "直流の例",
+          "ダイオードによる保護"
+        ]
+      ]
     }
   ]
 }

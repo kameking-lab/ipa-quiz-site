@@ -84,7 +84,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "ばつです。平均から離れたところにも値が出ます。",
       "transform_codes": [
         "label"
       ],
@@ -94,7 +94,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "平均値から上下に標準偏差の3倍をとっても、その外側の確率がゼロにはなりません。そのため、全体の100パーセントは含まれません。",
+      "say": "正規分布では平均の上下三標準偏差の間に、データがすべて入る、という記述です。正規分布は、中央が高く両側に尾を引く形です。標準偏差は広がりの目安です。平均の上下三つ分までに約九十九点七パーセントが入りますが、外側も残ります。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -102,7 +102,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "正規分布では、平均値から標準偏差の3倍以内にも外にもデータが分布します。",
+      "say": "正規分布の尾は続くので、平均の上下三標準偏差でも全体にはなりません。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -111,16 +111,16 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "正規分布するデータは、母集団の平均値±3σ（σは標準偏差）の範囲内に全体の100%のデータが含まれる。",
-      "error_span": "正規分布するデータは、母集団の平均値±3σ（σは標準偏差）の範囲内に全体の100%のデータが含まれる。",
+      "judgement_span": "全体の100%",
+      "error_span": "全体の100%",
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "正規分布するデータは、母集団の平均値±3σ（σは標準偏差）の範囲内に全体の100%のデータが含まれる。",
-      "error_span": "正規分布するデータは、母集団の平均値±3σ（σは標準偏差）の範囲内に全体の100%のデータが含まれる。",
+      "judgement_span": "全体の100%",
+      "error_span": "全体の100%",
       "reason_mode": "detailed",
       "covered_by": "s07"
     }
@@ -150,6 +150,23 @@
       "literal": "σ",
       "meaning": "標準偏差の記号",
       "reading": "シグマ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "table",
+      "title": "正規分布の範囲",
+      "rows": [
+        [
+          "平均 ± 3σ",
+          "約99.7%"
+        ],
+        [
+          "その外",
+          "確率は0ではない"
+        ]
+      ]
     }
   ]
 }

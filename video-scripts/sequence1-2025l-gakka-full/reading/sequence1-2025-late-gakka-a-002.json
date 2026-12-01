@@ -84,7 +84,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "まるです。実際の出力を測って調整する制御です。",
       "transform_codes": [
         "label"
       ],
@@ -94,7 +94,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ピーアイディー制御は、目標値と実際の出力との差を使って操作量を調整します。決められた順序で動作を進めるシーケンス制御とは、判断に使う情報が異なります。",
+      "say": "ピーアイディー制御はフィードバック制御に含まれる、という記述です。フィードバックでは、できた結果を測って目標と比べ、次の操作に反映します。例えば室温が設定より低ければ暖房を強める、という考え方です。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -102,7 +102,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "出力を測って目標との差を操作に戻すのが、フィードバック制御です。",
+      "say": "動作の順番だけを決める制御と、出力を測って戻す制御を分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -111,7 +111,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "制御の種類をシーケンス制御とフィードバック制御に区分したとき、PID制御はフィードバック制御に含まれる。",
+      "judgement_span": "PID制御はフィードバック制御に含まれる",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s07"
@@ -119,7 +119,7 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "制御の種類をシーケンス制御とフィードバック制御に区分したとき、PID制御はフィードバック制御に含まれる。",
+      "judgement_span": "PID制御はフィードバック制御に含まれる",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
@@ -140,6 +140,28 @@
       "literal": "PID",
       "meaning": "原文の英字表記",
       "reading": "ピーアイディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "steps",
+      "title": "フィードバックで調整する",
+      "rows": [
+        [
+          "測定",
+          "実際の出力を知る"
+        ],
+        [
+          "比較",
+          "目標とのずれを求める"
+        ],
+        [
+          "操作",
+          "ずれを小さくするよう調整"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

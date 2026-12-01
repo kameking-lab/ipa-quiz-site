@@ -133,7 +133,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。二つの枝の論理和の中で、イーの否定がエフまたはジーの否定と組になる式です。",
+      "say": "正解は、ろです。二つの枝のどちらかが通り、共通の条件も満たす式です。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "上の枝はビーとシーの否定の論理積です。下の枝では、エフとジーの否定の論理和を求め、その結果とイーの否定の論理積をとります。二つの枝を論理和でまとめ、エーとディーの否定を直列条件として掛け合わせます。",
+      "say": "選択肢、ロ。エーとディーの否定は、どちらの枝にも共通です。上はビーが入ってシーが入っていないときに通ります。下はイーが入っていないことに加え、エフが入るか、ジーが入っていないときに通ります。二つの枝はどちらか一方でも通ればよいので、論理和でまとめます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "並列のまとまりを決めてから、外にある直列接点との論理積をとります。",
+      "say": "直列はすべてを満たす論理積、並列はどちらかを満たす論理和です。ビー接点は信号の否定を表します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,7 +161,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "図イの式",
-      "error_span": "図イの式",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     },
@@ -177,7 +177,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "図ハの式",
-      "error_span": "図ハの式",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     },
@@ -185,7 +185,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "図ニの式",
-      "error_span": "図ニの式",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     }
@@ -225,6 +225,32 @@
     {
       "claim": "枝ごとの論理式は、公式問題の接点の直列・並列の関係から導出。",
       "source": "https://www.kentei.javada.or.jp/pdf/R07-2-B11-%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%EF%BC%88%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "steps",
+      "title": "ラダー回路を式にする",
+      "rows": [
+        [
+          "上の枝",
+          "B AND NOT C"
+        ],
+        [
+          "下の枝",
+          "NOT E AND (F OR NOT G)"
+        ],
+        [
+          "合流",
+          "上の枝 OR 下の枝"
+        ],
+        [
+          "共通の条件",
+          "A AND 合流の結果 AND NOT D"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

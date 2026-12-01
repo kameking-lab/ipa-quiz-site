@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。電圧計に200キロオームの抵抗を直列に接続する方法です。",
+      "say": "正解は、いです。直列に同じ抵抗を足すと、計器にかかる電圧は二百二十五ボルトです。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "内部抵抗と同じ200キロオームを直列につなぐと、電圧は半分ずつかかります。450ボルトを加えたとき、電圧計は225ボルトとなるので、300ボルトの範囲内です。",
+      "say": "選択肢、イ。二百キロオームの抵抗を計器に直列につなぐ回路です。条件は、計器の内部も二百キロオーム、計器の上限は三百ボルト、全体は四百五十ボルトです。同じ抵抗が二つなので電圧を半分ずつ受けます。計器は二百二十五ボルトとなり、上限以下です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。並列につないだ抵抗と電圧計には同じ電圧がかかり、電圧計の測定範囲は広がりません。",
+      "say": "選択肢、ロ。二百キロオームを並列につなぐ回路です。並列では両方に同じ電圧がかかるので、計器の上限を広げられません。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。50キロオームを直列につなぐ場合、電圧計が300ボルトに達すると、回路全体では375ボルトです。450ボルトには届きません。",
+      "say": "選択肢、ハ。五十キロオームを直列につなぐ回路です。計器にかかる割合は二百割る二百五十です。四百五十を掛けると三百六十ボルトで、上限を超えます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -168,7 +168,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "電圧計と抵抗の直列回路では、両者にかかる電圧の和が測定対象の電圧です。",
+      "say": "直列では抵抗に応じて電圧を分けます。計器が受け持つ分が上限以下かを確かめます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -186,7 +186,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "図ロ",
-      "error_span": "図ロ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s12"
     },
@@ -194,7 +194,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "図ハ",
-      "error_span": "図ハ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s13"
     },
@@ -202,7 +202,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "図ニ",
-      "error_span": "図ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     }
@@ -232,6 +232,45 @@
     {
       "claim": "電圧計にかかる電圧と測定上限は、原題の抵抗と電圧の値から計算。",
       "source": "https://www.kentei.javada.or.jp/pdf/R07-2-B11-%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%EF%BC%88%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=8"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "calc",
+      "title": "直列の抵抗で電圧を分ける",
+      "rows": [
+        [
+          "イの計器電圧",
+          "450 × 200 ÷ (200 + 200) = 225 V"
+        ],
+        [
+          "判定",
+          "225 Vは300 V以下"
+        ],
+        [
+          "ハの計器電圧",
+          "450 × 200 ÷ (200 + 50) = 360 V"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "200 kΩ",
+          "計器の内部抵抗"
+        ],
+        [
+          "300 V",
+          "計器の上限"
+        ],
+        [
+          "450 V",
+          "全体の電圧"
+        ]
+      ]
     }
   ]
 }

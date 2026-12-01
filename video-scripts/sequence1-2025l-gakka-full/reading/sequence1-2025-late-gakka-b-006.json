@@ -116,7 +116,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。テンベースファイブで光ファイバケーブルを使用するという記述です。",
+      "say": "正解は、はです。テンベースファイブは太い同軸ケーブルです。",
       "transform_codes": [
         "label"
       ],
@@ -126,7 +126,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "テンベースファイブが使うのは、太い同軸ケーブルです。光ファイバケーブルとする説明が不適切です。",
+      "say": "選択肢、ハ。テンベースファイブは光ファイバを使うという内容です。この規格は、中心の導線を外側の導体が囲む、太い同軸ケーブルを使います。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。バス型とスター型を挙げる説明は適切です。",
+      "say": "選択肢、イ。バス型とスター型があるという内容です。バス型は一本の幹線を共有し、スター型は中央の装置を囲むようにつなぎます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。テンベースツーと同軸ケーブルの対応は適切です。",
+      "say": "選択肢、ロ。テンベースツーは同軸ケーブルという内容です。テンベースファイブより細い同軸ケーブルを使います。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。テンベースティーと撚り対線の対応は適切です。",
+      "say": "選択肢、ニ。テンベースティーはより対線という内容です。二本の電線をより合わせたものを使います。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -158,7 +158,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "名称の末尾まで読むと、それぞれの方式で使うケーブルを区別できます。",
+      "say": "規格の末尾から、太い同軸、細い同軸、より対線のどれかを見分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -169,7 +169,7 @@
       "verdict": "incorrect",
       "judgement_span": "接続形態には、バス型とスター型がある。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -177,7 +177,7 @@
       "verdict": "incorrect",
       "judgement_span": "10BASE-2は、同軸ケーブルを使用する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "10BASE-Tは、撚り対線を使用する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     }
   ],
@@ -212,6 +212,32 @@
       "literal": "10BASE-T",
       "meaning": "イーサネット規格名",
       "reading": "テンベースティー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "イーサネットのケーブル",
+      "rows": [
+        [
+          "10BASE-5",
+          "太い同軸"
+        ],
+        [
+          "10BASE-2",
+          "細い同軸"
+        ],
+        [
+          "10BASE-T",
+          "より対線"
+        ]
+      ]
     }
   ]
 }

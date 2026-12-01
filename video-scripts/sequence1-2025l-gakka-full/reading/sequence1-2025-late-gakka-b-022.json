@@ -115,7 +115,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。毎分1470回転です。",
+      "say": "正解は、いです。回転速度は毎分千四百七十回転です。",
       "transform_codes": [
         "label"
       ],
@@ -125,7 +125,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "同期速度は120に50を掛け、極数の4で割った、毎分1500回転です。すべりが2パーセントなので、1500に0.98を掛けると、毎分1470回転です。",
+      "say": "選択肢、イ。毎分千四百七十回転です。条件は極数が四、周波数が五十ヘルツ、すべりが二パーセントです。まず磁界の速度を求めます。百二十に五十を掛けて四で割ると毎分千五百回転です。回転子は二パーセント遅いので、これに零点九八を掛けて、千四百七十になります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -133,7 +133,7 @@
       "id": "s10",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "実際の回転速度は、同期速度からすべりの分だけ低くなります。",
+      "say": "磁界の回転速度を先に計算し、そこからすべりの分を減らします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -151,7 +151,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "1500min⁻¹",
-      "error_span": "1500min⁻¹",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s09"
     },
@@ -159,7 +159,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "1600min⁻¹",
-      "error_span": "1600min⁻¹",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s09"
     },
@@ -167,7 +167,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "1800min⁻¹",
-      "error_span": "1800min⁻¹",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s09"
     }
@@ -198,6 +198,38 @@
     {
       "claim": "同期速度と回転速度は、原題の極数、周波数、すべりから計算。",
       "source": "https://www.kentei.javada.or.jp/pdf/R07-2-B11-%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%EF%BC%88%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=9"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "calc",
+      "title": "誘導電動機の回転速度",
+      "rows": [
+        [
+          "同期速度",
+          "120 × 50 ÷ 4 = 1,500 min⁻¹"
+        ],
+        [
+          "実際の速度",
+          "1,500 × (1 − 0.02) = 1,470 min⁻¹"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "4極",
+          "極数"
+        ],
+        [
+          "50 Hz",
+          "周波数"
+        ],
+        [
+          "2%",
+          "すべり"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

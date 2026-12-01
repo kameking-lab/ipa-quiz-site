@@ -160,7 +160,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。コールド再始動で、上位8ビットを1、下位8ビットをゼロに初期化する記述です。",
+      "say": "正解は、いです。初期値は上位の八ビットが一、下位の八ビットが零です。",
       "transform_codes": [
         "label"
       ],
@@ -170,7 +170,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "ワード型の16進数エフ、エフ、ゼロ、ゼロでは、先頭のエフ一つにつき4ビットがすべて1です。したがって上位8ビットが1、下位8ビットがゼロになります。",
+      "say": "選択肢、イ。コールド再始動時に上位八ビットが一、下位八ビットが零になるという内容です。条件は、十六ビットのワード型に、十六進のエフ、エフ、零、零を入れることです。一桁は四ビットです。エフは一が四つ、零は零が四つです。順に並べると上半分が一、下半分が零になります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -178,7 +178,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ここでの16進数は、ワード型のビット列の初期値です。",
+      "say": "再始動時に入れる初期値を読むには、十六進の一桁を四ビットずつに分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -196,7 +196,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "出力語5の変数名を「RETAIN」から「WORD」に変更し、文字列「FF00」に初期化する。",
-      "error_span": "出力語5の変数名を「RETAIN」から「WORD」に変更し、文字列「FF00」に初期化する。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s13"
     },
@@ -204,7 +204,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "コールド再始動時、出力語5の変数名を「WORD」から「16#FF00」に変更する。",
-      "error_span": "コールド再始動時、出力語5の変数名を「WORD」から「16#FF00」に変更する。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s13"
     },
@@ -212,7 +212,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "出力語5の変数名を「RETAIN」から「WORD」に変更し、初期値として16ビット列の上位8ビットを1に、下位8ビットを0とする。",
-      "error_span": "出力語5の変数名を「RETAIN」から「WORD」に変更し、初期値として16ビット列の上位8ビットを1に、下位8ビットを0とする。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s13"
     }
@@ -272,6 +272,38 @@
       "literal": "16#FF00",
       "meaning": "16進リテラル表記",
       "reading": "16進数のエフ、エフ、ゼロ、ゼロ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s13",
+      "kind": "calc",
+      "title": "FF00を2進数に直す",
+      "rows": [
+        [
+          "上位",
+          "FF → 1111 1111"
+        ],
+        [
+          "下位",
+          "00 → 0000 0000"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "16ビット",
+          "WORD型"
+        ],
+        [
+          "FF00",
+          "16進の初期値"
+        ],
+        [
+          "4ビット",
+          "16進1桁"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }
