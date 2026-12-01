@@ -665,7 +665,7 @@ export const DENKEN3_2020_KIKAI_QUESTIONS: Question[] = [
       "オ": "原本の選択肢 (5)"
     },
     "answer": "エ",
-    "explanation": "図2では、前半にS₁とS₄がオンとなり、負荷に＋Eが加わります。後半はS₂とS₃がオンとなり、同じ負荷に逆向きの−Eが加わります。実効値は、各時刻の電圧を二乗し、1周期で平均して平方根を取った値です。前半も後半も二乗するとE²なので、平均の平方根はEです。原本の(4)で、単純に平均した0 Vや、正弦波に使う係数では求められません。",
+    "explanation": "実効値は、同じ抵抗をつないだときに同じ発熱を起こす直流電圧の大きさです。発熱は電圧の二乗に比例するので、電圧を二乗して1周期で平均し、平方根を取ります。図2は、前半にS₁・S₄で＋E、後半にS₂・S₃で−Eとなる方形波です。両側とも二乗するとE²で、0 Vの区間がありません。√{(E²＋E²)/2}＝Eなので④です。①～③のようにEより下がったり、⑤のようにどの瞬間の大きさより上がったりはしません。",
     "explanationCoverage": "official-summary",
     "sourcePdfUrl": "https://www.shiken.or.jp/chief/upload/20200913_ch_third_q03.pdf#page=22",
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20200913_ch_third_a01.pdf",
