@@ -263,7 +263,7 @@ export const SC_QUESTIONS_2023_SPRING_AM2: Question[] = [
       "エ": "保護層を備えて、内部のデータが不正に書き換えられないようにする。"
     },
     "answer": "ア",
-    "explanation": "タイミング攻撃は、処理時間から秘密情報を推測する攻撃です。対策として最も適切なのは、秘密情報の値にかかわらず、演算アルゴリズムの処理時間を一定にする「定時間処理」を導入することです。",
+    "explanation": "タイミング攻撃で問題になるのは、秘密の情報によって処理に掛かる時間が変わることです。処理の結果を隠しても、掛かる時間に差があれば手掛かりが残ります。アは、秘密の値が違っても同じように時間がかかるよう処理をそろえるので、この手掛かりを減らす対策です。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2023h05_1/2023h05h_sc_am2_qs.pdf",
     "license": "IPA-public"

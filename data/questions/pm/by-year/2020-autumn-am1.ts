@@ -413,7 +413,7 @@ export const PM_QUESTIONS_2020_AUTUMN_AM1: Question[] = [
       "エ": "ディジタル署名に公開鍵暗号方式が使用されることはなく、共通鍵暗号方式が使用される。"
     },
     "answer": "イ",
-    "explanation": "共通鍵暗号方式は、暗号化と復号に同じ鍵を使用する暗号方式です。送信者と受信者が事前に共有した単一の鍵を用いてデータの秘匿性を確保します。",
+    "explanation": "暗号化は内容を読めない形に変え、復号は元に戻す処理です。共通鍵方式では、送り手と受け手が同じ鍵を持ち、暗号化と復号に使います。AESがこの方式です。公開鍵方式では、公開する鍵と本人だけが持つ秘密鍵を組にして使います。内容を隠す場合は受け手の公開鍵で暗号化します。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2020h02_2/2020h02a_pm_am1_qs.pdf",
     "license": "IPA-public",

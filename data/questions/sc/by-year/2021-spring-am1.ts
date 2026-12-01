@@ -95,7 +95,7 @@ export const SC_QUESTIONS_2021_SPRING_AM1: Question[] = [
       "エ": "ライトバック方式では、読出し時にキャッシュミスが発生してキャッシュメモリの内容が追い出されるときに、主記憶に書き戻す必要が生じることはない。"
     },
     "answer": "イ",
-    "explanation": "ライトスルー方式は、CPUがデータをキャッシュメモリに書き込む際、キャッシュメモリと主記憶の両方に同時に書き込む動作である。この方式により、主記憶の内容は常に最新の状態に保たれる。",
+    "explanation": "キャッシュはCPUの近くにある速い記憶場所です。ライトスルーでは、書き換えるたびにキャッシュと主記憶の両方に新しい値を反映します。ライトバックでは、まずキャッシュだけを変えます。後で更新済みのデータを追い出すときなどに、主記憶へ書き戻します。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2021h03_1/2021h03h_sc_am1_qs.pdf",
     "license": "IPA-public"

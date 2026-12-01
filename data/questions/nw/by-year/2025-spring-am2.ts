@@ -579,7 +579,7 @@ export const NW_QUESTIONS_2025_SPRING_AM2: Question[] = [
       "エ": "予防保全"
     },
     "answer": "ア",
-    "explanation": "MTTR (平均修復時間) は、システムが故障してから復旧するまでの時間を示します。エラーログ取得機能は、故障発生時に原因特定を迅速に行い、復旧作業にかかる時間を短縮するのに役立ちます。",
+    "explanation": "MTBFは故障せずに動く時間の平均、MTTRは故障後に直すまでの時間の平均です。エラーログは、いつどの部品で何が起きたかの記録です。故障しても記録から原因の候補を絞れるので、調べる時間や交換する部品を決める時間が短くなります。",
     "explanationCoverage": "full",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2025h07_1/2025h07h_nw_am2_qs.pdf",

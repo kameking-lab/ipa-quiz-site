@@ -71,7 +71,7 @@ export const SC_QUESTIONS_2020_AUTUMN_AM1: Question[] = [
       "エ": "Ruby"
     },
     "answer": "ウ",
-    "explanation": "Pythonは、コードブロックの範囲（クラス、関数、条件文など）をインデントの深さで指定するという特徴的な仕様を持つプログラミング言語です。これにより、コードの視認性と可読性が高まります。",
+    "explanation": "コードブロックは、条件が成り立つときに実行する行など、ひとまとまりの命令です。Pythonでは、そのまとまりに含まれる行を同じ位置まで下げて書きます。インデントを元の深さに戻したところで、まとまりが終わります。行の先頭の空白が、見やすさだけでなく文法にも関わります。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2020h02_2/2020h02a_sc_am1_qs.pdf",
     "license": "IPA-public"
@@ -95,7 +95,7 @@ export const SC_QUESTIONS_2020_AUTUMN_AM1: Question[] = [
       "エ": "主記憶を複数の独立したグループに分けて、各グループに交互にアクセスすることによって、主記憶へのアクセスの高速化を図る。"
     },
     "answer": "エ",
-    "explanation": "メモリインタリーブは、主記憶を複数の独立したバンク（グループ）に分割し、各グループに交互にアクセスすることで、並行してデータ転送を行い、主記憶へのアクセス速度を高速化する技術です。",
+    "explanation": "メモリインタリーブでは、主記憶を別々に動ける複数の区画に分けます。例えば連続した番号0、1、2、3を区画A、B、A、Bへ置きます。Aが0番の処理中でも、Bへ1番の処理を頼めます。順番待ちの時間を重ねて、立て続けにデータを読めるようにします。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2020h02_2/2020h02a_sc_am1_qs.pdf",
     "license": "IPA-public"
@@ -335,7 +335,7 @@ export const SC_QUESTIONS_2020_AUTUMN_AM1: Question[] = [
       "エ": "ディジタル署名に公開鍵暗号方式が使用されることはなく、共通鍵暗号方式が使用される。"
     },
     "answer": "イ",
-    "explanation": "共通鍵暗号方式は、暗号化と復号の両方に同じ鍵（共通鍵）を使用する暗号方式です。この鍵は、通信当事者間で事前に秘密裏に共有される必要があります。",
+    "explanation": "暗号化は内容を読めない形に変え、復号は元に戻す処理です。共通鍵方式では、送り手と受け手が同じ鍵を持ち、暗号化と復号に使います。AESがこの方式です。公開鍵方式では、公開する鍵と本人だけが持つ秘密鍵を組にして使います。内容を隠す場合は受け手の公開鍵で暗号化します。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2020h02_2/2020h02a_sc_am1_qs.pdf",
     "license": "IPA-public"
@@ -551,7 +551,7 @@ export const SC_QUESTIONS_2020_AUTUMN_AM1: Question[] = [
       "エ": "ROI"
     },
     "answer": "エ",
-    "explanation": "ROI (Return On Investment：投資収益率) は、投資額に対してどれだけの利益が得られたかを示す指標であり、「利益額 ÷ 投資額 × 100 (%)」で算出されます。",
+    "explanation": "ROIは、投資した金額に対してどのくらい利益が出たかを測る値です。例えばシステムに100万円を投じ、20万円の利益が得られたなら、20万円÷100万円＝0.2で、百分率では20％です。利益額そのものではなく、使ったお金に対する割合で比べます。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2020h02_2/2020h02a_sc_am1_qs.pdf",
     "license": "IPA-public"

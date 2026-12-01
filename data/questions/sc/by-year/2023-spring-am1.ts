@@ -707,7 +707,7 @@ export const SC_QUESTIONS_2023_SPRING_AM1: Question[] = [
       "エ": "本社社屋建設のために借り入れた資金の支払利息"
     },
     "answer": "ア",
-    "explanation": "製造原価とは、製品の製造に直接または間接的にかかった費用を指します。製品生産に直接関わる機械装置の修繕費用は、製造設備を維持するための費用であり、製造原価の経費に算入されます。",
+    "explanation": "製造原価は、製品を通常どおり作るためにかかった費用です。材料費や作業する人の賃金に加え、工場の機械の維持費なども含みます。この設問では、製品を作る機械の通常の修繕が製造の経費です。台風による臨時の損害や、賃貸用の建物の管理費は製造のための費用から外れます。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2023h05_1/2023h05h_sc_am1_qs.pdf",
     "license": "IPA-public"

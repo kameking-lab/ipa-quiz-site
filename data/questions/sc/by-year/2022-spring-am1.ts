@@ -725,7 +725,7 @@ export const SC_QUESTIONS_2022_SPRING_AM1: Question[] = [
       "エ": "B社に帰属する。"
     },
     "answer": "エ",
-    "explanation": "著作権法において、著作権は「著作物を創作した者」に原始的に帰属するのが原則です。本件では、プログラムを実際に作成したのはB社であり、特段の取り決めがない限り、B社に著作権が帰属します。",
+    "explanation": "著作権の原始的帰属とは、プログラムを作った時点で誰が最初に著作権を持つかです。この設問ではA社は作る内容を伝え、B社がその仕様を基に実際のプログラムを作りました。権利について特別な約束がないので、著作権は作った側のB社に帰属します。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2022h04_1/2022h04h_sc_am1_qs.pdf",
     "license": "IPA-public"

@@ -23,7 +23,7 @@ export const DB_QUESTIONS_2025_AUTUMN_AM2: Question[] = [
       "エ": "リレーションシップは開始ノード、終了ノードともに複数のノードに接続することができる。"
     },
     "answer": "ア",
-    "explanation": "プロパティグラフの主要な構成要素は、ノード（頂点）、リレーションシップ（辺）、そしてそれら両方が持つプロパティです。これら全てがデータモデルを表現するために使用されます。",
+    "explanation": "プロパティグラフは、対象同士のつながりを点と線で表します。例えば「生徒」と「部活」はノードという点で、入部しているという関係は2点を結ぶリレーションシップです。生徒の氏名を点に、入部した日を線に書けます。このように、点と線の両方に付けられる情報をプロパティといいます。",
     "explanationCoverage": "full",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2025h07_2/2025h07a_db_am2_qs.pdf",
@@ -266,7 +266,7 @@ export const DB_QUESTIONS_2025_AUTUMN_AM2: Question[] = [
       "エ": "直積演算と選択演算と和演算"
     },
     "answer": "イ",
-    "explanation": "関係演算における商演算は、特定の条件を「全て満たす」タプルを抽出する複雑な演算です。これは、直積演算（×）、射影演算（π）、および差演算（-）を組み合わせて表現することができます。",
+    "explanation": "関係の商演算は、指定された条件を全部満たすものを選びます。例えば受講表Rから指定科目表Sの全科目を受けた学生を探します。まず射影でRの学生名だけを取り出します。これとSの直積で、各学生に必要な科目の組を全部作ります。その表からRを引くと未受講の組が残ります。未受講の組から学生名を射影し、最初の名簿から差し引けば、全科目を受けた学生だけ残ります。",
     "explanationCoverage": "full",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2025h07_2/2025h07a_db_am2_qs.pdf",
@@ -347,7 +347,7 @@ export const DB_QUESTIONS_2025_AUTUMN_AM2: Question[] = [
       "エ": "レコードは、クラスタ化インデックスの対象列の値の順に並べられ、可能な限り物理的に連続してブロックに格納される。"
     },
     "answer": "エ",
-    "explanation": "クラスタ化インデックスは、テーブルの物理的なデータ格納順序を決定するインデックスです。データはインデックスキーの順に物理的に整列されるため、1つのテーブルに1つしか作成できません。",
+    "explanation": "インデックスは、表の行を探すための索引です。クラスタ化インデックスでは、索引の列の値に合わせてデータ行自体を並べます。例えば日付順に並べると、同じ月の行を近いブロックからまとめて読めます。行の格納順は一通りですが、行を並べ替えずに探す非クラスタ化インデックスは別に持てます。",
     "explanationCoverage": "full",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2025h07_2/2025h07a_db_am2_qs.pdf",

@@ -623,7 +623,7 @@ export const SC_QUESTIONS_2023_AUTUMN_AM1: Question[] = [
       "エ": "製品の使用割合"
     },
     "answer": "イ",
-    "explanation": "市場を消費者特性でセグメント化する際に用いられる人口統計的変数には、年齢、性別、所得、学歴、職業などが含まれます。これらは客観的に測定可能な個人の属性です。",
+    "explanation": "セグメント化とは、似た特徴の利用者を集めて、市場をいくつかのグループに分けることです。人口統計的な特徴は、年齢、職業、所得など、本人がどんな生活上の区分に属するかです。地域の人口密度は住む場所の特徴なので、人口という言葉を含んでも地理的な分類になります。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2023h05_2/2023h05a_sc_am1_qs.pdf",
     "license": "IPA-public"

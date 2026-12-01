@@ -448,7 +448,7 @@ export const NW_QUESTIONS_2024_SPRING_AM2: Question[] = [
       "エ": "中間者攻撃"
     },
     "answer": "イ",
-    "explanation": "サイドチャネル攻撃は、暗号化装置が秘密情報を処理する際に発生する、消費電力、電磁波、熱、音などの副次的な物理現象を測定・分析することで、内部の秘密情報（暗号鍵など）を推定する攻撃手法です。",
+    "explanation": "サイドチャネルとは、本来の通信とは別に、機器の動きに伴って情報が外から分かる経路です。暗号化装置なら、暗号文とは別に、使う電力や処理に掛かる時間があります。この設問はそのような付随情報による漏えいを指します。対策では、秘密の値によって外から観察できる違いが出ない設計を目指します。",
     "explanationCoverage": "full",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2024h06_1/2024h06h_nw_am2_qs.pdf",
