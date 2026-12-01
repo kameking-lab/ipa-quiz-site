@@ -1,0 +1,276 @@
+{
+  "question_id": "keiryoshi-soon-2025-annual-measurement-management-q18",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/00_download/6_R07kanri.pdf",
+    "answer_url": "https://www.meti.go.jp/information/license/data/pdf/c251215aj.pdf"
+  },
+  "original": {
+    "prompt": "測定データの伝送と信号変換に関する次の記述の中から、誤っているものを一つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "連続的な信号の大きさをいくつかの区間に区分し、各区間内を同一の値とみなすことを量子化という。量子化を行うときに生じる誤差を量子化誤差という。"
+      },
+      {
+        "label_official": "2",
+        "text": "アナログ信号に対して、一定時間ごとにデータを採取することをサンプリングといい、サンプリングの時間間隔を周波数で表したものをサンプリング周波数という。"
+      },
+      {
+        "label_official": "3",
+        "text": "アナログ信号に含まれる周波数成分のうち、最も高い周波数成分と等しい周波数でサンプリングすれば、変換後のデジタル信号波形から元のアナログ信号の波形を厳密に再現できる。"
+      },
+      {
+        "label_official": "4",
+        "text": "アナログ信号の波形を量子化する際、量子化ビット数を増やすことで、元の波形をより忠実に再現することが可能となる。"
+      },
+      {
+        "label_official": "5",
+        "text": "12 ビットの AD 変換器は、アナログ入力レンジの分割数が 2¹² = 4096 であるので、10 ビットの AD 変換器に比べて 4 倍の分割数で信号を再現できる。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "測定データの伝送と信号変換に関する次の記述の中から、誤っているものを一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。測定信号の伝送と変換。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "測定データの伝送と信号変換に関する次の記述の中から、誤っているものを一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。連続的な信号の大きさをいくつかの区間に区分し、各区間内を同一の値とみなすことを量子化という。量子化を行うときに生じる誤差を量子化誤差という。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。アナログ信号に対して、一定時間ごとにデータを採取することをサンプリングといい、サンプリングの時間間隔を周波数で表したものをサンプリング周波数という。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。アナログ信号に含まれる周波数成分のうち、最も高い周波数成分と等しい周波数でサンプリングすれば、変換後のデジタル信号波形から元のアナログ信号の波形を厳密に再現できる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。アナログ信号の波形を量子化する際、量子化ビット数を増やすことで、元の波形をより忠実に再現することが可能となる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。12ビットのエーディー変換器は、アナログ入力レンジの分割数が2の一乗の二乗イコール4096であるので、10ビットのエーディー変換器に比べて4倍の分割数で信号を再現できる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "測定データの伝送と信号変換に関する次の記述の中から、誤っているものを一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。アナログ信号に含まれる周波数成分のうち、最も高い周波数成分と等しい周波数でサンプリングすれば、変換後のデジタル信号波形から元のアナログ信号の波形を厳密に再現できる、という選択肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "最高周波数と同じでは足りない。帯域制限された信号の復元には最高周波数の2倍を超える標本化周波数が必要です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、連続値を離散的な値に割り当てる量子化には誤差が生じる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、一定時間ごとの採取がサンプリングで、その間隔の逆数がサンプリング周波数です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、量子化ビット数が増えると量子化の刻みが細かくなる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、2の一乗の二乗割る2の一乗の零乗イコール4であり、分割数は4倍になる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "帯域制限された信号の復元には最高周波数の2倍を超える標本化周波数が必要です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "連続的な信号の大きさをいくつかの区間に区分し、各区間内を同一の値とみなすことを量子化という。量子化を行うときに生じる誤差を量子化誤差という。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "アナログ信号に対して、一定時間ごとにデータを採取することをサンプリングといい、サンプリングの時間間隔を周波数で表したものをサンプリング周波数という。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "アナログ信号に含まれる周波数成分のうち、最も高い周波数成分と等しい周波数でサンプリングすれば、変換後のデジタル信号波形から元のアナログ信号の波形を厳密に再現できる。",
+      "error_span": "アナログ信号に含まれる周波数成分のうち、最も高い周波数成分と等しい周波数でサンプリングすれば、変換後のデジタル信号波形から元のアナログ信号の波形を厳密に再現できる。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "アナログ信号の波形を量子化する際、量子化ビット数を増やすことで、元の波形をより忠実に再現することが可能となる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "12 ビットの AD 変換器は、アナログ入力レンジの分割数が 2¹² = 4096 であるので、10 ビットの AD 変換器に比べて 4 倍の分割数で信号を再現できる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "²",
+      "meaning": "指数",
+      "reading": "の二乗"
+    },
+    {
+      "literal": "AD",
+      "meaning": "英字の記号または略号",
+      "reading": "エーディー"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算・比較または範囲",
+      "reading": "イコール"
+    },
+    {
+      "literal": "¹",
+      "meaning": "演算または指数",
+      "reading": "の一乗"
+    },
+    {
+      "literal": "/",
+      "meaning": "除算",
+      "reading": "割る"
+    },
+    {
+      "literal": "⁰",
+      "meaning": "演算または指数",
+      "reading": "の零乗"
+    }
+  ]
+}

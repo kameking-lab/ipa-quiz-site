@@ -1,0 +1,285 @@
+{
+  "question_id": "keiryoshi-soon-2025-annual-houki-q3",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/00_download/5_R07houki.pdf",
+    "answer_url": "https://www.meti.go.jp/information/license/data/pdf/c251215aj.pdf",
+    "law_reference_date": "2025-12-14"
+  },
+  "original": {
+    "prompt": "国際単位系に係る計量単位として計量法第 3 条に規定され、計量法別表第 1 に掲げられている物象の状態の量と計量単位の組合せとして、誤っているものを一つ選べ。（物象の状態の量） （計量単位）",
+    "conditions": [
+      "組合せの欄は、物象の状態の量、計量単位の順です。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "放射能 ベクレル"
+      },
+      {
+        "label_official": "2",
+        "text": "圧力 バール"
+      },
+      {
+        "label_official": "3",
+        "text": "照度 ルクス"
+      },
+      {
+        "label_official": "4",
+        "text": "長さ メートル"
+      },
+      {
+        "label_official": "5",
+        "text": "仕事 カロリー"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "計量法別表第一にある量と計量単位の組合せで、誤っているものを一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。国際単位系の計量単位。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "国際単位系に係る計量単位として計量法第3条に規定され、計量法別表第1に掲げられている物象の状態の量と計量単位の組合せとして、誤っているものを一つ選べ。物象の状態の量、計量単位。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "組合せの欄は、物象の状態の量、計量単位の順です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。放射能ベクレル。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。圧力バール。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。照度ルクス。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。長さメートル。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。仕事カロリー。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "計量法別表第一にある量と計量単位の組合せで、誤っているものを一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-10",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。仕事カロリーです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "令和7年12月、出題時点、の法令に基づく解説。カロリーはこの別表第1の仕事の単位ではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、ベクレルは別表第1の放射能の単位です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、バールは別表第1の圧力の単位に掲げられている。エスアイ単位そのものかという問いではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、ルクスは照度の単位です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、メートルは長さの単位です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-16",
+      "role": "summary",
+      "source_ref": "choices[5]",
+      "say": "別表における物象量との対応を区別する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "放射能 ベクレル",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "圧力 バール",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "照度 ルクス",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "長さ メートル",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-15"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "仕事 カロリー",
+      "error_span": "仕事 カロリー",
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "（",
+      "meaning": "書式または区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "）",
+      "meaning": "書式または区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "改行",
+      "meaning": "本文と記述の区切り",
+      "reading": "。"
+    },
+    {
+      "literal": "SI",
+      "meaning": "英字の記号または略号",
+      "reading": "エスアイ"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "別表における物象量との対応を区別する。",
+      "source": "https://laws.e-gov.go.jp/law/404AC0000000051"
+    }
+  ]
+}
