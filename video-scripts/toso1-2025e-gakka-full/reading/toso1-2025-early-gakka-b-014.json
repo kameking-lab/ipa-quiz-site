@@ -1,0 +1,186 @@
+{
+  "question_id": "toso1-2025-early-gakka-b-014",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B87-%E5%A1%97%E8%A3%85%EF%BC%88%E5%BB%BA%E7%AF%89%E5%A1%97%E8%A3%85%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=6",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B87-%E5%A1%97%E8%A3%85%EF%BC%88%E5%BB%BA%E7%AF%89%E5%A1%97%E8%A3%85%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "文中の（ ）内に当てはまる数値として、正しいものはどれか。\n消防法関係法令によれば、指定数量以上の危険物は、貯蔵所以外の場所でこれを貯蔵し、又は製造所、貯蔵所及び取扱所以外の場所でこれを取り扱ってはならない。ただし、所轄消防長又は消防署長の承認を受けて指定数量以上の危険物を（ ）日以内の期間、仮に貯蔵し、又は取り扱う場合は、この限りでないとされている。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "10"
+      },
+      {
+        "label_official": "ロ",
+        "text": "14"
+      },
+      {
+        "label_official": "ハ",
+        "text": "21"
+      },
+      {
+        "label_official": "ニ",
+        "text": "30"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "消防法関係法令による仮貯蔵と仮取扱いの期間として、正しいものはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問39。危険物の仮貯蔵と仮取扱い。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "文中の空欄内に当てはまる数値として、正しいものはどれか。消防法関係法令によれば、指定数量以上の危険物は、貯蔵所以外の場所でこれを貯蔵し、又は製造所、貯蔵所及び取扱所以外の場所でこれを取り扱ってはならない。ただし、所轄消防長又は消防署長の承認を受けて指定数量以上の危険物を空欄日以内の期間、仮に貯蔵し、又は取り扱う場合は、この限りでないとされている。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。10日。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。14日。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。21日。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。30日。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "消防法関係法令による仮貯蔵と仮取扱いの期間として、正しいものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。10日です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "消防法第10条では、所轄消防長又は消防署長の承認を受けた場合に、10日以内に限って仮の貯蔵や取扱いを認めています。承認と期間の両方が条件です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "危険物の仮貯蔵や仮取扱いの例外には、期間の上限と事前の承認があります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "10",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "14",
+      "error_span": "14",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "21",
+      "error_span": "21",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "30",
+      "error_span": "30",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "（ ）",
+      "meaning": "穴埋めの空欄",
+      "reading": "空欄"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "指定数量以上の危険物の仮貯蔵又は仮取扱いの上限は、承認を受けて10日以内。消防法第10条第1項。",
+      "source": "https://laws.e-gov.go.jp/law/323AC1000000186"
+    }
+  ]
+}
