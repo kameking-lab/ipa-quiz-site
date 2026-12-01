@@ -1,0 +1,157 @@
+{
+  "question_id": "haikan-kenchiku3-2023-late-gakka-027",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-2-D17-%E9%85%8D%E7%AE%A1%EF%BC%88%E5%BB%BA%E7%AF%89%E9%85%8D%E7%AE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-2-D17-%E9%85%8D%E7%AE%A1%EF%BC%88%E5%BB%BA%E7%AF%89%E9%85%8D%E7%AE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-%EF%BC%93%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "圧力計は、揚水ポンプ吸込み側に取り付け、連成計は、吐出し側に取り付ける。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "揚水ポンプの測定計器について、記述は正しいですか。まるかばつを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q27.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問27。揚水ポンプの測定計器。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q27.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "圧力計は、揚水ポンプ吸込み側に取り付け、連成計は、吐出し側に取り付ける。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q27.c03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる、正しい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q27.c04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ、誤り。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q27.c05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "揚水ポンプの測定計器について、記述は正しいですか。まるかばつを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q27.c06",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。記述は誤りです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q27.c07",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "記述は、吸込み側に圧力計、吐出し側に連成計を取り付けるという内容でした。吸込み側は大気圧より低くなることがあるので、正負の圧力を読める連成計を使います。吐出し側は水を押し出す側なので、圧力計を使います。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q27.c08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "吸込み側と吐出し側では、測る圧力の範囲が違います。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "正しい",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q27.c07"
+      ]
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "誤り",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q27.c07"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q27.c07",
+      "kind": "compare",
+      "title": "揚水ポンプの測定計器",
+      "rows": [
+        [
+          "吸込み側",
+          "連成計"
+        ],
+        [
+          "吐出し側",
+          "圧力計"
+        ]
+      ]
+    }
+  ]
+}

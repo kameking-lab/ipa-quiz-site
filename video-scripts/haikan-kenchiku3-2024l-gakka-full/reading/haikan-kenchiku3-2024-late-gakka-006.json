@@ -1,0 +1,140 @@
+{
+  "question_id": "haikan-kenchiku3-2024-late-gakka-006",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-2-D17-3%E7%B4%9A%E3%80%80%E9%85%8D%E7%AE%A1%EF%BC%88%E5%BB%BA%E7%AF%89%E9%85%8D%E7%AE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-2-D17-%E9%85%8D%E7%AE%A1%EF%BC%88%E5%BB%BA%E7%AF%89%E9%85%8D%E7%AE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "保温工事に使用する保温材の厚さは、管径によらず一定である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "保温材の厚さについて、記述は正しいですか。まるかばつを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q6.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。保温材の厚さ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q6.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "保温工事に使用する保温材の厚さは、管径によらず一定である。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.c03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる、正しい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q6.c04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ、誤り。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q6.c05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "保温材の厚さについて、記述は正しいですか。まるかばつを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.c06",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。記述は誤りです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q6.c07",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "記述は、管径によらず厚さは一定であるという内容でした。管の太さが違うと、熱を逃がす表面の大きさも変わります。保温材の厚さは、管径や使う条件に応じて決めます。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q6.c08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "保温材の厚さは、管の太さも考慮して選びます。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "正しい",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q6.c07"
+      ]
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "誤り",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q6.c07"
+      ]
+    }
+  ]
+}

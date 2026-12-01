@@ -1,0 +1,292 @@
+{
+  "question_id": "hokenshi-2024-annual-am-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-03a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-03seitou.pdf"
+  },
+  "original": {
+    "prompt": "令和元年（2019 年）における母子保健統計の各国のデータを比較したグラフを示す。\n　グラフが示すデータはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "妊産婦死亡率（出生10 万対）"
+      },
+      {
+        "label_official": "2",
+        "text": "新生児死亡率（出生千対）"
+      },
+      {
+        "label_official": "3",
+        "text": "乳児死亡率（出生千対）"
+      },
+      {
+        "label_official": "4",
+        "text": "合計特殊出生率"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "グラフが示すデータを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。母子保健統計の国際比較。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "令和元年、2019年、における母子保健統計の各国のデータを比較したグラフを示す。グラフが示すデータはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "5か国の値を比較した棒グラフです。日本は1.9、アメリカ合衆国は5.6、イタリアは2.8、フランスは3.6、スウェーデンは2.1です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。妊産婦死亡率、出生10万対。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q1.c06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。新生児死亡率、出生千対。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q1.c07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。乳児死亡率、出生千対。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q1.c08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。合計特殊出生率。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q1.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "グラフが示すデータを1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c10",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は、3番の、乳児死亡率、出生千対、という選択肢です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q1.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、乳児死亡率、出生千対、という内容でした。図の5か国の値は、出生千対の1歳未満児の死亡を示す乳児死亡率にあたる。日本の1.9は図の中で最も低く、アメリカ合衆国の5.6が最も高い。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q1.c12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、妊産婦死亡率、出生10万対、という内容でした。妊産婦死亡率は出生10万対で表す別の指標です。この図の率、日本1.9など、は出生千対の乳児死亡率にあたるため、単位と定義が合わない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q1.c13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、新生児死亡率、出生千対、という内容でした。新生児死亡率は生後4週未満の死亡で、乳児死亡に含まれるため乳児死亡率より小さくなる。日本の新生児死亡率は1を下回り、図の日本1.9より小さい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q1.c14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、合計特殊出生率という内容でした。合計特殊出生率は1人の女性が生涯に産む子ども数の推計で、日本は令和元年に1.36です。図の日本1.9とは合わず、死亡の率でもない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q1.c15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "同じ死亡率でも、誰の死亡を数え、何件を分母とするかを比べます。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "乳児死亡率（出生千対）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q1.c11"
+      ]
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "妊産婦死亡率（出生10 万対）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q1.c12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "新生児死亡率（出生千対）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q1.c13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "合計特殊出生率",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q1.c14"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "5か国の値を比較した棒グラフです。日本は1.9、アメリカ合衆国は5.6、イタリアは2.8、フランスは3.6、スウェーデンは2.1です。"
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/hokenshi/111-am-q1-figure.png"
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "public/images/questions/hokenshi/111-am-q1-figure.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q1.c11",
+      "kind": "compare",
+      "title": "母子保健統計の国際比較",
+      "rows": [
+        [
+          "乳児死亡率",
+          "出生1,000対の1歳未満の死亡"
+        ],
+        [
+          "新生児死亡率",
+          "出生1,000対の生後4週未満の死亡"
+        ],
+        [
+          "妊産婦死亡率",
+          "出生10万対の妊産婦死亡"
+        ]
+      ]
+    }
+  ]
+}

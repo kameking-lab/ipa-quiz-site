@@ -1,0 +1,289 @@
+{
+  "question_id": "hokenshi-2022-annual-pm-q23",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-03b_01.pdf#page=13",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-03seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "市の保健センターでは電話育児相談を行っており、必要に応じて地区担当保健師による家庭訪問につなげている。",
+    "conditions": [
+      "電話育児相談の内容で、地区担当保健師に家庭訪問を依頼する優先度が高いのはどれか。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "6か月の子どもの離乳食が進まない。"
+      },
+      {
+        "label_official": "2",
+        "text": "1歳0か月の子どもがまだひとり歩きをしない。"
+      },
+      {
+        "label_official": "3",
+        "text": "4か月の子どもの予防接種について教えてほしい。"
+      },
+      {
+        "label_official": "4",
+        "text": "2歳の子どもが言うことを聞かないので叩いてしまう。"
+      },
+      {
+        "label_official": "5",
+        "text": "育児の話ができる友達が欲しいが近所に子どもがいる家庭がない。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "電話育児相談の内容で、地区担当保健師に家庭訪問を依頼する優先度が高いものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q23.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。電話育児相談と家庭訪問。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q23.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "市の保健センターでは電話育児相談を行っており、必要に応じて地区担当保健師による家庭訪問につなげている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.c03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "電話育児相談の内容で、地区担当保健師に家庭訪問を依頼する優先度が高いのはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.c04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。6か月の子どもの離乳食が進まない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q23.c05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。1歳0か月の子どもがまだひとり歩きをしない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q23.c06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。4か月の子どもの予防接種について教えてほしい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q23.c07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。2歳の子どもが言うことを聞かないので叩いてしまう。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q23.c08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。育児の話ができる友達が欲しいが近所に子どもがいる家庭がない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q23.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "電話育児相談の内容で、地区担当保健師に家庭訪問を依頼する優先度が高いものを1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.c10",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は、4番の、2歳の子どもが言うことを聞かないので叩いてしまうという選択肢です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q23.c11",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、2歳の子どもが言うことを聞かないので叩いてしまうという内容でした。正答。子どものけがや再発のおそれを確かめ、保護者の困り事を含めて早期に支援します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q23.c12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、6か月の子どもの離乳食が進まないという内容でした。不正答。離乳食の進み方を聞き、まず電話で方法や相談先を案内できます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q23.c13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、1歳0か月の子どもがまだひとり歩きをしないという内容でした。不正答。発達の経過やほかの動作を確認します。ひとり歩きの情報だけでは、この設問で最優先の訪問にはなりません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q23.c14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、4か月の子どもの予防接種について教えてほしいという内容でした。不正答。接種時期や手続は、電話で確認して案内できる内容です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q23.c15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、育児の話ができる友達が欲しいが近所に子どもがいる家庭がないという内容でした。不正答。交流の希望には地域の親子の集いなどを案内できます。安全を確認すべき事例の対応が先です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q23.c16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "子どもの安全が心配な相談では、保護者の負担を聞くだけでなく、実際の状況を早く確かめます。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "2歳の子どもが言うことを聞かないので叩いてしまう。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q23.c11"
+      ]
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "6か月の子どもの離乳食が進まない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q23.c12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "1歳0か月の子どもがまだひとり歩きをしない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q23.c13"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "4か月の子どもの予防接種について教えてほしい。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q23.c14"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "育児の話ができる友達が欲しいが近所に子どもがいる家庭がない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q23.c15"
+      ]
+    }
+  ]
+}

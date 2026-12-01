@@ -1,0 +1,243 @@
+{
+  "question_id": "hokenshi-2023-annual-am-q54",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-03a_01.pdf#page=34",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-03seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "保健師が民生委員と一緒に自宅を訪問すると、Aさんはごみが散乱している居間に寝ていた。息子は「父親の夕食は自分が弁当を買ってきている。朝食や昼食は夕食の弁当の残りを食べている」と言う。Aさんは失禁がみられ、数週間入浴もしていないようであった。この事例への対応の緊急度を判断するための情報で最も重要なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Aさんの年金額"
+      },
+      {
+        "label_official": "2",
+        "text": "別居家族の有無"
+      },
+      {
+        "label_official": "3",
+        "text": "息子の健康状態"
+      },
+      {
+        "label_official": "4",
+        "text": "Aさんの栄養状態"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "この事例への対応の緊急度を判断するための情報で最も重要なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q54.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問54。高齢者の緊急度の判断。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q54.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "保健師が民生委員と一緒に自宅を訪問すると、エーさんはごみが散乱している居間に寝ていた。息子は父親の夕食は自分が弁当を買ってきている。朝食や昼食は夕食の弁当の残りを食べていると言う。エーさんは失禁がみられ、数週間入浴もしていないようであった。この事例への対応の緊急度を判断するための情報で最も重要なのはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q54.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーさんの年金額。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q54.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。別居家族の有無。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q54.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。息子の健康状態。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q54.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エーさんの栄養状態。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q54.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この事例への対応の緊急度を判断するための情報で最も重要なものを1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q54.c08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は、4番の、エーさんの栄養状態という選択肢です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q54.c09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、エーさんの栄養状態という内容でした。食事不足ややせから健康被害が疑われるため、栄養状態の確認が急がれます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q54.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、エーさんの年金額という内容でした。経済状況の把握には有用ですが、本人の生命・身体の危険を直接判断する情報ではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q54.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、別居家族の有無という内容でした。支援者を探す手掛かりにはなりますが、現在の身体状態を確認することが優先です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q54.c12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、息子の健康状態という内容でした。養護者への支援を考えるうえで必要でも、本人の緊急度には栄養状態が直接関係します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q54.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "心配な生活状況があるときは、まず本人の生命や身体の安全に直接関わる情報を確かめます。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "Aさんの栄養状態",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q54.c09"
+      ]
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Aさんの年金額",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q54.c10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "別居家族の有無",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q54.c11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "息子の健康状態",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q54.c12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "略語・ラベルの文字読み",
+      "reading": "エー"
+    }
+  ]
+}

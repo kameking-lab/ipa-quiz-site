@@ -1,0 +1,265 @@
+{
+  "question_id": "hokenshi-2024-annual-am-q7",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-03a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-03seitou.pdf"
+  },
+  "original": {
+    "prompt": "A 市では20 歳以上の女性を対象に骨粗鬆症検診を実施している。骨粗鬆症の効\n果的な早期発見のために、検診の受診を案内する通知のターゲットを絞り、個別に\n送付することとした。\n　通知を送付する対象で優先度が高いのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "大学生"
+      },
+      {
+        "label_official": "2",
+        "text": "骨粗鬆症の治療中断者"
+      },
+      {
+        "label_official": "3",
+        "text": "当該年度に50 歳を迎える者"
+      },
+      {
+        "label_official": "4",
+        "text": "特定健康診査の結果でBMI が25 以上の者"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "通知を送付する対象で優先度が高いものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q7.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。骨粗鬆症検診の案内。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q7.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エー市では20歳以上の女性を対象に骨粗鬆症検診を実施している。骨粗鬆症の効果的な早期発見のために、検診の受診を案内する通知のターゲットを絞り、個別に送付することとした。通知を送付する対象で優先度が高いのはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。大学生。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q7.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。骨粗鬆症の治療中断者。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q7.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。当該年度に50歳を迎える者。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q7.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。特定健康診査の結果でビー・エム・アイが25以上の者。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q7.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "通知を送付する対象で優先度が高いものを1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.c08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は、3番の、当該年度に50歳を迎える者という選択肢です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q7.c09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、当該年度に50歳を迎える者という内容でした。50歳は閉経前後に当たり、女性ホルモンの変化に伴う骨量低下に注意する時期です。早期発見を目的とした個別の受診案内の対象として、選択肢の中で最も適しています。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q7.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、大学生という内容でした。大学生は若年で、閉経前後の女性と比較すると骨粗鬆症の早期発見のための優先度は低い対象です。エー市の対象年齢に入ることだけで、通知の優先順位が高くなるわけではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q7.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、骨粗鬆症の治療中断者という内容でした。治療中断者は診断済みで、受療再開の働きかけが必要な人です。早期発見を目的とする検診案内の主対象ではない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q7.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、特定健康診査の結果でビー・エム・アイが25以上の者という内容でした。ビー・エム・アイ25以上であることだけを理由に、骨粗鬆症検診の案内対象として優先する根拠はありません。骨量低下では低体重などにも注意し、年齢や閉経状況を合わせて考えます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q7.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "検診は早期発見を目的とするので、骨量が減りやすい時期に参加を促します。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "当該年度に50 歳を迎える者",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q7.c09"
+      ]
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "大学生",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q7.c10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "骨粗鬆症の治療中断者",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q7.c11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "特定健康診査の結果でBMI が25 以上の者",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q7.c12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "略語・ラベルの文字読み",
+      "reading": "エー"
+    },
+    {
+      "literal": "BMI",
+      "meaning": "略語・ラベルの文字読み",
+      "reading": "ビー・エム・アイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q7.c09",
+      "kind": "compare",
+      "title": "骨粗鬆症検診の案内",
+      "rows": [
+        [
+          "閉経前後の未診断者",
+          "検診の案内"
+        ],
+        [
+          "診断済みで治療を中断した人",
+          "受療再開の支援"
+        ]
+      ]
+    }
+  ]
+}

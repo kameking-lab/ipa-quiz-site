@@ -1,0 +1,292 @@
+{
+  "question_id": "hokenshi-2022-annual-am-q37",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-03a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-03seitou.pdf"
+  },
+  "original": {
+    "prompt": "累積罹患率の計算に必要なのはどれか。2 つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "観察開始時点での患者数"
+      },
+      {
+        "label_official": "2",
+        "text": "各観察対象者の観察期間の総和"
+      },
+      {
+        "label_official": "3",
+        "text": "観察期間に新たに発生した患者数"
+      },
+      {
+        "label_official": "4",
+        "text": "観察開始時点での観察対象集団の人数"
+      },
+      {
+        "label_official": "5",
+        "text": "観察終了時点での観察対象集団の人数"
+      }
+    ],
+    "answer_official_label": "3／4"
+  },
+  "ask": {
+    "text": "累積罹患率の計算に必要なものを2つ選んでください。",
+    "direction": "correct",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q37.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問37。累積罹患率の構成。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q37.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "累積罹患率の計算に必要なのはどれか。2つ選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q37.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。観察開始時点での患者数。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q37.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。各観察対象者の観察期間の総和。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q37.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。観察期間に新たに発生した患者数。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q37.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。観察開始時点での観察対象集団の人数。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q37.c07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。観察終了時点での観察対象集団の人数。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q37.c08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "累積罹患率の計算に必要なものを2つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q37.c09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は、3番の、観察期間に新たに発生した患者数、4番の、観察開始時点での観察対象集団の人数という選択肢です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3／4"
+    },
+    {
+      "id": "q37.c10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、観察期間に新たに発生した患者数という内容でした。観察期間中に新たに発生した患者数が分子となります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q37.c11",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、観察開始時点での観察対象集団の人数という内容でした。観察開始時の対象集団の人数が分母となります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q37.c12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、観察開始時点での患者数という内容でした。開始時点ですでに患者である人数を新規発症者数としない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q37.c13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、各観察対象者の観察期間の総和という内容でした。人ごとの観察期間を合計する指標と区別する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q37.c14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、観察終了時点での観察対象集団の人数という内容でした。終了時の人数ではなく、開始時の対象集団を分母にする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q37.c15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "最初に病気を持たない集団を観察して、新たに発症した人の割合を求めます。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "観察期間に新たに発生した患者数",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q37.c10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "観察開始時点での観察対象集団の人数",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q37.c11"
+      ]
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "観察開始時点での患者数",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q37.c12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "各観察対象者の観察期間の総和",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q37.c13"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "観察終了時点での観察対象集団の人数",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q37.c14"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q37.c10",
+      "kind": "compare",
+      "title": "累積罹患率の構成",
+      "rows": [
+        [
+          "分母",
+          "観察開始時の対象者数"
+        ],
+        [
+          "分子",
+          "観察期間中の新規患者数"
+        ]
+      ]
+    }
+  ]
+}

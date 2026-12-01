@@ -1,0 +1,285 @@
+{
+  "question_id": "hokenshi-2022-annual-pm-q45",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-03b_01.pdf#page=28",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-03seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "人口約3,300人のA町にあるB地区は人口約200人で商店や飲食店が連なっている地域である。B地区は高齢化率50%で、独居高齢者世帯も多い。早朝、B地区で大規模火災が発生し、死者が1名、重傷者が2名出ている。",
+    "conditions": [
+      "A町は発災後すぐに災害対策本部を設置した。現在も延焼が続いている。",
+      "このときのA町の保健師の対応で適切なのはどれか。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "全戸訪問による健康調査"
+      },
+      {
+        "label_official": "2",
+        "text": "仮設住宅への移行計画の作成"
+      },
+      {
+        "label_official": "3",
+        "text": "避難行動要支援者の個別確認"
+      },
+      {
+        "label_official": "4",
+        "text": "広域災害・救急医療情報システム〈EMIS〉の医療情報管理"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "このときのA町の保健師の対応で適切なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q45.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問45。火災が続く間の保健対応。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q45.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "人口約3300人のエー町にあるビー地区は人口約200人で商店や飲食店が連なっている地域である。ビー地区は高齢化率50パーセントで、独居高齢者世帯も多い。早朝、ビー地区で大規模火災が発生し、死者が1名、重傷者が2名出ている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q45.c03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エー町は発災後すぐに災害対策本部を設置した。現在も延焼が続いている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q45.c04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "このときのエー町の保健師の対応で適切なのはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q45.c05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。全戸訪問による健康調査。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q45.c06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。仮設住宅への移行計画の作成。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q45.c07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。避難行動要支援者の個別確認。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q45.c08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。広域災害・救急医療情報システム、イー・エム・アイ・エス、の医療情報管理。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q45.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "このときのエー町の保健師の対応で適切なものを1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q45.c10",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は、3番の、避難行動要支援者の個別確認という選択肢です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q45.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、避難行動要支援者の個別確認という内容でした。正答。移動に支援が必要な人が危険な場所に残っていないか、早急に確認します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q45.c12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、全戸訪問による健康調査という内容でした。不正答。全戸への訪問は、火災が収束し安全に訪問できる段階で検討します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q45.c13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、仮設住宅への移行計画の作成という内容でした。不正答。仮設住宅への移行は、当面の避難先と安否を確保した後の課題です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q45.c14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、広域災害・救急医療情報システム、イー・エム・アイ・エス、の医療情報管理という内容でした。不正答。イー・エム・アイ・エスは医療機関の被災や稼働状況などの情報を共有する仕組みです。この場面で町の保健師が優先する住民の確認とは異なります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q45.c15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "延焼している間は、自力で避難するのが難しい人の安否と避難状況を優先して確かめます。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "避難行動要支援者の個別確認",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q45.c11"
+      ]
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "全戸訪問による健康調査",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q45.c12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "仮設住宅への移行計画の作成",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q45.c13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "広域災害・救急医療情報システム〈EMIS〉の医療情報管理",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q45.c14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "A",
+      "meaning": "略語・ラベルの文字読み",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "略語・ラベルの文字読み",
+      "reading": "ビー"
+    },
+    {
+      "literal": "EMIS",
+      "meaning": "略語・ラベルの文字読み",
+      "reading": "イー・エム・アイ・エス"
+    }
+  ]
+}

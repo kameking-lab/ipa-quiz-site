@@ -1,0 +1,257 @@
+{
+  "question_id": "hokenshi-2022-annual-pm-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-03b_01.pdf#page=7",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-03seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "一次予防はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "がん検診"
+      },
+      {
+        "label_official": "2",
+        "text": "母子健康手帳の交付"
+      },
+      {
+        "label_official": "3",
+        "text": "退院後の勤務時間の短縮"
+      },
+      {
+        "label_official": "4",
+        "text": "糖尿病患者への栄養指導"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "一次予防を1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。予防活動の段階。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "一次予防はどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。がん検診。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q1.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。母子健康手帳の交付。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q1.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。退院後の勤務時間の短縮。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q1.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。糖尿病患者への栄養指導。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q1.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "一次予防を1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は、2番の、母子健康手帳の交付という選択肢です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q1.c09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、母子健康手帳の交付という内容でした。正答。妊娠期から健診や保健指導につなぎ、母子の健康を守る取組です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q1.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、がん検診という内容でした。不正答。がん検診は病変の早期発見を目的とする二次予防です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q1.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、退院後の勤務時間の短縮という内容でした。不正答。退院後の勤務調整は生活や職場への復帰を支える三次予防です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q1.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、糖尿病患者への栄養指導という内容でした。不正答。すでに糖尿病を発症した人の栄養管理は重症化や合併症の予防に当たります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q1.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "病気が起きる前に健康を守る取組が1次予防です。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "母子健康手帳の交付",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q1.c09"
+      ]
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "がん検診",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q1.c10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "退院後の勤務時間の短縮",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q1.c11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "糖尿病患者への栄養指導",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q1.c12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q1.c09",
+      "kind": "compare",
+      "title": "予防活動の段階",
+      "rows": [
+        [
+          "1次予防",
+          "発症を防ぐ"
+        ],
+        [
+          "2次予防",
+          "早期発見・早期対応"
+        ],
+        [
+          "3次予防",
+          "再発や障害などを抑える"
+        ]
+      ]
+    }
+  ]
+}

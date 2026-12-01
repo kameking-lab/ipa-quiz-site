@@ -1,0 +1,356 @@
+{
+  "question_id": "hokenshi-2022-annual-pm-q27",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-03b_01.pdf#page=17",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-03seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "令和2年（2020年）の人口動態統計における20歳以上の年齢別死亡原因を以下に示す。",
+    "conditions": [
+      "年齢 | 第1位 | 第2位 | 第3位\n--- | --- | --- | ---\n20～24 | A | B | C\n25～29 | A | C | B\n30～34 | A | C | B\n35～39 | A | C | D\n40～44 | C | A | D\n45～49 | C | A | D\n50～54 | C | D | A\n55～59 | C | D | E\n60～64 | C | D | E\n65～69 | C | D | E\n70～74 | C | D | E\n75～79 | C | D | E\n80～84 | C | D | E\n85～89 | C | D | 老衰\n90～94 | D | 老衰 | C\n95～99 | 老衰 | D | C\n100歳以上 | 老衰 | D | 肺炎",
+      "不慮の事故はどれか。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "A"
+      },
+      {
+        "label_official": "2",
+        "text": "B"
+      },
+      {
+        "label_official": "3",
+        "text": "C"
+      },
+      {
+        "label_official": "4",
+        "text": "D"
+      },
+      {
+        "label_official": "5",
+        "text": "E"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "不慮の事故を1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q27.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問27。年齢別死亡原因の順位。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q27.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "令和2年、2020年、の人口動態統計における20歳以上の年齢別死亡原因を以下に示す。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q27.c03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "年齢、第1位、第2位、第3位。20から24、エー、ビー、シー。25から29、エー、シー、ビー。30から34、エー、シー、ビー。35から39、エー、シー、ディー。40から44、シー、エー、ディー。45から49、シー、エー、ディー。50から54、シー、ディー、エー。55から59、シー、ディー、イー。60から64、シー、ディー、イー。65から69、シー、ディー、イー。70から74、シー、ディー、イー。75から79、シー、ディー、イー。80から84、シー、ディー、イー。85から89、シー、ディー、老衰。90から94、ディー、老衰、シー。95から99、老衰、ディー、シー。100歳以上、老衰、ディー、肺炎。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q27.c04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "不慮の事故はどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q27.c05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q27.c06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ビー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q27.c07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。シー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q27.c08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ディー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q27.c09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。イー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q27.c10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "不慮の事故を1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q27.c11",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は、2番の、ビーという選択肢です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q27.c12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、ビーという内容でした。正答。20から24歳で第2位、25から34歳で第3位のビーが不慮の事故です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q27.c13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、エーという内容でした。不正答。エーは20歳代などで第1位に現れる自殺です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q27.c14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、シーという内容でした。不正答。シーは中年期以降の多くの年齢階級で第1位となる悪性新生物です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q27.c15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、ディーという内容でした。不正答。ディーは90から94歳で第1位となる心疾患です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q27.c16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、イーという内容でした。不正答。イーは55から84歳の第3位として示される脳血管疾患です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q27.c17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "年齢が変わると死因の順位が変わることを手がかりに、表の記号を読み取ります。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "B",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q27.c12"
+      ]
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "A",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q27.c13"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "C",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q27.c14"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "D",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q27.c15"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "E",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q27.c16"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "略語・ラベルの文字読み",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "略語・ラベルの文字読み",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "略語・ラベルの文字読み",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "略語・ラベルの文字読み",
+      "reading": "ディー"
+    },
+    {
+      "literal": "E",
+      "meaning": "略語・ラベルの文字読み",
+      "reading": "イー"
+    },
+    {
+      "literal": "～",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "|",
+      "meaning": "区切り",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q27.c12",
+      "kind": "compare",
+      "title": "年齢別死亡原因の順位",
+      "rows": [
+        [
+          "20～24歳",
+          "不慮の事故は第2位"
+        ],
+        [
+          "25～34歳",
+          "不慮の事故は第3位"
+        ]
+      ]
+    }
+  ]
+}

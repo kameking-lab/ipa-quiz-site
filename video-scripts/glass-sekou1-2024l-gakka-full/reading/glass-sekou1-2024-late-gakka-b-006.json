@@ -1,0 +1,241 @@
+{
+  "question_id": "glass-sekou1-2024-late-gakka-b-006",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B58-ガラス施工（ガラス工事作業）-1級-学科試験問題.pdf#page=5",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B58-ガラス施工（ガラス工事作業）-1級-学科試験正解表.pdf"
+  },
+  "original": {
+    "prompt": "文中の（　）内に当てはまる数値として、正しいものはどれか。",
+    "conditions": [
+      "建築工事標準仕様書(JASS)によれば、板ガラスの切欠きにおいて、面積（　）m²以上のものについては、切欠きを施してはならないとされている。"
+    ],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "1.5"
+      },
+      {
+        "label_official": "ロ",
+        "text": "2.5"
+      },
+      {
+        "label_official": "ハ",
+        "text": "3.5"
+      },
+      {
+        "label_official": "ニ",
+        "text": "4.5"
+      }
+    ],
+    "answer_official_label": "ロ"
+  },
+  "ask": {
+    "text": "建築工事標準仕様書で、切欠きをしてはならない板ガラスの面積の下限を1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q31.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。板ガラスの切欠き。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q31.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "文中の空欄内に当てはまる数値として、正しいものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q31.c03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "建築工事標準仕様書、ジャス、によれば、板ガラスの切欠きにおいて、面積空欄平方メートル以上のものについては、切欠きを施してはならないとされている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q31.c04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、1.5。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q31.c05",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ、2.5。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q31.c06",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ、3.5。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q31.c07",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ、4.5。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q31.c08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築工事標準仕様書で、切欠きをしてはならない板ガラスの面積の下限を1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q31.c09",
+      "role": "reveal",
+      "source_ref": "choices[ロ]",
+      "say": "正解はロ。2.5という選択肢です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q31.c10",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロの選択肢は、2.5という内容でした。切欠きは、板の一部を縁から切り取る加工です。建築工事標準仕様書で問われている禁止の境界は、2.5平方メートル以上です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q31.c11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "板ガラスの切欠き禁止は、2.5平方メートルを含む以上の範囲です。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "1.5",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q31.c10"
+      ]
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "correct",
+      "judgement_span": "2.5",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q31.c10"
+      ]
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "3.5",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q31.c10"
+      ]
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "4.5",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q31.c10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "（　）",
+      "meaning": "解答を入れる箇所",
+      "reading": "空欄"
+    },
+    {
+      "literal": "m²",
+      "meaning": "単位",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "JASS",
+      "meaning": "名称または識別記号",
+      "reading": "ジャス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q31.c10",
+      "kind": "compare",
+      "title": "板ガラスの切欠き",
+      "rows": [
+        [
+          "面積の境界",
+          "2.5 m²以上"
+        ],
+        [
+          "規定",
+          "切欠きを施してはならない"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "question_id": "glass-sekou1-2024-late-gakka-a-018",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B58-ガラス施工（ガラス工事作業）-1級-学科試験問題.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B58-ガラス施工（ガラス工事作業）-1級-学科試験正解表.pdf"
+  },
+  "original": {
+    "prompt": "日本産業規格(JIS)によれば、サッシの気密性は、等級がA－1よりもA－4の方が低い。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "サッシの気密等級について、記述は正しいですか。まるかばつを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q18.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。サッシの気密等級。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q18.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "日本産業規格、ジス、によれば、サッシの気密性は、等級がエーの1よりもエーの4の方が低い。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.c03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる、正しい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q18.c04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ、誤り。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q18.c05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "サッシの気密等級について、記述は正しいですか。まるかばつを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.c06",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。記述は誤りです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q18.c07",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "記述は、サッシの気密性はエーの1よりもエーの4の方が低いという内容でした。気密性は、空気の漏れにくさを表します。日本産業規格では、エーの4の方がエーの1よりも空気が漏れにくい等級です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q18.c08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "この気密等級では、数字が大きい方が空気を通しにくくなります。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "正しい",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q18.c07"
+      ]
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "誤り",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q18.c07"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A－1",
+      "meaning": "規格の等級",
+      "reading": "エーの1"
+    },
+    {
+      "literal": "A－4",
+      "meaning": "規格の等級",
+      "reading": "エーの4"
+    },
+    {
+      "literal": "JIS",
+      "meaning": "名称または識別記号",
+      "reading": "ジス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q18.c07",
+      "kind": "compare",
+      "title": "サッシの気密等級",
+      "rows": [
+        [
+          "A－1とA－4",
+          "気密性はA－4の方が高い"
+        ],
+        [
+          "気密性",
+          "空気の漏れにくさ"
+        ]
+      ]
+    }
+  ]
+}
