@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。固定部でアイブイ電線を直角に曲げる時は、屈曲部の内側の半径を電線直径の2倍の値とするという選択肢です。",
+      "say": "正解はニ。曲げの内側の半径を電線の直径の二倍にするのは誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -123,7 +123,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "内側半径を電線直径の2倍とする指定が誤りで、適切な曲げ半径を確保します。",
+      "say": "曲げ半径は、曲げた電線の内側の丸みです。ニは、固定部でアイブイ電線を直角に曲げるとき、半径を電線直径の二倍としました。半径が小さすぎる曲げは、導体や絶縁体を傷めます。適した半径を確保して曲げます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。電圧や用途の違う回路を区分して配線するのは適切です。",
+      "say": "イは高圧の主回路と低圧の制御回路を分ける方法でした。役割と電圧の違う線を分け、取り違えなどを防ぎます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。直流と交流を区分することで、誤接続などを防ぎやすくなります。",
+      "say": "ロは直流と交流の回路を分ける方法でした。電気の流れ方の違う回路を別に扱うと、誤接続を避けやすくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。端子や接続部へ無理な張力をかけないための配慮です。",
+      "say": "ハは接続部に引っ張る力がかからないよう、線にゆとりを取る方法でした。端子に余計な力をかけないためです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -167,7 +167,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "回路の区分とともに、接続部の張力や電線の曲げ方にも注意します。",
+      "say": "配線を傷めないよう、曲げは十分な丸みを取り、接続部には引っ張る力をかけません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -241,6 +241,28 @@
       "literal": "IV",
       "meaning": "定格または機器を表す文字記号",
       "reading": "アイブイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-4",
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "compare",
+      "title": "配線に無理な力をかけない",
+      "rows": [
+        [
+          "曲げる場所",
+          "適した曲げ半径を確保"
+        ],
+        [
+          "接続する場所",
+          "線にゆとりを取る"
+        ]
+      ]
     }
   ]
 }

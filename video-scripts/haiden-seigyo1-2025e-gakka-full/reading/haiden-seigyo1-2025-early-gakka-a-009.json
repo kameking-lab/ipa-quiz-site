@@ -85,7 +85,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。揚貨装置の玉掛け用ロープの安全係数は六以上です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -96,7 +96,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "揚貨装置の玉掛け用ワイヤロープには安全係数6以上が求められます。つり荷を支持するロープの用途と、要求される強度の余裕を対応させます。",
+      "say": "玉掛けは、荷をつり上げるためにロープなどで掛ける作業です。問題文は、ワイヤロープの安全係数を六以上としていました。安全係数は、ロープが切れる荷重と、使うときにかかる最大荷重の比です。規則は、その比が六以上になる余裕を求めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -106,7 +106,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "安全係数の基準は、ワイヤロープを使う用途と併せて押さえましょう。",
+      "say": "つり荷のロープには、使うときの荷重に対して切れないだけの十分な余裕を取ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -119,7 +119,7 @@
       "verdict": "correct",
       "judgement_span": "労働安全衛生法関係法令によれば、揚貨装置の玉掛けに用いるワイヤロープの安全係数は、6以上でなければならない。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-1"
       ]
@@ -151,6 +151,23 @@
     {
       "claim": "労働安全衛生規則第469条（揚貨装置の玉掛用ワイヤロープ）",
       "source": "https://www.mhlw.go.jp/web/t_doc?dataId=74003000&dataType=0&pageNo=9"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "玉掛け用ワイヤロープの強さ",
+      "rows": [
+        [
+          "安全係数",
+          "切断荷重と最大使用荷重の比"
+        ],
+        [
+          "必要な値",
+          "6以上"
+        ]
+      ]
     }
   ]
 }

@@ -144,7 +144,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。1番89、2番52、3番51です。",
+      "say": "正解はハ。断路器が八十九、交流遮断器が五十二、過電流継電器が五十一です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -155,7 +155,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "1番の断路器は89、2番の交流遮断器は52、3番の過電流継電器は51です。3番は変流器から電流を受け、アイに大なり記号が過電流を示します。",
+      "say": "単線接続図は、機器のつながりを一本の線で簡略に示します。ハでは、一番の断路器が八十九、二番の交流遮断器が五十二です。三番は変流器から電流を受け、設定より大きいと動作する過電流継電器なので五十一です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -166,7 +166,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。1番は断路器、2番は交流遮断器です。3番は電流が設定値を超えると動作する過電流継電器で、方向性地絡継電器の67ではありません。",
+      "say": "イは三番を六十七としていました。この番号は、地絡の電流が流れる方向も判断する継電器に対応します。三番の記号は、電流の大きさが設定を超えることを示します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -177,7 +177,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "単線接続図の機器は、図記号で種類を見分けてから制御器具番号と対応させます。",
+      "say": "機器の動きが何かを図から読んで、断路、交流遮断、過電流の番号と結び付けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -304,6 +304,34 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "asset_path": "/questions/haiden-seigyo1/2025-early/b23.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-3",
+        "reason-1"
+      ],
+      "kind": "table",
+      "title": "制御器具番号",
+      "rows": [
+        [
+          "89",
+          "断路器"
+        ],
+        [
+          "52",
+          "交流遮断器"
+        ],
+        [
+          "51",
+          "過電流継電器"
+        ],
+        [
+          "67",
+          "方向性地絡継電器"
+        ]
+      ]
     }
   ]
 }

@@ -88,7 +88,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。エーは百五度、イーは百二十度、エイチは百八十度です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -99,7 +99,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "設問の耐熱クラスはエーが105度、イーが120度、エイチが180度に対応します。絶縁材料の耐熱性を示す区分として、文字と温度を対応させます。",
+      "say": "電気絶縁とは、電気を流したくない所へ流さないようにすることです。問題文は、その絶縁が連続して使える温度の区分を三つ挙げました。日本産業規格の対応は、エーが百五度、イーが百二十度、エイチが百八十度です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -109,7 +109,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "耐熱クラスの文字は、絶縁に使える温度の区分を表します。",
+      "say": "絶縁の耐熱クラスは、材料を長く使う温度の目安です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -122,7 +122,7 @@
       "verdict": "correct",
       "judgement_span": "日本産業規格（JIS）によれば、電気絶縁の耐熱クラスの指定文字において、Aは105℃、Eは120℃、Hは180℃の推奨最高連続使用温度（℃）を表す。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-1"
       ]
@@ -173,6 +173,27 @@
       "literal": "H",
       "meaning": "問題中の文字記号",
       "reading": "エイチ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "絶縁の耐熱クラス",
+      "rows": [
+        [
+          "A",
+          "105 ℃"
+        ],
+        [
+          "E",
+          "120 ℃"
+        ],
+        [
+          "H",
+          "180 ℃"
+        ]
+      ]
     }
   ]
 }

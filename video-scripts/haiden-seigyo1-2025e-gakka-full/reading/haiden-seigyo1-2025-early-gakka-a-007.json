@@ -108,7 +108,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつ。切欠きが急な一番の方が、引っ張ったとき弱くなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -119,7 +119,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "切欠き底部では、引っ張る力による応力が集中します。1番は切欠き側面の傾斜が急なので、2番より応力が集中しやすく、1番の方が強いという記述は誤りです。",
+      "say": "切欠きは、材料の表面を削ったくぼみです。問題文は、底の丸みや最も細い直径が同じなら、一番の方が強いと述べていました。一番はくぼみの側面の傾きが急です。力が狭い場所に集まりやすくなり、切欠きの底から壊れやすくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -129,7 +129,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "切欠き底部の応力集中は、底部半径だけでなく切欠きの形状にも左右されます。",
+      "say": "細い部分の直径が同じでも、切欠きの形で力の集中が変わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -152,7 +152,7 @@
       "verdict": "correct",
       "judgement_span": "丸鋼材を図のように①、②の形状で切欠き、両端を引張った場合、引張強度が大きいのは①である。ただし、丸鋼材のサイズ・材質、切欠き底部曲率半径r、及びa寸法（直径）は同一とする。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-2"
       ]
@@ -196,6 +196,23 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "asset_path": "/questions/haiden-seigyo1/2025-early/a07.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-2",
+      "kind": "compare",
+      "title": "丸鋼の切欠き",
+      "rows": [
+        [
+          "形状1",
+          "側面が急で力が集中しやすい"
+        ],
+        [
+          "形状2",
+          "側面が比較的なだらか"
+        ]
+      ]
     }
   ]
 }

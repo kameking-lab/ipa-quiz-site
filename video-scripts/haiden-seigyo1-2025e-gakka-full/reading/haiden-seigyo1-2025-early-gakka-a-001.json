@@ -83,7 +83,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。磁界を作る方法で四つに分けます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -94,7 +94,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "界磁巻線と電機子回路の接続や、界磁への電源の与え方によって分類します。直巻、分巻、他励、複巻は、その代表的な励磁方式です。",
+      "say": "励磁とは、コイルなどで電動機の磁界を作ることです。問題文は、直巻、分巻、他励、複巻を挙げました。直巻は磁界のコイルを回転側の回路と直列につなぎ、分巻は並列にします。他励は別の電源を使い、複巻は直巻と分巻を合わせます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -104,7 +104,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "直流電動機の分類は、界磁に電流を流す仕組みで決まります。",
+      "say": "回転側の回路と、磁界を作るコイルがどうつながるかを考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -117,7 +117,7 @@
       "verdict": "correct",
       "judgement_span": "直流電動機は、基本的に励磁方式によって直巻、分巻、他励及び複巻に分類される。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-1"
       ]
@@ -148,6 +148,31 @@
       "literal": "・",
       "meaning": "列挙の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "term_list",
+      "title": "直流電動機の4つの励磁方式",
+      "rows": [
+        [
+          "直巻",
+          "電機子と直列"
+        ],
+        [
+          "分巻",
+          "電機子と並列"
+        ],
+        [
+          "他励",
+          "別電源"
+        ],
+        [
+          "複巻",
+          "直巻と分巻を併用"
+        ]
+      ]
     }
   ]
 }
