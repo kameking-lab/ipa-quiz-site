@@ -1,0 +1,226 @@
+{
+  "question_id": "shobo-setsubishi-kou5-2026-published-q12",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.shoubo-shiken.or.jp/pdf_files/shoubou_kou.pdf#page=5",
+    "answer_url": "https://www.shoubo-shiken.or.jp/pdf_files/shoubou_kou.pdf#page=25",
+    "law_reference_date": null
+  },
+  "original": {
+    "prompt": "避難器具の設置個数を算出する場合、算定基準となる人員数を2倍に読み替えることができる条件で、次の文中の【】に当てはまる語句及び数の組合せとして、消防法令上、正しいものはどれか。",
+    "conditions": [
+      "「特定主要構造部を【ア】としたものであり、かつ、直通階段を【イ】としたものが【ウ】以上設けられていること。」"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "耐火構造特別避難階段 1"
+      },
+      {
+        "label_official": "2",
+        "text": "耐火構造避難階段又は特別避難階段 2"
+      },
+      {
+        "label_official": "3",
+        "text": "耐火構造又は準耐火構造避難階段 2"
+      },
+      {
+        "label_official": "4",
+        "text": "耐火構造又は準耐火構造避難階段又は特別避難階段 1"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "算定基準の人員を2倍にできる条件について、消防法令上、正しい組合せはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。避難器具の設置個数。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "避難器具の設置個数を算出する場合、算定基準となる人員数を2倍に読み替えることができる条件で、次の文中の空欄に当てはまる語句及び数の組合せとして、消防法令上、正しいものはどれか。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "特定主要構造部を空欄アとしたものであり、かつ、直通階段を空欄イとしたものが空欄ウ以上設けられていること。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s4",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、空欄アは耐火構造、空欄イは特別避難階段、空欄ウは1。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s5",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、空欄アは耐火構造、空欄イは避難階段又は特別避難階段、空欄ウは2。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s6",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、空欄アは耐火構造又は準耐火構造、空欄イは避難階段、空欄ウは2。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s7",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、空欄アは耐火構造又は準耐火構造、空欄イは避難階段又は特別避難階段、空欄ウは1。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "算定基準の人員を2倍にできる条件について、消防法令上、正しい組合せはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s9",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。空欄アは耐火構造、空欄イは避難階段又は特別避難階段、空欄ウは2です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "特定主要構造部が耐火構造で、避難階段又は特別避難階段とした直通階段が2以上ある。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。耐火構造の条件は合うが、直通階段が1以上という条件では不足する。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。直通階段の数は合うが、準耐火構造まで含める点が設問の緩和条件に合いません。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。準耐火構造を含める点と、直通階段が1以上とする点の両方が条件に合いません。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "特定主要構造部、直通階段の種類、階段の数の三つをすべて確認します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "耐火構造特別避難階段 1",
+      "error_span": "耐火構造特別避難階段 1",
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "耐火構造避難階段又は特別避難階段 2",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "耐火構造又は準耐火構造避難階段 2",
+      "error_span": "耐火構造又は準耐火構造避難階段 2",
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "耐火構造又は準耐火構造避難階段又は特別避難階段 1",
+      "error_span": "耐火構造又は準耐火構造避難階段又は特別避難階段 1",
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "次の文中の【】",
+      "meaning": "空欄の参照",
+      "reading": "次の文中の空欄"
+    },
+    {
+      "literal": "【ア】",
+      "meaning": "穴埋めのラベル",
+      "reading": "空欄ア"
+    },
+    {
+      "literal": "【イ】",
+      "meaning": "穴埋めのラベル",
+      "reading": "空欄イ"
+    },
+    {
+      "literal": "【ウ】",
+      "meaning": "穴埋めのラベル",
+      "reading": "空欄ウ"
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "question_id": "shobo-setsubishi-kou5-2026-published-q15",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.shoubo-shiken.or.jp/pdf_files/shoubou_kou.pdf#page=7",
+    "answer_url": "https://www.shoubo-shiken.or.jp/pdf_files/shoubou_kou.pdf#page=25"
+  },
+  "original": {
+    "prompt": "工業材料として使用されるアルミニウムを鉄材と比較した場合の長所として、最も不適当なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "軽量である。"
+      },
+      {
+        "label_official": "2",
+        "text": "耐熱性がよい。"
+      },
+      {
+        "label_official": "3",
+        "text": "大気中で使用される場合、耐食性がよい。"
+      },
+      {
+        "label_official": "4",
+        "text": "加工が容易である。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "鉄材と比較したアルミニウムの長所として、最も不適当なものはどれですか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。アルミニウムの性質。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "工業材料として使用されるアルミニウムを鉄材と比較した場合の長所として、最も不適当なものは選択肢のうちどれか。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、軽量である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、耐熱性がよい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、大気中で使用される場合、耐食性がよい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、加工が容易である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "鉄材と比較したアルミニウムの長所として、最も不適当なものはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s8",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。耐熱性がよいです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s9",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "アルミニウムは鉄材より耐熱性が優れるとはいえず、この肢が長所として不適切です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。アルミニウムは鉄材より密度が小さく軽量であり、長所として適切な説明です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。表面の酸化皮膜により大気中で耐食性を持つことは、長所として適切です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。加工が容易であることはアルミニウムの長所であり、原問の不適切なものではありません。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "軽さや耐食性は、高温での強さとは別の性質です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "軽量である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "耐熱性がよい。",
+      "error_span": "耐熱性がよい。",
+      "reason_mode": "brief",
+      "covered_by": "s9"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "大気中で使用される場合、耐食性がよい。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "加工が容易である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "次のうち",
+      "meaning": "選択肢を指す参照",
+      "reading": "選択肢のうち"
+    }
+  ]
+}
