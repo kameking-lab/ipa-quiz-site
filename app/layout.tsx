@@ -278,7 +278,7 @@ export default function RootLayout({
 
                 </HomeFooterNavigation>
 
-                <AppStorePromo className="print:hidden mt-4" />
+                <AppStorePromo className="print:hidden mt-4" hideOnHome />
                 <SourceRelationshipFooter />
               </div>
             </footer>

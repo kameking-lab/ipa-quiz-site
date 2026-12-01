@@ -1,10 +1,15 @@
 import { act, cleanup, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+const nav = vi.hoisted(() => ({ pathname: "/q/ap" }));
+vi.mock("next/navigation", () => ({ usePathname: () => nav.pathname }));
 import { AppStorePromo } from "@/components/app-store/AppStorePromo";
 import { APP_STORE, appStoreItunesMetadata } from "@/lib/app-store";
 
 afterEach(() => {
   cleanup();
+  nav.pathname = "/q/ap";
+  vi.unstubAllGlobals();
   delete (window as unknown as { Capacitor?: unknown }).Capacitor;
 });
 
@@ -63,5 +68,21 @@ describe("App Store promo", () => {
       await act(async () => root?.unmount());
       observer.disconnect();
     }
+  });
+
+  it("is not shown to Android visitors (there is only an iPhone app)", () => {
+    vi.stubGlobal("navigator", { ...navigator, userAgent: "Mozilla/5.0 (Linux; Android 15) Chrome/140 Mobile" });
+    render(<AppStorePromo />);
+    expect(screen.queryByRole("link")).toBeNull();
+  });
+
+  it("does not repeat the footer badge on the home page", () => {
+    nav.pathname = "/";
+    const { unmount } = render(<AppStorePromo hideOnHome />);
+    expect(screen.queryByRole("link")).toBeNull();
+    unmount();
+    nav.pathname = "/settings";
+    render(<AppStorePromo hideOnHome />);
+    expect(screen.getByRole("link", { name: "過去問AIをApp Storeでダウンロード" })).toBeInTheDocument();
   });
 });

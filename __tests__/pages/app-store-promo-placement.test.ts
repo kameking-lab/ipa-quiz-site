@@ -15,8 +15,10 @@ function promoPlacement(path: string, component = "AppStorePromo") {
   expect(promos).toHaveLength(1);
   const promo = promos[0];
   // Each surface uses its shared promo, with print suppression and no extra copy.
-  expect(promo.attributes.properties).toHaveLength(1);
-  const className = promo.attributes.properties[0];
+  // The footer may also opt out on the home page, where the body already shows the badge.
+  const props = promo.attributes.properties.filter(p => !(ts.isJsxAttribute(p) && p.name.getText(source) === "hideOnHome"));
+  expect(props).toHaveLength(1);
+  const className = props[0];
   expect(ts.isJsxAttribute(className) && className.name.getText(source) === "className"
     && className.initializer?.getText(source).includes("print:hidden")).toBe(true);
   return { source, promo, parent: promo.parent };
@@ -24,7 +26,8 @@ function promoPlacement(path: string, component = "AppStorePromo") {
 
 describe("App Store badge placement", () => {
   it("keeps the footer badge outside the collapsible site navigation", () => {
-    const { source, parent } = promoPlacement("app/layout.tsx");
+    const { source, promo, parent } = promoPlacement("app/layout.tsx");
+    expect(promo.attributes.properties.some(p => ts.isJsxAttribute(p) && p.name.getText(source) === "hideOnHome")).toBe(true);
     expect(ts.isJsxElement(parent) && parent.openingElement.tagName.getText(source)).toBe("div");
     const footer = parent.parent;
     expect(ts.isJsxElement(footer) && footer.openingElement.tagName.getText(source)).toBe("footer");
