@@ -177,7 +177,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。記述イと記述ハと記述ニです。",
+      "say": "正解は四番。溶栓の合金、安全弁の取付け、破裂板についてのイ、ハ、ニです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -188,7 +188,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "記述イ。溶栓は温度が上がると溶けて開口する可溶合金を利用する。ビスマスやスズはその材料に用いられる。記述ハ。入口を水平配管の上側から取り出し、弁軸を鉛直にして点検可能な位置に設けるのは適切な取付け方である。記述ニ。所定の圧力差で破裂板を作動させて設備を保護する。過圧だけでなく、負圧に対する保護に用いるものもある。記述ロ。ばね式安全弁は流体の圧力とばねの力で開閉する。液体に対して一切使用できないという説明は誤りである。",
+      "say": "保安装置は、温度や圧力が危険な状態になったときに設備を守ります。イの溶栓は、一定の温度で溶ける合金の栓です。材料にはビスマスやスズが使われます。ハは、水平な管の上から分け、弁の軸を縦にして点検できる場所に付ける例です。出題の条件では、この取付けが適切です。ニの破裂板は、決まった圧力差で開いて圧力を逃がす板です。圧力が高すぎる場合に加え、内部の圧力が外部より低い場合に使うものもあります。ロは、ばね式の安全弁を気体だけに限っています。流体がばねを押す力を利用するため、液体向けの弁もあります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -199,7 +199,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "保安装置は、何を検知してどのように作動するかで区別します。",
+      "say": "温度で開くのが溶栓で、流体の圧力を使って開く装置には安全弁や破裂板があります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -211,8 +211,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ",
-      "error_span": "イ、ロ",
+      "judgement_span": "ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -227,8 +227,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ロ、ニ",
-      "error_span": "ロ、ニ",
+      "judgement_span": "ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -243,8 +243,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ロ、ハ、ニ",
-      "error_span": "ロ、ハ、ニ",
+      "judgement_span": "ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -257,6 +257,28 @@
     {
       "claim": "記述イ。溶栓は温度が上がると溶けて開口する可溶合金を利用する。ビスマスやスズはその材料に用いられる。記述ハ。入口を水平配管の上側から取り出し、弁軸を鉛直にして点検可能な位置に設けるのは適切な取付け方である。記述ニ。所定の圧力差で破裂板を作動させて設備を保護する。過圧だけでなく、負圧に対する保護に用いるものもある。記述ロ。ばね式安全弁は流体の圧力とばねの力で開閉する。液体に対して一切使用できないという説明は誤りである。",
       "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "compare",
+      "title": "保安装置が作動する条件",
+      "rows": [
+        [
+          "溶栓",
+          "温度が上がり合金が溶ける"
+        ],
+        [
+          "ばね式安全弁",
+          "流体の圧力でばねに打ち勝つ"
+        ],
+        [
+          "破裂板",
+          "所定の圧力差で板が開く"
+        ]
+      ],
+      "caption": "保護の引き金になる量を確認"
     }
   ]
 }

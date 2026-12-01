@@ -179,7 +179,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。記述イと記述ハです。",
+      "say": "正解は二番。事故の起きやすさと影響を評価するイと、原因を掘り下げるエフ・ティー・エーのハです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -190,7 +190,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "記述イ。リスクを発生の起こりやすさと影響の大きさから評価し、基準と照合して対策の必要性を決める手順である。記述ハ。エフ・ティー・エーは望ましくない頂上事象から原因を分解する方法で、故障確率等を使った発生確率の計算にも用いられる。記述ロ。手法によって着目点が異なるため、同じプラントに複数の手法を組み合わせて危険源を特定できる。記述ニ。決められたガイドワードで運転条件のずれを調べるのはエイチ・エー・ゼット・オー・ピーの特徴である。ワットイフは、もしからなら、の問いを用いて検討する。",
+      "say": "安全管理でいうリスクは、悪いことが起きる可能性と、起きたときの影響を合わせたものです。イでは、その二つでリスクを見積もり、決めておいた基準と比べて対策の要否を決めます。ハのエフ・ティー・エーは、防ぎたい事故から出発し、原因を樹形図のように分けます。部品の故障確率などを使えば、事故の確率を見積もれます。ロは、同じ設備で危険源を見つける手法を併用できないとしています。手法で見つけやすい危険は異なり、組み合わせられます。ニの決まった言葉で操業のずれを調べるやり方は、ハゾップです。ワットイフでは、もしこうなったらどうなるか、と質問を作ります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -203,7 +203,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "リスクは発生の可能性と結果の大きさを合わせて評価します。",
+      "say": "エフ・ティー・エーは事故から原因をたどり、ハゾップは決まった言葉から運転のずれを探します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -215,8 +215,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ",
-      "error_span": "イ、ロ",
+      "judgement_span": "ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -231,8 +231,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ハ、ニ",
-      "error_span": "ハ、ニ",
+      "judgement_span": "ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -240,7 +240,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ、ニ",
-      "error_span": "イ、ロ、ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -248,7 +248,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ロ、ハ、ニ",
-      "error_span": "ロ、ハ、ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -283,6 +283,28 @@
     {
       "claim": "記述イ。リスクを発生の起こりやすさと影響の大きさから評価し、基準と照合して対策の必要性を決める手順である。記述ハ。FTAは望ましくない頂上事象から原因を分解する方法で、故障確率等を使った発生確率の計算にも用いられる。記述ロ。手法によって着目点が異なるため、同じプラントに複数の手法を組み合わせて危険源を特定できる。記述ニ。決められたガイドワードで運転条件のずれを調べるのはHAZOPの特徴である。What-ifは「もし〜なら」の問いを用いて検討する。",
       "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "compare",
+      "title": "安全性を調べる手法",
+      "rows": [
+        [
+          "FTA",
+          "事故から原因にさかのぼる"
+        ],
+        [
+          "HAZOP",
+          "決まった言葉で運転条件のずれを探す"
+        ],
+        [
+          "What-if",
+          "「もしこうなったら」と問いを立てる"
+        ]
+      ],
+      "caption": "出発点が手法ごとに違う"
     }
   ]
 }

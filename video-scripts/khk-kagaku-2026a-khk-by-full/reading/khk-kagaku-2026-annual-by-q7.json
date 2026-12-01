@@ -182,7 +182,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。記述ハと記述ニです。",
+      "say": "正解は三番。加熱して吸収液を再利用するハと、膜の透過の差を使うニです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -193,7 +193,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "記述ハ。吸収したガスを加熱等で放出させる再生操作により、吸収液を循環して再使用するプロセスがある。記述ニ。膜を通過する速さの差を利用するため、目的成分の透過速度が大きく他成分との差も大きい膜が有利である。記述イ。総括伝熱係数は、両側の境膜と固体壁等の熱抵抗を合成して求める。二つの熱伝達率をそのまま足した係数ではない。記述ロ。流れの機械的エネルギーには、速度による運動エネルギー、圧力エネルギーに加え、高さによる位置エネルギーもある。",
+      "say": "混合ガスを分けるときは、成分の性質の違いを利用します。ハは、二酸化炭素などを取り込んだ液を加熱して、ガスを外へ出す方法です。液はガスを再び吸収できる状態に戻ります。ニは、膜を通りやすい成分を分離する方法です。成分によって膜の通りやすさが大きく違うほど、分けやすくなります。イは、壁の両側の熱伝達率を足せば全体の係数になる、としています。熱は液側の薄い層、壁、反対側の薄い層を順に通るので、足すのは熱の通りにくさです。ロは、流れの機械的エネルギーを速さと圧力の分だけで数えています。高さによる位置エネルギーも必要です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -205,7 +205,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "伝熱では直列につながる熱抵抗を、膜分離では成分ごとの透過の差を考えます。",
+      "say": "膜分離では通りやすさの差、壁を通る熱では各層の通りにくさを使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -218,15 +218,15 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ",
-      "error_span": "イ、ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ロ、ハ",
-      "error_span": "ロ、ハ",
+      "judgement_span": "ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -241,16 +241,16 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ、ニ",
-      "error_span": "イ、ロ、ニ",
+      "judgement_span": "イ、ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "イ、ハ、ニ",
-      "error_span": "イ、ハ、ニ",
+      "judgement_span": "イ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -285,6 +285,32 @@
     {
       "claim": "記述ハ。吸収したガスを加熱等で放出させる再生操作により、吸収液を循環して再使用するプロセスがある。記述ニ。膜を通過する速さの差を利用するため、目的成分の透過速度が大きく他成分との差も大きい膜が有利である。記述イ。総括伝熱係数は、両側の境膜と固体壁等の熱抵抗を合成して求める。2つの熱伝達率をそのまま足した係数ではない。記述ロ。流れの機械的エネルギーには、速度による運動エネルギー、圧力エネルギーに加え、高さによる位置エネルギーもある。",
       "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "compare",
+      "title": "流れ・加熱・膜の判断軸",
+      "rows": [
+        [
+          "吸収液の再生",
+          "加熱して取り込んだガスを放出"
+        ],
+        [
+          "膜による分離",
+          "成分ごとの通りやすさの差"
+        ],
+        [
+          "壁を通る熱",
+          "各層の熱抵抗を合算"
+        ],
+        [
+          "流れのエネルギー",
+          "速さ・圧力・高さ"
+        ]
+      ],
+      "caption": "足す量と比較する量を確認"
     }
   ]
 }

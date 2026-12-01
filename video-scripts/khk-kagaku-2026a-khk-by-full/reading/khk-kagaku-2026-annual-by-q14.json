@@ -179,7 +179,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は五番。記述イと記述ロと記述ニです。",
+      "say": "正解は五番。設備の不備、火気作業の着火源、時間基準保全を説明したイ、ロ、ニです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -190,7 +190,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "記述イ。設計、材料、施工、保全の不適合はいずれも設備の安全性を損ない、事故の原因となり得る。運転操作だけの問題ではない。記述ロ。火気使用工事では直接の火炎に加えて、内燃機関や工具からの火花等も着火源として考慮する必要がある。記述ニ。時間基準保全の周期は、短すぎる過剰整備と長すぎる突発故障の両方を避けるよう、劣化や点検実績に基づいて決める。記述ハ。可燃性ガスを直接空気で置換すると、途中で爆発性混合気を作るおそれがある。不活性ガス等による安全な置換と濃度確認を省けない。",
+      "say": "事故を減らすには、造る時点、工事中、使い続ける間のそれぞれで危険を見ます。イは、材質や設計と施工の食い違いも設備事故の原因になる、という説明です。ロは、火を使う工事で、工具から出る火花まで着火源として考える、という説明です。ニの時間基準保全は、決めた間隔で点検や整備をする方法です。短すぎると過剰な整備になり、長すぎると故障を先に防げないので、点検結果から決めます。ハは、可燃性ガスを空気で直接置き換え、酸素濃度だけを測って作業に入ります。途中で燃える混合気ができるおそれがあり、作業許可だけで埋められる問題ではありません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -202,7 +202,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "設備を守るには、設計から施工、保全まで各段階を管理します。",
+      "say": "火気作業では火花も確認し、保全の周期は設備の劣化や点検の結果から決めましょう。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -222,24 +222,24 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ロ、ハ",
-      "error_span": "ロ、ハ",
+      "judgement_span": "ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ハ、ニ",
-      "error_span": "ハ、ニ",
+      "judgement_span": "ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ、ハ",
-      "error_span": "イ、ロ、ハ",
+      "judgement_span": "ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -272,6 +272,28 @@
     {
       "claim": "記述イ。設計・材料・施工・保全の不適合はいずれも設備の安全性を損ない、事故の原因となり得る。運転操作だけの問題ではない。記述ロ。火気使用工事では直接の火炎に加えて、内燃機関や工具からの火花等も着火源として考慮する必要がある。記述ニ。時間基準保全の周期は、短すぎる過剰整備と長すぎる突発故障の両方を避けるよう、劣化や点検実績に基づいて決める。記述ハ。可燃性ガスを直接空気で置換すると、途中で爆発性混合気を作るおそれがある。不活性ガス等による安全な置換と濃度確認を省けない。",
       "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "設備管理の3つの場面",
+      "rows": [
+        [
+          "設計・施工",
+          "材質と施工が設計に合うか"
+        ],
+        [
+          "火気工事",
+          "炎に加え工具の火花も管理"
+        ],
+        [
+          "時間基準保全",
+          "点検実績で周期を決める"
+        ]
+      ],
+      "caption": "設備の使用中も危険源は変わる"
     }
   ]
 }

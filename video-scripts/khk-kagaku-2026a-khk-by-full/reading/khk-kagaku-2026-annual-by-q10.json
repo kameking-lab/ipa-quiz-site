@@ -178,7 +178,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。記述イと記述ロと記述ニです。",
+      "say": "正解は四番。最大安全すきま、無停電電源、本質安全防爆を説明したイ、ロ、ニです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -189,7 +189,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "記述イ。耐圧防爆のすきまでは火炎が外側へ伝わらないことが必要であり、対象ガスの最大安全すきまはその設計、評価に関係する。記述ロ。ユー・ピー・エスは蓄電池等で電源の中断を補い、常用電源が失われても必要な機器へ連続して電力を供給する。記述ニ。本質安全防爆は、正常時だけでなく所定の故障状態も考慮して、火花や高温部が対象ガスを発火させないようにする構造である。記述ハ。導体は蓄積した電荷がまとまって放電しやすく、同じ蓄積エネルギーなら不導体より小さな放電になるとはいえない。",
+      "say": "防爆設備では、着火自体を防ぐ考え方と、着火しても外に火炎を出さない考え方があります。イの最大安全すきまは、火炎がすきまを通り抜けない条件を考える尺度です。ロの無停電電源装置は、常用電源が切れても、蓄電池などで供給を途切れさせない装置です。ニの本質安全防爆は、電気の火花や発熱で試験用ガスに火が付かないようにします。通常時に加え、定められた故障も考慮します。ハは、同じ静電エネルギーを蓄えたとき、導体の方が弱い放電になるとしています。導体では電荷が一か所からまとめて流れやすいため、その説明は逆です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -201,7 +201,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "危険場所の電気設備は、ガスの性質と着火源を抑える仕組みを確認します。",
+      "say": "すきまで火炎を止める方法と、回路で着火させない方法を区別しましょう。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -213,8 +213,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "イ、ハ",
-      "error_span": "イ、ハ",
+      "judgement_span": "ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -229,8 +229,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ロ、ハ",
-      "error_span": "ロ、ハ",
+      "judgement_span": "ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -245,8 +245,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ロ、ハ、ニ",
-      "error_span": "ロ、ハ、ニ",
+      "judgement_span": "ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -279,6 +279,24 @@
     {
       "claim": "記述イ。耐圧防爆のすきまでは火炎が外側へ伝わらないことが必要であり、対象ガスの最大安全すきまはその設計・評価に関係する。記述ロ。UPSは蓄電池等で電源の中断を補い、常用電源が失われても必要な機器へ連続して電力を供給する。記述ニ。本質安全防爆は、正常時だけでなく所定の故障状態も考慮して、火花や高温部が対象ガスを発火させないようにする構造である。記述ハ。導体は蓄積した電荷がまとまって放電しやすく、同じ蓄積エネルギーなら不導体より小さな放電になるとはいえない。",
       "source": "https://www.mhlw.go.jp/web/t_doc?dataId=74038000&dataType=0&pageNo=1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "compare",
+      "title": "防爆設備の着目点",
+      "rows": [
+        [
+          "すきまによる消炎",
+          "内部の火炎を外へ伝えない"
+        ],
+        [
+          "本質安全防爆",
+          "規定の条件で火花や発熱による着火を防ぐ"
+        ]
+      ],
+      "caption": "着火を防ぐか、火炎の伝播を防ぐか"
     }
   ]
 }

@@ -178,7 +178,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は一番。記述イと記述ハです。",
+      "say": "正解は一番。液化天然ガスで起きるロールオーバのイと、交替時の引継ぎを改善するハです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -189,7 +189,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "記述イ。ロールオーバでは成層した液が急激に混ざり、熱移動によって大量の蒸発ガスが生じることがある。記述ハ。帳面だけでなく図面、フローシート、チェックリストを併用することで、運転状態や注意事項を具体的に引き継げる。記述ロ。局部的に輝度が大きい部分は過熱の兆候となり得る。局部過熱は管の強度低下や破損につながるため、影響がないと扱えない。記述ニ。アンモニアと二酸化炭素は反応するため、二酸化炭素を不活性な置換ガスとして扱えない。対象ガスとの反応性を確認する必要がある。",
+      "say": "運転管理では、設備の中で起きる変化と、担当者が把握する情報を管理します。イのロールオーバでは、貯槽の上下に分かれていた液が急に混ざります。熱が移り、多くのガスが急に生じる場合があります。ハは、交替時に引継ぎ帳だけでなく、図面や工程図、チェックリストも使うという説明です。どの設備をどう扱うか、次の担当に具体的に伝わります。ロは、加熱管の一部が明るくなっても強度に影響しないとしています。一部だけ高温になった兆候の場合があり、強度の低下を見過ごせません。ニは、アンモニアを抜いた後に二酸化炭素を反応しないガスとして使います。この組み合わせは反応し得るため、不活性とはいえません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -201,7 +201,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "事故を防ぐには、運転状態の変化とその兆候を管理します。",
+      "say": "貯槽や加熱管で事故を防ぐには、液の混ざり方や明るさの変化など、異常の兆候を見逃さないことです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -222,31 +222,31 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ロ、ニ",
-      "error_span": "ロ、ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ハ、ニ",
-      "error_span": "ハ、ニ",
+      "judgement_span": "ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ、ハ",
-      "error_span": "イ、ロ、ハ",
+      "judgement_span": "ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ、ニ",
-      "error_span": "イ、ロ、ニ",
+      "judgement_span": "ロ、ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -271,6 +271,28 @@
     {
       "claim": "記述イ。ロールオーバでは成層した液が急激に混ざり、熱移動によって大量の蒸発ガスが生じることがある。記述ハ。帳面だけでなく図面・フローシート・チェックリストを併用することで、運転状態や注意事項を具体的に引き継げる。記述ロ。局部的に輝度が大きい部分は過熱の兆候となり得る。局部過熱は管の強度低下や破損につながるため、影響がないと扱えない。記述ニ。アンモニアと二酸化炭素は反応するため、二酸化炭素を不活性な置換ガスとして扱えない。対象ガスとの反応性を確認する必要がある。",
       "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "steps",
+      "title": "液化天然ガスのロールオーバ",
+      "rows": [
+        [
+          "貯蔵中",
+          "液が上下に層をつくる"
+        ],
+        [
+          "混合",
+          "層が崩れて急に混ざる"
+        ],
+        [
+          "蒸発",
+          "熱が移りガスが多く発生"
+        ]
+      ],
+      "caption": "液の層が急に混ざる現象"
     }
   ]
 }

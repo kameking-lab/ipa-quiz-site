@@ -178,7 +178,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は五番。記述ロと記述ハと記述ニです。",
+      "say": "正解は五番。脈動対策、容量調整、サージング対策のロ、ハ、ニです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -189,7 +189,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "記述ロ。往復運動で生じる流量、圧力の脈動を緩和するため、吸込み側や吐出し側にスナッバタンクを設けることがある。記述ハ。回転速度の変更や吐出しガスのバイパスによる容量調整は、往復圧縮機と遠心圧縮機の双方で用いられる。記述ニ。バイパスで吐出しガスの一部を吸込み側へ戻すと、圧縮機を通過する流量を確保でき、低流量側のサージングを防止できる。記述イ。ピストンリングの摩耗はガスの漏れや圧縮効率の低下を招く。二段目の摩耗によって三段目の吐出し圧力が上昇するという説明は適切でない。",
+      "say": "圧縮機は、ガスを押し縮めて圧力を上げます。ロの脈動は、往復運動で流量や圧力が周期的に変わることです。緩衝器が変動を和らげます。ハは、回転の速さを変える方法と、別の経路に流れを回す方法です。往復式にも遠心式にも使われます。ニのサージングは、遠心圧縮機で流量が少ないときに起きる不安定な変動です。吐き出したガスの一部を戻す方法は、圧縮機を通る流量を確保します。イは、二段目のピストンリングがすり減ると三段目の出口圧力が上がる、という説明です。リングが傷むとガスが漏れ、圧縮の効率が落ちるので、出口圧力が上がるとはいえません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -201,7 +201,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "往復圧縮機の脈動と遠心圧縮機のサージングでは、現象も対策も異なります。",
+      "say": "往復式の脈動は緩衝器で抑え、遠心式のサージングは圧縮機を通る流量の不足に注意します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -213,16 +213,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "イ、ハ",
-      "error_span": "イ、ハ",
+      "judgement_span": "イ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "イ、ニ",
-      "error_span": "イ、ニ",
+      "judgement_span": "イ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -237,8 +237,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ、ハ",
-      "error_span": "イ、ロ、ハ",
+      "judgement_span": "イ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -266,6 +266,24 @@
     {
       "claim": "記述ロ。往復運動で生じる流量・圧力の脈動を緩和するため、吸込み側や吐出し側にスナッバタンクを設けることがある。記述ハ。回転速度の変更や吐出しガスのバイパスによる容量調整は、往復圧縮機と遠心圧縮機の双方で用いられる。記述ニ。バイパスで吐出しガスの一部を吸込み側へ戻すと、圧縮機を通過する流量を確保でき、低流量側のサージングを防止できる。記述イ。ピストンリングの摩耗はガスの漏れや圧縮効率の低下を招く。2段目の摩耗によって3段目の吐出し圧力が上昇するという説明は適切でない。",
       "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "compare",
+      "title": "圧縮機で生じる2つの変動",
+      "rows": [
+        [
+          "脈動",
+          "往復運動による流量・圧力の変動"
+        ],
+        [
+          "サージング",
+          "遠心式で流量が少ないときの不安定な変動"
+        ]
+      ],
+      "caption": "変動の原因で対策を区別"
     }
   ]
 }

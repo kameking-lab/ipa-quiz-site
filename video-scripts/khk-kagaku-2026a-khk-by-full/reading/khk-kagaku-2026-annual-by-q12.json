@@ -177,7 +177,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。記述イと記述ニです。",
+      "say": "正解は二番。接触燃焼式の漏えい検知を述べたイと、漏えいの拡大を抑えるニです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -188,7 +188,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "記述イ。検知素子での接触燃焼による発熱を白金線の抵抗変化として取り出し、可燃性ガスを検知する方式である。記述ニ。スチームカーテンや防火壁で拡散を抑え、防液堤で液の流出範囲を抑えるなど、対象とする漏えい状態に応じた設備がある。記述ロ。燃焼させて放出する設備はフレアースタックである。ベントスタックは燃焼させずに放出するため、両者を区別する。記述ハ。硫化水素は酸性ガスであり、塩酸水溶液を用いる除害方法は適切でない。ガスの性質に適合する除害剤を選定する。",
+      "say": "漏えい対策には、漏れを知る装置と、漏れが広がるのを防ぐ設備があります。イは、検知素子の表面でガスが反応して生じる熱を使います。白金線が温まって電流が流れにくくなる変化を信号にします。ニは、蒸気の幕や壁で広がりを抑え、液は防液堤で囲って流出を防ぐ例です。ロは、ベントスタックでガスを燃やすとしています。燃やして放出するのはフレアースタックです。ベントスタックは燃焼させずに放出します。ハは、硫化水素の除去に塩酸水溶液を選んでいます。硫化水素は酸性のガスです。酸性の塩酸を選ぶ説明は適切ではありません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -199,7 +199,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ガスの漏えい検知と、事故の拡大を抑える設備には別の役割があります。",
+      "say": "漏れを知る装置は抵抗の変化を使うことがあり、漏れた後の広がりは幕や壁などで抑えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -211,8 +211,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ",
-      "error_span": "イ、ロ",
+      "judgement_span": "ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -228,23 +228,23 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ロ、ハ",
-      "error_span": "ロ、ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "イ、ハ、ニ",
-      "error_span": "イ、ハ、ニ",
+      "judgement_span": "ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ロ、ハ、ニ",
-      "error_span": "ロ、ハ、ニ",
+      "judgement_span": "ロ、ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -257,6 +257,28 @@
     {
       "claim": "記述イ。検知素子での接触燃焼による発熱を白金線の抵抗変化として取り出し、可燃性ガスを検知する方式である。記述ニ。スチームカーテンや防火壁で拡散を抑え、防液堤で液の流出範囲を抑えるなど、対象とする漏えい状態に応じた設備がある。記述ロ。燃焼させて放出する設備はフレアースタックである。ベントスタックは燃焼させずに放出するため、両者を区別する。記述ハ。硫化水素は酸性ガスであり、塩酸水溶液を用いる除害方法は適切でない。ガスの性質に適合する除害剤を選定する。",
       "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "steps",
+      "title": "ガスの検知と拡大防止",
+      "rows": [
+        [
+          "検知",
+          "素子の発熱を白金線の抵抗変化として読む"
+        ],
+        [
+          "拡散防止",
+          "幕や壁で広がりを抑える"
+        ],
+        [
+          "液の流出防止",
+          "防液堤で囲う"
+        ]
+      ],
+      "caption": "検知と拡大防止は役割が異なる"
     }
   ]
 }

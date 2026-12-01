@@ -177,7 +177,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。記述ロと記述ニです。",
+      "say": "正解は二番。保温材に入った雨水のロと、コンクリート中の鉄筋のニです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -188,7 +188,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "記述ロ。保温材の内部に入った水が金属表面に保持されると、外から見えにくい保温材下腐食を起こすことがある。記述ニ。コンクリートのアルカリ性環境では鉄筋に不動態皮膜が形成され、腐食が抑えられる。環境の変化でこの保護が失われる場合もある。記述イ。チタンを乾燥塩素に対して安全に使用できるとはいえない。乾燥塩素と湿潤塩素では材料への作用が異なり、この組合せは適切でない。記述ハ。銅合金はアンモニアとの適合性に問題がある。熱伝導率が高いことだけを理由にアンモニア溶液用の伝熱管として選定できない。",
+      "say": "腐食とは、材料が周囲と反応して傷むことです。ロは、保温材に入った雨水が機器の外面を腐食させることがある、という説明です。水が金属表面にとどまり、保温材に隠れて腐食が進む場合があります。ニは、コンクリートのアルカリ性が鉄筋を守る、という説明です。鉄筋に、反応を抑える薄い膜ができます。イは、乾燥塩素にチタンを使えるとしています。塩素が乾いているかどうかで、チタンの適合性は変わります。ハは、熱をよく通す銅合金をアンモニア溶液に使っています。熱の通しやすさを満たしても、銅合金はアンモニアと接する用途に適しません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -199,7 +199,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "材料を選ぶときは、強度や熱伝導率だけでなく接触する物質との相性も確認します。",
+      "say": "材料は熱の伝わりやすさだけで選ばず、触れる水やガスの性質を確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -211,8 +211,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ",
-      "error_span": "イ、ロ",
+      "judgement_span": "イ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -227,8 +227,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ハ、ニ",
-      "error_span": "ハ、ニ",
+      "judgement_span": "ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -236,15 +236,15 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ、ハ",
-      "error_span": "イ、ロ、ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "イ、ハ、ニ",
-      "error_span": "イ、ハ、ニ",
+      "judgement_span": "イ、ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -257,6 +257,28 @@
     {
       "claim": "記述ロ。保温材の内部に入った水が金属表面に保持されると、外から見えにくい保温材下腐食を起こすことがある。記述ニ。コンクリートのアルカリ性環境では鉄筋に不動態皮膜が形成され、腐食が抑えられる。環境の変化でこの保護が失われる場合もある。記述イ。チタンを乾燥塩素に対して安全に使用できるとはいえない。乾燥塩素と湿潤塩素では材料への作用が異なり、この組合せは適切でない。記述ハ。銅合金はアンモニアとの適合性に問題がある。熱伝導率が高いことだけを理由にアンモニア溶液用の伝熱管として選定できない。",
       "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "compare",
+      "title": "環境で変わる金属の腐食",
+      "rows": [
+        [
+          "保温材内の水",
+          "外面腐食の原因"
+        ],
+        [
+          "アルカリ性のコンクリート",
+          "保護膜が鉄筋を守る"
+        ],
+        [
+          "銅合金とアンモニア",
+          "接触する用途には不適"
+        ]
+      ],
+      "caption": "材料と周囲の組み合わせが判断材料"
     }
   ]
 }

@@ -180,7 +180,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。記述ハと記述ニです。",
+      "say": "正解は三番。力を受けた材料を調べるハと、安全弁の作動圧力を調べるニです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -191,7 +191,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "記述ハ。エー・イー試験は荷重や内部応力により生じる変形、損傷に伴う弾性波を検出するため、応力が生じている状態で行う。記述ニ。取り外した安全弁を必要に応じ整備し、安全な試験流体で所定の作動圧力を確認、調整することは適切である。記述イ。浸透探傷は表面に開口している欠陥を調べる方法であり、表面に開口しない内部のブローホールの検出には適さない。記述ロ。磁気探傷は磁化できる材料を対象にする。プラスチック、ガラス、セラミックスにも一般的に使える方法ではない。",
+      "say": "非破壊試験は、調べる物を切ったり壊したりせずに異常を探す方法です。ハのエー・イー試験は、材料に力がかかる中で、変形や傷が出す波を拾います。ニは、外した安全弁を安全な試験用ガスで作動させ、開く圧力を確かめる方法です。イは、浸透探傷を内部の空洞に用いるとしています。この方法は、液が入り込めるよう表面に開いた傷が対象です。ロは磁粉を使う探傷をガラスなどにも使えるとしています。磁粉の集まりを使うには、試験体を磁化できなければなりません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -203,7 +203,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "検査方法ごとに、欠陥や劣化のどの現象を検出するのかを確認します。",
+      "say": "浸透探傷は表面の開口、磁粉探傷は磁化できる材料、エー・イー試験は損傷などで生じる波を手掛かりにします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -216,15 +216,15 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ",
-      "error_span": "イ、ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ロ、ニ",
-      "error_span": "ロ、ニ",
+      "judgement_span": "ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -239,16 +239,16 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ、ハ",
-      "error_span": "イ、ロ、ハ",
+      "judgement_span": "イ、ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "イ、ハ、ニ",
-      "error_span": "イ、ハ、ニ",
+      "judgement_span": "イ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -273,6 +273,28 @@
     {
       "claim": "記述ハ。AE試験は荷重や内部応力により生じる変形・損傷に伴う弾性波を検出するため、応力が生じている状態で行う。記述ニ。取り外した安全弁を必要に応じ整備し、安全な試験流体で所定の作動圧力を確認・調整することは適切である。記述イ。浸透探傷は表面に開口している欠陥を調べる方法であり、表面に開口しない内部のブローホールの検出には適さない。記述ロ。磁気探傷は磁化できる材料を対象にする。プラスチック・ガラス・セラミックスにも一般的に使える方法ではない。",
       "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "compare",
+      "title": "非破壊試験の手がかり",
+      "rows": [
+        [
+          "浸透探傷",
+          "表面の傷に入る液"
+        ],
+        [
+          "磁粉探傷",
+          "磁化した材料の傷に集まる磁粉"
+        ],
+        [
+          "AE試験",
+          "変形や損傷が出す波"
+        ]
+      ],
+      "caption": "材料と傷の種類に合わせる"
     }
   ]
 }
