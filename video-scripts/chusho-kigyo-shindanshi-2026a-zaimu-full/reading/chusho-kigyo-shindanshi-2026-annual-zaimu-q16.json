@@ -113,7 +113,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。買手にとって、企業間信用は取引先から与えられる支払猶予であり、通常は短期の外部金融とみなされるという選択肢です。",
+      "say": "正解はイ。企業間信用は、買手にとって取引先から受ける短期の外部金融です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "買手は支払猶予によって取引先から短期資金を得るため、外部金融に当たる。",
+      "say": "イは、買手が品物を先に受け取り、代金を後で払う話でした。たとえば今日仕入れ、来月払えるなら、買手はその間、お金を手元に置けます。この猶予は、自社の外の取引先から受ける信用です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "売手にとって掛売りは買手への信用供与で、売掛金という資金運用である。",
+      "say": "アは、売手の資金調達になるという話でした。売手は先に品物を渡して、代金を後で受け取る権利を持ちます。売手は信用を与える側です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "買手の買掛金は外部からの信用であり自己資金ではない。",
+      "say": "ウは、買手が自分のお金だけで賄う話でした。代金を後払いにできるのは売手が待ってくれるためで、買掛金という負債が残ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "金融機関を介さなくても取引先間の外部信用であり、両者の内部金融ではない。",
+      "say": "エは、銀行が仲介しなければ内部金融という話でした。内部か外部かは、資金や信用の出どころが自社か取引先かで考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -164,7 +164,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "取引先から支払いを猶予される買手には、短期の外部金融に当たります。",
+      "say": "同じ後払いでも、買手は信用を受け、売手は支払いを待つことで信用を与えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -175,34 +175,57 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "売手にとって、企業間信用は内部金融に該当し、短期的な資金調達手段とみな される。",
-      "error_span": "売手にとって、企業間信用は内部金融に該当し、短期的な資金調達手段とみな される。",
-      "reason_mode": "brief",
+      "judgement_span": "売手にとって、企業間信用は内部金融",
+      "error_span": "売手にとって、企業間信用は内部金融",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "イ",
       "verdict": "correct",
-      "judgement_span": "買手にとって、企業間信用は取引先から与えられる支払猶予であり、通常は短 期の外部金融とみなされる。",
+      "judgement_span": "取引先から与えられる支払猶予",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "買手にとって、企業間信用は内部金融に該当し、自己資金で賄うことと同義で ある。",
-      "error_span": "買手にとって、企業間信用は内部金融に該当し、自己資金で賄うことと同義で ある。",
-      "reason_mode": "brief",
+      "judgement_span": "自己資金で賄う",
+      "error_span": "自己資金で賄う",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "企業間信用は、金融機関を介さずに資金が移転するため、売手および買手のい ずれにとっても内部金融に分類される。",
-      "error_span": "企業間信用は、金融機関を介さずに資金が移転するため、売手および買手のい ずれにとっても内部金融に分類される。",
+      "judgement_span": "金融機関を介さず",
+      "error_span": "金融機関を介さず",
       "reason_mode": "detailed",
       "covered_by": "reason-12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-11",
+        "reason-12"
+      ],
+      "kind": "compare",
+      "title": "掛け取引を買手と売手から見る",
+      "rows": [
+        [
+          "買手",
+          "買掛金・取引先から支払猶予"
+        ],
+        [
+          "売手",
+          "売掛金・取引先に信用を供与"
+        ]
+      ],
+      "caption": "銀行を介さなくても外部の信用"
     }
   ]
 }

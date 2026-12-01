@@ -114,7 +114,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。原則として、各事業年度終了の日の翌日から2月以内に、税務署長に対し法人税の確定申告書を提出しなければならないという選択肢です。",
+      "say": "正解はエ。法人税の確定申告書を、原則として事業年度終了の翌日から二か月以内に提出します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -126,7 +126,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "法人税の確定申告書は、原則として事業年度終了の翌日から2月以内に、税務署長に提出します。納付すべき税額がゼロの場合も、原則として申告は必要です。",
+      "say": "エは、年度が終わった翌日から二か月以内に確定申告するという記述です。確定申告書で、会社の課税所得と納める税額などを報告します。原則の提出先は、税務署長です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -137,7 +137,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "所得は益金から損金を控除して計算する。会計上の収益、費用とは一致しない。",
+      "say": "アは、会計の収益から費用を引くと課税所得が出るという話でした。法人税では、税法が定めた益金から損金を引きます。会計の数字に税法上の調整が加わることがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "所得がなくても確定申告義務が消えるとは限らない。",
+      "say": "イは、納税額がゼロなら申告書が要らないという話でした。申告は所得や納付額を報告する手続きなので、原則として税額がなくても必要です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "欠損金の繰越控除には青色申告など所定の要件がある。白色申告を継続しただけでは足りない。",
+      "say": "ウは、白色申告を続けていても過去の赤字を繰り越せるという話でした。欠損金の繰越控除には、欠損が出た年度の青色申告などの要件があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -167,7 +167,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "申告期限と納税額の有無は別の条件です。",
+      "say": "法人税の申告では、納税額と、申告書を出す義務を分けて考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -178,31 +178,31 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "各事業年度の所得の金額は、その事業年度の収益の額からその事業年度の費用 の額を控除した金額である。",
-      "error_span": "各事業年度の所得の金額は、その事業年度の収益の額からその事業年度の費用 の額を控除した金額である。",
+      "judgement_span": "収益の額からその事業年度の費用",
+      "error_span": "収益の額からその事業年度の費用",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "課税所得がゼロである場合には法人税もゼロであるため、法人税の確定申告書 の提出期限にかかわらず、確定申告を行う義務はない。",
-      "error_span": "課税所得がゼロである場合には法人税もゼロであるため、法人税の確定申告書 の提出期限にかかわらず、確定申告を行う義務はない。",
-      "reason_mode": "brief",
+      "judgement_span": "確定申告を行う義務はない",
+      "error_span": "確定申告を行う義務はない",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "欠損金の繰越控除の制度は、設立した事業年度から継続して白色申告を行って きた法人であっても利用することができる。",
-      "error_span": "欠損金の繰越控除の制度は、設立した事業年度から継続して白色申告を行って きた法人であっても利用することができる。",
+      "judgement_span": "継続して白色申告",
+      "error_span": "継続して白色申告",
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "エ",
       "verdict": "correct",
-      "judgement_span": "原則として、各事業年度終了の日の翌日から2月以内に、税務署長に対し法人 税の確定申告書を提出しなければならない。",
+      "judgement_span": "翌日から2月以内",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
@@ -219,6 +219,37 @@
     {
       "claim": "内国法人の確定申告の期限",
       "source": "https://laws.e-gov.go.jp/law/340AC0000000034#Mp-At_74"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-11",
+        "reason-12"
+      ],
+      "kind": "table",
+      "title": "法人税の確定申告",
+      "rows": [
+        [
+          "所得",
+          "益金 − 損金"
+        ],
+        [
+          "期限の原則",
+          "事業年度終了の翌日から2か月以内"
+        ],
+        [
+          "提出先",
+          "税務署長"
+        ],
+        [
+          "欠損金の繰越控除",
+          "青色申告などの要件"
+        ]
+      ],
+      "caption": "税法上の所得と提出のルール"
     }
   ]
 }

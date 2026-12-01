@@ -116,7 +116,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。決算においては、仮払消費税勘定は仮受消費税勘定と相殺され、消費税の納税額がある場合には、未払消費税勘定が計上されるという選択肢です。",
+      "say": "正解はウ。決算では仮払消費税と仮受消費税を差し引き、納税分を未払消費税にします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -127,7 +127,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "税抜方式では、売上で受け取った消費税を仮受、仕入で支払った消費税を仮払とします。決算ではそれらを相殺し、納める額を未払消費税とします。",
+      "say": "ウは、先に払った税と受け取った税を決算で差し引く話でした。税抜方式では、商品の本体価格と消費税を別に記録します。差し引いて納付する額が残れば、まだ払っていない負債として記録します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "仮払消費税は仮受消費税と精算するための勘定で、費用ではありません。",
+      "say": "アは、仕入れで払った消費税を費用とする話でした。税抜方式では、仮払消費税は精算するまでの資産として記録します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "給与支払いは消費税の課税仕入れに当たりません。",
+      "say": "イは、給与の一割を仮払消費税にする話でした。直接雇った人に支払う給与は、消費税の課税仕入れに当たりません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "税率10パーセントの場合、税込11000円に含まれる消費税は、11000円の110分の10で1000円です。",
+      "say": "エは、税込一万一千円に消費税が千百円含まれるという話でした。条件は、税率が一割、税込の代金が一万一千円です。税込は本体の百十パーセントなので、百十で割って十を掛けると千円です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "税抜経理では、仮受と仮払の消費税を決算で精算します。",
+      "say": "税抜方式では、税を別勘定で集めておき、決算で払う額を確定します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -179,23 +179,23 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "仮払消費税勘定は、資産・負債・純資産・収益・費用の中で費用に属する勘定 科目である。",
-      "error_span": "仮払消費税勘定は、資産・負債・純資産・収益・費用の中で費用に属する勘定 科目である。",
-      "reason_mode": "brief",
+      "judgement_span": "費用に属する",
+      "error_span": "費用に属する",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "給与を支払った場合、労働サービスの消費であるから、給与の額の10 %の仮 払消費税を計上する。",
-      "error_span": "給与を支払った場合、労働サービスの消費であるから、給与の額の10 %の仮 払消費税を計上する。",
-      "reason_mode": "brief",
+      "judgement_span": "給与の額の10 %",
+      "error_span": "給与の額の10 %",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "ウ",
       "verdict": "correct",
-      "judgement_span": "決算においては、仮払消費税勘定は仮受消費税勘定と相殺され、消費税の納税 額がある場合には、未払消費税勘定が計上される。",
+      "judgement_span": "未払消費税勘定が計上",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
@@ -203,8 +203,8 @@
     {
       "choice_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "税込金額11,000 円の商品を仕入れた場合に計上される仮払消費税勘定は 1,100 円である。",
-      "error_span": "税込金額11,000 円の商品を仕入れた場合に計上される仮払消費税勘定は 1,100 円である。",
+      "judgement_span": "1,100 円",
+      "error_span": "1,100 円",
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
@@ -235,6 +235,59 @@
     {
       "claim": "消費税の税抜経理方式",
       "source": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6375.htm"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-11"
+      ],
+      "kind": "steps",
+      "title": "税抜方式の消費税の記録",
+      "rows": [
+        [
+          "売上で預かる",
+          "仮受消費税"
+        ],
+        [
+          "仕入れで払う",
+          "仮払消費税"
+        ],
+        [
+          "納付額が残る",
+          "未払消費税"
+        ]
+      ],
+      "caption": "本体価格と消費税を分ける"
+    },
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "税込11,000円に含まれる消費税",
+      "rows": [
+        [
+          "税の割合",
+          "10 ÷ 110"
+        ],
+        [
+          "消費税",
+          "11,000円 × 10 ÷ 110 ＝ 1,000円"
+        ]
+      ],
+      "caption": "税込価格の全体が110%",
+      "pinned_numbers": [
+        [
+          "税込代金",
+          "11,000円"
+        ],
+        [
+          "税率",
+          "10%"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

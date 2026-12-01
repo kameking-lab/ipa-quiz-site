@@ -114,7 +114,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。安全資産が存在する場合、危険資産の最適なポートフォリオは、投資家のリスク回避度と無関係に決まるという選択肢です。",
+      "say": "正解はア。安全資産があるとき、危険資産どうしの最適な組み合わせは、投資家のリスクの好みとは別に決まります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "安全資産がある場合、リスク資産の接点ポートフォリオは市場条件で決まり、投資家のリスク回避度は安全資産との配分を左右する。",
+      "say": "アは、損を避けたい気持ちの強さによらず、株などの組み合わせが決まる話でした。ポートフォリオは持っている資産の組み合わせです。このモデルでは、まず収益と値動きから危険資産の組を選びます。そのうえで、安全資産を何割持つかを好みに合わせます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "最小分散ポートフォリオは資産の分散、共分散から決まり、個人のリスク回避度には依存しない。",
+      "say": "イは、値動きのぶれが最も小さい組が好みで変わるという話でした。その組は、各資産のぶれと、一緒に動く度合いから決まります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "効率的フロンティアには個々の期待収益率だけでなく、分散と資産間の共分散も必要。",
+      "say": "ウは、収益の見込みと一緒に動く度合いだけで、効率的な組が決まる話でした。各資産がそれぞれどれだけ変動するかも必要です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "トービンの分離定理は危険資産の組合せと安全資産との配分を分ける理論で、この比例関係を述べるものではない。",
+      "say": "エは、危険を取るための上乗せ収益を、市場全体の収益率だけに結び付ける話でした。分離定理が述べるのは、危険資産の組み立てと安全資産との配分を別々に決めることです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,7 +165,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "危険資産同士の構成と、その組み合わせに投資する割合を別々に考えます。",
+      "say": "このモデルでは、危険資産の内訳を決めたあと、安全資産とどう分けるかに好みを反映します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -176,7 +176,7 @@
     {
       "choice_label": "ア",
       "verdict": "correct",
-      "judgement_span": "安全資産が存在する場合、危険資産の最適なポートフォリオは、投資家のリス ク回避度と無関係に決まる。",
+      "judgement_span": "ク回避度と無関係",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
@@ -184,24 +184,24 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "危険資産の最小分散ポートフォリオは、投資家のリスク回避度に依存する。",
-      "error_span": "危険資産の最小分散ポートフォリオは、投資家のリスク回避度に依存する。",
+      "judgement_span": "最小分散ポートフォリオ",
+      "error_span": "最小分散ポートフォリオ",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "効率的フロンティアの形状は、資産の期待収益率と共分散の2変数によって決 まる。",
-      "error_span": "効率的フロンティアの形状は、資産の期待収益率と共分散の2変数によって決 まる。",
+      "judgement_span": "期待収益率と共分散の2変数",
+      "error_span": "期待収益率と共分散の2変数",
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "トービンの分離定理によると、リスク回避的な投資家の保有するポートフォリ オのリスク・プレミアムは、市場ポートフォリオのリターンに比例する。",
-      "error_span": "トービンの分離定理によると、リスク回避的な投資家の保有するポートフォリ オのリスク・プレミアムは、市場ポートフォリオのリターンに比例する。",
+      "judgement_span": "市場ポートフォリオのリターンに比例",
+      "error_span": "市場ポートフォリオのリターンに比例",
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
@@ -211,6 +211,29 @@
       "literal": "・",
       "meaning": "原文の区切りまたは記号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-11",
+        "reason-12"
+      ],
+      "kind": "steps",
+      "title": "資産の配分を決める2段階",
+      "rows": [
+        [
+          "危険資産の組み合わせ",
+          "収益の見込み・値動きから決定"
+        ],
+        [
+          "安全資産との配分",
+          "投資家のリスク回避度が影響"
+        ]
+      ],
+      "caption": "安全資産があるモデル"
     }
   ]
 }

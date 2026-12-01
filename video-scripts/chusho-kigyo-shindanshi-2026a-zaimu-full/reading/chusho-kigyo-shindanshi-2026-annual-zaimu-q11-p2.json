@@ -132,7 +132,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。固定比率は133パーセントであるという選択肢です。",
+      "say": "正解はイ。固定比率は約133パーセントです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -144,7 +144,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "固定資産は800千円、700千円、500千円の合計2000千円です。固定比率はこれを純資産1500千円で割って約133パーセントです。",
+      "say": "イは、固定資産を純資産でどれだけ賄えているかの比でした。条件は、固定資産が八十万円、七十万円、五十万円の合計二百万円で、純資産は百五十万円です。二百を百五十で割り、百を掛けると約百三十三パーセントです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -155,7 +155,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "固定長期適合率は、固定資産を純資産と固定負債の合計で割り、80パーセントです。",
+      "say": "アは固定長期適合率を六十七パーセントとしました。長く使える資金として純資産と固定負債を足した二百五十万円を使うので、二百を二百五十で割って八十パーセントです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -166,7 +166,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "純資産1500千円を総資産3000千円で割るので、自己資本比率は50パーセントです。",
+      "say": "ウの自己資本比率では、純資産百五十万円を資産の総額三百万円で割ります。半分なので五十パーセントです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -177,7 +177,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "流動資産1000千円を流動負債500千円で割り、流動比率は200パーセントです。",
+      "say": "エの流動比率では、すぐにお金にできる流動資産百万円を、流動負債五十万円で割ります。二倍なので二百パーセントです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -188,7 +188,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "固定比率は固定資産を自己資本で割り、流動比率は流動資産を流動負債で割ります。",
+      "say": "固定比率は、固定資産を純資産で割って求めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -199,15 +199,15 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "固定長期適合率は67 %である。",
-      "error_span": "固定長期適合率は67 %である。",
+      "judgement_span": "67 %",
+      "error_span": "67 %",
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "イ",
       "verdict": "correct",
-      "judgement_span": "固定比率は133 %である。",
+      "judgement_span": "133 %",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
@@ -215,16 +215,16 @@
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "自己資本(純資産)比率は80 %である。",
-      "error_span": "自己資本(純資産)比率は80 %である。",
+      "judgement_span": "80 %",
+      "error_span": "80 %",
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "流動比率は67 %である。",
-      "error_span": "流動比率は67 %である。",
+      "judgement_span": "流動比率は67 %",
+      "error_span": "流動比率は67 %",
       "reason_mode": "detailed",
       "covered_by": "reason-13"
     }
@@ -263,5 +263,54 @@
       "audio_mode": "full",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-10",
+        "reason-11",
+        "reason-12",
+        "reason-13"
+      ],
+      "kind": "calc",
+      "title": "4つの財務比率",
+      "rows": [
+        [
+          "固定比率",
+          "200 ÷ 150 ≈ 133%"
+        ],
+        [
+          "固定長期適合率",
+          "200 ÷ (150 ＋ 100) ＝ 80%"
+        ],
+        [
+          "自己資本比率",
+          "150 ÷ 300 ＝ 50%"
+        ],
+        [
+          "流動比率",
+          "100 ÷ 50 ＝ 200%"
+        ]
+      ],
+      "caption": "金額の単位は万円",
+      "pinned_numbers": [
+        [
+          "固定資産・純資産",
+          "200万円・150万円"
+        ],
+        [
+          "総資産・固定負債",
+          "300万円・100万円"
+        ],
+        [
+          "流動資産・流動負債",
+          "100万円・50万円"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/chusho-kigyo-shindanshi/2026/zaimu/2026-B-q11-p9.png"
   ]
 }

@@ -114,7 +114,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。貸借対照表において、決算日の翌日から起算して1年以内に返済期限が到来する長期借入金は、流動負債に属するものとして表示するという選択肢です。",
+      "say": "正解はウ。決算日の翌日から一年以内に返す長期借入金は、流動負債に表示します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -126,7 +126,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "決算日の翌日から1年以内に返済する長期借入金は流動負債に振り替える。",
+      "say": "ウは、長期で借りたお金でも、期末から見て返す日が近い場合の話でした。流動負債は、比較的早く支払いが来る負債です。決算日の翌日から一年以内に期限が来る部分はここに入れます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -137,7 +137,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "会社計算規則の損益計算書に税引後営業利益という必須表示項目はない。",
+      "say": "アは、営業利益から税金を引いた利益を必ず表示する話でした。営業利益の段階では、法人税などを差し引きません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "販売費と一般管理費の合計をそれぞれ必ず区分表示するとはされていない。",
+      "say": "イは、販売費と一般管理費を別々の合計で出す話でした。規則では、両者をまとめた区分での表示ができます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "定期預金でも短期のものは流動資産に表示され得る。満期に無関係ではない。",
+      "say": "エは、満期を考えず定期預金をすべて投資その他の資産にする話でした。満期までの期間によっては流動資産として表示します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -167,7 +167,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "決算日後1年以内に返す長期借入金は流動負債です。",
+      "say": "借入金の表示は契約時の長さだけで決めず、決算時点から返済までの期間を見ます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -179,32 +179,32 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "損益計算書において、税引後営業利益を表示しなければならない。",
-      "error_span": "損益計算書において、税引後営業利益を表示しなければならない。",
-      "reason_mode": "brief",
+      "judgement_span": "税引後営業利益",
+      "error_span": "税引後営業利益",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "損益計算書において、販売費の合計と一般管理費の合計のそれぞれを表示しな ければならない。",
-      "error_span": "損益計算書において、販売費の合計と一般管理費の合計のそれぞれを表示しな ければならない。",
-      "reason_mode": "brief",
+      "judgement_span": "それぞれを表示",
+      "error_span": "それぞれを表示",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "ウ",
       "verdict": "correct",
-      "judgement_span": "貸借対照表において、決算日の翌日から起算して1年以内に返済期限が到来す る長期借入金は、流動負債に属するものとして表示する。",
+      "judgement_span": "流動負債に属する",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "貸借対照表において、定期預金は満期日にかかわらず投資その他の資産に属す るものとして表示する。",
-      "error_span": "貸借対照表において、定期預金は満期日にかかわらず投資その他の資産に属す るものとして表示する。",
+      "judgement_span": "満期日にかかわらず",
+      "error_span": "満期日にかかわらず",
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
@@ -213,6 +213,24 @@
     {
       "claim": "一年内に返済する借入金の区分",
       "source": "https://laws.e-gov.go.jp/law/418M60000010013"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "長期借入金の期末の表示",
+      "rows": [
+        [
+          "1年以内に期限が来る部分",
+          "流動負債"
+        ],
+        [
+          "1年を超えて期限が来る部分",
+          "固定負債"
+        ]
+      ],
+      "caption": "決算日の翌日から数える"
     }
   ]
 }

@@ -113,7 +113,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。貸借対照表において、減価償却累計額控除後の金額のみを表示し、減価償却累計額は貸借対照表に表示しないことも認められているという選択肢です。",
+      "say": "正解はイ。固定資産は、減価償却累計額を引いた金額だけで表示することも認められています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "減価償却累計額を取得原価から直接控除した純額表示が認められる。",
+      "say": "イは、買った値段から、使って減った分の合計を引いて表示する話でした。減価償却累計額は、減価償却として今まで費用にした金額の合計です。これを引いた残りの金額で表示できます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "資産の種類、用途に応じて異なる償却方法を用いることがある。",
+      "say": "アは、すべての有形固定資産で同じ方法を使う話でした。機械や建物で使い方が違うため、資産の種類に応じて異なる方法が使われます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "一括償却資産は通常3年間で損金算入し、供用年度に全額損金とはしない。",
+      "say": "ウは、一括償却資産を使い始めた年に全額を税務上の費用にできる話でした。一括償却資産の制度では、一般に三年間に分けて算入します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "製造用資産の減価償却費は製造原価に含まれるため、すべて販管費とはならない。",
+      "say": "エは、建物や設備の減価償却費がすべて販売費や管理費に入るという話でした。工場で物を作る機械なら、製造原価に入ることがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,7 +165,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "純額表示では、資産の取得原価から減価償却累計額を引きます。",
+      "say": "減価償却では、費用にする方法と、貸借対照表に残りを表示する方法を区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -176,32 +176,32 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "減価償却の方法は、有形固定資産全体で統一する必要があるため、資産の種類 ごとに異なる方法を用いることはできない。",
-      "error_span": "減価償却の方法は、有形固定資産全体で統一する必要があるため、資産の種類 ごとに異なる方法を用いることはできない。",
-      "reason_mode": "brief",
+      "judgement_span": "資産の種類",
+      "error_span": "資産の種類",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "イ",
       "verdict": "correct",
-      "judgement_span": "貸借対照表において、減価償却累計額控除後の金額のみを表示し、減価償却累 計額は貸借対照表に表示しないことも認められている。",
+      "judgement_span": "減価償却累計額控除後の金額のみ",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "法人税法施行令で定められている一括償却資産は、法人税の計算にあたり、事 業の用に供した事業年度に取得価額の全額を損金とすることができる減価償却資 産をいう。",
-      "error_span": "法人税法施行令で定められている一括償却資産は、法人税の計算にあたり、事 業の用に供した事業年度に取得価額の全額を損金とすることができる減価償却資 産をいう。",
-      "reason_mode": "brief",
+      "judgement_span": "取得価額の全額を損金",
+      "error_span": "取得価額の全額を損金",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "有形固定資産の減価償却費は、損益計算書において販売費及び一般管理費とし て表示される。",
-      "error_span": "有形固定資産の減価償却費は、損益計算書において販売費及び一般管理費とし て表示される。",
+      "judgement_span": "販売費及び一般管理費",
+      "error_span": "販売費及び一般管理費",
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
@@ -211,6 +211,28 @@
       "literal": "・",
       "meaning": "原文の区切りまたは記号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "steps",
+      "title": "固定資産の純額表示",
+      "rows": [
+        [
+          "取得原価",
+          "買ったときの金額"
+        ],
+        [
+          "控除",
+          "減価償却累計額を引く"
+        ],
+        [
+          "表示",
+          "残った純額"
+        ]
+      ],
+      "caption": "累計額は過去の償却の合計"
     }
   ]
 }

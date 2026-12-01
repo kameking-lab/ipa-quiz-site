@@ -113,7 +113,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。子会社株式を売却した場合に生じる売却損益は、損益計算書において、原則として特別損益として表示するという選択肢です。",
+      "say": "正解はア。子会社の株式を売ったときの損益は、原則として特別損益に表示します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "子会社株式の売却損益は原則として特別損益に表示する。",
+      "say": "アは、子会社の株を売ったときのもうけや損をどう表示するかという話でした。中小企業の会計の指針では、子会社株式の売却による損益は、原則として特別損益です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "ゴルフ会員権は原則として取得原価を基礎とし、単に時価差額を損益計上しない。",
+      "say": "イは、ゴルフ会員権を毎期時価に直して差を損益とする話でした。一般には、買ったときの金額を基礎にします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "市場価格のないその他有価証券でも実質価額の著しい低下などでは減損を検討する。",
+      "say": "ウは、市場価格のない有価証券なら価値が落ちても見直さないという話でした。実質的な価値が大きく下がった場合は、帳簿の額を下げる減損を検討します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "同一銘柄の取得単価は移動平均法または総平均法などで算定し、先入先出法が原則ではない。",
+      "say": "エは、同じ銘柄のうち先に買ったものから売れたとして単価を出す話でした。通常は、買った額を数量に応じて平均する方法などで計算します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -164,7 +164,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "有価証券の区分によって、評価方法や売却損益の表示が変わります。",
+      "say": "有価証券は、保有を続けている間の評価と、売ったときの損益の表示を分けて判断します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -175,32 +175,32 @@
     {
       "choice_label": "ア",
       "verdict": "correct",
-      "judgement_span": "子会社株式を売却した場合に生じる売却損益は、損益計算書において、原則と して特別損益として表示する。",
+      "judgement_span": "特別損益として表示",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "ゴルフ会員権は、原則として時価評価して評価差額を当期の損益とする。",
-      "error_span": "ゴルフ会員権は、原則として時価評価して評価差額を当期の損益とする。",
+      "judgement_span": "時価評価して評価差額を当期の損益",
+      "error_span": "時価評価して評価差額を当期の損益",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "その他有価証券は、市場価格がない場合には減損処理の対象外となり、原則と して取得原価をもって貸借対照表価額とする。",
-      "error_span": "その他有価証券は、市場価格がない場合には減損処理の対象外となり、原則と して取得原価をもって貸借対照表価額とする。",
+      "judgement_span": "減損処理の対象外",
+      "error_span": "減損処理の対象外",
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "同一銘柄の有価証券を複数回に分けて購入した場合、その単価の計算にあたっ ては原則として先入先出法を用いる。",
-      "error_span": "同一銘柄の有価証券を複数回に分けて購入した場合、その単価の計算にあたっ ては原則として先入先出法を用いる。",
+      "judgement_span": "先入先出法",
+      "error_span": "先入先出法",
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
@@ -215,6 +215,37 @@
       "literal": "」",
       "meaning": "括りまたは引用の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-11",
+        "reason-12"
+      ],
+      "kind": "table",
+      "title": "有価証券などの評価と売却",
+      "rows": [
+        [
+          "子会社株式の売却",
+          "特別損益が原則"
+        ],
+        [
+          "ゴルフ会員権",
+          "取得価額を基礎"
+        ],
+        [
+          "市場価格のない有価証券",
+          "著しい価値低下なら減損を検討"
+        ],
+        [
+          "同一銘柄を複数回取得",
+          "平均法などで単価を計算"
+        ]
+      ],
+      "caption": "価値の評価と売却損益の扱い"
     }
   ]
 }

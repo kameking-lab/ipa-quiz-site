@@ -113,7 +113,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。貸借対照表において、通常の販売取引に基づいて発生した事業上の未収金は、 その弁済可能性にかかわらず流動資産に属する項目として表示するという選択肢です。",
+      "say": "正解はイ。普通の販売で生じた未収金なら、返してもらえるかにかかわらず流動資産とする記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "通常の販売取引による債権も、破産、再生債権等で決算日の翌日から1年以内に弁済を受けられないことが明らかな場合は投資その他の資産に表示する。常に流動資産とはいえない。",
+      "say": "イは、未収金が普段の取引から生じたなら常に流動資産という話でした。未収金は、まだ受け取っていない代金です。相手が破産するなどして一年以内の返済が見込めないことが明らかなら、投資その他の資産に表示します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "取立不能見込額は金銭債権の帳簿価額から控除する。",
+      "say": "アは、回収できないと見込む金額を債権から引く話でした。帳簿では、渡した金額そのままではなく、回収の見込みも反映します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "デリバティブ取引から生じた正味債権、債務は時価評価する。",
+      "say": "ウは、デリバティブで生じる正味の債権と債務を時価で表す話でした。デリバティブは、価格などに応じて価値が変わる契約です。決算時点の価値で表示します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "一般債権の貸倒見込額は過去の貸倒実績率等を用いて合理的に算定する。",
+      "say": "エは、通常の債権には、過去に回収できなかった割合などを使う話でした。性質が似た債権をまとめ、合理的な割合を決めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,7 +165,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "債権の回収の見込みは、評価と表示の両方に関係します。",
+      "say": "債権をどこに表示するかと、いくら回収できると見込むかは、どちらも確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -176,33 +176,33 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "債権金額と取得価額が等しい場合、金銭債権の貸借対照表価額には、その取得 価額を付すが、当該金銭債権について取立不能のおそれがある場合には、取立不 能見込額を控除しなければならない。",
+      "judgement_span": "能見込額を控除",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "イ",
       "verdict": "correct",
-      "judgement_span": "貸借対照表において、通常の販売取引に基づいて発生した事業上の未収金は、 その弁済可能性にかかわらず流動資産に属する項目として表示する。",
-      "error_span": "貸借対照表において、通常の販売取引に基づいて発生した事業上の未収金は、 その弁済可能性にかかわらず流動資産に属する項目として表示する。",
+      "judgement_span": "その弁済可能性にかかわらず",
+      "error_span": "その弁済可能性にかかわらず",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "デリバティブ取引により生じる正味の債権および債務は、時価をもって貸借対 照表価額とする。",
+      "judgement_span": "時価をもって",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "取立不能見込額の原則的な算定方法を用いる場合、一般債権に該当する金銭債 権については、債権全体または同種・同類の債権ごとに、債権の状況に応じて求 めた過去の貸倒実績率等の合理的な基準により取立不能見込額を算定する。",
+      "judgement_span": "過去の貸倒実績率",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
   ],
@@ -221,6 +221,32 @@
       "literal": "・",
       "meaning": "原文の区切りまたは記号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-12"
+      ],
+      "kind": "compare",
+      "title": "金銭債権の表示と評価",
+      "rows": [
+        [
+          "表示先",
+          "回収できる時期を確認"
+        ],
+        [
+          "評価額",
+          "取立不能の見込額を控除"
+        ],
+        [
+          "一般債権",
+          "過去の貸倒実績率などで見積もる"
+        ]
+      ],
+      "caption": "表示先と帳簿価額を別に確認"
     }
   ]
 }

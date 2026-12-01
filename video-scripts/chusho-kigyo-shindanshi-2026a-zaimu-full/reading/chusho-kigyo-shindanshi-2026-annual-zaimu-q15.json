@@ -113,7 +113,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。法人税は存在するが債務不履行リスクが存在しない場合、負債比率が高まると企業価値は高くなるという選択肢です。",
+      "say": "正解はウ。法人税があり、債務不履行のリスクがなければ、負債比率が高いほど企業価値が高まります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "法人税があり倒産リスクがなければ、負債の支払利息の節税効果により負債比率上昇で企業価値が高まる。",
+      "say": "ウは、税金はあるが借金を返せなくなる危険はないという条件でした。借入れの利息を費用にすれば、税金を計算する利益が小さくなります。このモデルでは、その節税分が企業価値を押し上げます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "株式、負債、内部資金という順序はペッキングオーダー理論の説明とも合わない。",
+      "say": "アは、株式発行から始めて最後に内部のお金を使う話でした。設問の理論は、資金をどの順に調達するかではなく、借金と株式の割合で企業価値が変わるかを考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "法人税と倒産コストが共にある場合に自己資本比率の上昇だけで企業価値が必ず高まるとはいえない。",
+      "say": "イは、税も返済できない危険もあるとき、自己資本の割合だけを上げればよいという話でした。借金が減ると危険は小さくなりますが、利息による節税も減るため、片方だけでは判断できません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "税も倒産リスクもない完全市場では、エムエム命題により企業価値は資本構成に依存しない。",
+      "say": "エは、税も返済の危険もないのに、資金の内訳で企業価値が変わるという話でした。この条件の完全な市場では、借入れと株式の割合にかかわらず企業価値は同じです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -164,7 +164,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "法人税を考慮する理論では、支払利息による節税効果が企業価値に影響します。",
+      "say": "モジリアーニ・ミラー理論は、税があるか、借り入れが危険を増すかで条件を分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -175,23 +175,23 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "企業は資金調達において、株式、負債、内部資金の順に資金を調達する。",
-      "error_span": "企業は資金調達において、株式、負債、内部資金の順に資金を調達する。",
+      "judgement_span": "株式、負債、内部資金の順",
+      "error_span": "株式、負債、内部資金の順",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "法人税と債務不履行リスクがともに存在する場合、自己資本比率が高まると企 業価値は高くなる。",
-      "error_span": "法人税と債務不履行リスクがともに存在する場合、自己資本比率が高まると企 業価値は高くなる。",
+      "judgement_span": "自己資本比率が高まると",
+      "error_span": "自己資本比率が高まると",
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "ウ",
       "verdict": "correct",
-      "judgement_span": "法人税は存在するが債務不履行リスクが存在しない場合、負債比率が高まると 企業価値は高くなる。",
+      "judgement_span": "負債比率が高まると",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
@@ -199,8 +199,8 @@
     {
       "choice_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "法人税も債務不履行リスクも存在しない場合、企業価値は資本構成によって異 なる。",
-      "error_span": "法人税も債務不履行リスクも存在しない場合、企業価値は資本構成によって異 なる。",
+      "judgement_span": "資本構成によって",
+      "error_span": "資本構成によって",
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
@@ -215,6 +215,32 @@
       "literal": "MM",
       "meaning": "英字または略称",
       "reading": "エム エム"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-11",
+        "reason-12"
+      ],
+      "kind": "compare",
+      "title": "負債比率と企業価値",
+      "rows": [
+        [
+          "税あり・返済リスクなし",
+          "借入利息による節税効果"
+        ],
+        [
+          "税あり・返済リスクあり",
+          "節税とリスクの両方が影響"
+        ],
+        [
+          "税なし・返済リスクなし",
+          "資本構成で価値は変わらない"
+        ]
+      ],
+      "caption": "税と返済リスクを分ける"
     }
   ]
 }

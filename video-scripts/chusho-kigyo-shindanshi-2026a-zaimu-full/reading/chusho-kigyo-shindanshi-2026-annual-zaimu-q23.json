@@ -118,7 +118,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。権利行使価格25450 円、価格380 円のプット、オプションという選択肢です。",
+      "say": "正解はウ。二万五千四百五十円で売る権利の時間価値が、三百八十円で最大です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -130,7 +130,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "行使価格25450円のプットは、原資産を市場価格25480円より安く売る権利なので、本源的価値はゼロです。価格380円がそのまま時間価値になります。",
+      "say": "ウは、価格が三百八十円のプット、つまり、決めた価格で売れる権利です。条件は、今の市場価格が二万五千四百八十円です。ウはそれより三十円安く売る権利なので、すぐに使っても得はゼロです。時間が残っていることの価値は、権利の値段三百八十円全体です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -141,7 +141,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "コールの本源的価値は25480円から25300円を引いた180円で、時間価値は420円から180円を引いた240円です。",
+      "say": "アのコールは、二万五千三百円で買う権利です。今使うと百八十円得なので、権利の四百二十円から引くと、時間価値は二百四十円です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -152,7 +152,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "コールの本源的価値は30円で、時間価値は360円から30円を引いた330円です。",
+      "say": "イは、二万五千四百五十円で買う権利です。今買うと三十円得なので、時間価値は三百六十円から引いて三百三十円です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -163,7 +163,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "プットの本源的価値は25600円から25480円を引いた120円で、時間価値は390円から120円を引いた270円です。",
+      "say": "エは、二万五千六百円で売る権利です。今売ると百二十円得なので、時間価値は三百九十円から引いて二百七十円です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -174,7 +174,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "オプション価格から本源的価値を引くと時間価値になります。",
+      "say": "オプションの値段から、今すぐ権利を使って得られる利益を引くと、時間価値になります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -185,23 +185,23 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "権利行使価格25,300 円、価格420 円のコール・オプション",
-      "error_span": "権利行使価格25,300 円、価格420 円のコール・オプション",
+      "judgement_span": "価格420 円のコール・オプション",
+      "error_span": "価格420 円のコール・オプション",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "権利行使価格25,450 円、価格360 円のコール・オプション",
-      "error_span": "権利行使価格25,450 円、価格360 円のコール・オプション",
+      "judgement_span": "価格360 円のコール・オプション",
+      "error_span": "価格360 円のコール・オプション",
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "ウ",
       "verdict": "correct",
-      "judgement_span": "権利行使価格25,450 円、価格380 円のプット・オプション",
+      "judgement_span": "価格380 円のプット・オプション",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
@@ -209,8 +209,8 @@
     {
       "choice_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "権利行使価格25,600 円、価格390 円のプット・オプション",
-      "error_span": "権利行使価格25,600 円、価格390 円のプット・オプション",
+      "judgement_span": "価格390 円のプット・オプション",
+      "error_span": "価格390 円のプット・オプション",
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
@@ -220,6 +220,52 @@
       "literal": "・",
       "meaning": "原文の区切りまたは記号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-11",
+        "reason-12"
+      ],
+      "kind": "calc",
+      "title": "オプションの時間価値",
+      "rows": [
+        [
+          "ア・買う権利",
+          "420円 − 180円 ＝ 240円"
+        ],
+        [
+          "イ・買う権利",
+          "360円 − 30円 ＝ 330円"
+        ],
+        [
+          "ウ・売る権利",
+          "380円 − 0円 ＝ 380円"
+        ],
+        [
+          "エ・売る権利",
+          "390円 − 120円 ＝ 270円"
+        ]
+      ],
+      "caption": "値段から今すぐ使う利益を引く",
+      "pinned_numbers": [
+        [
+          "原資産の価格",
+          "25,480円"
+        ],
+        [
+          "買う権利の行使価格",
+          "ア25,300円・イ25,450円"
+        ],
+        [
+          "売る権利の行使価格",
+          "ウ25,450円・エ25,600円"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }
