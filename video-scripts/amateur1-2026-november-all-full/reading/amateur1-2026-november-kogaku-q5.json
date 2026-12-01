@@ -1,0 +1,261 @@
+{
+  "question_id": "amateur1-2026-november-kogaku-q5",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kakomon-ai.jp/exam-library/nichimu/amateur1/2026-11/ama-1-kogaku.pdf",
+    "answer_url": "https://www.kakomon-ai.jp/exam-library/nichimu/amateur1/2026-11/ama-1-kogaku-kaito.pdf"
+  },
+  "original": {
+    "prompt": "図に示すRLC直列回路において、抵抗Rで消費される電力の値として、最も近いものを下の番号から選べ。ただし、抵抗Rの値は20〔Ω〕、コイルLのリアクタンスは40〔Ω〕、コンデンサCのリアクタンスは20〔Ω〕とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "125〔W〕"
+      },
+      {
+        "label_official": "2",
+        "text": "177〔W〕"
+      },
+      {
+        "label_official": "3",
+        "text": "250〔W〕"
+      },
+      {
+        "label_official": "4",
+        "text": "320〔W〕"
+      },
+      {
+        "label_official": "5",
+        "text": "500〔W〕"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "抵抗で消費される電力の値として、最も近いものはどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5、エー問題。RLC回路の電力。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "100ボルト交流電源にコイルL、コンデンサシー、抵抗Rを直列接続した回路。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "04-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図に示すRLC直列回路において、抵抗Rで消費される電力の値として、最も近いものをこれから読む番号から選べ。ただし、抵抗Rの値は20オーム、コイルLのリアクタンスは40オーム、コンデンサシーのリアクタンスは20オームとする。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。125ワット。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。177ワット。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "07-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。250ワット。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "08-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。320ワット。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "09-choice",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。500ワット。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "10-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "抵抗で消費される電力の値として、最も近いものはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "11-reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。250ワットです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "コイルとコンデンサのリアクタンスは逆向きなので、差は20オームです。抵抗が20オームなので、インピーダンスの大きさは20かけるルート2オームです。100ボルトをこの値で割った電流の実効値を二乗し、抵抗20オームを掛けると250ワットです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "13-summary",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "消費電力は電流の実効値の二乗に抵抗を掛けて求めます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "125〔W〕",
+      "error_span": "125〔W〕",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "177〔W〕",
+      "error_span": "177〔W〕",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "250〔W〕",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "320〔W〕",
+      "error_span": "320〔W〕",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "500〔W〕",
+      "error_span": "500〔W〕",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "12-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "V",
+      "meaning": "単位",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "Ω",
+      "meaning": "単位",
+      "reading": "オーム"
+    },
+    {
+      "literal": "W",
+      "meaning": "単位",
+      "reading": "ワット"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ]
+}

@@ -1,0 +1,225 @@
+{
+  "question_id": "amateur1-2026-november-houki-q12",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kakomon-ai.jp/exam-library/nichimu/amateur1/2026-11/ama-1-hoki.pdf",
+    "answer_url": "https://www.kakomon-ai.jp/exam-library/nichimu/amateur1/2026-11/ama-1-hoki-kaito.pdf",
+    "law_reference_date": null
+  },
+  "original": {
+    "prompt": "次の事項のうち、無線局が無線電信通信で自局に対する呼出しを受信した場合において、呼出局の呼出符号が不確実であるときに執るべき措置に該当するものはどれか。無線局運用規則（第１３条、第２３条、第２６条及び別表第２号）の規定に照らし、下の１から４までのうちから一つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "その呼出しが反復され、かつ、呼出局の呼出符号が確実に判明するまで応答してはならない。"
+      },
+      {
+        "label_official": "2",
+        "text": "応答事項のうち相手局の呼出符号の代わりに「ＱＲＺ？」を使用して、直ちに応答しなければならない。"
+      },
+      {
+        "label_official": "3",
+        "text": "応答事項のうち相手局の呼出符号の代わりに「ＣＱ」を使用して、直ちに応答しなければならない。"
+      },
+      {
+        "label_official": "4",
+        "text": "応答事項のうち相手局の呼出符号の代わりに「ＲＰＴ」を使用して、直ちに呼出しの反復を求めなければならない。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "無線局運用規則に照らし、呼出符号が不確実なときに執るべき措置を一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12、エー問題。呼出しへの応答。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の事項のうち、無線局が無線電信通信で自局に対する呼出しを受信した場合において、呼出局の呼出符号が不確実であるときに執るべき措置に該当するものはどれか。無線局運用規則、第13条、第23条、第26条及び別表第2号、の規定に照らし、これから読む1番から4番までのうちから一つ選べ。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。その呼出しが反復され、かつ、呼出局の呼出符号が確実に判明するまで応答してはならない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。応答事項のうち相手局の呼出符号の代わりに「QRZ?」を使用して、直ちに応答しなければならない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。応答事項のうち相手局の呼出符号の代わりに「CQ」を使用して、直ちに応答しなければならない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。応答事項のうち相手局の呼出符号の代わりに「RPT」を使用して、直ちに呼出しの反復を求めなければならない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "無線局運用規則に照らし、呼出符号が不確実なときに執るべき措置を一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。応答事項のうち相手局の呼出符号の代わりに「QRZ?」を使用して、直ちに応答しなければならないです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "呼出しを受信しても相手の呼出符号が不確実なときは、応答の相手局呼出符号をQRZ?に置き換えて直ちに応答する。QRZ?は誰がこちらを呼んでいるかを尋ねる符号であり、CQやRPTとは目的が異なる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、符号が判明するまで一切応答しないのではなく、QRZ?を用いて直ちに応答する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、CQは不特定の各局への一般呼出しであり、不確実な呼出局の確認にはQRZ?を用いる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、RPTによる反復要求をこの応答手順に置き換えることはできない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "13-summary",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "QRZ?は誰がこちらを呼んでいるかを尋ねる符号であり、CQやRPTとは目的が異なる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "その呼出しが反復され、かつ、呼出局の呼出符号が確実に判明するまで応答してはならない。",
+      "error_span": "その呼出しが反復され、かつ、呼出局の呼出符号が確実に判明するまで応答してはならない。",
+      "reason_mode": "brief",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "応答事項のうち相手局の呼出符号の代わりに「ＱＲＺ？」を使用して、直ちに応答しなければならない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "応答事項のうち相手局の呼出符号の代わりに「ＣＱ」を使用して、直ちに応答しなければならない。",
+      "error_span": "応答事項のうち相手局の呼出符号の代わりに「ＣＱ」を使用して、直ちに応答しなければならない。",
+      "reason_mode": "brief",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "応答事項のうち相手局の呼出符号の代わりに「ＲＰＴ」を使用して、直ちに呼出しの反復を求めなければならない。",
+      "error_span": "応答事項のうち相手局の呼出符号の代わりに「ＲＰＴ」を使用して、直ちに呼出しの反復を求めなければならない。",
+      "reason_mode": "detailed",
+      "covered_by": "12-reason"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "呼出しを受信しても相手の呼出符号が不確実なときは、応答の相手局呼出符号をQRZ?に置き換えて直ちに応答する。QRZ?は誰がこちらを呼んでいるかを尋ねる符号であり、CQやRPTとは目的が異なる。",
+      "source": "https://laws.e-gov.go.jp/law/325M50080000017"
+    }
+  ]
+}

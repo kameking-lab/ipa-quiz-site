@@ -1,0 +1,264 @@
+{
+  "question_id": "amateur1-2026-november-kogaku-q8",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kakomon-ai.jp/exam-library/nichimu/amateur1/2026-11/ama-1-kogaku.pdf",
+    "answer_url": "https://www.kakomon-ai.jp/exam-library/nichimu/amateur1/2026-11/ama-1-kogaku-kaito.pdf"
+  },
+  "original": {
+    "prompt": "図は、3端子接続形のトランジスタ発振回路の原理的構成例を示したものである。この回路が発振するときのリアクタンスX₁、X₂及びX₃の特性の正しい組合せを下の番号から選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "X₁：誘導性／X₂：容量性／X₃：誘導性"
+      },
+      {
+        "label_official": "2",
+        "text": "X₁：容量性／X₂：容量性／X₃：容量性"
+      },
+      {
+        "label_official": "3",
+        "text": "X₁：誘導性／X₂：誘導性／X₃：誘導性"
+      },
+      {
+        "label_official": "4",
+        "text": "X₁：誘導性／X₂：容量性／X₃：容量性"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "三つのリアクタンスの特性の正しい組合せはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8、エー問題。三端子発振回路。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "トランジスタの3端子を使った発振回路です。エックス添字1はベースとコレクタの間、エックス添字2はベースとエミッタの間、エックス添字3はコレクタとエミッタの間に接続されています。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "04-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図は、3端子接続形のトランジスタ発振回路の原理的構成例を示したものである。この回路が発振するときのリアクタンスエックス添字1、エックス添字2及びエックス添字3の特性の正しい組合せをこれから読む番号から選べ。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エックス添字1、誘導性スラッシュエックス添字2、容量性スラッシュエックス添字3、誘導性。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エックス添字1、容量性スラッシュエックス添字2、容量性スラッシュエックス添字3、容量性。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "07-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エックス添字1、誘導性スラッシュエックス添字2、誘導性スラッシュエックス添字3、誘導性。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "08-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エックス添字1、誘導性スラッシュエックス添字2、容量性スラッシュエックス添字3、容量性。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "09-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "三つのリアクタンスの特性の正しい組合せはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "10-reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。エックス添字1、誘導性スラッシュエックス添字2、容量性スラッシュエックス添字3、容量性です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "図の接続ではエックス添字2とエックス添字3が同じ種類、エックス添字1がそれらと逆の種類になると、共振と正帰還の位相条件を満たす。選択肢ではエックス添字1が誘導性、エックス添字2・エックス添字3が容量性の4が該当する。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、エックス添字3は「誘導性」ではなく「容量性」。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "13-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、エックス添字1は「容量性」ではなく「誘導性」。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "14-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、エックス添字2は「誘導性」ではなく「容量性」、エックス添字3は「誘導性」ではなく「容量性」。リアクタンスの番号と接続位置を対応させる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "15-summary",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "リアクタンスの番号と接続位置を対応させる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "X₁：誘導性／X₂：容量性／X₃：誘導性",
+      "error_span": "X₁：誘導性／X₂：容量性／X₃：誘導性",
+      "reason_mode": "brief",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "X₁：容量性／X₂：容量性／X₃：容量性",
+      "error_span": "X₁：容量性／X₂：容量性／X₃：容量性",
+      "reason_mode": "brief",
+      "covered_by": "13-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "X₁：誘導性／X₂：誘導性／X₃：誘導性",
+      "error_span": "X₁：誘導性／X₂：誘導性／X₃：誘導性",
+      "reason_mode": "detailed",
+      "covered_by": "14-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "X₁：誘導性／X₂：容量性／X₃：容量性",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "₁",
+      "meaning": "下付き添字",
+      "reading": "添字1"
+    },
+    {
+      "literal": "₂",
+      "meaning": "下付き添字",
+      "reading": "添字2"
+    },
+    {
+      "literal": "₃",
+      "meaning": "下付き添字",
+      "reading": "添字3"
+    },
+    {
+      "literal": "/",
+      "meaning": "字句内の斜線",
+      "reading": "スラッシュ"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ]
+}

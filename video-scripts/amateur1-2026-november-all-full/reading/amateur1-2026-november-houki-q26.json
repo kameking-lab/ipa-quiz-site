@@ -1,0 +1,206 @@
+{
+  "question_id": "amateur1-2026-november-houki-q26",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kakomon-ai.jp/exam-library/nichimu/amateur1/2026-11/ama-1-hoki.pdf",
+    "answer_url": "https://www.kakomon-ai.jp/exam-library/nichimu/amateur1/2026-11/ama-1-hoki-kaito.pdf",
+    "law_reference_date": null
+  },
+  "original": {
+    "prompt": "次に掲げる無線電信通信に使用するＱ符号及び問符並びにその意義の組合せについて、無線局運用規則（第１３条及び別表第２号）の規定に照らし、Ｑ符号及び問符並びにその意義の組合せが適合するものを１、適合しないものを２として解答せよ。",
+    "conditions": [
+      "ア。ＱＳＢ？：こちらは他の周波数に変更して伝送しましょうか。",
+      "イ。ＱＲＨ？：こちらの周波数は、変化しますか。",
+      "ウ。ＱＲＫ？：そちらは、空電に妨げられていますか。",
+      "エ。ＱＲＭ？：そちらは、通信中ですか。",
+      "オ。ＱＴＨ？：緯度及び経度で示す（又は他の表示による。）そちらの位置は、何ですか。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "適合する"
+      },
+      {
+        "label_official": "2",
+        "text": "適合しない"
+      }
+    ],
+    "answer_official_label": [
+      "2",
+      "1",
+      "2",
+      "2",
+      "1"
+    ]
+  },
+  "ask": {
+    "text": "無線局運用規則に照らし、Q符号の組合せが適合するなら1、適合しないなら2を選んでください。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2、ビー問題。Q符号の意義。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次に掲げる無線電信通信に使用するQ符号及び問符並びにその意義の組合せについて、無線局運用規則、第13条及び別表第2号、の規定に照らし、Q符号及び問符並びにその意義の組合せが適合するものを1、適合しないものを2として解答せよ。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-condition",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ア。QSB?、こちらは他の周波数に変更して伝送しましょうか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "04-condition",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "イ。QRH?、こちらの周波数は、変化しますか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "05-condition",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "ウ。QRK?、そちらは、空電に妨げられていますか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "06-condition",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "エ。QRM?、そちらは、通信中ですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "07-condition",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "オ。QTH?、緯度及び経度で示す、又は他の表示による。そちらの位置は、何ですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。適合する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "09-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。適合しない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "10-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "無線局運用規則に照らし、Q符号の組合せが適合するなら1、適合しないなら2を選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "11-reveal",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "正解は、記述アが2番、適合しない。記述イが1番、適合する。記述ウが2番、適合しない。記述エが2番、適合しない。記述オが1番、適合するという選択肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "記述ア。QSB?は、こちらの信号の強さに変動があるかという質問。他の周波数へ変更して伝送するかという意味ではありません。記述イ。QRH?は、こちらの周波数が変化するかという質問であり、提示された意義に適合する。記述ウ。QRK?は、こちらの信号の明瞭度についての質問。空電による妨害を尋ねる符号はQRN?である。記述エ。QRM?は他の局の混信を受けているかという質問。通信中かを尋ねる符号はQRL?である。記述オ。QTH?は緯度・経度又は他の表示による位置の質問であり、示された意義に適合する。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "13-summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "QTH?は緯度・経度又は他の表示による位置の質問であり、示された意義に適合する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "該当する記述または空欄はイ、オ。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "該当する記述または空欄はア、ウ、エ。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12-reason"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "記述ア。QSB?は、こちらの信号の強さに変動があるかという質問。他の周波数へ変更して伝送するかという意味ではありません。記述イ。QRH?は、こちらの周波数が変化するかという質問であり、提示された意義に適合する。記述ウ。QRK?は、こちらの信号の明瞭度についての質問。空電による妨害を尋ねる符号はQRN?である。記述エ。QRM?は他の局の混信を受けているかという質問。通信中かを尋ねる符号はQRL?である。記述オ。QTH?は緯度・経度又は他の表示による位置の質問であり、示された意義に適合する。",
+      "source": "https://laws.e-gov.go.jp/law/325M50080000017"
+    }
+  ]
+}
