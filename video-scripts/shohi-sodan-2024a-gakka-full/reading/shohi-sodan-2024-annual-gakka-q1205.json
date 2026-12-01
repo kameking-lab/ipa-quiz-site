@@ -1,0 +1,216 @@
+{
+  "question_id": "shohi-sodan-2024-annual-gakka-q1205",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kokusen.go.jp/shikaku/pdf/24shiken_mondai.pdf#page=18",
+    "answer_url": "https://www.kokusen.go.jp/shikaku/pdf/24shiken_mondai.pdf#page=33",
+    "law_reference_date": "2024-05-01"
+  },
+  "original": {
+    "prompt": "次の文章のうち、下線部が２ヵ所＊とも正しい場合は○を、下線部のうち誤っている箇所がある場合は、誤っている箇所（１ヵ所）の記号を解答用紙の解答欄にマークしなさい。＊誤っている箇所がある場合は、１ヵ所である。 ※以下は、特定商取引法に関する問題である。",
+    "conditions": [
+      "２ヵ月前に、連鎖販売業者Ａと連鎖販売加入者Ｂは連鎖販売契約を締結し、ＡはＢに連鎖販売業に係る商品を販売した。Ｂが当該連鎖販売契約を中途解約した場合において、Ｂが㋐ **当該商品を自主的に使用した** ときや、㋑ **当該商品を再販売した** とき、Ｂは当該商品の販売契約を解除することはできない。"
+    ],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "○（下線部が２か所とも正しい）"
+      },
+      {
+        "label_official": "ア",
+        "text": "ア（㋐の下線部が誤り）"
+      },
+      {
+        "label_official": "イ",
+        "text": "イ（㋑の下線部が誤り）"
+      }
+    ],
+    "answer_official_label": "○",
+    "official_question_label": "大問13 小問5"
+  },
+  "ask": {
+    "text": "特定商取引法について、下線部は両方とも正しいか、誤っている箇所があるか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1205.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13の5。特定商取引法。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1205.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の文章のうち、下線部が2ヵ所とも正しい場合はまるを、下線部のうち誤っている箇所がある場合は、誤っている箇所、1ヵ所、の記号を選びなさい。誤っている箇所がある場合は、1ヵ所である。以下は、特定商取引法に関する問題である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1205.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "2ヵ月前に、連鎖販売業者エーと連鎖販売加入者ビーは連鎖販売契約を締結し、エーはビーに連鎖販売業に係る商品を販売した。ビーが当該連鎖販売契約を中途解約した場合において、ビーが下線部ア。当該商品を自主的に使用した。下線部終わり。ときや、下線部イ。当該商品を再販売した。下線部終わり。とき、ビーは当該商品の販売契約を解除することはできない。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula",
+        "oral_reference"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1205.04",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。下線部が2か所とも正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "○",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1205.05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "記号ア。下線部アが誤っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1205.06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "記号イ。下線部イが誤っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1205.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "特定商取引法について、下線部は両方とも正しいか、誤っている箇所があるか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1205.08",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。下線部が2か所とも正しいです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q1205.09",
+      "role": "reason",
+      "source_ref": "choices[○]",
+      "say": "まるは「下線部が2か所とも正しい」という内容でした。特定商取引法は、訪問販売や通信販売などの取引を規律する法律です。両方の下線部が正しい。連鎖販売の中途解約でも、自主使用した商品や再販売した商品は、所定の返品解除制度の対象外になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q1205.10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "連鎖販売の中途解約でも、自主使用した商品や再販売した商品は、所定の返品解除制度の対象外になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "○（下線部が2か所とも正しい）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1205.09"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "ア（㋐の下線部が誤り）",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q1205.09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "イ（㋑の下線部が誤り）",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q1205.09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "まる",
+      "reading": "まる"
+    },
+    {
+      "literal": "㋐ **当該商品を自主的に使用した**",
+      "meaning": "下線部ア。当該商品を自主的に使用した。下線部終わり。",
+      "reading": "下線部ア。当該商品を自主的に使用した。下線部終わり。"
+    },
+    {
+      "literal": "㋑ **当該商品を再販売した**",
+      "meaning": "下線部イ。当該商品を再販売した。下線部終わり。",
+      "reading": "下線部イ。当該商品を再販売した。下線部終わり。"
+    },
+    {
+      "literal": "A",
+      "meaning": "エー",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "ビー",
+      "reading": "ビー"
+    }
+  ]
+}

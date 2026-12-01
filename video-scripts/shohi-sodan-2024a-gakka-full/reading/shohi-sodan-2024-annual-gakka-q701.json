@@ -1,0 +1,191 @@
+{
+  "question_id": "shohi-sodan-2024-annual-gakka-q701",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kokusen.go.jp/shikaku/pdf/24shiken_mondai.pdf#page=11",
+    "answer_url": "https://www.kokusen.go.jp/shikaku/pdf/24shiken_mondai.pdf#page=33",
+    "law_reference_date": "2024-05-01"
+  },
+  "original": {
+    "prompt": "次の各文章が、正しければ○、誤っていれば×を解答用紙の解答欄にマークしなさい。",
+    "conditions": [
+      "旅行業法では、旅行業者に対し、営業所ごとに一人以上の旅行業務取扱管理者を選任することを求めているが、近接した複数の営業所については、当該複数の営業所における旅行業務の適切な運営が確保されないおそれがある場合を除いて、その複数の営業所を通じて一人の旅行業務取扱管理者で足りるとしている。"
+    ],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "○（正しい）"
+      },
+      {
+        "label_official": "×",
+        "text": "×（誤っている）"
+      }
+    ],
+    "answer_official_label": "○",
+    "official_question_label": "大問8 小問1"
+  },
+  "ask": {
+    "text": "食品の安全と表示について、文章が正しければまる、誤っていればばつ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q701.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8の1。食品の安全と表示。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q701.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の各文章が、正しければまる、誤っていればばつを選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q701.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "旅行業法では、旅行業者に対し、営業所ごとに一人以上の旅行業務取扱管理者を選任することを求めているが、近接した複数の営業所については、当該複数の営業所における旅行業務の適切な運営が確保されないおそれがある場合を除いて、その複数の営業所を通じて一人の旅行業務取扱管理者で足りるとしている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula",
+        "oral_reference"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q701.04",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "○",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q701.05",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "×",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q701.06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "食品の安全と表示について、文章が正しければまる、誤っていればばつ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q701.07",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。本文は正しいです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q701.08",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "食品の安全と表示について、本文のポイントは「その複数の営業所を通じて一人の旅行業務取扱管理者で足りるとしている」です。近接営業所等に関する法定条件を満たす場合、旅行業務取扱管理者を兼務できます。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q701.09",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "近接営業所等に関する法定条件を満たす場合、旅行業務取扱管理者を兼務できます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "旅行業法では、旅行業者に対し、営業所ごとに一人以上の旅行業務取扱管理者を選任することを求めているが、近接した複数の営業所については、当該複数の営業所における旅行業務の適切な運営が確保されないおそれがある場合を除いて、その複数の営業所を通じて一人の旅行業務取扱管理者で足りるとしている",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q701.08"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "旅行業法では、旅行業者に対し、営業所ごとに一人以上の旅行業務取扱管理者を選任することを求めているが、近接した複数の営業所については、当該複数の営業所における旅行業務の適切な運営が確保されないおそれがある場合を除いて、その複数の営業所を通じて一人の旅行業務取扱管理者で足りるとしている",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q701.08"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q701.08",
+        "q701.09"
+      ],
+      "kind": "compare",
+      "title": "食品の安全と表示",
+      "rows": [
+        [
+          "本文の判定 ○",
+          "近接営業所等に関する法定条件を満たす場合、旅行業務取扱管理者を兼務できます"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "まる",
+      "reading": "まる"
+    },
+    {
+      "literal": "ば×",
+      "meaning": "ばばつ",
+      "reading": "ばばつ"
+    }
+  ]
+}

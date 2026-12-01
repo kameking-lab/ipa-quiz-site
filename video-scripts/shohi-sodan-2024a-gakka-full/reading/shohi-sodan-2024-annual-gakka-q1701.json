@@ -1,0 +1,190 @@
+{
+  "question_id": "shohi-sodan-2024-annual-gakka-q1701",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kokusen.go.jp/shikaku/pdf/24shiken_mondai.pdf#page=23",
+    "answer_url": "https://www.kokusen.go.jp/shikaku/pdf/24shiken_mondai.pdf#page=33",
+    "law_reference_date": "2024-05-01"
+  },
+  "original": {
+    "prompt": "次の各文章が、正しければ○、誤っていれば×を解答用紙の解答欄にマークしなさい。",
+    "conditions": [
+      "金融商品取引法は、さまざまな金融商品を隙間なく横断的に規制するための法律であり、金融サービス提供法と同様に預貯金や保険についても規制の対象とする。"
+    ],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "○（正しい）"
+      },
+      {
+        "label_official": "×",
+        "text": "×（誤っている）"
+      }
+    ],
+    "answer_official_label": "×",
+    "official_question_label": "大問18 小問1"
+  },
+  "ask": {
+    "text": "金融商品取引法について、文章が正しければまる、誤っていればばつ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1701.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18の1。金融商品取引法。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1701.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の各文章が、正しければまる、誤っていればばつを選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1701.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "金融商品取引法は、さまざまな金融商品を隙間なく横断的に規制するための法律であり、金融サービス提供法と同様に預貯金や保険についても規制の対象とする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1701.04",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "○",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1701.05",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "×",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1701.06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "金融商品取引法について、文章が正しければまる、誤っていればばつ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1701.07",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。本文は誤りです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q1701.08",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "金融商品取引法について、本文のポイントは「さまざまな金融商品を隙間なく横断的に規制するための法律であり、金融サービス提供法と同様に預貯金や保険についても規制の対象とする」です。金融商品取引法は、証券などの公正な取引と投資家の保護を図る法律です。預貯金や保険はそれぞれ銀行法・保険業法等で規律され、金融商品取引法が同様に全面的に適用されるわけではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q1701.09",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "預貯金や保険はそれぞれ銀行法・保険業法等で規律され、金融商品取引法が同様に全面的に適用されるわけではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "金融商品取引法は、さまざまな金融商品を隙間なく横断的に規制するための法律であり、金融サービス提供法と同様に預貯金や保険についても規制の対象とする",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q1701.08"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "金融商品取引法は、さまざまな金融商品を隙間なく横断的に規制するための法律であり、金融サービス提供法と同様に預貯金や保険についても規制の対象とする",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1701.08"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q1701.08",
+        "q1701.09"
+      ],
+      "kind": "compare",
+      "title": "金融商品取引法",
+      "rows": [
+        [
+          "本文の判定 ×",
+          "預貯金や保険はそれぞれ銀行法・保険業法等で規律され、金融商品取引法が同様に全面的に適用されるわけではありません"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "まる",
+      "reading": "まる"
+    },
+    {
+      "literal": "ば×",
+      "meaning": "ばばつ",
+      "reading": "ばばつ"
+    }
+  ]
+}

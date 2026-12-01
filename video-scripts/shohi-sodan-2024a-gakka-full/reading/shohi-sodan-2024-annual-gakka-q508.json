@@ -1,0 +1,190 @@
+{
+  "question_id": "shohi-sodan-2024-annual-gakka-q508",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kokusen.go.jp/shikaku/pdf/24shiken_mondai.pdf#page=9",
+    "answer_url": "https://www.kokusen.go.jp/shikaku/pdf/24shiken_mondai.pdf#page=33",
+    "law_reference_date": "2024-05-01"
+  },
+  "original": {
+    "prompt": "次の各文章が、正しければ○、誤っていれば×を解答用紙の解答欄にマークしなさい。",
+    "conditions": [
+      "有料老人ホームの設置者は、入居者から前払金を受領する場合、入居した日から６ヵ月を経過する日までの間に当該入居等の契約が解除されたときは、法令の定める方法により算定される相当額を返還する旨の契約を締結しなければならない。"
+    ],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "○（正しい）"
+      },
+      {
+        "label_official": "×",
+        "text": "×（誤っている）"
+      }
+    ],
+    "answer_official_label": "×",
+    "official_question_label": "大問6 小問8"
+  },
+  "ask": {
+    "text": "製品安全について、文章が正しければまる、誤っていればばつ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q508.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6の8。製品安全。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q508.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の各文章が、正しければまる、誤っていればばつを選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q508.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "有料老人ホームの設置者は、入居者から前払金を受領する場合、入居した日から6ヵ月を経過する日までの間に当該入居等の契約が解除されたときは、法令の定める方法により算定される相当額を返還する旨の契約を締結しなければならない。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q508.04",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "○",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q508.05",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "×",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q508.06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "製品安全について、文章が正しければまる、誤っていればばつ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q508.07",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。本文は誤りです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q508.08",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "製品安全について、本文のポイントは「法令の定める方法により算定される相当額を返還する旨の契約を締結しなければならない」です。短期解約特例は原則として入居から3か月であり、6か月という期間が誤り。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q508.09",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "短期解約特例は原則として入居から3か月であり、6か月という期間が誤り。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "有料老人ホームの設置者は、入居者から前払金を受領する場合、入居した日から6ヵ月を経過する日までの間に当該入居等の契約が解除されたときは、法令の定める方法により算定される相当額を返還する旨の契約を締結しなければならない",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q508.08"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "有料老人ホームの設置者は、入居者から前払金を受領する場合、入居した日から6ヵ月を経過する日までの間に当該入居等の契約が解除されたときは、法令の定める方法により算定される相当額を返還する旨の契約を締結しなければならない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q508.08"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q508.08",
+        "q508.09"
+      ],
+      "kind": "compare",
+      "title": "製品安全",
+      "rows": [
+        [
+          "本文の判定 ×",
+          "短期解約特例は原則として入居から3か月であり、6か月という期間が誤り"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "まる",
+      "reading": "まる"
+    },
+    {
+      "literal": "ば×",
+      "meaning": "ばばつ",
+      "reading": "ばばつ"
+    }
+  ]
+}

@@ -1,0 +1,272 @@
+{
+  "question_id": "shohi-sodan-2024-annual-gakka-q1203",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kokusen.go.jp/shikaku/pdf/24shiken_mondai.pdf#page=18",
+    "answer_url": "https://www.kokusen.go.jp/shikaku/pdf/24shiken_mondai.pdf#page=33",
+    "law_reference_date": "2024-05-01"
+  },
+  "original": {
+    "prompt": "次の文章のうち、下線部が２ヵ所＊とも正しい場合は○を、下線部のうち誤っている箇所がある場合は、誤っている箇所（１ヵ所）の記号を解答用紙の解答欄にマークしなさい。＊誤っている箇所がある場合は、１ヵ所である。 ※以下は、特定商取引法に関する問題である。",
+    "conditions": [
+      "通信販売業者は、消費者が電子メール広告の受取りを希望しない旨を申し出る方法及び申出先を明示しているとき、原則として、消費者の承諾を得ずに電子メール広告をすることが㋐ **できる** 。通信販売業者は、契約成立後に消費者に対し当該契約の履行に関する重要事項を電子メールで通知する際、当該電子メールの一部に付随的に広告をすることが㋑ **できる** 。"
+    ],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "○（下線部が２か所とも正しい）"
+      },
+      {
+        "label_official": "ア",
+        "text": "ア（㋐の下線部が誤り）"
+      },
+      {
+        "label_official": "イ",
+        "text": "イ（㋑の下線部が誤り）"
+      }
+    ],
+    "answer_official_label": "ア",
+    "official_question_label": "大問13 小問3"
+  },
+  "ask": {
+    "text": "特定商取引法について、下線部は両方とも正しいか、誤っている箇所があるか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1203.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13の3。特定商取引法。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1203.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の文章のうち、下線部が2ヵ所とも正しい場合はまるを、下線部のうち誤っている箇所がある場合は、誤っている箇所、1ヵ所、の記号を選びなさい。誤っている箇所がある場合は、1ヵ所である。以下は、特定商取引法に関する問題である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1203.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "通信販売業者は、消費者が電子メール広告の受取りを希望しない旨を申し出る方法及び申出先を明示しているとき、原則として、消費者の承諾を得ずに電子メール広告をすることが下線部ア。できる。下線部終わり。通信販売業者は、契約成立後に消費者に対し当該契約の履行に関する重要事項を電子メールで通知する際、当該電子メールの一部に付随的に広告をすることが下線部イ。できる。下線部終わり。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula",
+        "oral_reference"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1203.04",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。下線部が2か所とも正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "○",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1203.05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "記号ア。下線部アが誤っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1203.06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "記号イ。下線部イが誤っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1203.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "特定商取引法について、下線部は両方とも正しいか、誤っている箇所があるか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1203.08",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解は記号ア。下線部アが誤っているという内容です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q1203.09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "記号アでは「できる」という下線部を誤りとしています。特定商取引法は、訪問販売や通信販売などの取引を規律する法律です。誤りは記号アの下線部にある。電子メール広告は原則オプトインで、拒否方法を示すだけでは承諾を省けない。契約履行の通知に付随する広告には例外があります。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q1203.10",
+      "role": "reason",
+      "source_ref": "choices[○]",
+      "say": "まるは「下線部が2か所とも正しい」という内容でした。誤った下線部があるので、両方正しいという判断は不適当。電子メール広告は原則オプトインで、拒否方法を示すだけでは承諾を省けない。契約履行の通知に付随する広告には例外があります。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q1203.11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "記号イでは「できる」という下線部を誤りとしています。記号イの下線部は正しい内容です。電子メール広告は原則オプトインで、拒否方法を示すだけでは承諾を省けない。契約履行の通知に付随する広告には例外があります。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q1203.12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "電子メール広告は原則オプトインで、拒否方法を示すだけでは承諾を省けない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "○（下線部が2か所とも正しい）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1203.10"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "ア（㋐の下線部が誤り）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1203.09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "イ（㋑の下線部が誤り）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1203.11"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q1203.09",
+        "q1203.10",
+        "q1203.11"
+      ],
+      "kind": "term_list",
+      "title": "特定商取引法",
+      "rows": [
+        [
+          "ア（㋐の下線部が誤り）",
+          "電子メール広告は原則オプトインで、拒否方法を示すだけでは承諾を省けない"
+        ],
+        [
+          "○（下線部が2か所とも正しい）",
+          "誤った下線部があるので、両方正しいという判断は不適当"
+        ],
+        [
+          "イ（㋑の下線部が誤り）",
+          "電子メール広告は原則オプトインで、拒否方法を示すだけでは承諾を省けない"
+        ]
+      ],
+      "active": {
+        "q1203.09": 0,
+        "q1203.10": 1,
+        "q1203.11": 2
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "まる",
+      "reading": "まる"
+    },
+    {
+      "literal": "㋐ **できる**",
+      "meaning": "下線部ア。できる。下線部終わり。",
+      "reading": "下線部ア。できる。下線部終わり。"
+    },
+    {
+      "literal": "㋑ **できる**",
+      "meaning": "下線部イ。できる。下線部終わり。",
+      "reading": "下線部イ。できる。下線部終わり。"
+    },
+    {
+      "literal": "㋐",
+      "meaning": "記号ア",
+      "reading": "記号ア"
+    },
+    {
+      "literal": "㋑",
+      "meaning": "記号イ",
+      "reading": "記号イ"
+    }
+  ]
+}

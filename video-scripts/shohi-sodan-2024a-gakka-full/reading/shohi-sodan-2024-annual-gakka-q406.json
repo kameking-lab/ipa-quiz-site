@@ -1,0 +1,190 @@
+{
+  "question_id": "shohi-sodan-2024-annual-gakka-q406",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kokusen.go.jp/shikaku/pdf/24shiken_mondai.pdf#page=7",
+    "answer_url": "https://www.kokusen.go.jp/shikaku/pdf/24shiken_mondai.pdf#page=33",
+    "law_reference_date": "2024-05-01"
+  },
+  "original": {
+    "prompt": "次の各文章が、正しければ○、誤っていれば×を解答用紙の解答欄にマークしなさい。",
+    "conditions": [
+      "容器包装に入れられた一般用加工食品の期限表示において、製造又は加工の日からの期間が１ヵ月を超える賞味期限の場合には、それを「年月」で表示することができる。"
+    ],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "○（正しい）"
+      },
+      {
+        "label_official": "×",
+        "text": "×（誤っている）"
+      }
+    ],
+    "answer_official_label": "×",
+    "official_question_label": "大問5 小問6"
+  },
+  "ask": {
+    "text": "消費者契約法について、文章が正しければまる、誤っていればばつ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q406.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5の6。消費者契約法。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q406.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の各文章が、正しければまる、誤っていればばつを選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q406.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "容器包装に入れられた一般用加工食品の期限表示において、製造又は加工の日からの期間が1ヵ月を超える賞味期限の場合には、それを「年月」で表示することができる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q406.04",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "○",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q406.05",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "×",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q406.06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "消費者契約法について、文章が正しければまる、誤っていればばつ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q406.07",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。本文は誤りです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q406.08",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "消費者契約法について、本文のポイントは「製造又は加工の日からの期間が1ヵ月を超える賞味期限の場合には、それを「年月」で表示することができる」です。賞味期限を年月表示にできるのは、製造加工日から期限までが3か月を超える場合です。1か月ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q406.09",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "賞味期限を年月表示にできるのは、製造加工日から期限までが3か月を超える場合です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "容器包装に入れられた一般用加工食品の期限表示において、製造又は加工の日からの期間が1ヵ月を超える賞味期限の場合には、それを「年月」で表示することができる",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q406.08"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "容器包装に入れられた一般用加工食品の期限表示において、製造又は加工の日からの期間が1ヵ月を超える賞味期限の場合には、それを「年月」で表示することができる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q406.08"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q406.08",
+        "q406.09"
+      ],
+      "kind": "compare",
+      "title": "消費者契約法",
+      "rows": [
+        [
+          "本文の判定 ×",
+          "賞味期限を年月表示にできるのは、製造加工日から期限までが3か月を超える場合です"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "まる",
+      "reading": "まる"
+    },
+    {
+      "literal": "ば×",
+      "meaning": "ばばつ",
+      "reading": "ばばつ"
+    }
+  ]
+}
