@@ -107,7 +107,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。「ロールフィーダは、一般に、コイル材の送り装置である」という記述です。",
+      "say": "正解はイ。ロールフィーダは、一般にコイル材を送る装置です。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "回転するロールで材料を挟んで送り、コイル材を連続加工する際に使います。",
+      "say": "イのコイル材は、長い金属板を巻いてある材料です。ロールフィーダは、回るローラで板を挟んで前へ押し出します。プレスで次の部分を加工できるよう、決まった長さずつ送ります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -125,7 +125,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。ロールフィーダはコイル材をロールで挟んで送る装置であり、加工途中の品物を次の工程へ送る装置との違いを押さえる。",
+      "say": "ロは二次加工用としています。ロールフィーダはコイル材を送り、加工中の個々の品を次へ移す装置とは役割が違います。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。定尺材用との対応は逆で、シングルロール式はコイル材の送りに用います。",
+      "say": "ハはシングルロールを定尺材に使うという説明です。設問でいうシングルロール式はコイル材を送ります。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。トランスファフィーダは成形途中の品物を工程間で移す装置であり、ロール送りと区別します。",
+      "say": "ニはダブルロールをトランスファフィーダとも呼ぶとしています。トランスファは品物を工程間で移す方式です。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "材料をロールで挟んで送る用途と、加工品を次の工程に渡す用途を区別します。",
+      "say": "ロールフィーダが送るのは、連続した板を切り出す前の材料です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,7 +166,7 @@
       "verdict": "correct",
       "judgement_span": "ロールフィーダは、一般に、コイル材の送り装置である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
@@ -192,6 +192,23 @@
       "error_span": "ダブルロールフィーダは、トランスファフィーダとも呼ばれる。",
       "reason_mode": "detailed",
       "covered_by": "12-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "compare",
+      "title": "材料の送り方",
+      "rows": [
+        [
+          "ロールフィーダ",
+          "ローラで長い板を送る"
+        ],
+        [
+          "トランスファフィーダ",
+          "加工途中の品物を別工程に移す"
+        ]
+      ]
     }
   ]
 }

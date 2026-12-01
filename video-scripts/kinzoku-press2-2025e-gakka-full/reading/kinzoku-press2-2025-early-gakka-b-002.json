@@ -106,7 +106,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。過大な偏心荷重です。",
+      "say": "正解はニ。スライドギブの焼付きに直接つながるのは、過大な偏心荷重です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "偏心荷重によってスライドが傾き、ギブの一部に強い面圧が生じて油膜が切れやすくなる。",
+      "say": "ニの偏心荷重とは、機械の中心から外れた位置を押す力です。押す位置がずれると、金型を動かすスライドが傾きます。動きを案内するギブの一部が強くこすれ、油膜が切れて焼付きを起こすことがあります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -124,7 +124,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。加圧能力の超過は機械への負担だが、ギブしゅう動面の焼付きに直接結びつくのは偏心荷重です。",
+      "say": "イは加圧能力を超える力です。機械に負担はかかりますが、この設問のギブの焼付きに直接関係するのは力の片寄りです。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。加工エネルギーと、スライドを案内する面の局部的な接触負担は区別します。",
+      "say": "ロは加工に使うエネルギーが大き過ぎる場合です。案内面の一部に力が集中することとは別の問題です。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。高頻度操作で主に問題になるのはクラッチ・ブレーキ側の発熱です。",
+      "say": "ハのクラッチとブレーキを何度も使うと、主にその部品が発熱します。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "偏心荷重は、スライドを案内する面の一部に荷重を集中させます。",
+      "say": "押す力が片側に偏ると、案内面の一部に強い力が集中します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -181,7 +181,7 @@
       "verdict": "incorrect",
       "judgement_span": "クラッチ・ブレーキの高頻度操作",
       "error_span": "クラッチ・ブレーキの高頻度操作",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     },
     {
@@ -189,8 +189,30 @@
       "verdict": "correct",
       "judgement_span": "過大な偏心荷重",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "steps",
+      "title": "ギブの焼付きが起こる流れ",
+      "rows": [
+        [
+          "偏心荷重",
+          "中心から外れた所を押す"
+        ],
+        [
+          "スライド",
+          "傾いて案内面の片側を押す"
+        ],
+        [
+          "ギブ",
+          "油膜が切れ、こすれて焼き付く"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

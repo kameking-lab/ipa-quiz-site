@@ -78,7 +78,7 @@
       "id": "06-reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しい。",
+      "say": "正解はまる。ギャップシャーは、刃より長い板も送りながら切れます。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "07-reason",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "フレームの開口部を利用して材料を送りながら切断できるため、刃長を超える長い板にも対応できます。材料を少しずつ送って切断範囲をつなげられる。",
+      "say": "シャーは、上下の刃で板を切る機械です。ギャップシャーには、板を通すための機械の枠の開きがあります。切った板を先へ送り、次の区間を切ると、刃より長い切り口を作れます。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -96,7 +96,7 @@
       "id": "08-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ギャップを使えば、刃より長い板も送りながら切り進められます。",
+      "say": "板が枠に当たらず進むので、切る区間をつないで長くできます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -107,14 +107,14 @@
       "verdict": "correct",
       "judgement_span": "ギャップシャーは、刃の長さよりも長い板を送り切りすることができる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "07-reason"
     },
     {
       "choice_label": "×",
       "verdict": "incorrect",
       "judgement_span": "ギャップシャーは、刃の長さよりも長い板を送り切りすることができる。",
-      "error_span": "ギャップシャーは、刃の長さよりも長い板を送り切りすることができる。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "07-reason"
     }
@@ -129,6 +129,28 @@
       "literal": "×",
       "meaning": "真偽法の公式選択肢",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "07-reason",
+      "kind": "steps",
+      "title": "ギャップシャーで長い板を切る",
+      "rows": [
+        [
+          "切る",
+          "刃が届く区間を切る"
+        ],
+        [
+          "送る",
+          "枠のすきまを通して板を進める"
+        ],
+        [
+          "続ける",
+          "次の区間を切る"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

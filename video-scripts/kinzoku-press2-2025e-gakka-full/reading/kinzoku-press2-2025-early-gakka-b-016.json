@@ -106,7 +106,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。「ある断面の単位面積に働く内力を加工力という」という記述です。",
+      "say": "正解はロ。断面の単位面積に働く内力は、応力です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "単位面積当たりの内力は応力です。加工力との名称の取り違えです。",
+      "say": "ロは、その値を加工力としています。部材を引くと、内部には引っ張りに抵抗する力が生じます。断面が広いほど同じ力は広く分かれるので、力を面積で割って応力を求めます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -124,7 +124,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。内力は外力に抵抗して物体内部に生じる力です。",
+      "say": "イの内力は、外からかかった力に対して、部材の内側に生じる抵抗の力です。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。ひずみは元の長さなどに対する変形量の割合です。",
+      "say": "ハのひずみは、伸びや縮みを元の長さなどで割った値です。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。軸方向のひずみでは、伸びを正、縮みを負とします。",
+      "say": "ニはひずみの符号を表します。元より長くなる伸びを正、短くなる縮みを負で表します。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "内力を断面積で割ると応力、長さの変化を元の長さで割るとひずみになります。",
+      "say": "応力は面積当たりの力、ひずみは元の寸法に対してどれだけ変形したかの割合です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -164,7 +164,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "物体に外力が作用したときに、その外力によって物体内部に生じる抵抗力を内力という。",
-      "error_span": "物体に外力が作用したときに、その外力によって物体内部に生じる抵抗力を内力という。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "10-reason"
     },
@@ -172,15 +172,15 @@
       "choice_label": "ロ",
       "verdict": "correct",
       "judgement_span": "ある断面の単位面積に働く内力を加工力という。",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "ある断面の単位面積に働く内力を加工力という。",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "物体に外力が作用すると変形し、その変形の割合を示すものをひずみという。",
-      "error_span": "物体に外力が作用すると変形し、その変形の割合を示すものをひずみという。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "11-reason"
     },
@@ -188,9 +188,30 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "棒に力を加えたときのひずみにおいて、縮みには負号を、伸びには正号をつける。",
-      "error_span": "棒に力を加えたときのひずみにおいて、縮みには負号を、伸びには正号をつける。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "term_list",
+      "title": "力と変形の用語",
+      "rows": [
+        [
+          "内力",
+          "物体の内部に生じる力"
+        ],
+        [
+          "応力",
+          "断面積当たりの内力"
+        ],
+        [
+          "ひずみ",
+          "元の寸法に対する変形の割合"
+        ]
+      ]
     }
   ]
 }

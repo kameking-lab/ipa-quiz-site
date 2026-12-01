@@ -106,7 +106,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。「コネクチングスクリューは、最初に深く降ろしておき、その後、徐々に上げて調整する」という記述です。",
+      "say": "正解はハ。ねじを最初から深く降ろす説明が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "最初から深く降ろすと金型を強く押し付けるおそれがある。高い位置から徐々に下げて調整します。",
+      "say": "ハは、コネクチングスクリューを深く降ろすという内容です。このねじで、金型を動かすスライドの位置を調整します。最初から低くすると型を強く押すおそれがあるため、高い側から少しずつ下げます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -124,7 +124,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。小形のシャンク付き金型の取付けとして適切な記述です。",
+      "say": "イの小さな金型を上型から取り付ける手順は、手で保持できるシャンク付きの型を対象としています。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。送り方向を誤ると材料搬送や加工が成立しないため、取付け時に確認します。",
+      "say": "ロは材料の送り方向を確認するという内容です。型の方向が違うと、材料が所定の位置に進めません。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。片側だけを強く締めず、交互に均等に締めることで金型の傾きやずれを抑えます。",
+      "say": "ニの交互締めでは、片側へ締付けが偏らないよう、各所を少しずつ締めます。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "スクリューは、金型を最初から強く押し付けない位置から調整します。",
+      "say": "プレス金型を取り付けるときは、位置と押し付ける力を少しずつ調整します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -164,7 +164,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "手で持てる小さい金型は、上型を先に取り付ける。",
-      "error_span": "手で持てる小さい金型は、上型を先に取り付ける。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "10-reason"
     },
@@ -172,7 +172,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "金型をシャンク締めするときは、製品材料の送り方向に注意する。",
-      "error_span": "金型をシャンク締めするときは、製品材料の送り方向に注意する。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
@@ -180,17 +180,39 @@
       "choice_label": "ハ",
       "verdict": "correct",
       "judgement_span": "コネクチングスクリューは、最初に深く降ろしておき、その後、徐々に上げて調整する。",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "コネクチングスクリューは、最初に深く降ろしておき、その後、徐々に上げて調整する。",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "下型をねじで締め付けて固定する場合は、各所を交互に少しずつ均等な荷重になるように締め付ける。",
-      "error_span": "下型をねじで締め付けて固定する場合は、各所を交互に少しずつ均等な荷重になるように締め付ける。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "12-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "steps",
+      "title": "プレス金型取付けの確認",
+      "rows": [
+        [
+          "向き",
+          "材料の送り方向に合わせる"
+        ],
+        [
+          "スライド高さ",
+          "高い位置から調整"
+        ],
+        [
+          "固定",
+          "下型を交互に均等に締める"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

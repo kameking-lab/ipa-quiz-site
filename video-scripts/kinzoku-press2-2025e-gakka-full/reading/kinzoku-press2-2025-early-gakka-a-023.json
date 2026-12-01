@@ -100,7 +100,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤り。",
+      "say": "正解はばつ。この弁が流体を通すのは、エーからビーの向きです。",
       "transform_codes": [
         "label"
       ],
@@ -110,7 +110,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "ビー側から流れると球が下の弁座に押し付けられ、通り道が塞がります。エー側から流れると球が弁座から離れるので、通過できます。",
+      "say": "管の中の球は、下の弁座に当たると通り穴をふさぎます。ビーから押すと球が座に密着して止まります。エーから押すと球が座を離れ、流体が通ります。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -118,7 +118,7 @@
       "id": "10-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "流体が通れるのは、球が弁座から離れるエーからビーの向きです。",
+      "say": "逆止め弁の流れは、球が弁座から離れる方向を考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -128,7 +128,7 @@
       "choice_label": "○",
       "verdict": "incorrect",
       "judgement_span": "日本産業規格(JIS)の油圧及び空気圧用図記号において、下図は、BからAに流体を流すことができるバルブを表す。",
-      "error_span": "日本産業規格(JIS)の油圧及び空気圧用図記号において、下図は、BからAに流体を流すことができるバルブを表す。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "09-reason"
     },
@@ -136,8 +136,8 @@
       "choice_label": "×",
       "verdict": "correct",
       "judgement_span": "日本産業規格(JIS)の油圧及び空気圧用図記号において、下図は、BからAに流体を流すことができるバルブを表す。",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "日本産業規格(JIS)の油圧及び空気圧用図記号において、下図は、BからAに流体を流すことができるバルブを表す。",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     }
   ],
@@ -175,5 +175,25 @@
       "meaning": "真偽法の公式選択肢",
       "reading": "ばつ"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "compare",
+      "title": "球と弁座の動き",
+      "rows": [
+        [
+          "Aから押す",
+          "球が座を離れて通る"
+        ],
+        [
+          "Bから押す",
+          "球が座に当たり止まる"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/kinzoku-press2/2025-early/a23.png"
   ]
 }

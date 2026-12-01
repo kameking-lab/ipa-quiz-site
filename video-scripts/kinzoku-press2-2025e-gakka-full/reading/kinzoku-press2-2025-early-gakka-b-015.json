@@ -106,7 +106,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。ビッカース硬さ試験です。",
+      "say": "正解はロ。くぼみの対角線を測るのは、ビッカース硬さ試験です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "正四角すいのダイヤモンド圧子と、くぼみの対角線長さを用います。",
+      "say": "ロのビッカース試験では、正四角すいのダイヤモンドを材料に押し付けます。力を外すと、四角いくぼみが残ります。その斜めの長さを測り、どれだけへこんだかから硬さを求めます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -124,7 +124,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。球状の圧子によるくぼみを利用し、正四角すいの対角線を測る方法ではありません。",
+      "say": "イのブリネルでは、球を押し付け、丸いくぼみの大きさを調べます。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。圧子の押込み深さの差を利用する試験です。",
+      "say": "ハのロックウェルでは、押し付ける条件を変えたときの深さの差を使います。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。ハンマを落下させた際の反発高さを利用する試験です。",
+      "say": "ニのショアでは、落としたおもりが跳ね返る高さを測ります。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "正四角すいの押し跡の対角線を測るのが、ビッカース硬さ試験です。",
+      "say": "硬さ試験の名前は、押し込む物の形と、結果の何を測るかで見分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -165,7 +165,7 @@
       "verdict": "incorrect",
       "judgement_span": "ブリネル硬さ試験",
       "error_span": "ブリネル硬さ試験",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "10-reason"
     },
     {
@@ -173,7 +173,7 @@
       "verdict": "correct",
       "judgement_span": "ビッカース硬さ試験",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
@@ -191,6 +191,31 @@
       "error_span": "ショア硬さ試験",
       "reason_mode": "brief",
       "covered_by": "12-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "term_list",
+      "title": "硬さ試験で測る量",
+      "rows": [
+        [
+          "ビッカース",
+          "四角いくぼみの対角線"
+        ],
+        [
+          "ブリネル",
+          "球で作ったくぼみの径"
+        ],
+        [
+          "ロックウェル",
+          "押し込んだ深さの差"
+        ],
+        [
+          "ショア",
+          "跳ね返る高さ"
+        ]
+      ]
     }
   ]
 }

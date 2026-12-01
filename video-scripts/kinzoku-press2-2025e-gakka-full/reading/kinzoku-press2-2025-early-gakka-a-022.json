@@ -80,7 +80,7 @@
       "id": "06-reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しい。",
+      "say": "正解はまる。タレットパンチプレスでは、材料を持つ台を所定の位置へ動かします。",
       "transform_codes": [
         "label"
       ],
@@ -90,7 +90,7 @@
       "id": "07-reason",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "数値制御によって材料の位置を移動させ、必要なパンチを選んで穴あけなどを行う。テーブルの位置決めとタレットの工具選択を組み合わせる。",
+      "say": "エヌシーは、数字の指令で機械を動かす制御です。台が材料を動かして穴を開ける位置を合わせます。タレットという回る工具台が、必要な形のパンチを選びます。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -98,7 +98,7 @@
       "id": "08-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "テーブルの位置決めとタレットの工具選択を組み合わせて加工します。",
+      "say": "穴の位置は材料を動かす台が合わせ、穴の形は選んだパンチで決まります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -109,14 +109,14 @@
       "verdict": "correct",
       "judgement_span": "NCタレットパンチプレスでは、工作物を保持したテーブルが所定の位置へ移動して、加工を行う。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "07-reason"
     },
     {
       "choice_label": "×",
       "verdict": "incorrect",
       "judgement_span": "NCタレットパンチプレスでは、工作物を保持したテーブルが所定の位置へ移動して、加工を行う。",
-      "error_span": "NCタレットパンチプレスでは、工作物を保持したテーブルが所定の位置へ移動して、加工を行う。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "07-reason"
     }
@@ -136,6 +136,28 @@
       "literal": "×",
       "meaning": "真偽法の公式選択肢",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "07-reason",
+      "kind": "steps",
+      "title": "タレットパンチプレスの加工",
+      "rows": [
+        [
+          "位置",
+          "材料を保持した台が移動"
+        ],
+        [
+          "工具",
+          "タレットがパンチを選ぶ"
+        ],
+        [
+          "加工",
+          "指定した場所を抜く"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

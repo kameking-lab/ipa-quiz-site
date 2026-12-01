@@ -108,7 +108,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。「パンチ側は必要としないが、ダイ側は必要」という記述です。",
+      "say": "正解はイ。冷間圧延鋼板の絞りでは、一般にダイ側に潤滑剤を塗ります。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "ダイ側の摩擦は材料流入を妨げるので潤滑します。一方、パンチ側では材料を保持する摩擦も利用します。",
+      "say": "イは、ダイ側を潤滑し、パンチ側は要らないという内容です。材料の縁は、下型の肩を滑って内側へ入ります。滑りをよくすると、材料を引き込みやすくなります。パンチ側では板を保持する摩擦も使います。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -126,7 +126,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。パンチ側を大量に潤滑すると材料保持を弱め、底部の負担を増やすことがある。",
+      "say": "ハはパンチ側に潤滑剤を多く塗るという内容です。滑り過ぎると板を保持しにくくなり、底に負担がかかる場合があります。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "11-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "材料を滑らせたい側と、摩擦で保持したい側を区別して塗布します。",
+      "say": "絞り加工では、流れ込む側の摩擦を減らし、押す側で板を保持します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -147,7 +147,7 @@
       "verdict": "correct",
       "judgement_span": "パンチ側は必要としないが、ダイ側は必要。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
@@ -180,6 +180,23 @@
       "literal": "SPCC",
       "meaning": "アルファベットの記号・略称",
       "reading": "エスピーシーシー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "compare",
+      "title": "絞り型での摩擦の扱い",
+      "rows": [
+        [
+          "ダイ側",
+          "板が流れ込めるように潤滑"
+        ],
+        [
+          "パンチ側",
+          "板を保持する摩擦を利用"
+        ]
+      ]
     }
   ]
 }

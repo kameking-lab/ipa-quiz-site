@@ -109,7 +109,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。「鉄よりも引張強さが高い」という記述です。",
+      "say": "正解はイ。千系アルミニウムが鉄より引張強さが高いという説明が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -119,7 +119,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "1000系は純アルミニウム系で、一般に鉄より引張強さは低い。",
+      "say": "イは、千系のアルミニウムの方が、引っ張って切れるまで強いという説明です。千系は純度の高いアルミニウムの系列です。一般に鉄より軟らかく、引張強さは低くなります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -127,7 +127,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。アルミニウムの電気・熱伝導性の高さを述べている。",
+      "say": "ロの電気と熱をよく伝える性質は、千系アルミニウムの特徴です。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。この問題では加工のしやすさを適切な性質として扱います。",
+      "say": "ハは切ったり形を変えたりする加工のしやすさを挙げています。設問では千系の軟らかさに関わる性質として扱います。",
       "transform_codes": [
         "label"
       ],
@@ -147,7 +147,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。表面の酸化皮膜による耐食性を踏まえた記述です。強さとの取り違えに注意します。",
+      "say": "ニは酸に対する性質を比べています。表面の酸化皮膜が耐食性に関わり、耐えられる酸は使用条件で変わります。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "純アルミニウム系の伝導性の良さは、引張強さの高さを意味しません。",
+      "say": "金属が熱や電気をよく通すことと、引っ張る力に耐えることは別の性質です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -167,15 +167,15 @@
       "choice_label": "イ",
       "verdict": "correct",
       "judgement_span": "鉄よりも引張強さが高い。",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "鉄よりも引張強さが高い。",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "鉄よりも電気や熱の伝導性が良い。",
-      "error_span": "鉄よりも電気や熱の伝導性が良い。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "10-reason"
     },
@@ -183,15 +183,15 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "鉄よりも切削性や成形性が良い。",
-      "error_span": "鉄よりも切削性や成形性が良い。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "鉄よりも耐酸性が良い。",
-      "error_span": "鉄よりも耐酸性が良い。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "12-reason"
     }

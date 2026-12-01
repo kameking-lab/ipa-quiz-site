@@ -113,7 +113,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。150ボルトです。",
+      "say": "正解はハ。安全装置の操作用電気回路は、百五十ボルト以下です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -124,7 +124,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "公式問題で扱うプレス安全装置の操作用電気回路では、150ボルトが電圧の上限です。対象は安全装置を操作する回路です。",
+      "say": "ハの百五十ボルトは、設問のプレス等の安全装置の操作用回路の上限です。操作用回路は、スイッチや安全装置を動かす側の回路です。どの回路かを確かめて、該当する法令の値を使います。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -132,7 +132,7 @@
       "id": "10-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "上限を判断するときは、設問が操作用回路を指定していることを確認します。",
+      "say": "百五十ボルトは、この設問の安全装置の操作用回路に適用される上限です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,7 +159,7 @@
       "verdict": "correct",
       "judgement_span": "150 V",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
@@ -181,6 +181,23 @@
       "literal": "V",
       "meaning": "電圧の単位",
       "reading": "ボルト"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "table",
+      "title": "プレス等の安全装置の電圧",
+      "rows": [
+        [
+          "対象",
+          "操作用の電気回路"
+        ],
+        [
+          "上限",
+          "150 V"
+        ]
+      ]
     }
   ]
 }

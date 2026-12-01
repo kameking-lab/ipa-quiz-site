@@ -106,7 +106,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。「管理図は、特定の結果と原因との関係を系統的に表した図である」という記述です。",
+      "say": "正解はロ。原因と結果を整理する図は、特性要因図です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "結果と原因を系統的に整理するのは特性要因図です。管理図は時系列の変化を管理限界とともに見る。",
+      "say": "ロは、管理図を原因と結果のつながりを整理する図としています。管理図では、測定値を時間の順に並べ、通常の変動の範囲を示す線と比べます。原因を関係づけるときは特性要因図を使います。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -124,7 +124,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。条件別にデータを分けて違いを調べる層別の説明です。",
+      "say": "イの層別は、たとえば機械ごとに測定値を分け、違いを見つける方法です。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。度数分布を長方形で示すヒストグラムの説明です。",
+      "say": "ハのヒストグラムは、測った値を範囲に分け、その個数の多さを長方形で表します。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。2変数の組を点で表し、関係を調べる散布図の説明です。",
+      "say": "ニの散布図は、二つの値の組を点にし、同じように増えるかなどを調べます。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "原因の関係は特性要因図、時間に沿った工程の安定性は管理図で見ます。",
+      "say": "時間の変化を見る管理図と、原因を整理する特性要因図を使い分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -164,7 +164,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "層別は、収集したデータを共通点を持つ幾つかのグループに分類する技法である。",
-      "error_span": "層別は、収集したデータを共通点を持つ幾つかのグループに分類する技法である。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "10-reason"
     },
@@ -172,15 +172,15 @@
       "choice_label": "ロ",
       "verdict": "correct",
       "judgement_span": "管理図は、特定の結果と原因との関係を系統的に表した図である。",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "管理図は、特定の結果と原因との関係を系統的に表した図である。",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "ヒストグラムは、計測値の存在する範囲を幾つかの区間に分けて、その区間に属する測定値の度数に比例する面積を持つ長方形を並べた図である。",
-      "error_span": "ヒストグラムは、計測値の存在する範囲を幾つかの区間に分けて、その区間に属する測定値の度数に比例する面積を持つ長方形を並べた図である。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "11-reason"
     },
@@ -188,9 +188,34 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "散布図は、二つの特性を横軸と縦軸とし、観測点を打点して作るグラフである。",
-      "error_span": "散布図は、二つの特性を横軸と縦軸とし、観測点を打点して作るグラフである。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "12-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "term_list",
+      "title": "品質を調べる道具",
+      "rows": [
+        [
+          "管理図",
+          "時系列の変化と管理限界"
+        ],
+        [
+          "層別",
+          "共通する条件でデータを分ける"
+        ],
+        [
+          "ヒストグラム",
+          "範囲別の個数を棒にする"
+        ],
+        [
+          "散布図",
+          "2種類の値を組にして点を打つ"
+        ]
+      ]
     }
   ]
 }

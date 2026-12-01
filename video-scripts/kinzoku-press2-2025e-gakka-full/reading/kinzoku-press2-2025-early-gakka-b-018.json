@@ -106,7 +106,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。「研削といしの硬さを表す結合度のアルファベットは、エーに近いほど硬い」という記述です。",
+      "say": "正解はハ。結合度がエーに近いほど、と粒を保持する力は弱くなります。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "結合度がアルファベットのエーに近いほど、といしはと粒を弱く保持します。結合度は、と粒そのものの硬さとは異なります。",
+      "say": "ハは、エーに近いほどといしが硬いという説明です。結合度は、削る粒がといしにどれほど強く付いているかです。記号がエーに近いほど粒が外れやすく、結合度は低くなります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -124,7 +124,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。粒度の番号が小さい方が粗いと粒を表します。",
+      "say": "イのエフ二十とエフ二百二十は粒の粗さです。番号が小さいエフ二十の方が粒は粗いです。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。といしの体積に対する、と粒の体積の割合です。",
+      "say": "ロのと粒率は、といし全体の体積のうち、削る粒が占める割合です。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。硬いと粒で加工物を削るという研削の基本を述べている。",
+      "say": "ニは、と粒が加工物より硬いという内容です。材料を削るため、その材料より硬い粒を使います。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "粒の粗さと、といしが粒を保持する結合度は別の尺度です。",
+      "say": "といしの結合度は、小さな刃をどれだけ強くつなぎ止めるかを表します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -164,15 +164,15 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "と粒の大きさを表す粒度は、F220よりもF20の方が粗い。",
-      "error_span": "と粒の大きさを表す粒度は、F220よりもF20の方が粗い。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "と粒率は、研削といしに占めると粒の容積比のことをいう。",
-      "error_span": "と粒率は、研削といしに占めると粒の容積比のことをいう。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "11-reason"
     },
@@ -180,16 +180,16 @@
       "choice_label": "ハ",
       "verdict": "correct",
       "judgement_span": "研削といしの硬さを表す結合度のアルファベットは、Aに近いほど硬い。",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "研削といしの硬さを表す結合度のアルファベットは、Aに近いほど硬い。",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "と粒は、常に加工物よりも硬い。",
-      "error_span": "と粒は、常に加工物よりも硬い。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     }
   ],
@@ -203,6 +203,27 @@
       "literal": "A",
       "meaning": "アルファベットの記号・略称",
       "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "term_list",
+      "title": "といしの表示と性質",
+      "rows": [
+        [
+          "粒度",
+          "と粒の大きさ"
+        ],
+        [
+          "と粒率",
+          "といしに占めると粒の体積の割合"
+        ],
+        [
+          "結合度",
+          "と粒をつなぎ止める強さ"
+        ]
+      ]
     }
   ]
 }

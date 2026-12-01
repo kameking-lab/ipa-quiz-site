@@ -108,7 +108,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。「大量生産用のプレス金型には用いられない」という記述です。",
+      "say": "正解はハ。大量生産向けのプレス金型には一般に用いない、という説明が適切です。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "高い耐摩耗性が必要な大量生産用のプレス金型には適さないというのが本問の判断です。",
+      "say": "ハは、プリハードン鋼を大量生産向けプレス金型には用いないという内容です。この鋼は加工前に適度な硬さへ調整してあります。削りやすさと硬さの両方を考えた材で、大量生産で必要な耐摩耗性とは用途が違います。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -126,7 +126,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。あらかじめ必要な硬さに調整されており、加工後の焼入れを省ける点が特徴です。",
+      "say": "イは加工後に熱処理するという内容です。プリハードン鋼は先に使用時の硬さへ調整され、後で焼入れを省けるのが特徴です。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。加工可能な硬さに調整してあり、焼入れしたダイス鋼より加工しやすい。",
+      "say": "ロはダイス鋼より切削が難しいという説明です。プリハードン鋼は、加工できる硬さに調整されています。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。大きな負荷と耐摩耗性が求められる冷間鍛造用に一般的に適するとする説明は不適切です。",
+      "say": "ニの冷間鍛造用金型には、冷たい金属を強く押すときの荷重に耐える強さなどが必要です。",
       "transform_codes": [
         "label"
       ],
@@ -156,7 +156,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "素材に硬さを与えてから供給する鋼であり、加工性と必要な耐摩耗性を考えて用途を選びます。",
+      "say": "型の材料は、削って型を作りやすいことと、繰返し使ったときの摩耗を考えて選びます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -183,7 +183,7 @@
       "verdict": "correct",
       "judgement_span": "大量生産用のプレス金型には用いられない。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
@@ -191,8 +191,25 @@
       "verdict": "incorrect",
       "judgement_span": "冷間鍛造用金型に適している。",
       "error_span": "冷間鍛造用金型に適している。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "compare",
+      "title": "プリハードン鋼を選ぶ条件",
+      "rows": [
+        [
+          "利点",
+          "加工前に硬さが調整されている"
+        ],
+        [
+          "大量生産用のプレス金型",
+          "高い耐摩耗性を求める"
+        ]
+      ]
     }
   ]
 }

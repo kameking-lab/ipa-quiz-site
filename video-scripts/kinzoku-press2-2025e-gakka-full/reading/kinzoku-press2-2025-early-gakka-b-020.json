@@ -128,7 +128,7 @@
       "id": "10-reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。速度制御弁です。",
+      "say": "正解はニ。絞りと逆止め弁を組み合わせた記号は、速度制御弁です。",
       "transform_codes": [
         "label"
       ],
@@ -138,7 +138,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "絞り弁と逆止め弁を組み合わせ、一方向の流量を調整して速度を制御します。",
+      "say": "ニでは、空気が通る量を絞る通路と、片方向だけ通す逆止め弁が組になっています。絞る側では流れる空気が減り、空気で動く部品がゆっくり動きます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -146,7 +146,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。シャトル弁は、二つの入口から入る空気の経路を切り替えます。",
+      "say": "イのシャトル弁は、二つの入口のうち片側の流れを出口につなぎます。",
       "transform_codes": [
         "label"
       ],
@@ -156,7 +156,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。圧力制御弁の役割は圧力を設定したり、制限したりすることです。",
+      "say": "ロの圧力制御弁は、圧力を決めたり上がり過ぎを抑えたりします。",
       "transform_codes": [
         "label"
       ],
@@ -166,7 +166,7 @@
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。方向制御弁は、空気が通る経路を切り替えます。",
+      "say": "ハの方向制御弁は、空気を送る通り道を切り替えます。",
       "transform_codes": [
         "label"
       ],
@@ -176,7 +176,7 @@
       "id": "15-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "一方向を絞って流量を調整することで、空気圧機器の速度を制御します。",
+      "say": "空気で動く部品の速さは、空気が出入りする量を調整して変えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "シャトル弁",
       "error_span": "シャトル弁",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     },
     {
@@ -195,7 +195,7 @@
       "verdict": "incorrect",
       "judgement_span": "圧力制御弁",
       "error_span": "圧力制御弁",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "13-reason"
     },
     {
@@ -211,7 +211,7 @@
       "verdict": "correct",
       "judgement_span": "速度制御弁",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     }
   ],
@@ -229,5 +229,30 @@
       "meaning": "日本産業規格の略称",
       "reading": "ジス"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "11-reason",
+      "kind": "steps",
+      "title": "空気圧で速度を変える",
+      "rows": [
+        [
+          "絞り",
+          "一方向の空気の流量を調整"
+        ],
+        [
+          "逆止め弁",
+          "反対向きでは通り道を開く"
+        ],
+        [
+          "効果",
+          "動く速さを調整"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/kinzoku-press2/2025-early/b20.png"
   ]
 }

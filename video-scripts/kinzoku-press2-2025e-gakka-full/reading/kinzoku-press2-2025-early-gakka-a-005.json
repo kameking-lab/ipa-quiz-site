@@ -78,7 +78,7 @@
       "id": "06-reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤り。",
+      "say": "正解はばつ。パンチとダイのすきまを広げると、かす上がりは防ぎにくくなります。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "07-reason",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "クリアランスを広げるとかすがダイ内に保持されにくくなる。かす上がりにはキッカーピンなどを用い、すきまを単純に広げて対処しません。",
+      "say": "かす上がりは、穴を抜いたくずがパンチに付いて一緒に上がる現象です。型の刃の間を広げ過ぎると、くずが下型にとどまりにくくなります。付いたくずを押し離す部品などで対処します。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -96,7 +96,7 @@
       "id": "08-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "すきまを大きくすると、抜きかすをダイ内に保持しにくくなります。",
+      "say": "かす上がりでは、抜きかすをパンチから確実に離すことを考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -106,7 +106,7 @@
       "choice_label": "○",
       "verdict": "incorrect",
       "judgement_span": "かす上がりを防止するためには、パンチとダイのクリアランスを大きくするとよい。",
-      "error_span": "かす上がりを防止するためには、パンチとダイのクリアランスを大きくするとよい。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "07-reason"
     },
@@ -114,8 +114,8 @@
       "choice_label": "×",
       "verdict": "correct",
       "judgement_span": "かす上がりを防止するためには、パンチとダイのクリアランスを大きくするとよい。",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "かす上がりを防止するためには、パンチとダイのクリアランスを大きくするとよい。",
+      "reason_mode": "detailed",
       "covered_by": "07-reason"
     }
   ],
@@ -129,6 +129,24 @@
       "literal": "×",
       "meaning": "真偽法の公式選択肢",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "07-reason",
+      "kind": "steps",
+      "title": "かす上がりを防ぐ",
+      "rows": [
+        [
+          "原因",
+          "抜きかすがパンチに付く"
+        ],
+        [
+          "対策の例",
+          "キッカーピンで押し離す"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

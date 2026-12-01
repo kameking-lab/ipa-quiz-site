@@ -126,7 +126,7 @@
       "id": "10-reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。「大きいクリアランスで曲げた」という記述です。",
+      "say": "正解はニ。曲げ割れへの影響が最も少ないのは、大きいすきまで曲げたことです。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "割れは曲げの外側が引き伸ばされるために生じます。この比較では、外側の伸びや材料が伸びに耐える力に関わる曲げ半径、圧延方向、硬さのほうが、クリアランスを大きくしたことより影響します。",
+      "say": "ニは、パンチとダイのすきまが大きい場合です。板を曲げると、曲げの外側が引き伸ばされます。割れには、伸ばされる量や、材料がどこまで伸びられるかの方が直接関わります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。曲げ半径が小さいほど外側の伸びが大きくなり、割れに影響します。",
+      "say": "イの板厚に対して小さい曲げ半径は、外側を強く引き伸ばします。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。材料の方向性によって曲げ割れの発生しやすさが変わる。",
+      "say": "ロは曲げ線を圧延方向と平行にした条件です。板は押し延ばした方向によって、曲げ割れが起こりやすい向きが変わります。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。硬く延性の低い材料は曲げ外側の伸びに追従しにくい。",
+      "say": "ハの硬い材料では、外側の必要な伸びについていけず、割れやすい場合があります。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "15-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "曲げ割れでは、外側がどれだけ伸ばされ、材料がその伸びに耐えられるかを見ます。",
+      "say": "曲げ割れでは、板の外側が引き伸ばされる条件を先に調べます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "板厚に対して小さい曲げ半径で曲げた。",
       "error_span": "板厚に対して小さい曲げ半径で曲げた。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     },
     {
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "曲げ線と材料の圧延方向が平行になるように曲げた。",
       "error_span": "曲げ線と材料の圧延方向が平行になるように曲げた。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "13-reason"
     },
     {
@@ -209,7 +209,7 @@
       "verdict": "correct",
       "judgement_span": "大きいクリアランスで曲げた。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     }
   ],
@@ -220,5 +220,29 @@
       "audio_mode": "overview",
       "gist_note": null
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "11-reason",
+      "kind": "table",
+      "title": "曲げの外側が割れやすい条件",
+      "rows": [
+        [
+          "半径",
+          "小さいと板の外側が大きく伸びる"
+        ],
+        [
+          "圧延方向",
+          "曲げる向きで割れやすさが変わる"
+        ],
+        [
+          "硬さ",
+          "伸びにくい材は割れやすい"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/kinzoku-press2/2025-early/b03.png"
   ]
 }

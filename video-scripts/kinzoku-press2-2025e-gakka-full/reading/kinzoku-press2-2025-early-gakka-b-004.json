@@ -109,7 +109,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。製品板厚の8倍です。",
+      "say": "正解はロ。一般的な薄板のブイ曲げでは、ダイ溝幅の目安は板厚の八倍です。",
       "transform_codes": [
         "label"
       ],
@@ -119,7 +119,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "一般的な薄板のブイ曲げ型を想定したこの設問では、製品の板厚の8倍をダイ溝幅の標準とします。",
+      "say": "ロの八倍は、下型のブイ字の溝の幅を決めるときの目安です。薄板を溝へ押し込んで曲げるので、板の厚さに合わせて幅を選びます。この設問の標準は八倍です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -127,7 +127,7 @@
       "id": "10-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ブイ溝幅の標準値は、製品の板厚に対する倍数で示します。",
+      "say": "ダイ溝の幅は板厚に応じて決め、設問の条件では八倍を使います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -146,7 +146,7 @@
       "verdict": "correct",
       "judgement_span": "製品板厚の8倍",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
@@ -171,6 +171,28 @@
       "literal": "V",
       "meaning": "アルファベットの記号・略称",
       "reading": "ブイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "calc",
+      "title": "薄板のV曲げで使うダイ溝幅",
+      "rows": [
+        [
+          "基準",
+          "製品の板厚"
+        ],
+        [
+          "標準値",
+          "板厚 × 8"
+        ]
+      ],
+      "pinned_numbers": [
+        "製品板厚（mm）",
+        "倍率 8"
+      ],
+      "progressive": true
     }
   ]
 }

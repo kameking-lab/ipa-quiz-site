@@ -109,7 +109,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。1000度から1050度です。",
+      "say": "正解はハ。エスケーディー十一の焼入れ温度は、千度から千五十度です。",
       "transform_codes": [
         "label"
       ],
@@ -119,7 +119,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "エスケーディー11について、この問題の焼入れ温度は1000度から1050度です。焼入れ温度は鋼種ごとに選びます。",
+      "say": "ハの千度から千五十度は、合金工具鋼のエスケーディー十一を焼入れするために加熱する温度です。焼入れは、鋼を適した温度に熱してから急に冷やし、硬さを得る処理です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -127,7 +127,7 @@
       "id": "10-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "選択肢の温度範囲は、鋼材の種類を基準に判断します。",
+      "say": "鋼種が変わると、焼入れに適した加熱温度も変わります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -154,7 +154,7 @@
       "verdict": "correct",
       "judgement_span": "1000 ℃～1050 ℃",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
@@ -171,6 +171,23 @@
       "literal": "SKD",
       "meaning": "アルファベットの記号・略称",
       "reading": "エスケーディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "table",
+      "title": "SKD11の熱処理",
+      "rows": [
+        [
+          "処理",
+          "焼入れ"
+        ],
+        [
+          "加熱温度",
+          "1,000～1,050℃"
+        ]
+      ]
     }
   ]
 }

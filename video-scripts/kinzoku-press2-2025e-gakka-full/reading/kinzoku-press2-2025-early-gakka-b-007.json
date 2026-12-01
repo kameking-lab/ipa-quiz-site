@@ -106,7 +106,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。かす上がりの防止です。",
+      "say": "正解はハ。キッカーピンは、かす上がりを防ぐ部品です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "パンチ先端に付着した抜きかすを押し離し、パンチと一緒に上がるのを防ぎます。",
+      "say": "ハのかす上がりでは、穴を抜いたくずが刃に付いて戻ってきます。キッカーピンは、パンチの先から出て、付いたくずを押し離します。抜きかすが刃と一緒に動くのを防げます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -124,7 +124,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。材料位置を決めるのはガイドや位置決め部品の役割です。",
+      "say": "イの材料の位置ずれは、ガイドなどで材料の位置を決めて防ぎます。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。穴寸法はパンチ寸法や摩耗などに左右され、キッカーピンの主目的ではありません。",
+      "say": "ロの穴寸法は、パンチの大きさや刃の摩耗などで変わります。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。ダイ内でのかす詰まりと、パンチへの付着によるかす上がりは区別します。",
+      "say": "ニのかす詰まりは、抜いたかすが下型などの通り道にたまる状態です。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "キッカーピンが防ぐのは、抜きかすがパンチと一緒に持ち上がる現象です。",
+      "say": "キッカーピンは、抜いたくずをパンチの先から押し離します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -173,7 +173,7 @@
       "verdict": "incorrect",
       "judgement_span": "穴寸法のばらつき防止",
       "error_span": "穴寸法のばらつき防止",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
@@ -181,7 +181,7 @@
       "verdict": "correct",
       "judgement_span": "かす上がりの防止",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
@@ -189,8 +189,26 @@
       "verdict": "incorrect",
       "judgement_span": "かす詰まりの防止",
       "error_span": "かす詰まりの防止",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "steps",
+      "title": "パンチから抜きかすを離す",
+      "rows": [
+        [
+          "穴抜き後",
+          "かすがパンチに付くことがある"
+        ],
+        [
+          "キッカーピン",
+          "押してかすを離す"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

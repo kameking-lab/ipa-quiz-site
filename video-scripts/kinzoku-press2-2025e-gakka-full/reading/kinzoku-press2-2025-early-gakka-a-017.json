@@ -78,7 +78,7 @@
       "id": "06-reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤り。",
+      "say": "正解はばつ。動荷重に対して、静荷重より安全率を小さくする説明は誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "07-reason",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "変動や衝撃を伴う動荷重では疲労や最大荷重を考慮する必要がある。静荷重より小さい安全率でよいとはいえない。",
+      "say": "動荷重とは、強さが変化したり、急にかかったりする力です。繰り返し受けると、材料に小さな傷が生じて進む疲労も問題になります。安全率は、想定する力に対して持たせる強さの余裕です。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -96,7 +96,7 @@
       "id": "08-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "動荷重では衝撃や繰返しを考慮して安全率を決めます。",
+      "say": "動く力を受ける構造は、力の最大値や繰返しも考えて安全率を決めます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -106,7 +106,7 @@
       "choice_label": "○",
       "verdict": "incorrect",
       "judgement_span": "プレス機械等の構造物等に動荷重が掛かる場合の安全率は、静荷重が掛かる場合の安全率よりも小さくとる。",
-      "error_span": "プレス機械等の構造物等に動荷重が掛かる場合の安全率は、静荷重が掛かる場合の安全率よりも小さくとる。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "07-reason"
     },
@@ -114,8 +114,8 @@
       "choice_label": "×",
       "verdict": "correct",
       "judgement_span": "プレス機械等の構造物等に動荷重が掛かる場合の安全率は、静荷重が掛かる場合の安全率よりも小さくとる。",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "プレス機械等の構造物等に動荷重が掛かる場合の安全率は、静荷重が掛かる場合の安全率よりも小さくとる。",
+      "reason_mode": "detailed",
       "covered_by": "07-reason"
     }
   ],

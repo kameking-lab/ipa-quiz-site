@@ -110,7 +110,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。過電流です。",
+      "say": "正解はハ。配線用遮断器は、過電流が流れたときに回路を切ります。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "過負荷や短絡による大きな電流から配線を保護します。",
+      "say": "ハの過電流は、配線などに許された値を超えた電流です。電気を使い過ぎたり、異なる線が触れて短絡したりすると流れます。遮断器が回路を切り、配線の過熱を防ぎます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -128,7 +128,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。ノイズの除去を目的とする装置ではありません。",
+      "say": "イのノイズは、回路に混ざる不要な電気信号です。その信号を除くのは、この遮断器の目的ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -138,7 +138,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。漏電の検出を主目的とするのは漏電遮断器です。",
+      "say": "ロの漏電は、電気が本来の通り道から漏れることです。漏電を検出する保護には漏電遮断器を使います。",
       "transform_codes": [
         "label"
       ],
@@ -148,7 +148,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。配線用遮断器の基本的な動作要因は過電流です。",
+      "say": "ニの過電圧は電圧が高過ぎる状態です。この遮断器の基本の作動条件は、電流が大き過ぎることです。",
       "transform_codes": [
         "label"
       ],
@@ -158,7 +158,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "配線用遮断器は、電流が大きくなりすぎたときに配線を保護します。",
+      "say": "配線用遮断器は、電流が大きくなり過ぎたときに配線を守ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -169,7 +169,7 @@
       "verdict": "incorrect",
       "judgement_span": "ノイズ",
       "error_span": "ノイズ",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
@@ -177,7 +177,7 @@
       "verdict": "incorrect",
       "judgement_span": "漏電",
       "error_span": "漏電",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
@@ -185,7 +185,7 @@
       "verdict": "correct",
       "judgement_span": "過電流",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "過電圧",
       "error_span": "過電圧",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     }
   ],
@@ -202,6 +202,28 @@
       "literal": "（ ）",
       "meaning": "穴埋めの同一語句",
       "reading": "空欄ア"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "steps",
+      "title": "配線を過電流から守る",
+      "rows": [
+        [
+          "原因",
+          "使い過ぎや短絡"
+        ],
+        [
+          "作動",
+          "配線用遮断器が回路を切る"
+        ],
+        [
+          "目的",
+          "配線の過熱を防ぐ"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

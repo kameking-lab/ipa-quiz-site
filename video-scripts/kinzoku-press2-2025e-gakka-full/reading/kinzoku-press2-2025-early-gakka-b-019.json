@@ -106,7 +106,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。「ピストンの作動距離は、シリンダ内径に比例する」という記述です。",
+      "say": "正解はハ。ピストンが動く距離は、シリンダの内径に比例しません。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "作動距離はストロークとして設計され、内径だけから比例で決まるものではありません。",
+      "say": "ハは、筒の内径が大きいほどピストンの移動距離が大きくなるという説明です。内径は筒の太さ、ストロークは軸方向へ動く最大の距離です。二つは用途に合わせて決める別の寸法です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -124,7 +124,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。流体圧をピストンの直線運動に変える機器です。",
+      "say": "イの往復直線運動は、油の圧力でピストンを押し、筒の軸に沿って動かす働きです。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。一方向を流体圧で動かす単動と、両方向を流体圧で動かす複動がある。",
+      "say": "ロの単動は油圧で片方向を動かし、複動は両方向とも油圧で動かします。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。弁や位置制御の構成によって途中位置で停止させられる。",
+      "say": "ニの途中停止は、弁や位置制御の仕組みを備えたシリンダで行えます。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "シリンダの内径とピストンが動く距離は、別々の設計寸法です。",
+      "say": "シリンダでは、押す面の大きさと、ピストンが動く距離を別に確かめます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -164,7 +164,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "一般に、流体の圧力を往復直線運動に変換する機器である。",
-      "error_span": "一般に、流体の圧力を往復直線運動に変換する機器である。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "10-reason"
     },
@@ -172,25 +172,42 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "一般に、作動方式によって単動と複動に分類される。",
-      "error_span": "一般に、作動方式によって単動と複動に分類される。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "ハ",
       "verdict": "correct",
       "judgement_span": "ピストンの作動距離は、シリンダ内径に比例する。",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "ピストンの作動距離は、シリンダ内径に比例する。",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "ピストンを任意の位置に止めることができるものもある。",
-      "error_span": "ピストンを任意の位置に止めることができるものもある。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "12-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "compare",
+      "title": "シリンダの2つの寸法",
+      "rows": [
+        [
+          "内径",
+          "筒の太さ"
+        ],
+        [
+          "ストローク",
+          "ピストンが動ける距離"
+        ]
+      ]
     }
   ]
 }

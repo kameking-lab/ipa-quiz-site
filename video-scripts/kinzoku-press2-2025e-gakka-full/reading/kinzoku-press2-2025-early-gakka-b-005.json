@@ -106,7 +106,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。バルジングです。",
+      "say": "正解はニ。圧縮加工から外れるのはバルジングです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "内部から圧力を加えて膨らませる加工であり、他の3つのような圧縮加工ではありません。",
+      "say": "ニのバルジングは、筒などを内側から押し、外へ膨らませます。このとき周りの板は引き伸ばされます。表面を上から押して模様を付ける圧縮加工とは、材料が変形する向きが違います。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -124,7 +124,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。材料表面を圧縮して型の形状を転写する加工です。",
+      "say": "イのコイニングは、型で板の表面を強く押し、型の細かい形を写す加工です。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。局部を押して文字などを付ける圧縮加工です。",
+      "say": "ロの刻印は、文字などの型を材料へ押し当てて跡を付けます。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。表面を加圧して模様を付ける圧縮加工に当たります。",
+      "say": "ハの七子目ならしも、表面を押して模様を付ける圧縮加工です。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "圧縮で表面に形を付ける加工と、内圧で材料をふくらませる加工を区別します。",
+      "say": "バルジングは、内側から押して材料の外周を引き伸ばす加工です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -189,8 +189,25 @@
       "verdict": "correct",
       "judgement_span": "バルジング",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "compare",
+      "title": "金属に形をつける力",
+      "rows": [
+        [
+          "バルジング",
+          "内部を押して外へ膨らませる"
+        ],
+        [
+          "圧縮加工",
+          "表面などを型で押し込む"
+        ]
+      ]
     }
   ]
 }

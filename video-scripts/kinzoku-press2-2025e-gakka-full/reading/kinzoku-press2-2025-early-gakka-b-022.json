@@ -106,7 +106,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。「抵抗の並列接続の合成抵抗は、各抵抗のいずれの値よりも大きくなる」という記述です。",
+      "say": "正解はロ。抵抗を並列につなぐと、合成抵抗は各抵抗より小さくなります。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "正の抵抗を並列にすると電流の経路が増えるため、合成抵抗は各抵抗より小さくなる。",
+      "say": "ロは、合成抵抗がどの抵抗より大きくなるという説明です。並列では電流が別々の道に分かれ、全体では同じ電圧でより多く流れます。全体の流れにくさは小さくなります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -124,7 +124,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。直流の電力は、電圧に電流を掛けた値です。",
+      "say": "ハの直流電力は、電圧と電流を掛けて求めます。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。オームの法則では、電流は電圧を抵抗で割った値で、電圧一定なら抵抗に反比例します。",
+      "say": "ニは電圧が同じ条件です。電流は電圧を抵抗で割るので、抵抗が大きいほど小さくなります。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "12-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "正の抵抗を並列につなぐと、合成抵抗は各抵抗より小さくなります。",
+      "say": "並列では電流の道が増えるので、全体の抵抗は小さくなります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -154,7 +154,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "電流において、ACは交流、DCは直流を表している。",
-      "error_span": "電流において、ACは交流、DCは直流を表している。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "09-reason"
     },
@@ -162,15 +162,15 @@
       "choice_label": "ロ",
       "verdict": "correct",
       "judgement_span": "抵抗の並列接続の合成抵抗は、各抵抗のいずれの値よりも大きくなる。",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "抵抗の並列接続の合成抵抗は、各抵抗のいずれの値よりも大きくなる。",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "直流電源の場合、電力は電圧と電流の積で表される。",
-      "error_span": "直流電源の場合、電力は電圧と電流の積で表される。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "10-reason"
     },
@@ -178,7 +178,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "直流回路の電流は、電圧が一定であれば抵抗に反比例する。",
-      "error_span": "直流回路の電流は、電圧が一定であれば抵抗に反比例する。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "11-reason"
     }
@@ -193,6 +193,27 @@
       "literal": "DC",
       "meaning": "アルファベットの記号・略称",
       "reading": "ディーシー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "compare",
+      "title": "並列接続での電流と抵抗",
+      "rows": [
+        [
+          "電流の道",
+          "枝が増える"
+        ],
+        [
+          "同じ電圧で流れる電流",
+          "増える"
+        ],
+        [
+          "合成抵抗",
+          "各抵抗より小さくなる"
+        ]
+      ]
     }
   ]
 }

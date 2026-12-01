@@ -130,7 +130,7 @@
       "id": "10-reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。3 オームです。",
+      "say": "正解はロ。エーとビーの間の合成抵抗は三オームです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -141,7 +141,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "並列部分の二つの抵抗は等しいので、合成抵抗は2オームの半分の1オームです。この部分は端子エー側の2オームの抵抗と直列なので、それを足します。",
+      "say": "条件は、二オームの抵抗が並列に二本あり、その手前に二オームの抵抗が一つ直列につながることです。同じ抵抗が並列なら、合成値は半分の一オームです。直列の二オームを足すと、三オームです。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -149,7 +149,7 @@
       "id": "12-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "枝分かれ部分の1オームと直列の2オームを足すと、全体で3オームです。",
+      "say": "並列の部分を一つの抵抗に置き換えてから、直列の値を足します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -168,7 +168,7 @@
       "verdict": "correct",
       "judgement_span": "3 Ω",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
@@ -202,5 +202,30 @@
       "meaning": "抵抗の単位",
       "reading": "オーム"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "11-reason",
+      "kind": "calc",
+      "title": "A・B間の合成抵抗",
+      "rows": [
+        [
+          "並列部分",
+          "2 Ω ÷ 2 = 1 Ω"
+        ],
+        [
+          "直列を足す",
+          "2 Ω + 1 Ω = 3 Ω"
+        ]
+      ],
+      "pinned_numbers": [
+        "直列部分 2 Ω",
+        "並列部分は2 Ωが2本"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/kinzoku-press2/2025-early/b24.png"
   ]
 }

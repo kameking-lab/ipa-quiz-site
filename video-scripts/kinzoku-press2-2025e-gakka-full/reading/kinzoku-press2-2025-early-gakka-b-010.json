@@ -106,7 +106,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。「ダイ肩半径を小さくする」という記述です。",
+      "say": "正解はイ。円筒絞りのしわ対策には、ダイ肩半径を小さくする方法があります。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "ダイ肩で材料が自由に変形する範囲を抑え、しわの発生を抑制する方向に働く。",
+      "say": "イのダイ肩は、材料が下型の穴へ曲がって入る角です。角の丸みを小さくすると、材料が自由にたわめる範囲を抑えられます。外側の板が波打つしわを抑えやすくなります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -124,7 +124,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。板を薄くすると座屈しやすくなり、しわを生じやすい。",
+      "say": "ロは板を薄くする方法です。薄い板は押し縮められると、波打ってしわになりやすいです。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。押さえを弱くするとフランジ部のしわを抑えにくい。",
+      "say": "ハはしわ押さえの圧力を下げる方法です。押さえが弱いと材料が浮いて波打ちやすくなります。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。すきまを広げることはしわを抑える有効な対策になりません。",
+      "say": "ニは型のすきまを広げる方法です。板が自由に変形できる余地を減らす方向ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "しわを抑えるには、絞り中のフランジが自由に変形する範囲を抑えます。",
+      "say": "しわの対策は、押し縮められる板が波打つ余地を小さくすることです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -165,7 +165,7 @@
       "verdict": "correct",
       "judgement_span": "ダイ肩半径を小さくする。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
@@ -173,7 +173,7 @@
       "verdict": "incorrect",
       "judgement_span": "材料板厚を薄くする。",
       "error_span": "材料板厚を薄くする。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
@@ -181,7 +181,7 @@
       "verdict": "incorrect",
       "judgement_span": "しわ押さえ圧力を小さくする。",
       "error_span": "しわ押さえ圧力を小さくする。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
@@ -189,8 +189,29 @@
       "verdict": "incorrect",
       "judgement_span": "クリアランスを大きくする。",
       "error_span": "クリアランスを大きくする。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "table",
+      "title": "絞りのしわと板の状態",
+      "rows": [
+        [
+          "ダイ肩半径を小さくする",
+          "自由に変形できる範囲を絞る"
+        ],
+        [
+          "押さえを弱くする",
+          "板が浮きやすくなる"
+        ],
+        [
+          "板を薄くする",
+          "板がたわみやすくなる"
+        ]
+      ]
     }
   ]
 }
