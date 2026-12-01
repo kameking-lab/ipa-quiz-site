@@ -80,7 +80,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。スター・デルタ始動で、かご形誘導電動機の始動電流を抑えられます。",
       "transform_codes": [
         "label"
       ],
@@ -90,7 +90,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "始動時にワイ結線として各巻線に加わる電圧を下げ、始動電流を抑える。",
+      "say": "電動機は、動き始めに大きな電流を取ることがあります。問題の始動方法では、最初にスター結線で、コイル1つにかかる電圧を下げます。回り始めてからデルタ結線に切り替え、通常の運転をします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -101,7 +101,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "運転時のデルタ結線と使い分ける始動法です。",
+      "say": "始めの電流を抑えるため、最初だけ巻線にかける電圧を低くします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -113,18 +113,17 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "かご形誘導電動機は、Y−Δ始動によって始動電流を制限することができる。",
+      "judgement_span": "始動電流を制限することができる",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
-        "s07",
-        "s08"
+        "s07"
       ]
     },
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "かご形誘導電動機は、Y−Δ始動によって始動電流を制限することができる。",
+      "judgement_span": "始動電流を制限することができる",
       "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
@@ -157,6 +156,23 @@
       "literal": "Δ",
       "meaning": "デルタ結線等の表記",
       "reading": "デルタ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "timeline",
+      "title": "スター・デルタ始動",
+      "rows": [
+        [
+          "始動直後",
+          "スター結線で各巻線にかかる電圧を下げる"
+        ],
+        [
+          "回り始めた後",
+          "デルタ結線へ切り替える"
+        ]
+      ]
     }
   ]
 }

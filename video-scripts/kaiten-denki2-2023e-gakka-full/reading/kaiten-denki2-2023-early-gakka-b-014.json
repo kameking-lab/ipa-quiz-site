@@ -114,7 +114,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。抵抗値が四分の一になるという記述です。",
+      "say": "正解はイ。端子間の抵抗値は4分の1になります。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "巻線群一つの抵抗をアールとすると、一かけるワイ結線の一相分は直列で2アールです。二かけるワイ結線の一相分は並列で二分の一アールです。端子間でもその比は同じです。",
+      "say": "条件は、同じ巻線群が二つあり、1かけるワイから2かけるワイにすることです。巻線群一つの抵抗をアールとします。最初は二つが直列なので、一相分は2アールです。変えた後は並列になり、一相分はアールの半分です。この新しい値を元の2アールで割ると4分の1です。端子間で見ても比は同じです。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -135,7 +135,7 @@
       "id": "s10",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "並列に組み替えると、端子間の抵抗は元の四分の一です。",
+      "say": "直列で2倍の値から、並列で半分の値へ移るので、割合は4分の1です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -157,7 +157,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "抵抗値が1/2になる。",
-      "error_span": "抵抗値が1/2になる。",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "s09"
@@ -167,7 +167,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "抵抗値が2倍になる。",
-      "error_span": "抵抗値が2倍になる。",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "s09"
@@ -177,7 +177,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "抵抗値が4倍になる。",
-      "error_span": "抵抗値が4倍になる。",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "s09"
@@ -204,6 +204,36 @@
       "literal": "1/2",
       "meaning": "分数",
       "reading": "2分の1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "calc",
+      "title": "スター結線を直列から並列へ",
+      "rows": [
+        [
+          "巻線群1つの抵抗",
+          "R"
+        ],
+        [
+          "1×Yの1相",
+          "2R"
+        ],
+        [
+          "2×Yの1相",
+          "R/2"
+        ],
+        [
+          "比",
+          "(R/2)/(2R) ＝ 1/4"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "1×Yから2×Yへ",
+        "同じ抵抗 R の巻線群2つ"
+      ]
     }
   ]
 }

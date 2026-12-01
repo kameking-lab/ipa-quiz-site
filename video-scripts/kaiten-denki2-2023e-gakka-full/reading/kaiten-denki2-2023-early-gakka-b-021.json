@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。空欄エーが回転界磁形、空欄ビーが回転電機子形の組合せです。",
+      "say": "正解はニ。大・中容量には回転界磁形、小容量の特殊な場合には回転電機子形を使います。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "大・中容量機は電機子を固定側に置く回転界磁形が一般的です。",
+      "say": "界磁は磁界を作る部分で、電機子は発電した電圧を取り出す部分です。ニの回転界磁形では磁界を作る側を回します。発電した大きな電力を固定側から取り出しやすいので、大きな機械で一般的です。電機子が回る形は、小容量の特殊な場合に使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、巻線形・かご形は誘導電動機の回転子による分類です。",
+      "say": "イの巻線形とかご形は、誘導電動機の回転子の種類です。発電機で磁界と電機子のどちらを回すかの分類ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、容量による一般的な使い分けが逆です。",
+      "say": "ハは大・中容量の方を回転電機子形としています。通常は、出力を固定側から取り出せる回転界磁形を使います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -163,7 +163,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "同期発電機の分類では、界磁と電機子のどちらが回転するかを見ます。",
+      "say": "大きな電力を固定側から取り出せるため、大・中容量では回転界磁形を使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -175,8 +175,8 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "A：巻線形　B：かご形",
-      "error_span": "A：巻線形　B：かご形",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s11"
       ]
@@ -185,7 +185,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "A：かご形　B：巻線形",
-      "error_span": "A：かご形　B：巻線形",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "s10"
@@ -195,8 +195,8 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "A：回転電機子形　B：回転界磁形",
-      "error_span": "A：回転電機子形　B：回転界磁形",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s12"
       ]
@@ -237,6 +237,23 @@
       "literal": "A",
       "meaning": "英字による略称・規格・記号",
       "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "容量で分ける同期発電機",
+      "rows": [
+        [
+          "大・中容量",
+          "回転界磁形が一般的"
+        ],
+        [
+          "小容量の特殊な場合",
+          "回転電機子形"
+        ]
+      ]
     }
   ]
 }

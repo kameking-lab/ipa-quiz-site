@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。導体の厚みを増やすです。",
+      "say": "正解はイ。母線の厚みだけを増やすのは、接触抵抗を下げる方法として適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "導体の厚さだけを増やしても、接触面の状態や接触面積は改善されない。",
+      "say": "母線は、大きな電流を流す平たい導体です。問題の接触抵抗は、2本の母線が接する境で生じます。イで板を厚くしても、板同士が触れる面の大きさや表面の状態は変わりません。触れる面を改善する方が有効です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -149,7 +149,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、接触面積を増やすことは接触抵抗を下げる方向に働く。",
+      "say": "ロの重ねる面積を増やす方法なら、電気が通る接触面が広がります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、適切な締付け圧力で実際の接触を確保する。",
+      "say": "ハの締付け圧力は、適切な範囲で強くすると2枚が密着しやすくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、接触面の凹凸や酸化物の影響を減らすことが有効です。",
+      "say": "ニの表面を磨く方法は、凹凸や電気を通しにくい酸化物の影響を減らします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -182,7 +182,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "接触抵抗を下げるには、導体の重なり方や接触面の状態に着目します。",
+      "say": "母線全体の抵抗と、2本が接する境で生じる抵抗を分けて考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,7 +194,7 @@
       "choice_label": "イ",
       "verdict": "correct",
       "judgement_span": "導体の厚みを増やす。",
-      "error_span": "導体の厚みを増やす。",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
         "s11"
@@ -205,7 +205,7 @@
       "verdict": "incorrect",
       "judgement_span": "重ね合わせる面積を増やす。",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s12"
       ]
@@ -215,7 +215,7 @@
       "verdict": "incorrect",
       "judgement_span": "締付け圧力を強くする。",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s13"
       ]
@@ -225,7 +225,7 @@
       "verdict": "incorrect",
       "judgement_span": "接触面を滑らかに磨く。",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s14"
       ]
@@ -237,6 +237,27 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "compare",
+      "title": "母線の重ね継ぎで減らす抵抗",
+      "rows": [
+        [
+          "接触抵抗",
+          "2本が触れる面で生じる"
+        ],
+        [
+          "改善する対象",
+          "接触面積・押付け力・面の状態"
+        ],
+        [
+          "導体の厚み",
+          "導体そのものの断面に影響"
+        ]
+      ]
     }
   ]
 }

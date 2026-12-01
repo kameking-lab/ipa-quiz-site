@@ -133,7 +133,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。弧の長さ寸法を直線で表す記入例です。",
+      "say": "正解はハ。弧の長さを直線の寸法線で表す例が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "弧の長さでは、寸法線も弧に沿う形で描きます。ハは弧の長さを測っているのに、寸法線が直線です。",
+      "say": "弧は、円の周の一部分です。弧の長さを知りたいときは、曲がった経路に沿って測ります。問題のハは、弧の長さなのに寸法線が真っすぐです。弧に沿う線を使えば、曲線に沿った長さだと分かります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、辺の長さは辺に平行な直線の寸法線で示す。",
+      "say": "イの辺はまっすぐな長さを示すので、辺に平行な寸法線が適切です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、弦の長さは弦に平行な直線の寸法線で示す。",
+      "say": "ロの弦は、円の上の2点をまっすぐ結びます。寸法線もその弦に平行な線です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、角度は円弧状の寸法線で表すので適切です。",
+      "say": "ニの角度では、角の頂点を中心とする円弧で開いた範囲を示します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "直線で結んだ距離と、円弧に沿った長さとを区別します。",
+      "say": "円の端同士を直線で結ぶ弦の長さと、円周に沿う弧の長さを分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -199,7 +199,7 @@
       "verdict": "incorrect",
       "judgement_span": "図のイ：辺の長さ寸法",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s12"
       ]
@@ -209,7 +209,7 @@
       "verdict": "incorrect",
       "judgement_span": "図のロ：弦の長さ寸法",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s13"
       ]
@@ -218,7 +218,7 @@
       "choice_label": "ハ",
       "verdict": "correct",
       "judgement_span": "図のハ：弧の長さ寸法",
-      "error_span": "図のハ：弧の長さ寸法",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
         "s11"
@@ -229,7 +229,7 @@
       "verdict": "incorrect",
       "judgement_span": "図のニ：角度寸法",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s14"
       ]
@@ -248,6 +248,27 @@
       "literal": "JIS",
       "meaning": "日本産業規格の略称",
       "reading": "ジス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "compare",
+      "title": "寸法線で示す長さと角度",
+      "rows": [
+        [
+          "直線の長さ・弦の長さ",
+          "直線を使う"
+        ],
+        [
+          "弧の長さ",
+          "弧に沿う寸法線"
+        ],
+        [
+          "角度",
+          "角の周りの円弧で示す"
+        ]
+      ]
     }
   ]
 }

@@ -93,7 +93,7 @@
       "id": "s07",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。推奨される使用温度が低い方から、ワイ、エー、イー、ビーです。",
       "transform_codes": [
         "label"
       ],
@@ -103,7 +103,7 @@
       "id": "s08",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "示された耐熱クラスはワイ、エー、イー、ビーの順に高い温度に対応する。絶縁物の耐熱性を表す順序として正しい。",
+      "say": "電気絶縁は、電気が意図しない場所へ流れないようにすることです。絶縁材が温度にどこまで耐えるかを表すのが、耐熱クラスです。問題では、イーはアルファベット順と違い、ビーよりも低い温度の区分に入ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -114,7 +114,7 @@
       "id": "s09",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "指定文字の順序は、最高連続使用温度の低い方から読みます。",
+      "say": "文字の並び順でなく、耐熱の低い順で、ワイ、エー、イー、ビーと読みます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -125,7 +125,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "日本産業規格(JIS)によれば、電気絶縁の耐熱クラスの指定文字を、その推奨最高連続使用温度の低い順に左から並べたものとして、次の順序は正しい。\nY、A、E、B",
+      "judgement_span": "Y、A、E、B",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
@@ -135,7 +135,7 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "日本産業規格(JIS)によれば、電気絶縁の耐熱クラスの指定文字を、その推奨最高連続使用温度の低い順に左から並べたものとして、次の順序は正しい。\nY、A、E、B",
+      "judgement_span": "Y、A、E、B",
       "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
@@ -173,6 +173,19 @@
       "literal": "B",
       "meaning": "英字による略称・規格・記号",
       "reading": "ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s08",
+      "kind": "table",
+      "title": "電気絶縁の耐熱クラスの順",
+      "rows": [
+        [
+          "低い側から高い側",
+          "Y → A → E → B"
+        ]
+      ]
     }
   ]
 }

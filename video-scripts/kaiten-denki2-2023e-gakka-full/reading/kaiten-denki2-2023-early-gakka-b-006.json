@@ -129,7 +129,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。ピーはルート3、かけるイー、かけるアイ、かけるコサインシータです。",
+      "say": "正解はハ。ルート3、線間電圧、線電流、コサインシータを掛けます。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "平衡三相の有効電力はルート3かける線間電圧かける線電流かける力率となります。",
+      "say": "条件は三相で、エーが線間電圧、アイが線電流です。シータは電流と電圧の波のずれの角度です。仕事に使える有効電力を求めるには、ずれを表す力率を掛けます。力率はコサインシータです。線の値から求めるので、さらにルート3を掛けます。",
       "transform_codes": [
         "number_unit",
         "formula",
@@ -151,7 +151,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、サインを使う式は、平衡三相の無効電力を表す形です。",
+      "say": "イのサインシータを掛ける式は、仕事に使う有効電力ではなく、無効電力の形です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -162,7 +162,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "三相の有効電力の式では、線間電圧、線電流、力率を使います。",
+      "say": "有効電力には、電圧と電流に加え、力率コサインシータを使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -174,8 +174,8 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "P＝√3EI sinθ",
-      "error_span": "P＝√3EI sinθ",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s11"
       ]
@@ -184,7 +184,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "P＝√3RI sinθ",
-      "error_span": "P＝√3RI sinθ",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "s10"
@@ -204,7 +204,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "P＝√3RI cosθ",
-      "error_span": "P＝√3RI cosθ",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "s10"
@@ -271,6 +271,33 @@
       "literal": "√",
       "meaning": "式または記号の演算・表記",
       "reading": "ルート"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "calc",
+      "title": "平衡三相の有効電力",
+      "rows": [
+        [
+          "使う電圧と電流",
+          "線間電圧 E・線電流 I"
+        ],
+        [
+          "力率",
+          "cosθ"
+        ],
+        [
+          "有効電力",
+          "P ＝ √3EI cosθ"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "線間電圧 E",
+        "線電流 I",
+        "力率角 θ"
+      ]
     }
   ]
 }

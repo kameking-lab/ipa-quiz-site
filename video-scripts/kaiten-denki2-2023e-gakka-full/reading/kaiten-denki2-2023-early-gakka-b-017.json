@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。回転方向の違いです。",
+      "say": "正解はニ。回転方向の違いは、巻線のインパルス試験だけでは判定できません。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "回転方向はインパルス波形による巻線試験だけでは判定できない。",
+      "say": "インパルス試験は、短い時間だけ電圧を加え、巻線がどう反応するかを波の形で見ます。巻線のつながりや数に異常があると、この反応が変わります。ニの回転方向は、回る機械がどちらへ動くかという別の確認です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、層間短絡は波形の変化として判定できます。",
+      "say": "イのレヤショートは、巻線の層の間で電気が直接流れてしまう不良です。波の形が変わります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、巻数の違いは巻線特性と応答波形に影響する。",
+      "say": "ロのターン数は巻いた回数です。異なると巻線の電気の性質が変わり、反応に出ます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、結線の違いも応答波形に影響する。",
+      "say": "ハの結線が違う場合も電流の通り道が変わり、短い電圧に対する反応に影響します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "インパルス試験は、巻線にパルスを加えたときの応答波形を比べます。",
+      "say": "巻線が電圧にどう反応するかを調べる試験と、回る向きの確認を区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -172,7 +172,7 @@
       "verdict": "incorrect",
       "judgement_span": "レヤショート",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s10"
       ]
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "ターン数の違い",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s11"
       ]
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "結線の違い",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s12"
       ]
@@ -201,10 +201,31 @@
       "choice_label": "ニ",
       "verdict": "correct",
       "judgement_span": "回転方向の違い",
-      "error_span": "回転方向の違い",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
         "s09"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "インパルス試験で分かる不良",
+      "rows": [
+        [
+          "測るもの",
+          "短い電圧に対する巻線の波の応答"
+        ],
+        [
+          "判定できる例",
+          "層間短絡・巻数・結線の違い"
+        ],
+        [
+          "別に確認するもの",
+          "機械の回転方向"
+        ]
       ]
     }
   ]

@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。巻線抵抗値は、電線の断面積に比例し、長さに反比例するという記述です。",
+      "say": "正解はニ。電線の抵抗は長さに比例し、断面積に反比例します。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "抵抗は長さに比例し、断面積に反比例する。",
+      "say": "条件は、材料と温度をそろえ、線の長さと太さの影響を比べることです。同じ太さなら、長さを2倍にすると電気が進む距離も2倍で、抵抗も2倍です。同じ長さなら、断面積を2倍にすると通り道が広がり、抵抗は半分です。ニは関係を逆にしています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、導体の抵抗は温度によって変化する。",
+      "say": "イの温度の違いでも導体の抵抗は変わります。例えば銅は温度が上がると抵抗が増えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、比較条件をそろえるため基準温度へ換算する。",
+      "say": "ロのように違う温度で測った値は、同じ基準温度に直すと比較できます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、微小な抵抗の測定では、接触抵抗などの影響を抑える測定法を用います。",
+      "say": "ハのダブルブリッジは、小さな抵抗を測る方法です。接続部などの抵抗の影響を抑えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "比例・反比例の関係が逆です。",
+      "say": "長さは電気の道の距離、断面積は電気が通れる広さです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -172,7 +172,7 @@
       "verdict": "incorrect",
       "judgement_span": "巻線抵抗値は、測定温度により異なる。",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s10"
       ]
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "巻線抵抗値は、基準温度に換算して判定する。",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s11"
       ]
@@ -201,11 +201,37 @@
       "choice_label": "ニ",
       "verdict": "correct",
       "judgement_span": "巻線抵抗値は、電線の断面積に比例し、長さに反比例する。",
-      "error_span": "巻線抵抗値は、電線の断面積に比例し、長さに反比例する。",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
-        "s09",
-        "s13"
+        "s09"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "calc",
+      "title": "電線の抵抗と長さ・断面積",
+      "rows": [
+        [
+          "抵抗の式",
+          "R ＝ ρl/A"
+        ],
+        [
+          "同じ太さ",
+          "長さ2倍で抵抗2倍"
+        ],
+        [
+          "同じ長さ",
+          "断面積2倍で抵抗1/2"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "材料・温度は一定",
+        "電線の長さ l",
+        "断面積 A"
       ]
     }
   ]

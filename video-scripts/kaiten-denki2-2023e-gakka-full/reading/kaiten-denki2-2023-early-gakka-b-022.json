@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。同一断面積の銅線とアルミ線の許容電流は、アルミ線のほうが大きいです。",
+      "say": "正解はニ。同じ太さならアルミ線の方が許容電流が大きい、とする比較が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "同じ断面積ならアルミは銅より抵抗が大きく、許容電流も大きいとする比較は誤りです。",
+      "say": "許容電流とは、温度などを安全な範囲に保って流せる電流です。アルミニウムは、同じ断面積なら銅より抵抗が大きいです。同じ電流を流しても、抵抗が大きい方が発熱しやすくなります。アルミの方が大きな電流を流せるとはいえません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、断面積の増加は抵抗損を減らし、流せる電流を増やす方向に働く。",
+      "say": "イのように断面積を大きくすると、電流が通る断面が広くなり、抵抗は下がります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、分割導体は交流での電流偏りの影響を抑えられる。",
+      "say": "ロの交流で導体を分ける方法は、電流が一部に偏る影響を抑えるために使われます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、温度上限や冷却性能も許容電流を決める要素です。",
+      "say": "ハの絶縁の耐熱クラスや冷却の方法でも、巻線が許容できる温度や熱の逃げ方が変わります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "巻線の許容電流が、この問の要点です。",
+      "say": "同じ形なら、電気抵抗の違いが発熱に影響します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "流れる電流が交流の場合、導体を複数本の導体に分割すると、同一断面積でも許容電流は大きくなる。",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s11"
       ]
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "許容電流は、導体の断面積や構成だけではなく、絶縁の耐熱クラスや巻線の冷却方法などにより左右される。",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s12"
       ]
@@ -201,10 +201,31 @@
       "choice_label": "ニ",
       "verdict": "correct",
       "judgement_span": "同一断面積の銅線とアルミ線の許容電流は、アルミ線のほうが大きい。",
-      "error_span": "同一断面積の銅線とアルミ線の許容電流は、アルミ線のほうが大きい。",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
         "s09"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "巻線に流せる電流を決めるもの",
+      "rows": [
+        [
+          "導体が太い",
+          "抵抗と発熱が小さくなる方向"
+        ],
+        [
+          "同じ断面積",
+          "アルミは銅より抵抗が大きい"
+        ],
+        [
+          "温度の条件",
+          "絶縁の耐熱性と冷却方法も考慮"
+        ]
       ]
     }
   ]

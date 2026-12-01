@@ -108,7 +108,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。電磁鋼板です。",
+      "say": "正解はロ。電磁鋼板は、電気の絶縁材ではなく鉄心の材料です。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "電磁鋼板は磁束を通す鉄心材料であり、絶縁材料として分類しません。",
+      "say": "絶縁材は、電気が思わぬ場所に通らないようにする材料です。ロの電磁鋼板は鋼の板で、磁気を通す鉄心に使います。板に絶縁の皮膜を付ける場合もありますが、鋼板自体は絶縁材とは区分が違います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、はがしマイカは電気絶縁材料です。",
+      "say": "イのはがしマイカは、雲母という鉱物を薄くはがし、電気を通しにくい性質を使います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、集成マイカは電気絶縁に用いられる。",
+      "say": "ハの集成マイカは、雲母の細かい片を集めて成形した絶縁材です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、ガラス繊維は絶縁物の基材などに用いられる。",
+      "say": "ニのガラス繊維は細いガラスの糸で、絶縁する材料の基材などになります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "電気機器の絶縁材料が、この問の要点です。",
+      "say": "電気を止める材料か、磁気を導く鉄心の材料かで分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -174,7 +174,7 @@
       "verdict": "incorrect",
       "judgement_span": "はがしマイカ(雲母)",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s10"
       ]
@@ -183,7 +183,7 @@
       "choice_label": "ロ",
       "verdict": "correct",
       "judgement_span": "電磁鋼板",
-      "error_span": "電磁鋼板",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
         "s09"
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "集成マイカ(雲母)",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s11"
       ]
@@ -204,9 +204,26 @@
       "verdict": "incorrect",
       "judgement_span": "ガラス繊維",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "電気を遮る材料と磁気を通す材料",
+      "rows": [
+        [
+          "絶縁材",
+          "はがしマイカ・集成マイカ・ガラス繊維"
+        ],
+        [
+          "鉄心材",
+          "電磁鋼板"
+        ]
       ]
     }
   ]

@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。回転子速度は、負荷変動では変わらないという記述です。",
+      "say": "正解はイ。三相誘導電動機の回転速度は、負荷によって変わります。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "負荷が増すとすべりが増え、回転速度は変化する。",
+      "say": "負荷は、電動機が回そうとする相手から受ける負担です。負荷が増えると、回転子が回転する磁界より少し遅くなります。すべりが増えて強い回転力を出すので、速度は完全に一定ではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、かご形回転子には電磁誘導で電流が生じるため、外部給電は不要です。",
+      "say": "ロのかご形回転子には、固定側の磁界の働きで電流が生まれます。外から直接配線して電流を流す必要はありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、励磁電流などを考慮し、エアギャップを小さくする構造です。",
+      "say": "ハのエアギャップは、回る部分とその外側の間のすき間です。誘導電動機では磁界を作りやすいよう小さくします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、とくにかご形は構造が簡単で丈夫という特徴があります。",
+      "say": "ニの丈夫さと構造の簡単さは、特にかご形回転子の特徴です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "一定とする説明が誤りです。",
+      "say": "誘導電動機は負荷が変わるとすべりが変わり、回転速度も変化します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -171,11 +171,10 @@
       "choice_label": "イ",
       "verdict": "correct",
       "judgement_span": "回転子速度は、負荷変動では変わらない。",
-      "error_span": "回転子速度は、負荷変動では変わらない。",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
-        "s09",
-        "s13"
+        "s09"
       ]
     },
     {
@@ -193,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "同期電動機と比較して、エアギャップが小さい。",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s11"
       ]
@@ -203,9 +202,26 @@
       "verdict": "incorrect",
       "judgement_span": "比較的構造が簡単で丈夫である。",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "誘導電動機の負荷と回転速度",
+      "rows": [
+        [
+          "負荷が増える",
+          "回転子は少し遅くなる"
+        ],
+        [
+          "すべり",
+          "磁界の回転と回転子の速さの差に関わる"
+        ]
       ]
     }
   ]

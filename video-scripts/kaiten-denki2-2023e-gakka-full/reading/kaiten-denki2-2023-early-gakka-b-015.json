@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。絶縁抵抗試験です。",
+      "say": "正解はニ。固定子巻線の吸湿状態は、絶縁抵抗試験で調べます。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "吸湿すると絶縁抵抗が低下するため、絶縁抵抗の測定を利用する。",
+      "say": "吸湿とは、巻線の絶縁材料が水分を吸うことです。水分を含むと、電気が意図しない場所へ通りやすくなります。通りにくさを示す絶縁抵抗が下がることから、湿りの状態を調べられます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、部分放電試験は絶縁内部などの局部放電を調べる。",
+      "say": "イの部分放電試験は、絶縁の一部で小さな放電があるかを調べます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、耐電圧試験は所定電圧に耐えることを確認する。",
+      "say": "ロの耐電圧試験は、決めた電圧をかけたとき絶縁が耐えるかを確かめます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、極性試験は巻線の接続方向などを調べる。",
+      "say": "ハの極性試験は、巻線の向きやつながりを調べます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "固定子巻線の吸湿試験が、この問の要点です。",
+      "say": "水分があると絶縁の電気の通りにくさが低下します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -171,8 +171,8 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "部分放電試験",
-      "error_span": "部分放電試験",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s10"
       ]
@@ -181,8 +181,8 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "耐電圧試験",
-      "error_span": "耐電圧試験",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s11"
       ]
@@ -191,8 +191,8 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "極性試験",
-      "error_span": "極性試験",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s12"
       ]
@@ -205,6 +205,27 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s09"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "steps",
+      "title": "巻線が湿っているかを調べる",
+      "rows": [
+        [
+          "巻線が吸湿",
+          "絶縁が電気を通しやすくなる"
+        ],
+        [
+          "見る値",
+          "絶縁抵抗が下がる"
+        ],
+        [
+          "試験",
+          "絶縁抵抗を測る"
+        ]
       ]
     }
   ]

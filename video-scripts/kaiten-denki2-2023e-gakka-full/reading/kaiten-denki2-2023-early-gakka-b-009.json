@@ -133,7 +133,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。底が滑らかな半円形の切り欠きです。",
+      "say": "正解はイ。底に丸みがある切り欠きが、最も強度に有利です。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "切り欠き底の丸みが急激な形状変化を緩め、応力集中を小さくする。",
+      "say": "材料の一部を切り取ると、力が切り欠きの近くを回って伝わります。底が鋭い角だと、狭い場所に力が集中します。これを応力集中といいます。イの丸みなら形が急に変わらず、集中を小さくできます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、ブイ形の鋭い底では応力が集中しやすい。",
+      "say": "ロのブイ形では、細くとがった底に力が集まりやすくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、角形の隅では形状変化が急で応力集中が生じやすい。",
+      "say": "ハの角形には急に曲がる隅があり、そこに力が集中します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、底に角が残るため、丸みのあるイより条件がよくない。",
+      "say": "ニの台形も底に角が残ります。底が丸くつながるイより、力が集まりやすい形です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "切り欠きの底に丸みを付けると、応力が一点に集まりにくくなります。",
+      "say": "寸法が同じなら、力が集まる隅に丸みを付けた形を選びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -208,8 +208,8 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "図のロ：V形切り欠き",
-      "error_span": "図のロ：V形切り欠き",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s12"
       ]
@@ -218,8 +218,8 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "図のハ：角形切り欠き",
-      "error_span": "図のハ：角形切り欠き",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s13"
       ]
@@ -228,8 +228,8 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "図のニ：台形切り欠き",
-      "error_span": "図のニ：台形切り欠き",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s14"
       ]
@@ -248,6 +248,23 @@
       "literal": "V",
       "meaning": "英字による略称・規格・記号",
       "reading": "ブイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "compare",
+      "title": "切り欠きの形と力の集中",
+      "rows": [
+        [
+          "丸い底",
+          "力の流れがなだらか"
+        ],
+        [
+          "鋭いV形・角形・台形の隅",
+          "角で力が集中しやすい"
+        ]
+      ]
     }
   ]
 }

@@ -80,7 +80,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつ。穴の内径は、ノギスの内側測定用のあごで測ります。",
       "transform_codes": [
         "label"
       ],
@@ -90,7 +90,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "穴の内径は内側測定用のジョウで測る。",
+      "say": "問題は、穴の横の大きさをデプスバーで測るという内容です。デプスバーは細い棒を穴の底へ伸ばし、深さを調べます。内径を測るなら、内側用の小さなあごを穴に入れ、左右へ広げて当てます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -100,7 +100,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "デプスバーは穴や段差の深さを測定する部分であり、内径測定の部分ではありません。",
+      "say": "穴の底までの長さと、穴の内側の幅では、当てる部分が違います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -111,8 +111,8 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "M形ノギスで穴の内径を測定する場合、一般に、デプスバーの部分を使用する。",
-      "error_span": "M形ノギスで穴の内径を測定する場合、一般に、デプスバーの部分を使用する。",
+      "judgement_span": "デプスバーの部分を使用",
+      "error_span": "デプスバーの部分を使用",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "s07"
@@ -121,12 +121,11 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "M形ノギスで穴の内径を測定する場合、一般に、デプスバーの部分を使用する。",
+      "judgement_span": "デプスバーの部分を使用",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
-        "s07",
-        "s08"
+        "s07"
       ]
     }
   ],
@@ -145,6 +144,23 @@
       "literal": "×",
       "meaning": "真偽法の誤った記述",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "compare",
+      "title": "ノギスの内径と深さの測り方",
+      "rows": [
+        [
+          "穴の内径",
+          "内側測定用のジョウで両側を測る"
+        ],
+        [
+          "穴の深さ",
+          "デプスバーを底に当てる"
+        ]
+      ]
     }
   ]
 }

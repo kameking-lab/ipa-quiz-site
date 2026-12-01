@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。アセチレンガスを必要とするという記述です。",
+      "say": "正解はイ。誘導加熱にアセチレンガスが必要だとする説明は誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "誘導加熱は電磁誘導による発熱を利用し、アセチレンの燃焼を必要としません。",
+      "say": "ろう付けは、つなぐ材料より低い温度で溶ける材料を使って接合します。誘導加熱では、変わる磁界によって金属に電流が流れ、その場所が発熱します。ガスを燃やす必要はありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、電磁誘導によって対象部を局部的・急速に加熱できます。",
+      "say": "ロの局部加熱では、磁界を作用させたい所に熱を集中できます。電気で急速に加熱することもできます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、火炎を用いないため、真空や不活性ガスの環境を利用できます。",
+      "say": "ハの真空や不活性ガスの中では燃焼のための酸素を使いません。誘導加熱なら炎を必要とせずに作業できます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、電気的に加熱出力や時間を制御しやすい。",
+      "say": "ニの温度や時間は、電気の出力と、電気を流す時間で調整しやすいです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "誘導加熱のろう付けが、この問の要点です。",
+      "say": "誘導加熱では、燃料の炎ではなく、金属の中に生じる電流で熱を作ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -171,7 +171,7 @@
       "choice_label": "イ",
       "verdict": "correct",
       "judgement_span": "アセチレンガスを必要とする。",
-      "error_span": "アセチレンガスを必要とする。",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
         "s09"
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "局部加熱や、急速加熱が可能である。",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s10"
       ]
@@ -202,9 +202,26 @@
       "verdict": "incorrect",
       "judgement_span": "温度及び加熱時間の制御が容易である。",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "誘導加熱と燃焼による加熱",
+      "rows": [
+        [
+          "誘導加熱",
+          "変化する磁界で金属に電流を生み発熱"
+        ],
+        [
+          "アセチレン",
+          "燃焼で熱を得る別方式"
+        ]
       ]
     }
   ]

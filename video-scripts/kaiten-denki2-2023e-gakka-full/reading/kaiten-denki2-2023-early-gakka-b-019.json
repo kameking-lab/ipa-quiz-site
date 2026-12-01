@@ -114,7 +114,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。約れいてんいちさんオームです。",
+      "say": "正解はロ。20度に換算すると約0.13オームです。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "60度での抵抗、れいてんいちごオームを20度へ換算します。銅の換算係数は、235に20を足した255を、235に60を足した295で割った値です。れいてんいちごオームにその係数を掛けると、約れいてんいちさんオームです。",
+      "say": "条件は銅線が60度で、抵抗が0.15オームです。これを20度へ直します。銅は温度が下がると抵抗も下がります。この換算では、温度に235を足した値の比を使います。20度では255、60度では295です。元の0.15に、295分の255を掛けると、約0.13オームです。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -135,7 +135,7 @@
       "id": "s10",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "銅線は、温度を下げると同じ長さでも抵抗が小さくなります。",
+      "say": "低い温度へ直すので、元の抵抗に1より小さい割合を掛けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -147,7 +147,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "約0.11Ω",
-      "error_span": "約0.11Ω",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "s09"
@@ -167,7 +167,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "約0.15Ω",
-      "error_span": "約0.15Ω",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "s09"
@@ -177,7 +177,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "約0.17Ω",
-      "error_span": "約0.17Ω",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "s09"
@@ -214,6 +214,29 @@
       "literal": "0.17",
       "meaning": "小数の値",
       "reading": "れいてんいちなな"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "calc",
+      "title": "銅線の抵抗を20 ℃に換算する",
+      "rows": [
+        [
+          "温度の係数",
+          "(235 + 20)/(235 + 60) ＝ 255/295"
+        ],
+        [
+          "20 ℃の抵抗",
+          "0.15 × 255/295 ≈ 0.13 Ω"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "60 ℃で0.15 Ω",
+        "換算先20 ℃",
+        "銅の温度換算定数235"
+      ]
     }
   ]
 }
