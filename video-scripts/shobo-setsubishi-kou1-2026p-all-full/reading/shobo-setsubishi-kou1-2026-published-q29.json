@@ -118,7 +118,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は一番。「内径が二百ミリメートル以下の一斉開放弁は、起動装置を作動させた場合、三十秒以内に開放するものでなければならない」です。",
+      "say": "正解は一番。内径二百ミリメートル以下の弁が三十秒以内に開くという記述が誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "起動装置を作動させてから、内径二百ミリメートル以下の弁は十五秒以内に開放する必要があります。内径が二百ミリメートルを超える場合は六十秒以内です。",
+      "say": "一番は、内径二百ミリメートル以下なら三十秒以内に開くという文でした。一斉開放弁は、起動すると複数の放水口へ水を送る弁です。内径は弁の内側の直径です。二百ミリメートル以下では、十五秒以内に開く必要があります。二番のように二百ミリメートルを超える場合は、六十秒以内です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番。通水試験では、内径八十ミリメートル以下では毎秒六メートル、八十ミリメートルを超える場合には毎秒四点五メートルです。どちらも三十分間通水します。",
+      "say": "三番と四番は、弁に水を流し続けても使えるかを見る試験です。内径が八十ミリメートル以下の三番では、毎秒六メートルで三十分間流します。八十を超える四番では、毎秒四点五メートルで三十分間です。ここで比べるのは、弁が開くまでの時間ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -150,7 +150,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "開放時間の基準は内径二百ミリメートル、通水試験の流速の基準は内径八十ミリメートルで分かれます。",
+      "say": "一斉開放弁では、開く速さを確かめる基準と、水を流し続けて機能を確かめる基準を区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -161,17 +161,17 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "内径が200 mm以下の一斉開放弁は、起動装置を作動させた場合、30秒以内に開放するものでなければならない。",
-      "error_span": "内径が200 mm以下の一斉開放弁は、起動装置を作動させた場合、30秒以内に開放するものでなければならない。",
+      "judgement_span": "30秒以内",
+      "error_span": "30秒以内",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "内径が200 mmを超える一斉開放弁は、起動装置を作動させた場合、60秒以内に開放するものでなければならない。",
+      "judgement_span": "60秒以内",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -185,10 +185,10 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "内径が80 mmを超える一斉開放弁は、流速4.5 m/sの加圧水等を30分間通水した場合、機能に支障を生じないものでなければならない。",
+      "judgement_span": "流速4.5 m/s",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
     }
   ],
   "symbols": [
@@ -227,6 +227,40 @@
     {
       "claim": "当該設備または手続の基準",
       "source": "https://laws.e-gov.go.jp/law/350M50000008019/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "弁が開くまでの時間",
+      "caption": "内径200 mmが開放時間の境目",
+      "rows": [
+        [
+          "200 mm以下",
+          "15秒以内"
+        ],
+        [
+          "200 mmを超える",
+          "60秒以内"
+        ]
+      ]
+    },
+    {
+      "after_segment": "reason-2",
+      "kind": "table",
+      "title": "水を流す試験",
+      "caption": "どちらも30分間通水",
+      "rows": [
+        [
+          "80 mm以下",
+          "6 m/s"
+        ],
+        [
+          "80 mmを超える",
+          "4.5 m/s"
+        ]
+      ]
     }
   ]
 }

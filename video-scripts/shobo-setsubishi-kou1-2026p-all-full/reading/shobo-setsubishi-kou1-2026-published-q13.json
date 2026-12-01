@@ -114,7 +114,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。管路内にキャビテーションが発生した場合です。",
+      "say": "正解は四番。管の中でキャビテーションが発生することは、設問でいう水撃の原因には当たりません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "水撃作用は、水の流速が急に変わることで圧力が変動する現象です。弁の開閉やポンプの停止は流速を急変させます。キャビテーションは、圧力が低下した部分で気泡が生じる現象で、設問で挙げる水撃の直接の原因とは異なります。",
+      "say": "四番は、キャビテーションが起こるとする文でした。キャビテーションとは、水の圧力が下がって水の一部が蒸気の泡になる現象です。この問の水撃とは区別します。一番は弁が閉じて水が急に止まる場合。二番は停電でポンプが止まる場合。三番は弁が開いて水が急に流れ始める場合でした。いずれも水の速さが急に変わるため、管を伝わる圧力の波が生じます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "圧力の急変を扱う水撃と、低圧で気泡が生じるキャビテーションを区別します。",
+      "say": "水撃は流速が急に変わって起こる圧力の変動で、キャビテーションは低い圧力で気泡が生じる現象です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +156,7 @@
       "verdict": "incorrect",
       "judgement_span": "送水ポンプ運転中、停電した場合",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -171,7 +171,7 @@
       "choice_label": "4",
       "verdict": "correct",
       "judgement_span": "管路内にキャビテーションが発生した場合",
-      "error_span": "管路内にキャビテーションが発生した場合",
+      "error_span": "キャビテーション",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     }
@@ -196,6 +196,24 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "四番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "水撃とキャビテーションの違い",
+      "caption": "水撃は流れの急変で圧力の波が伝わる",
+      "rows": [
+        [
+          "水撃",
+          "弁の急な開閉、送水中の停電"
+        ],
+        [
+          "キャビテーション",
+          "水の圧力が下がり泡が発生"
+        ]
+      ]
     }
   ]
 }

@@ -114,7 +114,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。一次側と二次側とが中間室で分離されているものにあっては、中間室にたまる水を外部に手動により排水する装置を有することです。",
+      "say": "正解は三番。中間室にたまった水を手動で排水する装置という記述は、規格省令に定められていません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "中間室で一次側と二次側が分離されている型では、中間室にたまった水を外部へ自動的に排水する装置を備えます。手動で排水する装置とした三番が規格と異なります。",
+      "say": "三番は、中間室にたまった水を人が操作して外へ出すという文でした。乾式は、弁より先の配管にふだんは加圧した空気を入れておく方式です。中間室は、水の供給側と空気が入る側の間にある空間です。そこに水がたまっても、人の操作を待たず、自動で外へ排出する装置が必要です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番。信号や警報を点検するための装置は、弁体を開けずに点検できる必要があります。",
+      "say": "二番は、弁を開けずに信号や警報を点検できるという内容でした。火災時と同じように水を流さなくても、知らせる仕組みが働くかを確かめられます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "中間室がある装置に求められるのは自動排水です。",
+      "say": "中間室を備える乾式流水検知装置では、水がたまったら自動で外部に排出します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,7 +165,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "弁体を開放することなく信号又は警報の機能を点検できる装置を有すること。",
+      "judgement_span": "弁体を開放することなく",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
@@ -173,8 +173,8 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "一次側と二次側とが中間室で分離されているものにあっては、中間室にたまる水を外部に手動により排水する装置を有すること。",
-      "error_span": "一次側と二次側とが中間室で分離されているものにあっては、中間室にたまる水を外部に手動により排水する装置を有すること。",
+      "judgement_span": "手動により排水",
+      "error_span": "手動",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -213,6 +213,27 @@
     {
       "claim": "当該設備または手続の基準",
       "source": "https://laws.e-gov.go.jp/law/358M50000008002/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "compare",
+      "title": "乾式流水検知装置の機能",
+      "caption": "排水は自動、警報は弁を開けずに点検",
+      "rows": [
+        [
+          "中間室にたまる水",
+          "自動で外へ排水"
+        ],
+        [
+          "信号と警報",
+          "弁を開けずに点検"
+        ]
+      ]
     }
   ]
 }

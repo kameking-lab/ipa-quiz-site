@@ -114,7 +114,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。「耐熱性がよい」です。",
+      "say": "正解は二番。アルミニウムは鉄材より耐熱性がよい、という説明が最も不適当です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "アルミニウムは鉄材に比べて軽く、加工しやすい材料です。一方、耐熱性がよいとはいえません。大気中での耐食性には、表面の酸化皮膜が関わります。",
+      "say": "二番は、アルミニウムのほうが耐熱性に優れるという文でした。耐熱性とは、高い温度にさらされても性質を保つ力です。アルミニウムは鉄材より低い温度で軟らかくなったり溶けたりするため、この点は長所になりません。一番の軽さと四番の加工のしやすさは長所です。三番のように大気中で腐食しにくいのは、表面にできた薄い酸化物の膜が内側を守るからです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "耐食性と耐熱性は別の性質です。",
+      "say": "アルミニウムの軽さ、加工のしやすさ、腐食への強さを、高い温度での強さと分けて考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -154,17 +154,17 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "耐熱性がよい。",
-      "error_span": "耐熱性がよい。",
+      "judgement_span": "耐熱性がよい",
+      "error_span": "耐熱性",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "大気中で使用される場合、耐食性がよい。",
+      "judgement_span": "耐食性がよい",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -196,6 +196,28 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "四番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "アルミニウムと鉄材を比べる",
+      "caption": "腐食への強さと熱への強さは別",
+      "rows": [
+        [
+          "アルミニウムの長所",
+          "軽い、加工しやすい"
+        ],
+        [
+          "大気中での耐食性",
+          "酸化物の薄い膜で守られる"
+        ],
+        [
+          "耐熱性",
+          "鉄材と比べた長所にはならない"
+        ]
+      ]
     }
   ]
 }

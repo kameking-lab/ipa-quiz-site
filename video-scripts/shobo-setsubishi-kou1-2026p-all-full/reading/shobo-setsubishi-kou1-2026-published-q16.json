@@ -135,7 +135,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。せん断応力です。",
+      "say": "正解は三番。板の境目にあるリベットの断面には、せん断応力が生じます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "鋼板を互いに反対方向へ引くと、重なった二枚の板はずれようとします。このためリベットの断面には、断面に沿ってずらす方向のせん断応力が生じます。",
+      "say": "三番のせん断は、重なった部材を互いにずらす働きです。二枚の板を左右の逆方向に引くと、上の板と下の板は互いにすべろうとします。板をつなぐリベットがそれを止めるので、板の境目にある断面には横にずらす力がかかります。一番の引張応力は、断面を垂直に引き離すときのものです。ここでは断面に沿ってずらすので、せん断です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +156,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "鋼板を引く向きよりも、着目する断面に対して力がどちらに働くかを見ます。",
+      "say": "物体を引っ張る問題でも、調べる断面に沿ってずらす力ならせん断と判断します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -168,8 +168,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "引張応力",
-      "error_span": "引張応力",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -229,6 +229,24 @@
       "id": "diagram-1",
       "kind": "diagram",
       "audio_mode": "overview"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "断面に対する力の向き",
+      "caption": "引っ張っているのは板、判定するのはリベット",
+      "rows": [
+        [
+          "断面に沿ってずらす",
+          "せん断応力"
+        ],
+        [
+          "断面から垂直に引き離す",
+          "引張応力"
+        ]
+      ]
     }
   ]
 }
