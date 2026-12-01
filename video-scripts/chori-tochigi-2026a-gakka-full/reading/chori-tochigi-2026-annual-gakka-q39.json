@@ -113,7 +113,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。井戸水を殺菌、ろ過して使用する場合は、2週間に1回以上遊離残留塩素を検査し、その検査結果を記録しなければならない。",
+      "say": "正解はウ。井戸水を使う場合の残留塩素の点検を、2週間に1回以上とした記述が誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -125,7 +125,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "井戸水などを消毒して使う場合、遊離残留塩素は始業前及び調理終了後に確認し、記録する。",
+      "say": "ウは、殺菌した井戸水の残留塩素を2週間に1回以上調べるとしています。マニュアルでは、対象施設の遊離残留塩素を作業前と作業後に毎日点検します。",
       "transform_codes": [
         "format"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。調理終了後2時間以内に喫食することが望ましいとされています。",
+      "say": "イは、調理後2時間以内に食べることが望ましいとしています。調理後に長く置かないようにします。",
       "transform_codes": [
         "format"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。すぐに提供しない食品は、微生物の増殖を抑えるため10度以下または65度以上で保つ。",
+      "say": "エは、すぐ提供しない場合の10度以下、または65度以上の管理です。細菌が増えやすい温度に長く置くのを避けます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -155,7 +155,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "同一メニューを1回300食以上または1日750食以上提供する施設が適用の目安です。",
+      "say": "点検の頻度、提供までの時間、保管温度は別の基準です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "judgement_span": "同一メニューを1回 300 食以上又は1日 750 食以上を提供する調理施設に適用される。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     },
     {
       "choice_label": "イ",
@@ -185,7 +185,7 @@
       "verdict": "correct",
       "judgement_span": "井戸水を殺菌・ろ過して使用する場合は、2週間に1回以上遊離残留塩素を検査し、その検査結果を記録しなければならない。",
       "error_span": "井戸水を殺菌・ろ過して使用する場合は、2週間に1回以上遊離残留塩素を検査し、その検査結果を記録しなければならない。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -246,8 +246,30 @@
   ],
   "evidence": [
     {
-      "claim": "井戸水などを消毒して使う場合、遊離残留塩素は始業前及び調理終了後に確認し、記録する。",
-      "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000168026.html"
+      "claim": "大量調理施設の使用水、保管、提供",
+      "source": "https://www.mhlw.go.jp/file/06-Seisakujouhou-11130500-Shokuhinanzenbu/0000168026.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "大量調理施設の衛生管理",
+      "rows": [
+        [
+          "遊離残留塩素の点検",
+          "対象の場合は作業前後に毎日"
+        ],
+        [
+          "喫食",
+          "調理終了から2時間以内が望ましい"
+        ],
+        [
+          "すぐに出さない調理済み食品",
+          "10℃以下または65℃以上"
+        ]
+      ],
+      "caption": "何を確認する数字かを区別する"
     }
   ]
 }

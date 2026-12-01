@@ -113,7 +113,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。茶碗蒸しやプリンは、コンビモードで100から300度の設定にして使用する。",
+      "say": "正解はエ。茶碗蒸しやプリンに、100度から300度までの設定を当てはめた点が誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -126,7 +126,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "茶碗蒸しやプリンは卵液を穏やかに凝固させるため、適切な低めの設定で加熱する。",
+      "say": "エは、コンビモードを高い温度範囲で使うとしています。卵液は温度が高すぎると穴ができて食感が悪くなるため、料理に合う温度で穏やかに加熱します。",
       "transform_codes": [
         "format"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。蒸気や熱風を使うことで蒸し焼きなど複数の調理操作を1台で行える。",
+      "say": "アは、蒸す、焼く、煮る調理を1台で行う説明です。機器の設定を変えると蒸気や熱風を利用できます。",
       "transform_codes": [
         "format"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。コンビモードでは熱風と蒸気を組み合わせ、庫内の温度や湿度を調節できます。",
+      "say": "イは、蒸気と熱風を調節するコンビモードです。湿度と温度の組合せを変えられます。",
       "transform_codes": [
         "format"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。料理の品質を安定させるため、モード、加熱温度や時間を料理ごとに設定する。",
+      "say": "ウは、料理ごとに機能、温度、時間を決めることです。同じ仕上がりと衛生管理の再現に役立ちます。",
       "transform_codes": [
         "format"
       ],
@@ -166,7 +166,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "スチームオーブンの使い方は、選択肢が示す条件を一つずつ確かめます。",
+      "say": "機器が設定できる最高温度と、料理に合う温度を区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -204,7 +204,7 @@
       "verdict": "correct",
       "judgement_span": "茶碗蒸しやプリンは、コンビモードで 100～300℃の設定にして使用する。",
       "error_span": "茶碗蒸しやプリンは、コンビモードで 100～300℃の設定にして使用する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -243,6 +243,28 @@
       "literal": "エ",
       "meaning": "公式の選択肢ラベル",
       "reading": "エ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "スチームコンベクションオーブン",
+      "rows": [
+        [
+          "蒸す",
+          "蒸気を利用"
+        ],
+        [
+          "焼く",
+          "熱風を利用"
+        ],
+        [
+          "コンビ",
+          "蒸気と熱風を組み合わせる"
+        ]
+      ],
+      "caption": "調理する食品に合わせて設定する"
     }
   ]
 }

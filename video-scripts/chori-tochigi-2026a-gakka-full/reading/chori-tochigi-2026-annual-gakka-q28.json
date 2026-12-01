@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。食中毒による死者は3名であり、いずれも植物性自然毒の摂取によるものである。",
+      "say": "正解はイ。2024年の食中毒による死者は3人で、いずれも植物性自然毒でした。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "厚生労働省の令和6年食中毒統計では、死亡は3人で、いずれも植物性自然毒が病因だった。",
+      "say": "イは、死者数3人と植物性自然毒です。年度の統計では、死者の数と原因がこの組合せです。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。令和6年の細菌性食中毒の事件数では、カンピロバクターがウエルシュ菌を上回った。",
+      "say": "アは、細菌性の事件数でウェルシュ菌が最多としています。2024年の最多はカンピロバクターです。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。ノロウイルスによる食中毒は主に冬に集中し、同年の事件数も9月が最多ではなかった。",
+      "say": "ウは、ノロウイルスの事件が9月に最多としています。この年は冬の時期に多く、9月の値は最多ではありません。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。同年の統計では、ウイルス性食中毒の患者数が細菌性食中毒を上回った。",
+      "say": "エは、細菌による患者がウイルスより多いとしています。2024年は、ウイルスによる患者数のほうが多くなっています。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "全国の食中毒発生状況は、選択肢が示す条件を一つずつ確かめます。",
+      "say": "事件数、患者数、死者数は別の列です。年度を確認したうえで比べます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "verdict": "correct",
       "judgement_span": "食中毒による死者は 3 名であり、いずれも植物性自然毒の摂取によるものである。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -247,6 +247,28 @@
     {
       "claim": "厚生労働省の令和6年食中毒統計では、死亡は3人で、いずれも植物性自然毒が病因だった。",
       "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/04.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "2024年の食中毒統計の読み方",
+      "rows": [
+        [
+          "細菌性の事件数が最多",
+          "カンピロバクター"
+        ],
+        [
+          "患者数の比較",
+          "ウイルスが細菌を上回る"
+        ],
+        [
+          "死者",
+          "3人、植物性自然毒"
+        ]
+      ],
+      "caption": "事件数、患者数、死者数を分けて読む"
     }
   ]
 }

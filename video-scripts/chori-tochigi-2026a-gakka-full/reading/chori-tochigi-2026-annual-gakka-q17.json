@@ -114,7 +114,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。エネルギー源として1グラムで4キロカロリー、キロカロリー、のエネルギーを有する。",
+      "say": "正解はウ。糖質1グラムは、約4キロカロリーのエネルギーになります。",
       "transform_codes": [
         "format",
         "label",
@@ -127,7 +127,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "消化利用される炭水化物の一般的なエネルギー換算係数は1グラム当たり約4キロカロリーです。",
+      "say": "ウは、1グラムあたり4キロカロリーです。炭水化物のうち、人が消化して利用できる糖質の目安です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。食物繊維は、人の消化酵素で分解されにくい食品成分です。",
+      "say": "イは、人の消化酵素で食物繊維を分解できるとしています。食物繊維は、人の消化酵素で分解されにくい成分です。",
       "transform_codes": [
         "format"
       ],
@@ -147,7 +147,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。2025年版の食事摂取基準では炭水化物の目標量は総エネルギーの50から65パーセントです。",
+      "say": "エは、炭水化物の目標を13から20パーセントとしています。食事摂取基準における炭水化物の割合は50から65パーセントです。",
       "transform_codes": [
         "number_unit"
       ],
@@ -157,7 +157,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "ショ糖と乳糖は二つの単糖が結合した二糖類です。",
+      "say": "ショ糖と乳糖は糖が2つ結びついた二糖類です。糖の分類と、エネルギーの数値を別々に覚えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -172,14 +172,14 @@
       "judgement_span": "単糖類の代表的なものにショ糖（スクロース）、乳糖（ラクトース）がある。",
       "error_span": "単糖類の代表的なものにショ糖（スクロース）、乳糖（ラクトース）がある。",
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "食物繊維は、ヒトの消化酵素で分解でき、エネルギー源になる。",
       "error_span": "食物繊維は、ヒトの消化酵素で分解でき、エネルギー源になる。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -187,7 +187,7 @@
       "verdict": "correct",
       "judgement_span": "エネルギー源として 1g で4kcal（キロカロリー）のエネルギーを有する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -259,6 +259,24 @@
       "literal": "〜",
       "meaning": "数値の範囲",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "炭水化物で使う2つの数字",
+      "rows": [
+        [
+          "糖質のエネルギー",
+          "約4 kcal/g"
+        ],
+        [
+          "食事摂取基準の目標量",
+          "総エネルギーの50〜65%"
+        ]
+      ],
+      "caption": "食品の重さと総エネルギーに占める割合を区別する"
     }
   ]
 }

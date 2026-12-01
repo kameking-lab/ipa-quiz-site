@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。カロテノイドは、水溶性で熱に弱いため、短時間の加熱調理でも食材の色が失われるです。",
+      "say": "正解はイ。カロテノイドを水に溶けやすく熱に弱いとした点が誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "カロテノイドは脂溶性の色素で、調理程度の加熱には比較的安定です。",
+      "say": "イは、水溶性で短時間の加熱でも色が失われるとしています。カロテノイドは油に溶けやすく、一般に比較的熱に強い色素です。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。クロロフィルは酸性で黄褐色に変わりやすい。アルカリ性では緑色が比較的保たれる。",
+      "say": "アは、クロロフィルが酸性で退色し、アルカリ性で緑が鮮やかになる説明です。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。フラボノイド系色素には金属イオンと結合し、色が変化するものがあります。",
+      "say": "ウは、フラボノイドに金属イオンが関わる説明です。色素の種類によっては金属と結びついて色が変わります。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。ミオグロビンは加熱で変性し、肉は灰褐色に変わる。",
+      "say": "エは、肉のミオグロビンが加熱によって灰褐色に変わる説明です。肉の赤い色に関わるたんぱく質が熱で変化します。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "食品の天然色素は、選択肢が示す条件を一つずつ確かめます。",
+      "say": "色素ごとに、油に溶けるか、酸や熱に反応するかを確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "verdict": "correct",
       "judgement_span": "カロテノイドは、水溶性で熱に弱いため、短時間の加熱調理でも食材の色が失われる。",
       "error_span": "カロテノイドは、水溶性で熱に弱いため、短時間の加熱調理でも食材の色が失われる。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "ミオグロビンは、加熱によりメトミオクロモーゲンに変わり、灰褐色になる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
   ],
@@ -236,6 +236,28 @@
       "literal": "エ",
       "meaning": "公式の選択肢ラベル",
       "reading": "エ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "食材の色素と変化",
+      "rows": [
+        [
+          "カロテノイド",
+          "油に溶けやすい"
+        ],
+        [
+          "クロロフィル",
+          "酸で緑色がくすむ"
+        ],
+        [
+          "ミオグロビン",
+          "加熱で色が変わる"
+        ]
+      ],
+      "caption": "色素が何に反応するかを区別する"
     }
   ]
 }

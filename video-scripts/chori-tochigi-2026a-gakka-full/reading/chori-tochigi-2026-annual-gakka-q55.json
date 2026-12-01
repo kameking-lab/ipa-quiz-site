@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。ナイアシンは、化学的にきわめて不安定なビタミンで、調理により変化しやすいです。",
+      "say": "正解はエ。ナイアシンが調理で極めて変化しやすいとした点が誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "ナイアシンは水溶性ビタミンの中では比較的安定です。",
+      "say": "エは、ナイアシンが化学的に不安定としています。ナイアシンは比較的安定ですが、水に溶けるので調理液に移ることはあります。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。ビタミンエーは酸素の影響を受けて酸化する。酸素との接触が少ない条件では加熱に比較的安定です。",
+      "say": "アは、酸素に触れなければビタミンエーが比較的安定という説明です。酸素に触れると酸化の影響を受けます。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。ビタミンビー1は水に溶け、アルカリ性で加熱すると分解しやすい。",
+      "say": "イは、ビタミンビーワンが水溶性でアルカリに弱いという説明です。",
       "transform_codes": [
         "formula",
         "label"
@@ -155,7 +155,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。ビタミンシーは酸化されやすく、加熱でその反応が進む。",
+      "say": "ウは、ビタミンシーが酸素で酸化されやすく、加熱で進む説明です。",
       "transform_codes": [
         "label"
       ],
@@ -165,7 +165,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ゆで汁に溶け出すなどの損失は起こり得る。",
+      "say": "成分が化学的に壊れることと、水に溶けて食品から移ることは違います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -195,7 +195,7 @@
       "verdict": "incorrect",
       "judgement_span": "ビタミン C（アスコルビン酸）は、空気中の酸素により酸化されやすく、それが加熱により促進される。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -203,7 +203,7 @@
       "verdict": "correct",
       "judgement_span": "ナイアシンは、化学的にきわめて不安定なビタミンで、調理により変化しやすい。",
       "error_span": "ナイアシンは、化学的にきわめて不安定なビタミンで、調理により変化しやすい。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -262,6 +262,24 @@
       "literal": "₁",
       "meaning": "添字",
       "reading": "1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "調理によるビタミンの損失",
+      "rows": [
+        [
+          "ナイアシン",
+          "比較的安定、水には溶ける"
+        ],
+        [
+          "ビタミンC",
+          "酸化されやすく、加熱で進む"
+        ]
+      ],
+      "caption": "成分が変わる場合と調理液に移る場合"
     }
   ]
 }

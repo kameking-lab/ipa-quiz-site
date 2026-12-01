@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。調理師免許を取得後に住所地を変更した場合は、本籍地が変わらなくても調理師名簿の訂正を申請しなければならない。",
+      "say": "正解はア。住所だけが変わったときにも、調理師名簿を訂正するという点が誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "住所だけの変更は、調理師名簿の訂正が必要な変更事項に含まれない。",
+      "say": "アは、本籍が変わらず住所だけ変わった場合の訂正を求めています。住所は調理師名簿の訂正を要する項目には入っていません。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。所定の施設で働く調理師は2年ごとに氏名や住所などを就業地の都道府県知事に届け出る。",
+      "say": "イは、調理の仕事をする調理師が2年ごとに就業地の知事へ届け出る説明です。ここでは就業状況や住所などを届けます。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。所定の給食施設などには調理師を置くよう努めることが求められる。",
+      "say": "エは、多数に食事を提供する施設が調理師を置くよう努める説明です。調理師法にある努力義務です。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "調理師と名乗るためには都道府県知事の免許が必要です。",
+      "say": "就業届に住所を書くことと、住所変更で免許の名簿を訂正することを区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "verdict": "correct",
       "judgement_span": "調理師免許を取得後に住所地を変更した場合は、本籍地が変わらなくても調理師名簿の訂正を申請しなければならない。",
       "error_span": "調理師免許を取得後に住所地を変更した場合は、本籍地が変わらなくても調理師名簿の訂正を申請しなければならない。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -185,7 +185,7 @@
       "judgement_span": "都道府県知事から免許を受けた者のみが調理師の名称を用いることができる。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     },
     {
       "choice_label": "エ",
@@ -220,12 +220,26 @@
   ],
   "evidence": [
     {
-      "claim": "住所だけの変更は、調理師名簿の訂正が必要な変更事項に含まれない。",
+      "claim": "調理師名簿の訂正と就業の届出",
       "source": "https://laws.e-gov.go.jp/law/333AC1000000147"
-    },
+    }
+  ],
+  "visuals": [
     {
-      "claim": "住所だけの変更は、調理師名簿の訂正が必要な変更事項に含まれない。",
-      "source": "https://laws.e-gov.go.jp/law/333CO0000000232"
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "調理師の名簿と就業届",
+      "rows": [
+        [
+          "名簿訂正",
+          "住所だけの変更は対象外"
+        ],
+        [
+          "就業届",
+          "対象者が2年ごとに住所などを届ける"
+        ]
+      ],
+      "caption": "住所が必要になる手続を区別する"
     }
   ]
 }

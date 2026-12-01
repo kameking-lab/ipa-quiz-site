@@ -113,7 +113,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。廃棄物処理に関する施策の基本は、廃棄物の排出抑制、リデュース、再利用、リユース、再資源化、リサイクル、を柱とするもので、スリーアール政策といわれている。",
+      "say": "正解はア。スリーアールは排出抑制、再利用、再資源化です。",
       "transform_codes": [
         "format",
         "label",
@@ -125,7 +125,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "3アールはごみの発生を抑えるリデュース、再使用のリユース、再資源化のリサイクルを指します。",
+      "say": "アは、出るごみを減らす、繰り返し使う、資源に戻す、の3つです。捨てる前からごみを減らす取り組みです。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。家電リサイクル法では小売業者が対象家電を引き取り、製造業者などが再商品化を行う仕組みがあります。",
+      "say": "イは、家電リサイクル法の対象家電を市町村が回収する義務としています。原則として小売業者が引き取り、製造業者などが再商品化します。",
       "transform_codes": [
         "format"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。産業廃棄物は原則として排出した事業者が処理の責任を持つ。",
+      "say": "ウは、産業廃棄物を市町村の責任としています。排出した事業者に処理責任があります。",
       "transform_codes": [
         "format"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。家庭から出る粗大ごみは一般廃棄物として市町村の処理対象に含まれます。",
+      "say": "エは、家庭の粗大ごみを一般廃棄物から外しています。家具など家庭から出る粗大ごみも一般廃棄物です。",
       "transform_codes": [
         "format"
       ],
@@ -165,7 +165,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "廃棄物処理の施策は、選択肢が示す条件を一つずつ確かめます。",
+      "say": "ごみを減らす3つの行動と、捨てた後の処理を誰が担うかを区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "verdict": "correct",
       "judgement_span": "廃棄物処理に関する施策の基本は、廃棄物の排出抑制（Reduce）、再利用（Reuse）、再資源化（Recycle）を柱とするもので、3R 政策といわれている。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -195,7 +195,7 @@
       "verdict": "incorrect",
       "judgement_span": "産業廃棄物は一般廃棄物と同様、市町村の責任で処理することが、廃棄物処理法により規定されている。",
       "error_span": "産業廃棄物は一般廃棄物と同様、市町村の責任で処理することが、廃棄物処理法により規定されている。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -247,6 +247,28 @@
       "literal": "R",
       "meaning": "英字の略語またはラベル",
       "reading": "アール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "3Rの意味",
+      "rows": [
+        [
+          "Reduce",
+          "ごみの発生を抑える"
+        ],
+        [
+          "Reuse",
+          "繰り返し使う"
+        ],
+        [
+          "Recycle",
+          "資源に戻す"
+        ]
+      ],
+      "caption": "資源として使うまでの行動を分ける"
     }
   ]
 }

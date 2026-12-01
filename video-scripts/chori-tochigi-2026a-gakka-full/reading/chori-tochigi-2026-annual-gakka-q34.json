@@ -113,7 +113,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。マイナス20度で24時間以上の冷凍貯蔵又は60度で1分間の加熱で死滅する。",
+      "say": "正解はア。アニサキスは所定の冷凍か、加熱で死滅します。",
       "transform_codes": [
         "format",
         "label",
@@ -126,7 +126,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アニサキス幼虫の対策には、所定の条件での冷凍や十分な加熱が有効です。",
+      "say": "アは、マイナス20度で24時間以上冷凍するか、60度で1分加熱する方法です。食品全体が条件を満たすようにします。",
       "transform_codes": [
         "format"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。アニサキス幼虫は通常の食酢を使った調理では死滅しない。",
+      "say": "イは、食酢で死滅するとしています。通常の酢じめでは、予防に必要な効果は得られません。",
       "transform_codes": [
         "format"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。魚の内臓や筋肉にも寄生するため、流水で表面を洗うだけでは除去できません。",
+      "say": "ウは、魚介類の表面だけにいるとしています。内臓や身の中にいることもあり、流水では取り切れません。",
       "transform_codes": [
         "format"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。令和6年はアニサキスによる事件数がノロウイルスより多く、患者数はノロウイルスのほうが多かった。",
+      "say": "エは、ノロウイルスより患者数が多いとしています。寄生虫による食中毒は、1件あたりの人数が多いとは限りません。",
       "transform_codes": [
         "format"
       ],
@@ -166,7 +166,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "アニサキス食中毒は、選択肢が示す条件を一つずつ確かめます。",
+      "say": "冷凍では温度と時間をセットで確認します。調味や洗浄だけでは十分ではありません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -180,7 +180,7 @@
       "verdict": "correct",
       "judgement_span": "マイナス 20℃で 24 時間以上の冷凍貯蔵又は 60℃で1分間の加熱で死滅する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -188,7 +188,7 @@
       "verdict": "incorrect",
       "judgement_span": "酸に対して抵抗性が低く、食酢で死滅する。",
       "error_span": "酸に対して抵抗性が低く、食酢で死滅する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -242,8 +242,26 @@
   ],
   "evidence": [
     {
-      "claim": "アニサキス幼虫の対策には、所定の条件での冷凍や十分な加熱が有効です。",
+      "claim": "アニサキス食中毒の予防",
       "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000042953.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "アニサキスを死滅させる条件",
+      "rows": [
+        [
+          "冷凍",
+          "−20℃で24時間以上"
+        ],
+        [
+          "加熱",
+          "60℃で1分以上など"
+        ]
+      ],
+      "caption": "酢じめや水洗いだけでは予防できない"
     }
   ]
 }

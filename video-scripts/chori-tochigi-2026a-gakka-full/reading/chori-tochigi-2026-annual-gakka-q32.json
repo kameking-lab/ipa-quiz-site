@@ -113,7 +113,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。85から90度で90秒以上の加熱で不活化する。",
+      "say": "正解はエ。ノロウイルスの対策では、中心を85度から90度で90秒以上加熱します。",
       "transform_codes": [
         "format",
         "label",
@@ -126,7 +126,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "ノロウイルス汚染のおそれがある食品は、中心85から90度で90秒以上の加熱が推奨される。",
+      "say": "エは、85度から90度で90秒以上という加熱条件です。表面だけでなく、食品の中心が条件を満たすことが大切です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。ノロウイルスは人の腸管内で増殖する。貝や水は体内に入る経路となっても、そこで増殖しない。",
+      "say": "アは、貝や海水中で増え、人の腸では増えないとしています。ウイルスの増殖は人の体内で起こります。",
       "transform_codes": [
         "format"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。ノロウイルスは感染力が強く、少量でも感染が成立することがあります。",
+      "say": "イは、感染に100万個以上必要としています。少ない量でも感染するため、手指や器具を通じた汚染に注意します。",
       "transform_codes": [
         "format"
       ],
@@ -156,7 +156,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "二次汚染を防ぐ手洗いや、症状のある調理従事者の就業管理などが重要です。",
+      "say": "加熱に加え、手洗いや衛生管理で食品や器具を汚染しないようにします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,14 +187,14 @@
       "judgement_span": "ウイルスに汚染された食材を原因とする食中毒が多く、調理従事者は食材からの感染を防止するため、ワクチン接種をすることが望ましい。",
       "error_span": "ウイルスに汚染された食材を原因とする食中毒が多く、調理従事者は食材からの感染を防止するため、ワクチン接種をすることが望ましい。",
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     },
     {
       "choice_label": "エ",
       "verdict": "correct",
       "judgement_span": "85～90℃で 90 秒以上の加熱で不活化する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -244,6 +244,28 @@
     {
       "claim": "ノロウイルス汚染のおそれがある食品は、中心85〜90℃で90秒以上の加熱が推奨される。",
       "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/kanren/yobou/040204-1.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "ノロウイルスの予防",
+      "rows": [
+        [
+          "中心温度",
+          "85〜90℃"
+        ],
+        [
+          "加熱時間",
+          "90秒以上"
+        ],
+        [
+          "衛生管理",
+          "手洗い、器具の洗浄と適切な消毒"
+        ]
+      ],
+      "caption": "食品の中心が加熱条件を満たすことを確認"
     }
   ]
 }

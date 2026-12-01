@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。チーズは、ナチュラルチーズとプロセスチーズに大別され、プロセスチーズはナチュラルチーズを原料にしてつくられている。",
+      "say": "正解はエ。プロセスチーズの原料はナチュラルチーズです。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "プロセスチーズはナチュラルチーズを加熱して溶かし、乳化させて作る。",
+      "say": "エは、ナチュラルチーズを原料にしたプロセスチーズです。原料を加熱して溶かし、混ぜて均一な状態にします。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。白玉粉は主にもち米を水びきして沈殿させ、乾燥して作る。",
+      "say": "アは、もち米を蒸して乾燥して白玉粉を作るとしています。白玉粉は、水を使って生のもち米をひくのが特徴です。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。納豆は蒸した大豆を納豆菌で発酵させて作る。",
+      "say": "イは、大豆にこうじ菌を増やして納豆を作るとしています。納豆の発酵に使うのは納豆菌です。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "精白歩合は精白米の重量を精米前の玄米の重量で割った割合です。",
+      "say": "精白歩合いは玄米など、加工前の基準を確認します。もみの重さを基準に約90パーセントとした説明には当てはまりません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "verdict": "incorrect",
       "judgement_span": "白玉粉（寒ざらし粉）は、もち精米を水に浸して蒸し、干飯をつくってから砕いたものである。",
       "error_span": "白玉粉（寒ざらし粉）は、もち精米を水に浸して蒸し、干飯をつくってから砕いたものである。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -176,7 +176,7 @@
       "verdict": "incorrect",
       "judgement_span": "納豆は、大豆を煮た後に麹菌を播種し、繁殖させてつくる。",
       "error_span": "納豆は、大豆を煮た後に麹菌を播種し、繁殖させてつくる。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -185,14 +185,14 @@
       "judgement_span": "籾の重量に対する精白米の重量の割合を精白歩合い、または歩留まりといい、精白米の歩留まりは、90%程度である。",
       "error_span": "籾の重量に対する精白米の重量の割合を精白歩合い、または歩留まりといい、精白米の歩留まりは、90%程度である。",
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     },
     {
       "choice_label": "エ",
       "verdict": "correct",
       "judgement_span": "チーズは、ナチュラルチーズとプロセスチーズに大別され、プロセスチーズはナチュラルチーズを原料にしてつくられている。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -231,6 +231,28 @@
       "literal": "エ",
       "meaning": "公式の選択肢ラベル",
       "reading": "エ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "加工食品に使う材料と工程",
+      "rows": [
+        [
+          "プロセスチーズ",
+          "ナチュラルチーズを加熱して加工"
+        ],
+        [
+          "白玉粉",
+          "もち米を水びき"
+        ],
+        [
+          "納豆",
+          "大豆を納豆菌で発酵"
+        ]
+      ],
+      "caption": "原料や菌と加工品を結びつける"
     }
   ]
 }

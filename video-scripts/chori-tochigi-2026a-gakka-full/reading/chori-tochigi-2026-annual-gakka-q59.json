@@ -116,7 +116,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。西洋料理はギリシャ料理。食材や料理の例はムサカ、タラモサラダです。",
+      "say": "正解はア。ムサカとタラモサラダはギリシャ料理の組合せです。",
       "transform_codes": [
         "format",
         "label",
@@ -128,7 +128,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ムサカはギリシャなどで食べられる層仕立ての料理で、タラモサラダは魚卵を使います。",
+      "say": "アは、ギリシャとムサカ、タラモサラダです。ムサカはなすなどを重ねて焼く料理で、タラモサラダは魚卵を使います。",
       "transform_codes": [
         "format"
       ],
@@ -138,7 +138,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。ガスパチョとパエリアは、いずれもスペインの料理です。",
+      "say": "ウは、ロシアとガスパチョ、パエリアです。冷たいスープのガスパチョも、米料理のパエリアも、スペインと結びつきます。",
       "transform_codes": [
         "format"
       ],
@@ -148,7 +148,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。エスカルゴやキッシュはフランスの料理として知られる。",
+      "say": "エは、スペインとエスカルゴ、キッシュです。食用のかたつむりの料理や、卵液を入れて焼くキッシュはフランス料理で知られます。",
       "transform_codes": [
         "format"
       ],
@@ -158,7 +158,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "ピロシキはロシアなどの料理で、ボルシチはウクライナをはじめ東欧などに広がった料理です。",
+      "say": "国名だけで覚えず、なすの重ね焼き、冷たいスープ、米料理といった中身を手がかりにします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "verdict": "correct",
       "judgement_span": "ギリシャ料理 ― ムサカ・タラモサラダ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -181,14 +181,14 @@
       "judgement_span": "フランス料理 ― ピロシキ・ボルシチ",
       "error_span": "フランス料理 ― ピロシキ・ボルシチ",
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "ロシア料理 ― ガスパチョ・パエリア",
       "error_span": "ロシア料理 ― ガスパチョ・パエリア",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -196,7 +196,7 @@
       "verdict": "incorrect",
       "judgement_span": "スペイン料理 ― エスカルゴ・キッシュ",
       "error_span": "スペイン料理 ― エスカルゴ・キッシュ",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
   ],
@@ -240,6 +240,28 @@
       "literal": "エ",
       "meaning": "公式の選択肢ラベル",
       "reading": "エ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "料理名と関係する国",
+      "rows": [
+        [
+          "ギリシャ",
+          "ムサカ、タラモサラダ"
+        ],
+        [
+          "スペイン",
+          "ガスパチョ、パエリア"
+        ],
+        [
+          "フランス",
+          "エスカルゴ、キッシュ"
+        ]
+      ],
+      "caption": "料理の形や材料も手がかりにする"
     }
   ]
 }

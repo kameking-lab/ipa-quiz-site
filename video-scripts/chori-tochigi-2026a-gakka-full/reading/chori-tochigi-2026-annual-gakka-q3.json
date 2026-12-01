@@ -114,7 +114,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。採光、建築基準法、150です。",
+      "say": "正解はエ。採光、建築基準法、150ルクスの組合せです。",
       "transform_codes": [
         "format",
         "label",
@@ -126,7 +126,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "太陽光を取り入れるのを採光といい、窓面積などを建築基準法が規定する。",
+      "say": "エは、太陽光を入れる採光、窓の面積に関わる建築基準法、全体照明150ルクスを選んでいます。採光は自然光を取り込むことで、照度は作業する場所の明るさを表します。",
       "transform_codes": [
         "format"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。太陽光を取り入れることは採光であり、居室の採光は建築基準法が扱います。",
+      "say": "アは、150ルクスは合っています。太陽光を取り入れることを照明とし、窓の基準を環境基本法とした点が違います。",
       "transform_codes": [
         "format"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。建築基準法が居室の窓などの開口部を規定するが、その目的は自然光を取り入れる採光です。",
+      "say": "イは、建築基準法を選んでいますが、自然光の取り込みを照明とし、照度を500ルクスとしています。",
       "transform_codes": [
         "format"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。採光は合っているが、窓面積などに関する根拠法は建築基準法です。",
+      "say": "ウは、採光は合っています。窓の基準を定める法律と、全体照明の数値が違います。",
       "transform_codes": [
         "format"
       ],
@@ -166,7 +166,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "労働安全衛生規則では普通の作業の照度は150ルクス以上です。",
+      "say": "窓の大きさで判断する採光と、ルクスで判断する明るさを分けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -204,7 +204,7 @@
       "verdict": "correct",
       "judgement_span": "採光 ― 建築基準法 ― 150",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -267,6 +267,24 @@
     {
       "claim": "太陽光を取り入れるのを採光といい、窓面積などを建築基準法が規定する。",
       "source": "https://laws.e-gov.go.jp/law/405AC0000000091"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "採光と照度",
+      "rows": [
+        [
+          "採光",
+          "自然光の取り入れ、建築基準法"
+        ],
+        [
+          "調理室の照度",
+          "設問では全体照明150 lx以上"
+        ]
+      ],
+      "caption": "面積の割合と明るさの単位を区別する"
     }
   ]
 }

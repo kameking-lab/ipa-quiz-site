@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。ビタミンは、調整素、体機能の維持、調整、に分類されるです。",
+      "say": "正解はイ。ビタミンは、体の働きを整える調整素に分類されます。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "ビタミンは体内の代謝や生理機能を調節する栄養素です。",
+      "say": "イは、ビタミンと体機能の調整です。少量でも、代謝などを進めるのに必要な成分です。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。水は物質の輸送や化学反応に不可欠で、この設問の分類では固有の栄養素群と区別して扱います。",
+      "say": "ウは、水を通常の栄養素に含める説明です。水は体に欠かせませんが、この設問で使っている五大栄養素の分類とは別に扱います。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。ミネラルは体の構成や機能調節に関与し、エネルギーを供給しない。",
+      "say": "エは、無機質をエネルギー源としています。無機質は体の構成や機能の調整に関わります。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "三大栄養素は炭水化物、たんぱく質及び脂質です。",
+      "say": "主にエネルギーを生む3つは、炭水化物、たんぱく質、脂質です。ビタミンや無機質の役割と区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -169,14 +169,14 @@
       "judgement_span": "三大栄養素とは、炭水化物（糖質）、たんぱく質、ビタミンのことである。",
       "error_span": "三大栄養素とは、炭水化物（糖質）、たんぱく質、ビタミンのことである。",
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     },
     {
       "choice_label": "イ",
       "verdict": "correct",
       "judgement_span": "ビタミンは、調整素(体機能の維持・調整)に分類される。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -231,6 +231,24 @@
       "literal": "エ",
       "meaning": "公式の選択肢ラベル",
       "reading": "エ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "栄養素を働きで分ける",
+      "rows": [
+        [
+          "エネルギーを生む",
+          "炭水化物、たんぱく質、脂質"
+        ],
+        [
+          "体の働きを整える",
+          "ビタミン、無機質など"
+        ]
+      ],
+      "caption": "エネルギーを生む成分と体の調整に関わる成分"
     }
   ]
 }

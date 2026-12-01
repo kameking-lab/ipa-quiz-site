@@ -116,7 +116,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。調理器具はのし棒、肉たたき、巻きす。分類は圧搾用器具です。",
+      "say": "正解はエ。のし棒、肉たたき、巻きすは、圧力を加えて形を整える器具です。",
       "transform_codes": [
         "format",
         "label",
@@ -128,7 +128,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "のし棒、肉たたき、巻きすは押す力を加え、材料を伸ばしたり形を整えたりする。",
+      "say": "エは、のし棒、肉たたき、巻きすの圧搾用器具です。押し広げる、たたいて伸ばす、締めて形を整える働きがあります。",
       "transform_codes": [
         "format"
       ],
@@ -138,7 +138,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。泡立て器やしゃもじ、へらは主に材料を混合、撹拌するために使う。",
+      "say": "アは、泡立て器やへらを切砕用などとしています。食材を混ぜたり空気を入れたりする働きが中心です。",
       "transform_codes": [
         "format"
       ],
@@ -148,7 +148,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。包丁や皮むきは切削に用い、まな板は切る作業で材料を支える。",
+      "say": "イは、包丁とまな板を磨砕用としています。包丁や皮むき器は切る作業に使います。",
       "transform_codes": [
         "format"
       ],
@@ -158,7 +158,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。おろし金やすり鉢は、材料をすりつぶしたり細かくしたりする磨砕に使う。",
+      "say": "ウは、おろし金やすり鉢を混合用としています。食材をおろしたりすりつぶしたりする磨砕に使います。",
       "transform_codes": [
         "format"
       ],
@@ -168,7 +168,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "調理器具の分類は、選択肢が示す条件を一つずつ確かめます。",
+      "say": "混ぜる、切る、すりつぶす、押す、のどの力を加える器具かを考えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -206,7 +206,7 @@
       "verdict": "correct",
       "judgement_span": "のし棒、肉たたき、巻きす ― 圧搾用器具",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -240,6 +240,32 @@
       "literal": "エ",
       "meaning": "公式の選択肢ラベル",
       "reading": "エ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "調理器具の用途",
+      "rows": [
+        [
+          "混合・かくはん",
+          "泡立て器、へら"
+        ],
+        [
+          "切砕",
+          "包丁、まな板"
+        ],
+        [
+          "磨砕",
+          "おろし金、すり鉢"
+        ],
+        [
+          "圧搾",
+          "のし棒、肉たたき、巻きす"
+        ]
+      ],
+      "caption": "手で加える動きから分類する"
     }
   ]
 }

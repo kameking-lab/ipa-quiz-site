@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。アニサキスは、第1宿主がオキアミ、第2宿主がサバ、アジなどの海産魚やイカ、最終的にイルカ、クジラに寄生する。",
+      "say": "正解はイ。アニサキスはオキアミ、魚やイカ、クジラなどの順に宿主を移ります。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "アニサキス幼虫はオキアミや魚、イカなどを経由し、イルカやクジラなどが終宿主となります。",
+      "say": "イは、オキアミからサバなどの魚介類を経て、イルカやクジラに寄生する説明です。人は幼虫のいる魚介類を生で食べることで食中毒になる場合があります。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。回虫の卵は環境に対する抵抗性が高く、通常の塩漬けだけでは十分に対処できません。",
+      "say": "アは、回虫の卵が塩漬けで簡単に死ぬとしています。卵の抵抗力は強く、塩漬けに頼った予防はできません。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。クドアによる食中毒は主にヒラメの生食に関連する。",
+      "say": "ウは、クドアが馬肉に関わるとしています。クドアによる食中毒は、ヒラメの生食に関係します。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。サルコシスティス、フェアリーによる食中毒は主に馬肉の生食に関連する。",
+      "say": "エは、サルコシスティスをヒラメとしています。設問の種は、馬肉の生食に関係します。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "寄生虫と宿主は、選択肢が示す条件を一つずつ確かめます。",
+      "say": "クドアはヒラメ、サルコシスティスは馬肉を目印に見分けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "verdict": "correct",
       "judgement_span": "アニサキスは、第1宿主がオキアミ、第2宿主がサバ、アジなどの海産魚やイカ、最終的にイルカ、クジラに寄生する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "クドア属の寄生虫（クドア・セプテンプンクタータ）は、馬肉の生食により人に感染する。",
       "error_span": "クドア属の寄生虫（クドア・セプテンプンクタータ）は、馬肉の生食により人に感染する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -241,6 +241,28 @@
       "literal": "エ",
       "meaning": "公式の選択肢ラベル",
       "reading": "エ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "寄生虫と関係する食品",
+      "rows": [
+        [
+          "アニサキス",
+          "サバ、イカなどの魚介類"
+        ],
+        [
+          "クドア",
+          "ヒラメ"
+        ],
+        [
+          "サルコシスティス・フェアリー",
+          "馬肉"
+        ]
+      ],
+      "caption": "魚の種類や食肉の違いを見る"
     }
   ]
 }

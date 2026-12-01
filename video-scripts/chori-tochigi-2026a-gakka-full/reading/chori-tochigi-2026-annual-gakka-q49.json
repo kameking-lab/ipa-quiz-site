@@ -113,7 +113,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。酸味の代表的な調味料は、酢酸を約40パーセント含む食酢である。",
+      "say": "正解はイ。食酢に酢酸が約40パーセント含まれる、という説明が誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -126,7 +126,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "市販の食酢の酢酸濃度は一般に数パーセント程度で、約40パーセントではありません。",
+      "say": "イは、食酢の酢酸濃度を約40パーセントとしています。一般的な食酢の酸度は4から5パーセントほどです。",
       "transform_codes": [
         "number_unit"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。単糖類や二糖類などの糖類や、その誘導体には甘味を示すものが多いです。",
+      "say": "アは、単糖や二糖などの甘味です。糖の種類で、甘みの強さが異なります。",
       "transform_codes": [
         "format"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。うま味は他の味と組み合わさり、全体の味を調和させる場合があります。",
+      "say": "エは、うま味が塩味や酸味、苦味などを和らげる説明です。味の組合せで、個々の味の感じ方が変わります。",
       "transform_codes": [
         "format"
       ],
@@ -156,7 +156,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "とうがらしなどの辛味は、熱や痛みを感じる感覚とも関係する刺激です。",
+      "say": "食酢の酸度と、口で感じる酸味の強さは区別します。辛味は熱さや痛みに近い刺激です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,7 +178,7 @@
       "verdict": "correct",
       "judgement_span": "酸味の代表的な調味料は、酢酸を約 40%含む食酢である。",
       "error_span": "酸味の代表的な調味料は、酢酸を約 40%含む食酢である。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -187,7 +187,7 @@
       "judgement_span": "辛味は香辛料の刺激成分で、口中に熱さと痛さが複合された刺激を与える。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     },
     {
       "choice_label": "エ",
@@ -228,6 +228,24 @@
       "literal": "エ",
       "meaning": "公式の選択肢ラベル",
       "reading": "エ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "食酢と味の感じ方",
+      "rows": [
+        [
+          "一般的な食酢の酸度",
+          "約4〜5%"
+        ],
+        [
+          "辛味",
+          "熱さや痛みに近い刺激"
+        ]
+      ],
+      "caption": "食酢の酸度は40%ではない"
     }
   ]
 }

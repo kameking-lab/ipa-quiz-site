@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。マーガリンの油脂含有率は、80パーセント未満と定められている。",
+      "say": "正解はエ。マーガリンの油脂含有率は80パーセント以上です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "マーガリンの油脂含有率は80パーセント以上であり、80パーセント未満はファットスプレッドの区分に当たります。",
+      "say": "エは、マーガリンを80パーセント未満としています。80パーセント未満はファットスプレッドの区分です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。オリーブ油には一価不飽和脂肪酸のオレイン酸が多いです。",
+      "say": "アは、オリーブ油にオレイン酸が多いという説明です。植物油の中でも脂肪酸の組成には違いがあります。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。あまに油やえごま油には酸化しやすいアルファ、リノレン酸が多く、非加熱の料理などに向く。",
+      "say": "イは、あまに油やえごま油を生食向きとしています。酸化しやすい脂肪酸を多く含むためです。",
       "transform_codes": [
         "format",
         "label"
@@ -155,7 +155,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。魚油は動物性油脂だが、飽和脂肪酸の多い畜肉の脂肪と異なり、多価不飽和脂肪酸を多く含む。",
+      "say": "ウは、魚油に多価不飽和脂肪酸が多いという説明です。牛脂などと脂肪酸の構成が異なるため、設問では分けて扱います。",
       "transform_codes": [
         "format"
       ],
@@ -165,7 +165,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "油脂類の規格は、選択肢が示す条件を一つずつ確かめます。",
+      "say": "マーガリンとファットスプレッドを分ける数値は、油脂含有率80パーセントです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "オリーブ油は、オレイン酸を多く含む。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -203,7 +203,7 @@
       "verdict": "correct",
       "judgement_span": "マーガリンの油脂含有率は、80%未満と定められている。",
       "error_span": "マーガリンの油脂含有率は、80%未満と定められている。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -242,6 +242,24 @@
       "literal": "-",
       "meaning": "項目の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "マーガリンとファットスプレッド",
+      "rows": [
+        [
+          "マーガリン",
+          "油脂含有率80%以上"
+        ],
+        [
+          "ファットスプレッド",
+          "油脂含有率80%未満"
+        ]
+      ],
+      "caption": "80%ちょうどはマーガリンの範囲"
     }
   ]
 }

@@ -116,7 +116,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。空欄エーは、賞味期限。空欄ビーは、牛乳、生卵です。",
+      "say": "正解はエ。品質を十分に保てる期限は賞味期限で、牛乳や生卵はその例です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -127,7 +127,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "期待される品質を保てる期限が賞味期限であり、牛乳や生卵にも表示される場合があります。",
+      "say": "エは、賞味期限と牛乳、生卵です。保存方法を守った未開封の食品について、期待する品質が保たれる目安です。",
       "transform_codes": [
         "format"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。弁当などでは消費期限が使われることが多いです。設問が定義しているのは賞味期限です。",
+      "say": "アは、消費期限と弁当、調理パンです。弁当などに消費期限が付く例はありますが、設問の定義は賞味期限です。",
       "transform_codes": [
         "format"
       ],
@@ -147,7 +147,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。設問の定義は賞味期限であり、バターでは一般に賞味期限が使われる。",
+      "say": "イは、消費期限に生菓子とバターを並べています。消費期限は安全に食べられる目安で、バターのような食品は賞味期限が使われます。",
       "transform_codes": [
         "format"
       ],
@@ -157,7 +157,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。賞味期限の定義は合っているが、生鮮食肉は商品によって消費期限で表示される。",
+      "say": "ウは、賞味期限は合っていますが、生鮮食肉を例に含めています。傷みやすい生鮮食肉には消費期限を用いる場合があります。",
       "transform_codes": [
         "format"
       ],
@@ -167,7 +167,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "食品の期限表示は、選択肢が示す条件を一つずつ確かめます。",
+      "say": "先に、品質を保つ期限か、安全性の期限かを判断します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -205,7 +205,7 @@
       "verdict": "correct",
       "judgement_span": "賞味期限 ― 牛乳、生卵",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -245,6 +245,24 @@
     {
       "claim": "期待される品質を保てる期限が賞味期限であり、牛乳や生卵にも表示される場合があります。",
       "source": "https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/expiration_date/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "賞味期限と消費期限",
+      "rows": [
+        [
+          "賞味期限",
+          "期待する品質が保たれる期限"
+        ],
+        [
+          "消費期限",
+          "安全性を欠くおそれがない期限"
+        ]
+      ],
+      "caption": "保存方法を守った未開封の食品が前提"
     }
   ]
 }

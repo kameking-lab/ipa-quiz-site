@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。野菜を、細胞内の液よりも濃い濃度の食塩水に漬けると、組織内の水分が外に引き出されて、しなびてくるです。",
+      "say": "正解はエ。野菜を濃い食塩水につけると、水が外に出てしんなりします。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "野菜を濃い食塩水に浸すと浸透圧の差で内部の水が出て、組織がしんなりする。",
+      "say": "エは、細胞の中より濃い食塩水に野菜をつける方法です。水が細胞から外へ移るため、野菜がしんなりします。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。洗浄に食塩を使うかどうかは食材や目的による。乾物やこんにゃくで常に必要なわけではありません。",
+      "say": "アは、乾物やこんにゃくを洗うときに必ず塩を加えるとしています。食材や下処理の目的で方法は変わります。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。小麦粉に水を加えてこねると、小麦のたんぱく質からグルテンが形成される。",
+      "say": "ウは、小麦粉の脂質がグルテンになるとしています。グルテンを作るのは、小麦粉のたんぱく質です。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "複数の材料や成分の分布を均一にする操作は混合、撹拌です。",
+      "say": "切り砕くことと、混ぜて均一にすることも別の操作です。野菜の変化では水の移動を見ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -177,7 +177,7 @@
       "judgement_span": "2種類以上の食品や成分を均一にすることを切砕・成形という。",
       "error_span": "2種類以上の食品や成分を均一にすることを切砕・成形という。",
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     },
     {
       "choice_label": "ウ",
@@ -192,7 +192,7 @@
       "verdict": "correct",
       "judgement_span": "野菜を、細胞内の液よりも濃い濃度の食塩水に漬けると、組織内の水分が外に引き出されて、しなびてくる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -221,6 +221,28 @@
       "literal": "エ",
       "meaning": "公式の選択肢ラベル",
       "reading": "エ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "steps",
+      "title": "塩で野菜がしんなりする流れ",
+      "rows": [
+        [
+          "外側",
+          "細胞内より濃い食塩水"
+        ],
+        [
+          "水の移動",
+          "細胞から外へ"
+        ],
+        [
+          "結果",
+          "野菜がしんなりする"
+        ]
+      ],
+      "caption": "食塩水と細胞内の濃さを比べる"
     }
   ]
 }

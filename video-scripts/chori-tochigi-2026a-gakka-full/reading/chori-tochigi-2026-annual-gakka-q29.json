@@ -110,7 +110,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。腸管出血性大腸菌オーいちごうななです。",
+      "say": "正解はエ。牛肉料理の後の血便と腎臓障害から、腸管出血性大腸菌オー157が疑われます。",
       "transform_codes": [
         "format",
         "label",
@@ -122,7 +122,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "腸管出血性大腸菌オーいちごうななによる感染は、血便を伴う大腸炎や溶血性尿毒症症候群を引き起こすことがあります。",
+      "say": "エは、腸管出血性大腸菌です。菌が作るベロ毒素が腸や腎臓に影響し、血便や溶血性尿毒症症候群を起こすことがあります。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。サルモネラ食中毒では腹痛や下痢、発熱が多く、設問の溶血性尿毒症症候群とは結びつきにくい。",
+      "say": "イは、サルモネラ属菌です。腹痛や下痢は起こしますが、設問では血便に加えて腎臓障害が出ている点が決め手です。",
       "transform_codes": [
         "format"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。セレウス菌は嘔吐型または下痢型の食中毒を起こす。",
+      "say": "ウは、セレウス菌です。嘔吐型や下痢型があり、腎臓障害を示した事例には当てはまりません。",
       "transform_codes": [
         "format"
       ],
@@ -152,7 +152,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "ボツリヌス菌の毒素による食中毒では、ものが二重に見える、嚥下が難しくなるなど神経症状が特徴です。",
+      "say": "食後の時間と症状を合わせて読みます。溶血性尿毒症症候群は、腎臓に障害が起きる重い合併症です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -167,7 +167,7 @@
       "judgement_span": "ボツリヌス菌",
       "error_span": "ボツリヌス菌",
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     },
     {
       "choice_label": "イ",
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "セレウス菌",
       "error_span": "セレウス菌",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -190,7 +190,7 @@
       "verdict": "correct",
       "judgement_span": "腸管出血性大腸菌 O157",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],

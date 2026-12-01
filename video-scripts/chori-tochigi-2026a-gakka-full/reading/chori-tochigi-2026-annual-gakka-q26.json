@@ -113,7 +113,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。食品の腐敗や変敗の多くは、食品についた腐敗細菌が作用して起こるです。",
+      "say": "正解はイ。腐敗細菌の働きは、食品が傷む主な原因の一つです。",
       "transform_codes": [
         "format",
         "label",
@@ -125,7 +125,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "腐敗細菌などが食品の成分を分解すると、風味や色などが変わり食用に適さなくなる。",
+      "say": "イは、食品に付いた腐敗細菌で食品が傷む説明です。食品の成分が分解され、においや味、見た目が変わります。",
       "transform_codes": [
         "format"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。微生物が増殖に利用できるのは主に自由水です。",
+      "say": "アは、微生物が結合水だけを使うとしています。食品の成分に強く結びついた水より、自由に使える水が増殖に役立ちます。",
       "transform_codes": [
         "format"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。水分活性が低いほど、多くの細菌や真菌は増殖しにくくなる。",
+      "say": "ウは、水分活性0.6以下で増殖が最も活発としています。微生物が利用できる水が少ないと、一般に増えにくくなります。",
       "transform_codes": [
         "format"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。糖からアルコールが生じるのはアルコール発酵です。蒸留は沸点の違いを利用する分離操作です。",
+      "say": "エは、糖からアルコールができるのを蒸留としています。この変化は発酵で、蒸留は沸点の違いを利用した分離です。",
       "transform_codes": [
         "format"
       ],
@@ -165,7 +165,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "食品の変化は、選択肢が示す条件を一つずつ確かめます。",
+      "say": "食品の保存では、水の総量だけでなく、微生物が利用できる水にも注目します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "食品中の水分には自由水と結合水があり、微生物は結合水のみを利用する。",
       "error_span": "食品中の水分には自由水と結合水があり、微生物は結合水のみを利用する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -187,7 +187,7 @@
       "verdict": "correct",
       "judgement_span": "食品の腐敗や変敗の多くは、食品についた腐敗細菌が作用して起こる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -195,7 +195,7 @@
       "verdict": "incorrect",
       "judgement_span": "食品の水分活性（Aw）が 0.6 以下になると、微生物の増殖が最も活発になる。",
       "error_span": "食品の水分活性（Aw）が 0.6 以下になると、微生物の増殖が最も活発になる。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -252,6 +252,28 @@
       "literal": "エ",
       "meaning": "公式の選択肢ラベル",
       "reading": "エ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "食品中の水と微生物",
+      "rows": [
+        [
+          "自由水",
+          "微生物が利用しやすい"
+        ],
+        [
+          "結合水",
+          "食品成分と結びつく"
+        ],
+        [
+          "水分活性が低い",
+          "増殖しにくい"
+        ]
+      ],
+      "caption": "同じ水分量でも使える水の量は変わる"
     }
   ]
 }

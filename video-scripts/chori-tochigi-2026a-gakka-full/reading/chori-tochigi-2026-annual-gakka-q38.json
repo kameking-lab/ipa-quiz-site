@@ -114,7 +114,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。平成30年6月の食品衛生法の一部改正において、原則として、すべての食品事業者がハサップに沿った衛生管理に取り組むことが定められたです。",
+      "say": "正解はイ。食品衛生法の改正で、原則として食品事業者にハサップに沿った衛生管理が求められました。",
       "transform_codes": [
         "format",
         "label",
@@ -126,7 +126,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "平成30年の法改正でハサップに沿った衛生管理が制度化され、原則として食品等事業者に適用される。",
+      "say": "イは、平成30年の食品衛生法改正です。事業の規模や内容に応じた方法で、食品を作る工程の衛生を管理します。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。ハサップは製造の途中の危害と重要な工程を管理し、点検や措置などの記録を残す。",
+      "say": "アは、完成品の検査で確認し、工程中の記録は不要としています。ハサップでは重要な工程を決め、その管理結果を記録します。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。シーシーピーは危害の防止などのために管理が不可欠な工程に設定する。",
+      "say": "エは、すべての工程に重要管理点が必要としています。危害を抑えるため特に重要な工程に設定します。",
       "transform_codes": [
         "label"
       ],
@@ -156,7 +156,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "温度管理、器具の洗浄や従事者の衛生などの一般衛生管理はハサップの前提です。",
+      "say": "手洗いや清掃など一般の衛生管理も続け、その上に工程ごとの対策を加えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -178,7 +178,7 @@
       "verdict": "correct",
       "judgement_span": "平成 30 年6月の食品衛生法の一部改正において、原則として、すべての食品事業者が HACCP に沿った衛生管理に取り組むことが定められた。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -187,7 +187,7 @@
       "judgement_span": "HACCP 導入後は、一般衛生管理プログラムを実施する必要がない。",
       "error_span": "HACCP 導入後は、一般衛生管理プログラムを実施する必要がない。",
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     },
     {
       "choice_label": "エ",
@@ -249,6 +249,28 @@
     {
       "claim": "平成30年の法改正でHACCPに沿った衛生管理が制度化され、原則として食品等事業者に適用される。",
       "source": "https://laws.e-gov.go.jp/law/322AC0000000233"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "HACCPと日ごろの衛生管理",
+      "rows": [
+        [
+          "一般衛生管理",
+          "手洗い、清掃、器具の点検など"
+        ],
+        [
+          "重要管理点",
+          "食品の安全に特に重要な工程"
+        ],
+        [
+          "記録",
+          "実施結果を残す"
+        ]
+      ],
+      "caption": "すべての工程に重要管理点を設定するわけではない"
     }
   ]
 }

@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。放射線照射法は、国内では、じゃがいもの発芽防止の目的での使用に限り認められている。",
+      "say": "正解はア。国内で食品への放射線照射が認められる例は、じゃがいもの発芽防止です。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "日本で放射線照射が認められている食品の用途は、じゃがいもの発芽防止です。",
+      "say": "アは、じゃがいもの発芽を抑える目的での照射です。国内で認められている目的に合います。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。レトルト殺菌は密封した食品に圧力をかけ、水の沸点より高い温度で加熱する。",
+      "say": "イは、レトルト殺菌を中心80度で4分としています。代表的な条件は、中心部120度で4分、または同等以上です。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。食酢の添加により食品のペーハーが低下し、酸に弱い微生物の増殖が抑えられる。",
+      "say": "ウは、酢漬けでピーエイチが高くなるとしています。酢を加えるとピーエイチは下がり、酸性になります。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。缶詰の長期保存は密封と殺菌で可能になるが、加熱でビタミンシーなどが減る場合があります。",
+      "say": "エは、缶詰でビタミンシーが壊れないとしています。工程で加熱するため、成分の一部は失われます。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "食品の保存は、選択肢が示す条件を一つずつ確かめます。",
+      "say": "保存法は、温度、酸性、照射の目的など、方法ごとの条件を確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,7 +178,7 @@
       "verdict": "correct",
       "judgement_span": "放射線照射法は、国内では、じゃがいもの発芽防止の目的での使用に限り認められている。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -256,6 +256,28 @@
       "literal": "エ",
       "meaning": "公式の選択肢ラベル",
       "reading": "エ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "保存法と変える条件",
+      "rows": [
+        [
+          "放射線照射",
+          "じゃがいもの発芽防止"
+        ],
+        [
+          "酢漬け",
+          "pHを下げる"
+        ],
+        [
+          "レトルト殺菌",
+          "圧力をかけ高温で加熱"
+        ]
+      ],
+      "caption": "放射線照射の国内での用途は限られる"
     }
   ]
 }

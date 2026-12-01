@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。セクレチンの主な作用として胃酸の分泌促進がある。",
+      "say": "正解はウ。セクレチンが胃酸の分泌を促す、という説明が誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "セクレチンは炭酸水素イオンを含む膵液の分泌を促す。",
+      "say": "ウは、セクレチンと胃酸の分泌促進です。胃から酸性の内容物が小腸へ来ると、セクレチンがすい臓などに働き、酸を中和する液の分泌を促します。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。インスリンは細胞へのブドウ糖の取り込みなどを促し、血糖を下げる。",
+      "say": "アは、インスリンが血糖を下げる働きです。血液の糖を細胞に取り込ませるなどして、血糖を下げます。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。副腎皮質はコレステロールを原料にステロイドホルモンを合成する。",
+      "say": "イは、副腎皮質でコレステロールを材料にする説明です。ここではステロイドホルモンが作られます。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。グルカゴンは肝臓でのグリコーゲンの分解などを促して血糖を上げる。",
+      "say": "エは、グルカゴンが血糖を上げる働きです。肝臓に蓄えた糖を血液中に出す方向に働きます。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "胃酸の分泌促進に関わる代表はガストリンです。",
+      "say": "セクレチンは小腸に来た酸を中和する方向です。インスリンとグルカゴンは血糖の調節です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "verdict": "correct",
       "judgement_span": "セクレチンの主な作用として胃酸の分泌促進がある。",
       "error_span": "セクレチンの主な作用として胃酸の分泌促進がある。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -226,6 +226,28 @@
       "literal": "エ",
       "meaning": "公式の選択肢ラベル",
       "reading": "エ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "ホルモンの主な働き",
+      "rows": [
+        [
+          "セクレチン",
+          "中和に使う液の分泌を促す"
+        ],
+        [
+          "インスリン",
+          "血糖を下げる"
+        ],
+        [
+          "グルカゴン",
+          "血糖を上げる"
+        ]
+      ],
+      "caption": "何を調節するかで分ける"
     }
   ]
 }

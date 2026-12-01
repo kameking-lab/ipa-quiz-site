@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。赤身の魚肉に多く含まれているヒスチジン、アミノ酸の一種、から、ヒスタミン生成菌、モルガン菌など、によりヒスタミンが生成されるです。",
+      "say": "正解はイ。赤身魚のヒスチジンから、細菌の働きでヒスタミンができます。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "魚に含まれるヒスチジンを一部の細菌が分解することで、ヒスタミンが生成される。",
+      "say": "イは、ヒスチジンがヒスタミンに変わる説明です。魚を適切な低温で保管すると、原因となる細菌の増殖を抑えられます。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。食品中で生じたヒスタミンは通常の加熱では除去できません。",
+      "say": "アは、ヒスタミンを加熱でなくせるとしています。すでにできたヒスタミンは熱に強く、加熱しても残ります。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。ヒスタミンによる食中毒では、顔面紅潮、頭痛、じんましんなどが多くみられる。",
+      "say": "ウは、激しい嘔吐と下痢が主な症状としています。顔が赤くなる、じんましんが出るなど、アレルギーに似た症状が特徴です。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。ヒスタミンが蓄積していても、見た目やにおいで識別できない場合があります。",
+      "say": "エは、腐敗臭でわかるとしています。においだけで安全性を判断することはできません。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ヒスタミン食中毒は、選択肢が示す条件を一つずつ確かめます。",
+      "say": "できたヒスタミンは加熱で取り除けないため、魚の温度管理が大切です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,7 +178,7 @@
       "verdict": "incorrect",
       "judgement_span": "ヒスタミンは熱に弱く、加熱調理により食中毒を防止できる。",
       "error_span": "ヒスタミンは熱に弱く、加熱調理により食中毒を防止できる。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -186,7 +186,7 @@
       "verdict": "correct",
       "judgement_span": "赤身の魚肉に多く含まれているヒスチジン（アミノ酸の一種）から、ヒスタミン生成菌（モルガン菌など）によりヒスタミンが生成される。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -236,6 +236,28 @@
       "literal": "エ",
       "meaning": "公式の選択肢ラベル",
       "reading": "エ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "ヒスタミン食中毒",
+      "rows": [
+        [
+          "原因",
+          "赤身魚の成分から細菌の働きで生成"
+        ],
+        [
+          "症状",
+          "アレルギーに似た反応"
+        ],
+        [
+          "予防",
+          "低温で管理して生成を抑える"
+        ]
+      ],
+      "caption": "においだけでは判断できない"
     }
   ]
 }
