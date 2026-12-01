@@ -1,0 +1,250 @@
+{
+  "question_id": "kenchiku-bankin-duct2-2023-early-gakka-b-025",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B24-%E5%BB%BA%E7%AF%89%E6%9D%BF%E9%87%91%EF%BC%88%E3%83%80%E3%82%AF%E3%83%88%E6%9D%BF%E9%87%91%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=8",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B24-%E5%BB%BA%E7%AF%89%E6%9D%BF%E9%87%91%EF%BC%88%E3%83%80%E3%82%AF%E3%83%88%E6%9D%BF%E9%87%91%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "公共建築工事標準仕様書(機械設備工事編)によれば、ダクトの取付け辺(長辺)の寸法が600mmの場合、風量測定口の取付け個数として、正しいものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "1"
+      },
+      {
+        "label_official": "ロ",
+        "text": "2"
+      },
+      {
+        "label_official": "ハ",
+        "text": "3"
+      },
+      {
+        "label_official": "ニ",
+        "text": "4"
+      }
+    ],
+    "answer_official_label": "ロ"
+  },
+  "ask": {
+    "text": "公共建築工事標準仕様書の機械設備工事編によれば、風量測定口の個数として、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q50.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問50。風量測定口の個数。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "q50.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "公共建築工事標準仕様書の機械設備工事編によれば、ダクトの取付け辺、ここでは長辺の寸法が600ミリメートルの場合、風量測定口の取付け個数として、正しいものはどれですか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "q50.c03",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "い。1個。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q50.c04",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ろ。2個。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q50.c05",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "は。3個。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q50.c06",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "に。4個。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q50.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "公共建築工事標準仕様書の機械設備工事編によれば、風量測定口の個数として、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "q50.c08",
+      "role": "reveal",
+      "source_ref": "choices[ロ]",
+      "say": "正解はろ。2個。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q50.c09",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ろの肢は「2個」でした。風量測定口は、ダクトを流れる空気の量を調べる器具を差し込む口です。長辺600ミリメートルは、300ミリメートルを超え700ミリメートル以下です。この区分は2個です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q50.c10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "いの肢は「1個」でした。長辺300ミリメートル以下の場合の個数です。600ミリメートルの区分と異なります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q50.c11",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "はの肢は「3個」でした。700ミリメートルを超える場合の個数です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q50.c12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "風量測定口は、ダクトの取付け辺の長さで必要な個数が決まります。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "1",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q50.c10"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "correct",
+      "judgement_span": "2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q50.c09"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "3",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q50.c11"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "4",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q50.c09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "イ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "い"
+    },
+    {
+      "literal": "ロ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "ろ"
+    },
+    {
+      "literal": "ハ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "は"
+    },
+    {
+      "literal": "ニ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "に"
+    },
+    {
+      "literal": "mm",
+      "meaning": "長さの単位",
+      "reading": "ミリメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q50.c09",
+        "q50.c12"
+      ],
+      "kind": "table",
+      "title": "風量測定口の個数",
+      "rows": [
+        [
+          "300 mm以下",
+          "1個"
+        ],
+        [
+          "300 mm超、700 mm以下",
+          "2個"
+        ],
+        [
+          "700 mm超",
+          "3個"
+        ]
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "風量測定口の個数",
+      "source": "https://www.mlit.go.jp/gobuild/content/001879206.pdf"
+    }
+  ]
+}
