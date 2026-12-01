@@ -1,0 +1,251 @@
+{
+  "question_id": "kenchikushi1-2020-annual-houki-q20",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2020-1st-gakka3.pdf#page=13",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2020-1st-gokakukijun.pdf",
+    "law_reference_date": "2020-01-01"
+  },
+  "original": {
+    "prompt": "共同住宅に関する次の記述のうち、建築基準法上、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "共同住宅の地階に設ける居室においては、採光のための窓その他の開口部の採光に有効な部分の面積を、その居室の床面積に対して1/7以上としないことができる。"
+      },
+      {
+        "label_official": "2",
+        "text": "階段の幅が3 ⅿを超える共同住宅の階段で、蹴上げが15 cm以下、かつ、踏面が30 cm以上のものにあっては、その中間に手すりを設けないことができる。"
+      },
+      {
+        "label_official": "3",
+        "text": "非常用エレベーターを設置している共同住宅であっても、3 階以上の階には、非常用の進入口を設けなければならない。"
+      },
+      {
+        "label_official": "4",
+        "text": "地方公共団体は、共同住宅の規模により、条例で、建築物の敷地、構造又は建築設備に関して安全上、防火上又は衛生上必要な制限を附加することができる。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "建築基準法について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q20.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。共同住宅。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "共同住宅に関する次の記述のうち、建築基準法上、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。共同住宅の地階に設ける居室においては、採光のための窓その他の開口部の採光に有効な部分の面積を、その居室の床面積に対して7分の1以上としないことができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q20.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。階段の幅が3 エムを超える共同住宅の階段で、蹴上げが15 センチメートル以下、かつ、踏面が30 センチメートル以上のものにあっては、その中間に手すりを設けないことができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q20.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。非常用エレベーターを設置している共同住宅であっても、3 階以上の階には、非常用の進入口を設けなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q20.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。地方公共団体は、共同住宅の規模により、条例で、建築物の敷地、構造又は建築設備に関して安全上、防火上又は衛生上必要な制限を附加することができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q20.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。非常用エレベーターを設置している共同住宅であっても、3 階以上の階には、非常用の進入口を設けなければならない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q20.09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、非常用エレベーターを設置している共同住宅であっても、3 階以上の階には、非常用の進入口を設けなければならない、という内容でした。記述3は非常用エレベーターの設置の有無にかかわらず進入口が必要としています。設置済みの場合に適用される例外が判断点です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q20.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、共同住宅の地階に設ける居室においては、採光のための窓その他の開口部の採光に有効な部分の面積を、という内容でした。非常用の進入口について、原本の設問で選ぶべき条件と記述が一致しません。記述3は非常用エレベーターの設置の有無にかかわらず進入口が必要としています。設置済みの場合に適用される例外が判断点です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q20.11",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "設置済みの場合に適用される例外が判断点です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "共同住宅の地階に設ける居室においては、採光のための窓その他の開口部の採光に有効な部分の面積を",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q20.10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "階段の幅が3 ⅿを超える共同住宅の階段で、蹴上げが15 cm以下、かつ、踏面が30 cm以上のものにあっては",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q20.09"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "非常用エレベーターを設置している共同住宅であっても、3 階以上の階には、非常用の進入口を設けなければならない",
+      "error_span": "非常用エレベーターを設置している共同住宅であっても、3 階以上の階には、非常用の進入口を設けなければならない",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q20.09"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "共同住宅の規模により、条例で、建築物の敷地、構造又は建築設備に関して安全上",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q20.09"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1/7",
+      "meaning": "分数",
+      "reading": "7分の1"
+    },
+    {
+      "literal": "cm",
+      "meaning": "単位",
+      "reading": "センチメートル"
+    },
+    {
+      "literal": "m",
+      "meaning": "文字の読み方",
+      "reading": "エム"
+    },
+    {
+      "literal": "「",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "書式",
+      "reading": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q20.09",
+      "kind": "compare",
+      "title": "共同住宅",
+      "rows": [],
+      "error_span": "非常用エレベーターを設置している共同住宅であっても、3 階以上の階には、非常用の進入口を設けなければならない",
+      "caption": "記述3は非常用エレベーターの設置の有無にかかわらず進入口が必要としています"
+    }
+  ]
+}
