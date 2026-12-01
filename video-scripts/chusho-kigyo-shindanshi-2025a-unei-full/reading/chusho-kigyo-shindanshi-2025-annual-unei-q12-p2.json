@@ -1,0 +1,295 @@
+{
+  "question_id": "chusho-kigyo-shindanshi-2025-annual-unei-q12-p2",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jf-cmca.jp/attach/test/shikenmondai/1ji2025/D1JI2025.pdf",
+    "answer_url": "https://www.jf-cmca.jp/attach/test/r07/1ji_seikai/d_v2_20250902.pdf"
+  },
+  "original": {
+    "prompt": "次の文章を読んで、下記の設問に答えよ。なお、解答に際しては次ページの空表\n を適宜利用せよ。\n\n 　フリーロケーション管理が行われている倉庫で、保管時間が表１のように予定さ\n れている商品（例えば、商品１は８時00 分から11 時00 分までの間、倉庫に保管さ\n れる）の保管棚を、以下の条件のもとで決定することを考える。\n\n            表１　商品の保管スケジュール\n\n\n\n\n\n ＜条件＞\n  １　商品の入出庫は同一の通用口（以下、「入出庫口」という）を利用する。\n  ２　倉庫には商品の保管棚が４カ所あり、入出庫口と各保管棚との距離は表２の\n   とおりである。\n             表２　入出庫口と保管棚との距離\n                  入出庫口からの距離\n                棚１             １\n                棚２             ２\n                棚３             ３\n                棚４             ４\n\n  ３　１つの棚には同時に２つ以上の商品を保管することはできない。\n  ４　商品の保管棚を決定する際には、指定するルールに従った上で、入出庫口に\n   できるだけ近い利用可能な保管棚を利用する。\n\n\n（設問２）\n 　商品の保管棚を決定するルールを、設問１でのルールから「保管時間の短い商\n  品から順に保管棚を決定する」に変更したときの、商品の総移動距離と利用する\n  保管棚の数の変化の組み合わせとして、最も適切なものはどれか。",
+    "conditions": [
+      "商品の入出庫は同一の通用口を利用します。この通用口を入出庫口と呼びます。",
+      "倉庫には商品の保管棚が4カ所あり、入出庫口から各棚までの距離は棚ごとに定められています。",
+      "一つの棚には同時に二つ以上の商品を保管することはできません。",
+      "指定するルールに従い、入出庫口にできるだけ近い利用可能な棚を使います。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "商品の総移動距離：減る　　　　利用する棚の数：減る"
+      },
+      {
+        "label_official": "イ",
+        "text": "商品の総移動距離：減る　　　　利用する棚の数：変化なし"
+      },
+      {
+        "label_official": "ウ",
+        "text": "商品の総移動距離：変化なし　　利用する棚の数：減る"
+      },
+      {
+        "label_official": "エ",
+        "text": "商品の総移動距離：増える　　　利用する棚の数：変化なし"
+      },
+      {
+        "label_official": "オ",
+        "text": "商品の総移動距離：増える　　　利用する棚の数：増える"
+      }
+    ],
+    "answer_official_label": "オ"
+  },
+  "ask": {
+    "text": "保管時間の短い順に変えると、総移動距離と棚数の最も適切な変化はどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。保管時間順の棚割り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "設問2。解答には作業用の空表を適宜使えます。フリーロケーション管理の倉庫で、予定された保管時間に合わせて商品の保管棚を決めます。例えば商品1は8時00分から11時00分まで倉庫に保管されます。設問1の保管開始時刻の早い順から、保管時間の短い商品から順に保管棚を決定するルールに変更する。総移動距離と利用する棚の数の変化の組み合わせとして、最も適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "商品の入出庫は同一の通用口を利用します。この通用口を入出庫口と呼びます。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "倉庫には商品の保管棚が4カ所あり、入出庫口から各棚までの距離は棚ごとに定められています。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "一つの棚には同時に二つ以上の商品を保管することはできません。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-6",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "指定するルールに従い、入出庫口にできるだけ近い利用可能な棚を使います。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-7",
+      "role": "figure_overview",
+      "source_ref": "table-schedule",
+      "say": "保管時間は、商品1が8時から11時、商品2が8時30分から12時、商品3が9時から10時、商品4が10時30分から12時30分、商品5が11時30分から13時です。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-8",
+      "role": "figure_overview",
+      "source_ref": "table-shelves",
+      "say": "入出庫口からの距離は、棚1が1、棚2が2、棚3が3、棚4が4です。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。商品の総移動距離、減る利用する棚の数、減る。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-10",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。商品の総移動距離、減る利用する棚の数、変化なし。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-11",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。商品の総移動距離、変化なし利用する棚の数、減る。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-12",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。商品の総移動距離、増える利用する棚の数、変化なし。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "choice-13",
+      "role": "choice",
+      "source_ref": "choices[オ]",
+      "say": "選択肢オ。商品の総移動距離、増える利用する棚の数、増える。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "ask-14",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "保管時間の短い順に変えると、総移動距離と棚数の最も適切な変化はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-15",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は、選択肢オ。商品の総移動距離、増える利用する棚の数、増える、という選択肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "短い順は商品3、5、4、1、2です。棚は順に1、1、2、3、4になり、片道距離の合計11を往復にすると22です。開始時刻順では距離20で3棚だったので、距離も棚数も増えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "summary-17",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "割当順を変えると、同じ商品と棚でも空きの判定順が変わります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "商品の総移動距離：減る　　　　利用する棚の数：減る",
+      "error_span": "商品の総移動距離：減る　　　　利用する棚の数：減る",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-16"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "商品の総移動距離：減る　　　　利用する棚の数：変化なし",
+      "error_span": "商品の総移動距離：減る　　　　利用する棚の数：変化なし",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-16"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "商品の総移動距離：変化なし　　利用する棚の数：減る",
+      "error_span": "商品の総移動距離：変化なし　　利用する棚の数：減る",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-16"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "商品の総移動距離：増える　　　利用する棚の数：変化なし",
+      "error_span": "商品の総移動距離：増える　　　利用する棚の数：変化なし",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-16"
+    },
+    {
+      "choice_label": "オ",
+      "verdict": "correct",
+      "judgement_span": "商品の総移動距離：増える　　　利用する棚の数：増える",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-16"
+    }
+  ],
+  "figures": [
+    {
+      "id": "table-schedule",
+      "kind": "table",
+      "audio_mode": "full"
+    },
+    {
+      "id": "table-shelves",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正答ラベルと出題上の記述の判定",
+      "source": "https://www.jf-cmca.jp/attach/test/r07/1ji_seikai/d_v2_20250902.pdf"
+    }
+  ]
+}
