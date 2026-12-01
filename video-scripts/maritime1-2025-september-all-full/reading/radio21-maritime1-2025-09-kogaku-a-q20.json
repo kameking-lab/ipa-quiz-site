@@ -1,0 +1,260 @@
+{
+  "question_id": "radio21-maritime1-2025-09-kogaku-a-q20",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/2/kaijyo-tu-1-kogaku-a.pdf",
+    "answer_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/2/kaijyo-tu-1-kogaku-a-kaito.pdf",
+    "question_data_path": "data/questions/maritime1/2025-september.json"
+  },
+  "original": {
+    "prompt": "デジタル選択呼出装置（DSC）の伝送速度はMF・HF帯で［A］bps、VHF帯で［B］bpsである。VHFのF2Bは1,700 Hz副搬送波に対し［C］Hzの偏移キーイングを行い、雑音やフェージングなどの影響の軽減に［D］方式を用いる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1,200／100／±400／周波数ダイバーシティ"
+      },
+      {
+        "label_official": "2",
+        "text": "1,200／100／±170／タイムダイバーシティ"
+      },
+      {
+        "label_official": "3",
+        "text": "100／1,200／±400／タイムダイバーシティ"
+      },
+      {
+        "label_official": "4",
+        "text": "100／1,200／±400／周波数ダイバーシティ"
+      },
+      {
+        "label_official": "5",
+        "text": "100／1,200／±170／周波数ダイバーシティ"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "デジタル選択呼出しについて、当てはまるものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q45.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問45。デジタル選択呼出し。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q45.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "デジタル選択呼出装置、ディーエスシー、の伝送速度はエムエフ・エイチエフ帯で空欄エーbps、ブイエイチエフ帯で空欄ビーbpsである。ブイエイチエフのエフ2ビーは1700ヘルツ副搬送波に対し空欄シーHzの偏移キーイングを行い、雑音やフェージングなどの影響の軽減に空欄ディー方式を用いる。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q45.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1200、100、プラスマイナス400、周波数ダイバーシティ。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q45.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。1200、100、プラスマイナス170、タイムダイバーシティ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q45.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。100、1200、プラスマイナス400、タイムダイバーシティ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q45.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。100、1200、プラスマイナス400、周波数ダイバーシティ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q45.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。100、1200、プラスマイナス170、周波数ダイバーシティ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q45.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "デジタル選択呼出しについて、当てはまるものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q45.09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。100、1200、プラスマイナス400、タイムダイバーシティです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q45.10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「100、1200、プラスマイナス400、タイムダイバーシティ」という内容でした。帯域ごとの速度と偏移は合う。同じ情報を時間差を置いて送り、一時的な雑音等による誤りを減らす。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q45.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「1200、100、プラスマイナス400、周波数ダイバーシティ」という内容でした。エムエフ・エイチエフとブイエイチエフの速度は逆であり、同じ情報を時刻をずらして送る時間ダイバーシティを使う。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q45.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「1200、100、プラスマイナス170、タイムダイバーシティ」という内容でした。時間ダイバーシティは合うが、エムエフ・エイチエフは100ビット毎秒、ブイエイチエフは1200 bpsで、指定の偏移はプラスマイナス400ヘルツである。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q45.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「100、1200、プラスマイナス400、周波数ダイバーシティ」という内容でした。速度と偏移は合うが、妨害対策は異なる周波数でなく時間差を利用する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q45.14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、「100、1200、プラスマイナス170、周波数ダイバーシティ」という内容でした。速度は合うが、ブイエイチエフの偏移はプラスマイナス400ヘルツであり、ディーエスシーでは時間ダイバーシティを用いる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q45.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "同じ情報を時間差を置いて送り、一時的な雑音等による誤りを減らす。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1,200／100／±400／周波数ダイバーシティ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q45.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "1,200／100／±170／タイムダイバーシティ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q45.12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "100／1,200／±400／タイムダイバーシティ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q45.10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "100／1,200／±400／周波数ダイバーシティ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q45.13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "100／1,200／±170／周波数ダイバーシティ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q45.14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "F2B",
+      "meaning": "物質名・用語・略語",
+      "reading": "エフ2ビー"
+    },
+    {
+      "literal": "Hz",
+      "meaning": "数値の単位",
+      "reading": "ヘルツ"
+    },
+    {
+      "literal": "±",
+      "meaning": "符号",
+      "reading": "プラスマイナス"
+    }
+  ]
+}

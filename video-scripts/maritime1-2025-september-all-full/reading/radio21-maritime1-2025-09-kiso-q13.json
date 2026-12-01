@@ -1,0 +1,281 @@
+{
+  "question_id": "radio21-maritime1-2025-09-kiso-q13",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/2/kaijyo-tu-1-kiso.pdf",
+    "answer_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/2/kaijyo-tu-1-kiso-kaito.pdf",
+    "question_data_path": "data/questions/maritime1/2025-september.json"
+  },
+  "original": {
+    "prompt": "図の電界効果トランジスタのソース接地増幅回路で、g_mは［A］コンダクタンスである。r_d≫R_Lなら電圧増幅度の大きさはg_m×［B］となり、入力電圧と出力電圧の位相は［C］である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "出力／r_d／同位相"
+      },
+      {
+        "label_official": "2",
+        "text": "出力／R_L／逆位相"
+      },
+      {
+        "label_official": "3",
+        "text": "相互／r_d／同位相"
+      },
+      {
+        "label_official": "4",
+        "text": "相互／R_L／逆位相"
+      },
+      {
+        "label_official": "5",
+        "text": "相互／R_L／同位相"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "FET増幅回路について、当てはまるものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q13.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。FET増幅回路。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図の電界効果トランジスタのソース接地増幅回路で、ジーエムは空欄エーコンダクタンスである。アールディー≫アールエルなら電圧増幅度の大きさはジーエムかける空欄ビーとなり、入力電圧と出力電圧の位相は空欄シーである。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "ソースを共通の基準点にし、ゲートに入力を加え、ドレイン側の負荷抵抗から出力を取ります。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。出力、アールディー、同位相。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q13.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。出力、アールエル、逆位相。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q13.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。相互、アールディー、同位相。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q13.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。相互、アールエル、逆位相。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q13.09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。相互、アールエル、同位相。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q13.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "FET増幅回路について、当てはまるものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.11",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。相互、アールエル、逆位相です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q13.12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「相互、アールエル、逆位相」という内容でした。ジーエムは相互コンダクタンスで、アールディーが十分大きければ有効負荷はほぼアールエルである。電流増加で出力電圧が下がるので入力と逆位相になります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q13.13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「出力、アールディー、同位相」という内容でした。ジーエムは入力ゲート電圧と出力ドレイン電流を結び付ける相互コンダクタンスである。現れるのは逆位相の出力で、等価負荷はほぼアールエルである。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q13.14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「出力、アールエル、逆位相」という内容でした。負荷抵抗と位相は合うが、ジーエムは相互コンダクタンスという。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q13.15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「相互、アールディー、同位相」という内容でした。ジーエムの名称は合うが、負荷の等価抵抗はほぼアールエルで、出力は逆位相となる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q13.16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、「相互、アールエル、同位相」という内容でした。ジーエムとアールエルは合うが、ソース接地増幅回路では電圧が反転する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q13.17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "電流増加で出力電圧が下がるので入力と逆位相になります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "出力／r_d／同位相",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q13.13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "出力／R_L／逆位相",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q13.14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "相互／r_d／同位相",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q13.15"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "相互／R_L／逆位相",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q13.12"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "相互／R_L／同位相",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q13.16"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "ソースを共通の基準点にし、ゲートに入力を加え、ドレイン側の負荷抵抗から出力を取ります。"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/maritime1/2025/2025-09-kiso-a13.png"
+  ],
+  "symbols": [
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "かける"
+    }
+  ]
+}

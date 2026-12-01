@@ -1,0 +1,324 @@
+{
+  "question_id": "radio21-maritime1-2025-09-kogaku-b-q05",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/2/kaijyo-tu-1-kogaku-b.pdf",
+    "answer_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/2/kaijyo-tu-1-kogaku-b-kaito.pdf",
+    "question_data_path": "data/questions/maritime1/2025-september.json"
+  },
+  "original": {
+    "prompt": "特性インピーダンス75 Ω、長さ1.25波長の無損失給電線の終端に90 Ωの純抵抗を接続した。入力端のインピーダンスに最も近い値はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "52 Ω"
+      },
+      {
+        "label_official": "2",
+        "text": "63 Ω"
+      },
+      {
+        "label_official": "3",
+        "text": "85 Ω"
+      },
+      {
+        "label_official": "4",
+        "text": "106 Ω"
+      },
+      {
+        "label_official": "5",
+        "text": "125 Ω"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "4分の1波長線路について、インピーダンスに最も近い値を1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q55.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問55。4分の1波長線路。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q55.02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q55.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "特性インピーダンス75オーム、長さ1.25波長の無損失給電線の終端に90オームの純抵抗を接続した。入力端のインピーダンスに最も近い値はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q55.04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "無損失給電線の向こう側には純抵抗をつなぎ、手前の入力端から線路と負荷を見た値を求めます。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q55.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。52オーム。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q55.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。63オーム。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q55.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。85オーム。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q55.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。106オーム。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q55.09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。125オーム。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q55.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "4分の1波長線路について、インピーダンスに最も近い値を1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q55.11",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。63オームです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q55.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「63オーム」という内容でした。無損失線路では入力から見たインピーダンスが2分の1波長ごとに繰り返します。1.25波長は4分の1波長と同じです。75オームを2乗し、終端の90オームで割ると62.5オームです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q55.13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「52オーム」という内容でした。1.25波長は入力インピーダンスについて4分の1波長と等価であり、75の2乗と90は52オームより大きい。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q55.14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「85オーム」という内容でした。4分の1波長線路は負荷をそのまま入力側へ写すのではなく、特性インピーダンスの二乗を負荷で割った値に変換する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q55.15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「106オーム」という内容でした。負荷が特性インピーダンスより大きいので、4分の1波長線路で変換した入力側は特性インピーダンスより小さい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q55.16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、「125オーム」という内容でした。この条件のインピーダンス変換はインピーダンスを反転させ、入力側は62.5オームである。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q55.17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "4分の1波長では、特性インピーダンスの2乗を負荷で割ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "52 Ω",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q55.13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "63 Ω",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q55.12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "85 Ω",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q55.14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "106 Ω",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q55.15"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "125 Ω",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q55.16"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "無損失給電線の向こう側には純抵抗をつなぎ、手前の入力端から線路と負荷を見た値を求めます。"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/maritime1/2025/2025-09-kogaku-b-a05.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q55.12",
+        "q55.17"
+      ],
+      "kind": "calc",
+      "title": "4分の1波長線路",
+      "rows": [
+        [
+          "長さの換算",
+          "1.25波長 → 0.25波長"
+        ],
+        [
+          "入力",
+          "75²÷90＝62.5 Ω"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "特性インピーダンス75 Ω",
+        "長さ1.25波長",
+        "負荷90 Ω"
+      ],
+      "caption": "4分の1波長線路の計算"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Ω",
+      "meaning": "数値の単位",
+      "reading": "オーム"
+    },
+    {
+      "literal": "1/4",
+      "meaning": "分数",
+      "reading": "4分の1"
+    },
+    {
+      "literal": "²",
+      "meaning": "累乗の指数",
+      "reading": "の2乗"
+    },
+    {
+      "literal": "/",
+      "meaning": "組合せの区切り",
+      "reading": "と"
+    }
+  ]
+}

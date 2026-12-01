@@ -1,0 +1,354 @@
+{
+  "question_id": "radio21-maritime1-2025-09-kiso-q01",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/2/kaijyo-tu-1-kiso.pdf",
+    "answer_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/2/kaijyo-tu-1-kiso-kaito.pdf",
+    "question_data_path": "data/questions/maritime1/2025-september.json"
+  },
+  "original": {
+    "prompt": "点aに 0.01 µC の正電荷が真空中に孤立している。aから3.0 m離れた点bの電位［A］と、aから4.5 m離れた点cとbの電位差の大きさ［B］の組合せはどれか。ただし 1/(4πε₀)＝9×10⁹ とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "10 V／10 V"
+      },
+      {
+        "label_official": "2",
+        "text": "20 V／20 V"
+      },
+      {
+        "label_official": "3",
+        "text": "20 V／10 V"
+      },
+      {
+        "label_official": "4",
+        "text": "30 V／20 V"
+      },
+      {
+        "label_official": "5",
+        "text": "30 V／10 V"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "静電ポテンシャルについて、正しい組合せを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。静電ポテンシャル。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "点エーに 0.01 マイクロシー の正電荷が真空中に孤立している。エーから3.0メートル離れた点ビーの電位空欄エーと、エーから4.5メートル離れた点シーとビーの電位差の大きさ空欄ビーの組合せはどれか。ただし 4パイかけるイプシロン0の逆数イコール9かける10の9乗 とする。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "点エーの電荷を起点に、点ビーは3メートル、点シーは4.5メートルの位置です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。10ボルト、10ボルト。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。20ボルト、20ボルト。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。20ボルト、10ボルト。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。30ボルト、20ボルト。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。30ボルト、10ボルト。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "静電ポテンシャルについて、正しい組合せを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.11",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。30ボルト、10ボルトです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q1.12",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、「30ボルト、10ボルト」という内容でした。点電荷の電位は、定数と電荷をかけ、距離で割ります。0.01マイクロクーロンをクーロンに直して定数をかけると90です。3メートルのビーは30ボルト、4.5メートルのシーは20ボルトです。差は10ボルトです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q1.13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「10ボルト、10ボルト」という内容でした。点電荷から3.0メートルでは、電位は 9かける10の9乗かける10のマイナス8乗と3イコール30ボルトである。10ボルトは二点間の電位差である。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q1.14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「20ボルト、20ボルト」という内容でした。20ボルトは距離4.5メートルの点シーの電位である。点ビーの電位30ボルトとの差は10ボルトとなる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q1.15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「20ボルト、10ボルト」という内容でした。電位差は10ボルトで合うが、距離が近いビーの電位はシーの20ボルトより大きい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q1.16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「30ボルト、20ボルト」という内容でした。ビーの電位は30ボルトで合う。シーの電位20ボルトを差し引くので、電位差は20ボルトではなく10ボルトである。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q1.17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "それぞれの点の電位を、電荷からの距離で求めて差を取ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "10 V／10 V",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1.13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "20 V／20 V",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1.14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "20 V／10 V",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q1.15"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "30 V／20 V",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1.16"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "30 V／10 V",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1.12"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "点エーの電荷を起点に、点ビーは3メートル、点シーは4.5メートルの位置です。"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/maritime1/2025/2025-09-kiso-a01.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q1.12",
+        "q1.17"
+      ],
+      "kind": "calc",
+      "title": "静電ポテンシャル",
+      "rows": [
+        [
+          "定数×電荷",
+          "90 V·m"
+        ],
+        [
+          "bの電位",
+          "90÷3.0＝30 V"
+        ],
+        [
+          "cの電位",
+          "90÷4.5＝20 V"
+        ],
+        [
+          "電位差",
+          "30－20＝10 V"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "電荷0.01 μC",
+        "bまで3.0 m",
+        "cまで4.5 m",
+        "比例定数9×10⁹"
+      ],
+      "caption": "静電ポテンシャルの計算"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "⁹",
+      "meaning": "累乗の指数",
+      "reading": "の9乗"
+    },
+    {
+      "literal": "m",
+      "meaning": "数値の単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "かける"
+    },
+    {
+      "literal": "=",
+      "meaning": "等値",
+      "reading": "イコール"
+    },
+    {
+      "literal": "μ",
+      "meaning": "単位の接頭語",
+      "reading": "マイクロ"
+    },
+    {
+      "literal": "V",
+      "meaning": "数値の単位",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "⁻⁸",
+      "meaning": "累乗の指数",
+      "reading": "のマイナス8乗"
+    },
+    {
+      "literal": "/",
+      "meaning": "組合せの区切り",
+      "reading": "と"
+    }
+  ]
+}

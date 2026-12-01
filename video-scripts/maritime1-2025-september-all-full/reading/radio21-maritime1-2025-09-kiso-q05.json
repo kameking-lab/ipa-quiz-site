@@ -1,0 +1,334 @@
+{
+  "question_id": "radio21-maritime1-2025-09-kiso-q05",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/2/kaijyo-tu-1-kiso.pdf",
+    "answer_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/2/kaijyo-tu-1-kiso-kaito.pdf",
+    "question_data_path": "data/questions/maritime1/2025-september.json"
+  },
+  "original": {
+    "prompt": "図の二つの直流電源を含む回路で、抵抗R₁に流れる電流Iの大きさ［A］と向き［B］及び端子ab間の電圧Vab［C］の組合せはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "2 A／ア／12 V"
+      },
+      {
+        "label_official": "2",
+        "text": "2 A／イ／10 V"
+      },
+      {
+        "label_official": "3",
+        "text": "3 A／ア／12 V"
+      },
+      {
+        "label_official": "4",
+        "text": "3 A／イ／10 V"
+      },
+      {
+        "label_official": "5",
+        "text": "4 A／ア／10 V"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "直流回路について、正しい組合せを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q5.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。直流回路。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図の二つの直流電源を含む回路で、抵抗R1に流れる電流アイの大きさ空欄エーと向き空欄ビー及び端子エービー間の電圧ブイエービー空欄シーの組合せはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "2つの直流電源が逆向きに作用します。電源は22ボルトと6ボルトで、1つの輪に6オームと2オームの抵抗があります。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。2アンペア、ア、12ボルト。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q5.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。2アンペア、イ、10ボルト。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q5.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。3アンペア、ア、12ボルト。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q5.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。3アンペア、イ、10ボルト。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q5.09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。4アンペア、ア、10ボルト。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q5.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "直流回路について、正しい組合せを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.11",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。2アンペア、イ、10ボルトです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q5.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「2アンペア、イ、10ボルト」という内容でした。反対を向いた2つの電源の差は16ボルトです。合計抵抗8オームで割ると、22ボルトの電源が押す図のイ方向に2アンペアです。エーとビーの間は22ボルトから、6オームで落ちる12ボルトを引いて10ボルトです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q5.13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「2アンペア、ア、12ボルト」という内容でした。電流の大きさは2アンペアだが、電源の大きさから図のイへ流れる。端子電圧は10ボルトである。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q5.14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「3アンペア、ア、12ボルト」という内容でした。電源の差16ボルトを抵抗6足す2イコール8オームで割るため、電流は3アンペアでなく2アンペアである。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q5.15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「3アンペア、イ、10ボルト」という内容でした。向きと端子電圧は合うが、回路の電流は8分の16イコール2アンペアである。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q5.16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、「4アンペア、ア、10ボルト」という内容でした。端子電圧は合うが、直列抵抗8オームと電源差16ボルトから電流は2アンペアでイの方向となる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q5.17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "逆向きの電源は差を取り、電圧を求める区間の抵抗だけに着目します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "2 A／ア／12 V",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q5.13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "2 A／イ／10 V",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q5.12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "3 A／ア／12 V",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q5.14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "3 A／イ／10 V",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q5.15"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "4 A／ア／10 V",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q5.16"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "2つの直流電源が逆向きに作用します。電源は22ボルトと6ボルトで、1つの輪に6オームと2オームの抵抗があります。"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/maritime1/2025/2025-09-kiso-a05.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q5.12",
+        "q5.17"
+      ],
+      "kind": "calc",
+      "title": "直流回路",
+      "rows": [
+        [
+          "電流の大きさ",
+          "(22－6)÷(6＋2)＝2 A"
+        ],
+        [
+          "電圧ab",
+          "22－2×6＝10 V"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "直流電源22 Vと6 V",
+        "抵抗6 Ωと2 Ω"
+      ],
+      "caption": "直流回路の計算"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "数値の単位",
+      "reading": "アンペア"
+    },
+    {
+      "literal": "V",
+      "meaning": "数値の単位",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "Ω",
+      "meaning": "数値の単位",
+      "reading": "オーム"
+    },
+    {
+      "literal": "=",
+      "meaning": "等値",
+      "reading": "イコール"
+    },
+    {
+      "literal": "+",
+      "meaning": "加算",
+      "reading": "足す"
+    },
+    {
+      "literal": "16/8",
+      "meaning": "分数",
+      "reading": "8分の16"
+    }
+  ]
+}

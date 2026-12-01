@@ -1,0 +1,314 @@
+{
+  "question_id": "radio21-maritime1-2025-09-kiso-q04",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/2/kaijyo-tu-1-kiso.pdf",
+    "answer_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/2/kaijyo-tu-1-kiso-kaito.pdf",
+    "question_data_path": "data/questions/maritime1/2025-september.json"
+  },
+  "original": {
+    "prompt": "図の環状鉄心に、自己インダクタンスが L₁＝900 mH、L₂＝100 mHのコイルを巻いて接続した。端子ab間の合成インダクタンスはどれか。漏れ磁束と磁気飽和はないとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "400 mH"
+      },
+      {
+        "label_official": "2",
+        "text": "350 mH"
+      },
+      {
+        "label_official": "3",
+        "text": "300 mH"
+      },
+      {
+        "label_official": "4",
+        "text": "250 mH"
+      },
+      {
+        "label_official": "5",
+        "text": "200 mH"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "相互インダクタンスについて、合成インダクタンスを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q4.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。相互インダクタンス。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図の環状鉄心に、自己インダクタンスが L1イコール900 ミリヘンリー、L2イコール100 ミリヘンリーのコイルを巻いて接続した。端子エービー間の合成インダクタンスはどれか。漏れ磁束と磁気飽和はないとする。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "2つのコイルを同じ環状の鉄心に巻いて、直列につなぎます。両方に電流が流れると、2つの磁束の向きが反対になります。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。400 ミリヘンリー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。350 ミリヘンリー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。300 ミリヘンリー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。250 ミリヘンリー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。200 ミリヘンリー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "相互インダクタンスについて、合成インダクタンスを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.11",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。400 ミリヘンリーです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q4.12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「400 ミリヘンリー」という内容でした。同じ鉄心を通る磁束に漏れがないので、相互インダクタンスは900と100の積の平方根で300ミリヘンリーです。磁束を打ち消す接続なので、それぞれの値を足した1000から相互分の2倍を引き、400ミリヘンリーです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q4.13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「350 ミリヘンリー」という内容でした。自己インダクタンスの和から引くのは相互インダクタンスの2倍の600 ミリヘンリーである。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q4.14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「300 ミリヘンリー」という内容でした。300 ミリヘンリーは相互インダクタンスであり、端子間の合成値ではない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q4.15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「250 ミリヘンリー」という内容でした。逆向きの直列接続で引く項は600 ミリヘンリーなので、自己インダクタンスの和1000 ミリヘンリーとの差は400 ミリヘンリーとなる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q4.16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、「200 ミリヘンリー」という内容でした。打ち消しの項は2平方根、L1L2、イコール600 ミリヘンリーで、合成値は200 ミリヘンリーではない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q4.17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "互いの磁束の向きで、相互インダクタンスを足すか引くかが決まります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "400 mH",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4.12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "350 mH",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q4.13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "300 mH",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q4.14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "250 mH",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q4.15"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "200 mH",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q4.16"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "2つのコイルを同じ環状の鉄心に巻いて、直列につなぎます。両方に電流が流れると、2つの磁束の向きが反対になります。"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/maritime1/2025/2025-09-kiso-a04.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q4.12",
+        "q4.17"
+      ],
+      "kind": "calc",
+      "title": "相互インダクタンス",
+      "rows": [
+        [
+          "相互インダクタンス",
+          "√(900×100)＝300 mH"
+        ],
+        [
+          "合成",
+          "900＋100－2×300＝400 mH"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "自己インダクタンス900 mHと100 mH",
+        "漏れ磁束なし",
+        "互いの磁束が逆向き"
+      ],
+      "caption": "相互インダクタンスの計算"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "=",
+      "meaning": "等値",
+      "reading": "イコール"
+    },
+    {
+      "literal": "√",
+      "meaning": "根号",
+      "reading": "平方根"
+    }
+  ]
+}

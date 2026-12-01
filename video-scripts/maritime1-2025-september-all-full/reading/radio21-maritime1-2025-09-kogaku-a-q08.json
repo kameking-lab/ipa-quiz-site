@@ -1,0 +1,258 @@
+{
+  "question_id": "radio21-maritime1-2025-09-kogaku-a-q08",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/2/kaijyo-tu-1-kogaku-a.pdf",
+    "answer_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/2/kaijyo-tu-1-kogaku-a-kaito.pdf",
+    "question_data_path": "data/questions/maritime1/2025-september.json"
+  },
+  "original": {
+    "prompt": "影像周波数の妨害波は混合器で希望波と同じ［A］周波数となる。軽減には中間周波数を高くする方法や［B］増幅器の同調回路の選択度を上げる方法がある。下側局発の場合、影像波は希望波より中間周波数の2倍だけ［C］。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "局部発振／高周波／低い"
+      },
+      {
+        "label_official": "2",
+        "text": "局部発振／高周波／高い"
+      },
+      {
+        "label_official": "3",
+        "text": "局部発振／中間周波／高い"
+      },
+      {
+        "label_official": "4",
+        "text": "中間／高周波／低い"
+      },
+      {
+        "label_official": "5",
+        "text": "中間／中間周波／低い"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "影像周波数について、当てはまるものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q33.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問33。影像周波数。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q33.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "影像周波数の妨害波は混合器で希望波と同じ空欄エー周波数となる。軽減には中間周波数を高くする方法や空欄ビー増幅器の同調回路の選択度を上げる方法がある。下側局発の場合、影像波は希望波より中間周波数の2倍だけ空欄シー。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q33.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。局部発振、高周波、低い。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q33.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。局部発振、高周波、高い。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q33.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。局部発振、中間周波、高い。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q33.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。中間、高周波、低い。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q33.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。中間、中間周波、低い。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q33.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "影像周波数について、当てはまるものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q33.09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。中間、高周波、低いです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q33.10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「中間、高周波、低い」という内容でした。周波数とは、1秒あたりに何回繰り返すかを表す数です。希望波と影像波は局発を挟んで対称であり、同じ中間周波数を生む。下側局発では影像波の方が低く、高周波段で抑える。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q33.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「局部発振、高周波、低い」という内容でした。前段の高周波回路で抑える点は合うが、混合後に一致する周波数は中間周波数である。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q33.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「局部発振、高周波、高い」という内容でした。下側局発の影像周波数は希望波より低い。混合出力は局発周波数でなく中間周波数になります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q33.13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「局部発振、中間周波、高い」という内容でした。影像波は混合後に希望波と区別できないので、選択度を改善するのは混合前の高周波増幅器である。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q33.14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、「中間、中間周波、低い」という内容でした。混合後は両信号が同じ中間周波数になるので、中間周波増幅器の選択度では分離できない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q33.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "下側局発では影像波の方が低く、高周波段で抑える。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "局部発振／高周波／低い",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q33.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "局部発振／高周波／高い",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q33.12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "局部発振／中間周波／高い",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q33.13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "中間／高周波／低い",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q33.10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "中間／中間周波／低い",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q33.14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q33.10",
+        "q33.15"
+      ],
+      "kind": "term_list",
+      "title": "影像周波数",
+      "rows": [
+        [
+          "周波数",
+          "1秒あたりに何回繰り返すかを表す数"
+        ]
+      ],
+      "caption": "影像周波数の用語"
+    }
+  ]
+}

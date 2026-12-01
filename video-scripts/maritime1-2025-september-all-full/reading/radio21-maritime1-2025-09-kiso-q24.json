@@ -1,0 +1,510 @@
+{
+  "question_id": "radio21-maritime1-2025-09-kiso-q24",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/2/kaijyo-tu-1-kiso.pdf",
+    "answer_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/2/kaijyo-tu-1-kiso-kaito.pdf",
+    "question_data_path": "data/questions/maritime1/2025-september.json"
+  },
+  "original": {
+    "prompt": "図1と図2の回路について、正しいものを1、誤っているものを2として解答せよ。演算増幅器は理想のものとする。",
+    "conditions": [
+      "図1の入力電流は I₁＝V_i/R₁ である。",
+      "図1の増幅度は 1＋R₂/R₁ である。",
+      "図1の出力と入力の位相差は π/2 radである。",
+      "図2の入力電流I₁は0 Aである。",
+      "図2の増幅度 V_o/(V_i1−V_i2) は無限大である。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "正しい"
+      },
+      {
+        "label_official": "2",
+        "text": "誤っている"
+      }
+    ],
+    "answer_official_label": {
+      "ア": "1",
+      "イ": "2",
+      "ウ": "2",
+      "エ": "1",
+      "オ": "1"
+    },
+    "answer_slots": [
+      {
+        "slot_label": "ア",
+        "answer_official_label": "1"
+      },
+      {
+        "slot_label": "イ",
+        "answer_official_label": "2"
+      },
+      {
+        "slot_label": "ウ",
+        "answer_official_label": "2"
+      },
+      {
+        "slot_label": "エ",
+        "answer_official_label": "1"
+      },
+      {
+        "slot_label": "オ",
+        "answer_official_label": "1"
+      }
+    ]
+  },
+  "ask": {
+    "text": "演算増幅器について、各記述を1番と2番のどちらかで答えてください。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q24.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。演算増幅器。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図1と図2の回路について、正しいものを1、誤っているものを2として解答せよ。演算増幅器は理想のものとする。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ア。図1の入力電流は アイ1はブイアイをアール1で割った値 である。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q24.05",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "イ。図1の増幅度は 1足すR2割るR1 である。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q24.06",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "ウ。図1の出力と入力の位相差は パイと2 radである。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q24.07",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "エ。図2の入力電流アイ1は0アンペアである。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q24.08",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "オ。図2の増幅度 ブイオー割る、ブイアイ1マイナスブイアイ2、 は無限大である。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q24.09",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "2つの図とも入力は抵抗を通って反転端子へ向かいます。出力から反転端子へ戻る抵抗のつなぎ方と、反転・非反転端子の電位を確かめます。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.10",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。正しい。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q24.11",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。誤っている。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q24.12",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "演算増幅器について、各記述を1番と2番のどちらかで答えてください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.13",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "記述アの正解は、1番。正しいです。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "1",
+      "slot_label": "ア"
+    },
+    {
+      "id": "q24.14",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "記述イの正解は、2番。誤っているです。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "2",
+      "slot_label": "イ"
+    },
+    {
+      "id": "q24.15",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "記述ウの正解は、2番。誤っているです。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "2",
+      "slot_label": "ウ"
+    },
+    {
+      "id": "q24.16",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "記述エの正解は、1番。正しいです。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "1",
+      "slot_label": "エ"
+    },
+    {
+      "id": "q24.17",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "記述オの正解は、1番。正しいです。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "1",
+      "slot_label": "オ"
+    },
+    {
+      "id": "q24.18",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "アは、「図1の入力電流は アイ1はブイアイをアール1で割った値 である」という内容でした。記述アの判定は1番です。負帰還で反転入力は仮想接地となり、抵抗R1に ブイアイ がかかる。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "1",
+      "slot_label": "ア"
+    },
+    {
+      "id": "q24.19",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "イは、「図1の増幅度は 1足すR2割るR1 である」という内容でした。記述イの判定は2番です。図1は反転増幅回路であり、増幅度は マイナスR2割るR1 である。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "2",
+      "slot_label": "イ"
+    },
+    {
+      "id": "q24.20",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "ウは、「図1の出力と入力の位相差は パイと2 radである」という内容でした。記述ウの判定は2番です。増幅度が負なので入力と出力は反転しており、位相差はパイ radである。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "2",
+      "slot_label": "ウ"
+    },
+    {
+      "id": "q24.21",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "エは、「図2の入力電流アイ1は0アンペアである」という内容でした。記述エの判定は1番です。理想演算増幅器は入力抵抗が無限大であるため、入力端子には電流が流れない。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "1",
+      "slot_label": "エ"
+    },
+    {
+      "id": "q24.22",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "オは、「図2の増幅度 ブイオー割る、ブイアイ1マイナスブイアイ2、 は無限大である」という内容でした。記述オの判定は1番です。図2は負帰還をかけていないため、理想演算増幅器の開ループ差動利得は無限大である。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "1",
+      "slot_label": "オ"
+    },
+    {
+      "id": "q24.23",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "演算増幅器では、各記述に書かれた対象と条件を対応させます。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "slot_label": "ア",
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "正しい",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q24.18"
+    },
+    {
+      "slot_label": "ア",
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "誤っている",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q24.18"
+    },
+    {
+      "slot_label": "イ",
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "正しい",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q24.19"
+    },
+    {
+      "slot_label": "イ",
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "誤っている",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q24.19"
+    },
+    {
+      "slot_label": "ウ",
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "正しい",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q24.20"
+    },
+    {
+      "slot_label": "ウ",
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "誤っている",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q24.20"
+    },
+    {
+      "slot_label": "エ",
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "正しい",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q24.21"
+    },
+    {
+      "slot_label": "エ",
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "誤っている",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q24.21"
+    },
+    {
+      "slot_label": "オ",
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "正しい",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q24.22"
+    },
+    {
+      "slot_label": "オ",
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "誤っている",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q24.22"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "2つの図とも入力は抵抗を通って反転端子へ向かいます。出力から反転端子へ戻る抵抗のつなぎ方と、反転・非反転端子の電位を確かめます。"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/maritime1/2025/2025-09-kiso-b04.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q24.18",
+        "q24.19",
+        "q24.20"
+      ],
+      "kind": "table",
+      "title": "演算増幅器",
+      "rows": [
+        [
+          "ア",
+          "1番 正しい"
+        ],
+        [
+          "イ",
+          "2番 誤っている"
+        ],
+        [
+          "ウ",
+          "2番 誤っている"
+        ]
+      ],
+      "caption": "記述と正答の対応"
+    },
+    {
+      "after_segment": [
+        "q24.21",
+        "q24.22"
+      ],
+      "kind": "table",
+      "title": "演算増幅器",
+      "rows": [
+        [
+          "エ",
+          "1番 正しい"
+        ],
+        [
+          "オ",
+          "1番 正しい"
+        ]
+      ],
+      "caption": "記述と正答の対応"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "+",
+      "meaning": "加算",
+      "reading": "足す"
+    },
+    {
+      "literal": "/",
+      "meaning": "組合せの区切り",
+      "reading": "と"
+    },
+    {
+      "literal": "π",
+      "meaning": "円周率",
+      "reading": "パイ"
+    },
+    {
+      "literal": "A",
+      "meaning": "数値の単位",
+      "reading": "アンペア"
+    },
+    {
+      "literal": "−",
+      "meaning": "減算または負号",
+      "reading": "マイナス"
+    }
+  ]
+}

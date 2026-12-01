@@ -1,0 +1,335 @@
+{
+  "question_id": "radio21-maritime1-2025-09-kiso-q08",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/2/kaijyo-tu-1-kiso.pdf",
+    "answer_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/2/kaijyo-tu-1-kiso-kaito.pdf",
+    "question_data_path": "data/questions/maritime1/2025-september.json"
+  },
+  "original": {
+    "prompt": "図の抵抗R、静電容量C、自己インダクタンスLで構成された並列共振回路の尖鋭度Qはいくつか。\n抵抗は1500オーム、静電容量は0.04マイクロファラド、自己インダクタンスは25マイクロヘンリーである。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "20（尖鋭度）"
+      },
+      {
+        "label_official": "2",
+        "text": "30（尖鋭度）"
+      },
+      {
+        "label_official": "3",
+        "text": "40（尖鋭度）"
+      },
+      {
+        "label_official": "4",
+        "text": "60（尖鋭度）"
+      },
+      {
+        "label_official": "5",
+        "text": "80（尖鋭度）"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "並列共振について、当てはまるものはいくつありますか。",
+    "direction": "other",
+    "selection": "count"
+  },
+  "segments": [
+    {
+      "id": "q8.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。並列共振。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図の抵抗R、静電容量シー、自己インダクタンスLで構成された並列共振回路の尖鋭度キューはいくつか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q8.04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "抵抗は1500オーム、静電容量は0.04マイクロファラド、自己インダクタンスは25マイクロヘンリーである。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.05",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "抵抗1500オーム、静電容量0.04マイクロファラド、自己インダクタンス25マイクロヘンリーの3つの枝が並列です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.06",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。20。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q8.07",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。30。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q8.08",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。40。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q8.09",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。60。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q8.10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。80。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q8.11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "並列共振について、当てはまるものはいくつありますか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.12",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。60です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q8.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「60」という内容でした。並列共振の尖鋭度は、容量をインダクタンスで割った値の平方根に、抵抗をかけます。容量とインダクタンスのマイクロは割り算で打ち消されます。0.04を25で割った値の平方根は0.04です。1500をかけると60です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q8.14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「20」という内容でした。アールイコール1.5 ケーオーム、平方根、シー割るL、イコール0.04 エスなので、両者の積は20ではなく60である。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q8.15",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「30」という内容でした。並列回路のキューは R平方根、シー割るL、 となる。指定された値では30の2倍になります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q8.16",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「40」という内容でした。0.04はこの条件での 平方根、シー割るL、 の数値である。アールイコール1500オームを掛けると40ではなく60になります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q8.17",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、「80」という内容でした。指定のシーとLから 平方根、シー割るL、イコール0.04 エスとなり、抵抗を掛けたキューは80に達しない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q8.18",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "並列共振の尖鋭度には、抵抗と、容量とインダクタンスの比を使います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "20（尖鋭度）",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q8.14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "30（尖鋭度）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q8.15"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "40（尖鋭度）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q8.16"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "60（尖鋭度）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q8.13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "80（尖鋭度）",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q8.17"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "抵抗1500オーム、静電容量0.04マイクロファラド、自己インダクタンス25マイクロヘンリーの3つの枝が並列です。"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/maritime1/2025/2025-09-kiso-a08.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q8.13",
+        "q8.18"
+      ],
+      "kind": "calc",
+      "title": "並列共振",
+      "rows": [
+        [
+          "比",
+          "C÷L＝0.0016"
+        ],
+        [
+          "尖鋭度",
+          "1,500×√0.0016＝60"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "R＝1,500 Ω",
+        "C＝0.04 μF",
+        "L＝25 μH"
+      ],
+      "caption": "並列共振の計算"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "=",
+      "meaning": "等値",
+      "reading": "イコール"
+    },
+    {
+      "literal": "Ω",
+      "meaning": "単位",
+      "reading": "オーム"
+    },
+    {
+      "literal": "√",
+      "meaning": "根号",
+      "reading": "平方根"
+    },
+    {
+      "literal": "R",
+      "meaning": "式または位置の記号",
+      "reading": "アール"
+    }
+  ]
+}

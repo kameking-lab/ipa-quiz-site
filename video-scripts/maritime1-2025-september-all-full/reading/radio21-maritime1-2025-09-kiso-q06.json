@@ -1,0 +1,333 @@
+{
+  "question_id": "radio21-maritime1-2025-09-kiso-q06",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/2/kaijyo-tu-1-kiso.pdf",
+    "answer_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/2/kaijyo-tu-1-kiso-kaito.pdf",
+    "question_data_path": "data/questions/maritime1/2025-september.json"
+  },
+  "original": {
+    "prompt": "図の交流回路のスイッチSWをOFFからONにすると、力率が0.8から0.6になった。抵抗Rと容量リアクタンスX_Cの組合せはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "9 Ω／12 Ω"
+      },
+      {
+        "label_official": "2",
+        "text": "9 Ω／18 Ω"
+      },
+      {
+        "label_official": "3",
+        "text": "9 Ω／36 Ω"
+      },
+      {
+        "label_official": "4",
+        "text": "18 Ω／12 Ω"
+      },
+      {
+        "label_official": "5",
+        "text": "18 Ω／18 Ω"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "交流の力率について、正しい組合せを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q6.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。交流の力率。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図の交流回路のスイッチエスダブリューをオーエフエフからオーエヌにすると、力率が0.8から0.6になった。抵抗Rと容量リアクタンスエックスシーの組合せはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "閉じると7オームの抵抗を迂回するスイッチです。可変部分の抵抗アールとコンデンサはスイッチの前後で回路に残ります。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。9オーム、12オーム。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q6.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。9オーム、18オーム。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q6.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。9オーム、36オーム。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q6.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。18オーム、12オーム。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q6.09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。18オーム、18オーム。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q6.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "交流の力率について、正しい組合せを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.11",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。9オーム、12オームです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q6.12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「9オーム、12オーム」という内容でした。力率は抵抗成分をインピーダンスの大きさで割った値です。力率0.8なら電圧の三角形で容量リアクタンスは抵抗の0.75倍です。開いたときは抵抗がアール足す7です。閉じて力率0.6になると容量リアクタンスはアールの3分の4倍です。2つの式を等しくしてアールは9オーム、容量リアクタンスは12オームです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q6.13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「9オーム、18オーム」という内容でした。アールイコール9オームで力率0.6となるのは エックスシーとアールイコール3分の4 のときであり、18オームでは比が2である。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q6.14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「9オーム、36オーム」という内容でした。36オームではオーエヌ時のリアクタンスがRの4倍となり、力率は0.6より小さい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q6.15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「18オーム、12オーム」という内容でした。アールイコール18オーム、エックスシーイコール12オームではオーエヌ時の力率は約0.83で、0.6にはならない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q6.16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、「18オーム、18オーム」という内容でした。Rとエックスシーが等しいとオーエヌ時の力率は平方根2分の1であり、0.6ではない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q6.17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "スイッチで変わる抵抗成分と、同じままの容量リアクタンスを区別します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "9 Ω／12 Ω",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q6.12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "9 Ω／18 Ω",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q6.13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "9 Ω／36 Ω",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q6.14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "18 Ω／12 Ω",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q6.15"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "18 Ω／18 Ω",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q6.16"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "閉じると7オームの抵抗を迂回するスイッチです。可変部分の抵抗アールとコンデンサはスイッチの前後で回路に残ります。"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/maritime1/2025/2025-09-kiso-a06.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q6.12",
+        "q6.17"
+      ],
+      "kind": "calc",
+      "title": "交流の力率",
+      "rows": [
+        [
+          "開",
+          "XC＝0.75×(R＋7)"
+        ],
+        [
+          "閉",
+          "XC＝(4/3)×R"
+        ],
+        [
+          "解",
+          "R＝9 Ω、XC＝12 Ω"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "開いたとき力率0.8",
+        "閉じたとき力率0.6",
+        "開いたときだけ7 Ω"
+      ],
+      "caption": "交流の力率の計算"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Ω",
+      "meaning": "数値の単位",
+      "reading": "オーム"
+    },
+    {
+      "literal": "4/3",
+      "meaning": "分数",
+      "reading": "3分の4"
+    },
+    {
+      "literal": "=",
+      "meaning": "等値",
+      "reading": "イコール"
+    },
+    {
+      "literal": "/",
+      "meaning": "組合せの区切り",
+      "reading": "と"
+    },
+    {
+      "literal": "R",
+      "meaning": "式または位置の記号",
+      "reading": "アール"
+    }
+  ]
+}

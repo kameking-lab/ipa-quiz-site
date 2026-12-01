@@ -1,0 +1,273 @@
+{
+  "question_id": "radio21-maritime1-2025-09-kiso-q16",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/2/kaijyo-tu-1-kiso.pdf",
+    "answer_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/2/kaijyo-tu-1-kiso-kaito.pdf",
+    "question_data_path": "data/questions/maritime1/2025-september.json"
+  },
+  "original": {
+    "prompt": "図の論理回路の真理値表として正しいものはどれか。正論理とし、入力をA、B、出力をX、Yとする。入力00、01、10、11に対するXYの順に示す。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "10／10／10／01"
+      },
+      {
+        "label_official": "2",
+        "text": "00／10／01／00"
+      },
+      {
+        "label_official": "3",
+        "text": "00／10／10／01"
+      },
+      {
+        "label_official": "4",
+        "text": "00／11／11／00"
+      },
+      {
+        "label_official": "5",
+        "text": "00／01／10／01"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "論理回路について、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q16.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。論理回路。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図の論理回路の真理値表として正しいものはどれか。正論理とし、入力をA、ビー、出力をエックス、ワイとする。入力00、01、10、11に対するエックスワイの順に示す。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "エーとビーが入力です。出力エックス側には排他的論理和の形の記号、出力ワイ側には論理積の形の記号があります。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。10、10、10、01。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q16.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。00、10、01、00。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q16.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。00、10、10、01。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q16.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。00、11、11、00。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q16.09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。00、01、10、01。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q16.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "論理回路について、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.11",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。00、10、10、01です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q16.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「00、10、10、01」という内容でした。エックスは排他的論理和、ワイは論理積である。入力が異なるときは10、両方が1なら01となる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q16.13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「10、10、10、01」という内容でした。入力がともに0のとき、エックスオーアール出力エックスもエーエヌディー出力ワイも0となる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q16.14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「00、10、01、00」という内容でした。入力を入れ替えても両方の出力は同じであり、両入力が1ならワイは1になります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q16.15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「00、11、11、00」という内容でした。入力が異なる場合にエーエヌディー出力ワイは0であり、両入力が1の場合にワイは1になります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q16.16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、「00、01、10、01」という内容でした。入力が01と10の場合は同じ出力になります。エックスは入力が異なる両方の場合に1である。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q16.17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "入力が異なるときは10、両方が1なら01となる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "10／10／10／01",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q16.13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "00／10／01／00",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q16.14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "00／10／10／01",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q16.12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "00／11／11／00",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q16.15"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "00／01／10／01",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q16.16"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "エーとビーが入力です。出力エックス側には排他的論理和の形の記号、出力ワイ側には論理積の形の記号があります。"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/maritime1/2025/2025-09-kiso-a16.png"
+  ]
+}
