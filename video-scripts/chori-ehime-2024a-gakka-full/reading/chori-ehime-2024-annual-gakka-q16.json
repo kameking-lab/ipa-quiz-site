@@ -1,0 +1,274 @@
+{
+  "question_id": "chori-ehime-2024-annual-gakka-q16",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.ehime.jp/uploaded/attachment/125992.pdf#page=6",
+    "answer_url": "https://www.pref.ehime.jp/uploaded/attachment/125994.pdf#page=1",
+    "law_reference_date": "2024-08-28"
+  },
+  "original": {
+    "prompt": "次のうち、炭水化物 1ｇあたりのエネルギー量として最も適切なものを1つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "2kcal"
+      },
+      {
+        "label_official": "2",
+        "text": "4kcal"
+      },
+      {
+        "label_official": "3",
+        "text": "8kcal"
+      },
+      {
+        "label_official": "4",
+        "text": "9kcal"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "炭水化物 1gあたりのエネルギー量について、最も適切なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。炭水化物1グラムあたりのエネルギー量。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のうち、炭水化物1グラムあたりのエネルギー量として最も適切なものを1つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。2キロカロリー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。4キロカロリー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。8キロカロリー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。9キロカロリー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "炭水化物1グラムあたりのエネルギー量について、最も適切なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。4キロカロリー。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、4キロカロリー、という内容でした。消化される炭水化物のエネルギー量は原則1グラム当たり4キロカロリーで計算します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、2キロカロリー、という内容でした。2キロカロリーは一般的な炭水化物のエネルギー換算係数より小さい。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、8キロカロリー、という内容でした。炭水化物に8キロカロリー毎グラムは使わない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、9キロカロリー、という内容でした。9キロカロリー毎グラムは一般的には脂質のエネルギー換算係数です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "消化される炭水化物のエネルギー量は原則1グラム当たり4キロカロリーで計算します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "2kcal",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "4kcal",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "8kcal",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "9kcal",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "title": "問16。炭水化物 1gあたりのエネルギー量。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "炭水化物 1gあたりのエネルギー量",
+      "rows": [
+        [
+          "2番",
+          "消化される炭水化物のエネルギー量は原則1 g当たり4 kcalで計算する"
+        ],
+        [
+          "1番",
+          "2 kcalは一般的な炭水化物のエネルギー換算係数より小さい"
+        ],
+        [
+          "3番",
+          "炭水化物に8 kcal/gは使わない"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "炭水化物 1gあたりのエネルギー量"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "g",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "グラム"
+    },
+    {
+      "literal": "kcal",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "キロカロリー"
+    }
+  ]
+}

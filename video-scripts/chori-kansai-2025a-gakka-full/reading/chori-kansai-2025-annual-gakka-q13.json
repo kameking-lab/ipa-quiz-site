@@ -1,0 +1,269 @@
+{
+  "question_id": "chori-kansai-2025-annual-gakka-q13",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kouiki-kansai.jp/material/files/group/12/chorishikenmondai7.pdf#page=8",
+    "answer_url": "https://www.kouiki-kansai.jp/material/files/group/12/chorishikenmondai7.pdf#page=28",
+    "law_reference_date": "2025-07-13"
+  },
+  "original": {
+    "prompt": "油脂類に関する記述として、誤っているものを一つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "バターは、ビタミンAを含まない。"
+      },
+      {
+        "label_official": "2",
+        "text": "オリーブ油には、カロテンが含まれる。"
+      },
+      {
+        "label_official": "3",
+        "text": "オリーブ油には、オレイン酸が多く含まれる。"
+      },
+      {
+        "label_official": "4",
+        "text": "サラダ油は、脱ろう(ウィンタリング)処理後に製品化される。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "油脂類について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。油脂類。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "油脂類に関する記述として、誤っているものを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。バターは、ビタミンエーを含まない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。オリーブ油には、カロテンが含まれる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。オリーブ油には、オレイン酸が多く含まれる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。サラダ油は、脱ろう、ウィンタリング、処理後に製品化される。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "油脂類について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。バターは、ビタミンエーを含まない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、バターは、ビタミンエーを含まない、という内容でした。バターは、乳脂肪由来の脂溶性ビタミンエーを含む。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、オリーブ油には、カロテンが含まれる、という内容でした。オリーブ油にはカロテンなどの色素が含まれる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、オリーブ油には、オレイン酸が多く含まれる、という内容でした。オリーブ油を構成する脂肪酸の中では、オレイン酸の割合が高い。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、サラダ油は、脱ろう、ウィンタリング、処理後に製品化される、という内容でした。脱ろう処理で低温時に析出する成分を除き、油が濁りにくくなります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "バターは、乳脂肪由来の脂溶性ビタミンエーを含む。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "バターは、ビタミンAを含まない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "オリーブ油には、カロテンが含まれる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "オリーブ油には、オレイン酸が多く含まれる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "サラダ油は、脱ろう(ウィンタリング)処理後に製品化される。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "title": "問13。油脂類。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "油脂類",
+      "rows": [
+        [
+          "1番",
+          "バターは、乳脂肪由来の脂溶性ビタミンAを含む"
+        ],
+        [
+          "2番",
+          "オリーブ油にはカロテンなどの色素が含まれる"
+        ],
+        [
+          "3番",
+          "オリーブ油を構成する脂肪酸の中では、オレイン酸の割合が高い"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "油脂類"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "エー"
+    }
+  ]
+}

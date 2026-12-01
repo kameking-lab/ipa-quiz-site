@@ -1,0 +1,262 @@
+{
+  "question_id": "chori-hokkaido-2024-annual-gakka-q16",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.hokkaido.lg.jp/fs/1/2/9/6/0/3/3/8/_/R6%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=6",
+    "answer_url": "https://www.pref.hokkaido.lg.jp/fs/1/2/9/6/0/3/3/3/_/03%20R6%20%E8%A7%A3%E7%AD%94.pdf#page=1",
+    "law_reference_date": "2024-08-22"
+  },
+  "original": {
+    "prompt": "食事バランスガイドについて、正しいものを1つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "「主食」「副菜」「汁物」「牛乳・乳製品」の4つに区分されている。"
+      },
+      {
+        "label_official": "2",
+        "text": "菓子・嗜好飲料については、コマの「軸」として示されている。"
+      },
+      {
+        "label_official": "3",
+        "text": "1日にとる料理の量を、「つ」または「サービングサイズ（SV）」の単位で示している。"
+      },
+      {
+        "label_official": "4",
+        "text": "1食を、「いつ」、「どれだけ」食べたら良いか目安を示すものである。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "食事バランスガイドについて、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。食事バランスガイド。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "食事バランスガイドについて、正しいものを1つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。主食、副菜、汁物、牛乳、乳製品、の4つに区分されている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。菓子、嗜好飲料については、コマの、軸、として示されている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。1日にとる料理の量を、つ、または、サービングサイズ、エス、ブイ、の単位で示している。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。1食を、いつ、どれだけ、食べたら良いか目安を示すものである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "食事バランスガイドについて、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。1日にとる料理の量を、つ、または、サービングサイズ、エス、ブイ、の単位で示している。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、1日にとる料理の量を、つ、または、サービングサイズ、エス、ブイ、の単位で示している、という内容でした。1日当たりの料理の量は、つ、エス、ブイ、で数え、料理区分ごとの目安量を表します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、主食、副菜、汁物、牛乳、乳製品、の4つに区分されている、という内容でした。主食、副菜、主菜、牛乳、乳製品、果物の5区分があります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、菓子、嗜好飲料については、コマの、軸、として示されている、という内容でした。コマの軸は水やお茶を示し、菓子、嗜好飲料はひもで表します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、1食を、いつ、どれだけ、食べたら良いか目安を示すものである、という内容でした。食事バランスガイドは1日単位の料理の組合せと量を示します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "1日当たりの料理の量は、つ、エス、ブイ、で数え、料理区分ごとの目安量を表します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "「主食」「副菜」「汁物」「牛乳・乳製品」の4つに区分されている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "菓子・嗜好飲料については、コマの「軸」として示されている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "1日にとる料理の量を、「つ」または「サービングサイズ（SV）」の単位で示している。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "1食を、「いつ」、「どれだけ」食べたら良いか目安を示すものである。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "title": "問16。食事バランスガイド。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "食事バランスガイド",
+      "rows": [
+        [
+          "3番",
+          "1日当たりの料理の量は「つ（SV）」で数え、料理区分ごとの目安量を表す"
+        ],
+        [
+          "1番",
+          "主食、副菜、主菜、牛乳・乳製品、果物の5区分がある"
+        ],
+        [
+          "2番",
+          "コマの軸は水やお茶を示し、菓子・嗜好飲料はひもで表す"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "食事バランスガイド"
+    }
+  ]
+}

@@ -1,0 +1,279 @@
+{
+  "question_id": "chori-hokkaido-2025-annual-gakka-q18",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.hokkaido.lg.jp/fs/1/2/9/6/0/3/4/1/_/%E4%BB%A4%E5%92%8C7%E5%B9%B4%E5%BA%A6%20%E5%8C%97%E6%B5%B7%E9%81%93%E8%AA%BF%E7%90%86%E5%B8%AB%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=6",
+    "answer_url": "https://www.pref.hokkaido.lg.jp/fs/1/2/9/6/0/3/4/2/_/%E4%BB%A4%E5%92%8C7%E5%B9%B4%E5%BA%A6%20%E5%8C%97%E6%B5%B7%E9%81%93%E8%AA%BF%E7%90%86%E5%B8%AB%E8%A9%A6%E9%A8%93%E8%A7%A3%E7%AD%94.pdf#page=1",
+    "law_reference_date": "2025-08-28"
+  },
+  "original": {
+    "prompt": "ビタミンに関する記述のうち、誤っているものを1つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ビタミンCは、コラーゲンの生成や鉄の吸収に関与する。"
+      },
+      {
+        "label_official": "2",
+        "text": "ビタミンKは、血液凝固因子の合成や骨の形成に関与する。"
+      },
+      {
+        "label_official": "3",
+        "text": "葉酸は、薄暗い場所での視力の保持に関与する。"
+      },
+      {
+        "label_official": "4",
+        "text": "ビタミンDは、カルシウムやリンの吸収に関与する。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "ビタミンについて、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。ビタミン。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ビタミンに関する記述のうち、誤っているものを1つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ビタミンシーは、コラーゲンの生成や鉄の吸収に関与する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ビタミンケーは、血液凝固因子の合成や骨の形成に関与する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。葉酸は、薄暗い場所での視力の保持に関与する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ビタミンディーは、カルシウムやリンの吸収に関与する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ビタミンについて、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。葉酸は、薄暗い場所での視力の保持に関与する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、葉酸は、薄暗い場所での視力の保持に関与する、という内容でした。暗い場所での視覚に必要なのはビタミンエーで、葉酸は主に核酸合成などに関わります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、ビタミンシーは、コラーゲンの生成や鉄の吸収に関与する、という内容でした。ビタミンシーはコラーゲン合成に必要で、非ヘム鉄の吸収も助ける。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、ビタミンケーは、血液凝固因子の合成や骨の形成に関与する、という内容でした。凝固とは、液体などが固まることです。ビタミンケーは、血液凝固因子や骨に関係するたんぱく質の機能に関わります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、ビタミンディーは、カルシウムやリンの吸収に関与する、という内容でした。活性型ビタミンディーは腸管でのカルシウムやリンの吸収を促進します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "暗い場所での視覚に必要なのはビタミンエーで、葉酸は主に核酸合成などに関わります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ビタミンCは、コラーゲンの生成や鉄の吸収に関与する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ビタミンKは、血液凝固因子の合成や骨の形成に関与する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "葉酸は、薄暗い場所での視力の保持に関与する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ビタミンDは、カルシウムやリンの吸収に関与する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "title": "問18。ビタミン。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "ビタミン",
+      "rows": [
+        [
+          "3番",
+          "暗い場所での視覚に必要なのはビタミンAで、葉酸は主に核酸合成などに関わる"
+        ],
+        [
+          "1番",
+          "ビタミンCはコラーゲン合成に必要で、非ヘム鉄の吸収も助ける"
+        ],
+        [
+          "2番",
+          "ビタミンKは、血液凝固因子や骨に関係するたんぱく質の機能に関わる"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "ビタミン"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "C",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "シー"
+    },
+    {
+      "literal": "K",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "ケー"
+    },
+    {
+      "literal": "D",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "ディー"
+    }
+  ]
+}

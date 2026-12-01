@@ -1,0 +1,269 @@
+{
+  "question_id": "chori-kansai-2023-annual-gakka-q55",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kouiki-kansai.jp/material/files/group/12/05c-mondai.pdf#page=23",
+    "answer_url": "https://www.kouiki-kansai.jp/material/files/group/12/05c-mondai.pdf#page=26",
+    "law_reference_date": "2023-07-09"
+  },
+  "original": {
+    "prompt": "我が国で標準化されている、計量カップ及び計量スプーンに関する記述について、正しいものの組合せを一つ選べ。\nア 計量カップは、180mL である。\nイ 小さじは、5mL である。\nウ 大さじは、15mL である。\nエ 米用のカップは、300mL である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ア、イ"
+      },
+      {
+        "label_official": "2",
+        "text": "ア、エ"
+      },
+      {
+        "label_official": "3",
+        "text": "イ、ウ"
+      },
+      {
+        "label_official": "4",
+        "text": "ウ、エ"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "計量カップと計量スプーンについて、正しい組合せを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問55。計量カップと計量スプーン。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "我が国で標準化されている、計量カップ及び計量スプーンに関する記述について、正しいものの組合せを一つ選べ。記述ア。計量カップは、180ミリリットル、である。記述イ。小さじは、5ミリリットル、である。記述ウ。大さじは、15ミリリットル、である。記述エ。米用のカップは、300ミリリットル、である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ア、イ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ア、エ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。イ、ウ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ウ、エ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "計量カップと計量スプーンについて、正しい組合せを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。イ、ウ。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、イ、ウ、という内容でした。調理で用いる小さじは5ミリリットル、大さじは15ミリリットルです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、ア、イ、という内容でした。小さじ5ミリリットルは合うが、通常の計量カップは200ミリリットルです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、ア、エ、という内容でした。通常の計量カップは200ミリリットルで、米用の計量カップは180ミリリットルです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、ウ、エ、という内容でした。大さじは15ミリリットルだが、米1合の計量カップは180ミリリットルです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "調理で用いる小さじは5ミリリットル、大さじは15ミリリットルです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ア、イ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ア、エ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "イ、ウ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ウ、エ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "title": "問55。計量カップと計量スプーン。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "計量カップと計量スプーン",
+      "rows": [
+        [
+          "3番",
+          "調理で用いる小さじは5 mL、大さじは15 mLである"
+        ],
+        [
+          "1番",
+          "小さじ5 mLは合うが、通常の計量カップは200 mLである"
+        ],
+        [
+          "2番",
+          "通常の計量カップは200 mLで、米用の計量カップは180 mLである"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "計量カップと計量スプーン"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mL",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "ミリリットル"
+    }
+  ]
+}

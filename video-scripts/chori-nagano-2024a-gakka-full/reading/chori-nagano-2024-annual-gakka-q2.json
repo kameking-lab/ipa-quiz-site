@@ -1,0 +1,262 @@
+{
+  "question_id": "chori-nagano-2024-annual-gakka-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.nagano.lg.jp/shokusei/sangyo/shiken/chorishi/documents/6chtest.pdf#page=1",
+    "answer_url": "https://www.pref.nagano.lg.jp/shokusei/sangyo/shiken/chorishi/documents/6chseitou.pdf#page=1",
+    "law_reference_date": "2024-09-11"
+  },
+  "original": {
+    "prompt": "次の令和元年の人口動態統計における死因別死亡率の上位3つの組み合わせのうち、正しいものはどれか。1位 2位 3位",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "悪性新生物（腫瘍） ― 脳血管障害 ― 自殺"
+      },
+      {
+        "label_official": "2",
+        "text": "心疾患（高血圧性を除く）― 不慮の事故 ― 脳血管障害"
+      },
+      {
+        "label_official": "3",
+        "text": "悪性新生物（腫瘍） ― 心疾患（高血圧性を除く）― 老衰"
+      },
+      {
+        "label_official": "4",
+        "text": "心疾患（高血圧性を除く）― 脳血管疾患 ― 自殺"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "令和元年の死因別死亡率について、正しい組み合わせを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。令和元年の死因別死亡率。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の令和元年の人口動態統計における死因別死亡率の上位3つの組み合わせのうち、正しいものはどれか。1位2位3位。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。悪性新生物、腫瘍、組み合わせは、脳血管障害、組み合わせは、自殺。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。心疾患、高血圧性を除く、不慮の事故、組み合わせは、脳血管障害。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。悪性新生物、腫瘍、組み合わせは、心疾患、高血圧性を除く、老衰。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。心疾患、高血圧性を除く、脳血管疾患、組み合わせは、自殺。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "令和元年の死因別死亡率について、正しい組み合わせを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。悪性新生物、腫瘍、組み合わせは、心疾患、高血圧性を除く、老衰。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、悪性新生物、腫瘍、組み合わせは、心疾患、高血圧性を除く、老衰、という内容でした。2019年の死因別死亡率は悪性新生物、心疾患、老衰の順だった。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、悪性新生物、腫瘍、組み合わせは、脳血管障害、組み合わせは、自殺、という内容でした。悪性新生物は最多だが、脳血管疾患や自殺は上位3位に入らない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、心疾患、高血圧性を除く、不慮の事故、組み合わせは、脳血管障害、という内容でした。心疾患は2位で、1位は悪性新生物です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、心疾患、高血圧性を除く、脳血管疾患、組み合わせは、自殺、という内容でした。脳血管疾患と自殺は上位3位には含まれていない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "2019年の死因別死亡率は悪性新生物、心疾患、老衰の順だった。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "悪性新生物（腫瘍） ― 脳血管障害 ― 自殺",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "心疾患（高血圧性を除く）― 不慮の事故 ― 脳血管障害",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "悪性新生物（腫瘍） ― 心疾患（高血圧性を除く）― 老衰",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "心疾患（高血圧性を除く）― 脳血管疾患 ― 自殺",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "title": "問2。令和元年の死因別死亡率。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "令和元年の死因別死亡率",
+      "rows": [
+        [
+          "3番",
+          "2019年の死因別死亡率は悪性新生物、心疾患、老衰の順だった"
+        ],
+        [
+          "1番",
+          "悪性新生物は最多だが、脳血管疾患や自殺は上位3位に入らない"
+        ],
+        [
+          "2番",
+          "心疾患は2位で、1位は悪性新生物である"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "令和元年の死因別死亡率"
+    }
+  ]
+}

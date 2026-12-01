@@ -1,0 +1,269 @@
+{
+  "question_id": "chori-kansai-2025-annual-gakka-q35",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kouiki-kansai.jp/material/files/group/12/chorishikenmondai7.pdf#page=16",
+    "answer_url": "https://www.kouiki-kansai.jp/material/files/group/12/chorishikenmondai7.pdf#page=28",
+    "law_reference_date": "2025-07-13"
+  },
+  "original": {
+    "prompt": "消毒に関する記述について、正しいものを一つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "逆性石けんは、洗浄力は非常に強いが、殺菌力は弱い。"
+      },
+      {
+        "label_official": "2",
+        "text": "紫外線殺菌灯による消毒は、照射表面のみならず、影の部分にも効果がある。"
+      },
+      {
+        "label_official": "3",
+        "text": "アルコールによる消毒は、濃度が約 70％の溶液より 100％のものの方が強い効果を持つ。"
+      },
+      {
+        "label_official": "4",
+        "text": "次亜塩素酸ナトリウム溶液は、時間の経過や日光によって効力が減少する。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "消毒について、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問35。消毒。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "消毒に関する記述について、正しいものを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。逆性石けんは、洗浄力は非常に強いが、殺菌力は弱い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。紫外線殺菌灯による消毒は、照射表面のみならず、影の部分にも効果がある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。アルコールによる消毒は、濃度が約70パーセントの溶液より100パーセントのものの方が強い効果を持つ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。次亜塩素酸ナトリウム溶液は、時間の経過や日光によって効力が減少する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "消毒について、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。次亜塩素酸ナトリウム溶液は、時間の経過や日光によって効力が減少する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、次亜塩素酸ナトリウム溶液は、時間の経過や日光によって効力が減少する、という内容でした。次亜塩素酸ナトリウムは保存中に分解し、光が当たると有効塩素が減りやすい。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、逆性石けんは、洗浄力は非常に強いが、殺菌力は弱い、という内容でした。逆性石けんは洗浄力よりも殺菌、消毒作用を利用します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、紫外線殺菌灯による消毒は、照射表面のみならず、影の部分にも効果がある、という内容でした。紫外線は照射されない影の部分には届かず、消毒の効果が得られにくい。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、アルコールによる消毒は、濃度が約70パーセントの溶液より100パーセントのものの方が強い効果を持つ、という内容でした。アルコールは適量の水を含む濃度のほうが消毒に適します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "次亜塩素酸ナトリウムは保存中に分解し、光が当たると有効塩素が減りやすい。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "逆性石けんは、洗浄力は非常に強いが、殺菌力は弱い。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "紫外線殺菌灯による消毒は、照射表面のみならず、影の部分にも効果がある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "アルコールによる消毒は、濃度が約 70％の溶液より 100％のものの方が強い効果を持つ。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "次亜塩素酸ナトリウム溶液は、時間の経過や日光によって効力が減少する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ],
+  "title": "問35。消毒。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "消毒",
+      "rows": [
+        [
+          "4番",
+          "次亜塩素酸ナトリウムは保存中に分解し、光が当たると有効塩素が減りやすい"
+        ],
+        [
+          "1番",
+          "逆性石けんは洗浄力よりも殺菌・消毒作用を利用する"
+        ],
+        [
+          "2番",
+          "紫外線は照射されない影の部分には届かず、消毒の効果が得られにくい"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "消毒"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "％",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "パーセント"
+    }
+  ]
+}

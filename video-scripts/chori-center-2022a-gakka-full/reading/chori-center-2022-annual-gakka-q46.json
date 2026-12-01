@@ -1,0 +1,262 @@
+{
+  "question_id": "chori-center-2022-annual-gakka-q46",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.gifu.lg.jp/uploaded/attachment/425080.pdf#page=14",
+    "answer_url": "https://www.pref.gifu.lg.jp/uploaded/attachment/425081.pdf#page=1",
+    "law_reference_date": "2022-10-29"
+  },
+  "original": {
+    "prompt": "大量調理に関する記述について、正しいものを一つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "炒め物は、高温短時間で均一に加熱できるので、大量調理に最適である。"
+      },
+      {
+        "label_official": "2",
+        "text": "大量調理は、少量の調理に比べ、水分蒸発量は多い。"
+      },
+      {
+        "label_official": "3",
+        "text": "和え物は、味がしみ込むのに時間がかかるので、早めに調味液と和える。"
+      },
+      {
+        "label_official": "4",
+        "text": "大量に煮物をすると、煮汁が少ないため煮くずれしやすい。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "大量調理について、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問46。大量調理。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "大量調理に関する記述について、正しいものを一つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。炒め物は、高温短時間で均一に加熱できるので、大量調理に最適である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。大量調理は、少量の調理に比べ、水分蒸発量は多い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。和え物は、味がしみ込むのに時間がかかるので、早めに調味液と和える。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。大量に煮物をすると、煮汁が少ないため煮くずれしやすい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "大量調理について、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。大量に煮物をすると、煮汁が少ないため煮くずれしやすい。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、大量に煮物をすると、煮汁が少ないため煮くずれしやすい、という内容でした。大量に煮るときは煮汁を相対的に減らす。鍋の中で下方の食材に荷重がかかるなどして煮くずれしやすいです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、炒め物は、高温短時間で均一に加熱できるので、大量調理に最適である、という内容でした。大量の食材を一度に炒めると鍋の温度が下がり、均一に加熱しにくいです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、大量調理は、少量の調理に比べ、水分蒸発量は多い、という内容でした。大量調理では、食材量に対する蒸発面積の比が小さいため、相対的な蒸発量は減ります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、和え物は、味がしみ込むのに時間がかかるので、早めに調味液と和える、という内容でした。早く和えると食材から水が出て味が薄まるため、提供の直前に合わせる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "鍋の中で下方の食材に荷重がかかるなどして煮くずれしやすいです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "炒め物は、高温短時間で均一に加熱できるので、大量調理に最適である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "大量調理は、少量の調理に比べ、水分蒸発量は多い。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "和え物は、味がしみ込むのに時間がかかるので、早めに調味液と和える。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "大量に煮物をすると、煮汁が少ないため煮くずれしやすい。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ],
+  "title": "問46。大量調理。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "大量調理",
+      "rows": [
+        [
+          "4番",
+          "大量に煮るときは煮汁を相対的に減らす"
+        ],
+        [
+          "1番",
+          "大量の食材を一度に炒めると鍋の温度が下がり、均一に加熱しにくい"
+        ],
+        [
+          "2番",
+          "大量調理では、食材量に対する蒸発面積の比が小さいため、相対的な蒸発量は減る"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "大量調理"
+    }
+  ]
+}

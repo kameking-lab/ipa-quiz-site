@@ -1,0 +1,274 @@
+{
+  "question_id": "chori-hokkaido-2025-annual-gakka-q54",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.hokkaido.lg.jp/fs/1/2/9/6/0/3/4/1/_/%E4%BB%A4%E5%92%8C7%E5%B9%B4%E5%BA%A6%20%E5%8C%97%E6%B5%B7%E9%81%93%E8%AA%BF%E7%90%86%E5%B8%AB%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=13",
+    "answer_url": "https://www.pref.hokkaido.lg.jp/fs/1/2/9/6/0/3/4/2/_/%E4%BB%A4%E5%92%8C7%E5%B9%B4%E5%BA%A6%20%E5%8C%97%E6%B5%B7%E9%81%93%E8%AA%BF%E7%90%86%E5%B8%AB%E8%A9%A6%E9%A8%93%E8%A7%A3%E7%AD%94.pdf#page=1",
+    "law_reference_date": "2025-08-28"
+  },
+  "original": {
+    "prompt": "魚介類に関する記述のうち、正しいものを1つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "白身魚は加熱するとかたくなる。一方、赤身魚は加熱時にそれほどかたくならず、煮魚では身のくずれや割れが生じやすい。"
+      },
+      {
+        "label_official": "2",
+        "text": "煮魚は、煮汁を多くし、煮立つ前に魚を入れることでうま味の溶出を防ぐことができる。"
+      },
+      {
+        "label_official": "3",
+        "text": "焼き魚は、焼く20～30分前に、魚の1～2％の食塩をまぶすことで、魚体表面のたんぱく質を溶かすと同時に、焼いたときの表面の熱凝固を助ける。"
+      },
+      {
+        "label_official": "4",
+        "text": "酢じめは、魚肉を食塩で締めた後、食酢に浸して肉質をやわらかくする方法である。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "魚介類について、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問54。魚介類。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "魚介類に関する記述のうち、正しいものを1つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。白身魚は加熱するとかたくなる。一方、赤身魚は加熱時にそれほどかたくならず、煮魚では身のくずれや割れが生じやすい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。煮魚は、煮汁を多くし、煮立つ前に魚を入れることでうま味の溶出を防ぐことができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。焼き魚は、焼く20から30分前に、魚の1から2パーセントの食塩をまぶすことで、魚体表面のたんぱく質を溶かすと同時に、焼いたときの表面の熱凝固を助ける。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。酢じめは、魚肉を食塩で締めた後、食酢に浸して肉質をやわらかくする方法である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "魚介類について、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。魚体表面のたんぱく質を溶かすと同時に、焼いたときの表面の熱凝固を助ける。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、魚体表面のたんぱく質を溶かすと同時に、焼いたときの表面の熱凝固を助ける、という内容でした。凝固とは、液体などが固まることです。焼く前の振り塩は魚の表面のたんぱく質などに作用し、表面の熱凝固を助ける。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、白身魚は加熱するとかたくなる。一方、赤身魚は加熱時にそれほどかたくならず、煮魚では身のくずれや割れが生じやすい、という内容でした。赤身魚は加熱で身が締まりやすく、白身魚は身が割れたりくずれたりしやすい場合があります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、煮魚は、煮汁を多くし、煮立つ前に魚を入れることでうま味の溶出を防ぐことができる、という内容でした。煮魚では煮汁が煮立ってから魚を入れ、表面をすばやく加熱する方法が一般的です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、酢じめは、魚肉を食塩で締めた後、食酢に浸して肉質をやわらかくする方法である、という内容でした。酢じめは、塩を当ててから食酢に浸すことで魚肉を引き締める。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "焼く前の振り塩は魚の表面のたんぱく質などに作用し、表面の熱凝固を助ける。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "白身魚は加熱するとかたくなる。一方、赤身魚は加熱時にそれほどかたくならず、煮魚では身のくずれや割れが生じやすい。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "煮魚は、煮汁を多くし、煮立つ前に魚を入れることでうま味の溶出を防ぐことができる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "焼き魚は、焼く20～30分前に、魚の1～2％の食塩をまぶすことで、魚体表面のたんぱく質を溶かすと同時に、焼いたときの表面の熱凝固を助ける。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "酢じめは、魚肉を食塩で締めた後、食酢に浸して肉質をやわらかくする方法である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "title": "問54。魚介類。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "魚介類",
+      "rows": [
+        [
+          "3番",
+          "焼く前の振り塩は魚の表面のたんぱく質などに作用し、表面の熱凝固を助ける"
+        ],
+        [
+          "1番",
+          "赤身魚は加熱で身が締まりやすく、白身魚は身が割れたりくずれたりしやすい場合がある"
+        ],
+        [
+          "2番",
+          "煮魚では煮汁が煮立ってから魚を入れ、表面をすばやく加熱する方法が一般的である"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "魚介類"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "％",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "～",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "から"
+    }
+  ]
+}

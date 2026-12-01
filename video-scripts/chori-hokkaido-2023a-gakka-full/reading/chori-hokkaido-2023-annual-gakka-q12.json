@@ -1,0 +1,262 @@
+{
+  "question_id": "chori-hokkaido-2023-annual-gakka-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.hokkaido.lg.jp/fs/1/2/9/6/0/3/3/7/_/R5%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=5",
+    "answer_url": "https://www.pref.hokkaido.lg.jp/fs/1/2/9/6/0/3/3/6/_/R5%20%E8%A7%A3%E7%AD%94.pdf#page=1",
+    "law_reference_date": "2023-08-29"
+  },
+  "original": {
+    "prompt": "次の食品の流通に関する記述のうち、誤っているものを1つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "輸入の多い日本ではフード・マイレージの数値は低い。"
+      },
+      {
+        "label_official": "2",
+        "text": "食品が産地の周辺で消費されることを地産地消という。"
+      },
+      {
+        "label_official": "3",
+        "text": "食品は、収穫あるいは加工された瞬間から栄養成分の低下や変色等の品質劣化が始まる。"
+      },
+      {
+        "label_official": "4",
+        "text": "トレーサビリティによって、食品事故等の原因究明や商品回収を円滑に行うことができる。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "食品の流通について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。食品の流通。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の食品の流通に関する記述のうち、誤っているものを1つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。輸入の多い日本ではフード、マイレージの数値は低い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。食品が産地の周辺で消費されることを地産地消という。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。食品は、収穫あるいは加工された瞬間から栄養成分の低下や変色等の品質劣化が始まる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。トレーサビリティによって、食品事故等の原因究明や商品回収を円滑に行うことができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "食品の流通について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。輸入の多い日本ではフード、マイレージの数値は低い。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、輸入の多い日本ではフード、マイレージの数値は低い、という内容でした。日本は食料の輸入量が多く、輸送距離も長いため、フード、マイレージが大きい。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、食品が産地の周辺で消費されることを地産地消という、という内容でした。地域で生産した農林水産物をその地域で消費することを地産地消という。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、食品は、収穫あるいは加工された瞬間から栄養成分の低下や変色等の品質劣化が始まる、という内容でした。収穫や加工の後も酵素作用や酸化などにより成分や色、風味が変わり得る。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、トレーサビリティによって、食品事故等の原因究明や商品回収を円滑に行うことができる、という内容でした。原料と製品の移動を記録しておくと、事故時の追跡や商品回収がしやすくなります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "日本は食料の輸入量が多く、輸送距離も長いため、フード、マイレージが大きい。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "輸入の多い日本ではフード・マイレージの数値は低い。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "食品が産地の周辺で消費されることを地産地消という。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "食品は、収穫あるいは加工された瞬間から栄養成分の低下や変色等の品質劣化が始まる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "トレーサビリティによって、食品事故等の原因究明や商品回収を円滑に行うことができる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "title": "問12。食品の流通。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "食品の流通",
+      "rows": [
+        [
+          "1番",
+          "日本は食料の輸入量が多く、輸送距離も長いため、フード・マイレージが大きい"
+        ],
+        [
+          "2番",
+          "地域で生産した農林水産物をその地域で消費することを地産地消という"
+        ],
+        [
+          "3番",
+          "収穫や加工の後も酵素作用や酸化などにより成分や色、風味が変わり得る"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "食品の流通"
+    }
+  ]
+}

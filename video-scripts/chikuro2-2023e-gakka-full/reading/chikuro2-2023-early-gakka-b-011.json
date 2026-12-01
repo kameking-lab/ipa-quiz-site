@@ -1,0 +1,279 @@
+{
+  "question_id": "chikuro2-2023-early-gakka-b-011",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B61-%E7%AF%89%E7%82%89%EF%BC%88%E7%AF%89%E7%82%89%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=5",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B61-%E7%AF%89%E7%82%89%EF%BC%88%E7%AF%89%E7%82%89%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "築炉工事に使用する空気源設備に関する記述として、適切でないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "空気分配器は、多数の取り口を必要とする場合に使用する。"
+      },
+      {
+        "label_official": "ロ",
+        "text": "空気源としては、工場内設備と移動式コンプレッサがある。"
+      },
+      {
+        "label_official": "ハ",
+        "text": "空気圧は、1～1.5MPa(10～15kgf/cm²)が適している。"
+      },
+      {
+        "label_official": "ニ",
+        "text": "所要空気量は、使用する器工具によって異なる。"
+      }
+    ],
+    "answer_official_label": "ハ",
+    "question_label_official": "B群 11"
+  },
+  "ask": {
+    "text": "空気源設備について、適切でないものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。空気源設備。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "築炉工事に使用する空気源設備に関する記述として、適切でないものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。空気分配器は、多数の取り口を必要とする場合に使用する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。空気源としては、工場内設備と移動式コンプレッサがある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。空気圧は、1から1.5メガパスカル、10から15重量キログラム毎平方センチメートル、が適している。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。所要空気量は、使用する器工具によって異なる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "空気源設備について、適切でないものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ハ]",
+      "say": "正解はハ。空気圧は、1から1.5メガパスカル、10から15重量キログラム毎平方センチメートル、が適している。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハは、空気圧は、1から1.5メガパスカル、10から15重量キログラム毎平方センチメートル、が適している、という内容でした。築炉とは、高い温度で使う炉を造ったり直したりする作業です。この圧力は一般的な築炉用空気工具の設定として高過ぎる。工具の仕様に合う圧力で使用します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、空気分配器は、多数の取り口を必要とする場合に使用する、という内容でした。複数の空気工具へ分岐して供給する際に空気分配器を用います。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロは、空気源としては、工場内設備と移動式コンプレッサがある、という内容でした。固定された工場設備からの供給と、移動式コンプレッサによる供給があります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニは、所要空気量は、使用する器工具によって異なる、という内容でした。器工具ごとに必要な空気量が異なるため、使用する器工具の所要量に合わせて空気源を選ぶ。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "工具の仕様に合う圧力で使用します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "空気分配器は、多数の取り口を必要とする場合に使用する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "空気源としては、工場内設備と移動式コンプレッサがある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "correct",
+      "judgement_span": "空気圧は、1～1.5MPa(10～15kgf/cm²)が適している。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "所要空気量は、使用する器工具によって異なる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "title": "問11。空気源設備。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "空気源設備",
+      "rows": [
+        [
+          "ハ",
+          "この圧力は一般的な築炉用空気工具の設定として高過ぎる"
+        ],
+        [
+          "イ",
+          "複数の空気工具へ分岐して供給する際に空気分配器を用いる"
+        ],
+        [
+          "ロ",
+          "固定された工場設備からの供給と、移動式コンプレッサによる供給がある"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "空気源設備"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "～",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "から"
+    },
+    {
+      "literal": "kgf",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "重量キログラム"
+    },
+    {
+      "literal": "MPa",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "メガパスカル"
+    }
+  ]
+}

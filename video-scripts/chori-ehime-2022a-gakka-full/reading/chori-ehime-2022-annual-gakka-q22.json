@@ -1,0 +1,262 @@
+{
+  "question_id": "chori-ehime-2022-annual-gakka-q22",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.ehime.jp/uploaded/attachment/104178.pdf#page=7",
+    "answer_url": "https://www.pref.ehime.jp/uploaded/attachment/104183.pdf#page=1",
+    "law_reference_date": "2022-08-03"
+  },
+  "original": {
+    "prompt": "栄養素の吸収に関する次の記述のうち、適切でないものを1つ選びなさい",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "中鎖脂肪酸（ＭＣＦＡ）は、小腸で吸収され、リンパ管を通って肝臓に運ばれる。"
+      },
+      {
+        "label_official": "2",
+        "text": "たんぱく質は、低分子のアミノ酸などに分解されて、小腸壁から吸収され、門脈を通って肝臓に運ばれる。"
+      },
+      {
+        "label_official": "3",
+        "text": "脂溶性ビタミンは、脂質とともに吸収される。"
+      },
+      {
+        "label_official": "4",
+        "text": "鉄は、小腸で吸収されるが、3価鉄より2価鉄の方が吸収されやすい。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "栄養素の吸収について、適切でないものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。栄養素の吸収。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "栄養素の吸収に関する次の記述のうち、適切でないものを1つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。中鎖脂肪酸、エム、シー、エフ、エー、は、小腸で吸収され、リンパ管を通って肝臓に運ばれる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。たんぱく質は、低分子のアミノ酸などに分解されて、小腸壁から吸収され、門脈を通って肝臓に運ばれる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。脂溶性ビタミンは、脂質とともに吸収される。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。鉄は、小腸で吸収されるが、3価鉄より2価鉄の方が吸収されやすい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "栄養素の吸収について、適切でないものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。中鎖脂肪酸、エム、シー、エフ、エー、は、小腸で吸収され、リンパ管を通って肝臓に運ばれる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、中鎖脂肪酸、エム、シー、エフ、エー、は、小腸で吸収され、リンパ管を通って肝臓に運ばれる、という内容でした。中鎖脂肪酸の多くは小腸から門脈に入って肝臓へ運ばれる。リンパ経由は長鎖脂肪酸が主です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、たんぱく質は、低分子のアミノ酸などに分解されて、小腸壁から吸収され、門脈を通って肝臓に運ばれる、という内容でした。たんぱく質はアミノ酸などに分解され、吸収後は門脈を経て肝臓に運ばれる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、脂溶性ビタミンは、脂質とともに吸収される、という内容でした。ビタミンエー、ディー、イー、ケーなどは、消化された脂質とともに吸収されます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、鉄は、小腸で吸収されるが、3価鉄より2価鉄の方が吸収されやすい、という内容でした。非ヘム鉄は、三価鉄より二価鉄の方が小腸で吸収されやすいです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "リンパ経由は長鎖脂肪酸が主です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "中鎖脂肪酸（ＭＣＦＡ）は、小腸で吸収され、リンパ管を通って肝臓に運ばれる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "たんぱく質は、低分子のアミノ酸などに分解されて、小腸壁から吸収され、門脈を通って肝臓に運ばれる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "脂溶性ビタミンは、脂質とともに吸収される。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "鉄は、小腸で吸収されるが、3価鉄より2価鉄の方が吸収されやすい。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "title": "問22。栄養素の吸収。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "栄養素の吸収",
+      "rows": [
+        [
+          "1番",
+          "中鎖脂肪酸の多くは小腸から門脈に入って肝臓へ運ばれる"
+        ],
+        [
+          "2番",
+          "たんぱく質はアミノ酸などに分解され、吸収後は門脈を経て肝臓に運ばれる"
+        ],
+        [
+          "3番",
+          "ビタミンA、D、E、Kなどは、消化された脂質とともに吸収される"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "栄養素の吸収"
+    }
+  ]
+}

@@ -1,0 +1,269 @@
+{
+  "question_id": "chori-kanagawa-2024-round2-gakka-q21",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.kanagawa.jp/documents/5214/r6_2_mondai.pdf#page=8",
+    "answer_url": "https://www.pref.kanagawa.jp/documents/5214/r6_2_kaitou.pdf#page=1",
+    "law_reference_date": "2024-11-03"
+  },
+  "original": {
+    "prompt": "次のうち、炭水化物とそれに作用する消化酵素、その酵素による分解後の物質の組合せとして、正しいものを1つ選びなさい。炭水化物 消化酵素 分解後の物質",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "麦芽糖 ――― リパーゼ ――― ブドウ糖+ガラクトース"
+      },
+      {
+        "label_official": "2",
+        "text": "ショ糖 ――― スクラーゼ ――― ブドウ糖+果糖"
+      },
+      {
+        "label_official": "3",
+        "text": "乳糖 ――― マルターゼ ――― 果糖+ガラクトース"
+      },
+      {
+        "label_official": "4",
+        "text": "でんぷん ――― ラクターゼ ――― ブドウ糖+ブドウ糖"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "炭水化物の消化について、正しい組合せを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。炭水化物の消化。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のうち、炭水化物とそれに作用する消化酵素、その酵素による分解後の物質の組合せとして、正しいものを1つ選びなさい。炭水化物消化酵素分解後の物質。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。麦芽糖、組み合わせは、リパーゼ、組み合わせは、ブドウ糖プラスガラクトース。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ショ糖、組み合わせは、スクラーゼ、組み合わせは、ブドウ糖プラス果糖。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。乳糖、組み合わせは、マルターゼ、組み合わせは、果糖プラスガラクトース。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。でんぷん、組み合わせは、ラクターゼ、組み合わせは、ブドウ糖プラスブドウ糖。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "炭水化物の消化について、正しい組合せを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。ショ糖、組み合わせは、スクラーゼ、組み合わせは、ブドウ糖プラス果糖。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、ショ糖、組み合わせは、スクラーゼ、組み合わせは、ブドウ糖プラス果糖、という内容でした。ショ糖はスクラーゼの作用で、ブドウ糖と果糖に分解されます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、麦芽糖、組み合わせは、リパーゼ、組み合わせは、ブドウ糖プラスガラクトース、という内容でした。麦芽糖はマルターゼによって、ブドウ糖2分子に分解されます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、乳糖、組み合わせは、マルターゼ、組み合わせは、果糖プラスガラクトース、という内容でした。乳糖はラクターゼでブドウ糖とガラクトースに分かれる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、でんぷん、組み合わせは、ラクターゼ、組み合わせは、ブドウ糖プラスブドウ糖、という内容でした。アミラーゼとは、でんぷんを分解する酵素です。でんぷんにはアミラーゼが作用します。ラクターゼが作用するのは乳糖です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ショ糖はスクラーゼの作用で、ブドウ糖と果糖に分解されます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "麦芽糖 ――― リパーゼ ――― ブドウ糖+ガラクトース",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "ショ糖 ――― スクラーゼ ――― ブドウ糖+果糖",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "乳糖 ――― マルターゼ ――― 果糖+ガラクトース",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "でんぷん ――― ラクターゼ ――― ブドウ糖+ブドウ糖",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "title": "問21。炭水化物の消化。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "炭水化物の消化",
+      "rows": [
+        [
+          "2番",
+          "ショ糖はスクラーゼの作用で、ブドウ糖と果糖に分解される"
+        ],
+        [
+          "1番",
+          "麦芽糖はマルターゼによって、ブドウ糖2分子に分解される"
+        ],
+        [
+          "3番",
+          "乳糖はラクターゼでブドウ糖とガラクトースに分かれる"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "炭水化物の消化"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "+",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "プラス"
+    }
+  ]
+}

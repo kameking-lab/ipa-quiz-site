@@ -1,0 +1,232 @@
+{
+  "question_id": "chizai3-2025-july-gakka-q6",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei-info-ip-edu.org/library/pdf/250713_3Q_g.pdf",
+    "answer_url": "https://www.kentei-info-ip-edu.org/library/pdf/250713_3Q_g.pdf",
+    "law_reference_date": "2025-01-01"
+  },
+  "original": {
+    "prompt": "ア～ウを比較して、特許権の設定登録、存続期間に関して、最も適切と考えられるものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "特許権の存続期間を延長しようとする場合には、存続期間更新届を提出しなければならない。"
+      },
+      {
+        "label_official": "イ",
+        "text": "特許権は、原則として特許料の納付があった日から20年間存続する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "特許権の設定登録を受けるためには、第1年から第3年までの特許料の納付が必要である。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "特許権の設定登録、存続期間について、最も適切なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。特許権の設定登録、存続期間。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アからウまでを比較して、特許権の設定登録、存続期間に関して、最も適切と考えられるものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。特許権の存続期間を延長しようとする場合には、存続期間更新届を提出しなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。特許権は、原則として特許料の納付があった日から20年間存続する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。特許権の設定登録を受けるためには、第1年から第3年までの特許料の納付が必要である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "特許権の設定登録、存続期間について、最も適切なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s07",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。特許権の設定登録を受けるためには、第1年から第3年までの特許料の納付が必要である。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s08",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、特許権の設定登録を受けるためには、第1年から第3年までの特許料の納付が必要である、という内容でした。設定登録とは、権利が生じるように公的な原簿へ登録することです。特許の設定登録には、第1年分から第3年分までの特許料の一括納付が必要です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、特許権の存続期間を延長しようとする場合には、存続期間更新届を提出しなければならない、という内容でした。延長を受ける場合は、所定の要件の下で存続期間の延長登録の出願をします。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、特許権は、原則として特許料の納付があった日から20年間存続する、という内容でした。原則として特許出願日から20年であり、特許料の納付日は存続期間の起点ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "特許の設定登録には、第1年分から第3年分までの特許料の一括納付が必要です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "特許権の存続期間を延長しようとする場合には、存続期間更新届を提出しなければならない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "特許権は、原則として特許料の納付があった日から20年間存続する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "特許権の設定登録を受けるためには、第1年から第3年までの特許料の納付が必要である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s08"
+    }
+  ],
+  "title": "問6。特許権の設定登録、存続期間。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s08",
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "特許権の設定登録、存続期間",
+      "rows": [
+        [
+          "ウ",
+          "特許の設定登録には、第1年分から第3年分までの特許料の一括納付が必要である"
+        ],
+        [
+          "ア",
+          "延長を受ける場合は、所定の要件の下で存続期間の延長登録の出願をする"
+        ],
+        [
+          "イ",
+          "原則として特許出願日から20年であり、特許料の納付日は存続期間の起点ではない"
+        ]
+      ],
+      "active": {
+        "s08": 0,
+        "s09": 1,
+        "s10": 2
+      },
+      "caption": "特許権の設定登録、存続期間"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "～",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "から"
+    }
+  ]
+}

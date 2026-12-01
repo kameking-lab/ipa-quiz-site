@@ -1,0 +1,279 @@
+{
+  "question_id": "chori-kanagawa-2024-round2-gakka-q30",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.kanagawa.jp/documents/5214/r6_2_mondai.pdf#page=11",
+    "answer_url": "https://www.pref.kanagawa.jp/documents/5214/r6_2_kaitou.pdf#page=1",
+    "law_reference_date": "2024-11-03"
+  },
+  "original": {
+    "prompt": "食品衛生法に規定されている食鳥卵の規格基準に関する次の記述のうち、誤っているものを1つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "殺菌液卵は、腸炎ビブリオが検体 25gにつき陰性でなければならない。"
+      },
+      {
+        "label_official": "2",
+        "text": "鶏の液卵の製造に使用する鶏の殻付き卵は、食用不適卵であってはならない。"
+      },
+      {
+        "label_official": "3",
+        "text": "鶏の液卵は、8°C以下(鶏の液卵を冷凍したものにあっては、-15°C以下)で保存しなければならない。"
+      },
+      {
+        "label_official": "4",
+        "text": "鶏の殻付き卵を加熱殺菌せずに飲食に供する場合にあっては、賞味期限を経過していない生食用の正常卵を使用しなければならない。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "食品衛生法について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問30。食品衛生法。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "食品衛生法に規定されている食鳥卵の規格基準に関する次の記述のうち、誤っているものを1つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。殺菌液卵は、腸炎ビブリオが検体25グラムにつき陰性でなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。鶏の液卵の製造に使用する鶏の殻付き卵は、食用不適卵であってはならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。鶏の液卵は、8度以下、鶏の液卵を冷凍したものにあっては、15度以下、で保存しなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。鶏の殻付き卵を加熱殺菌せずに飲食に供する場合にあっては、賞味期限を経過していない生食用の正常卵を使用しなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "食品衛生法について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。殺菌液卵は、腸炎ビブリオが検体25グラムにつき陰性でなければならない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、殺菌液卵は、腸炎ビブリオが検体25グラムにつき陰性でなければならない、という内容でした。殺菌液卵25グラムにつき陰性でなければならないのは、サルモネラ属菌です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、鶏の液卵の製造に使用する鶏の殻付き卵は、食用不適卵であってはならない、という内容でした。液卵の原料には衛生上適切な殻付き卵を用い、食用不適卵は使えない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、鶏の液卵は、8度以下、鶏の液卵を冷凍したものにあっては、15度以下、で保存しなければならない、という内容でした。鶏の液卵は8度以下、冷凍品はマイナス15度以下で保存します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、賞味期限を経過していない生食用の正常卵を使用しなければならない、という内容でした。生で提供する場合は、期限内の生食用の正常卵を使います。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "殺菌液卵25グラムにつき陰性でなければならないのは、サルモネラ属菌です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "殺菌液卵は、腸炎ビブリオが検体 25gにつき陰性でなければならない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "鶏の液卵の製造に使用する鶏の殻付き卵は、食用不適卵であってはならない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "鶏の液卵は、8°C以下(鶏の液卵を冷凍したものにあっては、-15°C以下)で保存しなければならない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "鶏の殻付き卵を加熱殺菌せずに飲食に供する場合にあっては、賞味期限を経過していない生食用の正常卵を使用しなければならない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "title": "問30。食品衛生法。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "食品衛生法",
+      "rows": [
+        [
+          "1番",
+          "殺菌液卵25 gにつき陰性でなければならないのは、サルモネラ属菌である"
+        ],
+        [
+          "2番",
+          "液卵の原料には衛生上適切な殻付き卵を用い、食用不適卵は使えない"
+        ],
+        [
+          "3番",
+          "鶏の液卵は8 ℃以下、冷凍品は−15 ℃以下で保存する"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "食品衛生法"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "°",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "度"
+    },
+    {
+      "literal": "g",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "グラム"
+    },
+    {
+      "literal": "C",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "シー"
+    }
+  ]
+}

@@ -1,0 +1,294 @@
+{
+  "question_id": "chori-gunma-2024-annual-gakka-q6",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.gunma.jp/uploaded/attachment/678267.pdf#page=3",
+    "answer_url": "https://www.pref.gunma.jp/uploaded/attachment/678265.pdf#page=1",
+    "law_reference_date": "2024-09-03"
+  },
+  "original": {
+    "prompt": "次の水道法施行規則に関する記述で、 A ～ C にあてはまる正しい組合せを選びなさい。給水栓における水は、 A を B ／ C 以上保持するように塩素消毒をすること。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "遊離残留塩素 0．1ｍｇ Ｌ"
+      },
+      {
+        "label_official": "2",
+        "text": "結合残留塩素 0．1ｍｇ ｄＬ"
+      },
+      {
+        "label_official": "3",
+        "text": "遊離残留塩素 0．4ｍｇ Ｌ"
+      },
+      {
+        "label_official": "4",
+        "text": "結合残留塩素 0．4ｍｇ ｄＬ"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "水道法施行規則について、正しい組合せを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。水道法施行規則。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の水道法施行規則に関する記述で、アンペア、から、シー、にあてはまる正しい組合せを選びなさい。給水栓における水は、アンペア、を、ビー、シー、以上保持するように塩素消毒をすること。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。遊離残留塩素0。1ミリグラム、リットル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。結合残留塩素0。1ミリグラム、ディー、エル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。遊離残留塩素0。4ミリグラム、リットル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。結合残留塩素0。4ミリグラム、ディー、エル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "水道法施行規則について、正しい組合せを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。遊離残留塩素0。1ミリグラム、リットル。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、遊離残留塩素0。1ミリグラム、リットル、という内容でした。原則、給水栓の水は遊離残留塩素を0.1ミリグラム毎リットル以上保持します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、結合残留塩素0。1ミリグラム、ディー、エル、という内容でした。結合残留塩素を測る場合の基準は原則0.4ミリグラム毎リットル以上で、単位はエル当たりです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、遊離残留塩素0。4ミリグラム、リットル、という内容でした。0.4ミリグラム毎リットルは結合残留塩素の場合の原則値であり、遊離残留塩素と対応しません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、結合残留塩素0。4ミリグラム、ディー、エル、という内容でした。0.4という数値は結合残留塩素に対応するが、単位はエム、ジー、ディー、エルではなくミリグラム毎リットルです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "原則、給水栓の水は遊離残留塩素を0.1ミリグラム毎リットル以上保持します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "遊離残留塩素 0．1ｍｇ Ｌ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "結合残留塩素 0．1ｍｇ ｄＬ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "遊離残留塩素 0．4ｍｇ Ｌ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "結合残留塩素 0．4ｍｇ ｄＬ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "title": "問6。水道法施行規則。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "水道法施行規則",
+      "rows": [
+        [
+          "1番",
+          "原則、給水栓の水は遊離残留塩素を0.1 mg/L以上保持する"
+        ],
+        [
+          "2番",
+          "結合残留塩素を測る場合の基準は原則0.4 mg/L以上で、単位はL当たりである"
+        ],
+        [
+          "3番",
+          "0.4 mg/Lは結合残留塩素の場合の原則値であり、遊離残留塩素と対応しない"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "水道法施行規則"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "～",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "から"
+    },
+    {
+      "literal": "mg",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "ミリグラム"
+    },
+    {
+      "literal": "A",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "エー"
+    },
+    {
+      "literal": "C",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "シー"
+    },
+    {
+      "literal": "B",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "ビー"
+    },
+    {
+      "literal": "L",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "エル"
+    }
+  ]
+}

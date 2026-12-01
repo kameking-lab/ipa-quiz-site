@@ -1,0 +1,262 @@
+{
+  "question_id": "chori-hokkaido-2023-annual-gakka-q55",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.hokkaido.lg.jp/fs/1/2/9/6/0/3/3/7/_/R5%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=14",
+    "answer_url": "https://www.pref.hokkaido.lg.jp/fs/1/2/9/6/0/3/3/6/_/R5%20%E8%A7%A3%E7%AD%94.pdf#page=1",
+    "law_reference_date": "2023-08-29"
+  },
+  "original": {
+    "prompt": "次の大量調理の特徴に関する記述のうち、誤っているものを1つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "調理量が大量であるため、調理する量によって、調理過程の食品及び料理の重量変化が異なる。"
+      },
+      {
+        "label_official": "2",
+        "text": "加熱中の蒸発率が高いため、加える水（だし汁）を多めにする。そのため、煮物では加熱や調味が均一となる。"
+      },
+      {
+        "label_official": "3",
+        "text": "余熱が大きいため、加熱時間が短縮できる。煮物は、煮くずれを防ぐため、余熱を考慮した加熱条件にする。"
+      },
+      {
+        "label_official": "4",
+        "text": "和え物は、時間経過による脱水現象を避けるため、提供直前に調味する。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "大量調理の特徴について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問55。大量調理の特徴。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の大量調理の特徴に関する記述のうち、誤っているものを1つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。調理量が大量であるため、調理する量によって、調理過程の食品及び料理の重量変化が異なる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。加熱中の蒸発率が高いため、加える水、だし汁、を多めにする。そのため、煮物では加熱や調味が均一となる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。余熱が大きいため、加熱時間が短縮できる。煮物は、煮くずれを防ぐため、余熱を考慮した加熱条件にする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。和え物は、時間経過による脱水現象を避けるため、提供直前に調味する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "大量調理の特徴について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。加熱中の蒸発率が高いため、加える水、だし汁、を多めにする。そのため、煮物では加熱や調味が均一となる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、加熱中の蒸発率が高いため、加える水、だし汁、を多めにする。そのため、煮物では加熱や調味が均一となる、という内容でした。大量に煮ると、食品量に対する蒸発の割合は一般に小さくなります。大きな釜では加熱や調味のむらにも注意します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、調理量が大量であるため、調理する量によって、調理過程の食品及び料理の重量変化が異なる、という内容でした。少量調理と大量調理とでは、加熱や蒸発の条件が異なり、重量変化も変わる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、余熱が大きいため、加熱時間が短縮できる。煮物は、煮くずれを防ぐため、余熱を考慮した加熱条件にする、という内容でした。大量調理は余熱が大きく、煮くずれや加熱しすぎを防ぐため加熱条件を調整します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、和え物は、時間経過による脱水現象を避けるため、提供直前に調味する、という内容でした。和え物は、早く調味すると浸透圧などで水が出やすいので、提供時刻に合わせて調味します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "大きな釜では加熱や調味のむらにも注意します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "調理量が大量であるため、調理する量によって、調理過程の食品及び料理の重量変化が異なる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "加熱中の蒸発率が高いため、加える水（だし汁）を多めにする。そのため、煮物では加熱や調味が均一となる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "余熱が大きいため、加熱時間が短縮できる。煮物は、煮くずれを防ぐため、余熱を考慮した加熱条件にする。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "和え物は、時間経過による脱水現象を避けるため、提供直前に調味する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "title": "問55。大量調理の特徴。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "大量調理の特徴",
+      "rows": [
+        [
+          "2番",
+          "大量に煮ると、食品量に対する蒸発の割合は一般に小さくなる"
+        ],
+        [
+          "1番",
+          "少量調理と大量調理とでは、加熱や蒸発の条件が異なり、重量変化も変わる"
+        ],
+        [
+          "3番",
+          "大量調理は余熱が大きく、煮くずれや加熱しすぎを防ぐため加熱条件を調整する"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "大量調理の特徴"
+    }
+  ]
+}

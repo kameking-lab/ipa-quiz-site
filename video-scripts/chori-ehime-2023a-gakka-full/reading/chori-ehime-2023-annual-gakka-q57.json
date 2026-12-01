@@ -1,0 +1,262 @@
+{
+  "question_id": "chori-ehime-2023-annual-gakka-q57",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.ehime.jp/uploaded/attachment/104177.pdf#page=15",
+    "answer_url": "https://www.pref.ehime.jp/uploaded/attachment/104182.pdf#page=1",
+    "law_reference_date": "2023-08-30"
+  },
+  "original": {
+    "prompt": "次の天然色素と食品の組み合わせのうち、最も適切なものを1つ選びなさい。≪色素≫ ≪食品≫",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "アントシアン系 ― 緑色野菜、未熟な豆、海藻"
+      },
+      {
+        "label_official": "2",
+        "text": "アスタシン ― かんきつ類、にんじん、とうがらし、かぼちゃ"
+      },
+      {
+        "label_official": "3",
+        "text": "カロテノイド系 ― 果物、しそ、なす、黒豆"
+      },
+      {
+        "label_official": "4",
+        "text": "ミオグロビン ― 肉、赤身の魚"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "天然色素と食品の組み合わせについて、最も適切な組み合わせを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問57。天然色素と食品の組み合わせ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の天然色素と食品の組み合わせのうち、最も適切なものを1つ選びなさい。色素。食品。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。アントシアン系、組み合わせは、緑色野菜、未熟な豆、海藻。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。アスタシン、組み合わせは、かんきつ類、にんじん、とうがらし、かぼちゃ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。カロテノイド系、組み合わせは、果物、しそ、なす、黒豆。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ミオグロビン、組み合わせは、肉、赤身の魚。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "天然色素と食品の組み合わせについて、最も適切な組み合わせを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。ミオグロビン、組み合わせは、肉、赤身の魚。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、ミオグロビン、組み合わせは、肉、赤身の魚、という内容でした。ミオグロビンは筋肉中の色素たんぱく質で、肉や赤身の魚の色をつくる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、アントシアン系、組み合わせは、緑色野菜、未熟な豆、海藻、という内容でした。緑色の主な色素はクロロフィルで、アントシアン系色素は紫や赤を示します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、アスタシン、組み合わせは、かんきつ類、にんじん、とうがらし、かぼちゃ、という内容でした。にんじんやかぼちゃの黄色、橙色にはカロテノイド系色素が関わっている。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、カロテノイド系、組み合わせは、果物、しそ、なす、黒豆、という内容でした。赤じそやなす、黒豆の紫色には主にアントシアニンが関わります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ミオグロビンは筋肉中の色素たんぱく質で、肉や赤身の魚の色をつくる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "アントシアン系 ― 緑色野菜、未熟な豆、海藻",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "アスタシン ― かんきつ類、にんじん、とうがらし、かぼちゃ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "カロテノイド系 ― 果物、しそ、なす、黒豆",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "ミオグロビン ― 肉、赤身の魚",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ],
+  "title": "問57。天然色素と食品の組み合わせ。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "天然色素と食品の組み合わせ",
+      "rows": [
+        [
+          "4番",
+          "ミオグロビンは筋肉中の色素たんぱく質で、肉や赤身の魚の色をつくる"
+        ],
+        [
+          "1番",
+          "緑色の主な色素はクロロフィルで、アントシアン系色素は紫や赤を示す"
+        ],
+        [
+          "2番",
+          "にんじんやかぼちゃの黄色、橙色にはカロテノイド系色素が関わっている"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "天然色素と食品の組み合わせ"
+    }
+  ]
+}

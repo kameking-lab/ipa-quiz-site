@@ -1,0 +1,262 @@
+{
+  "question_id": "chori-ehime-2024-annual-gakka-q20",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.ehime.jp/uploaded/attachment/125992.pdf#page=7",
+    "answer_url": "https://www.pref.ehime.jp/uploaded/attachment/125994.pdf#page=1",
+    "law_reference_date": "2024-08-28"
+  },
+  "original": {
+    "prompt": "無機質と主な欠乏症に関する次の組み合わせのうち、適切でないものを1つ選びなさい。《無機質》 《主な欠乏症》",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "カリウム ― 不整脈"
+      },
+      {
+        "label_official": "2",
+        "text": "鉄 ― 貧血"
+      },
+      {
+        "label_official": "3",
+        "text": "亜鉛 ― 血圧低下"
+      },
+      {
+        "label_official": "4",
+        "text": "ヨウ素 ― 甲状腺腫"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "無機質と主な欠乏症について、適切でない組み合わせを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。無機質と主な欠乏症。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "無機質と主な欠乏症に関する次の組み合わせのうち、適切でないものを1つ選びなさい。無機質。主な欠乏症。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。カリウム、組み合わせは、不整脈。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。鉄、組み合わせは、貧血。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。亜鉛、組み合わせは、血圧低下。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ヨウ素、組み合わせは、甲状腺腫。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "無機質と主な欠乏症について、適切でない組み合わせを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。亜鉛、組み合わせは、血圧低下。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、亜鉛、組み合わせは、血圧低下、という内容でした。亜鉛不足の代表的な症状は味覚障害などです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、カリウム、組み合わせは、不整脈、という内容でした。カリウムの欠乏による低カリウム血症では不整脈が起こり得る。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、鉄、組み合わせは、貧血、という内容でした。鉄不足でヘモグロビンを十分に作れなくなると、鉄欠乏性貧血になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、ヨウ素、組み合わせは、甲状腺腫、という内容でした。ヨウ素不足は甲状腺ホルモンの合成に影響し、甲状腺腫を起こすことがあります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "亜鉛不足の代表的な症状は味覚障害などです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "カリウム ― 不整脈",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "鉄 ― 貧血",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "亜鉛 ― 血圧低下",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ヨウ素 ― 甲状腺腫",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "title": "問20。無機質と主な欠乏症。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "無機質と主な欠乏症",
+      "rows": [
+        [
+          "3番",
+          "亜鉛不足の代表的な症状は味覚障害などである"
+        ],
+        [
+          "1番",
+          "カリウムの欠乏による低カリウム血症では不整脈が起こり得る"
+        ],
+        [
+          "2番",
+          "鉄不足でヘモグロビンを十分に作れなくなると、鉄欠乏性貧血になる"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "無機質と主な欠乏症"
+    }
+  ]
+}

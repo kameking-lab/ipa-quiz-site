@@ -1,0 +1,284 @@
+{
+  "question_id": "chori-nagano-2025-annual-gakka-q20",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.nagano.lg.jp/shokusei/sangyo/shiken/chorishi/documents/7chtest.pdf#page=7",
+    "answer_url": "https://www.pref.nagano.lg.jp/shokusei/sangyo/shiken/chorishi/documents/7chseitou.pdf#page=1",
+    "law_reference_date": "2025-09-09"
+  },
+  "original": {
+    "prompt": "次のビタミンとその性質及びそれを多く含む食品の組み合わせのうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ビタミンA ― 脂溶性ビタミン ― レバー（牛、豚、鶏）、かぼちゃ"
+      },
+      {
+        "label_official": "2",
+        "text": "ビタミンＫ ― 水溶性ビタミン ― 豚肉、玄米ごはん"
+      },
+      {
+        "label_official": "3",
+        "text": "ビタミンＥ ― 脂溶性ビタミン ― 落花生、ひまわり油"
+      },
+      {
+        "label_official": "4",
+        "text": "ビタミンC ― 水溶性ビタミン ― じゃがいも、いちご"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "ビタミンの性質と食品について、誤っている組み合わせを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。ビタミンの性質と食品。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のビタミンとその性質及びそれを多く含む食品の組み合わせのうち、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ビタミンエー、組み合わせは、脂溶性ビタミン、組み合わせは、レバー、牛、豚、鶏、かぼちゃ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ビタミンケー、組み合わせは、水溶性ビタミン、組み合わせは、豚肉、玄米ごはん。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ビタミンイー、組み合わせは、脂溶性ビタミン、組み合わせは、落花生、ひまわり油。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ビタミンシー、組み合わせは、水溶性ビタミン、組み合わせは、じゃがいも、いちご。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ビタミンの性質と食品について、誤っている組み合わせを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。ビタミンケー、組み合わせは、水溶性ビタミン、組み合わせは、豚肉、玄米ごはん。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、ビタミンケー、組み合わせは、水溶性ビタミン、組み合わせは、豚肉、玄米ごはん、という内容でした。ビタミンケーは脂溶性で、納豆や緑色野菜に多い。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、ビタミンエー、組み合わせは、脂溶性ビタミン、組み合わせは、レバー、牛、豚、鶏、かぼちゃ、という内容でした。レバーはレチノール、かぼちゃは体内でビタミンエーになるベータ、カロテンを含む。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、ビタミンイー、組み合わせは、脂溶性ビタミン、組み合わせは、落花生、ひまわり油、という内容でした。脂溶性とは、油に溶けやすい性質です。ビタミンイーは脂溶性で、種実や植物油に含まれます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、ビタミンシー、組み合わせは、水溶性ビタミン、組み合わせは、じゃがいも、いちご、という内容でした。水溶性とは、水に溶けやすい性質です。ビタミンシーは水溶性で、いちごやじゃがいもなどに含まれます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ビタミンケーは脂溶性で、納豆や緑色野菜に多い。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ビタミンA ― 脂溶性ビタミン ― レバー（牛、豚、鶏）、かぼちゃ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "ビタミンＫ ― 水溶性ビタミン ― 豚肉、玄米ごはん",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ビタミンＥ ― 脂溶性ビタミン ― 落花生、ひまわり油",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ビタミンC ― 水溶性ビタミン ― じゃがいも、いちご",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "title": "問20。ビタミンの性質と食品。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "ビタミンの性質と食品",
+      "rows": [
+        [
+          "2番",
+          "ビタミンKは脂溶性で、納豆や緑色野菜に多い"
+        ],
+        [
+          "1番",
+          "レバーはレチノール、かぼちゃは体内でビタミンAになるβ-カロテンを含む"
+        ],
+        [
+          "3番",
+          "ビタミンEは脂溶性で、種実や植物油に含まれる"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "ビタミンの性質と食品"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "エー"
+    },
+    {
+      "literal": "K",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "ケー"
+    },
+    {
+      "literal": "E",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "イー"
+    },
+    {
+      "literal": "C",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "シー"
+    }
+  ]
+}

@@ -1,0 +1,262 @@
+{
+  "question_id": "chori-gunma-2023-annual-gakka-q45",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.gunma.jp/uploaded/attachment/605802.pdf#page=13",
+    "answer_url": "https://www.pref.gunma.jp/uploaded/attachment/639313.pdf#page=1",
+    "law_reference_date": "2023-09-05"
+  },
+  "original": {
+    "prompt": "次の電磁調理器（ＩＨ調理器）に関する記述のうち、誤っているものを選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ＩＨ調理器は、磁力線による誘導電流を利用したものである。"
+      },
+      {
+        "label_official": "2",
+        "text": "ＩＨ調理器は、調理器本体が発熱し、熱源になる。"
+      },
+      {
+        "label_official": "3",
+        "text": "ＩＨ調理器は、ガスコンロに比べて熱効率がよい。"
+      },
+      {
+        "label_official": "4",
+        "text": "ＩＨ調理器で使う鍋は、磁性が強い鉄、コバルトなどを含むものが適している。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "電磁調理器（IH調理器）について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問45。電磁調理器、アイエイチ調理器。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の電磁調理器、アイエイチ調理器、に関する記述のうち、誤っているものを選びなさい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。アイエイチ調理器は、磁力線による誘導電流を利用したものである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。アイエイチ調理器は、調理器本体が発熱し、熱源になる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。アイエイチ調理器は、ガスコンロに比べて熱効率がよい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。アイエイチ調理器で使う鍋は、磁性が強い鉄、コバルトなどを含むものが適している。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "電磁調理器、アイエイチ調理器、について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。アイエイチ調理器は、調理器本体が発熱し、熱源になる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、アイエイチ調理器は、調理器本体が発熱し、熱源になる、という内容でした。アイエイチ調理器は器具本体ではなく、電磁誘導によって鍋底を発熱させる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、アイエイチ調理器は、磁力線による誘導電流を利用したものである、という内容でした。電磁コイルがつくる磁界により、鍋底に誘導電流が生じる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、アイエイチ調理器は、ガスコンロに比べて熱効率がよい、という内容でした。鍋を直接発熱させるので、周囲への熱の損失を抑えやすい。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、アイエイチ調理器で使う鍋は、磁性が強い鉄、コバルトなどを含むものが適している、という内容でした。鉄など磁性の強い材料を含む鍋は、多くのアイエイチ調理器に適します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "アイエイチ調理器は器具本体ではなく、電磁誘導によって鍋底を発熱させる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ＩＨ調理器は、磁力線による誘導電流を利用したものである。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "ＩＨ調理器は、調理器本体が発熱し、熱源になる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ＩＨ調理器は、ガスコンロに比べて熱効率がよい。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ＩＨ調理器で使う鍋は、磁性が強い鉄、コバルトなどを含むものが適している。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "title": "問45。電磁調理器（IH調理器）。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "電磁調理器（IH調理器）",
+      "rows": [
+        [
+          "2番",
+          "IH調理器は器具本体ではなく、電磁誘導によって鍋底を発熱させる"
+        ],
+        [
+          "1番",
+          "電磁コイルがつくる磁界により、鍋底に誘導電流が生じる"
+        ],
+        [
+          "3番",
+          "鍋を直接発熱させるので、周囲への熱の損失を抑えやすい"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "電磁調理器（IH調理器）"
+    }
+  ]
+}
