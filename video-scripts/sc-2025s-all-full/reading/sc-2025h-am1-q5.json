@@ -121,21 +121,10 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。アルファエーとアルファビーが等しいならば、MTTRのエーをMTBFのエーで割った値と、MTTRのビーをMTBFのビーで割った値が等しいです。",
+      "say": "正解はイ。稼働率が同じなら、故障までの時間に対する修理時間の割合も同じです。",
       "transform_codes": [
         "label",
         "oral_syntax"
-      ],
-      "choice_label": "イ"
-    },
-    {
-      "id": "09-reason",
-      "role": "reason",
-      "source_ref": "choices[イ]",
-      "say": "稼働率は、平均故障間隔を、平均故障間隔と平均修復時間の和で割った値です。分子と分母を平均故障間隔で割ると、分子は1、分母は1に、平均修復時間を平均故障間隔で割った値を加えたものです。稼働率が等しければ、この比も等しくなります。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
       ],
       "choice_label": "イ"
     },
@@ -143,7 +132,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、両方の時間を同じ倍率で伸ばしても、稼働率は同じです。",
+      "say": "アは、稼働率が同じなら、故障までの時間と修理時間もそれぞれ同じという説明です。稼働が9時間で修理が1時間でも、両方の時間が2倍でも、稼働率は9割です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -151,10 +140,21 @@
       "choice_label": "ア"
     },
     {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、稼働率が同じなら修理時間を故障までの時間で割った値が同じという説明です。全体の時間を稼働時間で割ると、1にこの割合を足した値です。稼働率はその逆数なので、等しければ割合も等しくなります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、稼働率だけから、平均故障間隔と平均修復時間のそれぞれの大小は決まりません。",
+      "say": "ウは、エーの稼働率が高いと、故障までの時間も修理時間もビーより長いとしています。修理が短ければ、故障までの時間が同じでも稼働率は上がります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは、平均故障間隔に対して平均修復時間が短いほど、稼働率は高くなります。",
+      "say": "エは、エーの稼働率が高いほど、修理時間の割合も大きくなるという説明です。修理にかける時間の割合が小さいほど、動いている割合は大きくなります。向きが逆です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "稼働率を決めるのは二つの時間の比です。",
+      "say": "稼働率は、動いていた時間を、動いていた時間と修理時間の合計で割ったものです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -187,15 +187,15 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "αA=αBならば、MTBFA=MTBFBであり、かつMTTRA=MTTRBである。",
-      "error_span": "αA=αBならば、MTBFA=MTBFBであり、かつMTTRA=MTTRBである。",
-      "reason_mode": "brief",
+      "judgement_span": "MTBFA=MTBFB",
+      "error_span": "MTBFA=MTBFB",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "イ",
       "verdict": "correct",
-      "judgement_span": "αA=αBならば、MTTRA/MTBFA=MTTRB/MTBFBである。",
+      "judgement_span": "MTTRA/MTBFA=MTTRB/MTBFB",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -203,18 +203,54 @@
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "αA>αBならば、MTBFA>MTBFBであり、かつMTTRA>MTTRBである。",
-      "error_span": "αA>αBならば、MTBFA>MTBFBであり、かつMTTRA>MTTRBである。",
-      "reason_mode": "brief",
+      "judgement_span": "MTBFA>MTBFB",
+      "error_span": "MTBFA>MTBFB",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "αA>αBならば、MTTRA/MTBFA>MTTRB/MTBFBである。",
-      "error_span": "αA>αBならば、MTTRA/MTBFA>MTTRB/MTBFBである。",
+      "judgement_span": "MTTRA/MTBFA>MTTRB/MTBFB",
+      "error_span": "MTTRA/MTBFA>MTTRB/MTBFB",
       "reason_mode": "detailed",
       "covered_by": "12-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "12-reason"
+      ],
+      "kind": "calc",
+      "title": "稼働率と修理時間の比",
+      "rows": [
+        [
+          "稼働率",
+          "MTBF ÷ (MTBF ＋ MTTR)"
+        ],
+        [
+          "逆数",
+          "1 ＋ MTTR ÷ MTBF"
+        ]
+      ],
+      "caption": "修理時間の比が小さいほど稼働率が高い",
+      "pinned_numbers": [
+        [
+          "MTBF",
+          "平均故障間隔・時間"
+        ],
+        [
+          "MTTR",
+          "平均修理時間・時間"
+        ],
+        [
+          "稼働率",
+          "0より大きく1より小さい"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

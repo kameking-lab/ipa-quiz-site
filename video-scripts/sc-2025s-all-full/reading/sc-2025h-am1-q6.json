@@ -120,7 +120,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。6000です。",
+      "say": "正解はウ。最後のページ4は、16進数の6000番地に入ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -128,10 +128,30 @@
       "choice_label": "ウ"
     },
     {
+      "id": "rev13-reason-1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア",
+      "say": "アは4000番地です。初めはページ1が入っています。ページ5が来ると、最も長く使われていないページ1と入れ替わります。その場所の5を後で参照し、最後まで残します。"
+    },
+    {
+      "id": "rev13-reason-2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ",
+      "say": "イは5000番地です。最初にページ2が入ります。後でページ6を入れるときに、その時点で最も古い2が押し出されます。最後までページ6がここに残ります。"
+    },
+    {
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "LRUは、最後に参照されてから最も長い時間がたったページを置き換えます。最初の1 、次に、 2 、次に、 3 、次に、 4で、4000・5000・6000・7000番地に各ページが入ります。その後の参照を追うと、2はヒット、5は最も古い1を置換して4000番地へ、3はヒット、1は4を置換して7000番地へ、6は2を置換して5000番地へ、5はヒットとなります。最後の4の直前には、最後に参照された順が古い方から3・1・6・5です。したがって3が置換され、4は6000番地へ入ります。正解はウです。",
+      "say": "ウは6000番地です。ここには初めページ3が入っています。最後のページ4を入れる直前では、3が最も長く参照されていません。そこで3を外し、同じ枠に4を入れます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -142,7 +162,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは、7000番地にはページ4が最初に入りますが、1の再参照時に、参照が古い順4・2・5・3の先頭である4が追い出され、ページ1が入ります。4の直前の時点で1は3に次いで古いものの、最も古いのは3です。そのため7000番地は置換されず、4は3のいた6000番地に入ります。",
+      "say": "エは7000番地です。初めはページ4が入ります。途中でページ1を入れ直すときに、その時点では4の参照が最も古く、ここから外れます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -153,7 +173,7 @@
       "id": "11-summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "したがって3が置換され、4は6000番地へ入ります。",
+      "say": "入れた順でなく、最後に使った順を追います。最後は最も古いページ3が外れます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,16 +186,16 @@
       "verdict": "incorrect",
       "judgement_span": "4000",
       "error_span": "4000",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "09-reason"
+      "reason_mode": "detailed",
+      "covered_by": "rev13-reason-1"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "5000",
       "error_span": "5000",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "09-reason"
+      "reason_mode": "detailed",
+      "covered_by": "rev13-reason-2"
     },
     {
       "choice_label": "ウ",
@@ -199,6 +219,37 @@
       "literal": "→",
       "meaning": "順序または遷移",
       "reading": "、次に、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "rev13-reason-1",
+        "rev13-reason-2",
+        "09-reason",
+        "10-reason"
+      ],
+      "kind": "table",
+      "title": "最後の参照前の4枠",
+      "rows": [
+        [
+          "4000番地",
+          "5"
+        ],
+        [
+          "5000番地",
+          "6"
+        ],
+        [
+          "6000番地",
+          "3"
+        ],
+        [
+          "7000番地",
+          "1"
+        ]
+      ],
+      "caption": "最後の参照が最も古い3を4と置き換える"
     }
   ]
 }

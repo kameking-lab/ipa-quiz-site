@@ -115,7 +115,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。電子政府推奨暗号リストとは、CRYPTREC によって安全性及び実装性能が確認された暗号技術のうち、市場における利用実績が十分であるか今後の普及が見込まれると判断され、当該技術の利用を推奨するもののリストであるという選択肢です。",
+      "say": "正解はウ。安全性と動作の性能が確認され、利用や普及の見込みもある暗号を推奨します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -123,21 +123,10 @@
       "choice_label": "ウ"
     },
     {
-      "id": "09-reason",
-      "role": "reason",
-      "source_ref": "choices[ウ]",
-      "say": "電子政府推奨暗号リストは、デジタル庁、総務省、経済産業省が策定するCRYPTREC暗号リストの一部です。このリストには、安全性と実装性能が確認され、市場での利用実績や今後の普及が見込まれることから、電子政府において利用が推奨される暗号技術が収載されている。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
-      ],
-      "choice_label": "ウ"
-    },
-    {
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、この文は電子政府推奨暗号リストの定義です。CRYPTREC暗号リストでは、推奨候補暗号リストを、CRYPTRECが安全性と実装性能を確認し、今後、電子政府推奨暗号リストに掲載される可能性のある暗号技術のリストとしています。",
+      "say": "アは、利用を推奨する暗号を、推奨候補の一覧として説明しています。示している条件は電子政府推奨暗号のものです。候補の一覧とは区別します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +137,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、推奨候補暗号リストは格下げされた技術のリストではありません。推奨すべき状態でなくなった暗号技術のうち、互換性維持のために継続利用を容認するものは、運用監視暗号リストに載ります。",
+      "say": "イは、古いシステムとの互換性のためだけに使う暗号を推奨候補としています。この目的で残す暗号は、運用監視暗号の一覧に入ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -156,10 +145,21 @@
       "choice_label": "イ"
     },
     {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、安全性や実装時の性能が確認された暗号のうち、広く使われているか今後普及しそうなものを挙げます。これが電子政府で利用を勧める一覧です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは、電子政府推奨暗号リストは利用を推奨する技術のリストで、格下げされた技術を集めたものではありません。解読リスクの高まりなどで推奨できなくなり、互換性維持のためだけに利用を認める技術は、運用監視暗号リストに分類されます。",
+      "say": "エは、以前の仕組みとやり取りできるように残す暗号を、推奨の一覧としています。互換性のための暗号は運用監視で扱います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "このリストには、安全性と実装性能が確認され、市場での利用実績や今後の普及が見込まれることから、電子政府において利用が推奨される暗号技術が収載されている。",
+      "say": "利用を勧める推奨、技術として確認した候補、互換性に備える運用監視です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -181,23 +181,23 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "推奨候補暗号リストとは、CRYPTREC によって安全性及び実装性能が確認された暗号技術のうち、市場における利用実績が十分であるか今後の普及が見込まれると判断され、当該技術の利用を推奨するもののリストである。",
-      "error_span": "推奨候補暗号リストとは、CRYPTREC によって安全性及び実装性能が確認された暗号技術のうち、市場における利用実績が十分であるか今後の普及が見込まれると判断され、当該技術の利用を推奨するもののリストである。",
+      "judgement_span": "推奨候補暗号リスト",
+      "error_span": "推奨候補暗号リスト",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "推奨候補暗号リストとは、候補段階に格下げされ、互換性維持目的で利用する暗号技術のリストである。",
-      "error_span": "推奨候補暗号リストとは、候補段階に格下げされ、互換性維持目的で利用する暗号技術のリストである。",
+      "judgement_span": "互換性維持目的",
+      "error_span": "互換性維持目的",
       "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "ウ",
       "verdict": "correct",
-      "judgement_span": "電子政府推奨暗号リストとは、CRYPTREC によって安全性及び実装性能が確認された暗号技術のうち、市場における利用実績が十分であるか今後の普及が見込まれると判断され、当該技術の利用を推奨するもののリストである。",
+      "judgement_span": "電子政府推奨暗号リスト",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -205,10 +205,32 @@
     {
       "choice_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "電子政府推奨暗号リストとは、推奨段階に格下げされ、互換性維持目的で利用する暗号技術のリストである。",
-      "error_span": "電子政府推奨暗号リストとは、推奨段階に格下げされ、互換性維持目的で利用する暗号技術のリストである。",
+      "judgement_span": "推奨段階に格下げ",
+      "error_span": "推奨段階に格下げ",
       "reason_mode": "detailed",
       "covered_by": "12-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "13-summary",
+      "kind": "compare",
+      "title": "CRYPTRECの暗号リスト",
+      "rows": [
+        [
+          "電子政府推奨",
+          "安全性・実装性能と利用状況を確認"
+        ],
+        [
+          "推奨候補",
+          "安全性・実装性能を確認した候補"
+        ],
+        [
+          "運用監視",
+          "既存の仕組みとの互換性を維持"
+        ]
+      ],
+      "caption": "利用を勧めるか、互換性のために残すか"
     }
   ]
 }

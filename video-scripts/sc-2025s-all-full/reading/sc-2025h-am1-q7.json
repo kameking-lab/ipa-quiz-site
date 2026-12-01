@@ -141,7 +141,7 @@
       "id": "10-reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。111.1秒です。",
+      "say": "正解はウ。動作時間に比べて長く待機する必要があり、最短の選択肢は111.1秒です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -149,10 +149,30 @@
       "choice_label": "ウ"
     },
     {
+      "id": "rev13-reason-1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア",
+      "say": "アは1.1秒です。動く10ミリ秒の電流は10ミリアンペアです。これは1万マイクロアンペアです。1.1秒だけ待っても、平均は1マイクロアンペアを大きく超えます。"
+    },
+    {
+      "id": "rev13-reason-2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ",
+      "say": "イは11.1秒です。動く間だけで、電流と時間の積は100マイクロアンペア秒です。周期が約11秒なら、この分だけで平均は約9マイクロアンペアです。"
+    },
+    {
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "待機時間をティー秒とします。1周期で流れる電荷は、動作中の100マイクロアンペア秒に、待機中の0.1かけるティー、マイクロアンペア秒を足したものです。これを、0.01たすティー秒で割った平均を1マイクロアンペア以下にします。整理すると、0.9かけるティーが99.99以上なので、ティーは111.1秒以上です。",
+      "say": "ウは111.1秒です。動く時間は0.01秒、電流は1万マイクロアンペアです。平均の上限1に対し、待機の電流は0.1なので、待つ一秒ごとに0.9だけ差を取り戻せます。必要な待機は約111.1秒です。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -163,7 +183,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは、1111.1秒でも条件は満たしますが、111.1秒が最も短い待機時間です。",
+      "say": "エは1111.1秒です。これだけ待てば平均の条件は満たせます。ただし、条件を満たす中で最短の選択肢は111.1秒です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -174,7 +194,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "電流は動作時間と待機時間で重みを付けて平均します。",
+      "say": "単位を秒とマイクロアンペアにそろえ、電流を時間で重み付けして平均を出します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -187,16 +207,16 @@
       "verdict": "incorrect",
       "judgement_span": "1.1秒",
       "error_span": "1.1秒",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "11-reason"
+      "reason_mode": "detailed",
+      "covered_by": "rev13-reason-1"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "11.1秒",
       "error_span": "11.1秒",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "11-reason"
+      "reason_mode": "detailed",
+      "covered_by": "rev13-reason-2"
     },
     {
       "choice_label": "ウ",
@@ -211,7 +231,7 @@
       "verdict": "incorrect",
       "judgement_span": "1111.1秒",
       "error_span": "1111.1秒",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     }
   ],
@@ -233,5 +253,49 @@
       "kind": "diagram",
       "audio_mode": "overview"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "11-reason",
+      "kind": "calc",
+      "title": "間欠動作の平均電流",
+      "rows": [
+        [
+          "動作分",
+          "10,000µA×0.01秒"
+        ],
+        [
+          "待機分",
+          "0.1µA×待機時間"
+        ],
+        [
+          "動作分と待機分の合計÷周期",
+          "1µA以下"
+        ]
+      ],
+      "caption": "選択肢の最短は111.1秒",
+      "pinned_numbers": [
+        [
+          "動作時間",
+          "10ms"
+        ],
+        [
+          "動作電流",
+          "10mA"
+        ],
+        [
+          "待機電流",
+          "0.1µA"
+        ],
+        [
+          "平均の上限",
+          "1µA"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/ipa/2025-spring-am1/q7-figure.png"
   ]
 }

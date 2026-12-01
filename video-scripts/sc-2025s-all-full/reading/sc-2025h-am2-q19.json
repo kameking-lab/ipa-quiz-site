@@ -114,7 +114,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。複数のブリッジ間で情報を交換し合い、ループ発生の検出や障害発生時の迂回ルート決定を行うです。",
+      "say": "正解はエ。つなぎ方が輪にならないようにし、経路が壊れたら迂回できる道を選びます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -122,21 +122,10 @@
       "choice_label": "エ"
     },
     {
-      "id": "09-reason",
-      "role": "reason",
-      "source_ref": "choices[エ]",
-      "say": "スパニングツリープロトコル 、STP、 は、イーサネット環境で複数の経路が存在することによるループ構造の発生を防ぎ、安定したネットワーク運用を可能にするプロトコルです。複数のブリッジ間で情報を交換し、論理的なループフリーツリーを形成し、障害発生時には迂回ルートを自動で有効にします。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
-      ],
-      "choice_label": "エ"
-    },
-    {
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、MACアドレスを見てフレームを廃棄するか中継するかを決めるのは、ブリッジやスイッチのフィルタリング、フォワーディング、機能です。宛先MACアドレスがMACアドレステーブルで受信ポートと同じ側にあれば廃棄し、別ポートなら中継します。ループを防ぐSTPの機能ではありません。",
+      "say": "アは、機器の住所であるMACアドレスを見て、フレームを流すか決めます。中継機器の普段の仕事です。経路の輪をなくす機能とは異なります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -147,7 +136,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、一定時間通信のないMACアドレスをMACアドレステーブルから消すのは、エージング機能です。端末の移動や撤去に合わせてテーブルを最新に保つためのもので、ブリッジ間で情報を交換してループを防ぐスパニングツリープロトコルとは別の機能です。",
+      "say": "イは、最近使っていない機器の住所を一覧から消す機能です。古い記録を整理するもので、使う経路は決めません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -158,7 +147,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、複数の経路にアプリケーションやアドレスごとに通信を振り分けて負荷を分散するのは、ロードバランサやリンクアグリゲーションなどの機能です。基本のSTPは、冗長経路の一部のポートをブロッキング状態にしてループのない単一の論理ツリーを作る仕組みです。アプリケーションやアドレスごとに経路を振り分ける機能は持ちません。",
+      "say": "ウは、幾つかの経路を同時に使い、負担を分散する話です。スパニングツリーは、通信が輪を回り続けない道だけを残します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -166,10 +155,21 @@
       "choice_label": "ウ"
     },
     {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、中継機器が互いの情報を交換し、経路が輪にならないようにする機能です。使っている経路が切れた場合は、使える道を選び直せます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "複数のブリッジ間で情報を交換し、論理的なループフリーツリーを形成し、障害発生時には迂回ルートを自動で有効にします。",
+      "say": "スパニングツリーは、同じ通信が輪を回り続けるのを防ぎ、障害時には経路を選び直します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,34 +180,35 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "MAC アドレスを見て、フレームを廃棄するか中継するかを決める。",
-      "error_span": "MAC アドレスを見て、フレームを廃棄するか中継するかを決める。",
+      "judgement_span": "フレームを廃棄するか中継するか",
+      "error_span": "フレームを廃棄するか中継するか",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "一定時間通信が行われていない MAC アドレスを、MACアドレステーブルから消去する。",
-      "error_span": "一定時間通信が行われていない MAC アドレスを、MACアドレステーブルから消去する。",
+      "judgement_span": "MACアドレステーブルから消去",
+      "error_span": "MACアドレステーブルから消去",
       "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "経路が複数存在する場合、アプリケーションやアドレスごとに経路を振り分けて、負荷を分散する。",
-      "error_span": "経路が複数存在する場合、アプリケーションやアドレスごとに経路を振り分けて、負荷を分散する。",
+      "judgement_span": "経路を振り分けて、負荷を分散",
+      "error_span": "経路を振り分けて、負荷を分散",
       "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "エ",
       "verdict": "correct",
-      "judgement_span": "複数のブリッジ間で情報を交換し合い、ループ発生の検出や障害発生時の迂回ルート決定を行う。",
+      "judgement_span": "ループ発生の検出や障害発生時の迂回ルート",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
     }
-  ]
+  ],
+  "visuals": []
 }

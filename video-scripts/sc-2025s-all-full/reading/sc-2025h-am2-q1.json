@@ -116,7 +116,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。多数の DNS サーバに対して送信元の IP アドレスを標的のIPアドレスに偽装したリクエストを送信し、それらのサーバの応答パケットによって、標的のサーバのリソースを枯渇させ、利用を妨害するという選択肢です。",
+      "say": "正解はウ。DRDoSは、第三者の応答が被害を受ける相手に集中する、反射型の通信妨害です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,21 +124,10 @@
       "choice_label": "ウ"
     },
     {
-      "id": "09-reason",
-      "role": "reason",
-      "source_ref": "choices[ウ]",
-      "say": "DRDoSは、多数の第三者サーバを反射役として使うサービス妨害攻撃です。攻撃者が要求パケットの送信元IPアドレスを標的に偽装すると、応答は攻撃者ではなく標的へ届きます。ウでは多数のDNSサーバからの応答が標的に集中するので該当します。応答が要求より大きければ通信量の増幅も生じます。アは対策公開前の脆弱性を狙うゼロデイ攻撃、イはSYNフラッド、エはHTTPセッションを長時間占有する攻撃であり、第三者からの反射が判断の決め手です。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
-      ],
-      "choice_label": "ウ"
-    },
-    {
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、脆弱性が見つかってから対策が提供されるまでの間にその脆弱性を悪用するのは、ゼロデイ攻撃です。DRDoSの特徴は、送信元IPアドレスを偽装した要求を第三者のサーバに送り、その応答を標的に集中させることです。この記述には、第三者を反射役に使う要素がありません。",
+      "say": "アは、弱点が判明してから対策が届くまでの期間に関する説明です。ここで注目するのは対策がまだないことです。第三者の応答が集まる反射型の特徴とは異なります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -149,7 +138,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、最初の接続要求、SYN、を繰り返し送り、半開きの接続でメモリや接続待ちキューを使い切らせるのは、SYNフラッド攻撃です。攻撃パケットは標的に直接送られます。多数の第三者サーバの応答を標的へ跳ね返すDRDoSとは、仕組みが異なります。",
+      "say": "イは、通信の接続を始める要求に注目しています。接続を待つためにサーバが使う資源への負荷です。反射型では第三者から届く応答が特徴です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -157,10 +146,21 @@
       "choice_label": "イ"
     },
     {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、多数の第三者から来る応答で通信の余裕がなくなる場合です。直接送られた通信だけでなく、別の機器の応答が集中するので反射型と呼びます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは、HTTPリクエストを少しずつ長時間送り続け、Webサーバのセッションを占有するのは、Slowlorisなどに代表されるSlow HTTP DoS攻撃です。攻撃者が標的に直接接続を張り続ける手口であり、送信元を偽装して第三者サーバの応答を反射させるDRDoSではありません。",
+      "say": "エは、ウェブのやりとりが長く続き、接続の空きが減る場合です。注目するのは接続を使い続けることです。別の機器の応答が集まる仕組みとは異なります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "アは対策公開前の脆弱性を狙うゼロデイ攻撃、イはSYNフラッド、エはHTTPセッションを長時間占有する攻撃であり、第三者からの反射が判断の決め手です。",
+      "say": "反射型の特徴は、被害側から見ると、複数の第三者から届く応答が通信を圧迫することです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,23 +182,23 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "サーバの可用性を脅かす脆弱性が発見されてから対策が提供されるまでの間に、その脆弱性を攻撃者が悪用することによって、標的のサーバのリソースを枯渇させ,利用を妨害する。",
-      "error_span": "サーバの可用性を脅かす脆弱性が発見されてから対策が提供されるまでの間に、その脆弱性を攻撃者が悪用することによって、標的のサーバのリソースを枯渇させ,利用を妨害する。",
+      "judgement_span": "対策が提供されるまでの間",
+      "error_span": "対策が提供されるまでの間",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "最初の接続要求 (SYN) パケットを繰り返し送信することによって、標的のサーバの利用可能なメモリを枯渇させ、利用を妨害する。",
-      "error_span": "最初の接続要求 (SYN) パケットを繰り返し送信することによって、標的のサーバの利用可能なメモリを枯渇させ、利用を妨害する。",
+      "judgement_span": "最初の接続要求 (SYN)",
+      "error_span": "最初の接続要求 (SYN)",
       "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "ウ",
       "verdict": "correct",
-      "judgement_span": "多数の DNS サーバに対して送信元の IP アドレスを標的のIPアドレスに偽装したリクエストを送信し、それらのサーバの応答パケットによって、標的のサーバのリソースを枯渇させ、利用を妨害する。",
+      "judgement_span": "それらのサーバの応答パケット",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -206,10 +206,11 @@
     {
       "choice_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "多数の HTTP リクエストを長期間掛けて送信し続けることによって、標的の Web サーバのセッションを占有し、利用を妨害する。",
-      "error_span": "多数の HTTP リクエストを長期間掛けて送信し続けることによって、標的の Web サーバのセッションを占有し、利用を妨害する。",
+      "judgement_span": "Web サーバのセッションを占有",
+      "error_span": "Web サーバのセッションを占有",
       "reason_mode": "detailed",
       "covered_by": "12-reason"
     }
-  ]
+  ],
+  "visuals": []
 }

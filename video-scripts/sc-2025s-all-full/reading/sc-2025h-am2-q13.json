@@ -115,7 +115,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。あるネットワーク機器のログに残されたシーアンドシーサーバとの通信履歴です。",
+      "say": "正解はウ。不審な指令用サーバとの通信記録は、侵害が起きた可能性を示す手掛かりです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -123,21 +123,10 @@
       "choice_label": "ウ"
     },
     {
-      "id": "09-reason",
-      "role": "reason",
-      "source_ref": "choices[ウ]",
-      "say": "IoC 、Indicator of Compromise、 は、システムやネットワークが侵害されたことを示す具体的な証拠や兆候のことです。選択肢ウの「ネットワーク機器のログに残されたシーアンドシーサーバとの通信履歴」は、マルウェア感染による不正な通信活動を示す明確な痕跡であり、IoCに該当します。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
-      ],
-      "choice_label": "ウ"
-    },
-    {
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、JVNで公開される脆弱性情報は、製品のどのバージョンに弱点があるかを示す事前情報です。実際に侵害されたことを示す痕跡ではないため、IoCではありません。パッチ適用などの予防策を判断するために使う情報です。",
+      "say": "アは、ソフトにどんな弱点があるかを知らせる情報です。被害に遭うおそれは分かりますが、ある機器で侵害が起きたという手掛かりは示していません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +137,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、CRL、証明書失効リスト、は、認証局が有効期限前に失効させた証明書のシリアル番号を列挙したものです。証明書の有効性を確認するための正規の仕組みであり、システムが侵害された痕跡を示すIoCではありません。",
+      "say": "イは、もう使ってはいけない証明書の一覧です。この一覧の公開だけでは、対象となる機器で侵害が起きた痕跡にはなりません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -156,10 +145,21 @@
       "choice_label": "イ"
     },
     {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、悪意のあるプログラムに指令を出すサーバと通信した履歴です。対象機器が侵害された可能性を示します。このように被害を調べる手掛かりをアイオーシーと呼びます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは、パケットフィルタリングルールは、許可・拒否する通信を管理者が事前に定めた防御側の設定です。攻撃の痕跡ではないためIoCではありません。IoCとして得たシーアンドシーサーバのIPアドレスなどを遮断ルールに反映することはあります。",
+      "say": "エは、どの通信を通すか止めるかを決める設定です。通信を守るための規則で、実際にどんな通信が起きたかを残す記録とは異なります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "IoC 、Indicator of Compromise、 は、システムやネットワークが侵害されたことを示す具体的な証拠や兆候のことです。",
+      "say": "侵害の可能性を示す履歴などは、対策の設定や弱点の一覧と区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -181,23 +181,23 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "JVN 上で公開されている、あるソフトウェアに関する脆弱性情報",
-      "error_span": "JVN 上で公開されている、あるソフトウェアに関する脆弱性情報",
+      "judgement_span": "脆弱性情報",
+      "error_span": "脆弱性情報",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "ある認証局が公開している公開鍵証明書の失効リスト",
-      "error_span": "ある認証局が公開している公開鍵証明書の失効リスト",
+      "judgement_span": "公開鍵証明書の失効リスト",
+      "error_span": "公開鍵証明書の失効リスト",
       "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "ウ",
       "verdict": "correct",
-      "judgement_span": "あるネットワーク機器のログに残されたC&Cサーバとの通信履歴",
+      "judgement_span": "C&Cサーバとの通信履歴",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -205,10 +205,11 @@
     {
       "choice_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "あるファイアウォールに設定されたパケットフィルタリングルール",
-      "error_span": "あるファイアウォールに設定されたパケットフィルタリングルール",
+      "judgement_span": "パケットフィルタリングルール",
+      "error_span": "パケットフィルタリングルール",
       "reason_mode": "detailed",
       "covered_by": "12-reason"
     }
-  ]
+  ],
+  "visuals": []
 }

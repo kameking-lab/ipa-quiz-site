@@ -114,7 +114,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。監査項目について、十分かつ適切な証拠を入手するための手続です。",
+      "say": "正解はウ。監査の結論を出すための、十分で適切な証拠を集める手順です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -122,21 +122,10 @@
       "choice_label": "ウ"
     },
     {
-      "id": "09-reason",
-      "role": "reason",
-      "source_ref": "choices[ウ]",
-      "say": "システム監査における監査手続とは、監査計画で定められた監査項目や目的に対し、客観的かつ十分な監査証拠を収集し、分析するための具体的な作業や方法の総称です。これにより、監査人は監査対象の適切性や有効性について結論を導き出すことができる。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
-      ],
-      "choice_label": "ウ"
-    },
-    {
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、監査計画の立案や監査業務の進捗管理は、監査を実施するための計画・管理の活動です。監査手続とは区別されます。「監査項目について十分かつ適切な監査証拠を入手するための手続」と直せば、監査手続の説明になります。",
+      "say": "アは、何をいつ監査し、どこまで進んだかを管理します。監査全体の運営です。対象の状態を裏付ける証拠を得る手順とは別です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -147,7 +136,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、監査人の結論や指摘事項を監査報告書に記述するのは、監査の実施後に行う報告の段階です。監査手続は、その結論の根拠となる監査証拠を入手するための手続です。報告書の作成ではなく証拠の入手と直す必要があります。",
+      "say": "イは、監査で分かったことを報告書に書く手順です。調査で証拠を集め、結論を判断した後の仕事です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -155,10 +144,21 @@
       "choice_label": "イ"
     },
     {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、調べる項目の結論を裏付ける材料を集める手順です。記録の点検や関係者への質問などが含まれます。量が足りるか、証拠として信頼できるかの両方が必要です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは、監査テーマに合わせて監査チームを編成するのは、監査の体制を整える準備段階の作業です。証拠を入手するための監査手続には当たりません。チーム編成ではなく「監査項目について十分かつ適切な証拠を入手する手続」と直せば正しくなります。",
+      "say": "エは、調べるテーマに合う知識を持つ人を集める手順です。担当者を決める準備で、証拠を集める手順そのものではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -169,7 +169,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "これにより、監査人は監査対象の適切性や有効性について結論を導き出すことができる。",
+      "say": "監査手続は、何を見て結論を裏付けるかを具体的な作業にしたものです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,23 +180,23 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "監査計画の立案や監査業務の進捗管理を行うための手続",
-      "error_span": "監査計画の立案や監査業務の進捗管理を行うための手続",
+      "judgement_span": "監査計画の立案や監査業務の進捗管理",
+      "error_span": "監査計画の立案や監査業務の進捗管理",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "監査結果を受けて、監査報告書に監査人の結論や指摘事項を記述する手続",
-      "error_span": "監査結果を受けて、監査報告書に監査人の結論や指摘事項を記述する手続",
+      "judgement_span": "結論や指摘事項を記述",
+      "error_span": "結論や指摘事項を記述",
       "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "ウ",
       "verdict": "correct",
-      "judgement_span": "監査項目について、十分かつ適切な証拠を入手するための手続",
+      "judgement_span": "十分かつ適切な証拠を入手",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -204,10 +204,11 @@
     {
       "choice_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "監査テーマに合わせて、監査チームを編成する手続",
-      "error_span": "監査テーマに合わせて、監査チームを編成する手続",
+      "judgement_span": "監査チームを編成",
+      "error_span": "監査チームを編成",
       "reason_mode": "detailed",
       "covered_by": "12-reason"
     }
-  ]
+  ],
+  "visuals": []
 }

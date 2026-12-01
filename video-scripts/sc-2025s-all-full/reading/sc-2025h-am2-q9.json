@@ -115,7 +115,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。認証局の認証業務の運用などに関する詳細を規定した文書です。",
+      "say": "正解はウ。CPSは、認証局が証明書の発行などをどう行うかを記した文書です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -123,21 +123,10 @@
       "choice_label": "ウ"
     },
     {
-      "id": "09-reason",
-      "role": "reason",
-      "source_ref": "choices[ウ]",
-      "say": "CPSは認証局運用規程とも呼ばれ、認証局が証明書の発行や管理をどのような手順で実施するかを記述する文書です。申請者の本人確認、発行・更新・失効、鍵の管理など、認証業務の実施方法を詳しく定めるのでウが適切です。証明書利用の方針や要求事項を示すCPに対し、CPSは具体的な実務の説明に重点があります。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
-      ],
-      "choice_label": "ウ"
-    },
-    {
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、CPS、認証局運用規程、は、証明書を発行する認証局が作って公開する文書です。証明書の所有者、加入者、が作るものではありません。所有者の宣言では、本人確認や失効手続など、認証局がどう業務を行うかを利用者が確かめる根拠になりません。",
+      "say": "アは、証明書を持つ人が作る宣言としています。この文書は、利用者ではなく、証明書を発行し管理する認証局の手順を説明します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +137,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、証明書発行の申請受付や本人確認を代行する事業者は、登録局、RA、にあたります。CPSはRA独自のセキュリティ宣言ではなく、認証局が自身の認証業務全体の運用方法を定めた文書です。RAの業務も、認証局のCPSの中で規定されます。",
+      "say": "イは、申請の手続を代わりに行う事業者の宣言です。証明書を実際に発行し、管理する認証局の運用ルールを述べた文書ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -156,10 +145,21 @@
       "choice_label": "イ"
     },
     {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、認証局の運用の詳細です。誰にどうやって証明書を出し、無効になったものをどう扱うかなどを示します。利用者は、どんな手順で信頼性を保つかを確かめられます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは、CPSは認証局自身の運用を定めた文書で、監査を行う第三者機関の運用を定めたものではありません。WebTrustなどの監査では、認証局がCPSのとおりに運用しているかが確認されます。つまり、CPSは監査を受ける側の基準となる文書です。",
+      "say": "エは、認証局を調べる外部機関の手順です。この文書が扱うのは、調べる側の手順でなく、調べられる認証局の実際の運用です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "証明書所有者の宣言や登録業務の代行者だけの宣言、認証局を監査する第三者機関自体の運用文書を指すものではありません。",
+      "say": "CPSには、認証局が証明書を信頼できる状態に保つ具体的な手順を書きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -181,23 +181,23 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "認証局が発行するデジタル証明書の所有者が策定したセキュリティ宣言",
-      "error_span": "認証局が発行するデジタル証明書の所有者が策定したセキュリティ宣言",
+      "judgement_span": "デジタル証明書の所有者",
+      "error_span": "デジタル証明書の所有者",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "認証局でのデジタル証明書発行手続を代行する事業者が策定したセキュリティ宣言",
-      "error_span": "認証局でのデジタル証明書発行手続を代行する事業者が策定したセキュリティ宣言",
+      "judgement_span": "発行手続を代行する事業者",
+      "error_span": "発行手続を代行する事業者",
       "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "ウ",
       "verdict": "correct",
-      "judgement_span": "認証局の認証業務の運用などに関する詳細を規定した文書",
+      "judgement_span": "認証局の認証業務の運用",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -205,10 +205,28 @@
     {
       "choice_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "認証局を監査する第三者機関の運用などに関する詳細を規定した文書",
-      "error_span": "認証局を監査する第三者機関の運用などに関する詳細を規定した文書",
+      "judgement_span": "認証局を監査する第三者機関",
+      "error_span": "認証局を監査する第三者機関",
       "reason_mode": "detailed",
       "covered_by": "12-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "table",
+      "title": "認証局のCPSに書く内容",
+      "rows": [
+        [
+          "発行",
+          "誰にどう発行するか"
+        ],
+        [
+          "失効",
+          "使えなくなった証明書をどう扱うか"
+        ]
+      ],
+      "caption": "証明書を信頼できるようにする運用の詳細"
     }
   ]
 }

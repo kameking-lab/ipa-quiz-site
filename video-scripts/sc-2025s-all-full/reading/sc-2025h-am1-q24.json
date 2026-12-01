@@ -115,7 +115,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。利用者の需要を予想し、ネットワーク設備やシステムリソースなどを計画的に調達して強化し、利用者の要求に応じたサービスを提供できるように備えるです。",
+      "say": "正解はエ。必要とされる分を見込み、設備やコンピュータの力をすぐ使えるよう備えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -123,21 +123,10 @@
       "choice_label": "エ"
     },
     {
-      "id": "09-reason",
-      "role": "reason",
-      "source_ref": "choices[エ]",
-      "say": "プロビジョニングとは、利用者の需要に応じてネットワーク設備やシステムリソースなどを計画的に調達・準備し、迅速にサービス提供できるように備えることです。選択肢エは、この定義に合致しています。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
-      ],
-      "choice_label": "エ"
-    },
-    {
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、情報システムの企画・設計・開発・導入・保守を一貫して、または工程の一部として請け負うのはシステムインテグレーション、SI、サービスの説明です。リソースを事前に準備するプロビジョニングとは異なります。",
+      "say": "アは、仕組みの計画から手入れまでをまとめて、あるいは一部引き受ける話です。システムを作りまとめるサービスで、資源をすぐ使えるよう用意する意味とは違います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +137,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、業種や事業内容が共通する複数の企業や組織が、共同でデータセンターを運用してサービスを利用するのは、共同利用型のコミュニティクラウドの説明です。需要に備えてリソースを準備するプロビジョニングではありません。",
+      "say": "イは、共通の事情を持つ会社などが、設備を一緒に使う方式です。クラウドをどの団体が利用するかの説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +148,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、自社でハードウェアやネットワークなどの環境を用意し、業務パッケージを導入して利用するのはオンプレミスの運用形態です。サービス提供に備えてリソースを計画的に準備するプロビジョニングの説明ではありません。",
+      "say": "ウは、自社で機器と通信環境を持ち、そこで業務システムを動かします。これはオンプレミスという使い方の説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -167,10 +156,21 @@
       "choice_label": "ウ"
     },
     {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、利用される量を予想して、回線や計算機などを準備します。必要なときに素早く使える状態に整えることを、プロビジョニングといいます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "プロビジョニングとは、利用者の需要に応じてネットワーク設備やシステムリソースなどを計画的に調達・準備し、迅速にサービス提供できるように備えることです。",
+      "say": "利用が増えても対応できるよう、必要な分を見積もって使える状態にするのが要点です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -181,34 +181,35 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "企業の情報システムの企画、設計,開発,導入,保守などのサービスを、一貫して又は工程の幾つかを部分的に提供する。",
-      "error_span": "企業の情報システムの企画、設計,開発,導入,保守などのサービスを、一貫して又は工程の幾つかを部分的に提供する。",
+      "judgement_span": "一貫して又は工程の幾つかを部分的に提供",
+      "error_span": "一貫して又は工程の幾つかを部分的に提供",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "業種や事業内容などで共通する複数の企業や組織が共同でデータセンターを運用して、それぞれがインターネットを通して各種サービスを利用する。",
-      "error_span": "業種や事業内容などで共通する複数の企業や組織が共同でデータセンターを運用して、それぞれがインターネットを通して各種サービスを利用する。",
+      "judgement_span": "共同でデータセンターを運用",
+      "error_span": "共同でデータセンターを運用",
       "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "自社でハードウェア、ネットワークなどの環境を用意し、業務パッケージなどを導入して利用する運用形態にする。",
-      "error_span": "自社でハードウェア、ネットワークなどの環境を用意し、業務パッケージなどを導入して利用する運用形態にする。",
+      "judgement_span": "自社でハードウェア、ネットワークなどの環境を用意",
+      "error_span": "自社でハードウェア、ネットワークなどの環境を用意",
       "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "エ",
       "verdict": "correct",
-      "judgement_span": "利用者の需要を予想し、ネットワーク設備やシステムリソースなどを計画的に調達して強化し、利用者の要求に応じたサービスを提供できるように備える。",
+      "judgement_span": "需要を予想し",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
     }
-  ]
+  ],
+  "visuals": []
 }

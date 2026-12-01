@@ -115,7 +115,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。PCに不正アクセスし、そのPCのリソースを利用して、暗号資産のマイニングを行う攻撃です。",
+      "say": "正解はア。他人の機器の計算能力を、勝手に暗号資産の採掘に使うものです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,7 +126,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "クリプトジャッキングとは、他人のPCやデバイスのリソースを、本人の許可なく暗号資産、仮想通貨、のマイニング、採掘、のために不正に利用する攻撃です。選択肢アは、PCに不正アクセスしてそのリソースを暗号資産のマイニングに利用するという、クリプトジャッキングの定義そのものを説明しています。",
+      "say": "アは、本人に無断でパソコンの計算能力を使い、暗号資産を得ようとする例です。採掘は計算を行って報酬を得る仕組みです。被害側では機器の負荷や電力消費が増えることがあります。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -137,7 +137,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、暗号資産取引所のWebサイトに不正ログインを繰り返し、取引所の暗号資産を盗むのは、不正アクセスによる暗号資産の窃取です。狙いは資産そのものを奪うことです。他人のPCなどの計算資源を無断でマイニングに使うクリプトジャッキングではありません。",
+      "say": "イは、取引所が持つ暗号資産の盗難です。注目するのは既にある資産で、機器の計算能力を採掘に使う事例とは異なります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、巧妙に細工した電子メールで担当者をだまし、攻撃者の口座へ送金させるのは、ビジネスメール詐欺、BEC、です。送金先が暗号資産口座であっても、マイニングのために他人の計算資源を使うクリプトジャッキングには当たりません。",
+      "say": "ウは、担当者の判断を誤らせ、送金させる詐欺です。被害は送金されたお金です。採掘のための計算の横取りではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは、感染したPCを利用できないようにし、制限の解除と引換えに暗号資産などの身代金を要求するのは、ランサムウェアです。PCの計算資源を密かにマイニングに使うクリプトジャッキングとは、目的も手口も異なります。",
+      "say": "エは、パソコンが使えない状態になり、元に戻すことと引き換えに支払いを求められる例です。身代金を求めるランサムウェアに当たります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "クリプトジャッキングとは、他人のPCやデバイスのリソースを、本人の許可なく暗号資産、仮想通貨、のマイニング、採掘、のために不正に利用する攻撃です。",
+      "say": "クリプトジャッキングでは、暗号資産そのものより、採掘に必要な計算能力が無断で使われます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -181,7 +181,7 @@
     {
       "choice_label": "ア",
       "verdict": "correct",
-      "judgement_span": "PCに不正アクセスし、そのPCのリソースを利用して,暗号資産のマイニングを行う攻撃",
+      "judgement_span": "リソースを利用して,暗号資産のマイニング",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -189,26 +189,27 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "暗号資産取引所の Web サイトに不正ログインを繰り返し、取引所の暗号資産を盗む攻撃",
-      "error_span": "暗号資産取引所の Web サイトに不正ログインを繰り返し、取引所の暗号資産を盗む攻撃",
+      "judgement_span": "取引所の暗号資産を盗む",
+      "error_span": "取引所の暗号資産を盗む",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "巧妙に細工した電子メールのやり取りによって、企業の担当者をだまし、攻撃者の用意した暗号資産口座に送金させる攻撃",
-      "error_span": "巧妙に細工した電子メールのやり取りによって、企業の担当者をだまし、攻撃者の用意した暗号資産口座に送金させる攻撃",
+      "judgement_span": "担当者をだまし",
+      "error_span": "担当者をだまし",
       "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "マルウェア感染した PC に制限を掛けて利用できないようにし、その制限の解除と引換えに暗号資産を要求する攻撃",
-      "error_span": "マルウェア感染した PC に制限を掛けて利用できないようにし、その制限の解除と引換えに暗号資産を要求する攻撃",
+      "judgement_span": "その制限の解除と引換え",
+      "error_span": "その制限の解除と引換え",
       "reason_mode": "detailed",
       "covered_by": "12-reason"
     }
-  ]
+  ],
+  "visuals": []
 }

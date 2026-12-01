@@ -116,21 +116,10 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。ISP 管理外のネットワークに向けて ISP 管理下のネットワークから送信されるスパムメールを制限するという選択肢です。",
+      "say": "正解はイ。通信事業者のネットワークから、外への迷惑メールを減らします。",
       "transform_codes": [
         "label",
         "oral_syntax"
-      ],
-      "choice_label": "イ"
-    },
-    {
-      "id": "09-reason",
-      "role": "reason",
-      "source_ref": "choices[イ]",
-      "say": "OP25B 、Outbound Port 25 Blocking、 は、ISPが自社のネットワークから外部へのTCPポート25番、SMTP、の通信をブロックする技術です。この目的は、マルウェアに感染したPCなどが大量のスパムメールを送信するのを防ぎ、ISPのネットワークがスパムの送信元となることを制限するためです。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
       ],
       "choice_label": "イ"
     },
@@ -138,7 +127,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、OP25BはTCPの25番ポート、SMTP、宛ての通信を遮断する仕組みです。ポート番号を持たないICMPによるDDoS攻撃の遮断は目的ではありません。「ICMPによるDDoS攻撃」を「外部へ送信されるスパムメール」に直せば正しくなります。",
+      "say": "アは、内側から外に出るICMPの通信妨害対策です。出ていく向きは合っています。OP25Bが扱うのは、メール送信の通信です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,10 +135,21 @@
       "choice_label": "ア"
     },
     {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、通信事業者の内側から外側へ出る迷惑メールを制限します。管理下の利用者の端末から、外部のメールサーバへ向かう直接のメール送信を制限します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、OP25BのOはOutboundで、ISP管理下から外部へ出ていく25番ポート宛ての通信を対象とします。外部から流入するICMPによるDDoS攻撃は対象外です。「ISP管理下から外部へ送信されるスパムメールを制限する」と直せば正しくなります。",
+      "say": "ウは、外から内に来るICMPを止める説明です。通信の方向も、扱う通信の種類も違います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは、OP25Bは内部から外部へ送信されるSMTP通信を制御する仕組みで、外部から届くスパムメールは対象外です。流入するスパムには受信側でのフィルタリング等で対処します。送信の向きを「ISP管理下から管理外へ」と直せば正しくなります。",
+      "say": "エは、外から中へ届く迷惑メールを減らす話です。OP25Bの対象は、内側から外側へ直接出るメール送信です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "この目的は、マルウェアに感染したPCなどが大量のスパムメールを送信するのを防ぎ、ISPのネットワークがスパムの送信元となることを制限するためです。",
+      "say": "OP25BのOは外向きです。メールがどちらに向かうかを確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,15 +182,15 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "ISP 管理外のネットワークに対する ISP 管理下のネットワークからの ICMP パケットによる DDoS 攻撃を遮断する。",
-      "error_span": "ISP 管理外のネットワークに対する ISP 管理下のネットワークからの ICMP パケットによる DDoS 攻撃を遮断する。",
+      "judgement_span": "ICMP パケットによる DDoS 攻撃",
+      "error_span": "ICMP パケットによる DDoS 攻撃",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "イ",
       "verdict": "correct",
-      "judgement_span": "ISP 管理外のネットワークに向けて ISP 管理下のネットワークから送信されるスパムメールを制限する。",
+      "judgement_span": "管理外のネットワークに向けて",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -198,18 +198,19 @@
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "ISP 管理下のネットワークに対する ISP 管理外のネットワークからの ICMP パケットによる DDoS 攻撃を遮断する。",
-      "error_span": "ISP 管理下のネットワークに対する ISP 管理外のネットワークからの ICMP パケットによる DDoS 攻撃を遮断する。",
+      "judgement_span": "管理外のネットワークからの ICMP",
+      "error_span": "管理外のネットワークからの ICMP",
       "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "ISP 管理下のネットワークに向けて ISP 管理外のネットワークから送信されるスパムメールを制限する。",
-      "error_span": "ISP 管理下のネットワークに向けて ISP 管理外のネットワークから送信されるスパムメールを制限する。",
+      "judgement_span": "管理下のネットワークに向けて",
+      "error_span": "管理下のネットワークに向けて",
       "reason_mode": "detailed",
       "covered_by": "12-reason"
     }
-  ]
+  ],
+  "visuals": []
 }

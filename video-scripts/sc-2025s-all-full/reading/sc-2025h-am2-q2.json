@@ -115,7 +115,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。IdP 、Identity Provider、 が利用者認証を行い、認証成功後に発行されるアサーションを SP 、Service Provider、 が検証し、問題がなければクライアントはSPにアクセスできるようになるです。",
+      "say": "正解はア。認証をする側が出す証明を、サービスを提供する側が確認します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,7 +126,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "SAMLによる認証連携では、認証を行うIdPとサービスを提供するSPで役割を分担します。IdPが利用者を認証し、その結果などを含むアサーションを発行します。SPは署名、有効期間、宛先などを検証した上でアクセスを認めるので、アです。利用者のパスワードそのものを各SPへ渡す仕組みではありません。イはWebサーバにエージェントを組み込む方式、ウはKerberosのチケットを使う方式、エはリバースプロキシで認証する方式を説明しています。",
+      "say": "アは、アイディーピーが本人を確認し、エスピーが証明を確かめる方式です。アサーションは、本人確認などの結果を伝える情報です。確認が通れば、サービスを利用できます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -137,7 +137,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、Webサーバにエージェントを導入し、認証サーバと連携して発行されたcookieでアクセスを許可するのは、エージェント方式です。cookieは発行元と同じドメインにしか送られないため、ドメインをまたぐ連携には不向きです。IdPが発行したアサーションをSPが検証するSAMLとは異なる方式です。",
+      "say": "イは、ウェブサーバに入れた補助プログラムが認証サーバとやりとりし、ブラウザのクッキーを使う方式です。エージェントによる方式の説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、KDC、鍵配布センタ、が認証を行い、発行されたTGTやサービスチケットでサービスを利用するのは、Kerberos方式です。主にActive Directoryなどの社内ドメインで使われます。SAMLではチケットではなく、XML形式のアサーションで認証結果を伝えます。",
+      "say": "ウは、ケルベロスの認証を受けてチケットを手にする方式です。チケットを使ってサービスにつなぎます。SAMLのアサーションとは別の決まりです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは、すべてのアクセスをリバースプロキシ経由にし、そこで利用者を認証するのは、リバースプロキシ方式です。SAMLでは、IdPが発行したアサーションがブラウザのリダイレクトやPOSTなどでSPへ渡されます。SP自身がそれを検証してアクセスを許可するので、認証のためにプロキシを経由させる必要はありません。",
+      "say": "エは、サービスの前にある中継サーバで本人を確かめます。利用者は中継を通ってサービスに進みます。SAMLの中心は、認証結果を証明として渡すことです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "イはWebサーバにエージェントを組み込む方式、ウはKerberosのチケットを使う方式、エはリバースプロキシで認証する方式を説明しています。",
+      "say": "一度の本人確認をほかのサービスで使うために、認証結果の証明を渡します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -181,7 +181,7 @@
     {
       "choice_label": "ア",
       "verdict": "correct",
-      "judgement_span": "IdP (Identity Provider) が利用者認証を行い、認証成功後に発行されるアサーションを SP (Service Provider) が検証し、問題がなければクライアントはSPにアクセスできるようになる。",
+      "judgement_span": "アサーションを SP (Service Provider) が検証",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -189,26 +189,48 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "Web サーバに導入されたエージェントが認証サーバと連携して利用者認証を行い、クライアントは認証成功後に発行される cookieを使用してSPにアクセスできるようになる。",
-      "error_span": "Web サーバに導入されたエージェントが認証サーバと連携して利用者認証を行い、クライアントは認証成功後に発行される cookieを使用してSPにアクセスできるようになる。",
+      "judgement_span": "Web サーバに導入されたエージェント",
+      "error_span": "Web サーバに導入されたエージェント",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "認証サーバは Kerberos プロトコルを使って利用者認証を行い、クライアントは認証成功後に発行されるチケットを使用してSP にアクセスできるようになる。",
-      "error_span": "認証サーバは Kerberos プロトコルを使って利用者認証を行い、クライアントは認証成功後に発行されるチケットを使用してSP にアクセスできるようになる。",
+      "judgement_span": "Kerberos プロトコル",
+      "error_span": "Kerberos プロトコル",
       "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "リバースプロキシで利用者認証が行われ、クライアントは認証成功後にリバースプロキシ経由でSPにアクセスできるようになる。",
-      "error_span": "リバースプロキシで利用者認証が行われ、クライアントは認証成功後にリバースプロキシ経由でSPにアクセスできるようになる。",
+      "judgement_span": "リバースプロキシで利用者認証",
+      "error_span": "リバースプロキシで利用者認証",
       "reason_mode": "detailed",
       "covered_by": "12-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "steps",
+      "title": "SAMLの本人確認",
+      "rows": [
+        [
+          "IdP",
+          "利用者を認証、アサーションを発行"
+        ],
+        [
+          "SP",
+          "アサーションを検証"
+        ],
+        [
+          "利用者",
+          "検証が通ればSPを利用"
+        ]
+      ],
+      "caption": "認証と証明の確認を担当する側が異なる"
     }
   ]
 }

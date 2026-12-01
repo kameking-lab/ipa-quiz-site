@@ -115,7 +115,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。問合せ時の送信元ポート番号をランダム化することによって、DNS キャッシュサーバに偽の情報がキャッシュされる確率を大幅に低減させるです。",
+      "say": "正解はエ。問い合わせの送信元ポート番号を毎回予測しにくくすると、偽の応答を受け入れにくくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -123,21 +123,10 @@
       "choice_label": "エ"
     },
     {
-      "id": "09-reason",
-      "role": "reason",
-      "source_ref": "choices[エ]",
-      "say": "カミンスキー攻撃は、DNSキャッシュポイズニングの一種で、攻撃者がDNSキャッシュサーバの問い合わせIDを推測して偽の応答を送りつけ、不正な情報をキャッシュさせることを狙います。この攻撃への主要な対策の一つは、問い合わせ時に送信元ポート番号をランダム化し、攻撃者が偽の応答パケットを予測しにくくすることで、攻撃の成功確率を大幅に低減させることです。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
-      ],
-      "choice_label": "エ"
-    },
-    {
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、サーバを冗長構成にするのは、過負荷や障害によるサーバダウンへの可用性対策です。カミンスキー攻撃は、存在しないサブドメインへの問合せを繰り返させ、その隙に偽の応答をキャッシュさせるポイズニング攻撃です。サーバの台数を増やしても、偽情報を受け入れることは防げません。",
+      "say": "アは、サーバの仕事が止まりにくい構成にする話です。負荷や故障に備える考え方ですが、記録に偽情報が入る問題への対策は別に必要です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +137,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、SPFは、送信元ドメインのDNSのTXTレコードに正規の送信サーバのIPアドレスを公開し、受信側が電子メールの送信元を検証する送信ドメイン認証技術です。DNSのリソースレコード自体の正当性を保証するものではなく、キャッシュポイズニング対策にはなりません。レコードの認証を担うのはDNSSECです。",
+      "say": "イは、メールの送信側が名乗るドメインを確かめる対策です。SPFはメールを出してよい機器を確認します。名前解決の控えに偽の情報が入る問題とは異なります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +148,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、プレースホルダを用いてSQL文を組み立てるのは、SQLインジェクションへの対策です。カミンスキー攻撃は、DNSプロトコル上で偽の応答パケットを送り込み、キャッシュを汚染する攻撃です。SQL文を経由しないので、プレースホルダでは防げません。",
+      "say": "ウは、データベースの命令と入力を分ける対策です。DNSの応答が本物か見分ける仕組みは、その対策では強くなりません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -167,10 +156,21 @@
       "choice_label": "ウ"
     },
     {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、問い合わせ側が返事を受ける窓口の番号を、予測しにくくする方法です。偽の返事が正しい問い合わせの応答として通る可能性を減らせます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "この攻撃への主要な対策の一つは、問い合わせ時に送信元ポート番号をランダム化し、攻撃者が偽の応答パケットを予測しにくくすることで、攻撃の成功確率を大幅に低減させることです。",
+      "say": "DNSの控えを守るには、問い合わせに対応する本物の返事かを確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -181,34 +181,35 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "DNS キャッシュサーバと権威 DNS サーバとの計2台の冗長構成とすることによって、過負荷によるサーバダウンのリスクを大幅に低減させる。",
-      "error_span": "DNS キャッシュサーバと権威 DNS サーバとの計2台の冗長構成とすることによって、過負荷によるサーバダウンのリスクを大幅に低減させる。",
+      "judgement_span": "計2台の冗長構成",
+      "error_span": "計2台の冗長構成",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "SPF を用いて DNS リソースレコードを認証することによって、電子メールの送信元ドメインが詐称されていないかどうかを確認する。",
-      "error_span": "SPF を用いて DNS リソースレコードを認証することによって、電子メールの送信元ドメインが詐称されていないかどうかを確認する。",
+      "judgement_span": "電子メールの送信元ドメイン",
+      "error_span": "電子メールの送信元ドメイン",
       "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "SQL 文の組立てにプレースホルダを用いることによって、不正な SQL 文によるDNS リソースレコードの書換えを防ぐ。",
-      "error_span": "SQL 文の組立てにプレースホルダを用いることによって、不正な SQL 文によるDNS リソースレコードの書換えを防ぐ。",
+      "judgement_span": "SQL 文の組立てにプレースホルダ",
+      "error_span": "SQL 文の組立てにプレースホルダ",
       "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "エ",
       "verdict": "correct",
-      "judgement_span": "問合せ時の送信元ポート番号をランダム化することによって、DNS キャッシュサーバに偽の情報がキャッシュされる確率を大幅に低減させる。",
+      "judgement_span": "送信元ポート番号をランダム化",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
     }
-  ]
+  ],
+  "visuals": []
 }

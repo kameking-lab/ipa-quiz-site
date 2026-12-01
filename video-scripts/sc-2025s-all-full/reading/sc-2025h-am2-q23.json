@@ -119,21 +119,10 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。Keep、 Problem、 Tryです。",
+      "say": "正解はイ。続けたいこと、問題だったこと、次に試すことを整理します。",
       "transform_codes": [
         "label",
         "oral_syntax"
-      ],
-      "choice_label": "イ"
-    },
-    {
-      "id": "09-reason",
-      "role": "reason",
-      "source_ref": "choices[イ]",
-      "say": "KPT手法は、アジャイル開発の振り返り、レトロスペクティブ、で用いられるフレームワークです。これは「Keep、今後も継続したいこと、」「Problem、うまくいかなかった問題点、」「Try、問題を解決するために次に試すこと、」の三つの視点から構成されます。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
       ],
       "choice_label": "イ"
     },
@@ -141,7 +130,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、KPTのKはKaizenではなくKeep、良かったので続けること、PはPersonaではなくProblem、問題点、です。Personaは製品の典型的なユーザー像を設定するUXデザインの手法で、振り返りの視点ではありません。Tryだけは合っています。",
+      "say": "アは、改善、想定する利用者、試すことです。試すことは含まれますが、振り返りでは、今うまくいくことと困っていることを先に整理します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -149,10 +138,21 @@
       "choice_label": "ア"
     },
     {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、キープ、プロブレム、トライです。例えば、短い会議は続ける、情報の共有が遅れた、次は連絡を一か所に集める、と分けて話せます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、Knowledge、知識、Persona、ユーザー像、Test、テスト、はどれもKPTの視点ではありません。KPTはKeep・Problem・Tryで、Testのような工程名ではなく、次に試す改善策であるTryを最後の視点にします。",
+      "say": "ウは、知識、想定する利用者、検査の組合せです。利用者の人物像を作って検査する手順ではなく、チームの作業を振り返ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -163,7 +163,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは、Knowledge、Practice、Teamは頭文字がK・P・Tになるだけで、KPTの視点ではありません。KPTはKeep、継続、Problem、問題、Try、挑戦、で、振り返りの結果を具体的な改善行動に結びつけるための枠組みです。",
+      "say": "エは、知識、実践、チームです。振り返りでは実践の話も出ますが、正式な三つの視点は、継続、問題、次に試すことです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -174,7 +174,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "チームが過去を振り返り、学習し、将来の改善策を導き出すために使用されます。",
+      "say": "良かったことを残し、問題を見つけ、次に試す工夫を決めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -213,6 +213,28 @@
       "error_span": "Knowledge, Practice, Team",
       "reason_mode": "detailed",
       "covered_by": "12-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "steps",
+      "title": "振り返りのKPT",
+      "rows": [
+        [
+          "Keep",
+          "続けること"
+        ],
+        [
+          "Problem",
+          "問題だったこと"
+        ],
+        [
+          "Try",
+          "次に試すこと"
+        ]
+      ],
+      "caption": "3つに分けると次の行動を決めやすい"
     }
   ]
 }
