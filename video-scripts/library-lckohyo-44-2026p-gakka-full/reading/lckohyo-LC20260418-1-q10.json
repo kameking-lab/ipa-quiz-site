@@ -1,0 +1,256 @@
+{
+  "question_id": "lckohyo-LC20260418-1-q10",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.exam.or.jp/wp-content/uploads/2026/04/LC20260418-1.pdf#page=7",
+    "answer_url": "https://www.exam.or.jp/wp-content/uploads/2026/04/LC20260418-1.pdf#page=7"
+  },
+  "original": {
+    "prompt": "あるサーベイメータを用いて、時定数を３秒に設定し、ガンマ線を測定したところ、指示値は150(cps)を示した。このとき、計数率の相対標準偏差に最も近い値は（１)～(５)のうちどれか。\nただし、積分回路の時定数Ｔ秒のサーベイメータを用いて線量を測定し、計数率ｎ(cps)を得たとき、計数率の標準偏差σ(cps)は次式で示される。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "１％"
+      },
+      {
+        "label_official": "2",
+        "text": "３％"
+      },
+      {
+        "label_official": "3",
+        "text": "５％"
+      },
+      {
+        "label_official": "4",
+        "text": "７％"
+      },
+      {
+        "label_official": "5",
+        "text": "10％"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "計数率の相対標準偏差について、条件に合う選択肢を一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": null,
+      "say": "問10。計数率の相対標準偏差。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "あるサーベイメータを用いて、時定数を3秒に設定し、ガンマ線を測定したところ、指示値は毎秒150カウントを示した。このとき、計数率の相対標準偏差に最も近い値は1番から5番までのうちどれか。ただし、積分回路の時定数ティー秒のサーベイメータを用いて線量を測定し、計数率エヌ、単位はカウント毎秒を得たとき、計数率の標準偏差σ、単位はカウント毎秒は次式で示される。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "計数率の標準偏差、シグマは、分子がエヌ、分母が2かけるティーである分数の平方根です。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1パーセント。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。3パーセント。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。5パーセント。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。7パーセント。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。10パーセント。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-9",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "計数率の相対標準偏差について、条件に合う選択肢を一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-10",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。3パーセントです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "分母の2かける3は6です。150を6で割ると25。その平方根を取ると標準偏差は5カウント毎秒です。相対標準偏差はこれを計数率150カウント毎秒で割った比で、およそ3点33パーセントです。最も近いのは3パーセントです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary-12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "相対標準偏差は、標準偏差を平均の計数率で割った比です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "１％",
+      "error_span": "１％",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "３％",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "５％",
+      "error_span": "５％",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "７％",
+      "error_span": "７％",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "10％",
+      "error_span": "10％",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "T",
+      "meaning": "文字または識別子",
+      "reading": "ティー"
+    },
+    {
+      "literal": "n",
+      "meaning": "文字または識別子",
+      "reading": "エヌ"
+    },
+    {
+      "literal": "%",
+      "meaning": "単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": ".",
+      "meaning": "小数点",
+      "reading": "点"
+    },
+    {
+      "literal": "cps",
+      "meaning": "毎秒の計数",
+      "reading": "カウント毎秒"
+    },
+    {
+      "literal": "σ",
+      "meaning": "標準偏差",
+      "reading": "シグマ"
+    },
+    {
+      "literal": "√",
+      "meaning": "正の平方根",
+      "reading": "平方根"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "formula",
+      "audio_mode": "full"
+    }
+  ]
+}

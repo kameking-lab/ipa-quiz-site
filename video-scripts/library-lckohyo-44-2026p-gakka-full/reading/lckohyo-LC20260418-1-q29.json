@@ -1,0 +1,215 @@
+{
+  "question_id": "lckohyo-LC20260418-1-q29",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.exam.or.jp/wp-content/uploads/2026/04/LC20260418-1.pdf#page=17",
+    "answer_url": "https://www.exam.or.jp/wp-content/uploads/2026/04/LC20260418-1.pdf#page=17"
+  },
+  "original": {
+    "prompt": "最初360GBqであった放射性核種(半減期32日)の176日後の放射能の量(強さ)に最も近いものは、次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "６GBq"
+      },
+      {
+        "label_official": "2",
+        "text": "７GBq"
+      },
+      {
+        "label_official": "3",
+        "text": "８GBq"
+      },
+      {
+        "label_official": "4",
+        "text": "９GBq"
+      },
+      {
+        "label_official": "5",
+        "text": "10GBq"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "最初360ギガベクレルであった放射性核種、半減期32日、の176日後の放射能の量、強さに最も近いものは、次のうちどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": null,
+      "say": "問29。半減期と放射能。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "最初360ギガベクレルであった放射性核種、半減期32日、の176日後の放射能の量、強さに最も近いものは、次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。6ギガベクレル。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。7ギガベクレル。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。8ギガベクレル。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。9ギガベクレル。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。10ギガベクレル。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "最初360ギガベクレルであった放射性核種、半減期32日、の176日後の放射能の量、強さに最も近いものは、次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。8ギガベクレルです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "176日を32日で割ると、半減期5点5回分です。5回分では360を2の5乗、32で割って11点25ギガベクレルになります。残りの半回分でさらにルート2で割ると、約7点95ギガベクレル。最も近いのは8ギガベクレルです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "放射能は時間に比例して減るのではなく、半減期ごとに半分になります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "６GBq",
+      "error_span": "６GBq",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "７GBq",
+      "error_span": "７GBq",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "８GBq",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "９GBq",
+      "error_span": "９GBq",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "10GBq",
+      "error_span": "10GBq",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "GBq",
+      "meaning": "単位",
+      "reading": "ギガベクレル"
+    },
+    {
+      "literal": ".",
+      "meaning": "小数点",
+      "reading": "点"
+    }
+  ]
+}
