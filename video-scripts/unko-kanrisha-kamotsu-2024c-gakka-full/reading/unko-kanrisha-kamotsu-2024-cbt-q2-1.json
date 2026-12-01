@@ -124,7 +124,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[①]",
-      "say": "正解は1番。遅滞なくです。",
+      "say": "正解は1番。輸送の安全に関する処分を受けたときの公表は、遅滞なく行います。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "処分を受けた際の公表は、遅滞なく、であり、この語句を入れる。",
+      "say": "1番の遅滞なくとは、理由もなく先延ばしにしないことです。安全に関する処分を受けたら、その内容だけでなく、対応として行ったことと行う予定のことも公表します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -144,10 +144,20 @@
       "choice_label": "①"
     },
     {
+      "id": "rev22-reason-2",
+      "role": "reason",
+      "source_ref": "choices[②]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "②",
+      "say": "2番の30日以内のような日数は、この処分を公表する時期には定められていません。"
+    },
+    {
       "id": "summary-11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "30日以内という一律の期限を入れる文ではなく、遅滞なく、を用いる。",
+      "say": "安全に関する処分を受けた場合は、処分とその対応を遅滞なく公表します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -169,8 +179,8 @@
       "verdict": "incorrect",
       "judgement_span": "30日以内に",
       "error_span": "30日以内に",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-10"
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-2"
     }
   ],
   "symbols": [
@@ -228,6 +238,12 @@
       "literal": "③",
       "meaning": "丸数字の記号",
       "reading": "3番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "貨物自動車運送事業輸送安全規則の輸送の安全に係る情報の公表。",
+      "source": "https://laws.e-gov.go.jp/law/402M50000800022"
     }
   ]
 }

@@ -124,7 +124,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[②]",
-      "say": "正解は2番。100日以内にです。",
+      "say": "正解は2番。毎事業年度が終わった後の安全情報の公表は、100日以内です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -136,17 +136,27 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "輸送の安全に係る情報は、毎事業年度の経過後100日以内に公表する。",
+      "say": "2番の100日以内は、事業年度ごとに行う公表の期限です。安全方針、目標がどれだけ達成できたか、事故の統計を公表します。",
       "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": "②"
     },
     {
+      "id": "rev22-reason-1",
+      "role": "reason",
+      "source_ref": "choices[①]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "①",
+      "say": "1番は30日以内としていますが、年度が終わった後の定期的な公表には100日以内という期限が設けられています。"
+    },
+    {
       "id": "summary-11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "輸送の安全に係る情報は、毎事業年度の経過後100日以内に公表する。",
+      "say": "処分を受けた場合の公表と、毎年度の公表は別で、年度の安全情報は100日以内です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -159,8 +169,8 @@
       "verdict": "incorrect",
       "judgement_span": "30日以内に",
       "error_span": "30日以内に",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-10"
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-1"
     },
     {
       "choice_label": "②",
@@ -226,6 +236,30 @@
       "literal": "③",
       "meaning": "丸数字の記号",
       "reading": "3番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "輸送の安全に関する公表",
+      "rows": [
+        [
+          "処分を受けたとき",
+          "遅滞なく、処分内容と対応を公表"
+        ],
+        [
+          "毎事業年度の終了後",
+          "100日以内に方針・目標の達成状況・事故統計を公表"
+        ]
+      ],
+      "caption": "公表のきっかけで時期が変わる"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "貨物自動車運送事業輸送安全規則の安全情報の公表期限。",
+      "source": "https://laws.e-gov.go.jp/law/402M50000800022"
     }
   ]
 }

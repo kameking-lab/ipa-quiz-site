@@ -136,7 +136,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[②]",
-      "say": "正解は2番。公害防止です。",
+      "say": "正解は2番。環境保全に関して条文に入る言葉は、公害防止です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -148,17 +148,27 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "環境保全に関する指示の語句は、公害防止です。",
+      "say": "2番の公害防止は、排出ガスや騒音などで周囲の環境を悪くしないための対策です。基準を満たしていない車には、安全上の指示に加えて、環境を守るための指示もできます。",
       "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": "②"
     },
     {
+      "id": "rev22-reason-1",
+      "role": "reason",
+      "source_ref": "choices[①]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "①",
+      "say": "1番の事故防止は安全に関する考え方です。空欄はその他の環境保全上に続くので、公害防止が入ります。"
+    },
+    {
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "環境保全に関する指示の語句は、公害防止です。",
+      "say": "保安基準に合わない車への指示には、安全上のものと公害防止など環境上のものがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -171,8 +181,8 @@
       "verdict": "incorrect",
       "judgement_span": "事故防止",
       "error_span": "事故防止",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-11"
+      "reason_mode": "detailed",
+      "covered_by": "rev22-reason-1"
     },
     {
       "choice_label": "②",
@@ -228,6 +238,30 @@
       "literal": "②",
       "meaning": "丸数字の記号",
       "reading": "2番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "table",
+      "title": "保安基準に適合しない車への指示",
+      "rows": [
+        [
+          "安全面",
+          "保安上の必要に応じた指示"
+        ],
+        [
+          "環境面",
+          "公害防止など環境保全上の指示"
+        ]
+      ],
+      "caption": "制限の目的を確かめる"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "道路運送車両法第54条。",
+      "source": "https://laws.e-gov.go.jp/law/326AC0000000185"
     }
   ]
 }

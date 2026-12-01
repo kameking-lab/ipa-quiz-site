@@ -112,7 +112,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[①]",
-      "say": "正解は1番。労働条件の向上です。",
+      "say": "正解は1番。目的は、労働条件の向上を図ることです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -124,17 +124,27 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "自動車運転者の労働時間等の労働条件の向上が、この基準の目的です。",
+      "say": "1番の労働条件の向上とは、拘束される時間や休める時間など、働くときの条件を良くすることです。そのために基準を定めています。",
       "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": "①"
     },
     {
+      "id": "rev22-reason-2",
+      "role": "reason",
+      "source_ref": "choices[②]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "②",
+      "say": "2番の労働契約の遵守は、交わした約束を守る意味です。この告示の目的を表す語句は、条件そのものの向上です。"
+    },
+    {
       "id": "summary-10",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "目的の語句は労働契約の遵守ではなく、労働条件の向上です。",
+      "say": "改善基準は、時間などの基準を定めて自動車運転者の労働条件を良くすることを目的とします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,8 +165,8 @@
       "verdict": "incorrect",
       "judgement_span": "労働契約の遵守",
       "error_span": "労働契約の遵守",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-09"
+      "reason_mode": "detailed",
+      "covered_by": "rev22-reason-2"
     }
   ],
   "symbols": [
@@ -214,6 +224,12 @@
       "literal": "②",
       "meaning": "丸数字の記号",
       "reading": "2番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "自動車運転者の労働時間等の改善のための基準第1条。",
+      "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/gyosyu/roudoujouken05/index.html"
     }
   ]
 }

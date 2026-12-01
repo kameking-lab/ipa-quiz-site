@@ -124,7 +124,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[①]",
-      "say": "正解は1番。200両です。",
+      "say": "正解は1番。安全管理規程の届出で数える保有車両の基準は、200両以上です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -136,17 +136,27 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "安全管理規程の届出対象は、本問では被けん引自動車を除く保有車両200両以上です。",
+      "say": "1番の200両以上は、この設問で安全管理規程の届出が必要となる台数です。安全管理規程は、会社全体でどう安全を確保するかを定めたものです。ほかの車に引かれる車は、ここで数える車両から除きます。",
       "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": "①"
     },
     {
+      "id": "rev22-reason-2",
+      "role": "reason",
+      "source_ref": "choices[②]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "②",
+      "say": "2番の100両は、この設問で示された貨物事業者の届出の基準には合いません。"
+    },
+    {
       "id": "summary-11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "100両以上を、安全管理規程の届出対象の基準としていない。",
+      "say": "この規程の届出では、被けん引自動車を除いて200両以上かを確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -167,8 +177,8 @@
       "verdict": "incorrect",
       "judgement_span": "100両",
       "error_span": "100両",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-10"
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-2"
     }
   ],
   "symbols": [
@@ -226,6 +236,30 @@
       "literal": "③",
       "meaning": "丸数字の記号",
       "reading": "3番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "安全管理規程の届出条件",
+      "rows": [
+        [
+          "数える車",
+          "事業用自動車。被けん引自動車は除外"
+        ],
+        [
+          "台数",
+          "200両以上"
+        ]
+      ],
+      "caption": "200両ちょうども含む"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "貨物自動車運送事業輸送安全規則の安全管理規程の届出対象。",
+      "source": "https://laws.e-gov.go.jp/law/402M50000800022"
     }
   ]
 }

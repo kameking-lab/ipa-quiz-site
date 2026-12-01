@@ -136,7 +136,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[①]",
-      "say": "正解は1番。3ヵ月です。",
+      "say": "正解は1番。事業用自動車を定期点検する間隔は、3か月です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -148,17 +148,27 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "自動車運送事業用の自動車の定期点検は、この設問では3か月ごとです。",
+      "say": "1番の3か月は、運送事業に使う自動車の定期点検の間隔です。日常点検とは別に、使用者が部品などを定期的に調べます。",
       "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": "①"
     },
     {
+      "id": "rev22-reason-2",
+      "role": "reason",
+      "source_ref": "choices[②]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "②",
+      "say": "2番は6か月としていますが、この種類の事業用自動車ではその間隔だと長すぎます。"
+    },
+    {
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "6か月ごとでは、本問の事業用自動車の定期点検周期に合わない。",
+      "say": "この種類の事業用自動車の定期点検は、日々の点検とは別に3か月ごとに行います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -179,8 +189,8 @@
       "verdict": "incorrect",
       "judgement_span": "6ヵ月",
       "error_span": "6ヵ月",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-11"
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-2"
     }
   ],
   "symbols": [
@@ -228,6 +238,30 @@
       "literal": "②",
       "meaning": "丸数字の記号",
       "reading": "2番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "table",
+      "title": "事業用自動車の点検",
+      "rows": [
+        [
+          "日常点検",
+          "運行の前などに車の状態を確認"
+        ],
+        [
+          "定期点検",
+          "この設問では3か月ごと"
+        ]
+      ],
+      "caption": "点検の種類ごとに時期を確認"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "道路運送車両法第48条第1項。",
+      "source": "https://laws.e-gov.go.jp/law/326AC0000000185"
     }
   ]
 }
