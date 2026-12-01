@@ -110,7 +110,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は記号ハ。やすり試験法は、硬さ試験方法の一つである。",
+      "say": "正解は、記号ハ。やすり試験法を、硬さの試験とした点が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "めっき皮膜のやすり試験は密着性の試験。",
+      "say": "ハは、やすり試験で皮膜の硬さを測るという内容でした。めっきのやすり試験では、削った部分から膜がはがれないかを見ます。調べるのは硬さではなく、下地にしっかり付いているかです。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -128,7 +128,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。圧痕に対して十分な皮膜厚さを確保する、本問の適切な条件。",
+      "say": "イは、ビッカース硬さの測定で膜が十分に厚い必要があるという説明です。押し跡に対して膜が薄すぎると、下地の影響が加わります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -136,7 +136,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。圧痕の対角線長さから硬さを求める方法である。",
+      "say": "ロのヌープ硬さ試験は、硬い先端で付けた細長いくぼみの対角線を測ります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -144,7 +144,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。端部や曲率などによる磁気的な影響に注意する必要がある。",
+      "say": "ニは磁力式では試料の形に注意するという説明です。端や曲がりの近くでは、磁力の分布が変わることがあります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -152,7 +152,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "硬さ試験とする点が誤り。",
+      "say": "やすりを当てたときに膜がはがれるかで、めっきの密着性を調べます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -163,7 +163,7 @@
       "verdict": "incorrect",
       "judgement_span": "ビッカース硬さを測定するときは、皮膜の厚さは圧子によるくぼみの対角線長さの1.5倍以上とする。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -171,7 +171,7 @@
       "verdict": "incorrect",
       "judgement_span": "ヌープ硬さ試験方法は、くぼみの対角線を測る。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -179,7 +179,7 @@
       "verdict": "correct",
       "judgement_span": "やすり試験法は、硬さ試験方法の一つである。",
       "error_span": "やすり試験法は、硬さ試験方法の一つである。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "磁力式試験方法では、試料の形状により磁力線分布が異なるので注意が必要である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
   ],
@@ -221,6 +221,27 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "めっき皮膜の試験の目的",
+      "rows": [
+        [
+          "やすり試験",
+          "膜がはがれないか、密着性を確認"
+        ],
+        [
+          "ビッカース・ヌープ試験",
+          "押し跡から硬さを測る"
+        ],
+        [
+          "磁力式試験",
+          "試料の形による影響に注意"
+        ]
+      ]
     }
   ]
 }

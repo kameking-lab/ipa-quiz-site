@@ -112,7 +112,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解は記号ロ。500ワットです。",
+      "say": "正解は、記号ロ。100ボルトで使うと、電力は500ワットです。",
       "transform_codes": [
         "label"
       ],
@@ -122,7 +122,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "抵抗が同じなら、電力は電圧の二乗に比例します。100ボルトは定格200ボルトの半分なので、電力は2キロワットの4分の1、0.5キロワットです。",
+      "say": "ロは500ワットです。ヒータの定格は200ボルトで2キロワットです。100ボルトは定格の半分です。抵抗が同じなら、電力は電圧の二乗に比例します。半分を二乗すると4分の1なので、2キロワットを4で割って500ワットです。",
       "transform_codes": [
         "number_unit"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。電圧が半分なら、同じ抵抗で電力は4分の1。8分の1にはならない。",
+      "say": "イの250ワットは定格の8分の1です。電圧が半分のときは、8ではなく4で割ります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。電力を電圧と単純に比例させた値。抵抗が同じなら電圧の2乗に比例する。",
+      "say": "ハの1キロワットは、電力も電圧と同じ割合で半分にした結果です。電圧の比は二乗して使います。",
       "transform_codes": [
         "number_unit"
       ],
@@ -152,7 +152,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。使用電圧を下げるため定格電力のままではない。",
+      "say": "ニの2キロワットは200ボルトで使うときの定格値です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -160,7 +160,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ワットへ換算すると500ワットです。",
+      "say": "抵抗が同じヒータでは、電圧を半分にすると電力は4分の1です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -172,7 +172,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "250W",
-      "error_span": "250W",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -188,7 +188,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "1kW",
-      "error_span": "1kW",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
@@ -196,8 +196,8 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "2kW",
-      "error_span": "2kW",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
   ],
@@ -236,6 +236,42 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "calc",
+      "title": "定格の半分の電圧で使うヒータ",
+      "rows": [
+        [
+          "電圧の比",
+          "100 ÷ 200 = 1/2"
+        ],
+        [
+          "電力の比",
+          "(1/2)² = 1/4"
+        ],
+        [
+          "電力",
+          "2,000 ÷ 4 = 500 W"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "定格電圧",
+          "200 V"
+        ],
+        [
+          "定格電力",
+          "2 kW"
+        ],
+        [
+          "使用電圧",
+          "100 V"
+        ]
+      ]
     }
   ]
 }

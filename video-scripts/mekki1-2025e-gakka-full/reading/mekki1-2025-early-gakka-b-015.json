@@ -110,7 +110,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解は記号ロ。50から60度セルシウスです。",
+      "say": "正解は、記号ロ。六価クロム化成皮膜を乾燥させる温度は、一般に50度から60度です。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "六価クロム化成皮膜を過度に加熱せず乾燥させる温度範囲として適切。",
+      "say": "ロは50度から60度です。この皮膜は、亜鉛めっき後の表面を保護します。乾かすときに温度を上げすぎると、膜の耐食性を下げるおそれがあります。設問では、過度に加熱しない範囲を選びます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -128,7 +128,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。本問で選ぶ一般的な乾燥条件より低い温度範囲。",
+      "say": "イの20度から30度は、本問の一般的な乾燥条件より低い範囲です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -136,7 +136,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。高温により皮膜の性能が低下するおそれがあり、適切でない。",
+      "say": "ハの90度から100度は、皮膜に熱の影響が出やすくなるので高すぎます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -144,7 +144,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。本問の適切な乾燥温度より大幅に高い。",
+      "say": "ニの140度から150度は、設問の適切な乾燥温度を大きく超えます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -152,7 +152,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "化成皮膜は、乾燥するときに過度な温度を避けます。",
+      "say": "乾く速さだけでなく、熱で皮膜の保護する力が落ちないかを考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -162,8 +162,8 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "20～30℃",
-      "error_span": "20～30℃",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -171,23 +171,23 @@
       "verdict": "correct",
       "judgement_span": "50～60℃",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "90～100℃",
-      "error_span": "90～100℃",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "140～150℃",
-      "error_span": "140～150℃",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
   ],
@@ -221,6 +221,23 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "六価クロム化成皮膜を乾燥させる条件",
+      "rows": [
+        [
+          "一般的な範囲",
+          "50～60°C"
+        ],
+        [
+          "過度な加熱",
+          "皮膜の耐食性が落ちるおそれ"
+        ]
+      ]
     }
   ]
 }

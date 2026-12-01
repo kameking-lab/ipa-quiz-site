@@ -82,7 +82,7 @@
       "id": "reveal-06",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。この記述は誤りです。",
+      "say": "正解はばつ。500アンペアに20ミリメートルかける2ミリメートルの銅帯を選ぶ点が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -92,7 +92,7 @@
       "id": "reason-07",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "断面積は20かける2イコール40平方ミリメートルで、500アンペアを流すには電流密度が大きすぎる。",
+      "say": "条件は、流す電流が500アンペアで、銅帯の幅20ミリメートル、厚さ2ミリメートルです。まず、電流が通る断面は20かける2で40平方ミリメートルです。500を40で割ると、1平方ミリメートル当たり12.5アンペアです。面積に対する電流が大きすぎ、発熱しやすくなります。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -103,7 +103,7 @@
       "id": "summary-08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "親骨の断面積を十分に確保し、抵抗による発熱を抑える必要がある。",
+      "say": "銅帯が熱くなるかを考えるときは、電流を断面積で割って比べます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -112,17 +112,17 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "工業用クロムめっきにおいて、ジグ1本当たりに500Aの電流を流す場合、親骨(主軸)の発熱を防止するには、断面寸法20mm×2mmの銅帯を使用するとよい。",
-      "error_span": "工業用クロムめっきにおいて、ジグ1本当たりに500Aの電流を流す場合、親骨(主軸)の発熱を防止するには、断面寸法20mm×2mmの銅帯を使用するとよい。",
+      "judgement_span": "断面寸法20mm×2mmの銅帯",
+      "error_span": "断面寸法20mm×2mmの銅帯",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-07"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "工業用クロムめっきにおいて、ジグ1本当たりに500Aの電流を流す場合、親骨(主軸)の発熱を防止するには、断面寸法20mm×2mmの銅帯を使用するとよい。",
-      "error_span": "工業用クロムめっきにおいて、ジグ1本当たりに500Aの電流を流す場合、親骨(主軸)の発熱を防止するには、断面寸法20mm×2mmの銅帯を使用するとよい。",
-      "reason_mode": "brief",
+      "judgement_span": "断面寸法20mm×2mmの銅帯",
+      "error_span": "断面寸法20mm×2mmの銅帯",
+      "reason_mode": "detailed",
       "covered_by": "reason-07"
     }
   ],
@@ -171,6 +171,42 @@
       "literal": "=",
       "meaning": "等しい",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-07",
+      "kind": "calc",
+      "title": "銅帯の面積当たりの電流",
+      "rows": [
+        [
+          "断面積",
+          "20 × 2 = 40 mm²"
+        ],
+        [
+          "電流密度",
+          "500 ÷ 40 = 12.5 A/mm²"
+        ],
+        [
+          "判定",
+          "発熱を抑える条件として大きすぎる"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "電流",
+          "500 A"
+        ],
+        [
+          "銅帯の幅",
+          "20 mm"
+        ],
+        [
+          "銅帯の厚さ",
+          "2 mm"
+        ]
+      ]
     }
   ]
 }

@@ -126,7 +126,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は記号イ。空欄一はエービーエス、空欄二はポリカーボネート、空欄三はポリアセタール、空欄四は熱可塑性です。",
+      "say": "正解は、記号イ。エービーエス、ポリカーボネート、ポリアセタール、熱可塑性の組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "装飾用の主体はエービーエス。",
+      "say": "イは、装飾用をエービーエス、ほかの素材をポリカーボネートとポリアセタールにしています。熱可塑性とは、熱を加えると軟らかくなり、冷えるとまた固まる性質です。設問の材料は、この性質を持つめっき用の品種です。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。挙げられた樹脂を熱硬化性とする点が誤り。",
+      "say": "ロはエービーエスを挙げていますが、熱硬化性を選んでいます。設問のグレードは熱可塑性です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -154,7 +154,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。1番、の主体となる樹脂と2番、の対応が本問の説明と異なる。",
+      "say": "ハは装飾用の主体をポリカーボネートとしています。設問では、エービーエスを装飾用の主体にします。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -165,7 +165,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。4番、の熱硬化性が誤り。熱可塑性と熱硬化性を区別する。",
+      "say": "ニは最後を熱硬化性としています。加熱で固まる樹脂の区分とは別です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -176,7 +176,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ポリカーボネートとポリアセタールも含め、挙げられた樹脂は熱可塑性である。",
+      "say": "プラスチックをめっきするときは、樹脂名だけでなく、めっき用の品種かも確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -187,31 +187,31 @@
       "verdict": "correct",
       "judgement_span": "①ABS／②ポリカーボネート／③ポリアセタール／④熱可塑性",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "①ABS／②ポリカーボネート／③ポリアミド／④熱硬化性",
-      "error_span": "①ABS／②ポリカーボネート／③ポリアミド／④熱硬化性",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "①ポリカーボネート／②ABS／③ポリアミド／④熱可塑性",
-      "error_span": "①ポリカーボネート／②ABS／③ポリアミド／④熱可塑性",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "①ABS／②ポリアセタール／③ポリアミド／④熱硬化性",
-      "error_span": "①ABS／②ポリアセタール／③ポリアミド／④熱硬化性",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-13"
     }
   ],
@@ -280,6 +280,27 @@
       "literal": "④",
       "meaning": "項目の番号",
       "reading": "4番、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "設問で選ぶめっき用樹脂",
+      "rows": [
+        [
+          "装飾用の主体",
+          "ABS"
+        ],
+        [
+          "ほかの素材例",
+          "ポリカーボネート、ポリアセタール"
+        ],
+        [
+          "樹脂の種類",
+          "熱可塑性のめっき用グレード"
+        ]
+      ]
     }
   ]
 }

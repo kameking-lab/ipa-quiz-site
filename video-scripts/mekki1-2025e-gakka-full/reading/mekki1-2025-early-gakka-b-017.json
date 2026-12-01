@@ -110,7 +110,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解は記号ニ。銅、次にりん青銅、次にステンレス鋼です。",
+      "say": "正解は、記号ニ。電気を通しやすい順に、銅、りん青銅、ステンレス鋼です。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "この3材料では銅、りん青銅、ステンレス鋼の順に電導率が高い。",
+      "say": "ニは銅を最初に、りん青銅を次に並べています。電導率は、電気をどれだけ通しやすいかの値です。りん青銅には銅が含まれますが、ほかの金属などを混ぜた合金なので銅とは同じ値になりません。この三つでは銅が最も高くなります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -130,7 +130,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。銅が最初である点はよいが、ステンレス鋼とりん青銅が逆。",
+      "say": "イは銅が最初で合いますが、りん青銅とステンレス鋼の順が逆です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -138,7 +138,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。銅とりん青銅の大小関係が逆。",
+      "say": "ロはりん青銅が銅より通しやすいとしています。大きい順の先頭は銅です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -146,7 +146,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。ステンレス鋼を最初とする順序は適切でない。",
+      "say": "ハはステンレス鋼を最初にしていますが、この三つで最も低いのがステンレス鋼です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -154,7 +154,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ひっかけ用材料の電導率では、銅、次にりん青銅、次にステンレス鋼という選択肢が答えです。",
+      "say": "ひっかけ用材料を電気の通しやすさで選ぶときは、材料ごとの電導率を比べます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -164,24 +164,24 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "銅＞ステンレス鋼＞りん青銅",
-      "error_span": "銅＞ステンレス鋼＞りん青銅",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "りん青銅＞銅＞ステンレス鋼",
-      "error_span": "りん青銅＞銅＞ステンレス鋼",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "ステンレス鋼＞銅＞りん青銅",
-      "error_span": "ステンレス鋼＞銅＞りん青銅",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -189,7 +189,7 @@
       "verdict": "correct",
       "judgement_span": "銅＞りん青銅＞ステンレス鋼",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     }
   ],
@@ -213,6 +213,27 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "ひっかけ用材料の電導率の順",
+      "rows": [
+        [
+          "1",
+          "銅"
+        ],
+        [
+          "2",
+          "りん青銅"
+        ],
+        [
+          "3",
+          "ステンレス鋼"
+        ]
+      ]
     }
   ]
 }

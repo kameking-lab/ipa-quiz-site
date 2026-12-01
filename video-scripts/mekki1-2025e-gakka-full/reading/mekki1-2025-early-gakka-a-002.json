@@ -78,7 +78,7 @@
       "id": "reveal-06",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。この記述は誤りです。",
+      "say": "正解はばつ。アルマイト処理で作るのは、有機物の膜ではなく酸化皮膜です。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "reason-07",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "アルマイト処理はアルミニウムを陽極酸化し、表面に酸化皮膜を作る処理。",
+      "say": "問題は、有機物でアルミの表面を覆う処理だとしています。アルマイトでは、アルミニウムを陽極として電気を流し、その表面で酸化物を作ります。元の材料の表面が変化して、保護する層になります。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -96,7 +96,7 @@
       "id": "summary-08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "有機物の塗膜で覆う処理ではない。",
+      "say": "アルマイトは、アルミの表面に酸化皮膜を作る処理です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -105,17 +105,17 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "アルマイト処理とは、アルミニウムの耐食性を向上させるために、表面を有機物の皮膜でコーティングすることである。",
-      "error_span": "アルマイト処理とは、アルミニウムの耐食性を向上させるために、表面を有機物の皮膜でコーティングすることである。",
+      "judgement_span": "有機物の皮膜でコーティングする",
+      "error_span": "有機物の皮膜でコーティングする",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-07"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "アルマイト処理とは、アルミニウムの耐食性を向上させるために、表面を有機物の皮膜でコーティングすることである。",
-      "error_span": "アルマイト処理とは、アルミニウムの耐食性を向上させるために、表面を有機物の皮膜でコーティングすることである。",
-      "reason_mode": "brief",
+      "judgement_span": "有機物の皮膜でコーティングする",
+      "error_span": "有機物の皮膜でコーティングする",
+      "reason_mode": "detailed",
       "covered_by": "reason-07"
     }
   ],
@@ -139,6 +139,28 @@
       "literal": "×",
       "meaning": "選択肢の公式ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-07",
+      "kind": "steps",
+      "title": "アルマイトの皮膜ができる流れ",
+      "rows": [
+        [
+          "アルミニウムを陽極にする",
+          "電気を使って表面を酸化"
+        ],
+        [
+          "表面",
+          "酸化皮膜ができる"
+        ],
+        [
+          "役割",
+          "腐食を抑える"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

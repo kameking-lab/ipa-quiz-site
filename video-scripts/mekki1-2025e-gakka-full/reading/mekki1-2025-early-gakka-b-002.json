@@ -126,7 +126,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は記号イ。空欄一は大きい、空欄二は小さい、空欄三は置換です。",
+      "say": "正解は、記号イ。イオン化傾向が大きい金属を入れ、小さい金属が出てくる置換反応です。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イオン化傾向の大きい金属が溶け、小さい金属が析出する置換反応の説明に一致する。",
+      "say": "イは、大きい、小さい、置換の組合せでした。イオン化傾向は、金属が電子を手放し、液にイオンとして溶けやすい度合いです。溶けやすい金属が電子を渡すと、溶けにくい方の金属イオンが電子を受け取り、固体の金属に戻ります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。イオン化傾向の対応が逆で、析出をキレート反応とする点も異なる。",
+      "say": "ロは溶けにくい金属を入れる順です。電子を渡す側と受け取る側が逆で、キレートという結合の名前も合いません。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -152,7 +152,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。金属イオンが電子を受け取る反応は還元だが、ここでは1番、と2番、の大小が逆。",
+      "say": "ハも溶けにくい金属を入れる順です。イオンが電子を受け取る部分は還元ですが、設問は金属が入れ替わる反応全体を聞いています。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -163,7 +163,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。1番、と2番、は適切だが、金属の置換析出は酸と塩基の中和ではない。",
+      "say": "ニは大小の順は合っています。中和は酸と塩基が反応することで、金属が入れ替わる反応名は置換です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -174,7 +174,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "金属イオンの析出では、空欄一は大きい、空欄二は小さい、空欄三は置換という選択肢が答えです。",
+      "say": "溶けやすい方が液へ入り、溶けにくい方が金属として現れます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -185,22 +185,22 @@
       "verdict": "correct",
       "judgement_span": "①大きい／②小さい／③置換",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "①小さい／②大きい／③キレート",
-      "error_span": "①小さい／②大きい／③キレート",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "①小さい／②大きい／③還元",
-      "error_span": "①小さい／②大きい／③還元",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
@@ -208,8 +208,8 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "①大きい／②小さい／③中和",
-      "error_span": "①大きい／②小さい／③中和",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-13"
     }
   ],
@@ -263,6 +263,28 @@
       "literal": "②",
       "meaning": "項目の番号",
       "reading": "2番、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "steps",
+      "title": "金属が入れ替わる置換反応",
+      "rows": [
+        [
+          "溶ける側",
+          "イオン化傾向が大きい金属"
+        ],
+        [
+          "電子を受け取る側",
+          "イオン化傾向が小さい金属のイオン"
+        ],
+        [
+          "結果",
+          "小さい方が金属として析出"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

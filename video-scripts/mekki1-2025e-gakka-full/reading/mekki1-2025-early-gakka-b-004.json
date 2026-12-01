@@ -106,7 +106,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は記号ハ。スルファミン酸ニッケル浴です。",
+      "say": "正解は、記号ハ。厚付けには、スルファミン酸ニッケル浴が最も適しています。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "低い内部応力の皮膜を得やすく、厚付けや電鋳に適する浴である。",
+      "say": "ハはスルファミン酸ニッケル浴です。厚い皮膜に内部から引っ張る力が残ると、反りや割れを起こしやすくなります。この浴は、その内部の力を小さくした皮膜を作りやすいため、厚付けに適します。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -124,7 +124,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。一般的なニッケル浴だが、この選択肢群で厚付けに最適な浴はスルファミン酸浴。",
+      "say": "イのワット浴は一般のニッケルめっきに使います。設問が求める厚付け用としては、内部応力を抑えやすい浴を選びます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -132,7 +132,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。主にストライクめっきに用いる浴で、厚付けの目的とは異なる。",
+      "say": "ロのウッド浴は、めっきを密着させるため薄い下地を付ける用途に使います。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -140,7 +140,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。黒色の外観を得るための浴で、厚付け用の選択肢ではない。",
+      "say": "ニの黒色ニッケル浴は、外観を黒くする目的で使います。膜を厚く付ける目的とは違います。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -148,7 +148,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "厚付けニッケルめっきでは、スルファミン酸ニッケル浴という選択肢が答えです。",
+      "say": "厚いめっきでは、作った膜の中に残る力を小さくできる浴が有利です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -158,7 +158,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "ワット浴",
-      "error_span": "ワット浴",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -166,8 +166,8 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "ウッド浴",
-      "error_span": "ウッド浴",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -175,15 +175,15 @@
       "verdict": "correct",
       "judgement_span": "スルファミン酸ニッケル浴",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "黒色ニッケル浴",
-      "error_span": "黒色ニッケル浴",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
   ],
@@ -207,6 +207,27 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "ニッケル浴を用途で選ぶ",
+      "rows": [
+        [
+          "スルファミン酸ニッケル浴",
+          "内部応力を抑えた厚付け"
+        ],
+        [
+          "ウッド浴",
+          "薄い下地を付ける"
+        ],
+        [
+          "黒色ニッケル浴",
+          "黒い外観の皮膜を作る"
+        ]
+      ]
     }
   ]
 }

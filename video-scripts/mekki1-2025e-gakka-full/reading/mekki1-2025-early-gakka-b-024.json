@@ -106,7 +106,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は記号ハ。切削加工です。",
+      "say": "正解は、記号ハ。刃物で削り取る切削加工は、塑性加工に入りません。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "工具で材料を削り取る除去加工。ほかの3つの塑性加工と区別する。",
+      "say": "ハは切削加工です。塑性加工は、力を加えて、力を抜いても残る変形で形を作ります。切削は刃物で材料の一部を取り除いて、必要な形にします。",
       "transform_codes": [
         "number_unit"
       ],
@@ -126,7 +126,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。材料を塑性変形させる成形方法である。",
+      "say": "イの曲げは、板などに力を加えて、曲がった形を残す加工です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -134,7 +134,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。板材のせん断を利用する加工で、塑性加工に含める。",
+      "say": "ロの打抜きは、型で板を押し、せん断して輪郭を抜く方法で、設問の分類では塑性加工に含めます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -142,7 +142,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。材料を塑性変形させ、容器状などに成形する方法である。",
+      "say": "ニの絞りは、平らな板を力で変形させ、容器のような形を作ります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -150,7 +150,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "工具で削り取る方法と、材料を変形させて形を作る方法では、形を作る仕組みが異なります。",
+      "say": "同じ形に見えても、押して変える方法と、削って作る方法は違います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,7 +161,7 @@
       "verdict": "incorrect",
       "judgement_span": "曲げ加工",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -169,7 +169,7 @@
       "verdict": "incorrect",
       "judgement_span": "打抜き加工",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "絞り加工",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
   ],
@@ -209,6 +209,23 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "加工で形を変える方法",
+      "rows": [
+        [
+          "塑性加工",
+          "力を加えて形を変える、曲げや絞りなど"
+        ],
+        [
+          "切削加工",
+          "刃物で一部を削り取る"
+        ]
+      ]
     }
   ]
 }

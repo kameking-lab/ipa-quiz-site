@@ -106,7 +106,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解は記号ロ。キレート滴定法です。",
+      "say": "正解は、記号ロ。ニッケルの量は、キレート滴定法で求めます。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ニッケルイオンとキレート剤の錯体形成を利用して定量する。",
+      "say": "ロはキレート滴定法でした。キレート剤は、金属イオンにいくつかの場所で結び付く物質です。液のニッケルイオンとすべて結び付くまでに使った量を調べ、ニッケルの量を求めます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -124,7 +124,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。本問で求めるニッケルの分析方法ではない。",
+      "say": "イの沈殿滴定は、液に溶けにくい固体ができる反応を使います。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -132,7 +132,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。酸と塩基の反応を利用する方法で、本問のニッケル定量の正答ではない。",
+      "say": "ハの中和滴定は、酸と塩基が反応することを使います。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -140,7 +140,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。電子の授受を利用する滴定で、本問ではキレート滴定法を選ぶ。",
+      "say": "ニの酸化還元滴定は、電子をやり取りする反応を使います。本問では金属イオンとの結合を使います。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -148,7 +148,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "キレート滴定は、金属イオンがキレート剤と結び付く反応を利用します。",
+      "say": "金属イオンと結び付く反応を利用して、液に含まれる量を測ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -158,8 +158,8 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "沈殿滴定法",
-      "error_span": "沈殿滴定法",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -167,14 +167,14 @@
       "verdict": "correct",
       "judgement_span": "キレート滴定法",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "中和滴定法",
-      "error_span": "中和滴定法",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
@@ -182,8 +182,8 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "酸化還元滴定法",
-      "error_span": "酸化還元滴定法",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
   ],
@@ -207,6 +207,31 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "滴定で利用する反応",
+      "rows": [
+        [
+          "キレート",
+          "金属イオンと結び付く"
+        ],
+        [
+          "沈殿",
+          "溶けにくい固体ができる"
+        ],
+        [
+          "中和",
+          "酸と塩基が反応する"
+        ],
+        [
+          "酸化還元",
+          "電子をやり取りする"
+        ]
+      ]
     }
   ]
 }

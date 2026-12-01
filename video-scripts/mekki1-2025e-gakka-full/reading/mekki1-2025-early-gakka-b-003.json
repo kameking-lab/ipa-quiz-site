@@ -110,7 +110,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は記号ハ。溶融めっきとクロム皮膜です。",
+      "say": "正解は、記号ハ。溶融めっきでクロムを付ける、という組合せが不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "クロム皮膜を溶融めっきとする組合せが適切でない。",
+      "say": "ハは溶融めっきとクロムを組み合わせています。溶融めっきでは、溶かした金属の中に品物を入れて表面に付けます。設問のクロム皮膜の形成では、電気を使うめっきなどが用いられます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -128,7 +128,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。アルミニウムの蒸着皮膜はこの方法で形成できる。",
+      "say": "イはアルミニウムの真空蒸着です。真空で金属を気体にし、材料の表面に付着させます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -136,7 +136,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。金は電気めっきによる皮膜形成に用いられる。",
+      "say": "ロの金は、液に溶けた金のイオンを、電気を使って表面に付けられます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -144,7 +144,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。還元剤を用いる無電解法でニッケル、ほう素合金皮膜を形成できる。",
+      "say": "ニは無電解めっきのニッケルとほう素の合金です。外部電流を使わず、液の中の化学反応で膜を作ります。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "工業用クロムめっきなどの電気めっきと区別する。",
+      "say": "目的の金属が、液に浸す方法と電気で付ける方法のどちらで形成されるかを確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -165,7 +165,7 @@
       "verdict": "incorrect",
       "judgement_span": "真空蒸着／アルミニウム",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -181,7 +181,7 @@
       "verdict": "correct",
       "judgement_span": "溶融めっき／クロム",
       "error_span": "溶融めっき／クロム",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
@@ -189,7 +189,7 @@
       "verdict": "incorrect",
       "judgement_span": "無電解めっき／ニッケル－ほう素合金",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
   ],
@@ -218,6 +218,31 @@
       "literal": "-",
       "meaning": "記号の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "表面に膜を付けるしくみ",
+      "rows": [
+        [
+          "真空蒸着",
+          "気体になった材料を表面へ付ける"
+        ],
+        [
+          "電気めっき",
+          "電気を流して金属を析出"
+        ],
+        [
+          "溶融めっき",
+          "溶かした金属に浸す"
+        ],
+        [
+          "無電解めっき",
+          "外部電流の代わりに化学反応を使う"
+        ]
+      ]
     }
   ]
 }

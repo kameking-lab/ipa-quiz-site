@@ -126,7 +126,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は記号ハ。空欄一は五十人、空欄二は二百人です。",
+      "say": "正解は、記号ハ。常時50人以上200人以下の区分では、衛生管理者を1人以上選任します。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "常時50人以上200人以下の事業場で、衛生管理者は一人以上。",
+      "say": "ハは50人から200人の区分です。衛生管理者は、作業環境などが健康に悪くないように管理する人です。必要な人数は、常時使う労働者の人数で変わります。この区分の下限の人数は1人です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。衛生管理者の選任対象となる50人以上の区分に達していない。",
+      "say": "イは10人から30人です。最低の50人に届かない区分です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。常時50人以上の事業場が選任対象であり、この区分ではない。",
+      "say": "ロは30人から50人です。50人は設問の区分の始まる点です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -166,7 +166,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。設問の区分は50人以上200人以下であり、100人以上500人以下ではない。",
+      "say": "ニは100人から500人です。200人以下のこの区分より上まで含んでいます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -176,7 +176,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "常時使用する労働者の数に対応する区分を見て、衛生管理者の必要人数を判断します。",
+      "say": "衛生管理者の人数は、労働者の人数がどの範囲に入るかで決めます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -186,16 +186,16 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "①10人／②30人",
-      "error_span": "①10人／②30人",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "①30人／②50人",
-      "error_span": "①30人／②50人",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -203,14 +203,14 @@
       "verdict": "correct",
       "judgement_span": "①50人／②200人",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "①100人／②500人",
-      "error_span": "①100人／②500人",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-13"
     }
@@ -256,6 +256,27 @@
     {
       "claim": "常時使用する労働者が50人以上200人以下の事業場では、衛生管理者は1人以上。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/roudoukijun/faq/5.html"
+    },
+    {
+      "claim": "常時50人以上200人以下の区分の衛生管理者は1人以上。",
+      "source": "https://laws.e-gov.go.jp/law/347M50002000032#Mp-At_7"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "衛生管理者を1人以上選任する区分",
+      "rows": [
+        [
+          "常時使用する労働者",
+          "50人以上200人以下"
+        ],
+        [
+          "衛生管理者の数",
+          "1人以上"
+        ]
+      ]
     }
   ]
 }

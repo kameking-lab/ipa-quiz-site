@@ -126,7 +126,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解は記号ニ。空欄一はアノード、空欄二はカソード、空欄三は還元反応です。",
+      "say": "正解は、記号ニ。金属が溶けるのはアノード、酸素が還元されるのはカソードです。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "アノードで金属が溶解して電子を出し、カソードで酸素の還元などが起こる。",
+      "say": "ニはアノード、カソード、還元の組合せでした。金属が溶けてイオンになるとき、電子を放します。それがアノードです。電子は別の場所へ移り、カソードで溶けている酸素などが受け取ります。電子を受け取る反応が還元です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。金属が溶けて電子を出すのはアノードであり、1番、と2番、が逆。酸素の反応も還元である。",
+      "say": "イは、金属が溶ける所をカソード、酸素の反応を酸化としました。電子を出すのがアノード、受け取る酸素の反応は還元です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。酸素が還元される点はよいが、アノードとカソードの対応が逆。",
+      "say": "ロは酸素の還元は合っていますが、金属が溶ける場所と酸素が反応する場所が逆です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -163,7 +163,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。アノードとカソードの位置はよいが、溶存酸素の反応は還元である。",
+      "say": "ハはアノードとカソードの位置が合っていますが、酸素が電子を受け取るので、酸化でなく還元です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -171,7 +171,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "金属の溶解で出た電子は、別の場所で進む還元反応に使われます。",
+      "say": "金属が腐食するとき、電子を出す場所と受け取る場所ができます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -181,7 +181,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "①カソード／②アノード／③酸化反応",
-      "error_span": "①カソード／②アノード／③酸化反応",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
@@ -189,16 +189,16 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "①カソード／②アノード／③還元反応",
-      "error_span": "①カソード／②アノード／③還元反応",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "①アノード／②カソード／③酸化反応",
-      "error_span": "①アノード／②カソード／③酸化反応",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
     {
@@ -206,7 +206,7 @@
       "verdict": "correct",
       "judgement_span": "①アノード／②カソード／③還元反応",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     }
   ],
@@ -260,6 +260,28 @@
       "literal": "②",
       "meaning": "項目の番号",
       "reading": "2番、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "steps",
+      "title": "金属表面の局部電池",
+      "rows": [
+        [
+          "アノード",
+          "金属が溶けて電子を出す"
+        ],
+        [
+          "電子の移動",
+          "別の場所へ移る"
+        ],
+        [
+          "カソード",
+          "溶存酸素などが電子を受け取る"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

@@ -81,7 +81,7 @@
       "id": "reveal-06",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。この記述は誤りです。",
+      "say": "正解はばつ。メチルオレンジの色が変わる範囲は、ピーエイチ約3.1から4.4です。",
       "transform_codes": [
         "label"
       ],
@@ -91,7 +91,7 @@
       "id": "reason-07",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "メチルオレンジは、ピーエイチ約3.1から4.4という、より酸性側で色が変わります。",
+      "say": "設問は、色が変わるのをピーエイチ5から8としています。メチルオレンジは液の酸性の強さを色で示す指示薬です。赤から黄色に変わるのは、設問よりも酸性が強い範囲です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -101,7 +101,7 @@
       "id": "summary-08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "変色する範囲は指示薬によって異なります。",
+      "say": "メチルオレンジは、ピーエイチ5より低い所で色が変わります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -110,17 +110,17 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "メチルオレンジの変色域は、pH5～pH8の範囲である。",
-      "error_span": "メチルオレンジの変色域は、pH5～pH8の範囲である。",
+      "judgement_span": "pH5～pH8",
+      "error_span": "pH5～pH8",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-07"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "メチルオレンジの変色域は、pH5～pH8の範囲である。",
-      "error_span": "メチルオレンジの変色域は、pH5～pH8の範囲である。",
-      "reason_mode": "brief",
+      "judgement_span": "pH5～pH8",
+      "error_span": "pH5～pH8",
+      "reason_mode": "detailed",
       "covered_by": "reason-07"
     }
   ],
@@ -154,6 +154,29 @@
       "literal": "×",
       "meaning": "選択肢の公式ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-07",
+      "kind": "table",
+      "title": "メチルオレンジの変色域",
+      "rows": [
+        [
+          "変色範囲",
+          "pH 3.1～4.4"
+        ],
+        [
+          "低い方から高い方へ",
+          "赤から黄"
+        ]
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "メチルオレンジはpH 3.1～4.4で変色する。",
+      "source": "https://labchem-wako.fujifilm.com/jp/product/detail/W01W0113-1078.html"
     }
   ]
 }

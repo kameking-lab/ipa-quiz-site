@@ -78,7 +78,7 @@
       "id": "reveal-06",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。この記述は誤りです。",
+      "say": "正解はばつ。赤棒の主な研磨材を酸化クロムとした記述が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "reason-07",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "赤棒の研磨材は酸化鉄。酸化クロムを主体とする青棒と、研磨剤の成分を取り違えた記述である。",
+      "say": "問題は、赤い研磨剤の棒を、酸化クロムの粉から作るとしています。バフ研磨は、布の道具などに研磨剤を付けて磨きます。赤棒に使うのは酸化鉄で、酸化クロムを使った青棒とは違います。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -96,7 +96,7 @@
       "id": "summary-08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "外観の色名と、その研磨材の主成分を対応させて覚える。",
+      "say": "赤棒は酸化鉄、青棒は酸化クロムという対応を見分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -105,16 +105,16 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "バフ研磨に用いる赤棒は、酸化クロムの粉を油脂等で固めたものである。",
-      "error_span": "バフ研磨に用いる赤棒は、酸化クロムの粉を油脂等で固めたものである。",
+      "judgement_span": "酸化クロムの粉を油脂等で固めた",
+      "error_span": "酸化クロムの粉を油脂等で固めた",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-07"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "バフ研磨に用いる赤棒は、酸化クロムの粉を油脂等で固めたものである。",
-      "error_span": "バフ研磨に用いる赤棒は、酸化クロムの粉を油脂等で固めたものである。",
+      "judgement_span": "酸化クロムの粉を油脂等で固めた",
+      "error_span": "酸化クロムの粉を油脂等で固めた",
       "reason_mode": "detailed",
       "covered_by": "reason-07"
     }
@@ -139,6 +139,23 @@
       "literal": "×",
       "meaning": "選択肢の公式ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-07",
+      "kind": "compare",
+      "title": "バフ用の研磨剤",
+      "rows": [
+        [
+          "赤棒",
+          "酸化鉄を使う"
+        ],
+        [
+          "青棒",
+          "酸化クロムを使う"
+        ]
+      ]
     }
   ]
 }

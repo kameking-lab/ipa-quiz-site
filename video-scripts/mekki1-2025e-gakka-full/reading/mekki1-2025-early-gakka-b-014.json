@@ -113,7 +113,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は記号ハ。5.0マイクロメートルです。",
+      "say": "正解は、記号ハ。析出した合金の厚さは、5.0マイクロメートルです。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "析出した合金0.395グラムを密度7.9グラム毎立方センチメートルで割ると、体積は0.05立方センチメートルです。面積は1平方デシメートル、つまり100平方センチメートルです。体積を面積で割ると、厚さは0.0005センチメートルになります。",
+      "say": "ハは5.0マイクロメートルです。条件は面積1平方デシメートル、質量0.395グラム、密度は1立方センチメートル当たり7.9グラムです。質量を密度で割ると体積は0.05立方センチメートルです。面積を100平方センチメートルに直し、体積を割ると厚さは0.0005センチメートルです。マイクロメートルに直すと5.0です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -133,7 +133,7 @@
       "id": "summary-10",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "厚さの0.0005センチメートルは、5.0マイクロメートルです。",
+      "say": "質量から体積を出して面積で割り、最後に指定の長さの単位へ直します。",
       "transform_codes": [
         "number_unit"
       ],
@@ -145,7 +145,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "0.5μm",
-      "error_span": "0.5μm",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-09"
     },
@@ -153,7 +153,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "3.95μm",
-      "error_span": "3.95μm",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-09"
     },
@@ -169,7 +169,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "7.9μm",
-      "error_span": "7.9μm",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-09"
     }
@@ -219,6 +219,46 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "calc",
+      "title": "めっきの質量から膜厚を求める",
+      "rows": [
+        [
+          "体積",
+          "0.395 ÷ 7.9 = 0.05 cm³"
+        ],
+        [
+          "面積",
+          "1 dm² = 100 cm²"
+        ],
+        [
+          "厚さ",
+          "0.05 ÷ 100 = 0.0005 cm"
+        ],
+        [
+          "単位換算",
+          "0.0005 cm = 5.0 µm"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "質量",
+          "0.395 g"
+        ],
+        [
+          "密度",
+          "7.9 g/cm³"
+        ],
+        [
+          "面積",
+          "1 dm²"
+        ]
+      ]
     }
   ]
 }

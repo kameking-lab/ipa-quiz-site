@@ -107,7 +107,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は記号ハ。硫黄快削鋼は、酸活性工程でエッチングされにくいです。",
+      "say": "正解は、記号ハ。硫黄快削鋼が酸活性化で削られにくい、という記述が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "硫黄快削鋼は酸活性化でエッチングを受けやすい。",
+      "say": "ハは、酸で表面を処理しても硫黄快削鋼は削られにくいとしています。硫黄快削鋼は、切りやすくする成分を含む鋼です。酸で表面を活性にする処理では、表面の部分が化学的に溶けるエッチングが起こりやすくなります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。ジンケート処理による亜鉛の置換皮膜を下地に使う前処理である。",
+      "say": "イは、アルミニウムの鋳物の表面に、めっき前に亜鉛の膜を作る方法です。下地を作って後の膜を付けやすくします。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。素地上の酸化皮膜は密着を妨げるため、除去、活性化が必要。",
+      "say": "ロは42アロイの表面の酸化膜です。膜が残っていると上のめっきが付きにくくなります。",
       "transform_codes": [
         "format"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。鉛などに由来する表面残留物が密着を妨げる場合があり、前処理の管理が重要。",
+      "say": "ニは快削黄銅の鉛です。加工で表面に残った鉛などは、めっきの密着を妨げる場合があります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -151,7 +151,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "受けにくいという部分が逆。",
+      "say": "めっきの前処理では、同じ鉄系でも素材によって反応の進み方が違います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -162,7 +162,7 @@
       "verdict": "incorrect",
       "judgement_span": "アルミニウムダイカストは、めっきの前工程として亜鉛置換処理を行う。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -170,7 +170,7 @@
       "verdict": "incorrect",
       "judgement_span": "リードフレーム材の42アロイは、酸化皮膜を除去しないと、良好な密着力が得られない。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -178,7 +178,7 @@
       "verdict": "correct",
       "judgement_span": "硫黄快削鋼は、酸活性工程でエッチングされにくい。",
       "error_span": "硫黄快削鋼は、酸活性工程でエッチングされにくい。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
@@ -215,6 +215,31 @@
       "literal": "・",
       "meaning": "列挙または語の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "素材ごとのめっき前処理の要点",
+      "rows": [
+        [
+          "アルミダイカスト",
+          "亜鉛置換で下地を作る"
+        ],
+        [
+          "42アロイ",
+          "密着を妨げる酸化膜を除く"
+        ],
+        [
+          "硫黄快削鋼",
+          "酸で表面が溶けやすい"
+        ],
+        [
+          "快削黄銅",
+          "表面に残る鉛などに注意"
+        ]
+      ]
     }
   ]
 }
