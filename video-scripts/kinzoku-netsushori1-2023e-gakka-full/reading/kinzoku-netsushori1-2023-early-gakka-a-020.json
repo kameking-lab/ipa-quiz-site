@@ -1,0 +1,187 @@
+{
+  "question_id": "kinzoku-netsushori1-2023-early-gakka-a-020",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B04-%E9%87%91%E5%B1%9E%E7%86%B1%E5%87%A6%E7%90%86%EF%BC%88%E4%B8%80%E8%88%AC%E7%86%B1%E5%87%A6%E7%90%86%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B04-%E9%87%91%E5%B1%9E%E7%86%B1%E5%87%A6%E7%90%86%EF%BC%88%E4%B8%80%E8%88%AC%E7%86%B1%E5%87%A6%E7%90%86%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "フェライト系ステンレス鋼の焼なまし作業は、1100～1150℃から急冷する方法で行われる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "この記述は正しいですか、誤りですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q20.t",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。ステンレス鋼の焼なまし。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q20.p",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "フェライト系ステンレス鋼の焼なまし作業は、1100から1150度から急冷する方法で行われる。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.o1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる、正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q20.o2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ、誤り。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q20.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいですか、誤りですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.a",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。誤り。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q20.basis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "焼なましは、鋼を熱してからゆっくり冷やし、軟らかさや組織を調整する処理です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.r1",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "ばつ。判定する記述は、フェライト系ステンレス鋼の焼なまし作業は、1100から1150度から急冷する方法で行われる。 フェライト系鋼の焼なまし条件として、この温度域からの急冷は適切ではありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q20.s",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "オーステナイト系などとは鋼種ごとの熱処理条件を区別します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "フェライト系ステンレス鋼の焼なまし作業は、1100～1150℃から急冷する方法で行われる。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q20.r1"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "フェライト系ステンレス鋼の焼なまし作業は、1100～1150℃から急冷する方法で行われる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q20.r1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "～",
+      "meaning": "数値・単位・記号の読み",
+      "reading": "から"
+    },
+    {
+      "literal": "℃",
+      "meaning": "数値・単位・記号の読み",
+      "reading": "度"
+    },
+    {
+      "literal": "○",
+      "meaning": "数値・単位・記号の読み",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "数値・単位・記号の読み",
+      "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q20.basis",
+        "q20.r1"
+      ],
+      "kind": "table",
+      "title": "ステンレス鋼の焼なまし",
+      "rows": [
+        [
+          "用語",
+          "焼なましは、鋼を熱してからゆっくり冷やし、軟らかさや組織を調整"
+        ],
+        [
+          "判断のポイント",
+          "フェライト系鋼の焼なまし条件として、この温度域からの急冷は適切"
+        ]
+      ],
+      "active": {
+        "q20.basis": 0,
+        "q20.r1": 1
+      }
+    }
+  ]
+}
