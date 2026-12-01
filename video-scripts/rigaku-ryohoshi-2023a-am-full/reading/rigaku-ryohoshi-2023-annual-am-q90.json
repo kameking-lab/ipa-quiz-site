@@ -1,0 +1,268 @@
+{
+  "question_id": "rigaku-ryohoshi-2023-annual-am-q90",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-08a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-08seitou.pdf"
+  },
+  "title": "問90。発症後2 時間の脳梗塞。",
+  "original": {
+    "prompt": "発症後2 時間の脳梗塞において典型的な画像所見はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "単純CT での高吸収域"
+      },
+      {
+        "label_official": "2",
+        "text": "単純CT での低吸収域"
+      },
+      {
+        "label_official": "3",
+        "text": "MRI のT1 強調像での高信号領域"
+      },
+      {
+        "label_official": "4",
+        "text": "MRI のT2 強調像での高信号領域"
+      },
+      {
+        "label_official": "5",
+        "text": "MRI の拡散強調像での高信号領域"
+      }
+    ],
+    "answer_official_label": "5",
+    "question_official_label": "90"
+  },
+  "ask": {
+    "text": "発症後2 時間の脳梗塞について、当てはまるものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q90.title1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問90。発症後2 時間の脳梗塞。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q90.prompt1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "発症後2 時間の脳梗塞において典型的な画像所見はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q90.choice1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。単純シー、ティー での高吸収域。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q90.choice2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。単純シー、ティー での低吸収域。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q90.choice3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エム、アール、アイのティー1 強調像での高信号領域。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q90.choice4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エム、アール、アイのティー2 強調像での高信号領域。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q90.choice5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エム、アール、アイの拡散強調像での高信号領域。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q90.ask1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "発症後2 時間の脳梗塞について、当てはまるものを1つ選んでください。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q90.reveal1",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は、5番、エム、アール、アイの拡散強調像での高信号領域。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q90.reason1",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、エム、アール、アイの拡散強調像での高信号領域という内容でした。発症早期の脳梗塞ではエム、アール、アイ拡散強調像で高信号領域がみられる。画像の変化は撮像法と発症からの時間に左右されます。単純シー、ティーや通常のティー1、ティー2強調像と、拡散強調像の役割を区別します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q90.summary1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "単純シー、ティーや通常のティー1、ティー2強調像と、拡散強調像の役割を区別します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "単純CT での高吸収域",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q90.reason1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "単純CT での低吸収域",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q90.reason1"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "MRI のT1 強調像での高信号領域",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q90.reason1"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "MRI のT2 強調像での高信号領域",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q90.reason1"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "MRI の拡散強調像での高信号領域",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q90.reason1"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q90.reason1",
+        "q90.summary1"
+      ],
+      "kind": "compare",
+      "title": "発症後2 時間の脳梗塞",
+      "rows": [
+        [
+          "結論",
+          "MRI の拡散強調像での高信号領域"
+        ],
+        [
+          "根拠",
+          "発症早期の脳梗塞ではMRI拡散強調像で高信号領域がみられる"
+        ],
+        [
+          "補足",
+          "画像の変化は撮像法と発症からの時間に左右される"
+        ],
+        [
+          "補足",
+          "単純CTや通常のT1・T2強調像と、拡散強調像の役割を区別する"
+        ]
+      ],
+      "progressive": true,
+      "caption": "答えを判断する手がかり"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "CT",
+      "meaning": "英字・識別記号",
+      "reading": "シー、ティー"
+    },
+    {
+      "literal": "MRI",
+      "meaning": "英字・識別記号",
+      "reading": "エム、アール、アイ"
+    },
+    {
+      "literal": "T",
+      "meaning": "英字・識別記号",
+      "reading": "ティー"
+    },
+    {
+      "literal": "・",
+      "meaning": "式・約物・記号の読み",
+      "reading": "、"
+    }
+  ]
+}
