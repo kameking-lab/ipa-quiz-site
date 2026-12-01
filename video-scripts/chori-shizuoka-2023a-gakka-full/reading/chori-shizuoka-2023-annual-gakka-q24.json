@@ -1,0 +1,287 @@
+{
+  "question_id": "chori-shizuoka-2023-annual-gakka-q24",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/024/968/r5_chourishishikennmondai.pdf#page=14",
+    "answer_url": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/024/968/r5_chourishishikennseitou.pdf#page=1",
+    "law_reference_date": "2023-11-12"
+  },
+  "original": {
+    "prompt": "次の野菜類に関する記述のうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "野菜類は、一般に水分が80～90％前後と多く、たんぱく質、脂質、炭水化物が少ない。"
+      },
+      {
+        "label_official": "2",
+        "text": "野菜から摂取するビタミンAは、全食品に占める摂取比率の約5割である。"
+      },
+      {
+        "label_official": "3",
+        "text": "大根は、でん粉分解酵素であるアミラーゼ（ジアスターゼ）を含む。"
+      },
+      {
+        "label_official": "4",
+        "text": "ブロッコリー、ほうれんそう、みつば等の淡色野菜は、緑黄色野菜に比べてカロテン含量は少ないが、ビタミンC、カリウムが豊富である。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "野菜類に関する記述のうち、誤っているものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。野菜類。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の野菜類に関する記述のうち、誤っているものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、野菜類は、一般に水分が80から90パーセント前後と多く、たんぱく質、脂質、炭水化物が少ない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、野菜から摂取するビタミンAは、全食品に占める摂取比率の約5割である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、大根は、でん粉分解酵素であるアミラーゼ、ジアスターゼ、を含む。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、ブロッコリー、ほうれんそう、みつば等の淡色野菜は、緑黄色野菜に比べてカロテン含量は少ないが、ビタミンC、カリウムが豊富である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "野菜類に関する記述のうち、誤っているものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。ブロッコリー、ほうれんそう、みつば等の淡色野菜は、緑黄色野菜に比べてカロテン含量は少ないが、ビタミンC、カリウムが豊富である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、ブロッコリー、ほうれんそう、みつば等の淡色野菜は、緑黄色野菜に比べてカロテン含量は少ないが、ビタミンC、カリウムが豊富であるという内容でした。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "ブロッコリー、ほうれんそう、みつばは、いずれも緑黄色野菜に分類されます。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、野菜類は、一般に水分が80から90パーセント前後と多く、たんぱく質、脂質、炭水化物が少ないという内容でした。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "多くの野菜は水分の占める割合が大きく、たんぱく質や脂質は比較的少ない。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、野菜から摂取するビタミンAは、全食品に占める摂取比率の約5割であるという内容でした。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "野菜はカロテンなどの重要な供給源で、摂取されたカロテンの一部が体内でビタミンAに変換されます。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、大根は、でん粉分解酵素であるアミラーゼ、ジアスターゼ、を含むという内容でした。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "だいこんには、でん粉を分解するアミラーゼが含まれる。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-17",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "ブロッコリー、ほうれんそう、みつばは、いずれも緑黄色野菜に分類されます。",
+      "transform_codes": [],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "野菜類は、一般に水分が80～90％前後と多く、たんぱく質、脂質、炭水化物が少ない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11",
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "野菜から摂取するビタミンAは、全食品に占める摂取比率の約5割である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13",
+        "reason-14"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "大根は、でん粉分解酵素であるアミラーゼ（ジアスターゼ）を含む",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-15",
+        "reason-16"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "ブロッコリー、ほうれんそう、みつば等の淡色野菜は、緑黄色野菜に比べてカロテン含量は少ないが、ビタミンC、カリウムが豊富である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-9",
+        "reason-10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "%",
+      "meaning": "式・単位・公表ラベルの読み",
+      "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-9",
+        "reason-10",
+        "reason-11",
+        "reason-12",
+        "reason-13",
+        "reason-14",
+        "reason-15",
+        "reason-16"
+      ],
+      "kind": "compare",
+      "title": "野菜類",
+      "rows": [
+        [
+          "4番",
+          "ブロッコリー、ほうれんそう、みつばは、いずれも緑黄色野菜に分類される"
+        ],
+        [
+          "1番",
+          "多くの野菜は水分の占める割合が大きく、たんぱく質や脂質は比較的少ない"
+        ],
+        [
+          "2番",
+          "野菜はカロテンなどの重要な供給源で"
+        ],
+        [
+          "3番",
+          "だいこんには、でん粉を分解するアミラーゼが含まれる"
+        ]
+      ],
+      "progressive": true,
+      "caption": "選択肢を判断するポイント"
+    }
+  ]
+}

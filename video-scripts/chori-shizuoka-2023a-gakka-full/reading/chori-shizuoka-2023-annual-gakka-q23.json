@@ -1,0 +1,282 @@
+{
+  "question_id": "chori-shizuoka-2023-annual-gakka-q23",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/024/968/r5_chourishishikennmondai.pdf#page=13",
+    "answer_url": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/024/968/r5_chourishishikennseitou.pdf#page=1",
+    "law_reference_date": "2023-11-12"
+  },
+  "original": {
+    "prompt": "次の卵類に関する記述のうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "鶏卵は、各種栄養素やビタミンCを含む栄養価の高い食品である。"
+      },
+      {
+        "label_official": "2",
+        "text": "卵の脂質の99％以上は、卵黄に含まれる。"
+      },
+      {
+        "label_official": "3",
+        "text": "卵黄の色素は、カロテノイドであり、卵黄にはビタミンA、B1、B2、D、鉄が多く含まれる。"
+      },
+      {
+        "label_official": "4",
+        "text": "卵白に含まれるたんぱく質のうち、アルブミン系のたんぱく質は、メレンゲやスポンジケーキを作るときの起泡性に関与している。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "卵類に関する記述のうち、誤っているものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。卵類。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の卵類に関する記述のうち、誤っているものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、鶏卵は、各種栄養素やビタミンCを含む栄養価の高い食品である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、卵の脂質の99パーセント以上は、卵黄に含まれる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、卵黄の色素は、カロテノイドであり、卵黄にはビタミンA、ビー1、ビー2、D、鉄が多く含まれる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、卵白に含まれるたんぱく質のうち、アルブミン系のたんぱく質は、メレンゲやスポンジケーキを作るときの起泡性に関与している。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "卵類に関する記述のうち、誤っているものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。鶏卵は、各種栄養素やビタミンCを含む栄養価の高い食品である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、鶏卵は、各種栄養素やビタミンCを含む栄養価の高い食品であるという内容でした。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "鶏卵はたんぱく質や各種ビタミンを含むが、ビタミンCは実質的に含まない。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、卵の脂質の99パーセント以上は、卵黄に含まれるという内容でした。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "鶏卵の脂質は大部分が卵黄に存在する。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、卵黄の色素は、カロテノイドであり、卵黄にはビタミンA、ビー1、ビー2、D、鉄が多く含まれるという内容でした。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "卵黄の黄色はカロテノイドなどに由来し、卵黄は鉄や脂溶性ビタミンなども含む。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、卵白に含まれるたんぱく質のうち、アルブミン系のたんぱく質は、メレンゲやスポンジケーキを作るときの起泡性に関与しているという内容でした。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "卵白たんぱく質は泡の表面に膜を作るため、メレンゲなどの泡立ちに関わる。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-17",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "鶏卵はたんぱく質や各種ビタミンを含むが、ビタミンCは実質的に含まない。",
+      "transform_codes": [],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "鶏卵は、各種栄養素やビタミンCを含む栄養価の高い食品である",
+      "error_span": "鶏卵は、各種栄養素やビタミンCを含む栄養価の高い食品である",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-9",
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "卵の脂質の99％以上は、卵黄に含まれる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11",
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "卵黄の色素は、カロテノイドであり、卵黄にはビタミンA、B1、B2、D、鉄が多く含まれる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13",
+        "reason-14"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "卵白に含まれるたんぱく質のうち、アルブミン系のたんぱく質は、メレンゲやスポンジケーキを作るときの起泡性に関与している",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-15",
+        "reason-16"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "式・単位・公表ラベルの読み",
+      "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-9",
+        "reason-10",
+        "reason-11",
+        "reason-12",
+        "reason-13",
+        "reason-14",
+        "reason-15",
+        "reason-16"
+      ],
+      "kind": "compare",
+      "title": "卵類",
+      "rows": [
+        [
+          "1番",
+          "鶏卵はたんぱく質や各種ビタミンを含むが、ビタミンCは実質的に含まない"
+        ],
+        [
+          "2番",
+          "鶏卵の脂質は大部分が卵黄に存在する"
+        ],
+        [
+          "3番",
+          "卵黄の黄色はカロテノイドなどに由来し、卵黄は鉄や脂溶性ビタミンなども含む"
+        ],
+        [
+          "4番",
+          "卵白たんぱく質は泡の表面に膜を作るため、メレンゲなどの泡立ちに関わる"
+        ]
+      ],
+      "progressive": true,
+      "caption": "選択肢を判断するポイント"
+    }
+  ]
+}

@@ -1,0 +1,296 @@
+{
+  "question_id": "chori-shizuoka-2023-annual-gakka-q26",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/024/968/r5_chourishishikennmondai.pdf#page=15",
+    "answer_url": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/024/968/r5_chourishishikennseitou.pdf#page=1",
+    "law_reference_date": "2023-11-12"
+  },
+  "original": {
+    "prompt": "次の食品の加工に関する記述のうち、正しいものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "オートミールは、蒸したり炊いたりした米を熱風急速乾燥させたものをいう。"
+      },
+      {
+        "label_official": "2",
+        "text": "麦芽あめは、でん粉を酸で分解し糖化して作る。"
+      },
+      {
+        "label_official": "3",
+        "text": "かまぼこは、魚肉に約3％の食塩、調味料を加えて、すり鉢等を使い擂潰したすり身を蒸して作る。"
+      },
+      {
+        "label_official": "4",
+        "text": "クリームは、牛乳を70～75℃で殺菌し冷却後、撹拌機で脂肪球を凝集させ、練圧して作る。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "食品の加工に関する記述のうち、正しいものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問26。食品の加工。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の食品の加工に関する記述のうち、正しいものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、オートミールは、蒸したり炊いたりした米を熱風急速乾燥させたものをいう。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、麦芽あめは、でん粉を酸で分解し糖化して作る。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、かまぼこは、魚肉に約3パーセントの食塩、調味料を加えて、すり鉢等を使い擂潰したすり身を蒸して作る。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、クリームは、牛乳を70から75度で殺菌し冷却後、撹拌機で脂肪球を凝集させ、練圧して作る。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "食品の加工に関する記述のうち、正しいものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。かまぼこは、魚肉に約3パーセントの食塩、調味料を加えて、すり鉢等を使い擂潰したすり身を蒸して作る。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、かまぼこは、魚肉に約3パーセントの食塩、調味料を加えて、すり鉢等を使い擂潰したすり身を蒸して作るという内容でした。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "魚肉を食塩などとすり混ぜ、たんぱく質を溶出させたすり身を蒸すと弾力のあるかまぼこになります。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、オートミールは、蒸したり炊いたりした米を熱風急速乾燥させたものをいうという内容でした。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "オートミールの原料はえん麦で、炊いた米などを乾燥させたものはアルファ化米です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、麦芽あめは、でん粉を酸で分解し糖化して作るという内容でした。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "麦芽あめは麦芽に含まれる酵素を使ってでん粉を糖化して作る。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、クリームは、牛乳を70から75度で殺菌し冷却後、撹拌機で脂肪球を凝集させ、練圧して作るという内容でした。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "脂肪球をかくはんして集め、練圧する方法はバターをつくる工程です。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-17",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "魚肉を食塩などとすり混ぜ、たんぱく質を溶出させたすり身を蒸すと弾力のあるかまぼこになります。",
+      "transform_codes": [],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "オートミールは、蒸したり炊いたりした米を熱風急速乾燥させたものをいう",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11",
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "麦芽あめは、でん粉を酸で分解し糖化して作る",
+      "error_span": "麦芽あめは、でん粉を酸で分解し糖化して作る",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13",
+        "reason-14"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "かまぼこは、魚肉に約3％の食塩、調味料を加えて、すり鉢等を使い擂潰したすり身を蒸して作る",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-9",
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "クリームは、牛乳を70～75℃で殺菌し冷却後、撹拌機で脂肪球を凝集させ、練圧して作る",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-15",
+        "reason-16"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "式・単位・公表ラベルの読み",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "~",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "℃",
+      "meaning": "式・単位・公表ラベルの読み",
+      "reading": "度"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-9",
+        "reason-10",
+        "reason-11",
+        "reason-12",
+        "reason-13",
+        "reason-14",
+        "reason-15",
+        "reason-16"
+      ],
+      "kind": "compare",
+      "title": "食品の加工",
+      "rows": [
+        [
+          "3番",
+          "魚肉を食塩などとすり混ぜ"
+        ],
+        [
+          "1番",
+          "オートミールの原料はえん麦で"
+        ],
+        [
+          "2番",
+          "麦芽あめは麦芽に含まれる酵素を使ってでん粉を糖化して作る"
+        ],
+        [
+          "4番",
+          "脂肪球をかくはんして集め、練圧する方法はバターをつくる工程である"
+        ]
+      ],
+      "progressive": true,
+      "caption": "選択肢を判断するポイント"
+    }
+  ]
+}
