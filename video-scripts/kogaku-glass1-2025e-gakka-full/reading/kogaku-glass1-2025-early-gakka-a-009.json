@@ -1,0 +1,158 @@
+{
+  "question_id": "kogaku-glass1-2025-early-gakka-a-009",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B47-%E5%85%89%E5%AD%A6%E6%A9%9F%E5%99%A8%E8%A3%BD%E9%80%A0%EF%BC%88%E5%85%89%E5%AD%A6%E3%82%AC%E3%83%A9%E3%82%B9%E7%A0%94%E7%A3%A8%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B47-%E5%85%89%E5%AD%A6%E6%A9%9F%E5%99%A8%E8%A3%BD%E9%80%A0%EF%BC%88%E5%85%89%E5%AD%A6%E3%82%AC%E3%83%A9%E3%82%B9%E7%A0%94%E7%A3%A8%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "二条ねじで20mmの間にねじ山が16あった。このねじのリードは、2.5mmである。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "二条ねじのリードについての記述は正しいですか、誤りですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。二条ねじのリード。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "二条ねじで20ミリメートルの間にねじ山が16あった。このねじのリードは、2.5ミリメートルである。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "二条ねじのリードについての記述は正しいですか、誤りですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。記述は正しいです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "ピッチは20を16で割ると1.25ミリメートルです。二条ねじのリードはピッチの2倍なので2.5ミリメートルとなります。ピッチと一回転の進みを区別する計算です。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ねじの一回転当たりの進みは、ピッチに条数をかけて求めます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "二条ねじで20mmの間にねじ山が16あった。このねじのリードは、2.5mmである。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "二条ねじで20mmの間にねじ山が16あった。このねじのリードは、2.5mmである。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mm",
+      "meaning": "計量単位",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "○",
+      "meaning": "正答表の真偽ラベル",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "正答表の真偽ラベル",
+      "reading": "ばつ"
+    },
+    {
+      "literal": "20÷16=1.25mm",
+      "meaning": "複合表記の読み",
+      "reading": "20を16で割ると1.25ミリメートル"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "問題に示された条件からの導出。ピッチは20÷16=1.25mmです。二条ねじのリードはピッチの2倍なので2.5mmとなります。ピッチと一回転の進みを区別する計算です。",
+      "source": "https://www.kentei.javada.or.jp/pdf/R07-1-B47-%E5%85%89%E5%AD%A6%E6%A9%9F%E5%99%A8%E8%A3%BD%E9%80%A0%EF%BC%88%E5%85%89%E5%AD%A6%E3%82%AC%E3%83%A9%E3%82%B9%E7%A0%94%E7%A3%A8%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2"
+    }
+  ]
+}
