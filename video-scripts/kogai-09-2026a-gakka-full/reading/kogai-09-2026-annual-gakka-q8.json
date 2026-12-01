@@ -136,7 +136,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は一番。アンモニアストリッピング法では、ピーエイチ、調整用のアルカリ剤に消石灰を用いる、という記述です。",
+      "say": "正解は一番。アンモニアを気体として取り出す方法で、ピーエイチ調整に消石灰を使うという記述です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -148,7 +148,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "消石灰はカルシウムに由来するスケールの原因になりやすく、アンモニアストリッピングのピーエイチ調整用アルカリ剤をこのように説明するのは不適切です。",
+      "say": "ストリッピングは、水に溶けたアンモニアを気体として追い出す処理です。一番は、アルカリ性にする薬剤として消石灰を選んでいます。カルシウムを含むので、固い付着物が設備にできやすく、ここでは適切な選択ではありません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -160,7 +160,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番は、取り出したアンモニアを硫酸で吸収すれば、硫酸アンモニウムとして回収することができます。",
+      "say": "二番は取り出したアンモニアを硫酸で受け止める方法で、硫酸アンモニウムとして回収できます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番は、不連続点塩素処理では、アンモニアを酸化して窒素へ変える反応を利用します。薬品量との関係から低濃度の処理に用います。",
+      "say": "三番の不連続点塩素処理は、低濃度のアンモニアを酸化して窒素ガスに変える方法です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -182,7 +182,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番は、アンモニウムは陽イオン、硝酸、亜硝酸は陰イオンです。それぞれに対応する交換樹脂を使います。",
+      "say": "四番は、電気の符号に応じて樹脂を選ぶ説明です。正のアンモニウムは陽イオン用、負の硝酸と亜硝酸は陰イオン用の樹脂で捕まえます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -194,7 +194,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "五番は、触媒による酸化分解は、高濃度のアンモニアを処理する選択肢の一つとして示されています。",
+      "say": "五番は、高濃度の排水を対象に、反応を助ける触媒でアンモニアを酸化する方法です。窒素ガスに変えて除きます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -205,7 +205,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "アンモニアを気液分離する工程では、薬剤に由来するスケールにも注意します。",
+      "say": "アンモニアを気体に移す方法と、水の中で窒素ガスに変える方法を区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -217,31 +217,31 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "アンモニアストリッピング法では，pH 調整用のアルカリ剤に消石灰を用い る。",
-      "error_span": "アンモニアストリッピング法では，pH 調整用のアルカリ剤に消石灰を用い る。",
+      "judgement_span": "消石灰",
+      "error_span": "消石灰",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "アンモニアストリッピング法で分離されたアンモニアガスは，硫酸に吸収さ せて硫酸アンモニウム（硫安）を回収することができる。",
+      "judgement_span": "硫酸アンモニウム（硫安）を回収",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "不連続点塩素処理法はアンモニアを塩素酸化して窒素ガスに分解する方法で， 低濃度のアンモニアを対象として用いられる。",
+      "judgement_span": "低濃度のアンモニア",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "イオン交換法では，陽イオン交換樹脂はアンモニウムイオンを，陰イオン交 換樹脂は硝酸イオン，亜硝酸イオンをイオン吸着する。",
+      "judgement_span": "陽イオン交換樹脂はアンモニウムイオン",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-13"
@@ -249,7 +249,7 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "触媒分解法は，高濃度アンモニア排水に空気を供給し，加温加圧条件下で高 性能触媒と接触させることでアンモニアを酸化し，無害な窒素ガスとして大気 に放出する方法である。",
+      "judgement_span": "高濃度アンモニア排水",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-14"
@@ -265,6 +265,43 @@
       "literal": "pH",
       "meaning": "略号・化学式・変数",
       "reading": "ピーエイチ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-11",
+        "reason-12",
+        "reason-13",
+        "reason-14"
+      ],
+      "kind": "compare",
+      "title": "窒素を含む排水の処理",
+      "rows": [
+        [
+          "ストリッピング後",
+          "取り出したアンモニアを回収"
+        ],
+        [
+          "不連続点塩素処理",
+          "低濃度のアンモニアを酸化"
+        ],
+        [
+          "イオン交換",
+          "正と負で樹脂を使い分ける"
+        ],
+        [
+          "触媒分解",
+          "高濃度のアンモニアを酸化"
+        ]
+      ],
+      "caption": "濃度やイオンの種類で方法が異なる",
+      "active": {
+        "reason-11": 0,
+        "reason-12": 1,
+        "reason-13": 2,
+        "reason-14": 3
+      }
     }
   ]
 }

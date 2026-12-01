@@ -135,7 +135,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。配位結合とイオン結合で形成される重金属キレート錯体の生成です。",
+      "say": "正解は四番。重金属のキレート錯体ができるという説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "重金属とキレート剤との錯形成はキレート処理の説明です。金属水酸化物による共沈の反応機構としては適切ではありません。",
+      "say": "共沈では、水に溶けた物を、別の物質が沈むときに一緒に取り除きます。四番のキレート錯体は、金属を分子が何か所かでつかんだものです。これはキレート剤による処理の説明で、金属水酸化物を使う共沈の説明としては適切ではありません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番は、金属水酸化物の表面の電荷によって、溶液中の成分が吸着される機構は共沈に関係します。",
+      "say": "一番は表面の電荷による吸着です。沈殿の表面にある電気の偏りが、溶けている成分を引き付けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番は、沈殿ができる過程で、他の物質を内部に取り込む吸蔵も共沈の機構に含まれます。",
+      "say": "二番の吸蔵は、沈殿ができるときに、ほかの物質を内部に包み込むことです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番は、鉄塩の添加によって難溶性の化合物を生成することは、対象成分を固相へ移す機構の一つです。",
+      "say": "三番は三価の鉄の塩を加え、水に溶けにくい塩を作るという説明です。水に溶けていた成分が固体に移ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -190,7 +190,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "五番は、異なる金属を含む多核の錯体を形成することも、共沈による取り込みに関係します。",
+      "say": "五番の複合多核錯体は、異なる金属の間に橋ができてつながったものです。この形でも取り込まれます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -201,7 +201,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "共沈では、沈殿の表面に付着する作用と内部に取り込む作用があります。",
+      "say": "沈殿の表面に付く吸着と、内部に包まれる吸蔵を区別しましょう。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -213,7 +213,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "重金属水酸化物の表面電荷に起因する吸着",
+      "judgement_span": "表面電荷に起因する吸着",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-11"
@@ -221,15 +221,15 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ある物質が他の物質をそれ自身の内部に包み込む吸蔵（包含）",
+      "judgement_span": "それ自身の内部に包み込む",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "鉄（Ⅲ）塩を過剰に添加することで生じる難溶性塩の生成",
+      "judgement_span": "難溶性塩の生成",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-13"
@@ -237,15 +237,15 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "配位結合とイオン結合で形成される重金属キレート錯体の生成",
-      "error_span": "配位結合とイオン結合で形成される重金属キレート錯体の生成",
+      "judgement_span": "重金属キレート錯体",
+      "error_span": "重金属キレート錯体",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "異種の金属が架橋を形成する複合多核錯体の生成",
+      "judgement_span": "異種の金属が架橋",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-14"
@@ -256,6 +256,43 @@
       "literal": "鉄（Ⅲ）",
       "meaning": "原文の記号・式・書面参照",
       "reading": "三価の鉄"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-11",
+        "reason-12",
+        "reason-13",
+        "reason-14"
+      ],
+      "kind": "compare",
+      "title": "共沈で成分が取り込まれる形",
+      "rows": [
+        [
+          "吸着",
+          "沈殿の表面に付着"
+        ],
+        [
+          "吸蔵",
+          "沈殿の内部に取り込まれる"
+        ],
+        [
+          "難溶性塩",
+          "水に溶けにくい固体ができる"
+        ],
+        [
+          "複合多核錯体",
+          "異なる金属が橋でつながる"
+        ]
+      ],
+      "caption": "表面に付くか、固体に入るか",
+      "active": {
+        "reason-11": 0,
+        "reason-12": 1,
+        "reason-13": 2,
+        "reason-14": 3
+      }
     }
   ]
 }

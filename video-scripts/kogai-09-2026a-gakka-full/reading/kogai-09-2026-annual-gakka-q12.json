@@ -141,7 +141,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。対照液の調製に用いるエタノールは、六価クロムを三価クロムに還元する作用がある、という記述です。",
+      "say": "正解は三番。対照液のエタノールが六価クロムを三価クロムに変える、という記述です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -153,7 +153,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エタノールによる六価クロムの還元を利用する説明です。三価と六価の酸化状態の違いに注意します。",
+      "say": "六価と三価は、クロムの化学的な状態の違いです。三番のエタノールには、六価を三価に変える還元作用があります。この性質を基準として比べる対照液を作るのに使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番は、価数が変化しない保存条件が重要で、硝酸を加えて一律にピーエイチ、一にするという条件ではありません。",
+      "say": "一番は、硝酸でピーエイチ一にして試料を保存するとしています。保存中は六価の状態が変わらないことが必要で、一律に強い酸性にする条件ではありません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -176,7 +176,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番は、着色や還元性物質は測定を妨害するため、そのまま適用できるという説明は不適切です。",
+      "say": "二番は着色や還元性のある試料をそのまま測るとしています。試料の色が測定に混ざったり、六価が別の形に変わったりするので、前処理が必要です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番は、アイ・シー・ピーは元素としてのクロムを測るため、価数を分ける前処理なしに六価だけを測ることはできません。",
+      "say": "四番は、三価と六価が混ざったまま発光分析で六価を測るという説明です。発光で分かるのはクロムという元素なので、前処理で状態を分けます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -199,7 +199,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "五番は、鉄共沈除去法は妨害成分を除く前処理です。六価クロムを水酸化三価の鉄に共沈させて分離するという説明ではありません。",
+      "say": "五番は鉄の沈殿に六価クロムを取り込むとしています。この前処理で取り除きたいのは測定を邪魔する成分です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -211,7 +211,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "六価クロムの検定では、前処理や保存で価数が変わらないかを確認します。",
+      "say": "六価クロムの量を知るには、保存中の変化と、三価クロムや着色の影響を避けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -223,23 +223,23 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "試料を保存するときは，硝酸を加えて約pH 1 とする。",
-      "error_span": "試料を保存するときは，硝酸を加えて約pH 1 とする。",
+      "judgement_span": "硝酸を加えて約pH 1",
+      "error_span": "硝酸を加えて約pH 1",
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ジフェニルカルバジド吸光光度分析法は，試料が着色していたり，Cr（Ⅵ） を還元する物質が含まれていても，前処理せずそのまま適用できる。",
-      "error_span": "ジフェニルカルバジド吸光光度分析法は，試料が着色していたり，Cr（Ⅵ） を還元する物質が含まれていても，前処理せずそのまま適用できる。",
+      "judgement_span": "前処理せずそのまま適用できる",
+      "error_span": "前処理せずそのまま適用できる",
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "対照液の調製に用いるエタノールは，Cr（Ⅵ）をCr（Ⅲ）に還元する作用があ る。",
+      "judgement_span": "Cr（Ⅵ）をCr（Ⅲ）に還元",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-10"
@@ -247,16 +247,16 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ICP 発光分光分析法は，Cr（Ⅲ）とCr（Ⅵ）が共存しても，前処理せずそのま ま適用できる。",
-      "error_span": "ICP 発光分光分析法は，Cr（Ⅲ）とCr（Ⅵ）が共存しても，前処理せずそのま ま適用できる。",
+      "judgement_span": "前処理せずそのま ま適用できる",
+      "error_span": "前処理せずそのま ま適用できる",
       "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ICP 質量分析法を適用する際に前処理として用いられる鉄共沈除去法では， Cr（Ⅵ）を水酸化鉄（Ⅲ）に共沈させて分離する。",
-      "error_span": "ICP 質量分析法を適用する際に前処理として用いられる鉄共沈除去法では， Cr（Ⅵ）を水酸化鉄（Ⅲ）に共沈させて分離する。",
+      "judgement_span": "Cr（Ⅵ）を水酸化鉄（Ⅲ）に共沈",
+      "error_span": "Cr（Ⅵ）を水酸化鉄（Ⅲ）に共沈",
       "reason_mode": "detailed",
       "covered_by": "reason-14"
     }
@@ -286,6 +286,37 @@
       "literal": "鉄（Ⅲ）",
       "meaning": "原文の記号・式・書面参照",
       "reading": "三価の鉄"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-10",
+        "reason-12",
+        "reason-13"
+      ],
+      "kind": "compare",
+      "title": "六価クロムの測定で注意すること",
+      "rows": [
+        [
+          "対照液",
+          "エタノールが六価を三価に還元"
+        ],
+        [
+          "吸光光度法",
+          "試料の色や還元性が影響"
+        ],
+        [
+          "発光分光分析",
+          "クロムの価数を前処理で分ける"
+        ]
+      ],
+      "caption": "元素全体と六価の量を区別",
+      "active": {
+        "reason-10": 0,
+        "reason-12": 1,
+        "reason-13": 2
+      }
     }
   ]
 }

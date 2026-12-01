@@ -136,7 +136,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。金、銀、パラジウムなどの貴金属を含むめっき廃液の電解酸化回収です。",
+      "say": "正解は三番。金や銀などを含むめっき廃液から、電解酸化で貴金属を回収するという記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -147,7 +147,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "電解による貴金属の回収は、金属イオンを還元して析出させます。酸化回収という説明は反応の向きが逆です。",
+      "say": "電解は、電気で化学反応を進める方法です。三番は貴金属を電解酸化で回収するとしています。液の中の金属イオンは、電子を受け取ると固体の金属に戻ります。電子を受け取る反応は酸化ではなく還元です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -158,7 +158,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番は、銅を含むスラッジを銅製錬の原料として戻すことは、金属を回収して利用する方法です。",
+      "say": "一番は銅を含む泥を製錬炉へ戻しています。銅を取り出す工程の原料として使い直せます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -169,7 +169,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番は、ステンレス鋼に含まれる金属を処理スラッジから回収し、再び原料として利用する考え方です。",
+      "say": "二番はステンレスの処理で生じた泥の再資源化です。そこに残るニッケル、クロム、鉄を資源として利用できます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -180,7 +180,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番は、アルミニウムを含むスラッジを、硫酸アルミニウムの製造に利用する再資源化の例です。",
+      "say": "四番は、アルミを含む処理の泥を、硫酸アルミニウムを作る材料にする例です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -191,7 +191,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "五番は、酸化鉄をフェライトの原料として利用すれば、鉄分を有効利用できます。",
+      "say": "五番は、鋼材の処理などで生じた酸化鉄を、磁性を持つ材料であるフェライトの原料にする例です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -202,7 +202,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "電解による回収では、金属イオンが固体金属に変わる反応に着目します。",
+      "say": "液の中の金属イオンを固体として取り出すときは、電子を渡す還元を使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -214,7 +214,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "銅めっき，銅箔製造排水の処理スラッジの銅製錬炉への還元",
+      "judgement_span": "銅製錬炉への還元",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-11"
@@ -222,7 +222,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ステンレス鋼材表面処理水のニッケル，クロム，鉄を含む処理スラッジの再 資源化",
+      "judgement_span": "ニッケル，クロム，鉄",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-12"
@@ -230,25 +230,25 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "金，銀，パラジウムなどの貴金属を含むめっき廃液の電解酸化回収",
-      "error_span": "金，銀，パラジウムなどの貴金属を含むめっき廃液の電解酸化回収",
+      "judgement_span": "電解酸化回収",
+      "error_span": "電解酸化回収",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "アルミ建材表面処理排水より生成するスラッジからの副生硫酸アルミニウム の製造",
+      "judgement_span": "副生硫酸アルミニウム",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "鋼材酸洗・研磨工程や酸回収設備から生成する酸化鉄（Ⅲ）のフェライト原料 化",
+      "judgement_span": "フェライト原料",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     }
   ],
@@ -262,6 +262,28 @@
       "literal": "・",
       "meaning": "中点",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "steps",
+      "title": "電解で貴金属を回収する向き",
+      "rows": [
+        [
+          "廃液中",
+          "貴金属はイオンとして存在"
+        ],
+        [
+          "還元",
+          "金属イオンに電子を渡す"
+        ],
+        [
+          "回収",
+          "固体の金属として取り出す"
+        ]
+      ],
+      "caption": "金属イオンが電子を受け取る"
     }
   ]
 }

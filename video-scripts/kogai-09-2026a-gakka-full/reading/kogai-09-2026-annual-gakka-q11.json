@@ -135,7 +135,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。キャリヤーガスには、通常、高純度空気が用いられる、という記述です。",
+      "say": "正解は二番。試料を運ぶガスに、通常は高純度空気を使うという記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "キャリヤーガスにはヘリウムや窒素などを用います。空気は検出器の燃焼用ガスなどと区別します。",
+      "say": "ガスクロマトグラフは、混合物を細い管の中で成分ごとに分ける装置です。二番は、成分を運ぶガスに高純度空気を使うとしています。一般に運ぶ役はヘリウムや窒素などです。空気は検出器で燃焼に使う場合があり、役割が違います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番は、保持時間は成分の確認、ピークの大きさは成分量の測定に使います。定性と定量の情報を区別します。",
+      "say": "一番は、成分が出るまでの時間で何の物質かを調べ、信号の山の面積や高さで量を調べるという説明です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番は、担体に固定相を保持させる充塡剤の説明で、本問では正しい記述です。",
+      "say": "三番は充塡剤についてです。多孔質のけい藻土の材料に、成分を分ける働きを持つジメチルポリシロキサンを持たせています。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番は、キャピラリーカラムは高い分離効率を得られ、混合物の各成分を分けて測定するのに用います。",
+      "say": "四番は、細い管を使うキャピラリーカラムが、詰め物を入れた管より成分をよく分けられるという説明です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -190,7 +190,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "五番は、エフ・ピー・ディーは炎中の発光を利用し、硫黄やりんを含む化合物に選択的な応答を示す検出器です。",
+      "say": "五番の炎光光度検出器は、炎の中で生じる光を使い、硫黄やりんを含む物質を選んで検出できます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -202,7 +202,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "キャリヤーガスは、成分をカラムの中で運ぶ役割を担います。",
+      "say": "早く出るか遅く出るかで物質を見分け、信号の山の大きさで量を調べます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -214,23 +214,23 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "クロマトグラム上の分析種の保持時間から定性分析を行い，ピーク面積また はピーク高さから定量分析を行う。",
+      "judgement_span": "ピーク面積また はピーク高さ",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "キャリヤーガスには，通常，高純度空気が用いられる。",
-      "error_span": "キャリヤーガスには，通常，高純度空気が用いられる。",
+      "judgement_span": "高純度空気",
+      "error_span": "高純度空気",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "充塡カラム用の充塡剤として，けい藻土耐火れんがにジメチルポリシロキサ ンを含浸，塗布したものがある。",
+      "judgement_span": "ジメチルポリシロキサ ン",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-12"
@@ -238,15 +238,15 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "キャピラリーカラムは，充塡カラムに比べて高い分離効率を有している。",
+      "judgement_span": "高い分離効率",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "炎光光度検出器（FPD）は，含硫黄化合物及び含りん化合物を選択的に，高 感度で検出できる。",
+      "judgement_span": "含硫黄化合物及び含りん化合物",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-14"
@@ -257,6 +257,37 @@
       "literal": "FPD",
       "meaning": "英字の変数・ラベル・略号",
       "reading": "エフ・ピー・ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-10",
+        "reason-11",
+        "reason-14"
+      ],
+      "kind": "table",
+      "title": "ガスクロマトグラフで使う情報",
+      "rows": [
+        [
+          "キャリヤーガス",
+          "ヘリウムや窒素などで運ぶ"
+        ],
+        [
+          "保持時間とピーク",
+          "成分の種類と量を調べる"
+        ],
+        [
+          "炎光光度検出器",
+          "発光で硫黄やりんを含む成分を調べる"
+        ]
+      ],
+      "caption": "ガスの役割と信号の読み方",
+      "active": {
+        "reason-10": 0,
+        "reason-11": 1,
+        "reason-14": 2
+      }
     }
   ]
 }

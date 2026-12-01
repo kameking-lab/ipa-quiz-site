@@ -165,7 +165,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は五番。薬品アは次亜塩素酸ナトリウム、薬品イは硫酸鉄、二価、の七水和物です。",
+      "say": "正解は五番。アが次亜塩素酸ナトリウム、イが硫酸鉄の七水和物です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -178,7 +178,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "薬品アの次亜塩素酸ナトリウムは分解の工程に使います。薬品イの硫酸鉄七水和物は難溶性の塩の生成に使います。分解だけでなく、凝集沈殿で除去する工程も設けています。",
+      "say": "錯体とは、金属イオンに別の成分が結び付いたまとまりです。五番は、アに次亜塩素酸ナトリウム、イに硫酸鉄の七水和物を選んでいます。アは分解を担い、イは水に溶けにくい塩として取り除くために使われます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -189,7 +189,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番は、アの一次、二次分解は次亜塩素酸ナトリウムによる処理です。またイは二価の鉄塩なので、どちらの薬品も一致しません。",
+      "say": "一番は過酸化水素と硫酸アルミニウムの組み合わせで、分解を担う薬剤と、鉄の塩として除く薬剤の両方が合いません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -202,7 +202,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番は、イの硫酸二価の鉄は合っていますが、アの酸化剤が過酸化水素になっています。",
+      "say": "二番はイの硫酸鉄は合いますが、アに過酸化水素を選んでいるところが違います。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -214,7 +214,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番は、アは次亜塩素酸ナトリウム、イは硫酸二価の鉄であり、水酸化カルシウムとの組合せではありません。",
+      "say": "三番はイに水酸化カルシウムを選んでいますが、イで求めるのは鉄を含む塩です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -226,7 +226,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番は、アは合っていますが、難溶性の鉄シアノ錯体の塩を生成する段階のイは硫酸二価の鉄です。",
+      "say": "四番はアの次亜塩素酸ナトリウムは合いますが、イの硫酸アルミニウムが違います。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -238,7 +238,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "錯体を分解する工程と、難溶性の塩として除く工程には別の役割があります。",
+      "say": "二つの薬剤は、分解する役と、水に溶けにくい固体として除く役に分かれます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -252,31 +252,31 @@
       "verdict": "incorrect",
       "judgement_span": "H2O2 Al2（SO4）3",
       "error_span": "H2O2 Al2（SO4）3",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "H2O2 FeSO4・7H2O",
-      "error_span": "H2O2 FeSO4・7H2O",
-      "reason_mode": "detailed",
+      "judgement_span": "H2O2",
+      "error_span": "H2O2",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "H2O2 Ca（OH）2",
-      "error_span": "H2O2 Ca（OH）2",
-      "reason_mode": "detailed",
+      "judgement_span": "Ca（OH）2",
+      "error_span": "Ca（OH）2",
+      "reason_mode": "brief",
       "covered_by": "reason-15"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "NaOCl Al2（SO4）3",
-      "error_span": "NaOCl Al2（SO4）3",
-      "reason_mode": "detailed",
+      "judgement_span": "Al2（SO4）3",
+      "error_span": "Al2（SO4）3",
+      "reason_mode": "brief",
       "covered_by": "reason-16"
     },
     {
@@ -331,6 +331,24 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "source_url": "/images/questions/kogai-09/2026-q7.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "compare",
+      "title": "分解と沈殿の役割",
+      "rows": [
+        [
+          "分解",
+          "化学反応で分ける"
+        ],
+        [
+          "沈殿",
+          "溶けにくい固体として除く"
+        ]
+      ],
+      "caption": "薬剤の役割から選ぶ"
     }
   ]
 }

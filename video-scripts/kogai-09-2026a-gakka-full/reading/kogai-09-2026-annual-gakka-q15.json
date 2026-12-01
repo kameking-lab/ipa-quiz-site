@@ -136,7 +136,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。試料容器に入れた試料の一部を分取し、測定に用いる、という記述です。",
+      "say": "正解は三番。容器に採った試料の一部だけを取り分け、測定に使うという記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -147,7 +147,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ピーシービーは容器の壁などに付着するため、一部を分取すると試料全体を代表しないおそれがあります。容器内の試料全量を用いて前処理します。",
+      "say": "ピー・シー・ビーは、容器の壁などに付着することがあります。三番は、中身の一部だけをすくって測るという説明です。壁に付いた分を取りこぼすおそれがあるので、試料は全量を使って前処理します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -159,7 +159,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番は、ピーシービーの採水に使用する容器として、密栓できるガラス瓶を用いる記述は適切です。",
+      "say": "一番は、口をぴったり閉じられる共栓ガラス瓶を採水に使うという説明です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -171,7 +171,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番は、採水した試料を満水にして密栓するという記述は、本問の採水方法として適切です。",
+      "say": "二番は試料を容器いっぱいに入れ、密栓して保存するという説明で、出題の採水方法に合っています。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -182,7 +182,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番は、溶媒に移して分離、濃縮する操作は、ピーシービーの測定の前処理として用いられます。",
+      "say": "四番の溶媒抽出では、ピー・シー・ビーを別の液に移し、少量に集めて検出できるようにします。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -194,7 +194,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "五番は、分離、濃縮などの前処理を行った後、ジー・シーやジー・シーのエム・エスによって測定する方法です。",
+      "say": "五番では、前処理をした試料を、成分を分けるガスクロマトグラフなどで測定します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -206,7 +206,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "容器の壁に付着する成分は、試料の一部分だけでは正しく測れないことがあります。",
+      "say": "容器に付く成分を測るときは、一部をすくっても全体を代表できない場合があります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -218,31 +218,31 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "試料容器として，共栓ガラス瓶を用いることができる。",
+      "judgement_span": "共栓ガラス瓶",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "試料を試料容器に満水の状態にして密栓する。",
+      "judgement_span": "満水の状態にして密栓",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "試料容器に入れた試料の一部を分取し，測定に用いる。",
-      "error_span": "試料容器に入れた試料の一部を分取し，測定に用いる。",
+      "judgement_span": "試料の一部を分取",
+      "error_span": "試料の一部を分取",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "試料中のPCB を分離，濃縮する方法として，溶媒抽出法を用いることがで きる。",
+      "judgement_span": "溶媒抽出法",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-13"
@@ -250,9 +250,9 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "試料を前処理した後，ガスクロマトグラフ法またはガスクロマトグラフ質量 分析法によって測定する。 AE-9",
+      "judgement_span": "ガスクロマトグラフ法",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     }
   ],
@@ -281,6 +281,37 @@
       "literal": "-",
       "meaning": "識別番号・結合",
       "reading": "の"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-10",
+        "reason-13",
+        "reason-14"
+      ],
+      "kind": "steps",
+      "title": "PCBを測るまでの流れ",
+      "rows": [
+        [
+          "試料の扱い",
+          "容器から一部だけ取り分けない"
+        ],
+        [
+          "前処理",
+          "溶媒抽出などで分離・濃縮"
+        ],
+        [
+          "測定",
+          "ガスクロマトグラフ法など"
+        ]
+      ],
+      "caption": "採水した試料の全量を使う",
+      "active": {
+        "reason-10": 0,
+        "reason-13": 1,
+        "reason-14": 2
+      }
     }
   ]
 }
