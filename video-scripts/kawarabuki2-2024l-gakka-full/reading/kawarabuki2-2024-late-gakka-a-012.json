@@ -1,0 +1,153 @@
+{
+  "question_id": "kawarabuki2-2024-late-gakka-a-012",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B43-かわらぶき（かわらぶき作業）-2級-学科試験問題.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B43-かわらぶき（かわらぶき作業）-2級-学科試験正解表.pdf"
+  },
+  "original": {
+    "prompt": "工事現場の安全確認は、前日に行っておけば、当日に行う必要はない。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "この記述は正しいですか。まるかばつを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。工事現場の安全確認。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "工事現場の安全確認は、前日に行っておけば、当日に行う必要はない。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる、正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ、誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask-5",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいですか。まるかばつを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-6",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "reason-7",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "記述は「工事現場の安全確認は、前日に行っておけば、当日に行う必要はない」という内容でした。現場の状況は天候や他の作業でも変化する。前日に点検していても、作業当日の安全確認を省いてよいことにはならない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "summary-8",
+      "role": "summary",
+      "source_ref": "choices[×]",
+      "say": "前日に点検していても、作業当日の安全確認を省いてよいことにはならない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "工事現場の安全確認は、前日に行っておけば、当日に行う必要はない。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-7"
+      ]
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "工事現場の安全確認は、前日に行っておけば、当日に行う必要はない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-7"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "工事現場の安全確認の判定根拠",
+      "source": "https://www.mhlw.go.jp/web/t_doc?dataId=74003000&dataType=0&pageNo=9"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-7",
+      "kind": "table",
+      "title": "工事現場の安全確認",
+      "rows": [
+        [
+          "判定",
+          "誤り"
+        ],
+        [
+          "判断のポイント",
+          "現場の状況は天候や他の作業でも変化する"
+        ]
+      ]
+    }
+  ]
+}
