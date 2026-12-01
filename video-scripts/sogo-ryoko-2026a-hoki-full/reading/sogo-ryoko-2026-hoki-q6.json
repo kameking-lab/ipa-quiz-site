@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "旅行業法第18条の3は、損害賠償のための保険契約や旅行業約款の変更などを命じることを認めています。旅行業協会の保証社員になることは列挙されていません。",
+      "say": "ビーは、旅行業協会の保証社員になるよう命じる措置でした。保証社員は、協会の保証の仕組みに参加する旅行業者です。業務改善命令は旅行者への損害の備えや業務のルールの改善を求められますが、保証社員になることは列挙されていません。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。旅行者への損害賠償に必要な金額を担保する保険契約は、命じられる措置に含まれます。",
+      "say": "エー。旅行者への賠償に備えて保険の契約を結ぶことは、業務改善命令で求められます。",
       "transform_codes": [],
       "choice_label": "a"
     },
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。業務運営の改善に必要な措置は、命令の対象です。",
+      "say": "シー。業務の運営を直すため、必要な措置を取ることも命令の対象です。",
       "transform_codes": [],
       "choice_label": "c"
     },
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディー。旅行業約款の変更も対象です。",
+      "say": "ディー。旅行業約款は旅行契約の共通ルールです。その変更も命じられます。",
       "transform_codes": [],
       "choice_label": "d"
     },
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "命じられる業務改善措置と、団体の保証社員になることは別です。",
+      "say": "行政が業務を改善させるため命じられる措置は、旅行業法に列挙されています。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -167,7 +167,7 @@
       "verdict": "incorrect",
       "judgement_span": "旅行者に生じた損害を賠償するために必要な金額を担保することができる保険契約を締結すること",
       "error_span": "旅行者に生じた損害を賠償するために必要な金額を担保することができる保険契約を締結すること",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s10"
       ]
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "業務の運営の改善に必要な措置をとること",
       "error_span": "業務の運営の改善に必要な措置をとること",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s11"
       ]
@@ -197,7 +197,7 @@
       "verdict": "incorrect",
       "judgement_span": "旅行業約款を変更すること",
       "error_span": "旅行業約款を変更すること",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s12"
       ]
@@ -229,6 +229,33 @@
     {
       "claim": "旅行業法第18条の3は、損害賠償のための保険契約や旅行業約款の変更などを命じることを認めています。旅行業協会の保証社員になることは列挙されていません。",
       "source": "https://laws.e-gov.go.jp/law/327AC0100000239"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "table",
+      "title": "業務改善命令で求められる措置",
+      "rows": [
+        [
+          "損害への備え",
+          "賠償額を担保する保険契約"
+        ],
+        [
+          "業務運営",
+          "改善に必要な措置"
+        ],
+        [
+          "契約のルール",
+          "旅行業約款の変更"
+        ]
+      ]
     }
   ]
 }

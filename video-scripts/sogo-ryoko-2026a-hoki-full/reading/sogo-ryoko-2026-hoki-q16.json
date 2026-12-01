@@ -118,7 +118,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はビー、シー、ディー。書面の交付。料金の掲示。旅行業約款の掲示及び備置きです。",
+      "say": "正解はビー、シー、ディー。書面の交付、取扱料金の掲示、約款の掲示と備置きです。",
       "transform_codes": [
         "label"
       ],
@@ -128,15 +128,25 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "旅行業務取扱管理者が管理、監督する事項は旅行業法施行規則第10条に定められています。書面の交付、料金の掲示、旅行業約款の掲示及び備置きが含まれます。",
+      "say": "ビーの書面は、契約が成立した後に渡す書面です。シーの料金は、旅行者が分かる場所に掲示する取扱料金です。ディーの旅行業約款は、旅行の契約に共通するルールで、掲示や閲覧できる状態にします。これらを管理者が監督します。",
       "transform_codes": [],
       "choice_label": null
+    },
+    {
+      "id": "rev11-reason-1",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エー。外務員が証明書を携帯するという事項でした。携帯の義務はありますが、ここで問う管理者の監督職務としては列挙されていません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "a"
     },
     {
       "id": "s10",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "外務員本人が果たす証明書の携帯義務は、ここで問う管理者の職務と区別します。",
+      "say": "料金と約款が旅行者に見える状態と、契約書面を渡す対応が監督の対象です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -147,9 +157,9 @@
       "verdict": "incorrect",
       "judgement_span": "法第12 条の6 第1 項の規定による外務員の証明書の携帯に関する事項",
       "error_span": "法第12 条の6 第1 項の規定による外務員の証明書の携帯に関する事項",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": [
-        "s09"
+        "rev11-reason-1"
       ]
     },
     {
@@ -209,6 +219,31 @@
     {
       "claim": "旅行業務取扱管理者が管理、監督する事項は旅行業法施行規則第10条に定められています。書面の交付、料金の掲示、旅行業約款の掲示及び備置きが含まれます。",
       "source": "https://laws.e-gov.go.jp/law/346M50000800061"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "rev11-reason-1",
+        "s10"
+      ],
+      "kind": "table",
+      "title": "管理者が監督する選択肢",
+      "rows": [
+        [
+          "b",
+          "契約書面の交付"
+        ],
+        [
+          "c",
+          "取扱料金の掲示"
+        ],
+        [
+          "d",
+          "旅行業約款の掲示・備置き"
+        ]
+      ]
     }
   ]
 }

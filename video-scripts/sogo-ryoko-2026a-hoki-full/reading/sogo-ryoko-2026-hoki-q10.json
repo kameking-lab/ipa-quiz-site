@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "標準旅行業約款を定める事務は都道府県知事への委任から除かれ、観光庁長官と消費者庁長官が行います。",
+      "say": "シーは標準旅行業約款の制定でした。標準約款とは、旅行の契約で共通に使えるルールのひな型です。このひな型を定めるのは観光庁長官と消費者庁長官です。設問の登録区分で知事に委任される事務には入りません。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。対象業者については、取引額の報告の受付も都道府県知事が行います。",
+      "say": "エー。取引額の報告の受付は、対象業者について知事が行います。",
       "transform_codes": [],
       "choice_label": "a"
     },
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。対象業者への業務改善命令は都道府県知事の事務です。",
+      "say": "ビー。業務改善命令は、対象業者の営業に関する監督の一つで、知事が行います。",
       "transform_codes": [],
       "choice_label": "b"
     },
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディー。対象業者の登録の取消しも都道府県知事の事務です。",
+      "say": "ディー。登録の取消しも、対象業者については知事が担当します。",
       "transform_codes": [],
       "choice_label": "d"
     },
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "個別の事業者に関する事務と、全国の標準約款の制定を区別します。",
+      "say": "全国で使うひな型の制定と、個々の業者に対する監督の事務を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -167,7 +167,7 @@
       "verdict": "incorrect",
       "judgement_span": "取引額の報告の受付",
       "error_span": "取引額の報告の受付",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s10"
       ]
@@ -177,7 +177,7 @@
       "verdict": "incorrect",
       "judgement_span": "業務改善命令",
       "error_span": "業務改善命令",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s11"
       ]
@@ -197,7 +197,7 @@
       "verdict": "incorrect",
       "judgement_span": "登録の取消し",
       "error_span": "登録の取消し",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s12"
       ]
@@ -229,6 +229,29 @@
     {
       "claim": "標準旅行業約款を定める事務は都道府県知事への委任から除かれ、観光庁長官と消費者庁長官が行います。",
       "source": "https://laws.e-gov.go.jp/law/346CO0000000338"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "compare",
+      "title": "約款の制定と監督の担当",
+      "rows": [
+        [
+          "標準旅行業約款",
+          "観光庁長官・消費者庁長官"
+        ],
+        [
+          "対象業者の監督事務",
+          "主たる営業所を管轄する知事"
+        ]
+      ]
     }
   ]
 }
