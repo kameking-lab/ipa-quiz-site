@@ -144,7 +144,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。空欄エーは、エーエスケー、空欄ビーは、ピーエスケー、空欄シーは、エフエスケー。",
+      "say": "正解は2番。振幅を変えるエーエスケー、位相を変えるピーエスケー、周波数を変えるエフエスケーの順です。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "変調波形1は振幅を切り替えるエーエスケー、変調波形2は振幅及び周波数をほぼ一定にして位相を切り替えるピーエスケー、変調波形3はビット値に応じて周波数を切り替えるエフエスケーであり、全て図と一致する。",
+      "say": "2番は、デジタル信号の0と1を波の何で表すかを対応させています。最初は、波の山の高さが変わる振幅の切替えです。二つ目は、周期や高さをおおむね保ち、山や谷が出るタイミングを変える位相の切替えです。三つ目は、同じ時間の中で繰り返す波の数が変わる周波数の切替えです。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "変調波形1は振幅を切り替えるエーエスケー、変調波形2は振幅及び周波数をほぼ一定にして位相を切り替えるピーエスケー、変調波形3はビット値に応じて周波数を切り替えるエフエスケーであり、全て図と一致する。",
+      "say": "波の高さ、山が出るタイミング、繰り返す速さのどれが変わるかを見ます。",
       "transform_codes": [
         "label"
       ],
@@ -175,7 +175,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "A：ASK、B：FSK、C：PSK",
+      "judgement_span": "B：FSK",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-main"
@@ -191,7 +191,7 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "A：FSK、B：PSK、C：ASK",
+      "judgement_span": "A：FSK",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-main"
@@ -199,7 +199,7 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "A：PSK、B：FSK、C：ASK",
+      "judgement_span": "A：PSK",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-main"
@@ -207,7 +207,7 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "A：PSK、B：ASK、C：FSK",
+      "judgement_span": "B：ASK",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-main"
@@ -259,6 +259,29 @@
       "source_images": [
         "/questions/amateur2/2026-08-kogaku-q07.png"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "デジタル変調で変えるもの",
+      "rows": [
+        [
+          "ASK",
+          "振幅、波の高さ"
+        ],
+        [
+          "PSK",
+          "位相、波の山が来るタイミング"
+        ],
+        [
+          "FSK",
+          "周波数、波の繰り返しの速さ"
+        ]
+      ],
+      "progressive": true,
+      "caption": "0と1を波の違いで表す"
     }
   ]
 }

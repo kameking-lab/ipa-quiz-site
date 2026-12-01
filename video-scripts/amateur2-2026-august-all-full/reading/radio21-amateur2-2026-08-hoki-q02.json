@@ -109,7 +109,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。技術的能力を有しており無線局の業務の維持が可能であること。",
+      "say": "正解は4番。技術的能力によって局の業務を維持できるかという項目は、この審査に該当しません。",
       "transform_codes": [
         "label"
       ],
@@ -119,7 +119,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "アマチュア無線局の第7条審査事項としてこの表現の技術的能力・業務維持能力は掲げられていないため、公式正答4に対応する。",
+      "say": "4番は、申請者に業務を続けられる技術的能力があるかという記述です。アマチュア無線局について、第7条の審査で見るのは主に設備や周波数、開設の基準です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -127,7 +127,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、電波法第7条の審査事項に含まれるため、該当しないもの、ではない。",
+      "say": "1番は、局を開く根本的な基準に合うかという記述です。アマチュア無線局を開設するときにも審査します。",
       "transform_codes": [
         "format"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、工事設計の技術基準適合性は同条の審査事項に含まれるため、本問の不該当肢ではない。",
+      "say": "2番は、設計が技術基準に合うかという記述です。無線設備が定められた性能などに合うことを確認します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -145,7 +145,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、周波数の割当てが可能であることは同条の審査事項に含まれる。",
+      "say": "3番は、使う周波数を割り当てられるかという記述です。周波数を使うには、希望する周波数を使えるかの確認も必要です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -153,7 +153,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "アマチュア無線局の第7条審査事項としてこの表現の技術的能力・業務維持能力は掲げられていないため、公式正答4に対応する。",
+      "say": "アマチュア無線局の申請では、開設基準、設備の設計、周波数の割当てを審査します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -162,32 +162,32 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "総務省令で定める無線局（基幹放送局を除く。）の開設の根本的基準に合致すること。",
+      "judgement_span": "開設の根本的基準",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "工事設計が電波法第３章（無線設備）に定める技術基準に適合すること。",
+      "judgement_span": "技術基準に適合",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "周波数の割当てが可能であること。",
+      "judgement_span": "周波数の割当てが可能",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "技術的能力を有しており無線局の業務の維持が可能であること。",
-      "error_span": "技術的能力を有しており無線局の業務の維持が可能であること",
+      "judgement_span": "技術的能力を有しており無線局の業務の維持が可能",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
     }
@@ -196,6 +196,29 @@
     {
       "claim": "解説の判断に用いる法令・制度等の参照資料",
       "source": "https://laws.e-gov.go.jp/law/325AC0000000131"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "アマチュア無線局の免許申請の審査",
+      "rows": [
+        [
+          "開設",
+          "根本的基準に合うか"
+        ],
+        [
+          "設備",
+          "工事設計が技術基準に合うか"
+        ],
+        [
+          "周波数",
+          "割当てが可能か"
+        ]
+      ],
+      "progressive": true,
+      "caption": "電波法第7条の審査項目"
     }
   ]
 }

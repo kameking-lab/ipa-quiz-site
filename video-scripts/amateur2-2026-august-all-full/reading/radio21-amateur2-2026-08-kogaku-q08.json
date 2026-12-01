@@ -113,7 +113,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。1パーセント。",
+      "say": "正解は1番。増幅器の出力のひずみ率は1パーセントです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -124,7 +124,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ひずみ率は 、平方根、括弧0.4の2乗、プラス、0.3の2乗括弧閉じ、50、掛ける、100 、イコール、50分の0.5、掛ける、100 、イコール、1パーセントとなるため正しい。",
+      "say": "1番を求める条件は、基本波が50ボルト、2番目の高調波は0.4ボルト、3番目は0.3ボルトです。高調波はもとの周波数の整数倍の波で、出力の形をゆがめます。0.4と0.3を別々に二乗して足すと0.25です。平方根を取ると0.5ボルトです。基本波の50で割って100を掛けると1パーセントです。",
       "transform_codes": [
         "format",
         "formula",
@@ -136,7 +136,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、高調波電圧の二乗和平方根は0.5ボルトであり、基本波50ボルトに対する比は0.01なので、3パーセントにはならない。",
+      "say": "2番の3パーセントでは、基本波に対する高調波が1.5ボルト必要です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、計算値は 、平方根、括弧0.4の2乗、プラス、0.3の2乗括弧閉じ、50、掛ける、100 、イコール、1パーセントであり、5パーセントではない。",
+      "say": "3番の5パーセントでは、必要な高調波は2.5ボルトです。",
       "transform_codes": [
         "format",
         "formula",
@@ -158,7 +158,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、高調波合成実効値0.5ボルトは基本波50ボルトの100分の1であるため、10パーセントではない。",
+      "say": "4番の10パーセントでは、必要な高調波は5ボルトです。計算で得た0.5ボルトとは違います。",
       "transform_codes": [
         "number_unit"
       ],
@@ -168,7 +168,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ひずみ率は 、平方根、括弧0.4の2乗、プラス、0.3の2乗括弧閉じ、50、掛ける、100 、イコール、50分の0.5、掛ける、100 、イコール、1パーセントとなるため正しい。",
+      "say": "高調波の電圧は、先にそれぞれの二乗を足してまとめ、それを基本波と比べます。",
       "transform_codes": [
         "format",
         "formula",
@@ -191,7 +191,7 @@
       "verdict": "incorrect",
       "judgement_span": "3〔%〕",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -207,7 +207,7 @@
       "verdict": "incorrect",
       "judgement_span": "10〔%〕",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     }
   ],
@@ -266,6 +266,35 @@
       "literal": ")",
       "meaning": "式または演算",
       "reading": "括弧閉じ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "高調波からひずみ率を求める",
+      "rows": [
+        [
+          "高調波の実効値の合成",
+          "√(0.4² ＋ 0.3²) ＝ 0.5 V"
+        ],
+        [
+          "ひずみ率",
+          "0.5 ÷ 50 × 100 ＝ 1％"
+        ]
+      ],
+      "progressive": true,
+      "caption": "2つの高調波を二乗和でまとめる",
+      "pinned_numbers": [
+        [
+          "基本波の実効値",
+          "50 V"
+        ],
+        [
+          "第2・第3高調波の実効値",
+          "0.4 V、0.3 V"
+        ]
+      ]
     }
   ]
 }

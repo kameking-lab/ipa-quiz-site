@@ -124,7 +124,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。衝撃性、パルス性、雑音の抑圧。",
+      "say": "正解は4番。パルスのような衝撃性雑音を抑えるのは、高周波増幅器の基本の働きではありません。",
       "transform_codes": [
         "format",
         "label"
@@ -135,7 +135,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "高周波増幅器の基本的な働きは選択度、感度、エス、エヌ及び局部発振信号の漏えい抑圧などの改善であり、衝撃性雑音の抑圧は雑音制限回路等の役割なので、この記述が誤っている。",
+      "say": "4番は、急に現れるパルス状の雑音を抑えるという記述です。これには雑音を検出して制限する回路などを用います。高周波増幅器は、主に必要な周波数の弱い信号を受信機の入口で受け持ちます。",
       "transform_codes": [
         "format",
         "label"
@@ -146,7 +146,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、高周波増幅器をアンテナ回路と周波数変換部の間に置くことで局部発振信号を隔離し、アンテナ側への漏えいを抑えられるため、働きとして正しい。",
+      "say": "1番は、局部発振器の電波がアンテナ側へ漏れるのを抑える働きです。受信機内で作る信号が外へ出にくくなります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -154,7 +154,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、受信信号を周波数変換前に増幅できるため、受信機の感度向上に寄与し、記述は正しい。",
+      "say": "2番は感度を上げる働きです。弱い信号を早い段階で増幅し、受信しやすくします。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -162,7 +162,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、低雑音の高周波増幅器で信号を初段増幅すれば、後段で生じる雑音の相対的影響を小さくできるため、記述は正しい。",
+      "say": "3番は、信号と雑音の比を改善する働きです。後の回路から加わる雑音に対して、目的の信号を十分に大きくできます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -170,7 +170,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、周波数変換前の同調回路で希望周波数を選択し、影像周波数の信号を減衰させられるため、記述は正しい。",
+      "say": "5番は影像周波数による混信を減らす働きです。入口で受信したい周波数を選び、混ざると同じ周波数に変換される別の信号を抑えます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -178,7 +178,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "高周波増幅器の基本的な働きは選択度、感度、エス、エヌ及び局部発振信号の漏えい抑圧などの改善であり、衝撃性雑音の抑圧は雑音制限回路等の役割なので、この記述が誤っている。",
+      "say": "高周波増幅器の働きは、入口で必要な周波数を選び、弱い信号を受けやすくすることです。",
       "transform_codes": [
         "format",
         "label"
@@ -190,7 +190,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "アンテナから漏れる局部発振器の出力の抑圧",
+      "judgement_span": "局部発振器の出力の抑圧",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -200,7 +200,7 @@
       "verdict": "incorrect",
       "judgement_span": "感度の向上",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -215,7 +215,7 @@
       "choice_label": "4",
       "verdict": "correct",
       "judgement_span": "衝撃性（パルス性）雑音の抑圧",
-      "error_span": "衝撃性（パルス性）雑音の抑圧",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
@@ -244,5 +244,6 @@
       "meaning": "ラベルまたは略号",
       "reading": "エヌ"
     }
-  ]
+  ],
+  "visuals": []
 }

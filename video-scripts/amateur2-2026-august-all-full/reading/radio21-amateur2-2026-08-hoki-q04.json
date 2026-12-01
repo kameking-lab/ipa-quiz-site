@@ -109,7 +109,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エー 許可に係る無線設備、ビー 点検の結果、シー その一部を省略。",
+      "say": "正解は2番。許可に係る無線設備、点検の結果、その一部を省略の組み合わせです。",
       "transform_codes": [
         "label"
       ],
@@ -119,7 +119,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "変更検査前に運用できない対象、提出書類の内容、検査省略の範囲が第18条の文言に一致し。",
+      "say": "2番は、変更の許可を受けた設備を使う前に検査を受ける、という順です。登録された事業者が行った点検の結果を提出すると、総務大臣の検査の一部を省ける場合があります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -127,7 +127,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、エーは対象を広くし過ぎ、提出書類に記載するのも登録事業者による、点検の結果、であるため不適合。",
+      "say": "1番は、局の全無線設備とし、事業者による検査の結果を提出するとしています。対象は許可に係る設備で、提出するのは点検の結果です。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ビーは、点検の結果、であり、検査全体ではなく、その一部、を省略できるため不適合。",
+      "say": "3番は、事業者の検査結果で検査全体を省けるとしています。省略できるのは、点検結果を出した場合の一部です。",
       "transform_codes": [
         "label"
       ],
@@ -147,7 +147,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、エーは許可に係る無線設備、シーはその一部を省略でなければならない。",
+      "say": "4番は、変更の許可と直接関係しない設備まで運用を制限し、全体を省ける内容です。どちらも範囲が広すぎます。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "変更検査前に運用できない対象、提出書類の内容、検査省略の範囲が第18条の文言に一致し。",
+      "say": "変更検査の対象は変更の許可に係る設備で、点検結果の提出により検査の一部を省ける場合があります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,15 +166,15 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "Ａ 当該無線局の無線設備　Ｂ 検査の結果　Ｃ その一部を省略",
-      "error_span": "Ａ 当該無線局の無線設備　Ｂ 検査の結果　Ｃ その一部を省略",
+      "judgement_span": "当該無線局の無線設備",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "Ａ 許可に係る無線設備　Ｂ 点検の結果　Ｃ その一部を省略",
+      "judgement_span": "許可に係る無線設備",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -182,17 +182,17 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "Ａ 許可に係る無線設備　Ｂ 検査の結果　Ｃ 省略",
-      "error_span": "Ａ 許可に係る無線設備　Ｂ 検査の結果　Ｃ 省略",
-      "reason_mode": "brief",
+      "judgement_span": "Ｃ 省略",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "Ａ 当該無線局の無線設備　Ｂ 点検の結果　Ｃ 省略",
-      "error_span": "Ａ 当該無線局の無線設備　Ｂ 点検の結果　Ｃ 省略",
-      "reason_mode": "brief",
+      "judgement_span": "当該無線局の無線設備",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
   ],
@@ -227,6 +227,29 @@
     {
       "claim": "解説の判断に用いる法令・制度等の参照資料",
       "source": "https://laws.e-gov.go.jp/law/325AC0000000131"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "steps",
+      "title": "無線局の設備を変更した後",
+      "rows": [
+        [
+          "対象",
+          "変更の許可に係る設備"
+        ],
+        [
+          "運用前",
+          "検査で許可の内容との適合を確認"
+        ],
+        [
+          "提出書類",
+          "点検結果により検査の一部を省略可能"
+        ]
+      ],
+      "progressive": true,
+      "caption": "登録事業者が行った点検の結果を使える"
     }
   ]
 }

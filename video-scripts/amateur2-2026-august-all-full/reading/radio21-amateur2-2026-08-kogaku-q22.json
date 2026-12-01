@@ -164,7 +164,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "prompt",
-      "say": "正解は、アは2番、ばつ、誤っている、イは2番、ばつ、誤っている、ウは2番、ばつ、誤っている、エは1番、まる、正しい、オは2番、ばつ、誤っている。",
+      "say": "各欄の正解です。アは2番、イは2番、ウは2番、エは1番、オは2番です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -172,7 +172,7 @@
       "id": "reason-slot-1",
       "role": "reason",
       "source_ref": "conditions[0]",
-      "say": "アは、図記号はオア回路の出力を反転する形であり、エム、イコール、否定、括弧エー、論理和、ビー括弧閉じとなるノア回路である。エックスオア回路ならエム、イコール、エー、排他的論理和、ビーで、オア記号の入力側にもう1本の曲線が必要なので、名称との組合せは誤っている。",
+      "say": "アは、先のとがったオアの形に、反転を表す出力の小円があります。ノアなので、エックスオアという名前と合いません。",
       "transform_codes": [
         "formula",
         "label"
@@ -183,7 +183,7 @@
       "id": "reason-slot-2",
       "role": "reason",
       "source_ref": "conditions[1]",
-      "say": "イは、図記号は単入力の三角形と出力端の小円から成るエヌオーティー回路で、エム、イコール、否定、エーである。ノア回路は通常、複数入力のオア結果を反転してエム、イコール、否定、括弧エー、論理和、ビー括弧閉じとするため、この名称との組合せは誤っている。",
+      "say": "イは、入力が一本で、三角形の先に小円があります。一本の信号を反転するノットで、ノアとは異なります。",
       "transform_codes": [
         "formula",
         "label"
@@ -194,7 +194,7 @@
       "id": "reason-slot-3",
       "role": "reason",
       "source_ref": "conditions[2]",
-      "say": "ウは、描かれた記号は入力側が湾曲し出力側が尖ったオア回路であり、エム、イコール、エー、論理和、ビーとなる。アンド回路なら左側が平らで右側が半円形の記号となり、エム、イコール、エー、論理積、ビーなので、名称との組合せは誤っている。",
+      "say": "ウは、湾曲した入力側と、とがった出力側を持ちます。小円はありません。この形はオアです。",
       "transform_codes": [
         "formula",
         "label"
@@ -205,7 +205,7 @@
       "id": "reason-slot-4",
       "role": "reason",
       "source_ref": "conditions[3]",
-      "say": "エは、図はアンド回路の出力端に否定を表す小円を付けた記号であり、エム、イコール、否定、括弧エー、論理積、ビー括弧閉じとなる。これはナンド回路の名称と一致するので正しい。",
+      "say": "エは、直線の入力側と半円形の出力側が、アンドを表します。出力の小円で反転するので、ナンドになります。",
       "transform_codes": [
         "formula",
         "label"
@@ -216,7 +216,7 @@
       "id": "reason-slot-5",
       "role": "reason",
       "source_ref": "conditions[4]",
-      "say": "オは、描かれた記号は左側が平らで右側が半円形のアンド回路であり、エム、イコール、エー、論理積、ビーとなる。オア回路なら入力側が湾曲し出力側が尖った記号で、エム、イコール、エー、論理和、ビーとなるため、名称との組合せは誤っている。",
+      "say": "オは、出力側が半円形で小円がありません。これはアンドで、名称のオアとは合いません。",
       "transform_codes": [
         "formula",
         "label"
@@ -227,7 +227,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "図記号はオア回路の出力を反転する形であり、エム、イコール、否定、括弧エー、論理和、ビー括弧閉じとなるノア回路である。",
+      "say": "論理回路の図記号では、輪郭で計算の種類を見て、出力の小円で反転するかを見ます。",
       "transform_codes": [
         "formula",
         "label"
@@ -240,7 +240,7 @@
       "choice_label": "2",
       "slot_label": "ア",
       "verdict": "correct",
-      "judgement_span": "「EXOR 回路」：入力 A、B を持ち、OR 回路の図記号の出力端に否定を表す小円が付いた回路図。出力は M。",
+      "judgement_span": "名称はEXOR回路",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-slot-1"
@@ -249,7 +249,7 @@
       "choice_label": "1",
       "slot_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "「EXOR 回路」：入力 A、B を持ち、OR 回路の図記号の出力端に否定を表す小円が付いた回路図。出力は M。",
+      "judgement_span": "名称はEXOR回路",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-1"
@@ -258,7 +258,7 @@
       "choice_label": "2",
       "slot_label": "イ",
       "verdict": "correct",
-      "judgement_span": "「NOR 回路」：入力 A を持つ三角形の否定回路の図記号で、出力端に否定を表す小円が付いている。出力は M。",
+      "judgement_span": "名称はNOR回路",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-slot-2"
@@ -267,7 +267,7 @@
       "choice_label": "1",
       "slot_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "「NOR 回路」：入力 A を持つ三角形の否定回路の図記号で、出力端に否定を表す小円が付いている。出力は M。",
+      "judgement_span": "名称はNOR回路",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-2"
@@ -276,7 +276,7 @@
       "choice_label": "2",
       "slot_label": "ウ",
       "verdict": "correct",
-      "judgement_span": "「AND 回路」：入力 A、B を持つOR回路の図記号。出力は M。",
+      "judgement_span": "名称はAND回路",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-slot-3"
@@ -285,7 +285,7 @@
       "choice_label": "1",
       "slot_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "「AND 回路」：入力 A、B を持つOR回路の図記号。出力は M。",
+      "judgement_span": "名称はAND回路",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-3"
@@ -294,7 +294,7 @@
       "choice_label": "1",
       "slot_label": "エ",
       "verdict": "correct",
-      "judgement_span": "「NAND 回路」：入力 A、B を持つAND回路の図記号の出力端に否定を表す小円が付いている。出力は M。",
+      "judgement_span": "名称はNAND回路",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-slot-4"
@@ -303,7 +303,7 @@
       "choice_label": "2",
       "slot_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "「NAND 回路」：入力 A、B を持つAND回路の図記号の出力端に否定を表す小円が付いている。出力は M。",
+      "judgement_span": "名称はNAND回路",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-4"
@@ -312,7 +312,7 @@
       "choice_label": "2",
       "slot_label": "オ",
       "verdict": "correct",
-      "judgement_span": "「OR 回路」：入力 A、B を持つAND回路の図記号。出力は M。",
+      "judgement_span": "名称はOR回路",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-slot-5"
@@ -321,7 +321,7 @@
       "choice_label": "1",
       "slot_label": "オ",
       "verdict": "incorrect",
-      "judgement_span": "「OR 回路」：入力 A、B を持つAND回路の図記号。出力は M。",
+      "judgement_span": "名称はOR回路",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-5"
@@ -413,6 +413,35 @@
       "source_images": [
         "/questions/amateur2/2026-08-kogaku-q22.png"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-slot-1",
+        "reason-slot-2",
+        "reason-slot-3",
+        "reason-slot-4",
+        "reason-slot-5"
+      ],
+      "kind": "compare",
+      "title": "論理ゲートの形と出力の小円",
+      "rows": [
+        [
+          "ORの形",
+          "とがった出力、小円が付くとNOR"
+        ],
+        [
+          "三角形と出力の小円",
+          "入力が1本のNOT"
+        ],
+        [
+          "ANDの形",
+          "半円形の出力、小円が付くとNAND"
+        ]
+      ],
+      "progressive": true,
+      "caption": "小円は出力の反転を表す"
     }
   ]
 }

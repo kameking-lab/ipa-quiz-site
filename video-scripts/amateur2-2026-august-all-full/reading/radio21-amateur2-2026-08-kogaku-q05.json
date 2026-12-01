@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。空欄エーは、ユニポーラ、空欄ビーは、加える電圧、空欄シーは、自由電子。",
+      "say": "正解は2番。ユニポーラで、ゲートに加える電圧と、自由電子の組み合わせです。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エフイーティーは一種類の多数キャリアを主に利用するユニポーラトランジスタであり、ゲート電圧で電流を制御する。",
+      "say": "2番は、電界効果トランジスタの働きを表しています。ユニポーラは、電気を運ぶ粒のうち、主に一種類を使うという意味です。ゲートの電圧で電流を調節し、エヌチャネルでは自由電子が主に電気を運びます。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、エフイーティーがユニポーラである点は正しいが、ゲートに加える電圧で制御し、nチャネル形の多数キャリアは自由電子なのでビーとシーが誤り。",
+      "say": "1番は、ゲートに流れる電流で制御し、正孔が主に運ぶとしています。ここでの制御は電圧で、運ぶのは電子です。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、エフイーティーはバイポーラではなくユニポーラで、電圧制御形であり、nチャネルの多数キャリアも正孔ではない。",
+      "say": "3番は、バイポーラとし、制御を電流としています。どちらも設問のエフイーティーの説明と異なります。",
       "transform_codes": [
         "label"
       ],
@@ -163,7 +163,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、電圧制御という点以外が不一致。エフイーティーはユニポーラで、nチャネル形の多数キャリアは自由電子。",
+      "say": "4番は、電圧制御は合いますが、バイポーラで正孔としています。",
       "transform_codes": [
         "label"
       ],
@@ -173,7 +173,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、ビーとシーは一致するが、エフイーティーをバイポーラとするエーが誤り。",
+      "say": "5番は、電圧と自由電子は合いますが、種類はユニポーラです。",
       "transform_codes": [
         "label"
       ],
@@ -183,7 +183,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "nチャネル形の多数キャリアは自由電子で、全て一致する。",
+      "say": "エヌチャネルのエフイーティーは、ゲートの電圧で、電子が運ぶ電流を調節します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -192,15 +192,15 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "A：ユニポーラ、B：流れる電流、C：正孔",
-      "error_span": "A：ユニポーラ、B：流れる電流、C：正孔",
+      "judgement_span": "流れる電流",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "A：ユニポーラ、B：加える電圧、C：自由電子",
+      "judgement_span": "自由電子",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -208,25 +208,25 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "A：バイポーラ、B：流れる電流、C：正孔",
-      "error_span": "A：バイポーラ、B：流れる電流、C：正孔",
+      "judgement_span": "バイポーラ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "A：バイポーラ、B：加える電圧、C：正孔",
-      "error_span": "A：バイポーラ、B：加える電圧、C：正孔",
+      "judgement_span": "正孔",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "A：バイポーラ、B：加える電圧、C：自由電子",
-      "error_span": "A：バイポーラ、B：加える電圧、C：自由電子",
-      "reason_mode": "brief",
+      "judgement_span": "バイポーラ",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -255,6 +255,29 @@
       "literal": "A",
       "meaning": "ラベルまたは略号",
       "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "FETの電流制御",
+      "rows": [
+        [
+          "種類",
+          "ユニポーラ"
+        ],
+        [
+          "制御",
+          "ゲートに加える電圧"
+        ],
+        [
+          "nチャネル",
+          "自由電子が主に電気を運ぶ"
+        ]
+      ],
+      "progressive": true,
+      "caption": "ゲートと電気を運ぶ粒を区別"
     }
   ]
 }

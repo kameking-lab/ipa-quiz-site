@@ -109,7 +109,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エー 送信装置と送信空中線系、ビー 高周波エネルギーを発生する装置及びこれに付加する装置。",
+      "say": "正解は2番。送信設備は、送信装置と送信空中線系から成ります。",
       "transform_codes": [
         "label"
       ],
@@ -119,7 +119,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "電波法施行規則第2条の両定義に一致し。",
+      "say": "2番の送信装置には、高い周波数のエネルギーを作る装置と、それに付加する装置が入ります。この送信装置に、電波を出すアンテナなどの送信空中線系を加えたものが送信設備です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -127,7 +127,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ビーは合うが、送信設備を構成するのは送信装置と送信空中線系であり、エーが不適合。",
+      "say": "1番は、送信設備のもう一方を電源回路の遮断器などとしています。組になるのは送信空中線系です。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、エーが送信空中線系を欠き、ビーも、これに付加する装置、を含まないため不適合。",
+      "say": "3番は、アンテナの系統を外し、送信装置に付加する装置も含めていません。どちらも定義で必要な部分です。",
       "transform_codes": [
         "label"
       ],
@@ -147,7 +147,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、エーは合うが、送信装置には高周波エネルギー発生装置だけでなく、これに付加する装置も含まれる。",
+      "say": "4番は、送信設備にアンテナ系統を入れていますが、送信装置から付加装置を落としています。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "電波法施行規則第2条の両定義に一致し。",
+      "say": "送信装置は電波を作る側のまとまりで、送信設備には電波を送り出す空中線系も入ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,33 +166,33 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "Ａ 送信装置と電源回路の遮断器等保護装置　Ｂ 高周波エネルギーを発生する装置及びこれに付加する装置",
-      "error_span": "Ａ 送信装置と電源回路の遮断器等保護装置　Ｂ 高周波エネルギーを発生する装置及びこれに付加する装置",
-      "reason_mode": "brief",
+      "judgement_span": "電源回路の遮断器等保護装置",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "Ａ 送信装置と送信空中線系　Ｂ 高周波エネルギーを発生する装置及びこれに付加する装置",
+      "judgement_span": "送信装置と送信空中線系",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "Ａ 送信装置と電源回路の遮断器等保護装置　Ｂ 高周波エネルギーを発生する装置",
-      "error_span": "Ａ 送信装置と電源回路の遮断器等保護装置　Ｂ 高周波エネルギーを発生する装置",
-      "reason_mode": "brief",
+      "judgement_span": "電源回路の遮断器等保護装置",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "Ａ 送信装置と送信空中線系　Ｂ 高周波エネルギーを発生する装置",
-      "error_span": "Ａ 送信装置と送信空中線系　Ｂ 高周波エネルギーを発生する装置",
-      "reason_mode": "brief",
+      "judgement_span": "Ｂ 高周波エネルギーを発生する装置",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
   ],
@@ -222,6 +222,29 @@
     {
       "claim": "解説の判断に用いる法令・制度等の参照資料",
       "source": "https://laws.e-gov.go.jp/law/325AC0000000131"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "送信設備と送信装置の範囲",
+      "rows": [
+        [
+          "送信装置",
+          "高周波を作る装置と付加装置"
+        ],
+        [
+          "送信空中線系",
+          "電波を送り出すアンテナなど"
+        ],
+        [
+          "送信設備",
+          "送信装置 ＋ 送信空中線系"
+        ]
+      ],
+      "progressive": true,
+      "caption": "電波を作る部分と送り出す部分"
     }
   ]
 }

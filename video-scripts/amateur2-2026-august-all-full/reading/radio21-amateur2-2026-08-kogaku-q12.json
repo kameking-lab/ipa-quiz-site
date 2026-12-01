@@ -130,7 +130,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。空欄エーは周波数。空欄ビーは比検波器。空欄シーは中心周波数で負から正に移る図1。",
+      "say": "正解は3番。周波数、比検波器、図1のエス字状の特性です。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "周波数弁別器はエフエム波の周波数変化を出力電圧の変化に変換し、比検波器はその一例である。",
+      "say": "3番の周波数弁別器は、受け取った電波の周波数のずれを電圧の変化に直し、音などの信号を取り出します。比検波器はその一例です。図1では、中心の周波数より低いと電圧が負、高いと正になるので、ずれの向きも分かります。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、比検波器は周波数弁別に用いられるが、エフエムの復調対象は振幅変化ではなく周波数変化であり、特性も図2の偶対称形ではなく図1のエス字形なので誤り。",
+      "say": "1番は、周波数弁別器が振幅の変化を使うとしています。エフエムでは、情報を置くのは周波数の変化です。",
       "transform_codes": [
         "label"
       ],
@@ -160,7 +160,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、図1は弁別器のエス字特性を示すが、取り出すのは周波数変化であり、代表例はリング検波器ではなく比検波器なので誤り。",
+      "say": "2番も振幅を使うとし、回路をリング検波器としています。周波数に応じて電圧を出す回路の例は比検波器です。",
       "transform_codes": [
         "label"
       ],
@@ -170,7 +170,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、周波数変化を扱う点は正しいが、代表例は比検波器であり、弁別特性は図2ではなく中心周波数を横切るエス字形の図1なので誤り。",
+      "say": "4番は、中心に谷がある図2を選んでいます。中心からどちらに外れたかが分かるのは、出力の符号が反対になる図1です。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "中心周波数で出力が0となり、その前後で極性が反転するエス字特性は図1である。",
+      "say": "エフエムの信号を取り出すには、中心の周波数からのずれを、向きのある電圧に変えます。",
       "transform_codes": [
         "label"
       ],
@@ -191,16 +191,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "A：振幅、B：比検波器、C：図2",
-      "error_span": "A：振幅、B：比検波器、C：図2",
+      "judgement_span": "A：振幅",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "A：振幅、B：リング検波器、C：図1",
-      "error_span": "A：振幅、B：リング検波器、C：図1",
+      "judgement_span": "B：リング検波器",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
@@ -215,8 +215,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "A：周波数、B：リング検波器、C：図2",
-      "error_span": "A：周波数、B：リング検波器、C：図2",
+      "judgement_span": "C：図2",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
@@ -257,6 +257,29 @@
       "source_images": [
         "/questions/amateur2/2026-08-kogaku-q12.png"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "steps",
+      "title": "周波数弁別器の入出力",
+      "rows": [
+        [
+          "入力",
+          "中心周波数からのずれ"
+        ],
+        [
+          "検波回路",
+          "周波数のずれを電圧に変える"
+        ],
+        [
+          "出力",
+          "元の信号を表す電圧"
+        ]
+      ],
+      "progressive": true,
+      "caption": "中心周波数の前後で電圧の符号が変わる"
     }
   ]
 }

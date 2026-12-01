@@ -115,7 +115,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。空欄エーは、反比例する、空欄ビーは、オームメートル、空欄シーは、断面積エーで、抵抗率ローと長さエルの積を割った値。",
+      "say": "正解は4番。抵抗は断面積に反比例し、抵抗率の単位はオームメートルです。",
       "transform_codes": [
         "formula",
         "label"
@@ -126,7 +126,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "アール、イコール、断面積エーで、抵抗率ローと長さエルの積を割った値より、抵抗は断面積に反比例する。",
+      "say": "4番は、抵抗率に長さを掛けて、断面積で割る式です。抵抗率は、材料そのものの電気の通りにくさを表します。同じ長さなら、断面が広いほど電流が通りやすくなります。式から抵抗率を求めると、抵抗に面積を掛けて長さで割るため、単位はオームメートルです。",
       "transform_codes": [
         "formula"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、シーの式断面積エーで、抵抗率ローと長さエルの積を割った値は正しいが、抵抗は断面積に反比例し、抵抗率の単位は、オームメートル、なので、エーとビーが誤り。",
+      "say": "1番は、抵抗が断面積に比例するとしています。断面は式の分母にあります。",
       "transform_codes": [
         "formula",
         "label"
@@ -147,7 +147,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、抵抗率の単位だけは正しい。抵抗は断面積に反比例し、式はアール、イコール、断面積エーで、抵抗率ローと長さエルの積を割った値なので、エーとシーが誤り。",
+      "say": "2番は、断面積を分子にした式です。この式では断面が広いほど抵抗が増えてしまいます。",
       "transform_codes": [
         "formula"
       ],
@@ -157,7 +157,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、断面積との関係は正しいが、抵抗率の単位と式が誤り。",
+      "say": "3番は、反比例としていますが、抵抗率を長さで割る単位にしています。正しい単位はオームメートルです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -165,7 +165,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ロー、イコール、アールの添字エー、エルの次元はオームメートルとなり、三つとも整合する。",
+      "say": "同じ材料なら、電気抵抗は長いほど大きく、断面が広いほど小さくなります。",
       "transform_codes": [
         "format",
         "formula",
@@ -178,33 +178,33 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "A：比例する、B：〔Ω/m〕、C：ρl/A",
-      "error_span": "A：比例する、B：〔Ω/m〕、C：ρl/A",
+      "judgement_span": "比例する",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "A：比例する、B：〔Ω・m〕、C：A/(ρl)",
-      "error_span": "A：比例する、B：〔Ω・m〕、C：A/(ρl)",
+      "judgement_span": "A/(ρl)",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "A：反比例する、B：〔Ω/m〕、C：A/(ρl)",
-      "error_span": "A：反比例する、B：〔Ω/m〕、C：A/(ρl)",
-      "reason_mode": "brief",
+      "judgement_span": "〔Ω/m〕",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "A：反比例する、B：〔Ω・m〕、C：ρl/A",
+      "judgement_span": "ρl/A",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     }
   ],
@@ -303,6 +303,29 @@
       "literal": "/",
       "meaning": "区切りまたは記号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "材料の抵抗と長さ・断面積",
+      "rows": [
+        [
+          "長さ",
+          "長いほど抵抗が大きい"
+        ],
+        [
+          "断面積",
+          "広いほど抵抗が小さい"
+        ],
+        [
+          "式と単位",
+          "R ＝ ρl/A、ρの単位はΩ・m"
+        ]
+      ],
+      "progressive": true,
+      "caption": "同じ材質と温度のときに比較"
     }
   ]
 }

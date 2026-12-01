@@ -257,7 +257,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "prompt",
-      "say": "正解は、アは7番、二、イは6番、非水電解液、ウは5番、劣化、エは9番、2.0ボルト、オは3番、ない。",
+      "say": "各欄の正解です。アは7番、イは6番、ウは5番、エは9番、オは3番です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -267,7 +267,7 @@
       "id": "reason-slot-1",
       "role": "reason",
       "source_ref": "conditions[0]",
-      "say": "アは、リチウムイオン蓄電池は充電して繰り返し使用する二次電池なので、二次電池、となる。",
+      "say": "アは、何度も充電して使えるので二次電池です。",
       "transform_codes": [
         "format"
       ],
@@ -277,7 +277,7 @@
       "id": "reason-slot-2",
       "role": "reason",
       "source_ref": "conditions[1]",
-      "say": "イは、リチウムイオン蓄電池では、水と反応し得る材料を扱い、イオン伝導媒体として一般に非水電解液を用いる。",
+      "say": "イは、電荷を運ぶイオンが通る液です。一般的なリチウムイオン蓄電池では、水を主としない非水電解液を使います。",
       "transform_codes": [],
       "choice_label": "6"
     },
@@ -285,7 +285,7 @@
       "id": "reason-slot-3",
       "role": "reason",
       "source_ref": "conditions[2]",
-      "say": "ウは、過充電や過放電は電極・電解液への負担や容量低下を招くため、性能は劣化する。",
+      "say": "ウは、充電し過ぎたり放電し過ぎたりするとどうなるかです。電極などに負担がかかり、性能が落ちます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -293,7 +293,7 @@
       "id": "reason-slot-4",
       "role": "reason",
       "source_ref": "conditions[3]",
-      "say": "エは、一般的なリチウムイオンセルの公称電圧は2.0ボルトを上回るため、2.0ボルトより高い、が成立する。",
+      "say": "エは、電池一つの目安の電圧を問う欄です。一般的なセルの電圧は2.0ボルトより高くなります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -303,7 +303,7 @@
       "id": "reason-slot-5",
       "role": "reason",
       "source_ref": "conditions[4]",
-      "say": "オは、一般的なリチウムイオン蓄電池はニッケルカドミウム蓄電池で問題となるようなメモリ効果がないと扱われ、継ぎ足し充電が可能である。",
+      "say": "オは、小さな範囲での充放電を繰り返すと見かけ上使える量が減る現象についてです。ニッケルカドミウム電池で問題になるメモリ効果は実用上なく、継ぎ足しで充電できます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -311,7 +311,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "リチウムイオン蓄電池は充電して繰り返し使用する二次電池なので、二次電池、となる。",
+      "say": "リチウムイオン蓄電池は充電して繰り返し使えますが、過充電と過放電で劣化します。",
       "transform_codes": [
         "format"
       ],
@@ -323,7 +323,7 @@
       "choice_label": "7",
       "slot_label": "ア",
       "verdict": "correct",
-      "judgement_span": "(1) □ 次電池である。",
+      "judgement_span": "次電池である",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-slot-1"
@@ -332,7 +332,7 @@
       "choice_label": "1",
       "slot_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "(1) □ 次電池である。",
+      "judgement_span": "次電池である",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-1"
@@ -341,7 +341,7 @@
       "choice_label": "2",
       "slot_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "(1) □ 次電池である。",
+      "judgement_span": "次電池である",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-1"
@@ -350,7 +350,7 @@
       "choice_label": "3",
       "slot_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "(1) □ 次電池である。",
+      "judgement_span": "次電池である",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-1"
@@ -359,7 +359,7 @@
       "choice_label": "4",
       "slot_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "(1) □ 次電池である。",
+      "judgement_span": "次電池である",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-1"
@@ -368,7 +368,7 @@
       "choice_label": "5",
       "slot_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "(1) □ 次電池である。",
+      "judgement_span": "次電池である",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-1"
@@ -377,7 +377,7 @@
       "choice_label": "6",
       "slot_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "(1) □ 次電池である。",
+      "judgement_span": "次電池である",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-1"
@@ -386,7 +386,7 @@
       "choice_label": "8",
       "slot_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "(1) □ 次電池である。",
+      "judgement_span": "次電池である",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-1"
@@ -395,7 +395,7 @@
       "choice_label": "9",
       "slot_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "(1) □ 次電池である。",
+      "judgement_span": "次電池である",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-1"
@@ -404,7 +404,7 @@
       "choice_label": "10",
       "slot_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "(1) □ 次電池である。",
+      "judgement_span": "次電池である",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-1"
@@ -413,7 +413,7 @@
       "choice_label": "6",
       "slot_label": "イ",
       "verdict": "correct",
-      "judgement_span": "(2) 電解液には □ が使われる。",
+      "judgement_span": "電解液には",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-slot-2"
@@ -422,7 +422,7 @@
       "choice_label": "1",
       "slot_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "(2) 電解液には □ が使われる。",
+      "judgement_span": "電解液には",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-2"
@@ -431,7 +431,7 @@
       "choice_label": "2",
       "slot_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "(2) 電解液には □ が使われる。",
+      "judgement_span": "電解液には",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-2"
@@ -440,7 +440,7 @@
       "choice_label": "3",
       "slot_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "(2) 電解液には □ が使われる。",
+      "judgement_span": "電解液には",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-2"
@@ -449,7 +449,7 @@
       "choice_label": "4",
       "slot_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "(2) 電解液には □ が使われる。",
+      "judgement_span": "電解液には",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-2"
@@ -458,7 +458,7 @@
       "choice_label": "5",
       "slot_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "(2) 電解液には □ が使われる。",
+      "judgement_span": "電解液には",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-2"
@@ -467,7 +467,7 @@
       "choice_label": "7",
       "slot_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "(2) 電解液には □ が使われる。",
+      "judgement_span": "電解液には",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-2"
@@ -476,7 +476,7 @@
       "choice_label": "8",
       "slot_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "(2) 電解液には □ が使われる。",
+      "judgement_span": "電解液には",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-2"
@@ -485,7 +485,7 @@
       "choice_label": "9",
       "slot_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "(2) 電解液には □ が使われる。",
+      "judgement_span": "電解液には",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-2"
@@ -494,7 +494,7 @@
       "choice_label": "10",
       "slot_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "(2) 電解液には □ が使われる。",
+      "judgement_span": "電解液には",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-2"
@@ -503,7 +503,7 @@
       "choice_label": "5",
       "slot_label": "ウ",
       "verdict": "correct",
-      "judgement_span": "(3) 過充電・過放電をすると性能が □ する。",
+      "judgement_span": "過充電・過放電",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-slot-3"
@@ -512,7 +512,7 @@
       "choice_label": "1",
       "slot_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "(3) 過充電・過放電をすると性能が □ する。",
+      "judgement_span": "過充電・過放電",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-3"
@@ -521,7 +521,7 @@
       "choice_label": "2",
       "slot_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "(3) 過充電・過放電をすると性能が □ する。",
+      "judgement_span": "過充電・過放電",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-3"
@@ -530,7 +530,7 @@
       "choice_label": "3",
       "slot_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "(3) 過充電・過放電をすると性能が □ する。",
+      "judgement_span": "過充電・過放電",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-3"
@@ -539,7 +539,7 @@
       "choice_label": "4",
       "slot_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "(3) 過充電・過放電をすると性能が □ する。",
+      "judgement_span": "過充電・過放電",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-3"
@@ -548,7 +548,7 @@
       "choice_label": "6",
       "slot_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "(3) 過充電・過放電をすると性能が □ する。",
+      "judgement_span": "過充電・過放電",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-3"
@@ -557,7 +557,7 @@
       "choice_label": "7",
       "slot_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "(3) 過充電・過放電をすると性能が □ する。",
+      "judgement_span": "過充電・過放電",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-3"
@@ -566,7 +566,7 @@
       "choice_label": "8",
       "slot_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "(3) 過充電・過放電をすると性能が □ する。",
+      "judgement_span": "過充電・過放電",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-3"
@@ -575,7 +575,7 @@
       "choice_label": "9",
       "slot_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "(3) 過充電・過放電をすると性能が □ する。",
+      "judgement_span": "過充電・過放電",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-3"
@@ -584,7 +584,7 @@
       "choice_label": "10",
       "slot_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "(3) 過充電・過放電をすると性能が □ する。",
+      "judgement_span": "過充電・過放電",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-3"
@@ -593,7 +593,7 @@
       "choice_label": "9",
       "slot_label": "エ",
       "verdict": "correct",
-      "judgement_span": "(4) セル1個の公称電圧は □ より高い。",
+      "judgement_span": "セル1個の公称電圧",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-slot-4"
@@ -602,7 +602,7 @@
       "choice_label": "1",
       "slot_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "(4) セル1個の公称電圧は □ より高い。",
+      "judgement_span": "セル1個の公称電圧",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-4"
@@ -611,7 +611,7 @@
       "choice_label": "2",
       "slot_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "(4) セル1個の公称電圧は □ より高い。",
+      "judgement_span": "セル1個の公称電圧",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-4"
@@ -620,7 +620,7 @@
       "choice_label": "3",
       "slot_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "(4) セル1個の公称電圧は □ より高い。",
+      "judgement_span": "セル1個の公称電圧",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-4"
@@ -629,7 +629,7 @@
       "choice_label": "4",
       "slot_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "(4) セル1個の公称電圧は □ より高い。",
+      "judgement_span": "セル1個の公称電圧",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-4"
@@ -638,7 +638,7 @@
       "choice_label": "5",
       "slot_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "(4) セル1個の公称電圧は □ より高い。",
+      "judgement_span": "セル1個の公称電圧",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-4"
@@ -647,7 +647,7 @@
       "choice_label": "6",
       "slot_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "(4) セル1個の公称電圧は □ より高い。",
+      "judgement_span": "セル1個の公称電圧",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-4"
@@ -656,7 +656,7 @@
       "choice_label": "7",
       "slot_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "(4) セル1個の公称電圧は □ より高い。",
+      "judgement_span": "セル1個の公称電圧",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-4"
@@ -665,7 +665,7 @@
       "choice_label": "8",
       "slot_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "(4) セル1個の公称電圧は □ より高い。",
+      "judgement_span": "セル1個の公称電圧",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-4"
@@ -674,7 +674,7 @@
       "choice_label": "10",
       "slot_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "(4) セル1個の公称電圧は □ より高い。",
+      "judgement_span": "セル1個の公称電圧",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-4"
@@ -683,7 +683,7 @@
       "choice_label": "3",
       "slot_label": "オ",
       "verdict": "correct",
-      "judgement_span": "(5) ニッケルカドミウム蓄電池と異なり、メモリ効果が □ ので、使用した分だけ補充する継ぎ足し充電が可能である。",
+      "judgement_span": "メモリ効果が",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-slot-5"
@@ -692,7 +692,7 @@
       "choice_label": "1",
       "slot_label": "オ",
       "verdict": "incorrect",
-      "judgement_span": "(5) ニッケルカドミウム蓄電池と異なり、メモリ効果が □ ので、使用した分だけ補充する継ぎ足し充電が可能である。",
+      "judgement_span": "メモリ効果が",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-5"
@@ -701,7 +701,7 @@
       "choice_label": "2",
       "slot_label": "オ",
       "verdict": "incorrect",
-      "judgement_span": "(5) ニッケルカドミウム蓄電池と異なり、メモリ効果が □ ので、使用した分だけ補充する継ぎ足し充電が可能である。",
+      "judgement_span": "メモリ効果が",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-5"
@@ -710,7 +710,7 @@
       "choice_label": "4",
       "slot_label": "オ",
       "verdict": "incorrect",
-      "judgement_span": "(5) ニッケルカドミウム蓄電池と異なり、メモリ効果が □ ので、使用した分だけ補充する継ぎ足し充電が可能である。",
+      "judgement_span": "メモリ効果が",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-5"
@@ -719,7 +719,7 @@
       "choice_label": "5",
       "slot_label": "オ",
       "verdict": "incorrect",
-      "judgement_span": "(5) ニッケルカドミウム蓄電池と異なり、メモリ効果が □ ので、使用した分だけ補充する継ぎ足し充電が可能である。",
+      "judgement_span": "メモリ効果が",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-5"
@@ -728,7 +728,7 @@
       "choice_label": "6",
       "slot_label": "オ",
       "verdict": "incorrect",
-      "judgement_span": "(5) ニッケルカドミウム蓄電池と異なり、メモリ効果が □ ので、使用した分だけ補充する継ぎ足し充電が可能である。",
+      "judgement_span": "メモリ効果が",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-5"
@@ -737,7 +737,7 @@
       "choice_label": "7",
       "slot_label": "オ",
       "verdict": "incorrect",
-      "judgement_span": "(5) ニッケルカドミウム蓄電池と異なり、メモリ効果が □ ので、使用した分だけ補充する継ぎ足し充電が可能である。",
+      "judgement_span": "メモリ効果が",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-5"
@@ -746,7 +746,7 @@
       "choice_label": "8",
       "slot_label": "オ",
       "verdict": "incorrect",
-      "judgement_span": "(5) ニッケルカドミウム蓄電池と異なり、メモリ効果が □ ので、使用した分だけ補充する継ぎ足し充電が可能である。",
+      "judgement_span": "メモリ効果が",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-5"
@@ -755,7 +755,7 @@
       "choice_label": "9",
       "slot_label": "オ",
       "verdict": "incorrect",
-      "judgement_span": "(5) ニッケルカドミウム蓄電池と異なり、メモリ効果が □ ので、使用した分だけ補充する継ぎ足し充電が可能である。",
+      "judgement_span": "メモリ効果が",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-5"
@@ -764,7 +764,7 @@
       "choice_label": "10",
       "slot_label": "オ",
       "verdict": "incorrect",
-      "judgement_span": "(5) ニッケルカドミウム蓄電池と異なり、メモリ効果が □ ので、使用した分だけ補充する継ぎ足し充電が可能である。",
+      "judgement_span": "メモリ効果が",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-5"
@@ -785,6 +785,38 @@
       "literal": "2.0 V",
       "meaning": "数値・単位",
       "reading": "2.0ボルト"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-slot-1",
+        "reason-slot-2",
+        "reason-slot-3",
+        "reason-slot-4"
+      ],
+      "kind": "table",
+      "title": "一般的なリチウムイオン蓄電池",
+      "rows": [
+        [
+          "電池の区分",
+          "繰り返し充電する2次電池"
+        ],
+        [
+          "電解液",
+          "非水電解液"
+        ],
+        [
+          "過充電・過放電",
+          "性能が劣化する"
+        ],
+        [
+          "セルの公称電圧",
+          "2.0 Vより高い"
+        ]
+      ],
+      "progressive": true,
+      "caption": "電解液と充放電の条件"
     }
   ]
 }

@@ -144,7 +144,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。直接波と大地反射波が逆相となる距離では互いに打ち消し合うためである。",
+      "say": "正解は5番。直接届く波と地面で反射した波が、逆相になって弱め合うためです。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "直接波と大地反射波の経路差により両者が逆相になる地点では、電界が相殺されて著しく低下する。",
+      "say": "5番は、直接波と大地反射波が重なる説明です。反射した波は直接の波と違う距離を通ります。届く地点で片方の山がもう片方の谷と合う逆相になると、二つが弱め合って受信電界が小さくなります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -162,7 +162,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、図中aの周期的な深い落込みは、見通し内で到来する直接波と大地反射波の干渉によるものであり、回折現象を示したものではない。",
+      "say": "1番の回折は、波が物の端を回り込むことです。ここで問う急な低下は、異なる経路で届いた波の重なりです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -170,7 +170,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、図は見通し距離内の伝搬を示しており、電離層のスポラジックイー層による異常伝搬を原因とするものではない。",
+      "say": "2番のスポラジックイー層は、電離層に一時的にできる反射層です。ここで見ているのは見通し距離内での地面の反射です。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、図中aは経路差で位相関係が変わる二波干渉による落込みであり、吸収による減衰ではない。",
+      "say": "3番は、吸収で波が弱くなる説明です。ここでは、波の山と谷が重なり打ち消し合います。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -188,7 +188,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、見通し距離内のブイエイチエフ伝搬で図示された反射波は電離層反射波ではなく、大地反射波である。",
+      "say": "4番も波が干渉する説明ですが、反射する場所が電離層になっています。この例の反射は大地です。",
       "transform_codes": [
         "label"
       ],
@@ -198,7 +198,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "直接波と大地反射波の経路差により両者が逆相になる地点では、電界が相殺されて著しく低下する。",
+      "say": "見通しがあっても、直接届く波と大地で反射した波の重なり方で受信の強さが変わります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -207,39 +207,39 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "電波の回折現象によるものである。",
-      "error_span": "電波の回折現象によるものである",
+      "judgement_span": "電波の回折現象",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "スポラジックE（Es）層によるものである。",
-      "error_span": "スポラジックE（Es）層によるものである",
+      "judgement_span": "スポラジックE（Es）層",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "電波の吸収性フェージングによるものである。",
-      "error_span": "電波の吸収性フェージングによるものである",
-      "reason_mode": "brief",
+      "judgement_span": "吸収性フェージング",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "直接波と電離層反射波が干渉して互いに打ち消し合うためである。",
-      "error_span": "直接波と電離層反射波が干渉して互いに打ち消し合うためである",
-      "reason_mode": "brief",
+      "judgement_span": "電離層反射波",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "直接波と大地反射波が逆相となる距離では互いに打ち消し合うためである。",
+      "judgement_span": "大地反射波が逆相",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -271,6 +271,29 @@
       "source_images": [
         "/questions/amateur2/2026-08-kogaku-q17.png"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "見通し内で電波が弱い地点",
+      "rows": [
+        [
+          "直接波",
+          "送信点から受信点へ直接進む"
+        ],
+        [
+          "大地反射波",
+          "地面で反射して受信点へ届く"
+        ],
+        [
+          "反対の位相で重なる地点",
+          "波の山と谷が重なって弱め合う"
+        ]
+      ],
+      "progressive": true,
+      "caption": "2つの経路から波が届く"
     }
   ]
 }

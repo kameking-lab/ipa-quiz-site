@@ -143,7 +143,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "prompt",
-      "say": "正解は、アは2番、ばつ、これらの規定に定めるところに適合しないもの、イは1番、まる、これらの規定に定めるところに適合するもの、ウは1番、まる、これらの規定に定めるところに適合するもの、エは2番、ばつ、これらの規定に定めるところに適合しないもの、オは1番、まる、これらの規定に定めるところに適合するもの。",
+      "say": "各欄の正解です。アは2番、イは1番、ウは1番、エは2番、オは1番です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -151,7 +151,7 @@
       "id": "reason-slot-1",
       "role": "reason",
       "source_ref": "conditions[0]",
-      "say": "アは、第22条が求める行為は総務大臣への、届出、であり、記述の、申請、ではないため、規定に適合しない。",
+      "say": "アは、局を廃止するときに総務大臣へ申請するという記述です。第22条は、廃止したことを届け出ると定めています。",
       "transform_codes": [
         "format"
       ],
@@ -161,7 +161,7 @@
       "id": "reason-slot-2",
       "role": "reason",
       "source_ref": "conditions[1]",
-      "say": "イは、第23条は、免許人が無線局を廃止したときは免許がその効力を失うと定めており、記述と一致する。",
+      "say": "イは、廃止すると免許の効力がなくなるという記述です。廃止した局を運用する権限は残りません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -169,7 +169,7 @@
       "id": "reason-slot-3",
       "role": "reason",
       "source_ref": "conditions[2]",
-      "say": "ウは、第24条は、免許が効力を失ったとき、総務大臣が当該免許に係る免許記録にその旨を記録しなければならないと定めており、記述と一致する。",
+      "say": "ウは、効力を失ったことを総務大臣が免許記録に残すという記述です。記録する側は総務大臣です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -177,7 +177,7 @@
       "id": "reason-slot-4",
       "role": "reason",
       "source_ref": "conditions[3]",
-      "say": "エは、第78条が求めるのは、遅滞なく空中線の撤去その他の電波の発射を防止するために必要な措置を講ずることである。無線設備全体の即時撤去および総務大臣への報告を義務付ける記述ではないため、適合しない。",
+      "say": "エは、直ちに設備をすべて撤去し報告するという記述です。第78条で求めるのは、遅滞なくアンテナの撤去など、発射を防ぐために必要な措置をとることです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -185,7 +185,7 @@
       "id": "reason-slot-5",
       "role": "reason",
       "source_ref": "conditions[4]",
-      "say": "オは、第113条第23号は、第78条に違反して電波の発射を防止するために必要な措置を講じなかった者を30万円以下の罰金に処すると定めており、記述と一致する。",
+      "say": "オは、その措置を講じない場合に30万円以下の罰金という記述です。第113条の上限です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -193,7 +193,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "第22条が求める行為は総務大臣への、届出、であり、記述の、申請、ではないため、規定に適合しない。",
+      "say": "局を廃止したら届け出て、免許の効力を失った設備が電波を出さないよう措置をとります。",
       "transform_codes": [
         "format"
       ],
@@ -205,7 +205,7 @@
       "choice_label": "2",
       "slot_label": "ア",
       "verdict": "correct",
-      "judgement_span": "免許人は、その無線局を廃止するときは、その旨を総務大臣に申請しなければならない。",
+      "judgement_span": "総務大臣に申請",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-slot-1"
@@ -214,7 +214,7 @@
       "choice_label": "1",
       "slot_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "免許人は、その無線局を廃止するときは、その旨を総務大臣に申請しなければならない。",
+      "judgement_span": "総務大臣に申請",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-1"
@@ -223,7 +223,7 @@
       "choice_label": "1",
       "slot_label": "イ",
       "verdict": "correct",
-      "judgement_span": "免許人が無線局を廃止したときは、免許は、その効力を失う。",
+      "judgement_span": "その効力を失う",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-slot-2"
@@ -232,7 +232,7 @@
       "choice_label": "2",
       "slot_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "免許人が無線局を廃止したときは、免許は、その効力を失う。",
+      "judgement_span": "その効力を失う",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-2"
@@ -241,7 +241,7 @@
       "choice_label": "1",
       "slot_label": "ウ",
       "verdict": "correct",
-      "judgement_span": "免許がその効力を失ったときは、総務大臣は、当該免許に係る免許記録にその旨を記録しなければならない。",
+      "judgement_span": "免許記録にその旨を記録",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-slot-3"
@@ -250,7 +250,7 @@
       "choice_label": "2",
       "slot_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "免許がその効力を失ったときは、総務大臣は、当該免許に係る免許記録にその旨を記録しなければならない。",
+      "judgement_span": "免許記録にその旨を記録",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-3"
@@ -259,7 +259,7 @@
       "choice_label": "2",
       "slot_label": "エ",
       "verdict": "correct",
-      "judgement_span": "無線局の免許がその効力を失ったときは、免許人であった者は、直ちにその無線設備を撤去し、その旨を総務大臣に報告しなければならない。",
+      "judgement_span": "直ちにその無線設備を撤去",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-slot-4"
@@ -268,7 +268,7 @@
       "choice_label": "1",
       "slot_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "無線局の免許がその効力を失ったときは、免許人であった者は、直ちにその無線設備を撤去し、その旨を総務大臣に報告しなければならない。",
+      "judgement_span": "直ちにその無線設備を撤去",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-4"
@@ -277,7 +277,7 @@
       "choice_label": "1",
       "slot_label": "オ",
       "verdict": "correct",
-      "judgement_span": "電波法第７８条（電波の発射の防止）の規定に違反して、電波の発射を防止するために必要な措置を講じなかった者は、３０万円以下の罰金に処する。",
+      "judgement_span": "３０万円以下の罰金",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-slot-5"
@@ -286,7 +286,7 @@
       "choice_label": "2",
       "slot_label": "オ",
       "verdict": "incorrect",
-      "judgement_span": "電波法第７８条（電波の発射の防止）の規定に違反して、電波の発射を防止するために必要な措置を講じなかった者は、３０万円以下の罰金に処する。",
+      "judgement_span": "３０万円以下の罰金",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-5"
@@ -296,6 +296,38 @@
     {
       "claim": "解説の判断に用いる法令・制度等の参照資料",
       "source": "https://laws.e-gov.go.jp/law/325AC0000000131"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-slot-1",
+        "reason-slot-2",
+        "reason-slot-3",
+        "reason-slot-4"
+      ],
+      "kind": "steps",
+      "title": "無線局の廃止と免許の効力",
+      "rows": [
+        [
+          "免許人",
+          "廃止を届け出る"
+        ],
+        [
+          "免許",
+          "効力を失う"
+        ],
+        [
+          "総務大臣",
+          "免許記録に記録する"
+        ],
+        [
+          "元の免許人",
+          "発射を防ぐ措置をとる"
+        ]
+      ],
+      "progressive": true,
+      "caption": "廃止の届出と電波を出さない措置"
     }
   ]
 }

@@ -114,7 +114,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。140ワット。",
+      "say": "正解は1番。振幅変調した波の平均電力は、約140ワットです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -125,7 +125,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "単一正弦波によるエーエム波の平均電力はピー、イコール、ピーシー括弧1、プラス、エムの2乗、2括弧閉じであり、100、掛ける、括弧1、プラス、0.9の2乗、2括弧閉じ、イコール、140.5ワットとなるため、最も近い。",
+      "say": "1番を求める条件は、変調する前の搬送波が100ワット、変調の深さが90パーセントです。単一の正弦波で変調すると、搬送波に加えて、その両側の周波数に電力が生じます。両側を合わせた電力は、変調度を0.90に直して二乗し、2で割った割合です。100掛ける0.405で40.5ワットです。搬送波の100を足すと140.5ワットです。",
       "transform_codes": [
         "format",
         "formula",
@@ -137,7 +137,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、式ピー、イコール、100、掛ける、括弧1、プラス、0.9の2乗、2括弧閉じから140.5ワットとなり、180ワットではない。",
+      "say": "2番の180ワットは、変調度の二乗を足すときに2で割らなかった場合に近い値です。",
       "transform_codes": [
         "format",
         "formula",
@@ -149,7 +149,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、上下両側波の合計電力はピーシー、掛ける、エムの2乗、2、イコール、40.5ワットであり、搬送波100ワットとの合計は140.5ワットなので誤り。",
+      "say": "3番は210ワットです。加わる電力は110ワットではなく、40.5ワットです。",
       "transform_codes": [
         "format",
         "formula",
@@ -161,7 +161,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、変調度エム、イコール、0.9を用いた平均電力は140.5ワットであり、250ワットにはならない。",
+      "say": "4番は250ワットで、搬送波に側波帯を足した今回の値を大幅に上回ります。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -172,7 +172,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "単一正弦波によるエーエム波の平均電力はピー、イコール、ピーシー括弧1、プラス、エムの2乗、2括弧閉じであり、100、掛ける、括弧1、プラス、0.9の2乗、2括弧閉じ、イコール、140.5ワットとなるため、最も近い。",
+      "say": "単一の正弦波を使った振幅変調では、変調度を小数に直し、二乗して半分にした分を搬送波の電力に加えます。",
       "transform_codes": [
         "format",
         "formula",
@@ -195,7 +195,7 @@
       "verdict": "incorrect",
       "judgement_span": "180〔W〕",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -203,7 +203,7 @@
       "verdict": "incorrect",
       "judgement_span": "210〔W〕",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -270,6 +270,43 @@
       "literal": ")",
       "meaning": "式または演算",
       "reading": "括弧閉じ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "振幅変調波の平均電力",
+      "rows": [
+        [
+          "変調度",
+          "90％＝0.90"
+        ],
+        [
+          "両側の周波数の電力",
+          "100 × 0.90² ÷ 2 ＝ 40.5 W"
+        ],
+        [
+          "平均電力",
+          "100 ＋ 40.5 ＝ 140.5 W"
+        ]
+      ],
+      "progressive": true,
+      "caption": "搬送波の電力に側波帯の分を加える",
+      "pinned_numbers": [
+        [
+          "搬送波の電力",
+          "100 W"
+        ],
+        [
+          "変調度",
+          "90％"
+        ],
+        [
+          "変調信号",
+          "単一の正弦波"
+        ]
+      ]
     }
   ]
 }

@@ -109,7 +109,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エー 工事落成の期限、ビー 電波の型式及び周波数、シー 空中線電力。",
+      "say": "正解は2番。工事落成の期限、電波の型式及び周波数、空中線電力です。",
       "transform_codes": [
         "label"
       ],
@@ -119,7 +119,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "電波法第8条の予備免許で指定する事項に一致し、期限延長の対象も工事落成の期限であるため。",
+      "say": "2番は、審査後に総務大臣が出す予備免許の指定事項です。落成は工事が終わることです。電波の型式は、どのように情報を電波に載せるかなどを表します。空中線電力は、アンテナに関わる送信電力の指定です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -127,7 +127,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、エーは合うが、指定事項は、電波の型式及び周波数、空中線電力、であり、ビー・シーが合わない。",
+      "say": "1番は、使える周波数の範囲と実効輻射電力を入れています。ここで指定するのは、電波の型式と周波数、空中線電力です。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、指定されるのは工事着手ではなく工事落成の期限であり、ビーも法定文言と異なる。",
+      "say": "3番は、工事着手の期限を入れています。第8条が指定するのは工事を終える期限です。",
       "transform_codes": [
         "label"
       ],
@@ -147,7 +147,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、エーは工事落成の期限、シーは空中線電力でなければならず不適合。",
+      "say": "4番は、工事着手の期限と実効輻射電力を入れています。どちらも、予備免許で指定する言葉と異なります。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "電波法第8条の予備免許で指定する事項に一致し、期限延長の対象も工事落成の期限であるため。",
+      "say": "予備免許で指定され、申請で延長できる期限は、工事を終える期限です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,15 +166,15 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "Ａ 工事落成の期限　Ｂ 発射可能な周波数の範囲　Ｃ 実効輻射電力",
-      "error_span": "Ａ 工事落成の期限　Ｂ 発射可能な周波数の範囲　Ｃ 実効輻射電力",
-      "reason_mode": "brief",
+      "judgement_span": "発射可能な周波数の範囲",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "Ａ 工事落成の期限　Ｂ 電波の型式及び周波数　Ｃ 空中線電力",
+      "judgement_span": "工事落成の期限",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -182,17 +182,17 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "Ａ 工事着手の期限　Ｂ 発射可能な周波数の範囲　Ｃ 空中線電力",
-      "error_span": "Ａ 工事着手の期限　Ｂ 発射可能な周波数の範囲　Ｃ 空中線電力",
-      "reason_mode": "brief",
+      "judgement_span": "工事着手の期限",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "Ａ 工事着手の期限　Ｂ 電波の型式及び周波数　Ｃ 実効輻射電力",
-      "error_span": "Ａ 工事着手の期限　Ｂ 電波の型式及び周波数　Ｃ 実効輻射電力",
-      "reason_mode": "brief",
+      "judgement_span": "実効輻射電力",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
   ],
@@ -227,6 +227,33 @@
     {
       "claim": "解説の判断に用いる法令・制度等の参照資料",
       "source": "https://laws.e-gov.go.jp/law/325AC0000000131"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "無線局の予備免許で指定する事項",
+      "rows": [
+        [
+          "工事落成の期限",
+          "工事を終える期限"
+        ],
+        [
+          "電波の型式・周波数",
+          "発射する電波の指定"
+        ],
+        [
+          "識別信号・運用許容時間",
+          "局を示す信号と運用の時間"
+        ],
+        [
+          "空中線電力",
+          "送信設備の電力の指定"
+        ]
+      ],
+      "progressive": true,
+      "caption": "電波法第8条"
     }
   ]
 }

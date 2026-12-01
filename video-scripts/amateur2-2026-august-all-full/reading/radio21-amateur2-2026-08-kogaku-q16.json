@@ -124,7 +124,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。空欄エーは、40掛けるパイ掛けるアールの2乗、空欄ビーは、イーの2乗。",
+      "say": "正解は4番。分母は40パイと距離の二乗の積で、電界から換算するときの分子は電界の二乗です。",
       "transform_codes": [
         "formula",
         "label"
@@ -135,7 +135,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "反射係数ケーを含むピージーケー割る、4掛けるパイ掛けるアールの2乗、ワット毎平方メートルをミリワット毎平方センチメートルへ換算するとピージーケー割る、40掛けるパイ掛けるアールの2乗、ミリワット毎平方センチメートルとなる。",
+      "say": "4番を判断する条件は、電力の密度をミリワット毎平方センチメートルで表すことです。電波が球に広がるとき、半径アールの球の面積は4パイアールの二乗です。その面積で割ると、ワット毎平方メートルになります。1ワットは1,000ミリワット、1平方メートルは1万平方センチメートルです。換算すると値は10分の1なので、分母を10倍の40パイアールの二乗にします。電界の強さから出す場合、電力の密度は電界の二乗に比例します。",
       "transform_codes": [
         "format",
         "formula",
@@ -148,7 +148,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、球面上の面積は4掛けるパイ掛けるアールの2乗だが、ピーワットとアールメートルからエスをミリワット毎平方センチメートルで表すには単位換算を含めて分母が40掛けるパイ掛けるアールの2乗となる。また電力束密度はイーではなくイーの2乗に比例する。",
+      "say": "1番は、分母を4パイとし、電界を2倍しています。単位の換算と、電界の二乗が抜けています。",
       "transform_codes": [
         "formula",
         "label",
@@ -160,7 +160,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ビーのイーの2乗は適切だが、ワット毎平方メートルからミリワット毎平方センチメートルへの換算を反映するとエーは4掛けるパイ掛けるアールの2乗ではなく40掛けるパイ掛けるアールの2乗になる。",
+      "say": "2番は、電界を二乗する点は合いますが、球の面積からの単位の換算がまだありません。",
       "transform_codes": [
         "formula",
         "label",
@@ -172,7 +172,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、エーは適切だが、平面波の関係エスはイーの2乗を377で割った値ワット毎平方メートルを単位換算するとエスはイーの2乗を3770で割った値ミリワット毎平方センチメートルであり、ビーは2掛けるイーではない。",
+      "say": "3番は、分母は40パイですが、電界を2倍にしています。電界を自分自身に掛けます。",
       "transform_codes": [
         "formula",
         "label"
@@ -183,7 +183,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "またエスはイーの2乗を377で割った値ワット毎平方メートル、イコール、イーの2乗、3770ミリワット毎平方センチメートルである。",
+      "say": "電力を面積で割った後で単位をそろえ、電界から求める場合は電界の二乗を使います。",
       "transform_codes": [
         "format",
         "formula"
@@ -195,7 +195,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "A：4πR²　B：2E",
+      "judgement_span": "4πR²",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -203,7 +203,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "A：4πR²　B：E²",
+      "judgement_span": "4πR²",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
@@ -211,7 +211,7 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "A：40πR²　B：2E",
+      "judgement_span": "2E",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -219,7 +219,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "A：40πR²　B：E²",
+      "judgement_span": "40πR²　B：E²",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -345,6 +345,51 @@
       "gist_note": "",
       "source_images": [
         "/questions/amateur2/2026-08-kogaku-q16.png"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "電力束密度の単位を換算する",
+      "rows": [
+        [
+          "球の面積で割る",
+          "PGK ÷ (4πR²)、単位はW/m²"
+        ],
+        [
+          "単位を換算",
+          "1 W/m² ＝ 0.1 mW/cm²"
+        ],
+        [
+          "換算後の式",
+          "PGK ÷ (40πR²)"
+        ],
+        [
+          "電界からの換算",
+          "S ＝ E² ÷ 3770"
+        ]
+      ],
+      "progressive": true,
+      "caption": "電界から求めるときはEを2乗",
+      "pinned_numbers": [
+        [
+          "空中線入力電力",
+          "P〔W〕"
+        ],
+        [
+          "空中線からの距離",
+          "R〔m〕"
+        ],
+        [
+          "電界強度",
+          "E〔V/m〕"
+        ],
+        [
+          "電力束密度",
+          "S〔mW/cm²〕"
+        ]
       ]
     }
   ]

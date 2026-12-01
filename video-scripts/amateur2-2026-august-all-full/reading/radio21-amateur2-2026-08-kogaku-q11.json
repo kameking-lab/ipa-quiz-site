@@ -110,7 +110,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。空欄エーは、キークリック、空欄ビーは、低域フィルタ、エルピーエフ、空欄シーは、コモンモードフィルタ。",
+      "say": "正解は3番。キークリック、低域フィルタ、コモンモードフィルタの組み合わせです。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "電鍵操作時の急激な波形変化によるキークリックを抑え、エルピーエフで基本波より高い高調波を減衰させ、エーシー側のコモンモードフィルタで配線への不要な高周波電流の漏えいを抑える組合せである。",
+      "say": "3番は、不要な電波を止める場所を正しく分けています。キークリックは、電鍵を入れたり切ったりするときの急な変化で生じます。送信機の出口では低い周波数を通し、高い高調波を抑えます。電源配線には、複数の線に同じ向きに流れる不要な電流を抑えるコモンモードフィルタを使います。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、エーシー側のコモンモードフィルタは適切だが、電鍵操作で問題となるのはキークリックであり、高調波抑圧にはエイチピーエフではなくエルピーエフを用いるため誤り。",
+      "say": "1番は、電鍵操作でハウリングを抑えるとしています。ここで問題になるのは、急な変化によるキークリックです。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、高調波抑圧用エルピーエフは適切だが、電鍵操作ではキークリックを防ぎ、エーシー配線への漏えい対策にはコモンモードフィルタを用いるため誤り。",
+      "say": "2番は、電源配線にくし形フィルタを置いています。この対策は、電源の線に共通に流れる不要な電流を抑えるものです。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、キークリックは適切だが、高調波抑圧にはエルピーエフを用い、エーシー配線への漏えい対策にはコモンモードフィルタを用いるため誤り。",
+      "say": "4番は、高域フィルタを使っています。高調波の周波数はもとの信号より高いので、低い周波数を通すフィルタで抑えます。",
       "transform_codes": [
         "label"
       ],
@@ -160,7 +160,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "電鍵操作時の急激な波形変化によるキークリックを抑え、エルピーエフで基本波より高い高調波を減衰させ、エーシー側のコモンモードフィルタで配線への不要な高周波電流の漏えいを抑える組合せである。",
+      "say": "妨害を防ぐには、不要な信号がどこで生じ、どの経路から外へ出るかを見ます。",
       "transform_codes": [
         "label"
       ],
@@ -171,23 +171,23 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "A：ハウリング、B：高域フィルタ(HPF)、C：コモンモードフィルタ",
-      "error_span": "A：ハウリング、B：高域フィルタ(HPF)、C：コモンモードフィルタ",
+      "judgement_span": "高域フィルタ(HPF)",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "A：ハウリング、B：低域フィルタ(LPF)、C：くし形フィルタ",
-      "error_span": "A：ハウリング、B：低域フィルタ(LPF)、C：くし形フィルタ",
+      "judgement_span": "くし形フィルタ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "A：キークリック、B：低域フィルタ(LPF)、C：コモンモードフィルタ",
+      "judgement_span": "キークリック",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -195,8 +195,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "A：キークリック、B：高域フィルタ(HPF)、C：くし形フィルタ",
-      "error_span": "A：キークリック、B：高域フィルタ(HPF)、C：くし形フィルタ",
+      "judgement_span": "高域フィルタ(HPF)",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
@@ -236,6 +236,29 @@
       "literal": "LPF",
       "meaning": "ラベルまたは略号",
       "reading": "エルピーエフ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "不要な電波が出る経路と対策",
+      "rows": [
+        [
+          "電鍵操作",
+          "キークリックを抑える"
+        ],
+        [
+          "送信機と給電線の間",
+          "低域フィルタで高調波を抑える"
+        ],
+        [
+          "電源の交流側",
+          "コモンモードフィルタを使う"
+        ]
+      ],
+      "progressive": true,
+      "caption": "電鍵、送信出力、電源配線を分ける"
     }
   ]
 }

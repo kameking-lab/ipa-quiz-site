@@ -109,7 +109,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。無線電信、とは、電波を利用して、符号を送り、又は受けるための通信設備をいう。",
+      "say": "正解は3番。電波を使って符号を送受信する通信設備を、無線電信と呼びます。",
       "transform_codes": [
         "format",
         "label"
@@ -120,7 +120,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "電波法第2条に定める、無線電信、の定義どおりであり、公式正答も3である。",
+      "say": "3番は、無線電信の定義です。電波でモールス符号などの符号を送り、または受け取るための通信設備を指します。ここでは、送る内容が符号であることが手がかりです。",
       "transform_codes": [
         "format"
       ],
@@ -130,7 +130,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、電波法第1条の文言は、電波の公平且つ能率的な利用を確保することによつて、公共の福祉を増進する、であり、効率的な利用を促進、福祉の向上、とする本肢は正確でない。",
+      "say": "1番は、電波法の目的を効率的な利用の促進と述べています。第1条の言葉は、電波の公平かつ能率的な利用を確保することです。公共の福祉を増進することにつながります。",
       "transform_codes": [
         "format"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、無線局は無線設備及びその操作を行う者の総体であるため、本肢は操作を行う者を欠いている。また、無線設備自体の定義も、通信設備、ではなく、電気的設備、である。受信のみを目的とするものを除くという部分だけでは、無線局の定義にならない。",
+      "say": "2番は、無線局を通信設備だけとしています。無線局は、無線設備とそれを操作する人を合わせたものです。受信だけを目的とするものは除かれます。",
       "transform_codes": [
         "format"
       ],
@@ -150,7 +150,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、無線従事者は、無線設備の操作又はその監督、を行う者であり、本肢の、電波を利用する通信設備、および、操作及び監督、は定義文と一致しない。",
+      "say": "4番は、無線従事者が操作と監督の両方を行う人だとしています。条文は、操作またはその監督をする免許を受けた人と定めます。",
       "transform_codes": [
         "format"
       ],
@@ -160,7 +160,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "電波法第2条に定める、無線電信、の定義どおりであり、公式正答も3である。",
+      "say": "電波法の定義を読むときは、設備だけを指すか、人も含むかを確かめます。",
       "transform_codes": [
         "format"
       ],
@@ -171,7 +171,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "電波法は、電波の公平かつ効率的な利用を促進することによって、公共の福祉の向上に寄与することを目的とする。",
+      "judgement_span": "効率的な利用を促進",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -179,7 +179,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "「無線局」とは、無線電信、無線電話その他電波を送り、又は受けるための通信設備をいう。ただし、受信のみを目的とするものを含まない。",
+      "judgement_span": "通信設備をいう",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
@@ -187,15 +187,15 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "「無線電信」とは、電波を利用して、符号を送り、又は受けるための通信設備をいう。",
+      "judgement_span": "符号を送り、又は受ける",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "「無線従事者」とは、電波を利用する通信設備の操作及び監督を行う者であって、総務大臣の免許を受けたものをいう。",
+      "judgement_span": "操作及び監督",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
@@ -205,6 +205,29 @@
     {
       "claim": "解説の判断に用いる法令・制度等の参照資料",
       "source": "https://laws.e-gov.go.jp/law/325AC0000000131"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "電波法で定める用語",
+      "rows": [
+        [
+          "無線電信",
+          "電波で符号を送る、または受ける設備"
+        ],
+        [
+          "無線局",
+          "無線設備とそれを操作する人の総体"
+        ],
+        [
+          "無線従事者",
+          "操作または監督を行う免許を受けた人"
+        ]
+      ],
+      "progressive": true,
+      "caption": "設備と人を区別する"
     }
   ]
 }

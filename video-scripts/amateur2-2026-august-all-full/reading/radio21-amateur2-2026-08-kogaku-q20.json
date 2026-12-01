@@ -130,7 +130,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。単相全波倍電圧整流回路。",
+      "say": "正解は4番。単相交流の両側の半周期を使う、全波倍電圧整流回路です。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "単相交流の正負それぞれの半周期で2個のダイオードが交互に導通して各コンデンサを充電し、直列合成電圧を出力する全波倍電圧整流回路である。",
+      "say": "4番は、単相交流の波の正と負を両方利用します。電流が一方へだけ流れるダイオードが二つあり、半周期ごとに別々のコンデンサを充電します。出力には二つの電圧を直列に足したものが現れるので、倍電圧と呼びます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -148,7 +148,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、図の入力は一つの変成器二次巻線から供給される単相回路であり、三相回路ではない。",
+      "say": "1番は三相全波としています。電源は一つの交流の波で動く単相です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -156,7 +156,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、図には2個のダイオードと直列に積み重なる2個のコンデンサがあり、単純な半波整流回路ではなく倍電圧回路を構成している。",
+      "say": "2番は単相半波としています。正と負の両方で充電し、二つの電圧を足しています。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -164,7 +164,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、各半周期で別々のダイオードが導通して2個のコンデンサを充電し、両端の電圧を加算して出力するため、全波倍電圧整流回路である。",
+      "say": "3番は倍電圧とする点は合いますが、ここでは二つの半周期とも使うので全波です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -172,7 +172,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "単相交流の正負それぞれの半周期で2個のダイオードが交互に導通して各コンデンサを充電し、直列合成電圧を出力する全波倍電圧整流回路である。",
+      "say": "整流回路は、交流のどちらの半周期を使うかと、出力で電圧を足すかを確かめます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -182,15 +182,15 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "三相全波倍電圧整流回路",
-      "error_span": "三相全波倍電圧整流回路",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "単相半波整流回路",
-      "error_span": "単相半波整流回路",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
@@ -198,7 +198,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "単相半波倍電圧整流回路",
-      "error_span": "単相半波倍電圧整流回路",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
@@ -220,6 +220,29 @@
       "source_images": [
         "/questions/amateur2/2026-08-kogaku-q20.png"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "steps",
+      "title": "単相全波倍電圧整流の動き",
+      "rows": [
+        [
+          "正の半周期",
+          "片方のコンデンサを充電"
+        ],
+        [
+          "負の半周期",
+          "もう片方を充電"
+        ],
+        [
+          "出力",
+          "直列につないだ2つの電圧を足す"
+        ]
+      ],
+      "progressive": true,
+      "caption": "正と負の半周期をどちらも使う"
     }
   ]
 }

@@ -131,7 +131,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。18、マイクロクーロン。",
+      "say": "正解は4番。6マイクロファラドのコンデンサには18マイクロクーロンがたまります。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "3、掛ける、10のマイナス5乗シー、イコール、30マイクロクーロン。",
+      "say": "4番を出す条件は、10マイクロファラドのコンデンサの電荷が30マイクロクーロンです。電荷を容量で割ると電圧になるので、30割る10で3ボルトです。並列につながる6マイクロファラドにも3ボルトがかかります。容量に電圧を掛け、6掛ける3で18マイクロクーロンです。",
       "transform_codes": [
         "formula",
         "label"
@@ -152,7 +152,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、並列接続なので両コンデンサの電圧は等しい。10マイクロファラド側からブイ、イコール、キュー割るシー、イコール、30マイクロクーロン割る10マイクロファラド、イコール、3ボルトであり、6マイクロファラド側は18マイクロクーロンとなるため不正解。",
+      "say": "1番の6マイクロクーロンは、容量の数値だけを使っています。共通の3ボルトを掛けます。",
       "transform_codes": [
         "format",
         "formula",
@@ -165,7 +165,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、同じ3ボルトが加わるのでキュー、イコール、シーブイ、イコール、6マイクロファラド、掛ける、3ボルト、イコール、18マイクロクーロンであり、9マイクロクーロンではない。",
+      "say": "2番の9マイクロクーロンは、同じ電圧での容量の割合から外れています。",
       "transform_codes": [
         "formula",
         "label",
@@ -177,7 +177,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、容量比は10分の6なので、電荷は30マイクロクーロン、掛ける、10分の6、イコール、18マイクロクーロンとなり、12マイクロクーロンではない。",
+      "say": "3番の12マイクロクーロンでは、6マイクロファラドで2ボルトになります。実際は3ボルトです。",
       "transform_codes": [
         "formula",
         "label"
@@ -188,7 +188,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ブイ、イコール、30マイクロクーロン割る10マイクロファラド、イコール、3ボルト、したがってキュー、イコール、6マイクロファラド、掛ける、3ボルト、イコール、18マイクロクーロン。",
+      "say": "並列のコンデンサは電圧が共通なので、電荷の比は静電容量の比と同じです。",
       "transform_codes": [
         "format",
         "formula",
@@ -204,7 +204,7 @@
       "verdict": "incorrect",
       "judgement_span": "6〔μC〕",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -228,7 +228,7 @@
       "verdict": "correct",
       "judgement_span": "18〔μC〕",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     }
   ],
@@ -297,6 +297,35 @@
       "gist_note": "",
       "source_images": [
         "/questions/amateur2/2026-08-kogaku-q02.png"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "並列コンデンサの電荷",
+      "rows": [
+        [
+          "共通の電圧",
+          "30 µC ÷ 10 µF ＝ 3 V"
+        ],
+        [
+          "6 µFにたまる電荷",
+          "6 µF × 3 V ＝ 18 µC"
+        ]
+      ],
+      "progressive": true,
+      "caption": "先に共通の電圧を求める",
+      "pinned_numbers": [
+        [
+          "コンデンサの容量",
+          "10 µF、6 µF"
+        ],
+        [
+          "10 µFの電荷",
+          "3 × 10⁻⁵ C＝30 µC"
+        ]
       ]
     }
   ]

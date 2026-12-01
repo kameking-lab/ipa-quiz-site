@@ -109,7 +109,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。短点、長点、短点。次の字、短点、長点、長点、短点。次の字、長点。",
+      "say": "正解は3番。アール、ピー、ティーは、相手に通報を繰り返してもらう符号です。",
       "transform_codes": [
         "label"
       ],
@@ -119,7 +119,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "各群はアール、・、マイナス、・、ピー、・、マイナス、マイナス、・、ティー、マイナス、であり、反復を要求する略符号アールピーティー と一致するため、これを正答と推定する。",
+      "say": "3番は、短点、長点、短点でアール、短点、長点、長点、短点でピー、長点一つでティーです。この三文字で反復を求めます。その後に、繰り返してほしい場所を示します。",
       "transform_codes": [
         "formula",
         "label"
@@ -130,7 +130,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、各群を通常の国際モールス符号として読むとアール・イー・エフに相当する。反復要求に用いる略符号アールピーティー ではないため適切でない。",
+      "say": "1番の三つの文字はアール、イー、エフです。最後もティーになっていません。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、シー・エルに相当する符号列であり、反復を求める略符号アールピーティー を表していない。",
+      "say": "2番は、シーとエルです。三文字で反復を求める符号とは異なります。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ビー・ケー に相当し、通信中の割込み等に用いられるビーケー を表す符号列であって、通報の反復要求アールピーティー ではない。",
+      "say": "4番は、ビーとケーです。最初の符号もアールとは異なります。",
       "transform_codes": [
         "label"
       ],
@@ -160,7 +160,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "各群はアール、・、マイナス、・、ピー、・、マイナス、マイナス、・、ティー、マイナス、であり、反復を要求する略符号アールピーティー と一致するため、これを正答と推定する。",
+      "say": "通報の一部を聞き直すときは、アール、ピー、ティーの後にその箇所を示します。",
       "transform_codes": [
         "formula",
         "label"
@@ -172,17 +172,17 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "・－・　・　・・－・",
-      "error_span": "・－・　・　・・－・",
+      "judgement_span": "・・－・",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "－・－・　・－・・",
-      "error_span": "－・－・　・－・・",
-      "reason_mode": "brief",
+      "judgement_span": "－・－・",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -196,8 +196,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "－・・・　－・－",
-      "error_span": "－・・・　－・－",
+      "judgement_span": "－・・・",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
@@ -268,6 +268,29 @@
     {
       "claim": "解説の判断に用いる法令・制度等の参照資料",
       "source": "https://laws.e-gov.go.jp/law/325AC0000000131"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "RPTを作る3文字",
+      "rows": [
+        [
+          "R",
+          "・－・"
+        ],
+        [
+          "P",
+          "・－－・"
+        ],
+        [
+          "T",
+          "－"
+        ]
+      ],
+      "progressive": true,
+      "caption": "通報の反復と、その箇所を伝える"
     }
   ]
 }

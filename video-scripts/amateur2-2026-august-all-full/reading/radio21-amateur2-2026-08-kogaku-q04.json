@@ -135,7 +135,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ゼット、24.0オーム、アイ、0.50アンペア。",
+      "say": "正解は2番。合成のインピーダンスが24オーム、電流が0.50アンペアです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -146,7 +146,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ゼット、イコール、1割る、平方根、括弧括弧40分の1括弧閉じの2乗、プラス、括弧30分の1括弧閉じの2乗括弧閉じ、イコール、24.0オーム、アイ、イコール、ブイ割るゼット、イコール、24分の12、イコール、0.50アンペアで両方一致する。",
+      "say": "2番を求める条件は、12ボルトの交流、抵抗40オーム、コイルの交流への抵抗に当たるリアクタンスが30オームです。二つの枝へは同じ電圧がかかります。抵抗には12割る40で0.30アンペア、コイルには12割る30で0.40アンペアです。電流の波は4分の1周期ずれるので、二つを二乗して足し、平方根を取ります。合計は0.50アンペアです。12を0.50で割り、全体は24オームです。",
       "transform_codes": [
         "format",
         "formula",
@@ -158,7 +158,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、並列アドミタンスの大きさは、平方根、括弧括弧40分の1括弧閉じの2乗、プラス、括弧30分の1括弧閉じの2乗括弧閉じ、イコール、24分の1エスなので、ゼット、イコール、24オーム、アイ、イコール、24分の12、イコール、0.50アンペア。提示値は合わない。",
+      "say": "1番の0.70アンペアは、二つの枝の電流をそのまま足した値です。波のずれを考慮します。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -169,7 +169,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、アイ、イコール、50分の12、イコール、0.24アンペアという相互関係はあるが、並列合成インピーダンスは24オームであり不正解。",
+      "say": "3番の50オームは、40と30を直角に足し合わせた値です。この方法は直列の計算です。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -180,7 +180,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、抵抗と誘導リアクタンスを単純加算することはできない。並列合成値は24オームであり不正解。",
+      "say": "4番の70オームは、40と30の単純な合計です。ここでは枝に分かれるので同じ扱いはできません。",
       "transform_codes": [
         "number_unit"
       ],
@@ -190,7 +190,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ゼット、イコール、1割る、平方根、括弧括弧40分の1括弧閉じの2乗、プラス、括弧30分の1括弧閉じの2乗括弧閉じ、イコール、24.0オーム、アイ、イコール、ブイ割るゼット、イコール、24分の12、イコール、0.50アンペアで両方一致する。",
+      "say": "並列回路は各枝の電流を先に出し、位相のずれを考えて合成します。",
       "transform_codes": [
         "format",
         "formula",
@@ -203,7 +203,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "Z：17.1〔Ω〕、I：0.70〔A〕",
+      "judgement_span": "17.1〔Ω〕",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -211,7 +211,7 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "Z：24.0〔Ω〕、I：0.50〔A〕",
+      "judgement_span": "24.0〔Ω〕",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -219,7 +219,7 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "Z：50.0〔Ω〕、I：0.24〔A〕",
+      "judgement_span": "50.0〔Ω〕",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -227,7 +227,7 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "Z：70.0〔Ω〕、I：0.17〔A〕",
+      "judgement_span": "70.0〔Ω〕",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
@@ -378,6 +378,47 @@
       "gist_note": "",
       "source_images": [
         "/questions/amateur2/2026-08-kogaku-q04.png"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "抵抗とコイルを並列につないだ回路",
+      "rows": [
+        [
+          "抵抗の電流",
+          "12 ÷ 40 ＝ 0.30 A"
+        ],
+        [
+          "コイルの電流",
+          "12 ÷ 30 ＝ 0.40 A"
+        ],
+        [
+          "合成電流",
+          "√(0.30² ＋ 0.40²) ＝ 0.50 A"
+        ],
+        [
+          "合成インピーダンス",
+          "12 V ÷ 0.50 A ＝ 24 Ω"
+        ]
+      ],
+      "progressive": true,
+      "caption": "2つの枝の電流には位相のずれがある",
+      "pinned_numbers": [
+        [
+          "交流電圧",
+          "12 V"
+        ],
+        [
+          "抵抗",
+          "40 Ω"
+        ],
+        [
+          "コイルのリアクタンス",
+          "30 Ω"
+        ]
       ]
     }
   ]

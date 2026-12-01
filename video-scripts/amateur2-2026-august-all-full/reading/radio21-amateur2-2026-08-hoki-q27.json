@@ -137,7 +137,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "prompt",
-      "say": "正解は、アは1番、まる、無線局がその免許記録に記録されている目的等にかかわらず運用することができる通信に該当するもの、イは1番、まる、無線局がその免許記録に記録されている目的等にかかわらず運用することができる通信に該当するもの、ウは2番、ばつ、無線局がその免許記録に記録されている目的等にかかわらず運用することができる通信に該当しないもの、エは1番、まる、無線局がその免許記録に記録されている目的等にかかわらず運用することができる通信に該当するもの、オは2番、ばつ、無線局がその免許記録に記録されている目的等にかかわらず運用することができる通信に該当しないもの。",
+      "say": "各欄の正解です。アは1番、イは1番、ウは2番、エは1番、オは2番です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -145,7 +145,7 @@
       "id": "reason-slot-1",
       "role": "reason",
       "source_ref": "conditions[0]",
-      "say": "アは、提示された電波法施行規則第37条第1号は、無線機器の試験又は調整をするために行う通信、を明記しており、設問文と直接一致するため、1と推定する。",
+      "say": "アは、無線機の試験や調整のために行う通信です。第37条が例外として挙げています。",
       "transform_codes": [
         "format"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-slot-2",
       "role": "reason",
       "source_ref": "conditions[1]",
-      "say": "イは、同条第33号は、人命の救助に関し急を要し、かつ他の電気通信系統では目的達成が困難な場合の通信を対象に含めている。設問にはその要件が明記されているため、1と推定する。",
+      "say": "イは、人命救助を急ぎ、別の通信手段では目的を達するのが難しい場合です。両方の条件を満たすので、例外に該当します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -163,7 +163,7 @@
       "id": "reason-slot-3",
       "role": "reason",
       "source_ref": "conditions[2]",
-      "say": "ウは、同条の列挙には、他人の依頼による急を要しない通報を送るためのアマチュア局相互間通信に該当する規定が見当たらないため、2と推定する。",
+      "say": "ウは、他人から頼まれた急がない通報をアマチュア局同士で送る場合です。この通常の通報は、例外に挙がっていません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -171,7 +171,7 @@
       "id": "reason-slot-4",
       "role": "reason",
       "source_ref": "conditions[3]",
-      "say": "エは、同条第25号は、法第七十四条第一項に規定する通信の訓練のために行う通信、を明記しており、設問文と直接一致するため、1と推定する。",
+      "say": "エは、非常時の無線通信を練習するための通信です。訓練のための通信も規定にあります。",
       "transform_codes": [
         "format"
       ],
@@ -181,7 +181,7 @@
       "id": "reason-slot-5",
       "role": "reason",
       "source_ref": "conditions[4]",
-      "say": "オは、同条の限定列挙には、アマチュア局が自己又は他人の金銭上の利益を目的とする業務のために行う通信を認める規定が見当たらないため、2と推定する。",
+      "say": "オは、自分や他人のお金の利益を目的とする業務の通信です。アマチュア局に許される例外には入りません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -189,7 +189,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "提示された電波法施行規則第37条第1号は、無線機器の試験又は調整をするために行う通信、を明記しており、設問文と直接一致するため、1と推定する。",
+      "say": "免許にある目的を外れて運用できる通信は、試験や非常時など、規定に挙がる場合に限ります。",
       "transform_codes": [
         "format"
       ],
@@ -201,7 +201,7 @@
       "choice_label": "1",
       "slot_label": "ア",
       "verdict": "correct",
-      "judgement_span": "無線機器の試験又は調整をするために行う通信",
+      "judgement_span": "無線機器の試験又は調整",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-slot-1"
@@ -210,7 +210,7 @@
       "choice_label": "2",
       "slot_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "無線機器の試験又は調整をするために行う通信",
+      "judgement_span": "無線機器の試験又は調整",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-1"
@@ -219,7 +219,7 @@
       "choice_label": "1",
       "slot_label": "イ",
       "verdict": "correct",
-      "judgement_span": "人命の救助に関し急を要する通信（他の電気通信系統によっては、当該通信の目的を達することが困難である場合に限る。）",
+      "judgement_span": "人命の救助に関し急を要する",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-slot-2"
@@ -228,7 +228,7 @@
       "choice_label": "2",
       "slot_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "人命の救助に関し急を要する通信（他の電気通信系統によっては、当該通信の目的を達することが困難である場合に限る。）",
+      "judgement_span": "人命の救助に関し急を要する",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-2"
@@ -237,7 +237,7 @@
       "choice_label": "2",
       "slot_label": "ウ",
       "verdict": "correct",
-      "judgement_span": "他人の依頼による通報であって、急を要しないものを送信するために行うアマチュア局相互間の通信",
+      "judgement_span": "急を要しないものを送信",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-slot-3"
@@ -246,7 +246,7 @@
       "choice_label": "1",
       "slot_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "他人の依頼による通報であって、急を要しないものを送信するために行うアマチュア局相互間の通信",
+      "judgement_span": "急を要しないものを送信",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-3"
@@ -255,7 +255,7 @@
       "choice_label": "1",
       "slot_label": "エ",
       "verdict": "correct",
-      "judgement_span": "電波法第74条（非常の場合の無線通信）第1項に規定する通信の訓練のために行う通信",
+      "judgement_span": "訓練のために行う通信",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-slot-4"
@@ -264,7 +264,7 @@
       "choice_label": "2",
       "slot_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "電波法第74条（非常の場合の無線通信）第1項に規定する通信の訓練のために行う通信",
+      "judgement_span": "訓練のために行う通信",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-4"
@@ -273,7 +273,7 @@
       "choice_label": "2",
       "slot_label": "オ",
       "verdict": "correct",
-      "judgement_span": "アマチュア局が自己又は他人の金銭上の利益を目的とする業務のために行う通信",
+      "judgement_span": "金銭上の利益を目的",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-slot-5"
@@ -282,7 +282,7 @@
       "choice_label": "1",
       "slot_label": "オ",
       "verdict": "incorrect",
-      "judgement_span": "アマチュア局が自己又は他人の金銭上の利益を目的とする業務のために行う通信",
+      "judgement_span": "金銭上の利益を目的",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-slot-5"
@@ -293,5 +293,6 @@
       "claim": "解説の判断に用いる法令・制度等の参照資料",
       "source": "https://laws.e-gov.go.jp/law/325AC0000000131"
     }
-  ]
+  ],
+  "visuals": []
 }

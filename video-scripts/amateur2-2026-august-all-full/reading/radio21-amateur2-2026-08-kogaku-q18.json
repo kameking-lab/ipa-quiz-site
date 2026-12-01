@@ -150,7 +150,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。0.2オーム。",
+      "say": "正解は2番。負荷をつないで電圧が0.4ボルト下がるので、内部抵抗は0.2オームです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -161,7 +161,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "無負荷時の起電力を24.4ボルト、負荷時の端子電圧を24ボルトとすると、アール、イコール、括弧24.4、マイナス、24括弧閉じ割る2、イコール、0.2オームである。",
+      "say": "2番の0.2オームを求めます。条件はスイッチを開くと24.4ボルト、閉じると24ボルトで、電流は2アンペアです。開いているときはほとんど電流が流れません。閉じたときに電池内の抵抗で下がった電圧は0.4ボルトです。これを2アンペアで割り、0.2オームです。",
       "transform_codes": [
         "format",
         "formula",
@@ -173,7 +173,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、内部電圧降下は24.4、マイナス、24、イコール、0.4ボルトなので、アール、イコール、0.4ボルト割る2アンペア、イコール、0.2オームとなる。",
+      "say": "1番の0.1オームでは、2アンペアで下がる電圧は0.2ボルトにしかなりません。",
       "transform_codes": [
         "format",
         "formula",
@@ -185,7 +185,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、式アール、イコール、括弧イー、マイナス、ブイ括弧閉じ、アイにイー、イコール、24.4ボルト、ブイ、イコール、24ボルト、アイ、イコール、2アンペアを代入すると0.2オームである。",
+      "say": "3番の0.3オームでは、下がる分が0.6ボルトになります。",
       "transform_codes": [
         "format",
         "formula",
@@ -197,7 +197,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、内部抵抗に生じる電圧降下は0.4ボルトであり、2アンペアで割ると0.2オームになる。",
+      "say": "4番の0.6オームでは、下がる分は1.2ボルトです。",
       "transform_codes": [
         "number_unit"
       ],
@@ -207,7 +207,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、計算値は0.2オームであり、1.0オームではない。",
+      "say": "5番の1オームでは、下がる分は2ボルトになります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -217,7 +217,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "無負荷時の起電力を24.4ボルト、負荷時の端子電圧を24ボルトとすると、アール、イコール、括弧24.4、マイナス、24括弧閉じ割る2、イコール、0.2オームである。",
+      "say": "電池の内部抵抗は、負荷をつなぎ電圧が下がった分を、そのときの電流で割ります。",
       "transform_codes": [
         "format",
         "formula",
@@ -232,7 +232,7 @@
       "verdict": "incorrect",
       "judgement_span": "0.1〔Ω〕",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -248,7 +248,7 @@
       "verdict": "incorrect",
       "judgement_span": "0.3〔Ω〕",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -328,6 +328,35 @@
       "gist_note": "",
       "source_images": [
         "/questions/amateur2/2026-08-kogaku-q18.png"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "電池の内部抵抗を測る",
+      "rows": [
+        [
+          "電圧が下がった分",
+          "24.4 − 24 ＝ 0.4 V"
+        ],
+        [
+          "内部抵抗",
+          "0.4 V ÷ 2 A ＝ 0.2 Ω"
+        ]
+      ],
+      "progressive": true,
+      "caption": "無負荷時と負荷時の電圧の差を使う",
+      "pinned_numbers": [
+        [
+          "無負荷時と負荷時の電圧",
+          "24.4 V、24 V"
+        ],
+        [
+          "負荷時の電流",
+          "2 A"
+        ]
       ]
     }
   ]
