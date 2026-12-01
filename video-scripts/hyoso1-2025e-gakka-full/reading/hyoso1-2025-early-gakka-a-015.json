@@ -81,7 +81,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤り。",
+      "say": "正解はばつ。三段仕立を仏表具の様式とする記述は誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -93,7 +93,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "三段仕立を仏表具の様式とする点が誤りです。表具の仕立て名と、それが属する様式を対応させます。",
+      "say": "記述は「三段仕立は仏表具の様式」でした。三段仕立は、書や絵などに広く使う行の表具に当たります。仏画などを仕立てる仏表具は、真の表具に当たります。仕立ての名前と、どういう作品に使うかを結び付けます。",
       "transform_codes": [
         "format"
       ],
@@ -103,7 +103,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "掛軸の仕立てでは、段の構成と作品の用途を結び付けて覚えます。",
+      "say": "三段仕立は行の表具に当たり、仏表具は真の表具に当たります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -115,7 +115,7 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "三段仕立は、仏表具の様式である。",
+      "judgement_span": "仏表具の様式",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
@@ -123,9 +123,9 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "三段仕立は、仏表具の様式である。",
-      "error_span": "三段仕立は、仏表具の様式である。",
-      "reason_mode": "brief",
+      "judgement_span": "仏表具の様式",
+      "error_span": "仏表具の様式",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -139,6 +139,30 @@
       "literal": "×",
       "meaning": "公式の選択肢ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "三段仕立と仏表具",
+      "rows": [
+        [
+          "三段仕立",
+          "行の表具。書や絵など"
+        ],
+        [
+          "仏表具",
+          "真の表具。仏画など"
+        ]
+      ],
+      "caption": "作品に合った仕立てを選ぶ"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "仏画表具を真、三段表具を行とする表具形式の区分",
+      "source": "https://ir.library.osaka-u.ac.jp/repo/ouka/all/53137/jjsd47_097.pdf#page=4"
     }
   ]
 }

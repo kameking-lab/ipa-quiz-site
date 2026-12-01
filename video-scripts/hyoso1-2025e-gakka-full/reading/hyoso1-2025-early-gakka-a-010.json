@@ -101,7 +101,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤り。",
+      "say": "正解はばつ。左右に開く扉の記号を、引違い戸とする記述は誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -113,7 +113,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "左右の円弧は、二枚の戸が左右の枠を軸に回転して開く軌跡です。この記号は両開き戸を表します。引違い戸のように戸を横に滑らせる動きではありません。",
+      "say": "記述は「左右に円弧がある記号が引違い戸」でした。円弧は扉の端が動く道筋です。左右の枠を中心に2枚の戸が回って開くので、両開き戸です。引違い戸の戸は、回らず横に滑ります。",
       "transform_codes": [
         "format"
       ],
@@ -123,7 +123,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "戸の動きを表す円弧は、開く戸の記号を見分ける手掛かりです。",
+      "say": "扉が円を描いて回るか、まっすぐ横に動くかで記号を区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -135,7 +135,7 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "日本産業規格（JIS）の建築製図通則によれば、下図は、引違い戸を表す平面表示記号である。",
+      "judgement_span": "引違い戸を表す平面表示記号",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
@@ -143,9 +143,9 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "日本産業規格（JIS）の建築製図通則によれば、下図は、引違い戸を表す平面表示記号である。",
-      "error_span": "日本産業規格（JIS）の建築製図通則によれば、下図は、引違い戸を表す平面表示記号である。",
-      "reason_mode": "brief",
+      "judgement_span": "引違い戸を表す平面表示記号",
+      "error_span": "引違い戸を表す平面表示記号",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -188,6 +188,27 @@
     {
       "claim": "左右の円弧は、二枚の戸が左右の枠を軸に回転して開く軌跡です。この記号は両開き戸を表します。引違い戸のように戸を横に滑らせる動きではありません。",
       "source": "https://www.jisc.go.jp/app/jis/general/GnrJISSearch.html"
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/hyoso1/hyoso1-2025-early-010.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "建築製図の戸の動き",
+      "rows": [
+        [
+          "両開き戸",
+          "左右の枠を中心に戸が回る"
+        ],
+        [
+          "引違い戸",
+          "戸が横に滑る"
+        ]
+      ],
+      "caption": "円弧は戸が回って開く道筋"
     }
   ]
 }

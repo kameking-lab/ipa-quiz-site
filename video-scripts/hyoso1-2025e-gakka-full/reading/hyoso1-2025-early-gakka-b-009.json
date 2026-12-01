@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。1対40です。",
+      "say": "正解はハ。1対40は、設問の建築製図の推奨尺度に含まれません。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "推奨尺度には、1対5、1対20、1対100があります。選択肢の1対40は、建築製図通則で挙げられた推奨尺度に含まれません。",
+      "say": "ハは「1対40」でした。尺度は、図面の長さと実物の長さの比です。例えば1対20なら、図面の1センチメートルは実物の20センチメートルです。設問の推奨尺度には、1対5、1対20、1対100が含まれます。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "比の数値が大きいほど、図面上では実物を小さく表します。",
+      "say": "この規格の推奨尺度では、1対40が選択肢の中で外れます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -163,8 +163,8 @@
       "choice_label": "ハ",
       "verdict": "correct",
       "judgement_span": "1：40",
-      "error_span": "1：40",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -217,6 +217,24 @@
     {
       "claim": "推奨尺度には、1対5、1対20、1対100があります。選択肢の1対40は、建築製図通則で挙げられた推奨尺度に含まれません。",
       "source": "https://www.jisc.go.jp/app/jis/general/GnrJISSearch.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "建築製図の推奨尺度",
+      "rows": [
+        [
+          "含まれる",
+          "1:5、1:20、1:100"
+        ],
+        [
+          "含まれない",
+          "1:40"
+        ]
+      ],
+      "caption": "図面の長さと実物の長さの比"
     }
   ]
 }

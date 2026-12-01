@@ -119,7 +119,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。部材は引手板。見込み寸法は4分、約12ミリメートル、です。",
+      "say": "正解はハ。引手板と4分、約12ミリメートルの組合せが不適切です。",
       "transform_codes": [
         "format",
         "label",
@@ -132,7 +132,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハの4分、約12ミリメートルは、この問題で引手板と組み合わせる見込み寸法には適しません。力子と組子は、どちらも4分5厘、約13ミリメートルです。",
+      "say": "ハは「引手板の見込みは4分」でした。引手板は、襖を開ける引き手を取り付ける下地の板です。見込みは、正面に対して奥行き方向の寸法です。一般的な組子襖では、引手板の見込みの例は4点ゴ分、約13点ゴミリメートルです。",
       "transform_codes": [
         "format"
       ],
@@ -142,7 +142,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "見込み寸法は、襖を正面から見た幅ではなく奥行き方向の厚さです。",
+      "say": "襖の骨下地の見込みは部材ごとに確認し、引手板を4分とする組合せは選びません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -170,9 +170,9 @@
     {
       "choice_label": "ハ",
       "verdict": "correct",
-      "judgement_span": "引手板 ― 4分（約12mm）",
-      "error_span": "引手板 ― 4分（約12mm）",
-      "reason_mode": "brief",
+      "judgement_span": "4分（約12mm）",
+      "error_span": "4分（約12mm）",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -219,6 +219,30 @@
       "literal": "ニ",
       "meaning": "公式の選択肢ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "襖の骨下地の見込み",
+      "rows": [
+        [
+          "設問の引手板",
+          "4分、約12 mm"
+        ],
+        [
+          "一般的な組子襖の例",
+          "4.5分、約13.5 mm"
+        ]
+      ],
+      "caption": "奥行き方向の寸法を比べる"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "一般的な組子襖の引手板、力骨、組子の見込み寸法",
+      "source": "https://naisouzairyou-annai.jp/fusuma/knowledge/structure.html"
     }
   ]
 }

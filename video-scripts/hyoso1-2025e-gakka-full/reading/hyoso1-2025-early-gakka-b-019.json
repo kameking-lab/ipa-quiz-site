@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。充分乾いてから裏ずりをし、湿り気を与えずに返し張りを行う。",
+      "say": "正解はニ。十分に乾かして裏ずりし、湿り気を加えずに返し張りする方法です。",
       "transform_codes": [
         "format",
         "label",
@@ -123,7 +123,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "充分乾燥させて裏ずりをし、湿り気を加えずに返し張りを行います。",
+      "say": "ニは「十分乾いたら裏ずりし、湿らせずに返し張りする」でした。裏ずりは裏側から面を整える仕事です。返し張りは、材料を返して張り、仕上げの面を整える工程です。この作業は、十分に乾いた状態から進めます。",
       "transform_codes": [
         "format"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。湿りを入れる工程が不適切です。",
+      "say": "イは「裏ずりの後で湿りを入れる」でした。裏ずりまでは合っていますが、そのあとに水分を加えるのが誤りです。",
       "transform_codes": [
         "format"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。充分な乾燥を待たずに行う点が不適切です。",
+      "say": "ロは「少し湿っているうちに返し張りする」でした。設問の順序では、十分に乾くまで待ちます。",
       "transform_codes": [
         "format"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。霧吹きで湿らせる工程が不適切です。",
+      "say": "ハは「乾いてから霧吹きをする」でした。霧吹きで湿り気を加えずに返し張りします。",
       "transform_codes": [
         "format"
       ],
@@ -163,7 +163,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "掛軸の返し張りは、選択肢が示す条件を一つずつ確かめます。",
+      "say": "返し張りは、十分に乾燥させて裏ずりし、新たに湿らせずに行います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -175,25 +175,25 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "充分乾いてから裏ずりをし、湿りを入れて返し張りを行う。",
-      "error_span": "充分乾いてから裏ずりをし、湿りを入れて返し張りを行う。",
-      "reason_mode": "brief",
+      "judgement_span": "湿りを入れて",
+      "error_span": "湿りを入れて",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
-      "judgement_span": "少々湿り気のあるうちに、返し張りを行う。",
-      "error_span": "少々湿り気のあるうちに、返し張りを行う。",
-      "reason_mode": "brief",
+      "judgement_span": "少々湿り気のあるうちに",
+      "error_span": "少々湿り気のあるうちに",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
-      "judgement_span": "充分乾いてから霧吹きをし、返し張りを行う。",
-      "error_span": "充分乾いてから霧吹きをし、返し張りを行う。",
-      "reason_mode": "brief",
+      "judgement_span": "霧吹きをし",
+      "error_span": "霧吹きをし",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -201,7 +201,7 @@
       "verdict": "correct",
       "judgement_span": "充分乾いてから裏ずりをし、湿り気を与えずに返し張りを行う。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -225,6 +225,28 @@
       "literal": "ニ",
       "meaning": "公式の選択肢ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "steps",
+      "title": "掛軸の返し張りの順序",
+      "rows": [
+        [
+          "乾燥",
+          "十分に乾かす"
+        ],
+        [
+          "裏ずり",
+          "裏側から面を整える"
+        ],
+        [
+          "返し張り",
+          "乾いた状態で進める"
+        ]
+      ],
+      "caption": "返し張りの前に湿り気を加えない"
     }
   ]
 }

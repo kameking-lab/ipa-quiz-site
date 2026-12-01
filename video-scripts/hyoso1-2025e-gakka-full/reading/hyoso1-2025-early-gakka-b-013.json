@@ -107,7 +107,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。草の表具です。",
+      "say": "正解はイ。草の表具が、茶掛仕立に当たります。",
       "transform_codes": [
         "format",
         "label",
@@ -119,7 +119,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "茶掛仕立に対応するのは草の表具です。",
+      "say": "イは「草の表具」でした。掛軸の仕立てには真、行、草という区分があります。茶掛は茶席で掛ける書や絵のことで、設問の仕立ては草の表具です。",
       "transform_codes": [
         "format"
       ],
@@ -129,7 +129,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。創作表具はここで問う様式名ではありません。",
+      "say": "ロは「創作表具」でした。自由な工夫を加えたものを考える語で、ここで問われる伝統的な区分は草です。",
       "transform_codes": [
         "format"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。文人表具は茶掛仕立に対応する選択肢ではありません。",
+      "say": "ハは「文人表具」でした。文人画などに用いる形式で、茶掛仕立の答えとは異なります。",
       "transform_codes": [
         "format"
       ],
@@ -149,7 +149,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。真の表具は草の表具と区別します。",
+      "say": "ニは「真の表具」でした。仏画などに用いる形式に対応します。",
       "transform_codes": [
         "format"
       ],
@@ -159,7 +159,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "茶掛の仕立ては、選択肢が示す条件を一つずつ確かめます。",
+      "say": "真、行、草の区分では、設問の茶掛仕立を草に結び付けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -173,31 +173,31 @@
       "verdict": "correct",
       "judgement_span": "草の表具",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "創作表具",
-      "error_span": "創作表具",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "文人表具",
-      "error_span": "文人表具",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "真の表具",
-      "error_span": "真の表具",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
   ],
@@ -221,6 +221,34 @@
       "literal": "ニ",
       "meaning": "公式の選択肢ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "term_list",
+      "title": "表具の真・行・草",
+      "rows": [
+        [
+          "真",
+          "仏画などの仕立て"
+        ],
+        [
+          "行",
+          "三段仕立など"
+        ],
+        [
+          "草",
+          "茶掛仕立など"
+        ]
+      ],
+      "caption": "茶掛仕立は草に分類される"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "表装の真・行・草と茶掛の形式",
+      "source": "https://gekkadou.jp/howto2.html"
     }
   ]
 }

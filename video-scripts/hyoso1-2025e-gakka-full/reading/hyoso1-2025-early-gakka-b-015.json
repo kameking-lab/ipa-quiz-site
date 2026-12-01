@@ -108,7 +108,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。幅寸つめの寸法です。",
+      "say": "正解はハ。幅を詰める寸法を印すことです。",
       "transform_codes": [
         "format",
         "label",
@@ -120,7 +120,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "尺当たりは幅寸つめの寸法を印すことです。",
+      "say": "ハは「幅寸つめの寸法を印す」でした。襖の下地を作るとき、幅が開口に合うよう縮める量を記しておきます。この寸法の印が、襖作業でいう尺当たりです。",
       "transform_codes": [
         "format"
       ],
@@ -130,7 +130,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。尺当たりは上下を表示する印ではありません。",
+      "say": "イは「上下を表示する」でした。部材の向きの印と、幅をいくつ詰めるかの印は役割が違います。",
       "transform_codes": [
         "format"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。尺当たりは表裏の識別を意味しません。",
+      "say": "ロは「表裏の区別」でした。面を識別するための印も、この幅寸法の印とは区別します。",
       "transform_codes": [
         "format"
       ],
@@ -150,7 +150,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。組立ての順番を記す意味ではありません。",
+      "say": "ニは「骨下地の組立て順番」でした。作業の順を記すのではなく、寸法を記します。",
       "transform_codes": [
         "format"
       ],
@@ -160,7 +160,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "襖の寸法取りは、選択肢が示す条件を一つずつ確かめます。",
+      "say": "尺当たりは、襖の幅をどれだけ詰めるかを示す寸法の印です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -173,16 +173,16 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "上下の表示",
-      "error_span": "上下の表示",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "表裏の区別",
-      "error_span": "表裏の区別",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -190,15 +190,15 @@
       "verdict": "correct",
       "judgement_span": "幅寸つめの寸法",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "骨下地の組立て順番",
-      "error_span": "骨下地の組立て順番",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
   ],

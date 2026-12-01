@@ -81,7 +81,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤り。",
+      "say": "正解はばつ。壁面に柱が現れない構造を真壁造と呼ぶ記述は誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -93,7 +93,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "真壁造は柱が壁面に現れる構造です。柱を壁で覆って見せない構造との取り違えに注意します。",
+      "say": "記述は「真壁造では柱が壁面に現れない」でした。真壁では、柱と柱の間に壁が入り、柱の表面が見えます。柱ごと壁で覆い、表から見えにくくする構造は大壁と呼びます。",
       "transform_codes": [
         "format"
       ],
@@ -103,7 +103,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "柱が壁面に現れるかどうかで、真壁と大壁を区別します。",
+      "say": "柱が壁の表に見える方が真壁、壁で柱を覆う方が大壁です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -115,7 +115,7 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "和風木造建築における真壁造とは、柱が壁面に現れない壁構造のことをいう。",
+      "judgement_span": "柱が壁面に現れない壁構造",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
@@ -123,9 +123,9 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "和風木造建築における真壁造とは、柱が壁面に現れない壁構造のことをいう。",
-      "error_span": "和風木造建築における真壁造とは、柱が壁面に現れない壁構造のことをいう。",
-      "reason_mode": "brief",
+      "judgement_span": "柱が壁面に現れない壁構造",
+      "error_span": "柱が壁面に現れない壁構造",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -139,6 +139,24 @@
       "literal": "×",
       "meaning": "公式の選択肢ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "真壁と大壁",
+      "rows": [
+        [
+          "真壁",
+          "柱の間に壁を納め、柱が見える"
+        ],
+        [
+          "大壁",
+          "柱を壁で覆う"
+        ]
+      ],
+      "caption": "柱が壁面に現れるかを見る"
     }
   ]
 }

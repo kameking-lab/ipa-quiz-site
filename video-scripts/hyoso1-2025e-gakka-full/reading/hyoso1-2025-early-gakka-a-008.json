@@ -81,7 +81,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しい。",
+      "say": "正解はまる。実際の距離が同じでも、周囲より手前に見える色が進出色、という記述です。",
       "transform_codes": [
         "format",
         "label",
@@ -93,7 +93,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "進出色は実際の距離が同じでも手前に見える色です。反対に遠くに見える色は後退色です。",
+      "say": "記述は「同じ距離でも近くに見える色」でした。例えば同じ平面にある色でも、手前へ飛び出して見える色があります。この見え方を進出といいます。反対に奥まって見える色は後退色です。",
       "transform_codes": [
         "format"
       ],
@@ -103,7 +103,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "進出色と後退色は、色が手前か奥にあるように感じるかで区別します。",
+      "say": "手前に感じられる色が進出色で、奥に感じられる色が後退色です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -115,16 +115,16 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "進出色とは、同じ距離から見て、周囲よりも近くにあるように見える色をいう。",
+      "judgement_span": "周囲よりも近くにあるように見える色",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "進出色とは、同じ距離から見て、周囲よりも近くにあるように見える色をいう。",
-      "error_span": "進出色とは、同じ距離から見て、周囲よりも近くにあるように見える色をいう。",
+      "judgement_span": "周囲よりも近くにあるように見える色",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     }
@@ -139,6 +139,24 @@
       "literal": "×",
       "meaning": "公式の選択肢ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "色の見え方と距離感",
+      "rows": [
+        [
+          "進出色",
+          "手前に見える"
+        ],
+        [
+          "後退色",
+          "奥に見える"
+        ]
+      ],
+      "caption": "同じ平面でも感じる奥行きが違う"
     }
   ]
 }

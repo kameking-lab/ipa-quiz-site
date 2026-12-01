@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。天と中廻しとの境の線よりも2分、約6ミリメートル、程度下がった位置です。",
+      "say": "正解はハ。天と中廻しの境より約2分、約6ミリメートル下です。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "境の線より約2分、約6ミリメートル下げた位置が適切です。",
+      "say": "ハは「境の線より約2分だけ下げる」でした。風帯は、掛軸の上から垂れる細長い布です。天は掛軸の上部、中廻しは作品を囲う部分です。幅が1寸の垂風帯では、その境を基準にして下辺を少し下に置きます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。境の線そのものではありません。",
+      "say": "イは「境の線と同じ高さ」でした。設問では境を起点として、そこから下げます。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。中廻しの中心まで下げる位置ではありません。",
+      "say": "ロは「中廻しの中心まで下げる」でした。設問の長さは境から約6ミリメートルで、中廻しの真ん中までとは定めていません。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "境より上げるのではなく、約2分下げる点が要点です。",
+      "say": "幅1寸の垂風帯は、下辺を天と中廻しの境より約6ミリメートル下に置きます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -167,16 +167,16 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "天と中廻しとの境の線",
-      "error_span": "天と中廻しとの境の線",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "中廻しの中心まで下がった位置",
-      "error_span": "中廻しの中心まで下がった位置",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -184,16 +184,16 @@
       "verdict": "correct",
       "judgement_span": "天と中廻しとの境の線よりも2分（約6mm）程度下がった位置",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "天と中廻しとの境の線よりも3分（約9mm）程度上がった位置",
-      "error_span": "天と中廻しとの境の線よりも3分（約9mm）程度上がった位置",
-      "reason_mode": "brief",
-      "covered_by": "summary"
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
     }
   ],
   "symbols": [
@@ -231,6 +231,24 @@
       "literal": "ニ",
       "meaning": "公式の選択肢ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "1寸幅の垂風帯の下辺",
+      "rows": [
+        [
+          "基準",
+          "天と中廻しの境の線"
+        ],
+        [
+          "下辺",
+          "境の線より約2分下"
+        ]
+      ],
+      "caption": "約6 mm下がった位置に置く"
     }
   ]
 }

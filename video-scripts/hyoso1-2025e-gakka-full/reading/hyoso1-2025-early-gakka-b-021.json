@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。本紙をそのままで洗うです。",
+      "say": "正解はニ。古い本紙を何もせずそのまま洗う方法が不適切です。",
       "transform_codes": [
         "format",
         "label",
@@ -123,7 +123,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "状態確認や必要な事前処理をせず、そのまま洗う方法は不適切です。",
+      "say": "ニは「本紙をそのままで洗う」でした。本紙は作品の絵や書がある紙です。洗う前に、紙の弱り方や水で色が動くかを見ます。準備をせずに水を使うと、色や紙を傷めることがあります。",
       "transform_codes": [
         "format"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。付着したほこりを除くのは適切な事前処理です。",
+      "say": "イは「ほこりを除いてから洗う」でした。表面に付いた汚れを先に取り除く事前処理です。",
       "transform_codes": [
         "format"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。色の流出を防ぐ色止めは適切な事前処理です。",
+      "say": "ロは「色止めをしてから洗う」でした。水で色が流れるのを抑えるため、必要に応じて行います。",
       "transform_codes": [
         "format"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。本紙を保護しながら洗う方法として適切です。",
+      "say": "ハは「本紙の上に不織布をのせる」でした。不織布は糸を織らずに作った布で、弱い本紙を扱うとき、表面を保護する目的で使います。",
       "transform_codes": [
         "format"
       ],
@@ -163,7 +163,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "古い本紙の洗い方は、選択肢が示す条件を一つずつ確かめます。",
+      "say": "古い本紙の洗いでは、状態に合わせた事前処理と保護が必要です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -177,7 +177,7 @@
       "verdict": "incorrect",
       "judgement_span": "本紙上のほこりを除去してから洗う。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "色止めをしてから洗う。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -193,15 +193,15 @@
       "verdict": "incorrect",
       "judgement_span": "本紙の上に、不織布をのせて洗う。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "ニ",
       "verdict": "correct",
-      "judgement_span": "本紙をそのままで洗う。",
-      "error_span": "本紙をそのままで洗う。",
-      "reason_mode": "brief",
+      "judgement_span": "本紙をそのままで洗う",
+      "error_span": "本紙をそのままで洗う",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -225,6 +225,28 @@
       "literal": "ニ",
       "meaning": "公式の選択肢ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "steps",
+      "title": "古い本紙を洗う前の準備",
+      "rows": [
+        [
+          "表面",
+          "ほこりを除く"
+        ],
+        [
+          "色",
+          "必要に応じて色止めする"
+        ],
+        [
+          "紙",
+          "不織布などで保護する"
+        ]
+      ],
+      "caption": "作品の紙と色を保護する"
     }
   ]
 }

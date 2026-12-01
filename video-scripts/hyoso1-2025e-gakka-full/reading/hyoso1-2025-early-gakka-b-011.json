@@ -109,7 +109,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。75です。",
+      "say": "正解はニ。75度が、脚と水平面の間の角度の上限です。",
       "transform_codes": [
         "format",
         "label",
@@ -121,7 +121,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "上限は75度です。",
+      "say": "ニは「75度」でした。測るのは脚同士の角度ではなく、各脚と水平な床との角度です。労働安全衛生規則では、この角度を75度以下とし、折りたたみ式はその角度を確実に保つ金具などを備えるよう定めています。",
       "transform_codes": [
         "number_unit"
       ],
@@ -131,7 +131,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "折りたたみ式の開き止め金具等の条件も合わせて確認します。",
+      "say": "脚立は、水平面から測って75度以下に保ちます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -144,7 +144,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "50",
-      "error_span": "50",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -152,7 +152,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "65",
-      "error_span": "65",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -160,7 +160,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "70",
-      "error_span": "70",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -169,7 +169,7 @@
       "verdict": "correct",
       "judgement_span": "75",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -212,12 +212,26 @@
   ],
   "evidence": [
     {
-      "claim": "上限は75°です。",
-      "source": "https://laws.e-gov.go.jp/law/347AC0000000057"
-    },
-    {
-      "claim": "上限は75°です。",
+      "claim": "労働安全衛生規則第528条の脚立の角度と金具",
       "source": "https://laws.e-gov.go.jp/law/347M50002000032"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "脚立の角度の条件",
+      "rows": [
+        [
+          "角度",
+          "75°以下"
+        ],
+        [
+          "折りたたみ式",
+          "角度を保つ金具などを備える"
+        ]
+      ],
+      "caption": "脚と水平な床の間を測る"
     }
   ]
 }

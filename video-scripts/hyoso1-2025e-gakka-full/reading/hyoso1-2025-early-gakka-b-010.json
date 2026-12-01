@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。厚さ12点ゴミリメートルのものです。",
+      "say": "正解はニ。厚さ12点ゴミリメートルのせっこうボードです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -123,7 +123,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "この問題はボード用原紙の厚さがゼロ点ロクミリメートル以下という条件です。そのもとで、国土交通省の不燃材料の指定に当たるのは厚さ12点ゴミリメートルのボードです。",
+      "say": "ニは「厚さ12点ゴミリメートル」でした。設問の条件は、ボード用の原紙がゼロ点ロクミリメートル以下です。告示では、その原紙の条件を満たし、ボードの厚さが12ミリメートル以上なら、不燃材料に挙げられます。12点ゴミリメートルは、この厚さの条件を満たします。",
       "transform_codes": [
         "format"
       ],
@@ -133,7 +133,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "不燃材料の基準では、原紙とボード本体それぞれの厚さを確認します。",
+      "say": "せっこうボードの不燃材料の判定では、原紙の厚さとボード本体の厚さを両方確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "厚さ5mmのもの",
-      "error_span": "厚さ5mmのもの",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -154,7 +154,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "厚さ7mmのもの",
-      "error_span": "厚さ7mmのもの",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -162,7 +162,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "厚さ9.5mmのもの",
-      "error_span": "厚さ9.5mmのもの",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -171,7 +171,7 @@
       "verdict": "correct",
       "judgement_span": "厚さ12.5mmのもの",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -219,12 +219,30 @@
   ],
   "evidence": [
     {
-      "claim": "この問題はボード用原紙の厚さがゼロ点ロクミリメートル以下という条件です。そのもとで、国土交通省の不燃材料の指定に当たるのは厚さ12点ゴミリメートルのボードです。",
-      "source": "https://laws.e-gov.go.jp/law/325AC0000000201"
-    },
+      "claim": "建設省告示第1400号の不燃材料のせっこうボードに関する条件",
+      "source": "https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006465.pdf"
+    }
+  ],
+  "visuals": [
     {
-      "claim": "この問題はボード用原紙の厚さがゼロ点ロクミリメートル以下という条件です。そのもとで、国土交通省の不燃材料の指定に当たるのは厚さ12点ゴミリメートルのボードです。",
-      "source": "https://laws.e-gov.go.jp/law/325CO0000000338"
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "不燃材料に当たるせっこうボード",
+      "rows": [
+        [
+          "ボード用原紙",
+          "0.6 mm以下"
+        ],
+        [
+          "ボード本体",
+          "12 mm以上"
+        ],
+        [
+          "設問の該当肢",
+          "12.5 mm"
+        ]
+      ],
+      "caption": "原紙と本体の厚さを両方確認"
     }
   ]
 }
