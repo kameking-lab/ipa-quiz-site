@@ -139,10 +139,18 @@
       "choice_label": "ロ"
     },
     {
+      "id": "reason-aud08",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロは、約1.5倍でした。セパレータは、両側の型枠が生のコンクリートに押されて広がらないようにする部品です。左右の板が開く向きに引っ張られるので、引張りに耐える強さを比べます。設問の同じ長さと径では、強化品は普通品の約1.5倍です。",
+      "transform_codes": [],
+      "choice_label": "ロ"
+    },
+    {
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "ストロングセパレータが引張りを受け持てる強さは、普通品の約一点五倍が目安です。",
+      "say": "長さと径をそろえて、型枠をつなぐ部品の許容値を比べます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -166,7 +174,9 @@
       "judgement_span": "1.5",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": "summary-1"
+      "covered_by": [
+        "reason-aud08"
+      ]
     },
     {
       "choice_label": "ハ",
@@ -187,7 +197,7 @@
   ],
   "visuals": [
     {
-      "after_segment": "summary-1",
+      "after_segment": "reason-aud08",
       "kind": "compare",
       "title": "セパレータの引張許容強度",
       "caption": "長さと径をそろえたときの目安",

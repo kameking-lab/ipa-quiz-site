@@ -124,10 +124,18 @@
       "choice_label": "ロ"
     },
     {
+      "id": "reason-aud08",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロは、速さでした。力の三要素は、大きさ、向き、作用点です。作用点は、力が加わる場所です。例えば机の中央と端を同じ向きに押しても、端のほうが回転しやすくなります。速さは、押された物の動きに関係する値です。",
+      "transform_codes": [],
+      "choice_label": "ロ"
+    },
+    {
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "同じ机を押すときも、どれだけ強く、どちら向きに、どこを押すかで力の働きが変わります。",
+      "say": "力を説明するには、どれだけ、どちらに、どこを押すかを指定します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -150,7 +158,9 @@
       "judgement_span": "速さ",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": "summary-1"
+      "covered_by": [
+        "reason-aud08"
+      ]
     },
     {
       "choice_label": "ハ",
@@ -171,7 +181,7 @@
   ],
   "visuals": [
     {
-      "after_segment": "summary-1",
+      "after_segment": "reason-aud08",
       "kind": "term_list",
       "title": "力の三要素",
       "caption": "力の作用を決める情報",

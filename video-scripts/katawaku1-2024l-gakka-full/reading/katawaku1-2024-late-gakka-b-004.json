@@ -124,10 +124,18 @@
       "choice_label": "イ"
     },
     {
+      "id": "reason-aud08",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、バイブレーターを使うと側圧が減る、という文でした。側圧は、固まる前のコンクリートが型枠を横に押す力です。振動を与えると流れやすくなり、横向きの力が伝わりやすくなります。ロの速い打ち込みも、下が固まる前に上の荷重が加わるため、側圧を増やす方向です。ハの高温は凝結を早め、側圧を減らす方向です。ニの滑らかな板は、摩擦が小さいため側圧が増える方向です。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "振動でコンクリートが流れやすくなると、型枠へ横向きの力が伝わりやすくなります。",
+      "say": "横に押す力は、固まる速さや流れやすさで変わります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -142,7 +150,9 @@
       "judgement_span": "側圧は減少する",
       "error_span": "側圧は減少する",
       "reason_mode": "brief",
-      "covered_by": "summary-1"
+      "covered_by": [
+        "reason-aud08"
+      ]
     },
     {
       "choice_label": "ロ",
@@ -171,7 +181,7 @@
   ],
   "visuals": [
     {
-      "after_segment": "summary-1",
+      "after_segment": "reason-aud08",
       "kind": "steps",
       "title": "バイブレーターと側圧",
       "caption": "横から押す力は減少しない",

@@ -139,10 +139,18 @@
       "choice_label": "ハ"
     },
     {
+      "id": "reason-aud08",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハは、支柱の高さが3.5メートル以上でした。型枠支保工は、まだ固まっていないコンクリートや型枠を下から支える設備です。組立て前に安全を確認できるよう、条件に当たる高さでは計画を書類や図面とともに届け出ます。3.5メートルちょうども「以上」に入ります。",
+      "transform_codes": [],
+      "choice_label": "ハ"
+    },
+    {
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "組立ての高さを支柱で判定し、所轄の労働基準監督署長に計画を出します。",
+      "say": "届出が必要な高さは、型枠を支える支柱で判定します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -174,7 +182,9 @@
       "judgement_span": "3.5",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": "summary-1"
+      "covered_by": [
+        "reason-aud08"
+      ]
     },
     {
       "choice_label": "ニ",

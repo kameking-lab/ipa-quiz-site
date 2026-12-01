@@ -139,10 +139,18 @@
       "choice_label": "イ"
     },
     {
+      "id": "reason-aud08",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、幅30センチメートル以上でした。移動はしごでは、昇り降りする人が足を安定して載せられる幅が必要です。問題が聞いているのは、はしごの全長や段の間隔ではなく、左右の幅です。30センチメートルちょうども「以上」に入ります。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "移動はしごを使う条件のうち、問題が尋ねているのははしごの左右の幅の下限です。",
+      "say": "移動はしごの幅の下限は30センチメートルです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -158,7 +166,9 @@
       "judgement_span": "30",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": "summary-1"
+      "covered_by": [
+        "reason-aud08"
+      ]
     },
     {
       "choice_label": "ロ",
