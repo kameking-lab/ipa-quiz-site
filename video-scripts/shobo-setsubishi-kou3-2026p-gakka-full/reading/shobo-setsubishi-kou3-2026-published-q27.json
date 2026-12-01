@@ -114,7 +114,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。防護区画又は防護区画に隣接する部分にいるすべての者に消火剤が放射される旨を有効に報知できるように設けることです。",
+      "say": "正解は二番。「防護区画に隣接する部分にいる人」を報知対象とした部分が誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "報知の対象は、防護区画又は防護対象物にいるすべての人です。二番は防護対象物を、防護区画に隣接する部分に置き換えている点が誤りです。",
+      "say": "二番は、防護区画とその隣の部分にいる人に放射を知らせるという文でした。この規定の対象は、防護区画または防護対象物にいるすべての人です。防護対象物とは、消火設備で守る物そのものです。隣の場所にいる人という意味ではありません。三番の局所放出では設備が特定の場所や物に向けて消火剤を出し、音声でなくてもよい場合があります。四番の常時人がいない場所に設ける全域放出方式でも、音声の例外があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "報知する範囲の規定と、音声警報が必要かどうかの規定を分けて読みます。",
+      "say": "放射を知らせる相手の範囲と、警報を音声にする必要があるかは、別の規定で決まります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -154,25 +154,25 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "防護区画又は防護区画に隣接する部分にいるすべての者に消火剤が放射される旨を有効に報知できるように設けること。",
-      "error_span": "防護区画又は防護区画に隣接する部分にいるすべての者に消火剤が放射される旨を有効に報知できるように設けること。",
+      "judgement_span": "防護区画に隣接する部分",
+      "error_span": "防護区画に隣接する部分",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "局所放出方式のものに設ける場合は、音声による警報装置としなくてもよい。",
+      "judgement_span": "局所放出方式",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "常時人のいない防火対象物に、全域放出方式のものを設ける場合は、音声による警報装置としなくてもよい。",
+      "judgement_span": "常時人のいない防火対象物",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     }
   ],
@@ -202,6 +202,24 @@
     {
       "claim": "当該設備または手続の基準",
       "source": "https://laws.e-gov.go.jp/law/336M50000008006/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "粉末消火設備の警報",
+      "caption": "知らせる相手と警報の方式を区別",
+      "rows": [
+        [
+          "知らせる相手",
+          "防護区画または防護対象物のすべての人"
+        ],
+        [
+          "音声の例外",
+          "局所放出、常時人がいない場合の全域放出など"
+        ]
+      ]
     }
   ]
 }

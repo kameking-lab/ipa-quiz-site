@@ -139,7 +139,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。百ニュートンです。",
+      "say": "正解は三番。ロープを下に引く力は百ニュートンです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -150,7 +150,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "一番下の動滑車を二本のロープが支えるので、一方の張力は四百割る二で二百ニュートンです。その二百ニュートンを支える中段の動滑車にも二本のロープが掛かるため、力エフはさらに半分の百ニュートンです。",
+      "say": "三番の百ニュートンを求めます。条件は、重りにかかる重力が四百ニュートンで、ロープの重さと摩擦などを無視します。一緒に動く一番下の滑車は、ロープ二本で支えられます。一方のロープが負担する力は、四百を二で割って二百ニュートンです。この二百を次の動滑車も二本で支えるので、半分の百ニュートンです。一番上の定滑車は場所が固定されているため、引く力の向きだけを変えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -160,7 +160,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "定滑車で向きが変わり、動滑車の各段では支えるロープの本数に応じて力が小さくなります。",
+      "say": "滑車が何個あるかだけで割らず、重りと一緒に動く滑車を支えるロープの本数を段ごとに数えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -197,7 +197,7 @@
       "verdict": "incorrect",
       "judgement_span": "200 N",
       "error_span": "200 N",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     }
   ],
@@ -243,6 +243,34 @@
       "id": "diagram-1",
       "kind": "diagram",
       "audio_mode": "overview"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "動滑車2段で必要な力",
+      "caption": "固定された滑車は力の向きを変える",
+      "pinned_numbers": [
+        "重力 400 N",
+        "各動滑車を支えるロープ 2本",
+        "ロープ・滑車の自重と摩擦は無視"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "下段のロープ1本",
+          "400 ÷ 2 ＝ 200 N"
+        ],
+        [
+          "中段のロープ1本",
+          "200 ÷ 2 ＝ 100 N"
+        ],
+        [
+          "定滑車を通った端",
+          "向きだけ変わるので100 N"
+        ]
+      ]
     }
   ]
 }
