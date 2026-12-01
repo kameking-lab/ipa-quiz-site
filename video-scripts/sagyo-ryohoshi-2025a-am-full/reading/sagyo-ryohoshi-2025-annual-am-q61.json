@@ -133,7 +133,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、「筋原線維は筋節に細分化される」です。",
+      "say": "正しいのは三番です。筋原線維には筋節が繰り返し並んでいます。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "一本の筋線維の細胞質には多数の筋原線維があり、各筋原線維には筋節が繰り返し配列する。筋原線維はさらにアクチンとミオシンの筋フィラメントから構成されます。",
+      "say": "三番は筋原線維が筋節に分かれる内容でした。筋線維は細長い筋肉の細胞です。その中に細い束があり、縮むための同じつくりが繰り返されます。その一区切りが筋節です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。骨格筋の筋線維は筋芽細胞の融合によってできるため、核は通常複数存在する。核は細胞膜のすぐ内側の周辺部に並び、単核という説明にはなりません。",
+      "say": "一番は核が一つという内容でした。骨格筋の細胞には核がいくつもあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。筋収縮に必要なエーティーピーを供給するため、骨格筋線維はミトコンドリアを有する。含有量には筋線維の種類や訓練状態による差があるが、欠如するわけではありません。",
+      "say": "二番はミトコンドリアがない内容でした。筋を動かすためのエネルギーを供給するミトコンドリアがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。筋小胞体はカルシウムイオンを貯蔵し、興奮に応じて放出・再取り込みを行う。ナトリウムイオンは主に筋細胞膜の活動電位の発生と伝導に関わる。",
+      "say": "四番は筋小胞体がナトリウムをためる内容でした。筋が縮む合図になるカルシウムをためます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。ミオシンを含む太いフィラメントは筋節の中央を占めるエー帯に配置されます。アイ帯はアクチン主体の細いフィラメントだけが存在する領域です。",
+      "say": "五番はミオシンが主にアイ帯にある内容でした。ミオシンの太い線維はエー帯にあり、アイ帯にあるのは主にアクチンの細い線維です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,7 +193,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "筋線維の型によって、収縮の速さや疲れにくさが異なります。",
+      "say": "筋線維の中の筋原線維には、縮むためのまとまりである筋節が繰り返し並びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -204,16 +204,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "単核である。",
-      "error_span": "単核である。",
+      "judgement_span": "単核",
+      "error_span": "単核",
       "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ミトコンドリアをもたない。",
-      "error_span": "ミトコンドリアをもたない。",
+      "judgement_span": "もたない",
+      "error_span": "もたない",
       "reason_mode": "detailed",
       "covered_by": "s12"
     },
@@ -228,16 +228,16 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "筋小胞体はNa＋の貯蔵部位である。",
-      "error_span": "筋小胞体はNa＋の貯蔵部位である。",
+      "judgement_span": "Na＋",
+      "error_span": "Na＋",
       "reason_mode": "detailed",
       "covered_by": "s13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ミオシンフィラメントは主にI 帯に存在する。",
-      "error_span": "ミオシンフィラメントは主にI 帯に存在する。",
+      "judgement_span": "I 帯",
+      "error_span": "I 帯",
       "reason_mode": "detailed",
       "covered_by": "s14"
     }
@@ -262,6 +262,34 @@
       "literal": "A",
       "meaning": "英字の略語または記号",
       "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "steps",
+      "title": "骨格筋の中にある繰り返し構造",
+      "rows": [
+        [
+          "筋線維",
+          "骨格筋の細長い細胞"
+        ],
+        [
+          "筋原線維",
+          "細胞内にある細い束"
+        ],
+        [
+          "筋節",
+          "筋原線維の中で繰り返す区切り"
+        ]
+      ],
+      "caption": "筋原線維は筋節に分かれる"
     }
   ]
 }

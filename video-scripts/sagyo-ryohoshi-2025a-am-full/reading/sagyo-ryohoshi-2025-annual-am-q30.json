@@ -133,7 +133,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、「ベッド上の起き上がり動作を含む」です。",
+      "say": "正しいのは三番です。移乗の評価にはベッドから起き上がる動作を含みます。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ベッド上での起き上がりも、移乗に必要な動作として評価に含みます。",
+      "say": "三番はベッドで起き上がる動作でした。エフアイエムは、必要な手助けの大きさを点数にする尺度です。ベッドから椅子へ移るために起き上がるところも評価します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。エフアイエムの移乗の評価を4種類とする記述は適切ではありません。",
+      "say": "一番は移乗が四項目という内容でした。ベッド・椅子・車椅子、トイレ、浴槽・シャワーの三項目です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。手すりを用いて自立する状態は修正自立であり、5点とするのは誤りです。",
+      "say": "二番は手すりで一人でできれば五点という内容でした。用具で一人でできる修正自立は六点です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。往復で点数が異なる場合に、高い方を採用する説明は不適切です。",
+      "say": "四番は行きと帰りで高い方を取る内容でした。介助が多い低い方で採点します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。浴室の入口から浴槽までの移動と、浴槽への移乗の動作の範囲は区別します。",
+      "say": "五番は入口から浴槽までの移動も含める内容でした。歩いたり車椅子で移動したりする区間は、浴槽をまたいで移る動作とは区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,7 +193,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "移乗の採点では、用具の使用と実際に必要な介助を区別します。",
+      "say": "移乗は起き上がりなども含め、往復のうち手助けがより多い側で評価します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -204,16 +204,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "4種の評価項目がある。",
-      "error_span": "4種の評価項目がある。",
+      "judgement_span": "4種",
+      "error_span": "4種",
       "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "手すりの使用で自立は5点となる。",
-      "error_span": "手すりの使用で自立は5点となる。",
+      "judgement_span": "5点",
+      "error_span": "5点",
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -222,22 +222,22 @@
       "verdict": "correct",
       "judgement_span": "ベッド上の起き上がり動作を含む。",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "往復で点数が異なる際は高い方で採点する。",
-      "error_span": "往復で点数が異なる際は高い方で採点する。",
+      "judgement_span": "高い方で採点",
+      "error_span": "高い方で採点",
       "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "浴槽への移乗には浴室の入り口から浴槽までの移動を含む。",
-      "error_span": "浴槽への移乗には浴室の入り口から浴槽までの移動を含む。",
+      "judgement_span": "入り口から浴槽までの移動を含む",
+      "error_span": "入り口から浴槽までの移動を含む",
       "reason_mode": "brief",
       "covered_by": "s14"
     }
@@ -247,6 +247,38 @@
       "literal": "FIM",
       "meaning": "英字の略語または記号",
       "reading": "エフアイエム"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "FIMの移乗で数える動作",
+      "rows": [
+        [
+          "移乗の項目",
+          "ベッド等・トイレ・浴槽またはシャワー"
+        ],
+        [
+          "手すりで自立",
+          "修正自立の6点"
+        ],
+        [
+          "往復で違う",
+          "低い点の側を採用"
+        ],
+        [
+          "浴槽・シャワー",
+          "入口からの移動は別の動作"
+        ]
+      ],
+      "caption": "ベッドでの起き上がりを含む"
     }
   ]
 }

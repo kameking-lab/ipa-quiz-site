@@ -136,7 +136,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "prompt",
-      "say": "正解は1番、騒音。2番、紫外線です。",
+      "say": "物理的要因は、一番の騒音と二番の紫外線です。両方を選びます。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "音の物理的な刺激による要因なので、物理的要因に分類します。",
+      "say": "一番は騒音でした。強い音が耳に伝わって、音を感じ取る細胞を傷つけることがあります。音のエネルギーによる影響です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +156,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "紫外線は電磁波による物理的な要因に該当します。",
+      "say": "二番は紫外線でした。太陽光などに含まれる電磁波で、皮膚や目に届きます。光のエネルギーによる影響です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,7 +166,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。フグ毒は化学物質による毒性であり、物理的要因とは区別します。",
+      "say": "三番はフグ毒でした。体内に入った毒の成分が神経の働きを妨げるので、化学的要因です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -176,7 +176,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ウイルスは生物学的な要因であり、物理的要因ではありません。",
+      "say": "四番はウイルスでした。細胞に感染して病気を起こす生物学的要因です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,7 +186,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。一酸化炭素は化学物質による要因であり、物理的要因とは異なります。",
+      "say": "五番は一酸化炭素でした。吸い込んだ気体が、血液で酸素を運ぶ働きを妨げます。化学的要因です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -196,7 +196,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "熱や放射線など、物理的な作用による病因を区別します。",
+      "say": "音や光は物理的要因、毒や有害な気体は化学的要因、ウイルスは生物学的要因です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -209,7 +209,7 @@
       "verdict": "correct",
       "judgement_span": "騒音",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -217,7 +217,7 @@
       "verdict": "correct",
       "judgement_span": "紫外線",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -243,6 +243,34 @@
       "error_span": "一酸化炭素",
       "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "病気を起こす要因の分類",
+      "rows": [
+        [
+          "物理的",
+          "音・光のエネルギー"
+        ],
+        [
+          "化学的",
+          "フグ毒・一酸化炭素"
+        ],
+        [
+          "生物学的",
+          "ウイルスの感染"
+        ]
+      ],
+      "caption": "物理的要因は騒音と紫外線"
     }
   ]
 }

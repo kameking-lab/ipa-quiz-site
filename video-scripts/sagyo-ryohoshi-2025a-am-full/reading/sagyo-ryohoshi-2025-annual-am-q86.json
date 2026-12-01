@@ -133,7 +133,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、「短時間で撮影できる」です。",
+      "say": "頭部シーティーの特徴として正しいのは、二番の短時間で撮影できることです。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "シーティーはエムアールアイより短時間で撮影できる。",
+      "say": "二番は短時間で撮影できるという内容でした。頭部シーティーは撮影が速く、急に意識や手足の動きに変化が出た人を調べる場面で使われます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。シーティーはエックス線を使うため被ばくする。被ばくしないのはエムアールアイです。",
+      "say": "一番は被ばくしないという内容でした。シーティーはエックス線を使うので、撮影による被ばくがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。脳幹部は骨のアーチファクトが出やすくシーティーでは見えにくい。エムアールアイのほうが病巣を捉えやすい。",
+      "say": "三番は脳幹の病巣が見やすいという内容でした。脳幹の周りには骨があり、シーティー画像が乱れやすい場所です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。シーティーは急性期の脳出血を高吸収域として明瞭に描出でき、診断に有効です。",
+      "say": "四番は脳出血の診断に有効でないという内容でした。新しい出血はシーティーで白っぽく写り、急いで出血の有無を調べるのに役立ちます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。超急性期の脳梗塞はシーティーで変化が乏しく、拡散強調エムアールアイのほうが有用です。",
+      "say": "五番は急性期の脳梗塞の診断に有用という内容でした。初期の梗塞そのものは見えにくいことがあり、拡散を調べるエムアールアイの方が早期に見つけやすいです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,7 +193,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "頭部画像の検査法は、何を描出しやすいかで使い分けます。",
+      "say": "シーティーは速く撮れて出血を捉えやすく、エムアールアイは早期の梗塞や脳幹の病巣を捉えやすいです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -204,8 +204,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "被ばくしない。",
-      "error_span": "被ばくしない。",
+      "judgement_span": "被ばくしない",
+      "error_span": "被ばくしない",
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -214,30 +214,30 @@
       "verdict": "correct",
       "judgement_span": "短時間で撮影できる。",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "脳幹部の病巣がわかりやすい。",
-      "error_span": "脳幹部の病巣がわかりやすい。",
+      "judgement_span": "脳幹部の病巣がわかりやすい",
+      "error_span": "脳幹部の病巣がわかりやすい",
       "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "脳出血の診断には有効でない。",
-      "error_span": "脳出血の診断には有効でない。",
+      "judgement_span": "有効でない",
+      "error_span": "有効でない",
       "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "急性期の脳梗塞の診断に有用である。",
-      "error_span": "急性期の脳梗塞の診断に有用である。",
+      "judgement_span": "急性期の脳梗塞",
+      "error_span": "急性期の脳梗塞",
       "reason_mode": "brief",
       "covered_by": "s14"
     }
@@ -257,6 +257,30 @@
       "literal": "X",
       "meaning": "英字の略語または記号",
       "reading": "エックス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "頭部CTと頭部MRIの特徴",
+      "rows": [
+        [
+          "CT",
+          "X線を使う。出血の確認が速い"
+        ],
+        [
+          "MRI",
+          "早期の脳梗塞や脳幹の病巣を捉えやすい"
+        ]
+      ],
+      "caption": "頭部CTは短時間で撮影できる"
     }
   ]
 }

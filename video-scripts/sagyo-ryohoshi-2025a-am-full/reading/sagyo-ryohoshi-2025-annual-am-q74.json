@@ -133,7 +133,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番、内側半月板は内側側副靱帯と結合しているです。",
+      "say": "正しいのは一番です。内側半月板は内側側副靱帯と結合しています。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "内側半月板と内側側副靱帯が結合するという、膝関節の構造に合った説明です。",
+      "say": "一番は内側半月板と内側側副靱帯のつながりでした。半月板は膝で力を受けるクッションで、内側のものは膝を内側から支える靱帯とつながります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。屈曲が進むほど転がりが増えるとする説明は、関節面の運動の特徴に合いません。",
+      "say": "二番は深く曲げるほど転がりが増える内容でした。曲げるときには転がりに加えて滑りがあり、屈曲が進むと滑りの割合が大きくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。大腿筋膜張筋の膝への作用を、屈曲位での伸展とする記述は正答ではありません。",
+      "say": "三番は大腿筋膜張筋が膝を曲げた位置で伸展させる内容でした。膝での働きは曲がり方によって変わり、曲げた位置での伸展という説明には合いません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。内側側副靱帯は幅が広く、外側側副靱帯より細いという説明は誤りです。",
+      "say": "四番は内側側副靱帯の方が細い内容でした。内側の靱帯は幅が広く、外側の靱帯はひも状です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。大腿二頭筋の作用を内旋とするのは誤りであり、外旋に働く筋と区別します。",
+      "say": "五番は大腿二頭筋が膝を内に回す内容でした。膝を曲げたとき、外へ回す方向に働きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,7 +193,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "内側半月板は内側側副靱帯とつながり、外側半月板とは支持の仕組みが異なります。",
+      "say": "内側半月板は内側側副靱帯につながり、内側の靱帯は幅が広いことも覚えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -206,14 +206,14 @@
       "verdict": "correct",
       "judgement_span": "内側半月板は内側側副靱帯と結合している。",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "屈曲角度が増すと徐々に転がり運動が増える。",
-      "error_span": "屈曲角度が増すと徐々に転がり運動が増える。",
+      "judgement_span": "転がり運動が増える",
+      "error_span": "転がり運動が増える",
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -228,18 +228,50 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "内側側副靱帯の幅は外側側副靱帯に比べ細い。",
-      "error_span": "内側側副靱帯の幅は外側側副靱帯に比べ細い。",
+      "judgement_span": "外側側副靱帯に比べ細い",
+      "error_span": "外側側副靱帯に比べ細い",
       "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "膝関節内旋に作用する筋は大腿二頭筋である。",
-      "error_span": "膝関節内旋に作用する筋は大腿二頭筋である。",
+      "judgement_span": "膝関節内旋",
+      "error_span": "膝関節内旋",
       "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "膝の内側の構造と運動",
+      "rows": [
+        [
+          "内側半月板",
+          "内側側副靱帯につながる"
+        ],
+        [
+          "内側側副靱帯",
+          "幅が広い"
+        ],
+        [
+          "屈曲",
+          "転がりと滑りが組み合わさる"
+        ],
+        [
+          "大腿二頭筋",
+          "膝を外へ回す方向"
+        ]
+      ],
+      "caption": "内側半月板が内側側副靱帯に結合"
     }
   ]
 }

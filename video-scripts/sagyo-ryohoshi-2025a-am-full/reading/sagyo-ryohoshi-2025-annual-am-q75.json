@@ -133,7 +133,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、骨髄です。",
+      "say": "この中で最も再生能力が高いのは、二番の骨髄です。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "血球を持続的に産生し、細胞の増殖と入れ替わりが活発な骨髄が該当します。",
+      "say": "二番は骨髄でした。骨の内側にあり、血液の細胞を作る場所です。赤血球や白血球などが入れ替わるので、新しい細胞を絶えず作っています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。角膜も部位により再生の違いがありますが、提示された中で最も高い組織としては骨髄を選びます。",
+      "say": "一番は角膜でした。表面の上皮などは再生できますが、部位で再生の力が違います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。心筋は障害後の再生が限られる組織であり、最も再生能力が高い組織ではありません。",
+      "say": "三番は心筋でした。傷ついた後に新しく作られる力は限られます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。神経は条件によって再生が異なり、骨髄より高い再生能力をもつ組織とは言えません。",
+      "say": "四番は神経でした。末梢神経など、部位や傷の条件によって再生しやすさが異なります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。横紋筋の再生は限られており、活発に細胞をつくる骨髄とは異なります。",
+      "say": "五番は横紋筋でした。骨格筋は傷の程度によって修復できますが、骨髄のように絶えず多くの細胞を作る組織とは違います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,7 +193,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "細胞がふだんどの程度入れ替わるかが、再生能力を考える手がかりです。",
+      "say": "細胞をいつも新しく作っている骨髄は、この選択肢の中で再生能力が高い組織です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -214,7 +214,7 @@
       "verdict": "correct",
       "judgement_span": "骨髄",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -240,6 +240,34 @@
       "error_span": "横紋筋",
       "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "組織による再生能力の差",
+      "rows": [
+        [
+          "骨髄",
+          "増殖・入れ替わりが活発"
+        ],
+        [
+          "心筋",
+          "傷んだ後に新しく作る力は限られる"
+        ],
+        [
+          "角膜・神経",
+          "部位や条件で再生する力が異なる"
+        ]
+      ],
+      "caption": "骨髄は血液の細胞を絶えず作る"
     }
   ]
 }

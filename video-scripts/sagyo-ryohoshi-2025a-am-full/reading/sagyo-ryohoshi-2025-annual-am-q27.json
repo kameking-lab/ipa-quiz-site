@@ -133,7 +133,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番、ディーダイマーです。",
+      "say": "注意するのは、一番のディーダイマーです。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ディーダイマー高値は血栓を疑わせ、離床時の肺塞栓リスクの指標になります。",
+      "say": "一番はディーダイマーでした。血のかたまりが分解されると出る物質です。長く寝たきりの後は脚の静脈に血栓ができることがあり、高い値は血栓を疑う手がかりになります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。血糖値は糖尿病の管理や運動時の低血糖で重要ですが、臥床後の離床に特有の指標ではありません。",
+      "say": "二番は血糖値でした。血液の糖の量で、血栓そのものの検査ではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。白血球数は炎症や感染の指標で、離床時の血栓リスクを直接示しません。",
+      "say": "三番は白血球数でした。炎症や感染を考える手がかりです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。アルブミンは栄養状態の指標で、離床の血栓リスクとは別の評価項目です。",
+      "say": "四番はアルブミンでした。主に血液中のたんぱく質の量で、栄養などを見るときに使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。クレアチニンは腎機能の指標で、離床時の血栓の危険を示しません。",
+      "say": "五番はクレアチニンでした。腎臓の働きを評価する手がかりです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,7 +193,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "長期臥床後に離床するときは、血栓症の可能性にも注意します。",
+      "say": "長く寝ていた人が起き始めるときには、血栓の可能性に注意します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -206,7 +206,7 @@
       "verdict": "correct",
       "judgement_span": "D ダイマー",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -247,6 +247,38 @@
       "literal": "D",
       "meaning": "英字の略語または記号",
       "reading": "ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "血液検査値が示す手がかり",
+      "rows": [
+        [
+          "Dダイマー",
+          "血栓の分解で出る物質"
+        ],
+        [
+          "白血球",
+          "炎症・感染の手がかり"
+        ],
+        [
+          "アルブミン",
+          "栄養などの手がかり"
+        ],
+        [
+          "クレアチニン",
+          "腎臓の機能の手がかり"
+        ]
+      ],
+      "caption": "長期臥床後は血栓に注意"
     }
   ]
 }

@@ -133,7 +133,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番、「つり銭を確認する」です。",
+      "say": "陳述記憶が必要なのは、五番のつり銭を確認する場面です。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "投入額、価格、返却額といった事実を意識的に保持して照合する必要があり、陳述記憶が関与する。",
+      "say": "五番はつり銭の確認でした。いくら入れたかと飲料の値段を思い出し、戻ってきた金額が合うか確かめます。このように事実を意識して思い出せるのが陳述記憶です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。財布を開ける動作は、慣れた身体操作であり、手続き記憶で行える。陳述記憶は必須ではありません。",
+      "say": "一番は財布を開ける動きでした。慣れた財布なら、開け方を言葉で思い返さなくても手が動きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。小銭を投入する動作も、習慣化した運動手順で、手続き記憶に当たります。",
+      "say": "二番は小銭を投入する動きでした。硬貨をつまんで投入口に入れる操作は、慣れでできる動きです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。取出口のフタを開ける動作は、自動化した動作で、手続き記憶で行える。",
+      "say": "三番は取出口のフタを開ける動きでした。いつもの開け方を体で覚えて行えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。飲料を取り出す動作も、手続き記憶による運動の遂行です。",
+      "say": "四番は飲料を取り出す動きでした。手を伸ばし、つかんで引き出す操作は、手続き記憶で説明できます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,7 +193,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "言葉で説明できる知識と、手順を体で覚える記憶を区別します。",
+      "say": "慣れた操作は手続き記憶、金額などの事実を思い出して確かめるのは陳述記憶です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -238,8 +238,32 @@
       "verdict": "correct",
       "judgement_span": "つり銭を確認する。",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "陳述記憶と手続き記憶",
+      "rows": [
+        [
+          "陳述記憶",
+          "入れた金額と値段を思い出す"
+        ],
+        [
+          "手続き記憶",
+          "財布や自動販売機を慣れた手つきで操作"
+        ]
+      ],
+      "caption": "つり銭の確認は、金額という事実を思い出す"
     }
   ]
 }

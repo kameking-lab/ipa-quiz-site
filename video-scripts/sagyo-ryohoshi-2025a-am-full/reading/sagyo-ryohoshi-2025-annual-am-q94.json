@@ -133,7 +133,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番、「患者の意思に合わせてプログラムを変更する」です。",
+      "say": "緩和期に正しいのは、五番の患者の意思に合わせてプログラムを変更することです。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "患者の意思や病状の変化に応じてプログラムを柔軟に変更します。",
+      "say": "五番は患者の意思に合わせたプログラムの変更でした。疲れや痛みは変わります。その日の体調と、本人が何をしたいかに合わせて活動を組み直します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。骨転移などにより病的骨折を来しやすいのが問題です。疲労骨折は繰り返しの負荷で生じるもので、がん緩和期の特徴ではありません。",
+      "say": "一番は疲労骨折でした。緩和期で骨転移などがあるときに注意するのは、弱くなった骨が小さな力で折れる病的骨折です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。温熱療法は疼痛緩和に用いられることがあります。ただし腫瘍部位への直接の適用は避けるなど注意が必要です。一律の禁忌ではありません。",
+      "say": "二番は痛みに対する温熱療法が禁忌という内容でした。痛みの原因や腫瘍の部位などを確認して使えるかを判断します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。緩和期は機能回復よりキューオーエルの維持・向上を優先します。",
+      "say": "三番は生活の質より機能回復を優先する内容でした。緩和期には、できるだけ楽に自分らしく過ごすことを重視します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。病状の進行により、がん治療前のエーディーエルの獲得は現実的でないことが多いです。残存機能を活かして、その時点で可能な最大限のエーディーエルと希望の実現を目標とします。",
+      "say": "四番はがん治療前の日常生活動作に戻るという目標でした。今使える力や支援を考え、その時点で本人が大切にしたい行動を目標にします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,7 +193,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "緩和期は、症状や希望に合わせて本人にとって大切な生活動作を支えます。",
+      "say": "緩和期には患者が望む生活を中心に、痛みや疲れに応じて目標と活動を見直します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -204,32 +204,32 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "疲労骨折をきたしやすい。",
-      "error_span": "疲労骨折をきたしやすい。",
+      "judgement_span": "疲労骨折",
+      "error_span": "疲労骨折",
       "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "疼痛に温熱療法は禁忌である。",
-      "error_span": "疼痛に温熱療法は禁忌である。",
+      "judgement_span": "温熱療法は禁忌",
+      "error_span": "温熱療法は禁忌",
       "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "QOL より機能回復を優先する。",
-      "error_span": "QOL より機能回復を優先する。",
+      "judgement_span": "機能回復を優先",
+      "error_span": "機能回復を優先",
       "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "がん治療前のADL 獲得を目標とする。",
-      "error_span": "がん治療前のADL 獲得を目標とする。",
+      "judgement_span": "がん治療前のADL",
+      "error_span": "がん治療前のADL",
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
@@ -238,7 +238,7 @@
       "verdict": "correct",
       "judgement_span": "患者の意思に合わせてプログラムを変更する。",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     }
   ],
@@ -252,6 +252,34 @@
       "literal": "ADL",
       "meaning": "英字の略語または記号",
       "reading": "エーディーエル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "steps",
+      "title": "緩和期の活動を調整する",
+      "rows": [
+        [
+          "希望",
+          "本人がどんな時間を過ごしたいか"
+        ],
+        [
+          "体調",
+          "痛み、疲れ、骨の状態などを確認"
+        ],
+        [
+          "調整",
+          "その日に取り組める活動を選ぶ"
+        ]
+      ],
+      "caption": "その時の希望と体調に合わせて見直す"
     }
   ]
 }

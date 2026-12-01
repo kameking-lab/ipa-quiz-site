@@ -133,7 +133,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番、「うつ病の併存に注意する」です。",
+      "say": "正しいのは一番です。エーディーエイチディーでは、うつ病が重なる場合にも注意します。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エーディーエイチディーではうつ病などの併存が多く、注意が必要。",
+      "say": "一番はうつ病の併存でした。併存とは、二つの状態が同時にあることです。注意や行動の困り事に加え、気分の落ち込みなども確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。エーディーエイチディーの薬物療法、中枢刺激薬、アトモキセチン、グアンファシンなど、は小児期から使用されます。20歳未満に行わないという記述は。",
+      "say": "二番は二十歳未満に薬を使わない内容でした。医師の判断で子どもにも薬を使う場合があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。無関係な雑談は注意をそらす要因になる。作業中は刺激を減らし、集中しやすい環境を整える。",
+      "say": "三番は作業中に関係のない雑談をする内容でした。気がそれないよう、作業に必要なことを伝えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。エーディーエイチディーの人は優先順位づけが苦手です。優先順位を明確にして取り組むよう支援するのが適切で、こだわらせないのは不適切。",
+      "say": "四番は予定に優先順位をつけない内容でした。どれから行うかを相談してはっきりさせます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。スケジュール管理アプリやアラームは、忘れ物や遅刻を補う有効な代償手段です。禁止は不適切。",
+      "say": "五番はスマートフォンの予定管理を禁止する内容でした。予定や通知を使い、忘れにくくする方法があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,7 +193,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "作業の手順や環境を整え、注意を向けやすくします。",
+      "say": "気分の不調も確認し、優先順位や予定を分かりやすくして、集中しやすい環境を作ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -206,38 +206,38 @@
       "verdict": "correct",
       "judgement_span": "うつ病の併存に注意する。",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "薬物療法は20 歳未満の患者には行わない。",
-      "error_span": "薬物療法は20 歳未満の患者には行わない。",
+      "judgement_span": "20 歳未満の患者には行わない",
+      "error_span": "20 歳未満の患者には行わない",
       "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "作業中は、患者との間で作業と無関係な雑談を心がける。",
-      "error_span": "作業中は、患者との間で作業と無関係な雑談を心がける。",
+      "judgement_span": "無関係な雑談",
+      "error_span": "無関係な雑談",
       "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "1 日の予定の優先順位にはこだわらないように説明する。",
-      "error_span": "1 日の予定の優先順位にはこだわらないように説明する。",
+      "judgement_span": "優先順位にはこだわらない",
+      "error_span": "優先順位にはこだわらない",
       "reason_mode": "detailed",
       "covered_by": "s13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "スマートフォンのスケジュール管理機能の使用は禁止する。",
-      "error_span": "スマートフォンのスケジュール管理機能の使用は禁止する。",
+      "judgement_span": "使用は禁止",
+      "error_span": "使用は禁止",
       "reason_mode": "brief",
       "covered_by": "s14"
     }
@@ -247,6 +247,38 @@
       "literal": "ADHD",
       "meaning": "英字の略語または記号",
       "reading": "エーディーエイチディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "ADHDの人の生活を支える方法",
+      "rows": [
+        [
+          "気分",
+          "落ち込みなどを確認"
+        ],
+        [
+          "環境",
+          "関係のない刺激を減らす"
+        ],
+        [
+          "計画",
+          "優先順位や予定を見える形にする"
+        ],
+        [
+          "道具",
+          "予定表や通知を活用できる"
+        ]
+      ],
+      "caption": "注意の困り事に加え、うつ病の併存もみる"
     }
   ]
 }

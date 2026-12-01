@@ -133,7 +133,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番、「ワットは仕事の単位である」です。",
+      "say": "誤っているのは一番です。ワットは仕事率で、仕事はジュールで表します。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "誤りなので本問の正答。ワットは仕事率の単位であり、仕事の単位はジュールです。ダブリューとジェーを時間の関係で区別する。",
+      "say": "一番はワットを仕事の単位とする内容でした。仕事は力で物を動かしたときのエネルギーです。仕事率は、その仕事を一秒当たりに直した量です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ニュートンは力のエスアイ単位です。質量1キログラムに加速度1メートル、s2を生じさせる力が1エヌに相当する。",
+      "say": "二番は力の単位がニュートンという内容でした。物を加速させる力を表します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ニュートンの運動方程式はエフイコールmaであり、力は質量と加速度の積で表す。速度との積ではありません。",
+      "say": "三番は質量と加速度を掛ける内容でした。物が重いほど、同じ加速度を出すのに力が要ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。力と移動が同方向の基本的な場合、仕事は力かける移動距離です。方向が異なる一般の場合は力の移動方向成分を用います。",
+      "say": "四番は力と移動距離を掛ける内容でした。力と移動の向きが同じとき、力に距離を掛けて仕事になります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。仕事率は単位時間当たりの仕事であり、仕事割る時間で求める。エスアイ単位はジェー、s、すなわちダブリューです。",
+      "say": "五番は仕事率が時間当たりの仕事という内容でした。同じ仕事なら、短い時間で終えるほど仕事率は高いです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,7 +193,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "力、モーメント、仕事などは、それぞれ定義や単位を区別します。",
+      "say": "仕事はジュール、仕事を時間で割った仕事率はワットです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -204,8 +204,8 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "ワットは仕事の単位である。",
-      "error_span": "",
+      "judgement_span": "ワットは仕事の単位",
+      "error_span": "ワットは仕事の単位",
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
@@ -213,7 +213,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ニュートンは力の単位である。",
-      "error_span": "ニュートンは力の単位である。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s11"
     },
@@ -221,7 +221,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "力は質量と加速度との積である。",
-      "error_span": "力は質量と加速度との積である。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s12"
     },
@@ -229,7 +229,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "仕事は力と移動距離との積である。",
-      "error_span": "仕事は力と移動距離との積である。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s13"
     },
@@ -237,7 +237,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "仕事率は単位時間当たりの仕事である。",
-      "error_span": "仕事率は単位時間当たりの仕事である。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     }
@@ -297,6 +297,34 @@
       "literal": "÷",
       "meaning": "除算",
       "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "力・仕事・仕事率の単位",
+      "rows": [
+        [
+          "力",
+          "質量 × 加速度。単位はN"
+        ],
+        [
+          "仕事",
+          "同じ向きなら力 × 距離。単位はJ"
+        ],
+        [
+          "仕事率",
+          "仕事 ÷ 時間。単位はW"
+        ]
+      ],
+      "caption": "仕事はJ、仕事率はW"
     }
   ]
 }

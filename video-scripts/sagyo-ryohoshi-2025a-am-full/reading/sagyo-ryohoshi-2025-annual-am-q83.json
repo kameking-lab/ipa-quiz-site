@@ -136,7 +136,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "prompt",
-      "say": "正解は3番、運動失調に対して重錘を負荷して練習を行う。4番、視野欠損に対して照明などの環境整備を行うです。",
+      "say": "正しいのは三番と四番です。重りを使う運動練習と、照明などの環境調整です。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "運動失調に対して、重錘負荷などで振戦や動揺を抑える練習が行われる。",
+      "say": "三番は運動失調に重りを使う練習でした。手足の動きがばらつくとき、重りで動きを調整しやすくなるか、疲れやすさも見ながら試します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +156,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "視野欠損や視覚障害に対しては、照明や配置などの環境整備で安全性や生活のしやすさを高める。",
+      "say": "四番は視野の欠けに対する環境整備でした。照明や物の配置を見直すと、見える範囲で物や障害物に気づきやすくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,7 +166,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。温熱療法は体温を上げ、Uhthoff現象で症状を悪化させるおそれがあります。痙縮には冷却やストレッチングなどを用います。",
+      "say": "一番は痙縮への温熱療法でした。多発性硬化症では体温が上がると、一時的に神経症状が強くなることがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -176,7 +176,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。最大筋力、1アールエム、を反復する高負荷の訓練は、疲労により症状を悪化させやすい。疲労を避けた低から中等度の負荷とし、休息を挟む。",
+      "say": "二番は最大で一回上げられる重さを反復する内容でした。疲労が出やすいため、個人に合った負荷と休息を考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,7 +186,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。症状は変動し、改善や悪化を繰り返す。歩行障害に対して早期から下肢装具を作製することは適切でない。病状に応じて必要時に検討する。",
+      "say": "五番は歩行障害があれば早くから下肢装具を作る内容でした。歩行の状態や症状の変動を評価して、必要なときに適した装具を検討します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -196,7 +196,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "多発性硬化症では、疲労や症状の変動に合わせて活動を調整します。",
+      "say": "運動のばらつきには練習方法を、見えにくさには環境を調整します。体温の上昇と疲労にも注意します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -207,16 +207,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "痙縮に対して温熱療法を行う。",
-      "error_span": "痙縮に対して温熱療法を行う。",
+      "judgement_span": "温熱療法を行う",
+      "error_span": "温熱療法を行う",
       "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "筋力低下に対して1 RM を反復し強化する。",
-      "error_span": "筋力低下に対して1 RM を反復し強化する。",
+      "judgement_span": "1 RM を反復",
+      "error_span": "1 RM を反復",
       "reason_mode": "detailed",
       "covered_by": "s13"
     },
@@ -225,7 +225,7 @@
       "verdict": "correct",
       "judgement_span": "運動失調に対して重錘を負荷して練習を行う。",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -233,14 +233,14 @@
       "verdict": "correct",
       "judgement_span": "視野欠損に対して照明などの環境整備を行う。",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "歩行障害に対して早期から下肢装具を作製する。",
-      "error_span": "歩行障害に対して早期から下肢装具を作製する。",
+      "judgement_span": "早期から下肢装具を作製",
+      "error_span": "早期から下肢装具を作製",
       "reason_mode": "detailed",
       "covered_by": "s14"
     }
@@ -255,6 +255,34 @@
       "literal": "〜",
       "meaning": "範囲",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "多発性硬化症の症状に応じた調整",
+      "rows": [
+        [
+          "運動失調",
+          "重りで動きのばらつきが減るか試す"
+        ],
+        [
+          "視野欠損",
+          "照明や物の配置を調整"
+        ],
+        [
+          "体温・疲労",
+          "熱や過度な負荷で症状が強まることがある"
+        ]
+      ],
+      "caption": "正答は重りを使った練習と照明などの整備"
     }
   ]
 }

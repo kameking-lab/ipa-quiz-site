@@ -133,7 +133,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、「死者に係る情報は対象である」です。",
+      "say": "正しいのは二番です。亡くなった人に関する情報も、指針の対象です。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "死者に係る情報も、指針上の研究の対象となる場合があります。",
+      "say": "二番は亡くなった人の情報でした。研究で人に関する情報を使うときは、本人が亡くなっていても、指針に沿って取り扱います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。個人情報は適切に保護し、閲覧できる者を限定します。誰でも閲覧できるわけではありません。",
+      "say": "一番は個人情報を誰でも見られる内容でした。必要な人だけが扱うよう、保護します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。侵襲には、穿刺、切開、薬物投与、放射線照射などが含まれます。薬物投与も侵襲に当たります。",
+      "say": "三番は薬を使うことが侵襲に入らない内容でした。侵襲とは心身に負担を与える行為で、研究目的の薬物投与も含まれます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。研究対象者は、研究参加中でも、いつでも不利益を受けずに同意を撤回して研究を中止できます。",
+      "say": "四番は途中で参加をやめられない内容でした。同意は研究が始まってからでも撤回できます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。守秘義務は、研究が終了した後も継続します。",
+      "say": "五番は研究が終われば秘密を守らなくてよいという内容でした。守秘義務は終了後も続きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,7 +193,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "研究の手続は、参加する人の権利や安全を守るためにあります。",
+      "say": "研究の参加は自分で決められ、個人の情報は研究中も終了後も守ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -204,8 +204,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "個人情報は誰でも閲覧できる。",
-      "error_span": "個人情報は誰でも閲覧できる。",
+      "judgement_span": "誰でも閲覧",
+      "error_span": "誰でも閲覧",
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -214,30 +214,30 @@
       "verdict": "correct",
       "judgement_span": "死者に係る情報は対象である。",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "侵襲に薬物投与は含まれない。",
-      "error_span": "侵襲に薬物投与は含まれない。",
+      "judgement_span": "薬物投与は含まれない",
+      "error_span": "薬物投与は含まれない",
       "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "研究参加中は止めることができない。",
-      "error_span": "研究参加中は止めることができない。",
+      "judgement_span": "止めることができない",
+      "error_span": "止めることができない",
       "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "守秘義務は研究終了後に解除される。",
-      "error_span": "守秘義務は研究終了後に解除される。",
+      "judgement_span": "終了後に解除",
+      "error_span": "終了後に解除",
       "reason_mode": "brief",
       "covered_by": "s14"
     }
@@ -246,6 +246,34 @@
     {
       "claim": "臨床研究の倫理",
       "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hokabunya/kenkyujigyou/i-kenkyu/index.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "研究で守る参加者の権利",
+      "rows": [
+        [
+          "情報",
+          "閲覧できる人を限る"
+        ],
+        [
+          "参加",
+          "途中でも同意を撤回できる"
+        ],
+        [
+          "守秘",
+          "研究が終わっても秘密を守る"
+        ]
+      ],
+      "caption": "死者に関する情報も指針の対象"
     }
   ]
 }

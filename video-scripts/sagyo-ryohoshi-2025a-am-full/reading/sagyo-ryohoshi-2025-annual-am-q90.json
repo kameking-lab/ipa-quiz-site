@@ -133,7 +133,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、高齢者が増加しているです。",
+      "say": "正しいのは三番です。外傷性脊髄損傷の受傷者に高齢者が増えています。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "高齢者の転倒による受傷が増えており、受傷者は高齢化している。",
+      "say": "三番は高齢者の増加でした。高齢になると転倒によって首に衝撃が加わり、脊髄を損傷する例が増えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。男性が女性より圧倒的に多い。",
+      "say": "一番は女性に多いという内容でした。国内の疫学調査では男性の受傷者の方が多いです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。最も多いのは頸髄損傷で、腰髄損傷ではありません。",
+      "say": "二番は腰髄の損傷が最多という内容でした。首の部分にある頸髄の損傷が最も多いです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。労働災害による受傷は、労働環境の安全対策により減少傾向にある。",
+      "say": "四番は労働災害での受傷の増加でした。従来の調査と比較して目立つ変化は、高齢者の転倒による受傷の増加です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。発生頻度は人口100万人あたり約40人、年とされ、約100人ではありません。",
+      "say": "五番は百万人当たり年約百人という発生頻度でした。調査年や受傷者の集め方で推計値が変わります。国内の全国調査などで使われる推計として、約百人という選択肢は当てはまりません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,7 +193,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "脊髄損傷では、損傷の高さや範囲と症状を結び付けて判断します。",
+      "say": "国内では外傷性脊髄損傷は頸髄に多く、高齢者の転倒による受傷が増えている点を押さえます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -204,16 +204,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "女性に多い。",
-      "error_span": "女性に多い。",
+      "judgement_span": "女性に多い",
+      "error_span": "女性に多い",
       "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "腰髄損傷が最も多い。",
-      "error_span": "腰髄損傷が最も多い。",
+      "judgement_span": "腰髄損傷が最も多い",
+      "error_span": "腰髄損傷が最も多い",
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -222,22 +222,22 @@
       "verdict": "correct",
       "judgement_span": "高齢者が増加している。",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "労働災害の受傷は増加している。",
-      "error_span": "労働災害の受傷は増加している。",
+      "judgement_span": "受傷は増加している",
+      "error_span": "受傷は増加している",
       "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "発生頻度は人口100 万人当たり約100 人/年である。",
-      "error_span": "発生頻度は人口100 万人当たり約100 人/年である。",
+      "judgement_span": "約100 人/年",
+      "error_span": "約100 人/年",
       "reason_mode": "brief",
       "covered_by": "s14"
     }
@@ -247,6 +247,34 @@
       "literal": "/",
       "meaning": "項目の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "国内の外傷性脊髄損傷の特徴",
+      "rows": [
+        [
+          "年齢",
+          "高齢者の受傷が増えている"
+        ],
+        [
+          "部位",
+          "腰髄より頸髄が多い"
+        ],
+        [
+          "性別",
+          "男性の受傷者が多い"
+        ]
+      ],
+      "caption": "高齢者の転倒による受傷が増加"
     }
   ]
 }

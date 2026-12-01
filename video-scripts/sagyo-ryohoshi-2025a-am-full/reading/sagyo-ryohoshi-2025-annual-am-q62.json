@@ -133,7 +133,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、ゴルジ装置です。",
+      "say": "感覚受容器に当たらないのは、二番のゴルジ装置です。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ゴルジ装置は細胞内の膜性小器官で、タンパク質や脂質の修飾と輸送先への仕分けを担う。筋の張力を検出するゴルジ腱器官とは異なり、感覚受容器ではありません。",
+      "say": "二番はゴルジ装置でした。細胞の中でたんぱく質などを加工し、送り先ごとに分けます。名前が似たゴルジ腱器官は、腱にかかる力を感じますが、別のものです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。本問では選ばない。筋紡錘は骨格筋内の固有感覚受容器で、筋の長さや伸張速度の変化を検出する。筋伸張反射にも関わるため、感覚受容器ではないものには当たらない。",
+      "say": "一番は筋紡錘でした。筋の中で伸び方を感じ取ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。本問では選ばない。Pacinian小体は皮膚や深部組織に分布する機械受容器で、急速に変化する圧刺激や振動の検出に関わる。したがって感覚受容器に分類されます。",
+      "say": "三番はパチニ小体でした。皮膚の深いところなどで、振動や素早い圧の変化を感じます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。本問では選ばない。Meissner小体は特に無毛部の浅い皮膚にみられる触覚の機械受容器で、軽い接触や低周波の動的刺激に反応する。感覚受容器の一種です。",
+      "say": "五番はマイスナー小体でした。皮膚の浅いところで、軽く触れたことを感じます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "刺激を受け取る受容器と、刺激へ応答する組織を区別します。",
+      "say": "細胞の中で物質を分けるゴルジ装置と、筋や皮膚で感覚を受け取る器官を区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -195,7 +195,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "筋紡錘",
-      "error_span": "筋紡錘",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s11"
     },
@@ -203,7 +203,7 @@
       "choice_label": "2",
       "verdict": "correct",
       "judgement_span": "Golgi 装置",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
@@ -211,7 +211,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "Pacini 小体",
-      "error_span": "Pacini 小体",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s12"
     },
@@ -219,7 +219,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "Ruffini 終末",
-      "error_span": "Ruffini 終末",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -227,7 +227,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "Meissner 小体",
-      "error_span": "Meissner 小体",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s13"
     }
@@ -237,6 +237,33 @@
       "literal": "Golgi",
       "meaning": "英字で表記された用語または項目名",
       "reading": "ゴルジ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "compare",
+      "title": "ゴルジ装置と名前が似た受容器",
+      "rows": [
+        [
+          "ゴルジ装置",
+          "細胞内で物質を加工して仕分け"
+        ],
+        [
+          "ゴルジ腱器官",
+          "腱にかかる力を感じる"
+        ],
+        [
+          "筋紡錘",
+          "筋の伸びを感じる"
+        ]
+      ],
+      "caption": "感覚受容器でないのはゴルジ装置"
     }
   ]
 }

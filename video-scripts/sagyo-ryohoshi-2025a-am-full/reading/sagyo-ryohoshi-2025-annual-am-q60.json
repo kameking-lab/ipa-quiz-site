@@ -137,7 +137,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "prompt",
-      "say": "正解は3番、結膜。4番、腟です。どちらか一つを選べば正解です。",
+      "say": "公式の採点では、三番の結膜と、四番の腟のどちらか一つで正解です。",
       "transform_codes": [
         "label"
       ],
@@ -147,7 +147,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "結膜上皮は部位により形態が異なり、眼瞼縁に近い領域などには重層扁平上皮がみられる。",
+      "say": "三番は結膜でした。白目の表面やまぶたの裏を覆う膜です。場所で細胞の形が違い、まぶたの縁に近い部分などに重なった扁平上皮があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -157,7 +157,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "腟粘膜は非角化重層扁平上皮で覆われ、摩擦に耐える構造をもつ。",
+      "say": "四番は腟でした。平たい細胞が層になって内側を覆い、こすれることに耐えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -167,7 +167,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。胃の粘膜表面は粘液分泌性の単層円柱上皮で覆われるため、該当しない。",
+      "say": "一番は胃でした。表面には、粘液を出す背の高い細胞が一層に並びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -177,7 +177,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。気管の粘膜は杯細胞を伴う多列線毛円柱上皮が基本であり、該当しない。",
+      "say": "二番は気管でした。基本は細かい毛を持つ背の高い細胞が並び、異物を運び出します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -187,7 +187,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。尿管は伸展に適応する移行上皮、尿路上皮、で覆われるため、該当しない。",
+      "say": "五番は尿管でした。尿が通って広がるときに形が変わる、尿路上皮で覆われます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -197,7 +197,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "上皮の種類は、臓器やその中の部位によって異なります。",
+      "say": "場所で上皮の形が異なる結膜と、扁平上皮で覆われる腟は、どちらも公式の正答です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -226,7 +226,7 @@
       "verdict": "correct",
       "judgement_span": "結膜",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -234,7 +234,7 @@
       "verdict": "correct",
       "judgement_span": "腟",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -244,6 +244,38 @@
       "error_span": "尿管",
       "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "器官の表面を覆う主な上皮",
+      "rows": [
+        [
+          "結膜・腟",
+          "結膜の一部と腟に重層扁平上皮"
+        ],
+        [
+          "胃",
+          "単層円柱上皮"
+        ],
+        [
+          "気管",
+          "多列線毛円柱上皮"
+        ],
+        [
+          "尿管",
+          "尿路上皮"
+        ]
+      ],
+      "caption": "採点は3番か4番のどちらかで正解"
     }
   ]
 }

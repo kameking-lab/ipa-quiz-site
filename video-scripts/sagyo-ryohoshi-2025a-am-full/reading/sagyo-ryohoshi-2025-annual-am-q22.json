@@ -133,7 +133,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、アドルフ・マイヤーは再建療法を確立させたです。",
+      "say": "誤っているのは三番です。マイヤーは再建療法の確立者ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "マイヤーの功績は、生活習慣と作業のバランスを重視した作業療法の理念です。再建療法の確立者とするのは適切ではありません。",
+      "say": "三番はマイヤーと再建療法の組合せでした。マイヤーは、仕事、休息、遊び、睡眠などの生活のバランスを重視しました。作業療法を支える考えを示した人です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ジーン・エアーズは、感覚統合理論と感覚統合療法を考案した作業療法士です。",
+      "say": "一番はジーン・エアーズと感覚統合でした。体に入る感覚をまとめて動きに使うことに注目した人です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。フィリップ・ピネルは、精神障害者を鎖から解放し、人道的に扱う道徳療法を推進しました。",
+      "say": "二番はフィリップ・ピネルと道徳療法でした。精神科の患者を人として尊重する治療を進めました。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。高木憲次は肢体不自由という語を提唱し、療育の理念を提唱して、肢体不自由児の療育を発展させました。",
+      "say": "四番は高木憲次と肢体不自由児の療育でした。体の不自由な子どもへの治療と教育を進めました。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。呉秀三は、精神病者の拘束を減らす開放的な処遇や作業療法を導入し、日本の精神科医療の改革を進めました。",
+      "say": "五番は呉秀三と精神科の病院の開放化でした。患者の拘束を減らすなど、日本の精神科医療を改善しました。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,7 +193,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "制度、職能団体、教育の出来事を年代順に分けて押さえましょう。",
+      "say": "マイヤーは生活の作業と休息などのバランス、エアーズは感覚統合と覚えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -205,7 +205,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "Jean Ayresは感覚統合を考案した。",
-      "error_span": "Jean Ayresは感覚統合を考案した。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -213,15 +213,15 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "Philippe Pinelは道徳療法を始めた。",
-      "error_span": "Philippe Pinelは道徳療法を始めた。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "Adolf Meyerは再建療法を確立させた。",
-      "error_span": "",
+      "judgement_span": "再建療法を確立",
+      "error_span": "再建療法を確立",
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
@@ -229,7 +229,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "高木憲次は肢体不自由児の療育を確立させた。",
-      "error_span": "高木憲次は肢体不自由児の療育を確立させた。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -237,7 +237,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "呉秀三は精神科医療における病院開放化を行った。",
-      "error_span": "呉秀三は精神科医療における病院開放化を行った。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     }
@@ -262,6 +262,38 @@
       "literal": "Meyer",
       "meaning": "英字で表記された用語または項目名",
       "reading": "マイヤー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "作業療法につながる人物と仕事",
+      "rows": [
+        [
+          "マイヤー",
+          "生活習慣と作業のバランス"
+        ],
+        [
+          "エアーズ",
+          "感覚統合"
+        ],
+        [
+          "ピネル",
+          "人道的な道徳療法"
+        ],
+        [
+          "高木憲次・呉秀三",
+          "肢体不自由児の療育・精神科医療の改革"
+        ]
+      ],
+      "caption": "マイヤーは生活と作業のバランス"
     }
   ]
 }

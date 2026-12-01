@@ -151,7 +151,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番、失算です。",
+      "say": "最も見られるのは、一番の失算です。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "右利きの患者で左頭頂葉付近に病変があり、計算する能力の障害である失算が考えられます。",
+      "say": "一番は失算でした。失算は、以前できていた計算が難しくなることです。右利きのこの人は、頭部シーティーで左の頭頂葉付近に病変があり、計算に関わる働きが障害されたと考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -171,7 +171,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。運動失語は、主に発語を担う左前頭葉の障害でみられます。",
+      "say": "二番は運動失語でした。言いたいことを言葉にする障害で、主に左の前頭葉の病変で見られます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -181,7 +181,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。着衣失行は、衣服と身体との位置関係をうまく扱えない状態で、右半球の障害と関連します。",
+      "say": "三番は着衣失行でした。筋力だけでは説明できず、服と体の位置関係が分からず着にくくなることです。右半球の障害などで見られます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -191,7 +191,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。身体部位失認は、この画像に対して最もみられる症状として選ぶ正答ではありません。",
+      "say": "四番は身体部位失認でした。手や肘など体の部分の区別が難しい状態です。左頭頂葉の病変で見られることもありますが、この設問では計算の障害が最も当てはまります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -201,7 +201,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。左半側視空間失認は、多くの場合、右半球の障害でみられます。",
+      "say": "五番は左の空間に気づきにくい状態でした。多くは右大脳半球の病変で起こります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -211,7 +211,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "頭頂葉の所見は、左右と、障害される機能を結び付けて読みます。",
+      "say": "この症例では病変が左頭頂葉付近にあることから、計算の障害を選びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -224,7 +224,7 @@
       "verdict": "correct",
       "judgement_span": "失算",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
@@ -272,6 +272,34 @@
     {
       "claim": "別冊ナンバー1の頭部シーティーです。患者の左頭頂葉付近に、周囲より高吸収の領域があります。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-09a_01.pdf#page=8"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "table",
+      "title": "脳の部位と障害の例",
+      "rows": [
+        [
+          "左頭頂葉付近",
+          "失算など"
+        ],
+        [
+          "左前頭葉",
+          "運動失語など"
+        ],
+        [
+          "右半球",
+          "左側の空間に気づきにくいことがある"
+        ]
+      ],
+      "caption": "左頭頂葉付近の病変から失算を考える"
     }
   ]
 }

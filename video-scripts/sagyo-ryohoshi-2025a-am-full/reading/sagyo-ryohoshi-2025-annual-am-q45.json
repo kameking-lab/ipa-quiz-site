@@ -133,7 +133,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番、心理教育を行うです。",
+      "say": "正しいのは一番です。うつ病の急性期にも心理教育を行います。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "心理教育は、疾患の理解、治療の見通し、再発予防の理解を促す。急性期から行う治療として。",
+      "say": "一番は心理教育でした。病気で何が起こるか、治療はどう進むかを、本人が分かる言葉で説明します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。自殺念慮は話題にしても自殺を誘発しない。むしろ率直に確認して危険度を評価する必要があり、避けるのは。",
+      "say": "二番は自殺の気持ちを話題にしない内容でした。安全のため、気持ちを丁寧に聞き取り、危険がどの程度かを確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。急性期は心身のエネルギーが低下している。積極的に参加させると負担や自責感が増すため不適切。",
+      "say": "三番はレクリエーションへ積極的に参加させる内容でした。急性期には活動を無理に増やさず、負担を調整します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。急性期は判断力が低下している。退職などの重大な決断は先延ばしにするのが原則で、促すのは。",
+      "say": "四番は退職などを決めるよう促す内容でした。大きな判断は、状態が安定するまで急がせません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。症状が改善した後も、再燃・再発予防のため一定期間は服薬を継続する。直ちに中止させるのは。",
+      "say": "五番は良くなったらすぐ薬を止める内容でした。症状が改善した後も、再発を防ぐために医師と相談して治療を続けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,7 +193,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "急性期は症状の重さを踏まえ、休養と治療を優先します。",
+      "say": "急性期は病気を理解できるよう支え、活動や大きな決断を急がせず、安全を確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -206,40 +206,72 @@
       "verdict": "correct",
       "judgement_span": "心理教育を行う。",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "自殺念慮は話題にしない。",
-      "error_span": "自殺念慮は話題にしない。",
+      "judgement_span": "話題にしない",
+      "error_span": "話題にしない",
       "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "レクリエーションに積極的に参加させる。",
-      "error_span": "レクリエーションに積極的に参加させる。",
+      "judgement_span": "積極的に参加させる",
+      "error_span": "積極的に参加させる",
       "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "退職などの重要な問題に関する決断を促す。",
-      "error_span": "退職などの重要な問題に関する決断を促す。",
+      "judgement_span": "決断を促す",
+      "error_span": "決断を促す",
       "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "症状が改善したら、抗うつ薬の内服は直ちに中止させる。",
-      "error_span": "症状が改善したら、抗うつ薬の内服は直ちに中止させる。",
+      "judgement_span": "直ちに中止",
+      "error_span": "直ちに中止",
       "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "うつ病の急性期に行う支援",
+      "rows": [
+        [
+          "心理教育",
+          "病気や治療を分かる言葉で説明"
+        ],
+        [
+          "安全",
+          "自殺の気持ちも丁寧に確認"
+        ],
+        [
+          "活動",
+          "負担に合わせる"
+        ],
+        [
+          "判断と治療",
+          "重大な決断や服薬中止を急がない"
+        ]
+      ],
+      "caption": "心理教育で病気と治療の見通しを伝える"
     }
   ]
 }

@@ -133,7 +133,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番、「滑膜細胞が増殖する」です。",
+      "say": "正しいのは一番です。関節リウマチでは滑膜の細胞が増えます。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "滑膜細胞の増殖、滑膜炎、パンヌス形成、が基本病態です。",
+      "say": "一番は滑膜細胞の増殖でした。滑膜は関節の内側を覆う膜です。炎症が続くと細胞が増えて膜が厚くなり、関節を傷つけることがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。渦流浴は温熱と水の効果で疼痛緩和や関節可動域の改善に用いられ、禁忌ではありません。急性炎症期の強い熱感がある時期は注意が必要です。",
+      "say": "二番は水の流れを使う渦流浴を禁じる内容でした。痛みを軽くする目的で使う場合があり、炎症の状態に応じて判断します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。朝のこわばりが特徴で、午前中は症状が強いです。家事は症状の軽い午後に行うほうが望ましいです。",
+      "say": "三番は午前中に家事をする内容でした。朝に関節がこわばる人では、症状の軽い時間に調整します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。初発は手指、足趾、手関節などの小関節で、左右対称性が多いです。大関節への初発は典型的ではありません。",
+      "say": "四番は股関節などの大きな関節から始まる内容でした。手や足の指など、小さい関節から始まるのが典型です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。装具は疼痛緩和、関節の安静や保護、変形予防のために使用します、例、手関節の装具。",
+      "say": "五番は痛みに装具を使わない内容でした。装具は関節を休ませて痛みを減らすためにも使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,7 +193,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "関節の変化を、炎症の部位や変形の特徴と結び付けます。",
+      "say": "関節の内側の滑膜の炎症に注目し、痛みやこわばりに合わせて動く時間と支え方を工夫します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -206,40 +206,72 @@
       "verdict": "correct",
       "judgement_span": "滑膜細胞が増殖する。",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "渦流浴は禁忌である。",
-      "error_span": "渦流浴は禁忌である。",
+      "judgement_span": "渦流浴は禁忌",
+      "error_span": "渦流浴は禁忌",
       "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "家事の実施は午前中が良い。",
-      "error_span": "家事の実施は午前中が良い。",
+      "judgement_span": "午前中が良い",
+      "error_span": "午前中が良い",
       "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "股関節などの大関節に初発する。",
-      "error_span": "股関節などの大関節に初発する。",
+      "judgement_span": "大関節に初発",
+      "error_span": "大関節に初発",
       "reason_mode": "detailed",
       "covered_by": "s13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "疼痛に対して装具は使用しない。",
-      "error_span": "疼痛に対して装具は使用しない。",
+      "judgement_span": "装具は使用しない",
+      "error_span": "装具は使用しない",
       "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "関節リウマチの病態と支援",
+      "rows": [
+        [
+          "病態",
+          "滑膜の炎症と増殖"
+        ],
+        [
+          "初めに多い場所",
+          "手や足の指の小関節など"
+        ],
+        [
+          "朝のこわばり",
+          "活動時間を症状に合わせる"
+        ],
+        [
+          "装具",
+          "関節を保護し痛みを軽くする"
+        ]
+      ],
+      "caption": "滑膜細胞が増え、膜が厚くなる"
     }
   ]
 }

@@ -133,7 +133,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番、「心的外傷体験の一般的な心理反応を説明する」です。",
+      "say": "適切なのは四番です。つらい体験の後に起こりうる心の反応を説明します。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "起こりうる心理反応を説明する心理教育は適切。",
+      "say": "四番は一般的な心理反応を説明する内容でした。つらい出来事の後は、思い出が急に浮かんだり眠れなくなったりする場合があります。そうした反応と対処を分かる言葉で伝える心理教育を行います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。トラウマに焦点化した認知行動療法はピーティーエスディーに有効とされます。無効という記述は。",
+      "say": "一番は認知行動療法が無効という内容でした。つらい体験に焦点を当てる認知行動療法は、有効な場合があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。直後に詳細な体験を聞き出すことは、再体験や苦痛を強める恐れがあるため避ける。",
+      "say": "二番は直後に体験を詳しく聞く内容でした。無理に思い出して話すよう求めると苦痛が増えることがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。集団での体験の共有が有用な場合もある。ただし、一律に避けるべきだとする記述は不適切。",
+      "say": "三番は集団での体験の共有を避ける内容でした。無理に語らせず、本人の状態と同意に応じて共有が役立つ場合もあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。心理的応急処置は、安全確保や安心感の提供、ニーズの把握を目的とし、動揺が収まるのを待たずに行う。したがって。",
+      "say": "五番は動揺が落ち着いてから心理的応急処置をする内容でした。安全や安心を確かめる支援を、落ち着くまで待つ必要はありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,7 +193,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "安心して取り組める環境を整え、本人のペースを尊重します。",
+      "say": "つらい体験の後は安全を確かめ、無理に詳しく聞き出さず、起こりうる反応を説明します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -204,16 +204,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "認知行動療法は無効である。",
-      "error_span": "認知行動療法は無効である。",
+      "judgement_span": "無効である",
+      "error_span": "無効である",
       "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "外傷体験の直後は詳しく体験を聞き取る。",
-      "error_span": "外傷体験の直後は詳しく体験を聞き取る。",
+      "judgement_span": "直後は詳しく体験を聞き取る",
+      "error_span": "直後は詳しく体験を聞き取る",
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -230,14 +230,14 @@
       "verdict": "correct",
       "judgement_span": "心的外傷体験の一般的な心理反応を説明する。",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "心理的動揺がある程度収まってから心理的応急処置を実施する。",
-      "error_span": "心理的動揺がある程度収まってから心理的応急処置を実施する。",
+      "judgement_span": "収まってから心理的応急処置",
+      "error_span": "収まってから心理的応急処置",
       "reason_mode": "detailed",
       "covered_by": "s14"
     }
@@ -247,6 +247,34 @@
       "literal": "PTSD",
       "meaning": "英字の略語または記号",
       "reading": "ピーティーエスディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "steps",
+      "title": "心的外傷に対する支援",
+      "rows": [
+        [
+          "早期",
+          "安全を確保し、安心を支える"
+        ],
+        [
+          "伝える",
+          "起こりうる反応や対処を説明"
+        ],
+        [
+          "治療",
+          "状態と希望に合わせて選ぶ"
+        ]
+      ],
+      "caption": "心理教育で起こりうる反応を伝える"
     }
   ]
 }

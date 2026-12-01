@@ -133,7 +133,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番、患者が診断を受け入れていると予後が良いです。",
+      "say": "正しいのは四番です。診断を受け入れていると、よりよい経過につながりやすいです。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "診断の受け入れは良好な予後因子であり、治療への取り組みを促します。",
+      "say": "四番は患者が診断を受け入れる場合でした。症状の説明に納得できると、治療や練習に取り組みやすくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。精神療法、支持的精神療法、認知行動療法など、やリハビリテーションは有効な治療選択肢です。",
+      "say": "一番は精神療法が無効という内容でした。状態に応じて、症状との付き合い方を練習する心理的な治療などが役に立つことがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。小児期から成人早期の発症が多いものの、20歳以降の発症も珍しくなく、成人でも一般的にみられます。",
+      "say": "二番は二十歳以降の発症はまれという内容でした。手足が動きにくいなどの症状は成人になってからも現れます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。経過が短い、急性発症、ほど予後は良好で、慢性化すると予後不良です。逆の記述です。",
+      "say": "三番は経過が短いほど予後不良という内容でした。症状が続いた期間が短い方が、回復しやすい傾向です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。パーソナリティー症などの精神疾患の併存は予後不良因子です。",
+      "say": "五番はパーソナリティー症の合併で予後がよいという内容でした。併存する症状があると、治療で扱う課題が増え、回復に時間がかかることがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,7 +193,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "機能性神経学的症状症では、本人の体験する症状を評価し、特徴を確認します。",
+      "say": "症状と診断を理解し、治療に取り組めることや、症状が長引く前に支援を受けることが、経過を考える手がかりです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -204,24 +204,24 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "精神療法は無効である。",
-      "error_span": "精神療法は無効である。",
+      "judgement_span": "精神療法は無効",
+      "error_span": "精神療法は無効",
       "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "20 歳以降の発症は稀である。",
-      "error_span": "20 歳以降の発症は稀である。",
+      "judgement_span": "発症は稀",
+      "error_span": "発症は稀",
       "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "経過が短いほど予後不良である。",
-      "error_span": "経過が短いほど予後不良である。",
+      "judgement_span": "経過が短いほど予後不良",
+      "error_span": "経過が短いほど予後不良",
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -230,16 +230,40 @@
       "verdict": "correct",
       "judgement_span": "患者が診断を受け入れていると予後が良い。",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "パーソナリティー症〈パーソナリティー障害〉の合併例は予後が良い。",
-      "error_span": "パーソナリティー症〈パーソナリティー障害〉の合併例は予後が良い。",
+      "judgement_span": "合併例は予後が良い",
+      "error_span": "合併例は予後が良い",
       "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "経過に関わる手がかり",
+      "rows": [
+        [
+          "診断への理解",
+          "治療や練習を始めやすい"
+        ],
+        [
+          "症状の期間",
+          "期間が短い方が回復しやすい傾向"
+        ]
+      ],
+      "caption": "診断を受け入れることはよい経過につながりやすい"
     }
   ]
 }
