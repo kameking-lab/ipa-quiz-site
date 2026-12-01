@@ -122,7 +122,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。記述一。記述三。記述四です。",
+      "say": "正解は3番。適当なのは記述1、3、4です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -133,7 +133,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "記述二、は誤りです。埋設物の損壊等で労働者に危険が及ぶおそれがあるときは、補強、移設等の措置を講じた後でなければ掘削作業を行ってはならず、作業と並行して講じるのでは不適当です。記述一。記述三。記述四、は適当であるため。記述一。記述三。記述四、の組合せが正解です。",
+      "say": "1では台帳と図面を比べ、試し掘りで地下の設備を目で確かめます。3では頭上の線の種類、位置、管理者を先に調べます。4では位置を印で示し、機械の動きを制限するなどして接触を防ぎます。2の補強や移設は掘削を始める前に済ませます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -144,7 +144,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、誤りです。記述一。記述三、は適当だが。記述四、も適当な記述です。架空線に近接して機械を操作する際のマーキング、ブームのストッパー、絶縁材の装着等は必要な措置です。",
+      "say": "記述1と3の組です。架空線のそばで、目印や歯止め、絶縁材などを使う記述4も適当です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -155,7 +155,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、誤りです。記述四、は適当だが。記述二、は不適当です。埋設物の補強、移設等は掘削作業に先立って講じる必要があり、作業と並行して行うものではありません。",
+      "say": "記述2と4の組です。埋設物が壊れて危険が出るなら掘りながら補強する2は誤りです。掘削の前に措置を済ませます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -166,7 +166,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、誤りです。記述三。記述四、は適当だが、埋設物の防護措置を作業と並行して講じるとする。記述二、は不適当です。また、適当な。記述一、が含まれていない。",
+      "say": "記述2、3、4の組です。2は措置を掘削と並行させており誤りです。図面と試し掘りで確かめる1も入ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -177,7 +177,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "記述一。記述三。記述四、は適当であるため。記述一。記述三。記述四、の組合せが正解です。",
+      "say": "地下の設備も頭上の線も、作業前に場所を確かめ、壊したり触れたりする危険を取り除きます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -191,7 +191,7 @@
       "verdict": "incorrect",
       "judgement_span": "①③",
       "error_span": "①③",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -199,7 +199,7 @@
       "verdict": "incorrect",
       "judgement_span": "②④",
       "error_span": "②④",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -215,7 +215,7 @@
       "verdict": "incorrect",
       "judgement_span": "②③④",
       "error_span": "②③④",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -259,6 +259,28 @@
       "literal": "）",
       "meaning": "書式または区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "steps",
+      "title": "埋設物・架空線を守る",
+      "rows": [
+        [
+          "着工前",
+          "図面・台帳・現地を調べる"
+        ],
+        [
+          "地下",
+          "試掘し、危険なら掘削前に補強・移設"
+        ],
+        [
+          "頭上",
+          "目印・ストッパー・絶縁材などで接触防止"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

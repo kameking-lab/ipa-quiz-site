@@ -122,7 +122,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。記述二。記述四です。",
+      "say": "正解は2番。記述2と4が適当です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -133,7 +133,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "記述一、は誤りです。接着剤を用いたセグメントの接合では、接着剤が硬化する前の可使時間内にピーシー鋼材を緊張して圧着させる。記述三、も誤りで、モルタル等を打ち込む前は接合面が水分を吸わないよう湿潤状態にしておく。記述二。記述四、は適当であるため。記述二。記述四、の組合せが正解です。",
+      "say": "接着剤は安全データシートに従って扱います。鉄筋を差し込んで継手の中をモルタルで埋める工法では、差した長さと中が計画どおり埋まったかを確認します。また、鋼材で部材を引き寄せるのは接着剤が固まる前です。モルタルを打ち込む接合面は先に湿らせます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -144,7 +144,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、誤りです。記述一、は、接着剤が硬化した後ではなく硬化前、可使時間内、に緊張、圧着すべきです。記述三、は、接合面を乾燥状態ではなく湿潤状態にしておくべきです。",
+      "say": "記述1と3の組です。接着剤が固まってから締めつける1と、モルタルなどを入れる前に面を乾かす3は、どちらも時期や状態が逆です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -155,7 +155,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、誤りです。記述二、は適当だが。記述一、の硬化後に緊張するという手順と。記述三、の接合面を乾燥させるという処置はいずれも不適当です。",
+      "say": "記述1、2、3の組です。安全データシートに従う2は適当ですが、圧着時期が硬化後の1と、接合面を乾かす3は誤りです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -166,7 +166,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、誤りです。記述二。記述四、は適当だが。記述三、は不適当です。接合面が乾燥していると打ち込んだモルタルの水分が吸われるため、事前に吸水させて湿潤状態にしておく必要がある。",
+      "say": "記述2、3、4の組です。3のように接合面が乾いていると、打った材料の水分を吸ってしまいます。事前にその面を湿らせます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -177,7 +177,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "記述二。記述四、は適当であるため。記述二。記述四、の組合せが正解です。",
+      "say": "工場などで先に作った部材をつなぐには、接着剤の時間、接合面の状態、継手の充塡を確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -191,7 +191,7 @@
       "verdict": "incorrect",
       "judgement_span": "①③",
       "error_span": "①③",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -207,7 +207,7 @@
       "verdict": "incorrect",
       "judgement_span": "①②③",
       "error_span": "①②③",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -215,7 +215,7 @@
       "verdict": "incorrect",
       "judgement_span": "②③④",
       "error_span": "②③④",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -269,6 +269,31 @@
       "literal": "・",
       "meaning": "記述の区切りまたは記号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "部材の接合で確かめること",
+      "rows": [
+        [
+          "圧着",
+          "接着剤が硬化する前"
+        ],
+        [
+          "安全対策",
+          "安全データシートに従う"
+        ],
+        [
+          "打込み前",
+          "接合面を湿らせる"
+        ],
+        [
+          "モルタル充塡継手",
+          "鉄筋の挿入長さと充塡を確認"
+        ]
+      ]
     }
   ]
 }

@@ -144,7 +144,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エム添字ビーイコールマイナスダブリューかけるエルの二乗割る2です。",
+      "say": "正解は3番。ビーの曲げモーメントは、マイナス、ダブリューエルの2乗割る2です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -155,7 +155,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "長さエルの全長に作用する等分布荷重の合力はダブリューかけるエルで、その作用点はビーからエル割る2の位置にある。したがって、固定端ビーの曲げモーメントの大きさはダブリューかけるエルかけるエル割る2イコールダブリューかけるエルの二乗割る2となり、設問の符号の約束に従ってエム添字ビーイコールマイナスダブリューかけるエルの二乗割る2が正しい。",
+      "say": "マイナス、ダブリューエルの2乗割る2です。長さエルに1メートルあたりダブリューの力がかかるので、全体はダブリュー掛けるエルです。均等にかかる力の中心は、固定端からエルの半分です。力と距離を掛けます。設問の反時計回りを正とした固定端のモーメントは、支える向きが時計回りなので負です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -166,7 +166,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、マイナスダブリューかけるエルの二乗は、合力ダブリューかけるエルのアーム長をエル割る2ではなくエルとして計算した値で誤りです。等分布荷重の合力は分布の中央に作用するため、アーム長はエル割る2であり、モーメントの大きさはダブリューかけるエルの二乗割る2となります。",
+      "say": "マイナスダブリューエルの2乗です。距離を全長にしていますが、合力がかかるのは中央です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -177,7 +177,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、マイナスダブリューかけるエルは、等分布荷重の合力、ケーエヌ等の力の次元、そのもので、アーム長を掛けていないため誤りです。曲げモーメントは力かける距離の次元が必要であり、正しくはダブリューかけるエルかけるエル割る2です。",
+      "say": "マイナスダブリューエルです。これは力の大きさに当たります。曲げにはさらに距離が必要です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -188,7 +188,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、マイナスダブリューかけるエル割る2は、合力ダブリューかけるエルを2で割っただけで距離を掛けていないため、モーメントの次元にならず誤りです。正しくは合力ダブリューかけるエルにアーム長エル割る2を掛けたダブリューかけるエルの二乗割る2です。",
+      "say": "マイナスダブリューエル割る2です。力を半分にするのでなく、合力には全長を使い、距離のほうを半分にします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -199,7 +199,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "等分布荷重の合力は荷重が分布する区間の中央に作用します。",
+      "say": "均等な荷重は、合計を中央の一点に置き換えます。固定端からその点までの距離を掛けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -212,7 +212,7 @@
       "verdict": "incorrect",
       "judgement_span": "MB＝－wL²",
       "error_span": "MB＝－wL²",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -220,7 +220,7 @@
       "verdict": "incorrect",
       "judgement_span": "MB＝－wL",
       "error_span": "MB＝－wL",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -236,7 +236,7 @@
       "verdict": "incorrect",
       "judgement_span": "MB＝－wL／2",
       "error_span": "MB＝－wL／2",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     }
   ],
@@ -317,6 +317,42 @@
       "literal": "）",
       "meaning": "書式または区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "片持梁の固定端の曲げ",
+      "rows": [
+        [
+          "等分布荷重の合力",
+          "wL"
+        ],
+        [
+          "固定端から合力まで",
+          "L/2"
+        ],
+        [
+          "曲げモーメント",
+          "−wL × L/2 = −wL²/2"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "梁の長さ",
+          "L m"
+        ],
+        [
+          "1 m あたりの荷重",
+          "w kN/m"
+        ],
+        [
+          "正の向き",
+          "反時計回り"
+        ]
+      ]
     }
   ]
 }

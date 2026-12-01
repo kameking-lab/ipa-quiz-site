@@ -144,7 +144,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。ア、ウ、イ、エです。",
+      "say": "正解は1番。応力の小さい順は、ア、ウ、イ、エです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -155,7 +155,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "荷重ピーが同じなので、シグマイコールピー割るエーの応力は断面積の小さい部材ほど大きくなる。断面積はおよそア40000平方ミリメートル、ウ20000平方ミリメートル、イ7600平方ミリメートル、エ約6000平方ミリメートルの順に小さくなります。よって応力の小さい順はア、ウ、イ、エです。",
+      "say": "ア、ウ、イ、エです。どの部材も力はピーなので、断面積が広いほど同じ力を広い面で支え、応力は小さくなります。辺や高さは200ミリメートルです。中実の正方形は40000平方ミリメートル、中実の三角形は半分です。厚さ10ミリメートルの中空の正方形は、40000から180の2乗を引きます。中空の三角形は、枠の面積がそれより小さくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -166,7 +166,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、この並びは応力の大きい順であり、設問の小さい順とは逆です。中空三角形のエは断面積が最も小さく、応力が最大となるため、先頭には来ない。",
+      "say": "エ、ウ、イ、アです。中空の三角形エは面積が最小なので、応力では最後です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -177,7 +177,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、イとウの順序が誤りです。中空正方形のイは7600平方ミリメートルで、中実三角形のウの20000平方ミリメートルより断面積が小さく、応力はウより大きい。そのためウが先に来なければならない。",
+      "say": "ア、イ、ウ、エです。イの面積は7600、ウは20000平方ミリメートルなので、ウの応力が小さく先です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -188,7 +188,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、大小の向きが逆であり、イとウの相対順序も誤りです。応力の小さい順では断面積最大の中実正方形アが先頭に来る。",
+      "say": "エ、イ、ウ、アです。これは面積が小さいものから並べた順で、応力の小さい順とは逆です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -199,7 +199,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "同じ荷重なら、断面積が大きいほど軸方向応力は小さくなります。",
+      "say": "力が同じなら、応力を小さい順にするには、材料のある断面積を大きい順にします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -220,7 +220,7 @@
       "verdict": "incorrect",
       "judgement_span": "（エ）―（ウ）―（イ）―（ア）",
       "error_span": "（エ）―（ウ）―（イ）―（ア）",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -228,7 +228,7 @@
       "verdict": "incorrect",
       "judgement_span": "（ア）―（イ）―（ウ）―（エ）",
       "error_span": "（ア）―（イ）―（ウ）―（エ）",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -236,7 +236,7 @@
       "verdict": "incorrect",
       "judgement_span": "（エ）―（イ）―（ウ）―（ア）",
       "error_span": "（エ）―（イ）―（ウ）―（ア）",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     }
   ],
@@ -327,6 +327,46 @@
       "literal": "/",
       "meaning": "除算",
       "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "断面積から軸方向応力を比べる",
+      "rows": [
+        [
+          "ア 中実正方形",
+          "200² = 40,000 mm²"
+        ],
+        [
+          "ウ 中実三角形",
+          "200 × 200/2 = 20,000 mm²"
+        ],
+        [
+          "イ 中空正方形",
+          "200² − 180² = 7,600 mm²"
+        ],
+        [
+          "エ 中空三角形",
+          "イより断面積が小さく、応力が最大"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "辺・高さ a",
+          "200 mm"
+        ],
+        [
+          "中空部材の厚さ",
+          "10 mm"
+        ],
+        [
+          "荷重",
+          "P、全て同じ"
+        ]
+      ]
     }
   ]
 }

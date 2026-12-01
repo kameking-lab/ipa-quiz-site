@@ -113,7 +113,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。切羽土圧や水圧等の外力に対してチャンバー圧が小さい場合には地盤隆起が、大きい場合には地盤沈下が生じるため、外力に見合うチャンバー圧の管理を行わなければならない、という選択肢です。",
+      "say": "正解は3番。チャンバー圧が低過ぎると沈下し、高過ぎると隆起します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "外力に対してチャンバー圧が小さいと切羽側へ土が押し出されて地盤沈下が生じ、大きすぎると地盤を押し上げて隆起が生じる。記述は沈下と隆起を逆にしているため、適当でない。",
+      "say": "圧力が小さいと隆起し、大きいと沈下するという記述です。シールドの切羽は、トンネルを掘り進む前面です。前面を支えるチャンバーの圧力が足りないと、周りの土が内側へ動き、地表は下がります。強過ぎると土を押し、地表は上がります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。正しい記述です。泥水式シールドでは、加圧した泥水で切羽を安定させる。このため、泥水品質の調整、切羽泥水圧の管理、掘削土量の管理を慎重に行う必要がある。",
+      "say": "泥水で前面を支える方式では、泥水の品質と圧力、掘り取った土の量を管理します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。正しい記述です。セグメントは所定の内空を確保するよう正確かつ堅固に組み立てる。目開きや目違いは漏水や強度低下の原因となるため、精度の高い管理が求められる。",
+      "say": "セグメントはトンネルの壁を組む部材です。隙間や段差を抑え、必要な内側の広さを確保します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。正しい記述です。トンネル中心線上とその両側に測点を設けて水準測量を行えば、掘進に伴う地盤変位を把握できます。その結果を後続区間の掘進管理に反映させ、変位の低減を図る。",
+      "say": "中心線とその両側の高さを測ります。地面の変化を調べ、先の区間の管理に生かします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -164,7 +164,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "記述は沈下と隆起を逆にしているため、適当でない。",
+      "say": "掘る前面では、地盤や地下水が押す力と、機械が支える力をつり合わせます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -177,7 +177,7 @@
       "verdict": "incorrect",
       "judgement_span": "泥水式シールド工法において，切羽の安定を図るためには，泥水品質の調整及び切羽泥水圧と掘削土量管理を慎重に行わなければならない。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "セグメントの組立は，所定の内空を確保するために正確かつ堅固に施工し，セグメントの目開きや目違い等の防止について，精度の高い管理を行う。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -201,8 +201,25 @@
       "verdict": "incorrect",
       "judgement_span": "地盤変位の低減を図るため，掘進時にトンネル中心線上とその両側の範囲に測点を設けて水準測量を行い，測量結果を後続区間の施工管理に活用する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "シールドのチャンバー圧と地表",
+      "rows": [
+        [
+          "圧力が不足",
+          "土が掘削側に動き、地表が沈下"
+        ],
+        [
+          "圧力が過大",
+          "土を押し、地表が隆起"
+        ]
+      ]
     }
   ]
 }

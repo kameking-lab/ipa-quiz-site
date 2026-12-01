@@ -117,7 +117,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。粗骨材として用いる砕石は、吸水率が5パーセント以下である、という選択肢です。",
+      "say": "正解は1番。コンクリート用砕石の吸水率は3.0パーセント以下です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "コンクリート用砕石の吸水率の規格値は3点0パーセント以下であり、5パーセント以下とする記述は誤りです。したがって、砕石の吸水率を5パーセント以下とする記述が適当でないものです。",
+      "say": "砕石の吸水率が5パーセント以下だという記述です。吸水率は、乾いた石が水を吸って質量がどれだけ増えるかです。すき間の多い石は水を吸いやすく、耐久性に影響します。対象の砕石の規格では、上限は3.0パーセントです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、コンクリート用の砂利は、一般に絶乾密度2点5グラム毎立方センチメートル以上のものが求められる。密度の小さい骨材は多孔質で、強度や耐久性が劣るおそれがある。",
+      "say": "砂利の絶乾密度は一般に2.5グラム毎立方センチメートル以上です。絶乾は水分を取り除いた状態です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -150,7 +150,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、舗装コンクリートは交通荷重によるすりへりを受けるため、粗骨材の耐摩耗性はロサンゼルス試験機によるすりへり試験で評価する。",
+      "say": "ロサンゼルス試験機で舗装用骨材のすり減りを測れます。車が通る舗装では摩耗への強さが必要です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -160,7 +160,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、硫酸ナトリウムによる安定性試験は、結晶圧で骨材が崩壊する程度を調べる試験です。凍結融解の繰返しに対する骨材の抵抗性を判定する目安として用いられる。",
+      "say": "硫酸ナトリウムを使う安定性試験は、すき間で結晶ができたときの崩れから、凍結や融解に対する強さの目安を得ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "したがって、砕石の吸水率を5パーセント以下とする記述が適当でないものです。",
+      "say": "石が水を吸う割合、乾いた密度、すり減りや凍結への抵抗は、それぞれ別に評価します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "粗骨材として用いる砂利は，一般に絶乾密度が 2.5 g/cm³ 以上である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -200,7 +200,7 @@
       "verdict": "incorrect",
       "judgement_span": "舗装コンクリートに用いる粗骨材の品質を評価する試験方法として，ロサンゼルス試験機による粗骨材のすりへり試験がある。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -208,7 +208,7 @@
       "verdict": "incorrect",
       "judgement_span": "凍結融解の繰返しに対する骨材の抵抗性を評価する試験方法として，硫酸ナトリウムによる骨材の安定性試験がある。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -227,6 +227,31 @@
       "literal": ".",
       "meaning": "小数点",
       "reading": "点"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "コンクリート用の粗骨材の確認",
+      "rows": [
+        [
+          "砕石の吸水率",
+          "3.0%以下"
+        ],
+        [
+          "砂利の絶乾密度",
+          "一般に2.5 g/cm³以上"
+        ],
+        [
+          "すり減り",
+          "ロサンゼルス試験"
+        ],
+        [
+          "凍結融解への抵抗",
+          "硫酸ナトリウムによる安定性試験"
+        ]
+      ]
     }
   ]
 }
