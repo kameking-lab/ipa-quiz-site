@@ -1,0 +1,364 @@
+{
+  "question_id": "kenchikushi1-2025-annual-kozo-q29",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2025-1st-gakka4_5.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2025-1st-gokakukijun.pdf",
+    "law_reference_date": "2025-01-01"
+  },
+  "original": {
+    "prompt": "鋼材に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [
+      "法令は出題時点に基づく。指定された省エネ関連改正法令（令和4年法律第69号・令和6年政令第172号・令和6年国土交通省令第68号）については2025-04-01現在の施行規定を適用する例外あり。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "シャルピー衝撃試験の吸収エネルギーが大きい鋼材を使用することは、溶接部の脆性的破壊を防ぐために有効である。"
+      },
+      {
+        "label_official": "2",
+        "text": "板厚40 mm以下の建築構造用圧延鋼材SN490 Bについて、基準強度Fは325 N／mm²であり、短期荷重に対する許容引張応力度はこれに等しい。"
+      },
+      {
+        "label_official": "3",
+        "text": "建築構造用圧延鋼材SN400 の鋼板の厚さのマイナス許容差は、一般構造用圧延鋼材SS400 と同じである。"
+      },
+      {
+        "label_official": "4",
+        "text": "リン（P）は鋼材及び溶接部の靱性を劣化させ、硫黄（S）は鋼の延性や靱性に悪影響を及ぼすので、これらの含有量が少ない鋼材を使用することが望ましい。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "鋼材について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q29.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問29。鋼材。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q29.02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "法令は出題時点に基づく。指定された省エネ関連改正法令、令和4年法律第69号、令和6年政令第172号、令和6年国土交通省令第68号、については2025 引く 04 引く 01現在の施行規定を適用する例外あり。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q29.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "鋼材に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q29.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。シャルピー衝撃試験の吸収エネルギーが大きい鋼材を使用することは、溶接部の脆性的破壊を防ぐために有効である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q29.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。板厚40 ミリメートル以下の建築構造用圧延鋼材SN490 ビーについて、基準強度エフは325 エヌ 割る 平方ミリメートルであり、短期荷重に対する許容引張応力度はこれに等しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q29.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。建築構造用圧延鋼材SN400 の鋼板の厚さのマイナス許容差は、一般構造用圧延鋼材SS400 と同じである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q29.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。リン、ピー、は鋼材及び溶接部の靱性を劣化させ、硫黄、エス、は鋼の延性や靱性に悪影響を及ぼすので、これらの含有量が少ない鋼材を使用することが望ましい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q29.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "鋼材について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q29.09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。建築構造用圧延鋼材SN400 の鋼板の厚さのマイナス許容差は、一般構造用圧延鋼材SS400 と同じである。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q29.10",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "ここでいう応力度は、断面の単位面積にかかる力です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q29.11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、建築構造用圧延鋼材SN400 の鋼板の厚さのマイナス許容差は、一般構造用圧延鋼材SS400 と同じである、という内容でした。SN材の板厚のマイナス許容差は原則0.3ミリメートルと厳しく管理され、一般構造用SS材と同じではない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q29.12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、シャルピー衝撃試験の吸収エネルギーが大きい鋼材を使用することは、溶接部の脆性的破壊を防ぐために有効である、という内容でした。シャルピー吸収エネルギーが大きいことは靱性が高い目安であり、溶接接合部の脆性破壊防止に有効です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q29.13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、板厚40 ミリメートル以下の建築構造用圧延鋼材SN490 ビーについて、基準強度エフは325 エヌ 割る 平方ミリメートルであり、という内容でした。板厚40ミリメートル以下のSN490ビーの基準強度エフは325ニュートン、平方ミリメートルであり、短期許容引張応力度もこの値を用いる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q29.14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、リン、ピー、は鋼材及び溶接部の靱性を劣化させ、硫黄、エス、は鋼の延性や靱性に悪影響を及ぼすので、という内容でした。リンは低温靱性、硫黄は延性、靱性等を損なうため、溶接性や変形能力を確保する上で含有量を制限する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q29.15",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "SN材の板厚のマイナス許容差は原則0.3ミリメートルと厳しく管理され、一般構造用SS材と同じではない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "シャルピー衝撃試験の吸収エネルギーが大きい鋼材を使用することは、溶接部の脆性的破壊を防ぐために有効である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q29.12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "板厚40 mm以下の建築構造用圧延鋼材SN490 Bについて、基準強度Fは325 N／mm²であり",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q29.13"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "建築構造用圧延鋼材SN400 の鋼板の厚さのマイナス許容差は、一般構造用圧延鋼材SS400 と同じである",
+      "error_span": "建築構造用圧延鋼材SN400 の鋼板の厚さのマイナス許容差は、一般構造用圧延鋼材SS400 と同じである",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q29.11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "リン（P）は鋼材及び溶接部の靱性を劣化させ、硫黄（S）は鋼の延性や靱性に悪影響を及ぼすので",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q29.14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "-",
+      "meaning": "減算",
+      "reading": "引く"
+    },
+    {
+      "literal": "(令和4年法律第69号・令和6年政令第172号・令和6年国土交通省令第68号)",
+      "meaning": "補足を区切って読む",
+      "reading": "令和4年法律第69号・令和6年政令第172号・令和6年国土交通省令第68号"
+    },
+    {
+      "literal": "・",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "²",
+      "meaning": "指数",
+      "reading": "の2乗"
+    },
+    {
+      "literal": "mm",
+      "meaning": "単位",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "mmの2乗",
+      "meaning": "単位",
+      "reading": "平方ミリメートル"
+    },
+    {
+      "literal": "/",
+      "meaning": "除算または単位当たり",
+      "reading": "割る"
+    },
+    {
+      "literal": "B",
+      "meaning": "文字の読み方",
+      "reading": "ビー"
+    },
+    {
+      "literal": "F",
+      "meaning": "文字の読み方",
+      "reading": "エフ"
+    },
+    {
+      "literal": "N",
+      "meaning": "文字の読み方",
+      "reading": "エヌ"
+    },
+    {
+      "literal": "P",
+      "meaning": "文字の読み方",
+      "reading": "ピー"
+    },
+    {
+      "literal": "S",
+      "meaning": "文字の読み方",
+      "reading": "エス"
+    },
+    {
+      "literal": "(ピー)",
+      "meaning": "補足を区切って読む",
+      "reading": "ピー"
+    },
+    {
+      "literal": "(エス)",
+      "meaning": "補足を区切って読む",
+      "reading": "エス"
+    },
+    {
+      "literal": "「",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "書式",
+      "reading": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q29.10",
+      "kind": "term_list",
+      "title": "鋼材の用語",
+      "rows": [
+        [
+          "応力度",
+          "断面の単位面積にかかる力です"
+        ]
+      ]
+    },
+    {
+      "after_segment": "q29.11",
+      "kind": "compare",
+      "title": "鋼材",
+      "rows": [],
+      "error_span": "建築構造用圧延鋼材SN400 の鋼板の厚さのマイナス許容差は、一般構造用圧延鋼材SS400 と同じである",
+      "caption": "SN材の板厚のマイナス許容差は原則0.3mmと厳しく管理され"
+    }
+  ]
+}

@@ -1,0 +1,411 @@
+{
+  "question_id": "kenchikushi1-2025-annual-kozo-q4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2025-1st-gakka4_5.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2025-1st-gokakukijun.pdf",
+    "law_reference_date": "2025-01-01"
+  },
+  "original": {
+    "prompt": "図のような、柱と梁が剛接合された２階と、柱頭及び柱脚がピン接合され、筋かいを有する１階からなる架構が、水平荷重3P及びPを受けている。次の記述のうち、誤っているものはどれか。ただし、部材は等質等断面で伸縮はないものとし、部材の自重は無視する。",
+    "conditions": [
+      "法令は出題時点に基づく。指定された省エネ関連改正法令（令和4年法律第69号・令和6年政令第172号・令和6年国土交通省令第68号）については2025-04-01現在の施行規定を適用する例外あり。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "部材のせん断力の大きさの比は、柱Ａ：梁Ｂ＝４：３である。"
+      },
+      {
+        "label_official": "2",
+        "text": "柱の曲げモーメントの大きさの最大値と、梁の曲げモーメントの大きさの最大値は等しい。"
+      },
+      {
+        "label_official": "3",
+        "text": "1 階柱の軸力の大きさの比は、柱Ｃ：柱Ｄ＝３：10 である。"
+      },
+      {
+        "label_official": "4",
+        "text": "筋かいEの引張り軸力は、5Pである。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "構造について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q4.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。構造。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "法令は出題時点に基づく。指定された省エネ関連改正法令、令和4年法律第69号、令和6年政令第172号、令和6年国土交通省令第68号、については2025 引く 04 引く 01現在の施行規定を適用する例外あり。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のような、柱と梁が剛接合された2階と、柱頭及び柱脚がピン接合され、筋かいを有する1階からなる架構が、水平荷重3ピー及びピーを受けている。次の記述のうち、誤っているものはどれか。ただし、部材は等質等断面で伸縮はないものとし、部材の自重は無視する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.05",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "公式原図、幅4メートル、各階3メートルの架構、上階剛接合、下階柱頭、柱脚ピン。上階に3ピー、1階柱頭にピー。左下から右上への筋かいイー、上階柱エー、梁ビー、下階柱シー、ディー。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.06",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。部材のせん断力の大きさの比は、柱エー、梁ビー イコール 4、3である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q4.07",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。柱の曲げモーメントの大きさの最大値と、梁の曲げモーメントの大きさの最大値は等しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q4.08",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。1 階柱の軸力の大きさの比は、柱シー、柱ディー イコール 3、10 である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q4.09",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。筋かいイーの引張り軸力は、5ピーである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q4.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "構造について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.11",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。1 階柱の軸力の大きさの比は、柱シー、柱ディー イコール 3、10 である。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q4.12",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "計算に使う条件を整理します。2、1、3。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、1 階柱の軸力の大きさの比は、柱シー、柱ディー イコール 3、10 である、という内容でした。全体の転倒モーメントは3ピー 掛ける 6 足す ピー 掛ける 3 イコール 21ピーで、支点鉛直反力は プラスマイナス 21ピー 割る 4。筋かいの鉛直分力は3ピーであり、柱シーは引張9ピー 割る 4、柱ディーは圧縮21ピー 割る 4となる。したがって軸力の大きさの比シー、ディーは3、7であり、3、10ではない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q4.14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、部材のせん断力の大きさの比は、柱エー、梁ビー イコール 4、3である、という内容でした。2階左右柱のせん断力は各3ピー 割る 2。柱端モーメントは9ピー 割る 4、梁端のせん断力は9ピー 割る 8となり、柱エー、梁ビー イコール 4、3。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q4.15",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、柱の曲げモーメントの大きさの最大値と、梁の曲げモーメントの大きさの最大値は等しい、という内容でした。剛接合の節点に外力モーメントがないため、柱端と梁端の曲げモーメントは釣り合い、最大値の大きさも等しい。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q4.16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、筋かいイーの引張り軸力は、5ピーである、という内容でした。1階層せん断力は4ピーで、筋かいは水平4、鉛直3の3、4、5の傾き。水平分力4ピーに対して引張軸力は5ピーとなる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q4.17",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "したがって軸力の大きさの比シー、ディーは3、7であり、3、10ではない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "部材のせん断力の大きさの比は、柱Ａ：梁Ｂ＝４：３である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q4.14"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "柱の曲げモーメントの大きさの最大値と、梁の曲げモーメントの大きさの最大値は等しい",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q4.15"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "1 階柱の軸力の大きさの比は、柱Ｃ：柱Ｄ＝３：10 である",
+      "error_span": "1 階柱の軸力の大きさの比は、柱Ｃ：柱Ｄ＝３：10 である",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q4.13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "筋かいEの引張り軸力は、5Pである",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q4.16"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "-",
+      "meaning": "減算",
+      "reading": "引く"
+    },
+    {
+      "literal": "(令和4年法律第69号・令和6年政令第172号・令和6年国土交通省令第68号)",
+      "meaning": "補足を区切って読む",
+      "reading": "令和4年法律第69号・令和6年政令第172号・令和6年国土交通省令第68号"
+    },
+    {
+      "literal": "・",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "P",
+      "meaning": "文字の読み方",
+      "reading": "ピー"
+    },
+    {
+      "literal": "m",
+      "meaning": "単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "E",
+      "meaning": "文字の読み方",
+      "reading": "イー"
+    },
+    {
+      "literal": "A",
+      "meaning": "文字の読み方",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "文字の読み方",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "文字の読み方",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "文字の読み方",
+      "reading": "ディー"
+    },
+    {
+      "literal": ":",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "=",
+      "meaning": "演算・範囲・記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "×",
+      "meaning": "演算・範囲・記号",
+      "reading": "掛ける"
+    },
+    {
+      "literal": "+",
+      "meaning": "演算・範囲・記号",
+      "reading": "足す"
+    },
+    {
+      "literal": "±",
+      "meaning": "演算・範囲・記号",
+      "reading": "プラスマイナス"
+    },
+    {
+      "literal": "/",
+      "meaning": "除算または単位当たり",
+      "reading": "割る"
+    },
+    {
+      "literal": "「",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "書式",
+      "reading": ""
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "imageUrls": [
+        "/images/questions/batch2/a53c17e81d80065fe505b8e008fd88391a12c36f06d2c85339b6e95ff6149c18.png"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/batch2/a53c17e81d80065fe505b8e008fd88391a12c36f06d2c85339b6e95ff6149c18.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q4.12",
+        "q4.13"
+      ],
+      "kind": "calc",
+      "title": "構造の計算",
+      "rows": [
+        [
+          "手順1",
+          "全体の転倒モーメントは3P×6+P×3=21Pで、支点鉛直反力は±21P/4"
+        ]
+      ],
+      "progressive": false,
+      "caption": "したがって軸力の大きさの比C:Dは3:7であり、3:10ではない",
+      "pinned_numbers": [
+        "2",
+        "1",
+        "3"
+      ]
+    }
+  ]
+}

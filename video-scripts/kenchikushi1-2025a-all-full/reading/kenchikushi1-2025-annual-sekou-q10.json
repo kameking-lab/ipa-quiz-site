@@ -1,0 +1,457 @@
+{
+  "question_id": "kenchikushi1-2025-annual-sekou-q10",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2025-1st-gakka4_5.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2025-1st-gokakukijun.pdf",
+    "law_reference_date": "2025-01-01"
+  },
+  "original": {
+    "prompt": "表は、コンクリートの計画調合において使用する材料の絶対容積及び質量を記号で表したものである。この表の材料を使用したコンクリートに関する次の記述のうち、最も不適当なものはどれか。ただし、細骨材及び粗骨材は、表面乾燥飽水状態とする。",
+    "conditions": [
+      "法令は出題時点に基づく。指定された省エネ関連改正法令（令和4年法律第69号・令和6年政令第172号・令和6年国土交通省令第68号）については2025-04-01現在の施行規定を適用する例外あり。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "細骨材率（％）は、C/(C＋D)×100である。"
+      },
+      {
+        "label_official": "2",
+        "text": "空気量（％）は、{1,000－(E＋F＋G＋H)}/1,000×100である。"
+      },
+      {
+        "label_official": "3",
+        "text": "細骨材の表乾密度（g／cm³）は、G/Cである。"
+      },
+      {
+        "label_official": "4",
+        "text": "水セメント比（％）は、E/F×100である。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "表の材料を使用したコンクリートについて、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q10.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。表の材料を使用したコンクリート。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "法令は出題時点に基づく。指定された省エネ関連改正法令、令和4年法律第69号、令和6年政令第172号、令和6年国土交通省令第68号、については2025 引く 04 引く 01現在の施行規定を適用する例外あり。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "表は、コンクリートの計画調合において使用する材料の絶対容積及び質量を記号で表したものである。この表の材料を使用したコンクリートに関する次の記述のうち、最も不適当なものはどれか。ただし、細骨材及び粗骨材は、表面乾燥飽水状態とする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.05",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "公式原表、水、セメント、細骨材、粗骨材の絶対容積エル 割る 立方メートルがエー、ビー、シー、ディー、質量キログラム、立方メートルがイー、エフ、ジー、エイチ。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.06",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。細骨材率、 パーセント 、は、シー 割る 、シー 足す ディー、 掛ける 100である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q10.07",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。空気量、 パーセント 、は、1000 引く 、イー 足す エフ 足す ジー 足す エイチ、割る 1000 掛ける 100である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q10.08",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。細骨材の表乾密度、グラム、立方センチメートル、は、ジー 割る シーである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q10.09",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。水セメント比、 パーセント 、は、イー 割る エフ 掛ける 100である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q10.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "表の材料を使用したコンクリートについて、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.11",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。空気量、 パーセント 、は、1000 引く 、イー 足す エフ 足す ジー 足す エイチ、割る 1000 掛ける 100である。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q10.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、空気量、 パーセント 、は、1000 引く 、イー 足す エフ 足す ジー 足す エイチ、割る 1000 掛ける 100である、という内容でした。空気量は1立方メートル中の絶対容積の残りから求めるため、1000 引く 、エー 足す ビー 足す シー 足す ディー、割る 1000 掛ける 100。質量イー 足す エフ 足す ジー 足す エイチを用いてはならない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q10.13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、細骨材率、 パーセント 、は、シー 割る 、シー 足す ディー、 掛ける 100である、という内容でした。細骨材率は全骨材の絶対容積に占める細骨材の割合なので、シー 割る 、シー 足す ディー、 掛ける 100で求める。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q10.14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、細骨材の表乾密度、グラム、立方センチメートル、は、ジー 割る シーである、という内容でした。細骨材の表乾質量ジーを絶対容積シーで除す。キログラム 割る エルは数値としてジー 割る 立方センチメートルと等しいので、表乾密度はジー 割る シーです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q10.15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、水セメント比、 パーセント 、は、イー 割る エフ 掛ける 100である、という内容でした。水セメント比は水とセメントの質量比であり、イー 割る エフ 掛ける 100となる。絶対容積比エー 割る ビーではない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q10.16",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "質量イー 足す エフ 足す ジー 足す エイチを用いてはならない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "細骨材率（％）は、C/(C＋D)×100である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q10.13"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "空気量（％）は、{1,000－(E＋F＋G＋H)}/1,000×100である",
+      "error_span": "空気量（％）は、{1,000－(E＋F＋G＋H)}/1,000×100である",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q10.12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "細骨材の表乾密度（g／cm³）は、G/Cである",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q10.14"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "水セメント比（％）は、E/F×100である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q10.15"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "-",
+      "meaning": "減算",
+      "reading": "引く"
+    },
+    {
+      "literal": "(令和4年法律第69号・令和6年政令第172号・令和6年国土交通省令第68号)",
+      "meaning": "補足を区切って読む",
+      "reading": "令和4年法律第69号・令和6年政令第172号・令和6年国土交通省令第68号"
+    },
+    {
+      "literal": "・",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "³",
+      "meaning": "指数",
+      "reading": "の3乗"
+    },
+    {
+      "literal": "mの3乗",
+      "meaning": "単位",
+      "reading": "立方メートル"
+    },
+    {
+      "literal": "kg",
+      "meaning": "単位",
+      "reading": "キログラム"
+    },
+    {
+      "literal": "/",
+      "meaning": "列の区切り",
+      "reading": ""
+    },
+    {
+      "literal": "L",
+      "meaning": "文字の読み方",
+      "reading": "エル"
+    },
+    {
+      "literal": "A",
+      "meaning": "文字の読み方",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "文字の読み方",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "文字の読み方",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "文字の読み方",
+      "reading": "ディー"
+    },
+    {
+      "literal": "E",
+      "meaning": "文字の読み方",
+      "reading": "イー"
+    },
+    {
+      "literal": "F",
+      "meaning": "文字の読み方",
+      "reading": "エフ"
+    },
+    {
+      "literal": "G",
+      "meaning": "文字の読み方",
+      "reading": "ジー"
+    },
+    {
+      "literal": "H",
+      "meaning": "文字の読み方",
+      "reading": "エイチ"
+    },
+    {
+      "literal": ":",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "%",
+      "meaning": "演算・範囲・記号",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "+",
+      "meaning": "演算・範囲・記号",
+      "reading": "足す"
+    },
+    {
+      "literal": "×",
+      "meaning": "演算・範囲・記号",
+      "reading": "掛ける"
+    },
+    {
+      "literal": "( パーセント )",
+      "meaning": "補足を区切って読む",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "(シー 足す ディー)",
+      "meaning": "補足を区切って読む",
+      "reading": "シー 足す ディー"
+    },
+    {
+      "literal": ",",
+      "meaning": "桁区切り",
+      "reading": ""
+    },
+    {
+      "literal": "(イー 足す エフ 足す ジー 足す エイチ)",
+      "meaning": "補足を区切って読む",
+      "reading": "イー 足す エフ 足す ジー 足す エイチ"
+    },
+    {
+      "literal": "{",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "}",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "g",
+      "meaning": "単位",
+      "reading": "グラム"
+    },
+    {
+      "literal": "cmの3乗",
+      "meaning": "単位",
+      "reading": "立方センチメートル"
+    },
+    {
+      "literal": "(グラム、立方センチメートル)",
+      "meaning": "補足を区切って読む",
+      "reading": "グラム、立方センチメートル"
+    },
+    {
+      "literal": "(エー 足す ビー 足す シー 足す ディー)",
+      "meaning": "補足を区切って読む",
+      "reading": "エー 足す ビー 足す シー 足す ディー"
+    },
+    {
+      "literal": "「",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "書式",
+      "reading": ""
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "imageUrls": [
+        "/images/questions/batch2/e35e948f2a8968c39820e6bc8afd411b817b707932163ec1c8d6a1cee7b50911.png"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/batch2/e35e948f2a8968c39820e6bc8afd411b817b707932163ec1c8d6a1cee7b50911.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "q10.12",
+      "kind": "compare",
+      "title": "表の材料を使用したコンクリート",
+      "rows": [],
+      "error_span": "空気量（％）は、{1,000－(E＋F＋G＋H)}/1,000×100である",
+      "caption": "空気量は1m3中の絶対容積の残りから求めるため"
+    }
+  ]
+}
