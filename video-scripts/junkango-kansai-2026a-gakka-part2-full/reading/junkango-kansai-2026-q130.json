@@ -133,7 +133,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。じゅっぷんです。",
+      "say": "分娩開始とする間隔は、二番の十分以内です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "規則的な陣痛の間隔がじゅっぷん以内になった時点で、分娩開始と判断します。",
+      "say": "二番は十分でした。エーは、ひとつの子宮収縮の始まりから、次の収縮の始まりまでの時間です。陣痛が規則的に繰り返され、その間隔が十分以内になれば分娩開始とします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "分娩開始を判断するのは、一回の陣痛の長さではなく、規則的な陣痛の周期です。",
+      "say": "陣痛が続く長さではなく、次の陣痛が始まるまでの間隔を測ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -169,7 +169,7 @@
       "error_span": "5 分",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "summary"
+        "reason-2"
       ]
     },
     {
@@ -189,7 +189,7 @@
       "error_span": "15 分",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "summary"
+        "reason-2"
       ]
     },
     {
@@ -199,7 +199,7 @@
       "error_span": "20 分",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "summary"
+        "reason-2"
       ]
     }
   ],
@@ -247,6 +247,24 @@
     {
       "claim": "分娩開始を判断するのは、一回の陣痛の長さではなく、規則的な陣痛の周期です。",
       "source": "https://www.ncchd.go.jp/hospital/pregnancy/column/oshirushi.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-2",
+      "kind": "steps",
+      "title": "陣痛の間隔と分娩開始",
+      "rows": [
+        [
+          "測る範囲",
+          "収縮開始から次の収縮開始まで"
+        ],
+        [
+          "判断",
+          "規則的な陣痛が10分以内の間隔"
+        ]
+      ],
+      "caption": "a は1回の収縮の長さではない"
     }
   ]
 }

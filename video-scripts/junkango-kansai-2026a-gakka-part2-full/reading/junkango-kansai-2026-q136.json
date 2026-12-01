@@ -107,7 +107,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。指先からの膜様落屑です。",
+      "say": "川崎病の回復期に特徴的なのは、三番の指先からの膜様落屑です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -118,7 +118,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "回復期には指先などから膜様に皮膚がむける膜様落屑が特徴的にみられます。",
+      "say": "三番は、指先からの膜様落屑でした。これは、皮膚が薄い膜のような形でむけることです。川崎病では、発熱、白目の充血、いちごのような赤い舌などが先に目立ちます。回復に向かう時期に、指先の皮がむけることがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -128,7 +128,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "川崎病では、急性期の発熱などと、回復期の指先の皮膚変化を区別します。",
+      "say": "発熱や目の充血は初めの時期、指先の皮が膜のようにむけるのは回復期の目印です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -140,20 +140,20 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "眼球結膜の充血",
-      "error_span": "眼球結膜の充血",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "summary"
+        "reason-3"
       ]
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "いちご舌",
-      "error_span": "いちご舌",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "summary"
+        "reason-3"
       ]
     },
     {
@@ -170,10 +170,10 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "発　熱",
-      "error_span": "発　熱",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "summary"
+        "reason-3"
       ]
     }
   ],
@@ -197,6 +197,27 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "四番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-3",
+        "summary"
+      ],
+      "kind": "timeline",
+      "title": "川崎病の症状と時期",
+      "rows": [
+        [
+          "急性期",
+          "発熱・白目の充血・いちご舌"
+        ],
+        [
+          "回復期",
+          "指先の皮膚が膜のようにむける"
+        ]
+      ],
+      "caption": "3番の膜様落屑は回復期"
     }
   ]
 }

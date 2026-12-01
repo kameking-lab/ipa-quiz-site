@@ -106,7 +106,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。バーンアウトです。",
+      "say": "仕事に力を注ぎ続けたあと無気力に陥る状態は、三番のバーンアウトです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -117,7 +117,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "バーンアウトは強い職務負担や献身の継続後に、情緒的消耗や意欲低下を来す状態です。",
+      "say": "三番はバーンアウトでした。燃え尽きとも呼ばれます。仕事で強い負担が続き、心の力を使い果たしたように感じ、仕事への意欲が落ちる状態です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -127,7 +127,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番について。ワーカホリックは仕事に過度に没頭する状態を指します。突然の燃え尽きによる無気力とは区別します。",
+      "say": "一番はワーカホリックでした。仕事にのめり込み、仕事を離れにくくなることです。仕事への意欲が落ちる燃え尽きとは、着目する点が異なります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番について。空の巣症候群は子どもの独立などで役割喪失感を抱く状態を指します。",
+      "say": "二番は空の巣症候群でした。子どもの独立などをきっかけに、寂しさや役割を失った感覚を覚える状態です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -147,7 +147,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番について。ドメスティックバイオレンスは配偶者・親密な関係者間の暴力であり、燃え尽きの名称ではありません。",
+      "say": "四番はドメスティックバイオレンスでした。配偶者や交際相手など、親しい関係にある人からの暴力を指す言葉です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -157,7 +157,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "バーンアウトでは、負担が続いた後に心が消耗し、意欲が低下します。",
+      "say": "バーンアウトを見分ける手がかりは、仕事の負担が長く続いた後の消耗です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -169,7 +169,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ワーカホリック",
-      "error_span": "ワーカホリック",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-1"
@@ -179,7 +179,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "空の巣症候群",
-      "error_span": "空の巣症候群",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-2"
@@ -199,7 +199,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ドメスティックバイオレンス",
-      "error_span": "ドメスティックバイオレンス",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-4"
@@ -226,6 +226,43 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "四番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-3",
+        "reason-1",
+        "reason-2",
+        "reason-4"
+      ],
+      "kind": "term_list",
+      "title": "状態を表す4つの言葉",
+      "rows": [
+        [
+          "バーンアウト",
+          "仕事で消耗して意欲が落ちる"
+        ],
+        [
+          "ワーカホリック",
+          "仕事にのめり込む"
+        ],
+        [
+          "空の巣症候群",
+          "子どもの独立などで役割を失ったと感じる"
+        ],
+        [
+          "DV",
+          "親しい関係にある人からの暴力"
+        ]
+      ],
+      "caption": "3番は仕事での燃え尽き",
+      "active": {
+        "reason-3": 0,
+        "reason-1": 1,
+        "reason-2": 2,
+        "reason-4": 3
+      }
     }
   ]
 }
