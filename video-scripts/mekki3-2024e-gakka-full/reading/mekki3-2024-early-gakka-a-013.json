@@ -1,0 +1,168 @@
+{
+  "question_id": "mekki3-2024-early-gakka-a-013",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-1-D14-%E3%82%81%E3%81%A3%E3%81%8D%EF%BC%88%E9%9B%BB%E6%B0%97%E3%82%81%E3%81%A3%E3%81%8D%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-1-D14-%E3%82%81%E3%81%A3%E3%81%8D%EF%BC%88%E9%9B%BB%E6%B0%97%E3%82%81%E3%81%A3%E3%81%8D%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "還元剤は、他の物質を還元するが、自らは酸化される。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "還元剤の働きについて、記述は正しいですか。誤りですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q13.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。還元剤の働き。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "還元剤は、他の物質を還元するが、自らは酸化される。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q13.04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q13.05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "還元剤の働きについて、記述は正しいですか。誤りですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.06",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。記述は正しいです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q13.07",
+      "role": "reason",
+      "source_ref": "choices[○]",
+      "say": "記述では、「還元剤は、他の物質を還元するが、自らは酸化される」とありました。還元剤は相手に電子を与えて還元させ、自身は電子を失って酸化されます。相手の反応と自分の反応は、還元と酸化で対になっています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q13.08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "相手の反応と自分の反応は、還元と酸化で対になっています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "正しい（○）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q13.07"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "誤り（×）",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q13.07"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q13.07",
+        "q13.08"
+      ],
+      "kind": "table",
+      "title": "還元剤の働き",
+      "rows": [
+        [
+          "判定",
+          "正しい"
+        ],
+        [
+          "根拠",
+          "還元剤は相手に電子を与えて還元させ、自身は電子を失って酸化されます"
+        ],
+        [
+          "条件",
+          "相手の反応と自分の反応は、還元と酸化で対になっています"
+        ]
+      ],
+      "caption": "還元剤の働きの判断材料"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "正しい",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "誤り",
+      "reading": "ばつ"
+    }
+  ]
+}

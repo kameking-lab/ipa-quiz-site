@@ -1,0 +1,186 @@
+{
+  "question_id": "mekki3-2024-early-gakka-a-012",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-1-D14-%E3%82%81%E3%81%A3%E3%81%8D%EF%BC%88%E9%9B%BB%E6%B0%97%E3%82%81%E3%81%A3%E3%81%8D%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-1-D14-%E3%82%81%E3%81%A3%E3%81%8D%EF%BC%88%E9%9B%BB%E6%B0%97%E3%82%81%E3%81%A3%E3%81%8D%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "1kWの電熱器に交流100Vの電圧を加えると、5Aの電流が流れる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "電熱器の電力について、記述は正しいですか。誤りですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q12.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。電熱器の電力。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "1キロワットの電熱器に交流100ボルトの電圧を加えると、5アンペアの電流が流れる。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q12.04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q12.05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "電熱器の電力について、記述は正しいですか。誤りですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.06",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。記述は誤りです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q12.07",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "記述では、「1キロワットの電熱器に交流100ボルトの電圧を加えると、5アンペアの電流が流れる」とありました。条件は電熱器の電力が1キロワット、電圧が100ボルトです。1キロワットを1000ワットに直します。電熱器では、電力は電圧と電流の積と考えます。1000を100で割ると電流は10アンペアです。5アンペアなら電力は500ワットです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q12.08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "電流は、ワットにそろえた電力をボルトで表した電圧で割って求めます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "正しい（○）",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q12.07"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "誤り（×）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q12.07"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q12.07",
+        "q12.08"
+      ],
+      "kind": "calc",
+      "title": "電熱器の電力",
+      "rows": [
+        [
+          "単位の換算",
+          "1 kW = 1,000 W"
+        ],
+        [
+          "電流",
+          "1,000 W ÷ 100 V = 10 A"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "電力1 kW",
+        "電圧100 V",
+        "比較値5 A"
+      ],
+      "caption": "電熱器の電力の計算"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "kW",
+      "meaning": "数値の単位",
+      "reading": "キロワット"
+    },
+    {
+      "literal": "V",
+      "meaning": "数値の単位",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "A",
+      "meaning": "数値の単位",
+      "reading": "アンペア"
+    },
+    {
+      "literal": "○",
+      "meaning": "正しい",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "誤り",
+      "reading": "ばつ"
+    }
+  ]
+}
