@@ -1,0 +1,303 @@
+{
+  "question_id": "mokuzo-kenchikushi-2022-annual-II-q15",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/mk/mk-mondai/mk-2022-1st-gakka1_2.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/mk/mk-mondai/mk-2022-1st-gokakukijun.pdf",
+    "law_reference_date": "2022-01-01"
+  },
+  "original": {
+    "prompt": "次の建築物のうち、第一種低層住居専用地域内において、建築基準法上、新築してはならないものはどれか。ただし、特定行政庁の許可は受けないものとし、用途地域以外の地域、地区等は考慮しないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "平家建て、延べ面積300 m²の図書館"
+      },
+      {
+        "label_official": "2",
+        "text": "平家建て、延べ面積100 m²の喫茶店"
+      },
+      {
+        "label_official": "3",
+        "text": "2 階建て、延べ面積300 m²の診療所"
+      },
+      {
+        "label_official": "4",
+        "text": "2 階建て、延べ面積300 m²の共同住宅"
+      },
+      {
+        "label_official": "5",
+        "text": "2 階建て、延べ面積150 m²の事務所兼用住宅（事務所の用途に供する部分の床面積の合計が50 m²のもの）"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "次の建築物のうち、第一種低層住居専用地域内において、建築基準法上、新築してはならないものはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q15.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。低層用途制限。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の建築物のうち、第一種低層住居専用地域内において、建築基準法上、新築してはならないものはどれか。ただし、特定行政庁の許可は受けないものとし、用途地域以外の地域、地区等は考慮しないものとする。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。平家建て、延べ面積300 平方メートルの図書館。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q15.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。平家建て、延べ面積100 平方メートルの喫茶店。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q15.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。2 階建て、延べ面積300 平方メートルの診療所。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q15.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。2 階建て、延べ面積300 平方メートルの共同住宅。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q15.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。2 階建て、延べ面積150 平方メートルの事務所兼用住宅、事務所の用途に供する部分の床面積の合計が50 平方メートルのもの。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q15.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "次の建築物のうち、第一種低層住居専用地域内において、建築基準法上、新築してはならないものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。平家建て、延べ面積100 平方メートルの喫茶店。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q15.10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「平家建て、延べ面積100 平方メートルの喫茶店」という内容でした。独立した喫茶店はこの地域で許される用途に含まれない。住宅に付属する小規模な兼用用途とは扱いが異なります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q15.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「平家建て、延べ面積300 平方メートルの図書館」という内容でした。図書館は法別表第二、い、項で第一種低層住居専用地域に建築できる用途。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q15.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「2 階建て、延べ面積300 平方メートルの診療所」という内容でした。診療所は同表、い、項で認められる用途。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q15.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「2 階建て、延べ面積300 平方メートルの共同住宅」という内容でした。共同住宅もこの用途地域で認められる住宅の用途に含まれる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q15.14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「2 階建て、延べ面積150 平方メートルの事務所兼用住宅」という内容でした。事務所は兼用住宅で認められ、附属する事務所 50 平方メートル は上限内。居住部分 100 平方メートル も延べ面積の半分以上。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q15.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "住宅に付属する小規模な兼用用途とは扱いが異なります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "平家建て、延べ面積300 m²の図書館",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q15.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "平家建て、延べ面積100 m²の喫茶店",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q15.10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "2 階建て、延べ面積300 m²の診療所",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q15.12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "2 階建て、延べ面積300 m²の共同住宅",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q15.13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "2 階建て、延べ面積150 m²の事務所兼用住宅（事務所の用途に供する部分の床面積の合計が50 m²のもの）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q15.14"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "設問と解説の照合資料",
+      "source": "https://laws.e-gov.go.jp/law/325AC0000000201_20211101_503AC0000000031"
+    },
+    {
+      "claim": "設問と解説の照合資料",
+      "source": "https://laws.e-gov.go.jp/law/325CO0000000338_20211101_503CO0000000296"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q15.10",
+        "q15.15"
+      ],
+      "kind": "compare",
+      "title": "低層用途制限",
+      "rows": [
+        [
+          "1番",
+          "平家建て、延べ面積300 平方メートルの図書館"
+        ],
+        [
+          "2番",
+          "平家建て、延べ面積100 平方メートルの喫茶店"
+        ],
+        [
+          "3番",
+          "2 階建て、延べ面積300 平方メートルの診療所"
+        ],
+        [
+          "4番",
+          "2 階建て、延べ面積300 平方メートルの共同住宅"
+        ]
+      ],
+      "caption": "正解は2番"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m²",
+      "meaning": "平方メートル",
+      "reading": "平方メートル"
+    }
+  ]
+}
