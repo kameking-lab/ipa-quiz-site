@@ -1,0 +1,258 @@
+{
+  "question_id": "kyoin-osaka-2026-annual-kyotsu-22",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://kyoin-pref-osaka.com/wp/wp-content/uploads/2026/06/R09_%EF%BC%91%E6%AC%A1%E5%95%8F%E9%A1%8C%EF%BC%88%E3%83%9E%E3%82%B9%E3%82%AF%E7%89%88%EF%BC%89.pdf",
+    "answer_url": "https://kyoin-pref-osaka.com/wp/wp-content/uploads/2026/06/R09_%EF%BC%91%E6%AC%A1%E5%95%8F%E9%A1%8C%E6%AD%A3%E7%AD%94.pdf"
+  },
+  "original": {
+    "prompt": "三角形 OPQ、OPR、OQS は正三角形である。辺 OP、辺 OQ をそれぞれ６等分する点から辺PQ、辺 PR、辺 QS に平行な直線を引き、図のように領域の色分けを行った。この図において、白色の部分と色のついた部分の面積比をＸ：Ｙとしたとき、Ｘ：Ｙの比として正しいものを１～５から一つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "4：5"
+      },
+      {
+        "label_official": "2",
+        "text": "5：7"
+      },
+      {
+        "label_official": "3",
+        "text": "7：11"
+      },
+      {
+        "label_official": "4",
+        "text": "13：23"
+      },
+      {
+        "label_official": "5",
+        "text": "17：19"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "白い部分と色のついた部分の面積比として、正しいものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。正三角形の面積比。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "fig-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "三角形オーピーキュー、オーピーアール、オーキューエスは正三角形です。辺オーピーとオーキューをそれぞれ6等分する点から、辺ピーキュー、ピーアール、キューエスに平行な直線を引き、領域を色分けしています。白い部分と色のついた部分の面積比をエックス対ワイとしたとき、正しい比を1番から5番までの中から一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "fig-1",
+      "say": "中央の三角形オーピーキューは、上の頂点オーから下の底辺ピーキューへ、色付きから交互に六段です。左右の三角形は中央と辺を共有し、外側の頂点から中央に向けて、白から交互に六段です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。4対5。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。5対7。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。7対11。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。13対23。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。17対19。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "白い部分と色のついた部分の面積比として、正しいものはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。17対19です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "各正三角形を単位三角形36個に分ける。色付きは中央で1足す5足す9、両側で各3足す7足す11なので計57個、白は51個となり、51対57イコール17対19です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "帯ごとに単位三角形の個数へ換算すると、白と色付きの面積を比較できます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "4：5",
+      "error_span": "4：5",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "5：7",
+      "error_span": "5：7",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "7：11",
+      "error_span": "7：11",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "13：23",
+      "error_span": "13：23",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "17：19",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "+",
+      "meaning": "加算",
+      "reading": "足す"
+    },
+    {
+      "literal": "=",
+      "meaning": "等式",
+      "reading": "イコール"
+    },
+    {
+      "literal": "〜",
+      "meaning": "範囲",
+      "reading": "から"
+    }
+  ]
+}
