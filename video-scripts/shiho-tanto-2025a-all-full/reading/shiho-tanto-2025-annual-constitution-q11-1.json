@@ -1,0 +1,170 @@
+{
+  "question_id": "shiho-tanto-2025-annual-constitution-q11-1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.moj.go.jp/content/001443620.pdf",
+    "answer_url": "https://www.moj.go.jp/content/001444424.pdf",
+    "law_reference_date": "2025-07-20"
+  },
+  "original": {
+    "prompt": "主権に関する次のアからウまでの各記述について、ｂの見解がａの見解の批判となっている場合には１を、そうでない場合には２を選びなさい。",
+    "conditions": [
+      "ア．ａ．国民主権に基づく憲法において、独裁制を規定することは可能である。\nｂ．国民主権とは、国家権力の正当性の根拠は国民にあるとする原理である。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "批判となっている"
+      },
+      {
+        "label_official": "2",
+        "text": "批判となっていない"
+      }
+    ],
+    "answer_official_label": "2",
+    "answer_field": "1"
+  },
+  "ask": {
+    "text": "見解ビーは、見解エーの批判となっているか。1つ選べ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q11.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。主権。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "主権に関する次のアからウまでの各記述について、ビーの見解がエーの見解の批判となっている場合には1を、そうでない場合には2を選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q11.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ア、エー、国民主権に基づく憲法において、独裁制を規定することは可能である。 ビー、国民主権とは、国家権力の正当性の根拠は国民にあるとする原理である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q11.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。批判となっている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q11.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。批判となっていない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q11.06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "見解ビーは、見解エーの批判となっているか。1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.07",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は、2番、批判となっていない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q11.08",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、批判となっていないという内容でした。ビーは、国民主権を国家権力の正当性の根拠が国民にあるという原理、正当性の契機、として捉える見解です。この理解によれば、国民が正当性を与える限り権力の具体的な行使形態は問われにくく、独裁制を規定することも理論上排除されないから、ビーはエーを否定するものではなく、むしろエーと両立し、これを支える面がある。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q11.09",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ビーがエーの前提・帰結と両立するかを見極める。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "批判となっている",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q11.08"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "批判となっていない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q11.08"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q11.08"
+      ],
+      "kind": "term_list",
+      "title": "主権",
+      "rows": [
+        [
+          "2番",
+          "これを支える面がある"
+        ]
+      ]
+    }
+  ]
+}

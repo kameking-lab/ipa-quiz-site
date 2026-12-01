@@ -1,0 +1,180 @@
+{
+  "question_id": "shiho-tanto-2025-annual-criminal-law-q9-2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.moj.go.jp/content/001443622.pdf",
+    "answer_url": "https://www.moj.go.jp/content/001444426.pdf",
+    "law_reference_date": "2025-07-20"
+  },
+  "original": {
+    "prompt": "公務執行妨害罪に関するアからオまでの各記述を判例の立場に従って検討し、正しい場合には１を、誤っている場合には２を選びなさい。",
+    "conditions": [
+      "イ．甲は、通行人のバッグをひったくり窃取したが、これを目撃した制服警察官Ａから追跡されたため、逮捕を免れる目的で、Ａに対し、反抗を抑圧するに足りる程度の暴行を加えた。この場合、甲に事後強盗罪が成立するから、公務執行妨害罪は成立しない。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "正しい"
+      },
+      {
+        "label_official": "2",
+        "text": "誤っている"
+      }
+    ],
+    "answer_official_label": "2",
+    "answer_field": "2"
+  },
+  "ask": {
+    "text": "この記述は正しいか、誤っているか。1つ選べ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q9.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。公務執行妨害罪。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "公務執行妨害罪に関するアからオまでの各記述を判例の立場に従って検討し、正しい場合には1を、誤っている場合には2を選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q9.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "イ、甲は、通行人のバッグをひったくり窃取したが、これを目撃した制服警察官エーから追跡されたため、逮捕を免れる目的で、エーに対し、反抗を抑圧するに足りる程度の暴行を加えた。この場合、甲に事後強盗罪が成立するから、公務執行妨害罪は成立しない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q9.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q9.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。誤っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q9.06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいか、誤っているか。1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.07",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は、2番、誤っている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q9.08",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "法益。法律が守ろうとする利益です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、誤っているという内容でした。事後強盗罪、刑法238条、は財産犯であり、公務執行妨害罪、同法95条1項、とは保護法益を異にする。職務執行中の警察官に対する暴行は両罪に当たり、両罪が成立して観念的競合、同法54条1項前段、となる。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q9.10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "事後強盗罪、刑法238条、は財産犯であり、公務執行妨害罪、同法95条1項、とは保護法益を異にする。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "正しい",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q9.09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "誤っている",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q9.09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q9.09"
+      ],
+      "kind": "term_list",
+      "title": "公務執行妨害罪",
+      "rows": [
+        [
+          "2番",
+          "事後強盗罪(刑法238条)は財産犯であり、公務執行妨害罪(同法95条1項)とは保護法益を異にする"
+        ]
+      ]
+    }
+  ]
+}
