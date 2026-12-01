@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はイー。国民健康、栄養調査です。",
+      "say": "正解はイー。国民健康・栄養調査が毎年行われます。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "国民健康、栄養調査は毎年実施される。ほかの調査は数年ごとの周期や別の調査体系に属する。",
+      "say": "国民健康・栄養調査では、国民の体格や栄養の取り方、生活習慣などを調べます。健康増進法に基づき毎年行われます。",
       "transform_codes": [
         "format"
       ],
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。患者調査は毎年実施ではない。",
+      "say": "エーの患者調査は、医療機関を利用する患者数などを原則三年ごとに調べます。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。受療行動調査は毎年実施ではない。",
+      "say": "ビーの受療行動調査では、受診理由や満足度などを原則三年ごとに調べます。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。医療施設静態調査は毎年実施ではない。",
+      "say": "シーの医療施設静態調査は、施設や設備の状況を原則三年ごとに調べます。",
       "transform_codes": [
         "label"
       ],
@@ -171,7 +171,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディー。歯科疾患実態調査は毎年実施ではない。",
+      "say": "ディーの歯科疾患実態調査は、虫歯や残っている歯の状況などを数年おきに調べます。",
       "transform_codes": [
         "label"
       ],
@@ -181,7 +181,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "ほかの調査は数年ごとの周期や別の調査体系に属する。",
+      "say": "健康状態、食事、生活習慣の変化を把握する調査です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,7 +193,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "患者調査",
-      "error_span": "患者調査",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -201,7 +201,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "受療行動調査",
-      "error_span": "受療行動調査",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -209,7 +209,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "医療施設静態調査",
-      "error_span": "医療施設静態調査",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -217,7 +217,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "歯科疾患実態調査",
-      "error_span": "歯科疾患実態調査",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     },
@@ -228,6 +228,33 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "調査の実施間隔",
+      "rows": [
+        [
+          "国民健康・栄養調査",
+          "毎年"
+        ],
+        [
+          "患者・受療行動・医療施設静態調査",
+          "原則3年ごと"
+        ],
+        [
+          "歯科疾患実態調査",
+          "数年おき"
+        ]
+      ]
     }
   ]
 }

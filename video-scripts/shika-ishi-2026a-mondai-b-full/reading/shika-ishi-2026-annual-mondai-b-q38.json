@@ -148,7 +148,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はビー。切除口蓋隆起切除です。",
+      "say": "正解はビー。口蓋の粘膜病変と骨の隆起を切除します。",
       "transform_codes": [
         "label"
       ],
@@ -158,7 +158,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "別冊ナンバー9では口蓋中央に骨隆起がありシーティーで上顎骨と連続する。被覆粘膜の白色病変は病理上、上皮異型を疑う所見で切除対象となる。粘膜病変と刺激源の口蓋隆起をともに切除する。",
+      "say": "シーティーでは硬いふくらみが上あごの骨とつながっています。白い粘膜の組織には上皮の異型が疑われます。粘膜病変を切除し、刺激の原因となる隆起も除きます。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -169,7 +169,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。粘膜病変だけを切除しても隆起上の刺激が残る。",
+      "say": "エーでは粘膜病変だけを切るため、隆起による刺激が残ります。",
       "transform_codes": [
         "label"
       ],
@@ -179,7 +179,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。上顎部分切除は良性骨隆起に対し過大である。",
+      "say": "シーの上顎部分切除は、口蓋の骨の良性の隆起に対して範囲が広すぎます。",
       "transform_codes": [
         "label"
       ],
@@ -189,7 +189,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディー。真菌感染を示す所見がなく抗真菌薬は適さない。",
+      "say": "ディーの抗真菌薬を選ぶには、真菌感染を裏付ける所見が必要です。",
       "transform_codes": [
         "label"
       ],
@@ -199,7 +199,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イー。ステロイド外用だけでは粘膜病変、骨隆起を解決しない。",
+      "say": "イーのステロイド軟膏だけでは、粘膜の異型が疑われる病変や骨の隆起に対応できません。",
       "transform_codes": [
         "label",
         "format"
@@ -210,7 +210,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "粘膜病変と刺激源の口蓋隆起をともに切除する。",
+      "say": "上あごの硬い隆起と、その上にある白い粘膜の病変をそれぞれ評価します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -222,7 +222,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "切　除 経過観察",
-      "error_span": "切　除 経過観察",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -238,7 +238,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "切　除 上顎部分切除",
-      "error_span": "切　除 上顎部分切除",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     },
@@ -246,7 +246,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "抗真菌薬の投与 経過観察",
-      "error_span": "抗真菌薬の投与 経過観察",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s15"
     },
@@ -254,7 +254,7 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "副腎皮質ステロイド軟膏塗布 経過観察",
-      "error_span": "副腎皮質ステロイド軟膏塗布 経過観察",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s16"
     }
@@ -299,5 +299,32 @@
       "gist_note": "",
       "source_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02b_02.pdf"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "compare",
+      "title": "口蓋の病変と対応",
+      "rows": [
+        [
+          "白色の粘膜病変",
+          "切除"
+        ],
+        [
+          "骨と連続する口蓋隆起",
+          "隆起切除"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/shika-ishi/119-b-appendix-p016.webp",
+    "https://www.kakomon-ai.jp/questions/shika-ishi/119-b-appendix-p017.webp"
   ]
 }

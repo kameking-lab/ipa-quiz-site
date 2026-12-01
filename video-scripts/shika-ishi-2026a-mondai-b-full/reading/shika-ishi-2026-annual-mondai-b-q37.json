@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はエー。気道確保です。",
+      "say": "正解はエー。まず気道を確保します。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "全身けいれんで意識を失った患者では、まず安全確保と気道確保を行い、呼吸を評価する。",
+      "say": "意識がなくなると、舌などで空気の通り道が塞がることがあります。周りの危険物をよけ、気道と呼吸の状態を優先して確かめます。",
       "transform_codes": [],
       "choice_label": "a"
     },
@@ -138,7 +138,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。心停止が確認されていない段階で胸骨圧迫を開始しない。",
+      "say": "ビーの胸骨圧迫は、正常な呼吸がなく、心停止が疑われるときに行います。",
       "transform_codes": [
         "label"
       ],
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。無理な身体抑制は外傷を招く。",
+      "say": "シーの身体を押さえつける対応は、けがにつながります。",
       "transform_codes": [
         "label"
       ],
@@ -158,7 +158,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディー。静脈路確保は初期の気道評価後に検討する。",
+      "say": "ディーの点滴のための静脈路は、まず気道と呼吸の状態を確かめてから考えます。",
       "transform_codes": [
         "label"
       ],
@@ -168,7 +168,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イー。発作中の開口器挿入は歯や口腔を損傷し得る。",
+      "say": "イーの開口器をけいれん中に無理に入れると、歯や口を傷つけます。",
       "transform_codes": [
         "label"
       ],
@@ -178,7 +178,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "全身けいれんで意識を失った患者では、まず安全確保と気道確保を行い、呼吸を評価する。",
+      "say": "けいれんで意識を失ったら、けがを防ぎ、気道と呼吸を優先します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -198,7 +198,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "胸骨圧迫",
-      "error_span": "胸骨圧迫",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -206,7 +206,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "身体抑制",
-      "error_span": "身体抑制",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -214,7 +214,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "静脈路確保",
-      "error_span": "静脈路確保",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -222,9 +222,36 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "開口器の挿入",
-      "error_span": "開口器の挿入",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "steps",
+      "title": "全身けいれん時の初期対応",
+      "rows": [
+        [
+          "安全",
+          "周囲の危険物をよける"
+        ],
+        [
+          "優先",
+          "気道と呼吸"
+        ],
+        [
+          "口の中",
+          "器具を入れない"
+        ]
+      ]
     }
   ]
 }

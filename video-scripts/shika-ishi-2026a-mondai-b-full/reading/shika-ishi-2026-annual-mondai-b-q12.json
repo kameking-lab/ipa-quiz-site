@@ -125,7 +125,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はシー。注射針黄色です。",
+      "say": "正解はシー。注射針には黄色のマークです。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "感染性廃棄物のバイオハザード表示は鋭利物が黄色、固形物が橙色、液状、泥状物が赤色である。注射針は鋭利物に当たる。",
+      "say": "注射針のように、手などを刺すおそれがある物は鋭利物です。感染性廃棄物の黄色のマークで知らせます。",
       "transform_codes": [
         "format"
       ],
@@ -145,7 +145,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。血液は液状物で赤色に区分される。",
+      "say": "エーの血液は液体なので赤色です。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。メスは鋭利物で黄色である。",
+      "say": "ビーのメスは刃が鋭いので黄色です。",
       "transform_codes": [
         "label"
       ],
@@ -165,7 +165,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディー。縫合糸は固形物で橙色である。",
+      "say": "ディーの縫合糸は固形物なのでオレンジ色です。",
       "transform_codes": [
         "label"
       ],
@@ -175,7 +175,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イー。血液の付いたガーゼは固形物で橙色である。",
+      "say": "イーの使用済みガーゼも固形物としてオレンジ色です。",
       "transform_codes": [
         "label"
       ],
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "注射針は鋭利物に当たる。",
+      "say": "感染性廃棄物の色分けでは、針などの鋭利な物が黄色です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -196,16 +196,16 @@
     {
       "choice_label": "a",
       "verdict": "incorrect",
-      "judgement_span": "血　液 黄　色",
-      "error_span": "血　液 黄　色",
+      "judgement_span": "黄　色",
+      "error_span": "黄　色",
       "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "b",
       "verdict": "incorrect",
-      "judgement_span": "メ　ス オレンジ色",
-      "error_span": "メ　ス オレンジ色",
+      "judgement_span": "オレンジ色",
+      "error_span": "オレンジ色",
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -220,18 +220,45 @@
     {
       "choice_label": "d",
       "verdict": "incorrect",
-      "judgement_span": "縫合糸 赤　色",
-      "error_span": "縫合糸 赤　色",
+      "judgement_span": "赤　色",
+      "error_span": "赤　色",
       "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "e",
       "verdict": "incorrect",
-      "judgement_span": "止血に使用したガーゼ 赤　色",
-      "error_span": "止血に使用したガーゼ 赤　色",
+      "judgement_span": "赤　色",
+      "error_span": "赤　色",
       "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "感染性廃棄物の表示",
+      "rows": [
+        [
+          "黄色",
+          "鋭利物"
+        ],
+        [
+          "オレンジ色",
+          "固形物"
+        ],
+        [
+          "赤色",
+          "液状・泥状物"
+        ]
+      ]
     }
   ]
 }

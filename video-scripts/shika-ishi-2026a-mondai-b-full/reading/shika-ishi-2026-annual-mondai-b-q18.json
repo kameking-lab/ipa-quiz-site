@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はディー。心電図解析中は胸骨圧迫を中断する。",
+      "say": "正解はディー。心電図の解析中は胸骨圧迫をいったん止めます。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "エーイーディーが自動で心電図を解析している間は、接触による解析の乱れを避けるため胸骨圧迫を一時中断する。",
+      "say": "胸骨圧迫の動きが加わると、エーイーディーが心臓の電気の波形を読み取りにくくなります。音声の指示に従い、解析中は体に触れません。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。心静止は除細動適応のショック可能波形ではない。",
+      "say": "エーの心静止は、電気ショックの対象になる波形ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。小児にも適切なパッド、設定で使用できる。",
+      "say": "ビーの小児にも使用できます。利用できるときは小児用のパッドや設定を使います。",
       "transform_codes": [
         "label",
         "format"
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。一般市民もエーイーディーを使用できる。",
+      "say": "シーの使用は、一般の人にも認められています。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イー。ペースメーカ装着者にも使用でき、パッド位置を機器直上から避ける。",
+      "say": "イーのペースメーカーを使う人にも使用できます。装置の真上を避けてパッドを貼ります。",
       "transform_codes": [
         "label"
       ],
@@ -184,7 +184,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "エーイーディーが自動で心電図を解析している間は、接触による解析の乱れを避けるため胸骨圧迫を一時中断する。",
+      "say": "エーイーディーの解析が始まったら、傷病者から手を離します。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -196,24 +196,24 @@
     {
       "choice_label": "a",
       "verdict": "incorrect",
-      "judgement_span": "心静止に有効である",
-      "error_span": "心静止に有効である",
+      "judgement_span": "心静止に有効",
+      "error_span": "心静止に有効",
       "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "b",
       "verdict": "incorrect",
-      "judgement_span": "小児には使用できない",
-      "error_span": "小児には使用できない",
+      "judgement_span": "使用できない",
+      "error_span": "使用できない",
       "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "c",
       "verdict": "incorrect",
-      "judgement_span": "使用は医療従事者に限られる",
-      "error_span": "使用は医療従事者に限られる",
+      "judgement_span": "医療従事者に限られる",
+      "error_span": "医療従事者に限られる",
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -228,8 +228,8 @@
     {
       "choice_label": "e",
       "verdict": "incorrect",
-      "judgement_span": "心臓ペースメーカ装着患者への使用を避ける",
-      "error_span": "心臓ペースメーカ装着患者への使用を避ける",
+      "judgement_span": "使用を避ける",
+      "error_span": "使用を避ける",
       "reason_mode": "brief",
       "covered_by": "s14"
     }
@@ -239,6 +239,33 @@
       "literal": "AED",
       "meaning": "英字の読み",
       "reading": "エーイーディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "steps",
+      "title": "AEDの心電図解析",
+      "rows": [
+        [
+          "解析開始",
+          "胸骨圧迫を中断"
+        ],
+        [
+          "解析中",
+          "体に触れない"
+        ],
+        [
+          "解析後",
+          "音声指示に従う"
+        ]
+      ]
     }
   ]
 }

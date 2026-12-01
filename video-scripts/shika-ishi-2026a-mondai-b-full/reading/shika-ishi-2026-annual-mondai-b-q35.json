@@ -127,7 +127,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はイー。唇舌方向の0.2から1.0ミリメートルの動揺です。",
+      "say": "正解はイー。唇から舌の向きに、零点二から一点零ミリメートル揺れます。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "ミラーの動揺度1度は水平方向約0.2から1.0ミリメートルの動揺である。",
+      "say": "唇と舌の方向は、歯を横に動かす向きです。この方向で零点二から一点零ミリメートルの揺れが一度に当たります。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -148,7 +148,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。フレミタスは咬合時の振動で動揺度分類そのものではない。",
+      "say": "エーのフレミタスは、かみ合わせたときに指などに伝わる歯の振動です。",
       "transform_codes": [
         "label"
       ],
@@ -158,7 +158,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。歯軸方向の動揺は高度な動揺度に含まれる。",
+      "say": "ビーの歯軸方向の動揺は、歯が上下方向にも動く高度な状態に当たります。",
       "transform_codes": [
         "label"
       ],
@@ -168,7 +168,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。近遠心方向の動揺だけでは幅が不明で1度と判定できない。",
+      "say": "シーの近遠心方向は歯列に沿った向きです。向きだけでは動揺の程度を判断できません。",
       "transform_codes": [
         "label"
       ],
@@ -178,7 +178,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディー。0.2ミリメートル未満は生理的な範囲に近い。",
+      "say": "ディーの零点二ミリメートル未満は、生理的な小さな揺れに当たります。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -189,7 +189,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "ミラーの動揺度1度は水平方向約0.2から1.0ミリメートルの動揺である。",
+      "say": "ミラーの動揺度は揺れる向きと幅で判断します。一度は小さな水平方向の揺れです。",
       "transform_codes": [
         "oral_syntax",
         "format",
@@ -203,7 +203,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "フレミタスの有無",
-      "error_span": "フレミタスの有無",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -211,7 +211,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "歯軸方向の動揺範囲",
-      "error_span": "歯軸方向の動揺範囲",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -219,15 +219,15 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "近遠心方向の動揺",
-      "error_span": "近遠心方向の動揺",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "d",
       "verdict": "incorrect",
-      "judgement_span": "唇舌方向の0.2 mm 未満の動揺",
-      "error_span": "唇舌方向の0.2 mm 未満の動揺",
+      "judgement_span": "0.2 mm 未満",
+      "error_span": "0.2 mm 未満",
       "reason_mode": "brief",
       "covered_by": "s14"
     },
@@ -255,6 +255,33 @@
       "literal": "~",
       "meaning": "数値範囲",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "歯の動揺度",
+      "rows": [
+        [
+          "1度",
+          "唇舌方向に0.2～1.0 mm"
+        ],
+        [
+          "0.2 mm未満",
+          "生理的な範囲"
+        ],
+        [
+          "歯軸方向まで動揺",
+          "高度"
+        ]
+      ]
     }
   ]
 }

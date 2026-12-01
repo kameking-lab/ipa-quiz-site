@@ -143,7 +143,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はイー。アトロピン硫酸塩水和物の静脈内投与です。",
+      "say": "正解はイー。アトロピン硫酸塩水和物を静脈内に投与します。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "別冊ナンバー3では心拍数28、分、血圧75割る39ミリメートル水銀柱、エスピーオー2、97パーセントを示す。重度の症候性徐脈と低血圧に対してアトロピン硫酸塩の静脈内投与が適切である。",
+      "say": "モニターの心拍数は毎分二十八、血圧は七十五の三十九です。顔色が悪く意識も低下しています。アトロピンは、この症状を伴う徐脈に対して心拍数を上げます。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -166,7 +166,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。心電図は除細動適応の心室細動、無脈性心室頻拍を示さない。",
+      "say": "エーの電気的除細動を要する心室細動などの波形は示されていません。",
       "transform_codes": [
         "label",
         "format"
@@ -177,7 +177,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。心拍があり胸骨圧迫の適応となる心停止ではない。",
+      "say": "ビーの胸骨圧迫は心停止に対する処置です。この症例では心拍と血圧が確認されています。",
       "transform_codes": [
         "label"
       ],
@@ -187,7 +187,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。ニトログリセリンは低血圧を悪化させ得る。",
+      "say": "シーのニトログリセリンは血管を広げ、低血圧を悪化させるおそれがあります。",
       "transform_codes": [
         "label"
       ],
@@ -197,7 +197,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディー。降圧薬ニカルジピンは低血圧に適さない。",
+      "say": "ディーのニカルジピンは血圧を下げるため、すでに血圧が低いこの症例に合いません。",
       "transform_codes": [
         "label"
       ],
@@ -207,7 +207,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "重度の症候性徐脈と低血圧に対してアトロピン硫酸塩の静脈内投与が適切である。",
+      "say": "この症例では、極端に遅い心拍と低血圧を伴う意識の低下に対応します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -219,7 +219,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "電気的除細動",
-      "error_span": "電気的除細動",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -227,7 +227,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "胸骨圧迫心マッサージ",
-      "error_span": "胸骨圧迫心マッサージ",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     },
@@ -235,7 +235,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "ニトログリセリンの舌下投与",
-      "error_span": "ニトログリセリンの舌下投与",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s15"
     },
@@ -243,7 +243,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "ニカルジピン塩酸塩の静脈内投与",
-      "error_span": "ニカルジピン塩酸塩の静脈内投与",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s16"
     },
@@ -316,5 +316,35 @@
       "gist_note": "",
       "source_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02b_02.pdf"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "table",
+      "title": "症状を伴う徐脈",
+      "rows": [
+        [
+          "心拍数",
+          "28回/分"
+        ],
+        [
+          "血圧",
+          "75/39 mmHg"
+        ],
+        [
+          "対応",
+          "アトロピン静脈内投与"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/shika-ishi/119-b-appendix-p008.webp"
   ]
 }

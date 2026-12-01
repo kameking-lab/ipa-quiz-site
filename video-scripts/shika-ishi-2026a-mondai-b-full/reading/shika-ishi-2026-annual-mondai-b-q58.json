@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はディー。下顎骨です。",
+      "say": "正解はディーの下顎骨です。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "パノラマ像の下顎皮質骨の厚さや形態の変化は骨密度低下と関連し、骨粗鬆症リスクのスクリーニングに利用される。",
+      "say": "下あごの皮質骨は、下側の縁に厚い白い帯として写ります。帯が薄くなったり形が乱れたりすると、骨密度が低い可能性を考えます。",
       "transform_codes": [],
       "choice_label": "d"
     },
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。歯自体は全身骨密度の直接指標ではない。",
+      "say": "エーの歯の形から、全身の骨密度は直接判断できません。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。頸椎は本設問のパノラマ骨形態指標ではない。",
+      "say": "ビーの頸椎は首の骨です。このパノラマ画像を使った指標では下あごを観察します。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。舌骨は骨粗鬆症リスクの標準的指標ではない。",
+      "say": "シーの舌骨は舌を支える骨で、この方法の標準的な指標には使いません。",
       "transform_codes": [
         "label"
       ],
@@ -171,7 +171,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イー。上顎骨は下顎皮質骨のような標準的パノラマ指標ではない。",
+      "say": "イーの上顎骨より、下顎骨の皮質骨の厚みや形を使う方法が一般的です。",
       "transform_codes": [
         "label"
       ],
@@ -181,7 +181,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "パノラマ像の下顎皮質骨の厚さや形態の変化は骨密度低下と関連し、骨粗鬆症リスクのスクリーニングに利用される。",
+      "say": "パノラマ画像では、下あごの外側を覆う硬い骨の厚さや形が手がかりです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,7 +193,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "歯",
-      "error_span": "歯",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -201,7 +201,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "頸　椎",
-      "error_span": "頸　椎",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -209,7 +209,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "舌　骨",
-      "error_span": "舌　骨",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -225,9 +225,36 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "上顎骨",
-      "error_span": "上顎骨",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "骨粗鬆症リスクの評価",
+      "rows": [
+        [
+          "画像",
+          "パノラマX線"
+        ],
+        [
+          "部位",
+          "下顎下縁の皮質骨"
+        ],
+        [
+          "所見",
+          "薄さや形の乱れ"
+        ]
+      ]
     }
   ]
 }
