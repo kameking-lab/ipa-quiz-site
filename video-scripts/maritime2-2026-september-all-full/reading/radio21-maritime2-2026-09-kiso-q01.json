@@ -132,7 +132,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エフ割る16です。",
+      "say": "答えは2番。もとの静電力の16分の1です。",
       "transform_codes": [
         "formula",
         "label"
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "クーロンの法則によると、電荷量が同じなら、静電力は距離の二乗に反比例します。",
+      "say": "2番は元の力の16分の1です。電荷の量はそのままです。元の間隔はアール、ビーからさらに3アール移します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -151,7 +151,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "電荷間の距離は、アールから4アールになります。",
+      "say": "新しい間隔は4アールです。距離が4倍なら、クーロンの法則で力は4の二乗分の1になります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -159,7 +159,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。新しい距離を5アールとする値であり、原図のエーシーイコールアールたす3アールイコール4アールに合わない。",
+      "say": "1番の25分の1は距離を5倍にした値です。出発時の距離に足すのは3アールです。",
       "transform_codes": [
         "formula",
         "label"
@@ -170,7 +170,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。3アールは移動した距離ビーシーであって、電荷間の新しい距離エーシーは4アールです。",
+      "say": "3番の9分の1は距離を3倍にした値です。3アールは移動分です。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "reason-choice-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。距離に逆比例するとした値であり、クーロン力の逆二乗則ではありません。",
+      "say": "4番の3分の1は距離の二乗を使っていません。力は距離の二乗に反比例します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -188,7 +188,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "距離が4倍になるため、静電力は最初の16分の1です。",
+      "say": "最初の間隔に移動分を加え、その倍率を二乗します。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -199,7 +199,7 @@
       "verdict": "incorrect",
       "judgement_span": "F/25",
       "error_span": "F/25",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -223,7 +223,7 @@
       "verdict": "incorrect",
       "judgement_span": "F/3",
       "error_span": "F/3",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-4"
     }
   ],
@@ -319,6 +319,39 @@
       "literal": "bc",
       "meaning": "英字または略記",
       "reading": "ビーシー"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/maritime2/2026/radio21-maritime2-2026-09-kiso-q01.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "calc",
+      "title": "距離が4倍になると",
+      "rows": [
+        [
+          "新しい距離",
+          "r＋3r＝4r"
+        ],
+        [
+          "力の比",
+          "1/4²＝1/16"
+        ]
+      ],
+      "pinned_numbers": [
+        "r m",
+        "3r m",
+        "4r m",
+        "F/16 N"
+      ],
+      "progressive": true
     }
   ]
 }

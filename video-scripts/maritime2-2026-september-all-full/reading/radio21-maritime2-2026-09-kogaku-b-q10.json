@@ -114,7 +114,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。13マイクロボルトです。",
+      "say": "答えは4番。誘起電圧は約13マイクロボルトです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ラムダイコールシー割るエフイコール200メートル、エイチイーイコール2パイかける10かける0.2割る200はおよそ0.0628メートル。",
+      "say": "4番は約13マイクロボルトです。周波数1.5メガヘルツ、ループは10巻きで面積0.2平方メートル、電界は毎メートル400マイクロボルトです。波長は200メートルで、実効長は約0.0628メートルです。",
       "transform_codes": [
         "format",
         "formula",
@@ -138,7 +138,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "面との角60度でブイイコールイーエイチイーシーオーエス60度イコール400かける0.0628かける0.5はおよそ12.6マイクロボルト。",
+      "say": "電界に実効長を掛け、面との角度60度の余弦で半分にします。約12.6マイクロボルトです。",
       "transform_codes": [
         "formula",
         "label",
@@ -150,7 +150,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。約35マイクロボルトは最大誘起電圧約25.1マイクロボルトより大きく、指定された到来角も満たさない。ループ面との角度によるシーオーエス60度を掛ける。",
+      "say": "1番の35では、角度を考える前の約25も超えます。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -161,7 +161,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。約26マイクロボルトは到来方向がループ面内にある最大感度時に近い値で、ループ面となす60度による1割る2を掛けていない。",
+      "say": "2番の26は向きの補正を行う前の約25に近い値です。60度で半分になります。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -172,7 +172,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。約19マイクロボルトは原問の面となす角60度を正しく反映しない。最大実効高2パイエヌエス割るラムダにシーオーエス60度を掛けて誘起電圧を求めます。",
+      "say": "3番の19は12.6より大きい値です。角度60度の余弦は0.5です。",
       "transform_codes": [
         "format",
         "formula",
@@ -185,7 +185,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "400マイクロボルト割るエムかける括弧開き、2パイかける10かける0.2割る200、括弧閉じエムかけるコサイン60度イコール12.57マイクロボルト。",
+      "say": "巻数と面積から実効長を出し、電波が来る角度で補正します。",
       "transform_codes": [
         "format",
         "formula",
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "35〔μV〕",
       "error_span": "35〔μV〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -209,7 +209,7 @@
       "verdict": "incorrect",
       "judgement_span": "26〔μV〕",
       "error_span": "26〔μV〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -217,7 +217,7 @@
       "verdict": "incorrect",
       "judgement_span": "19〔μV〕",
       "error_span": "19〔μV〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-3"
     },
     {
@@ -359,6 +359,39 @@
       "literal": "*",
       "meaning": "演算、範囲または参照の記号",
       "reading": "かける"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "calc",
+      "title": "ループアンテナに生じる電圧",
+      "rows": [
+        [
+          "波長",
+          "300,000,000/1,500,000＝200 m"
+        ],
+        [
+          "実効長",
+          "2π×10×0.2/200≒0.0628 m"
+        ],
+        [
+          "電圧",
+          "400×0.0628×0.5≒12.6 µV"
+        ]
+      ],
+      "pinned_numbers": [
+        "1.5 MHz",
+        "10巻",
+        "0.2 m²",
+        "400 µV/m",
+        "60°",
+        "200 m"
+      ],
+      "progressive": true
     }
   ]
 }

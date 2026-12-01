@@ -128,7 +128,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。空欄エーは位置1、空欄ビーは全方向性、空欄シーは低くです。",
+      "say": "答えは1番。接地点の近くで給電し、水平面でほぼ全方向、高さは低くできます。",
       "transform_codes": [
         "label"
       ],
@@ -138,7 +138,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "図記述1、の接地点近くから給電し、主に垂直部が放射するため水平面内はほぼ全方向性。",
+      "say": "1番は下端の候補1と、全方向性、より低い高さです。主に垂直部分が放射するため、水平面は周りにほぼ均等です。上の水平部分が電気的な長さを補い、同じ周波数で高さを抑えられます。",
       "transform_codes": [
         "format"
       ],
@@ -148,7 +148,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。記述1、は合うが、垂直部の水平面指向性は8字でなくほぼ全方向性であり、頂部負荷で高さを低くできます。",
+      "say": "2番の給電点は合います。垂直部分のまわりで8字にはならず、高さも低い方です。",
       "transform_codes": [
         "format"
       ],
@@ -158,7 +158,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。全方向性と高さ低減は合うが、給電位置は水平部との接続点記述2、でなく接地端記述1、の近くです。",
+      "say": "3番は全方向性と低い高さは合います。給電は上の曲がり角でなく接地側です。",
       "transform_codes": [
         "format"
       ],
@@ -168,7 +168,7 @@
       "id": "reason-choice-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。給電点、水平面指向性、高さ比較のすべてが違う。図記述1、近くの給電、全方向性、低くが正しい組合せです。",
+      "say": "4番の曲がり角と8字は違います。下端の近くで給電し、水平面の周りに放射します。",
       "transform_codes": [
         "format"
       ],
@@ -178,7 +178,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "水平部分が頂部負荷として働き、同じ固有周波数で垂直高を低くできます。",
+      "say": "給電点は下です。横へ伸ばす部分で電気的な長さを補い、高さを抑えられます。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -197,7 +197,7 @@
       "verdict": "incorrect",
       "judgement_span": "①／８字特性／高く",
       "error_span": "①／８字特性／高く",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -205,7 +205,7 @@
       "verdict": "incorrect",
       "judgement_span": "②／全方向性／低く",
       "error_span": "②／全方向性／低く",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-3"
     },
     {
@@ -213,7 +213,7 @@
       "verdict": "incorrect",
       "judgement_span": "②／８字特性／高く",
       "error_span": "②／８字特性／高く",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-4"
     }
   ],
@@ -284,6 +284,35 @@
       "literal": "・",
       "meaning": "区切りの表記",
       "reading": "、"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/maritime2/2026/radio21-maritime2-2026-09-kogaku-b-q17.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1"
+      ],
+      "kind": "table",
+      "title": "逆L形アンテナ",
+      "rows": [
+        [
+          "給電位置",
+          "接地端の近く"
+        ],
+        [
+          "水平面",
+          "ほぼ全方向性"
+        ],
+        [
+          "同じ固有周波数",
+          "垂直接地アンテナより低くできる"
+        ]
+      ]
     }
   ]
 }

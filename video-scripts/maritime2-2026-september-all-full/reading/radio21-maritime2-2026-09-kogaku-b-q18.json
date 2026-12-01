@@ -115,7 +115,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。空欄エーは、実効面積、空欄ビーは、比例、空欄シーは、ピー割るピー0です。",
+      "say": "答えは1番。実効面積、比例、受信電力を電力束密度で割る、です。",
       "transform_codes": [
         "formula",
         "label"
@@ -126,7 +126,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "実効面積は受信有能電力を入射電力束密度で割ったエスイコールピー割るピー0で、ダブリュー割る括弧開き、ダブリュー割る平方メートル、括弧閉じイコール平方メートルとなります。",
+      "say": "1番は実効面積、比例、ピーをピーゼロで割る式です。電力束密度は1平方メートルを通る電力です。受信電力をそれで割ると、何平方メートル分を取ったかが分かります。",
       "transform_codes": [
         "format",
         "formula",
@@ -139,7 +139,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。実効面積という名称は合うが、利得に比例し、電力束密度を電力で割るピー0割るピーは1割る平方メートルで面積にならない。",
+      "say": "2番は反比例で、割り算も逆です。同じ電力束密度なら面積が大きいほど受信電力が増えます。",
       "transform_codes": [
         "formula",
         "label",
@@ -151,7 +151,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。比例とピー割るピー0は合うが、定義は実効面積です。幾何学的な開口面積とは区別する。",
+      "say": "3番の式は合いますが、実際の穴の広さでなく受信できた電力から決める実効面積です。",
       "transform_codes": [
         "formula",
         "label"
@@ -162,7 +162,7 @@
       "id": "reason-choice-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。名称、比例関係、式が違う。受信有能電力を等価的に取り出す実効面積は利得に比例し、ピー割るピー0で求めます。",
+      "say": "4番は開口面積、反比例、逆の式です。逆に割ると面積の逆数の単位になります。",
       "transform_codes": [
         "formula",
         "label"
@@ -173,7 +173,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "一定波長ならジーイコール4パイエス割るラムダ2乗なので利得に比例する。",
+      "say": "実際に取り出せる電力を、1平方メートル当たりの入射電力で割ります。",
       "transform_codes": [
         "format",
         "formula",
@@ -196,7 +196,7 @@
       "verdict": "incorrect",
       "judgement_span": "実効面積／反比例／P0/P",
       "error_span": "実効面積／反比例／P0/P",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -204,7 +204,7 @@
       "verdict": "incorrect",
       "judgement_span": "開口面積／比例／P/P0",
       "error_span": "開口面積／比例／P/P0",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-3"
     },
     {
@@ -212,7 +212,7 @@
       "verdict": "incorrect",
       "judgement_span": "開口面積／反比例／P0/P",
       "error_span": "開口面積／反比例／P0/P",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-4"
     }
   ],
@@ -321,6 +321,29 @@
       "literal": "λ",
       "meaning": "ギリシャ文字または記号",
       "reading": "ラムダ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1"
+      ],
+      "kind": "compare",
+      "title": "実効面積の式と単位",
+      "rows": [
+        [
+          "受信電力",
+          "P［W］"
+        ],
+        [
+          "入射電力束密度",
+          "P0［W/m²］"
+        ],
+        [
+          "実効面積",
+          "P/P0［m²］"
+        ]
+      ]
     }
   ]
 }

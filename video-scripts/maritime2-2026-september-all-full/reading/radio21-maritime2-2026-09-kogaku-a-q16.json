@@ -131,7 +131,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。空欄エーは、影響されない、空欄ビーは、高い、空欄シーは、高くです。",
+      "say": "答えは2番。検流計の目盛の影響を受けにくく、精度は高く、高周波で余分な影響が増えます。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "零位法の高精度と、高周波で寄生成分の影響が増すことを正しく組み合わせている。",
+      "say": "2番は目盛の影響を受けず、精度が高く、高周波で余分な成分の影響が大きいです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -149,7 +149,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ブリッジの零位法では平衡時の検流計両端電圧と電流が0となり、指示の倍率や非直線性に依存せずインピーダンス比を定められる。",
+      "say": "検流計で見るのはゼロかどうかです。平衡したら標準の素子との比から求めます。高周波では配線にも容量やコイルの働きが現れます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -157,7 +157,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。平衡検出と高精度は合うが、漂遊容量、残留エルの影響が増すのは低周波ではなく高周波。",
+      "say": "1番の高周波で影響が低くなる点が逆です。",
       "transform_codes": [
         "format",
         "label"
@@ -168,7 +168,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。零位を検出する限り検流計の入力量、非直線性が平衡式へ直接入らないためエー割るビーが逆。周波数の傾向も逆。",
+      "say": "3番は目盛に影響され、精度も低いという内容です。ゼロを探すので目盛の倍率は使いません。",
       "transform_codes": [
         "format",
         "formula",
@@ -180,7 +180,7 @@
       "id": "reason-choice-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。高周波で精度が下がる点だけ合います。平衡の測定原理を検流計特性に依存する低精度法としている点が誤り。",
+      "say": "4番の高周波の影響は合います。目盛の誤差を避け、精度よく測れるのが平衡法の利点です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -188,7 +188,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "高周波ほど漂遊シーのリアクタンスが小さく、残留エルのリアクタンスが大きくなって理想辺から外れる。",
+      "say": "ブリッジはゼロを探す測定です。高周波では配線の影響も増えます。",
       "transform_codes": [
         "label"
       ],
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "影響されない／高い／低く",
       "error_span": "影響されない／高い／低く",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -217,7 +217,7 @@
       "verdict": "incorrect",
       "judgement_span": "影響される／低い／低く",
       "error_span": "影響される／低い／低く",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-3"
     },
     {
@@ -225,7 +225,7 @@
       "verdict": "incorrect",
       "judgement_span": "影響される／低い／高く",
       "error_span": "影響される／低い／高く",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-4"
     }
   ],
@@ -291,6 +291,36 @@
       "literal": "C",
       "meaning": "英字または略記",
       "reading": "シー"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/maritime2/2026/radio21-maritime2-2026-09-kogaku-a-q16.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "compare",
+      "title": "ブリッジ測定の特徴",
+      "rows": [
+        [
+          "平衡時",
+          "検流計がゼロ"
+        ],
+        [
+          "利点",
+          "目盛の倍率に依存しない"
+        ],
+        [
+          "高周波",
+          "配線の容量・インダクタンスに注意"
+        ]
+      ]
     }
   ]
 }

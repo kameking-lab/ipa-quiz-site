@@ -136,7 +136,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。空欄エーは、0、零、空欄ビーは、1割るベータです。",
+      "say": "答えは3番。帰還回路の位相差はゼロ、高いループ利得ではベータの逆数です。",
       "transform_codes": [
         "format",
         "formula",
@@ -148,7 +148,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "帰還網は位相0で前向き増幅のパイ反転を保ちます。",
+      "say": "3番は帰還の位相差ゼロ、全体の増幅度がほぼベータの逆数です。最初の増幅回路で位相は半周ずれます。",
       "transform_codes": [
         "format"
       ],
@@ -158,7 +158,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ループ利得が十分大きければ閉ループ増幅度の大きさは約1割るベータとなります。",
+      "say": "負帰還は、信号が増え過ぎた分を引き戻す仕組みです。戻す途中で位相を変えなければ逆向きのままです。",
       "transform_codes": [
         "formula",
         "label"
@@ -169,7 +169,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ループ全体でパイの位相差となる負帰還を考えると、エーエーがパイ反転するためビーエフの位相差は0。",
+      "say": "元の増幅が十分大きいと、全体の利得は出力のうち何割を戻すかで決まります。戻す割合ベータの逆数が目安です。",
       "transform_codes": [
         "format",
         "label"
@@ -180,7 +180,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。前向き増幅がパイ反転するので、負帰還となる帰還網の位相は0です。高ループ利得の増幅度もベータ割るルート2ではありません。",
+      "say": "1番は帰還回路も半周ずらします。増幅回路と合わせて1周し、抑える向きになりません。",
       "transform_codes": [
         "format",
         "formula",
@@ -192,7 +192,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。増幅度の大きさ1割るベータは合うが、帰還網までパイ反転するとループ位相が2パイとなり本問の負帰還条件ではありません。",
+      "say": "2番の利得は合います。帰還も半周とすると前段の反転を元に戻してしまいます。",
       "transform_codes": [
         "format",
         "formula",
@@ -204,7 +204,7 @@
       "id": "reason-choice-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。帰還網の位相0は合うが、高ループ利得時の閉ループ利得は1割るベータでありベータ割るルート2ではありません。",
+      "say": "4番の位相差ゼロは合います。利得はベータ割るルート2ではなく、ベータの逆数です。",
       "transform_codes": [
         "formula",
         "label"
@@ -215,7 +215,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "絶対値、エーエー、の絶対値ベータより十分大きい1の近似では閉ループ増幅度の大きさ絶対値、エーエー、の絶対値、括弧開き、1たす絶対値、エーエー、の絶対値ベータ、括弧閉じはおよそ1割るベータ。",
+      "say": "半周ずれたまま戻すと負帰還です。十分な増幅があれば戻す割合が利得を決めます。",
       "transform_codes": [
         "format",
         "formula",
@@ -230,7 +230,7 @@
       "verdict": "incorrect",
       "judgement_span": "π／β/√2",
       "error_span": "π／β/√2",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -238,7 +238,7 @@
       "verdict": "incorrect",
       "judgement_span": "π／1/β",
       "error_span": "π／1/β",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -254,7 +254,7 @@
       "verdict": "incorrect",
       "judgement_span": "0(零)／β/√2",
       "error_span": "0(零)／β/√2",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-4"
     }
   ],
@@ -395,6 +395,37 @@
       "literal": "≈",
       "meaning": "演算、範囲または参照の記号",
       "reading": "はおよそ"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/maritime2/2026/radio21-maritime2-2026-09-kiso-q14.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "compare",
+      "title": "負帰還の位相と利得",
+      "rows": [
+        [
+          "増幅部",
+          "π rad"
+        ],
+        [
+          "帰還部",
+          "0 rad"
+        ],
+        [
+          "ループ利得が十分大きいとき",
+          "約1/β"
+        ]
+      ]
     }
   ]
 }

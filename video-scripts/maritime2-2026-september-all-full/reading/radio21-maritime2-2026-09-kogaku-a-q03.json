@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。空欄エーは、ない、空欄ビーは、広がって、空欄シーは、小さくです。",
+      "say": "答えは3番。無関係、帯域が広がる、結合を小さくする、の組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -122,7 +122,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "無関係な周波数の不要発振、帯域拡大、結合の低減という三条件が対応します。",
+      "say": "3番は関係のない周波数で発振し、発射帯域が広がるとします。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -130,7 +130,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "寄生発振は本来の信号周波数に従わない不要な発振で、不要発射と帯域拡大の原因になります。",
+      "say": "寄生発振は回路が意図せず振動することです。出力から入力へ信号が戻る結合を小さくして抑えます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -138,7 +138,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。正規周波数と関係あるものに限定する定義は誤りで、不要結合を大きくすれば寄生発振を助長する。",
+      "say": "1番の関連ありと結合を大きくする点が違います。意図しない周波数で、結合は小さい方が抑えられます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -146,7 +146,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。正規周波数との関係と帯域の変化が誤り。寄生発射で不要な成分は増える。",
+      "say": "2番の帯域が狭まる点は逆です。別の周波数が増えるので広がります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -154,7 +154,7 @@
       "id": "reason-choice-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。無関係な周波数である点だけ合います。帯域は狭まらず、結合も大きくしない。",
+      "say": "4番の帯域が狭まり結合を大きくする組合せは逆です。余計な発射を防ぐには結合を減らします。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -162,7 +162,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "回路間の不要帰還を遮へい等で減らして発振条件が成立しないようにする。",
+      "say": "不要な振動が加わると発射の帯域が広がります。回路間の結合を減らします。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -173,7 +173,7 @@
       "verdict": "incorrect",
       "judgement_span": "ある／広がって／大きく",
       "error_span": "ある／広がって／大きく",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -181,7 +181,7 @@
       "verdict": "incorrect",
       "judgement_span": "ある／狭まって／小さく",
       "error_span": "ある／狭まって／小さく",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -197,7 +197,7 @@
       "verdict": "incorrect",
       "judgement_span": "ない／狭まって／大きく",
       "error_span": "ない／狭まって／大きく",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-4"
     }
   ],
@@ -236,6 +236,30 @@
       "literal": "C",
       "meaning": "英字または略記",
       "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "steps",
+      "title": "寄生発振の影響と対策",
+      "rows": [
+        [
+          "原因",
+          "不要な結合"
+        ],
+        [
+          "影響",
+          "発射帯域が広がる"
+        ],
+        [
+          "対策",
+          "結合を小さくする"
+        ]
+      ]
     }
   ]
 }

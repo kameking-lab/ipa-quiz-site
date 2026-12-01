@@ -233,7 +233,7 @@
       "id": "reveal-あ",
       "role": "reveal",
       "source_ref": "choices[6]",
-      "say": "空欄あの正解は6番。自己、セルフ。",
+      "say": "空欄あは6番。自己バイアスです。",
       "transform_codes": [
         "format",
         "label"
@@ -244,7 +244,7 @@
       "id": "reveal-い",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "空欄いの正解は2番。括弧開き、ブイひくアールシーアイシーひくアールシーアイビーひくブイビーイー、括弧閉じ割るアールビー1。",
+      "say": "空欄いは2番。コレクタ抵抗の電圧降下を含む式です。",
       "transform_codes": [
         "format",
         "formula",
@@ -256,7 +256,7 @@
       "id": "reveal-う",
       "role": "reveal",
       "source_ref": "choices[8]",
-      "say": "空欄うの正解は8番。固定。",
+      "say": "空欄うは8番。固定バイアスです。",
       "transform_codes": [
         "label"
       ],
@@ -266,7 +266,7 @@
       "id": "reveal-え",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "空欄えの正解は4番。括弧開き、ブイひくブイビーイー、括弧閉じ割るアールビー2。",
+      "say": "空欄えは4番。ベースとエミッタの電圧を引く式です。",
       "transform_codes": [
         "format",
         "formula",
@@ -278,7 +278,7 @@
       "id": "reveal-お",
       "role": "reveal",
       "source_ref": "choices[10]",
-      "say": "空欄おの正解は10番。良い。",
+      "say": "空欄おは10番。自己バイアスの安定度が良いです。",
       "transform_codes": [
         "label"
       ],
@@ -288,7 +288,7 @@
       "id": "reason-あ",
       "role": "reason",
       "source_ref": "choices[6]",
-      "say": "空欄あ。ローマ数字の1はベース抵抗がコレクタにつながる自己、セルフ、バイアスなので6。",
+      "say": "あは回路1のベース抵抗の接続先です。コレクタからベースに電圧を戻す自己バイアスです。バイアスとは動作の基準を決める電圧や電流です。",
       "transform_codes": [
         "format"
       ],
@@ -298,7 +298,7 @@
       "id": "reason-い",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "空欄い。アールシーの電流はアイシーたすアイビー。アールビー1アイビーイコールブイひくアールシー括弧開き、アイシーたすアイビー、括弧閉じマイナスブイビーイーより候補2。",
+      "say": "いは回路1のベース電流です。コレクタ抵抗を両方の電流が流れます。電源からその電圧降下とベース・エミッタ間電圧を引き、ベース抵抗で割ります。",
       "transform_codes": [
         "format",
         "formula",
@@ -310,7 +310,7 @@
       "id": "reason-う",
       "role": "reason",
       "source_ref": "choices[8]",
-      "say": "空欄う。ローマ数字の2はベース抵抗を電源へ直接つなぐ固定バイアスなので8。",
+      "say": "うは回路2の配線です。電源からベース抵抗へ直接つなぐので固定バイアスです。",
       "transform_codes": [
         "format"
       ],
@@ -320,7 +320,7 @@
       "id": "reason-え",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "空欄え。ローマ数字の2のベース回路はブイイコールアールビー2アイビーたすブイビーイーなのでアイビーイコール括弧開き、ブイひくブイビーイー、括弧閉じ割るアールビー2、候補4。",
+      "say": "えは回路2のベース電流です。ベース抵抗にかかるのは電源電圧からベース・エミッタ間の電圧を引いた残りです。",
       "transform_codes": [
         "format",
         "formula",
@@ -332,7 +332,7 @@
       "id": "reason-お",
       "role": "reason",
       "source_ref": "choices[10]",
-      "say": "空欄お。ローマ数字の1でアイシーが増すとコレクタ電圧が下がりアイビーが減る負帰還が働くため、ローマ数字の2より安定度が良いので10。",
+      "say": "おは温度などで電流が変わった場合です。自己バイアスではコレクタ電流が増すとベース電流が減り、変化を抑えます。",
       "transform_codes": [
         "format",
         "label"
@@ -343,7 +343,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "正答は、空欄あが6番、空欄いが2番、空欄うが8番、空欄えが4番、空欄おが10番です。",
+      "say": "ベース抵抗の接続先を追うと、電流の式と安定度の両方が決まります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -987,6 +987,39 @@
       "literal": "+",
       "meaning": "演算、範囲または参照の記号",
       "reading": "たす"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/maritime2/2026/radio21-maritime2-2026-09-kiso-q24.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-あ",
+        "reason-い",
+        "reason-う",
+        "reason-え",
+        "reason-お"
+      ],
+      "kind": "compare",
+      "title": "ベース抵抗のつなぎ先",
+      "rows": [
+        [
+          "自己バイアス",
+          "コレクタにつなぐ"
+        ],
+        [
+          "固定バイアス",
+          "電源につなぐ"
+        ],
+        [
+          "自己バイアスの効果",
+          "電流の増加を抑える"
+        ]
+      ]
     }
   ]
 }

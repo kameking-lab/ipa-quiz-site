@@ -210,7 +210,7 @@
       "id": "reveal-あ",
       "role": "reveal",
       "source_ref": "choices[6]",
-      "say": "空欄あの正解は6番。反射波。",
+      "say": "空欄あは6番。反射波です。",
       "transform_codes": [
         "label"
       ],
@@ -220,7 +220,7 @@
       "id": "reveal-い",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "空欄いの正解は2番。コイル。",
+      "say": "空欄いは2番。コイルとコンデンサの整合回路です。",
       "transform_codes": [
         "label"
       ],
@@ -230,7 +230,7 @@
       "id": "reveal-う",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "空欄うの正解は3番。1割る4。",
+      "say": "空欄うは3番。4分の1波長です。",
       "transform_codes": [
         "formula",
         "label"
@@ -241,7 +241,7 @@
       "id": "reveal-え",
       "role": "reveal",
       "source_ref": "choices[9]",
-      "say": "空欄えの正解は9番。同軸ケーブル。",
+      "say": "空欄えは9番。不平衡形です。",
       "transform_codes": [
         "label"
       ],
@@ -251,7 +251,7 @@
       "id": "reveal-お",
       "role": "reveal",
       "source_ref": "choices[10]",
-      "say": "空欄おの正解は10番。バラン。",
+      "say": "空欄おは10番。バランです。",
       "transform_codes": [
         "label"
       ],
@@ -261,7 +261,7 @@
       "id": "reason-あ",
       "role": "reason",
       "source_ref": "choices[6]",
-      "say": "空欄あ。アンテナと線路のインピーダンスが一致しないと終端から反射波が生じます。",
+      "say": "あは給電線の端で性質が合わないときです。電波のエネルギーの一部が戻り、反射波になります。",
       "transform_codes": [],
       "choice_label": "6"
     },
@@ -269,7 +269,7 @@
       "id": "reason-い",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "空欄い。コンデンサとコイルのリアクタンスを組み合わせてインピーダンスを変換する整合回路が使われる。",
+      "say": "いはリアクタンスを組み合わせる方法です。コイルとコンデンサで交流の見かけの抵抗を変えます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -277,7 +277,7 @@
       "id": "reason-う",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "空欄う。線路をラムダ割る4とし、特性インピーダンスを選ぶ四分の一波長変成器を用いる。",
+      "say": "うは給電線の長さを利用する整合です。波長の4分の1の線路で端のインピーダンスを変換します。",
       "transform_codes": [
         "formula",
         "label"
@@ -288,7 +288,7 @@
       "id": "reason-え",
       "role": "reason",
       "source_ref": "choices[9]",
-      "say": "空欄え。同軸ケーブルは不平衡形で、平衡形のダイポールへ直接つなぐと不平衡電流を生じうる。",
+      "say": "えは同軸線の種類です。外側を基準とする不平衡形で、両側が対称のダイポールとは異なります。",
       "transform_codes": [],
       "choice_label": "9"
     },
@@ -296,7 +296,7 @@
       "id": "reason-お",
       "role": "reason",
       "source_ref": "choices[10]",
-      "say": "空欄お。平衡、不平衡を変換するバランを用いて不平衡電流を防ぐ。",
+      "say": "おはその接続に使う器具です。バランで平衡と不平衡を変換し、望まない電流を抑えます。",
       "transform_codes": [
         "format"
       ],
@@ -306,7 +306,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "正答は、空欄あが6番、空欄いが2番、空欄うが3番、空欄えが9番、空欄おが10番です。",
+      "say": "波を反射させない整合と、対称かどうかを合わせる変換を分けて考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -828,6 +828,29 @@
       "literal": "・",
       "meaning": "区切りの表記",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-あ",
+        "reason-い",
+        "reason-う",
+        "reason-え",
+        "reason-お"
+      ],
+      "kind": "steps",
+      "title": "給電回路で合わせる条件",
+      "rows": [
+        [
+          "インピーダンス",
+          "LC回路・1/4波長線路"
+        ],
+        [
+          "平衡と不平衡",
+          "バランで変換"
+        ]
+      ]
     }
   ]
 }

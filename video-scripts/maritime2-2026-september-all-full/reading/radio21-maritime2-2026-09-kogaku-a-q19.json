@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。1000ヘルツです。",
+      "say": "答えは3番。パルスの繰返しは毎秒1000回です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -122,7 +122,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "1000ヘルツでデューティ比0.0005、平均5ワットとなります。",
+      "say": "3番は1000ヘルツです。パルス中は1万ワット、幅は0.5マイクロ秒、平均は5ワットです。",
       "transform_codes": [
         "number_unit"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ピーエーブイジーイコールピーピーイーエーケータウエフアール。",
+      "say": "平均を1万で割ると、発射している時間の割合は0.0005です。",
       "transform_codes": [
         "formula",
         "label"
@@ -143,7 +143,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エフアールイコール5割る、10000かける0.5かける10マイナス6乗、イコール1000ヘルツ。",
+      "say": "1回は0.5マイクロ秒です。毎秒の発射時間を1回の時間で割ると1000回です。",
       "transform_codes": [
         "format",
         "formula",
@@ -156,7 +156,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。3000ヘルツなら平均電力は10000かける0.5かける10マイナス6乗かける3000イコール15ワットとなり大き過ぎる。",
+      "say": "1番の3000回では平均が15ワットになります。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -167,7 +167,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。1500ヘルツなら平均7.5ワットとなり指定の5ワットと異なります。",
+      "say": "2番の1500回では平均が7.5ワットです。",
       "transform_codes": [
         "number_unit"
       ],
@@ -177,7 +177,7 @@
       "id": "reason-choice-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。300ヘルツなら平均1.5ワットであり、指定値より小さい。",
+      "say": "4番の300回では平均が1.5ワットです。求めるのは5ワットになる回数です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -187,7 +187,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "デューティ比は5割る10000イコール0.0005であり、タウ割る0.0005イコール1ミリ秒が周期。",
+      "say": "パルスの間だけ電力が出ます。平均電力は送信中の電力に、送信中の時間割合を掛けた値です。",
       "transform_codes": [
         "formula",
         "label",
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "3,000〔Hz〕",
       "error_span": "3,000〔Hz〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -325,6 +325,34 @@
       "literal": "ms",
       "meaning": "数値に付く単位",
       "reading": "ミリ秒"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "calc",
+      "title": "パルスの繰返し周波数",
+      "rows": [
+        [
+          "発射中の割合",
+          "5/10,000＝0.0005"
+        ],
+        [
+          "繰返し",
+          "0.0005/(0.5×10⁻⁶)＝1,000 Hz"
+        ]
+      ],
+      "pinned_numbers": [
+        "10,000 W",
+        "0.5 µs",
+        "5 W",
+        "1,000 Hz"
+      ],
+      "progressive": true
     }
   ]
 }

@@ -133,7 +133,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。75です。",
+      "say": "答えは4番。電圧増幅度の大きさは75です。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "指定された条件では、電圧増幅度の大きさは、相互コンダクタンスにアール1とアールエルの並列抵抗を掛けると求まります。",
+      "say": "4番は75です。相互コンダクタンスは30ミリジーメンスです。5キロオームが2本で、素子内部のドレイン抵抗は無限大です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -151,7 +151,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "5キロオーム同士の並列抵抗は2.5キロオームです。",
+      "say": "交流の出力から見た負荷は5キロオーム2本の並列なので2.5キロオームです。0.03を2500に掛けると75です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -159,7 +159,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。交流負荷はアール1とアールエルの並列2.5キロオームなのでジーエムかける負荷は75。25ではありません。",
+      "say": "1番の25は、計算した並列負荷より小さい抵抗を使った値です。",
       "transform_codes": [
         "formula",
         "label",
@@ -171,7 +171,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ジーエムイコール30エムエスだけを数字として使うのではなく、負荷抵抗2.5キロオームを掛けて無次元の利得75を得る。",
+      "say": "2番の30は相互コンダクタンスの数字です。電流変化を電圧変化に直すため、負荷抵抗を掛けます。",
       "transform_codes": [
         "formula",
         "label",
@@ -183,7 +183,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。アール1、アールエルイコール2.5キロオームであり、電圧利得の大きさは0.03かける2500イコール75となります。",
+      "say": "3番の50は0.03と2500の積に合いません。単位をジーメンスとオームにそろえます。",
       "transform_codes": [
         "format",
         "formula",
@@ -196,7 +196,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "0.03ジーメンスに2500オームを掛けて、増幅度は75です。",
+      "say": "入力電圧が作る電流の変化に、出力の並列負荷を掛けます。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -207,7 +207,7 @@
       "verdict": "incorrect",
       "judgement_span": "25",
       "error_span": "25",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -215,7 +215,7 @@
       "verdict": "incorrect",
       "judgement_span": "30",
       "error_span": "30",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -223,7 +223,7 @@
       "verdict": "incorrect",
       "judgement_span": "50",
       "error_span": "50",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-3"
     },
     {
@@ -337,6 +337,39 @@
       "literal": "|",
       "meaning": "区切りの表記",
       "reading": "、"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/maritime2/2026/radio21-maritime2-2026-09-kiso-q13.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "calc",
+      "title": "FETの電圧増幅度",
+      "rows": [
+        [
+          "交流負荷",
+          "5 kΩ ∥ 5 kΩ＝2.5 kΩ"
+        ],
+        [
+          "利得の大きさ",
+          "0.030 S×2,500 Ω＝75"
+        ]
+      ],
+      "pinned_numbers": [
+        "30 mS",
+        "5 kΩ",
+        "5 kΩ",
+        "2.5 kΩ"
+      ],
+      "progressive": true
     }
   ]
 }

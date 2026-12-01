@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。空欄エーは、メモリ効果、空欄ビーは、3.6、空欄シーは、大きくです。",
+      "say": "答えは2番。メモリ効果、公称3.6ボルト、高温の満充電で劣化が大きい、です。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "メモリ効果、通常3.6ボルト、満充電高温で劣化増大という組合せが一致します。",
+      "say": "2番はメモリ効果が小さく、公称3.6ボルトで、高温で満充電だと劣化が大きい組合せです。",
       "transform_codes": [
         "number_unit"
       ],
@@ -131,7 +131,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "通常の携帯機器用リチウムイオン単セルは公称3.6ボルト程度で、エヌアイひくシーディーに比べメモリ効果が小さい。",
+      "say": "メモリ効果は浅い充放電を繰り返すと、使える範囲が狭まったように見える現象です。普通の劣化とは別です。",
       "transform_codes": [
         "format",
         "label",
@@ -143,7 +143,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。メモリ効果の小ささは合うが1.2ボルトはエヌアイひくシーディー等の公称値。高温満充電で劣化は小さくならない。",
+      "say": "1番の1.2ボルトはニッケルカドミウム電池の目安で、劣化の向きも逆です。",
       "transform_codes": [
         "format",
         "label",
@@ -155,7 +155,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。リチウムイオンにもサイクル劣化はあるため、極めて少ない現象をサイクル劣化とはしない。電圧も1.2ボルトでない。",
+      "say": "3番はサイクル劣化と1.2ボルトです。ここはメモリ効果を比較していて、リチウムイオンの公称値は3.6ボルトです。",
       "transform_codes": [
         "number_unit"
       ],
@@ -165,7 +165,7 @@
       "id": "reason-choice-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。電圧は合うが、サイクル劣化をエヌアイひくシーディーより極めて少ない現象としている点と、高温満充電で劣化が小さくなる点が誤り。",
+      "say": "4番は3.6ボルトは合います。高温で満充電だと劣化は小さくなるのではなく進みます。",
       "transform_codes": [
         "format",
         "label"
@@ -176,7 +176,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "高充電状態と高温での保存は副反応を促し容量劣化を大きくする。",
+      "say": "電池の電圧、メモリ効果、保管状態による劣化を別々に見ます。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "メモリ効果／1.2／小さく",
       "error_span": "メモリ効果／1.2／小さく",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -203,7 +203,7 @@
       "verdict": "incorrect",
       "judgement_span": "サイクル劣化／1.2／大きく",
       "error_span": "サイクル劣化／1.2／大きく",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-3"
     },
     {
@@ -211,7 +211,7 @@
       "verdict": "incorrect",
       "judgement_span": "サイクル劣化／3.6／小さく",
       "error_span": "サイクル劣化／3.6／小さく",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-4"
     }
   ],
@@ -270,6 +270,30 @@
       "literal": "Cd",
       "meaning": "英字または略記",
       "reading": "シーディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "table",
+      "title": "リチウムイオン二次電池",
+      "rows": [
+        [
+          "公称電圧",
+          "約3.6 V"
+        ],
+        [
+          "メモリ効果",
+          "小さい"
+        ],
+        [
+          "満充電の高温保管",
+          "劣化が進む"
+        ]
+      ]
     }
   ]
 }

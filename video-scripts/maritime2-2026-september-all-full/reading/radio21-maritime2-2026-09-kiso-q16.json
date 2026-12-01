@@ -126,7 +126,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。入力が00なら0、01なら1、10なら1、11なら0の表、という記述です。",
+      "say": "答えは1番。入力が異なるときだけ出力は1です。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "入力が同じ場合、最終段に入る二つの信号のうち一方は1です。",
+      "say": "1番は入力が異なるときだけ1です。アンドは両方が1で、ノアは両方が0で1を出します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "入力が異なる場合は、アンドもノアも0を出すため、最終段のノアは1を出します。",
+      "say": "入力が異なると上下とも0です。最後にノアへ入る2つが0なので、出力が1になります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -152,7 +152,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。これは排他的エヌオーアールの表であり、最終段の出力否定を含めた本回路のエックスオーアールと逆になります。",
+      "say": "2番は入力が同じときだけ1です。最後のノアを通した本問はその逆です。",
       "transform_codes": [
         "label"
       ],
@@ -162,7 +162,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。この表はエヌエーエヌディーだが、本回路では入力00のとき下段エヌオーアールが1となり最終出力は0です。",
+      "say": "3番は両方が0でも1です。下側のノアが1となるため、最後のノアは0を出します。",
       "transform_codes": [
         "label"
       ],
@@ -172,7 +172,7 @@
       "id": "reason-choice-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。この表はビーをそのまま出す表であり、入力10で本回路が1になる点と合わない。",
+      "say": "4番はビーが1のときだけ1です。エーが1、ビーが0の組合せでも本問は1です。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "異なる二つの入力に対してだけ、出力は1になります。",
+      "say": "上下がどちらも0のときだけ、最後のノアは1を出します。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "00→1、01→0、10→0、11→1",
       "error_span": "00→1、01→0、10→0、11→1",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -209,7 +209,7 @@
       "verdict": "incorrect",
       "judgement_span": "00→1、01→1、10→1、11→0",
       "error_span": "00→1、01→1、10→1、11→0",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-3"
     },
     {
@@ -217,7 +217,7 @@
       "verdict": "incorrect",
       "judgement_span": "00→0、01→1、10→0、11→1",
       "error_span": "00→0、01→1、10→0、11→1",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-4"
     }
   ],
@@ -258,6 +258,40 @@
       "literal": "NAND",
       "meaning": "英字または略記",
       "reading": "エヌエーエヌディー"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/maritime2/2026/radio21-maritime2-2026-09-kiso-q16.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "table",
+      "title": "2入力の真理値表",
+      "rows": [
+        [
+          "0・0",
+          "0"
+        ],
+        [
+          "0・1",
+          "1"
+        ],
+        [
+          "1・0",
+          "1"
+        ],
+        [
+          "1・1",
+          "0"
+        ]
+      ]
     }
   ]
 }

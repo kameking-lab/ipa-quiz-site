@@ -109,7 +109,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。大気中に温度などの逆転層によって形成されるフレネルゾーンにより、電波が見通し距離外まで伝搬することがある、という記述です。",
+      "say": "答えは2番。逆転層が作るものをフレネルゾーンとした記述です。",
       "transform_codes": [
         "label"
       ],
@@ -119,7 +119,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "逆転層に関係する異常伝搬はラジオダクトなどです。",
+      "say": "2番は逆転層がフレネルゾーンを作るとしています。逆転層で電波が曲がって閉じ込められる現象にはラジオダクトがあります。フレネルゾーンは、送受信点を結ぶ経路の周囲で波の重なりに関係する領域です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -127,7 +127,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。正しい記述。イーエス層の強い電離がブイエイチエフの一部を反射し、通常の見通し範囲を超える伝搬を生じる場合があります。常時起こるとの記述ではありません。",
+      "say": "1番は時々できる電離層で電波が反射する例です。見通しの外へ届くことがあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。正しい記述。対流圏の屈折率の不規則性による散乱で、見通し外へエネルギーが届く伝搬があります。",
+      "say": "3番は大気の不規則さで電波が散る現象です。一部が見通しの外に届きます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -146,7 +146,7 @@
       "id": "reason-choice-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。正しい記述。地球の曲率や山岳などの障害物を回り込む回折により、幾何学的見通し外にも電波が届くことがあります。",
+      "say": "4番は山などで波が回り込む回折です。直接見えない場所へ届くことがあります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "フレネルゾーンは経路差で定める空間領域で、温度逆転層が形成する導波層の名称ではありません。",
+      "say": "大気で曲がる現象、電離層での反射、散乱、障害物での回折は仕組みが違います。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -165,7 +165,7 @@
       "verdict": "incorrect",
       "judgement_span": "スポラジックE層(Es)が発生すると電波が反射され、見通し距離外まで伝搬することがある",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -181,7 +181,7 @@
       "verdict": "incorrect",
       "judgement_span": "大気屈折率の不規則性により電波が散乱され、見通し距離外まで伝搬することがある",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-3"
     },
     {
@@ -189,7 +189,7 @@
       "verdict": "incorrect",
       "judgement_span": "球面大地上の電波の回り込み現象や山岳などにより電波が回折を受け、見通し距離外まで伝搬することがある",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-4"
     }
   ],
@@ -223,6 +223,33 @@
       "literal": "Es",
       "meaning": "英字または略記",
       "reading": "イーエス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1"
+      ],
+      "kind": "compare",
+      "title": "見通し外に届く経路",
+      "rows": [
+        [
+          "逆転層など",
+          "ラジオダクト"
+        ],
+        [
+          "電離層",
+          "反射"
+        ],
+        [
+          "不規則な大気",
+          "散乱"
+        ],
+        [
+          "山や地表",
+          "回折"
+        ]
+      ]
     }
   ]
 }

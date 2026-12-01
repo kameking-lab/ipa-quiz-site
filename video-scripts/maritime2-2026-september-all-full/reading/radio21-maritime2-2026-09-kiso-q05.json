@@ -131,7 +131,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。アイ1イコール2アイ0割る3です。",
+      "say": "答えは4番。10オームの枝に、全電流の3分の2が流れます。",
       "transform_codes": [
         "formula",
         "label"
@@ -142,7 +142,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "40オーム二本の並列抵抗は20オームです。",
+      "say": "4番は全電流の3分の2です。並列の枝は10オームが1本、40オームが2本です。40オームの2本をまとめると20オームです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -150,7 +150,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "この枝と10オームのアール1の両端には同じ電圧が掛かるため、アール1の電流は20オームの枝の2倍です。",
+      "say": "10オームと20オームには同じ電圧がかかります。抵抗が半分の枝は電流が2倍なので、3つに分けたうち2つを取ります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -158,7 +158,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。並列の電流は抵抗そのものの比ではなくコンダクタンスの比で分かれ、アール1枝には全電流の2割る3が流れる。",
+      "say": "1番の5分の1では一番抵抗の小さい枝に少ししか流れません。並列では小さい抵抗の枝ほど電流が多くなります。",
       "transform_codes": [
         "formula",
         "label"
@@ -169,7 +169,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。アール2とアール3の合成は20オームで、10オームのアール1と並列。分流比は20割る括弧開き、10たす20、括弧閉じイコール2割る3なので2割る5ではありません。",
+      "say": "2番の5分の2では10オームの枝が半分未満です。残りをまとめた20オームの枝より、こちらの電流が多くなります。",
       "transform_codes": [
         "format",
         "formula",
@@ -182,7 +182,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。1割る3はアール2とアール3を合わせた枝の電流割合であり、アール1の割合ではありません。",
+      "say": "3番の3分の1は40オームの2本を合わせた分です。求めるのは10オームの枝です。",
       "transform_codes": [
         "formula",
         "label"
@@ -193,7 +193,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "全電流を三等分したうちの二つ分が、アール1に流れます。",
+      "say": "同じ電圧なら、抵抗が小さい枝に多く流れます。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -204,7 +204,7 @@
       "verdict": "incorrect",
       "judgement_span": "I1=I0/5",
       "error_span": "I1=I0/5",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -212,7 +212,7 @@
       "verdict": "incorrect",
       "judgement_span": "I1=2I0/5",
       "error_span": "I1=2I0/5",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -220,7 +220,7 @@
       "verdict": "incorrect",
       "judgement_span": "I1=I0/3",
       "error_span": "I1=I0/3",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-3"
     },
     {
@@ -289,6 +289,43 @@
       "literal": "+",
       "meaning": "演算、範囲または参照の記号",
       "reading": "たす"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/maritime2/2026/radio21-maritime2-2026-09-kiso-q05.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "calc",
+      "title": "並列抵抗の電流配分",
+      "rows": [
+        [
+          "合成",
+          "40 Ω ∥ 40 Ω＝20 Ω"
+        ],
+        [
+          "電流比",
+          "10 Ωの枝：20 Ωの枝＝2：1"
+        ],
+        [
+          "10 Ωの枝",
+          "全電流の2/3"
+        ]
+      ],
+      "pinned_numbers": [
+        "10 Ω",
+        "40 Ω",
+        "40 Ω",
+        "20 Ω"
+      ],
+      "progressive": true
     }
   ]
 }

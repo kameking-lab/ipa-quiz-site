@@ -231,7 +231,7 @@
       "id": "reveal-あ",
       "role": "reveal",
       "source_ref": "choices[6]",
-      "say": "空欄あの正解は6番。断、オフ。",
+      "say": "空欄あは6番。最初は妨害波を切るです。",
       "transform_codes": [
         "format",
         "label",
@@ -243,7 +243,7 @@
       "id": "reveal-い",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "空欄いの正解は2番。エフ0。",
+      "say": "空欄いは2番。希望波の試験周波数です。",
       "transform_codes": [
         "label"
       ],
@@ -253,7 +253,7 @@
       "id": "reveal-う",
       "role": "reveal",
       "source_ref": "choices[8]",
-      "say": "空欄うの正解は8番。増加。",
+      "say": "空欄うは8番。妨害波を増やすです。",
       "transform_codes": [
         "label"
       ],
@@ -263,7 +263,7 @@
       "id": "reveal-え",
       "role": "reveal",
       "source_ref": "choices[9]",
-      "say": "空欄えの正解は9番。エスジー2。",
+      "say": "空欄えは9番。標準信号発生器2です。",
       "transform_codes": [
         "label"
       ],
@@ -273,7 +273,7 @@
       "id": "reveal-お",
       "role": "reveal",
       "source_ref": "choices[10]",
-      "say": "空欄おの正解は10番。以上である。",
+      "say": "空欄おは10番。10ミリボルト以上です。",
       "transform_codes": [
         "label"
       ],
@@ -283,7 +283,7 @@
       "id": "reason-あ",
       "role": "reason",
       "source_ref": "choices[6]",
-      "say": "空欄あ。アは断、オフ。最初は希望波だけで受信周波数、10マイクロボルト入力、基準出力を設定し、妨害の影響を入れない。",
+      "say": "あは基準を取るときの妨害波です。妨害波を切り、希望波10マイクロボルトだけで出力を記録します。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -295,7 +295,7 @@
       "id": "reason-い",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "空欄い。イはエフ0。希望波の試験周波数から上下に規定の離調量を与える。",
+      "say": "いは妨害波をずらす基準です。希望波の試験周波数を中心に、定められた幅で上下へずらします。",
       "transform_codes": [
         "label"
       ],
@@ -305,7 +305,7 @@
       "id": "reason-う",
       "role": "reason",
       "source_ref": "choices[8]",
-      "say": "空欄う。ウは増加。妨害波の電圧を増して非直線な感度抑圧を起こし、希望波出力が基準から3デシベル下がる点を探す。",
+      "say": "うは妨害波の強さの変え方です。妨害を強めて、希望波の出力が基準より3デシベル落ちる点を測ります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -315,7 +315,7 @@
       "id": "reason-え",
       "role": "reason",
       "source_ref": "choices[9]",
-      "say": "空欄え。エはエスジー2。エスジー1の希望波条件は維持し、妨害波だけをエフ0の下側から上側へ移す。",
+      "say": "えは上側へ移す信号源です。希望波は固定し、妨害波を作る標準信号発生器2だけを動かします。",
       "transform_codes": [
         "label"
       ],
@@ -325,7 +325,7 @@
       "id": "reason-お",
       "role": "reason",
       "source_ref": "choices[10]",
-      "say": "空欄お。オは以上です。3デシベル抑圧を起こすのに10ミリボルト以上の妨害が必要なら、10ミリボルトまでは所定の耐妨害性を持つ。小さい妨害で抑圧される受信機は不利。",
+      "say": "おは判定の比較です。3デシベル低下を起こすのに10ミリボルト以上を要するものが条件を満たします。",
       "transform_codes": [
         "number_unit"
       ],
@@ -335,7 +335,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "正答は、空欄あが6番、空欄いが2番、空欄うが8番、空欄えが9番、空欄おが10番です。",
+      "say": "希望波だけの状態を基準にして、妨害がどれほど強いと出力が落ちるかを測ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -924,6 +924,39 @@
       "literal": "mV",
       "meaning": "数値に付く単位",
       "reading": "ミリボルト"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/maritime2/2026/radio21-maritime2-2026-09-kogaku-a-q25.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-あ",
+        "reason-い",
+        "reason-う",
+        "reason-え",
+        "reason-お"
+      ],
+      "kind": "table",
+      "title": "感度抑圧の試験",
+      "rows": [
+        [
+          "基準",
+          "希望波10 µV・妨害波なし"
+        ],
+        [
+          "判定点",
+          "希望波の出力が3 dB低下"
+        ],
+        [
+          "基準を満たす妨害波",
+          "10 mV以上"
+        ]
+      ]
     }
   ]
 }

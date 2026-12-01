@@ -138,7 +138,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。空欄エーは、エー2、空欄ビーは、10、空欄シーは、20です。",
+      "say": "答えは1番。エー2が先に最大となり、測れる合計は20ミリアンペアです。",
       "transform_codes": [
         "label"
       ],
@@ -148,7 +148,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "内部抵抗が等しいため等分流し、小さい最大目盛10ミリアンペアのエー2が先に達する。",
+      "say": "1番はエー2が先で、エー1にも10ミリアンペア、全体で20です。各内部抵抗は4オームで、最大目盛は15と10ミリアンペアです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -159,7 +159,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "同時にエー1イコール10ミリアンペア、総計20ミリアンペアで全欄が合います。",
+      "say": "並列の2台にかかる電圧は同じです。抵抗も同じなので電流は半分ずつ流れます。",
       "transform_codes": [
         "formula",
         "label",
@@ -171,7 +171,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エー1割るエー2とも内部抵抗4オームなので並列で同電流。",
+      "say": "10ミリアンペアに達すると、エー2が上限です。エー1に流れる分も同じ10です。",
       "transform_codes": [
         "formula",
         "label",
@@ -183,7 +183,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "総電流を増やすとエー2が10ミリアンペアで先に最大目盛へ達し、そのときエー1も10ミリアンペア。",
+      "say": "10ミリアンペアを2本分足すと、端子間で測れる上限は20です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -194,7 +194,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。エー2が先に達する点は合うが、この時点ではエー1も10ミリアンペアであり15ミリアンペアではありません。総計は20ミリアンペア。",
+      "say": "2番はエー1を15として合計25です。エー2が10ならその時点のエー1も10です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -205,7 +205,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。両枝が等電流なら10ミリアンペアで最大になるエー2が先であり、エー1とはしない。",
+      "say": "3番はエー1が先とします。両方の電流が等しいので、上限が小さいエー2が先です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -216,7 +216,7 @@
       "id": "reason-choice-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。15ミリアンペアまで各枝へ流すとエー2の10ミリアンペア定格を超える。許容総電流は20ミリアンペアです。",
+      "say": "4番のように片方へ15流すと、もう片方にも15が流れてエー2の定格を超えます。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -227,7 +227,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "両指示計を範囲内に保つ測定上限は20ミリアンペア。",
+      "say": "内部抵抗が同じなら電流は等分されます。上限が低い方に合わせます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -248,7 +248,7 @@
       "verdict": "incorrect",
       "judgement_span": "A2／15／25",
       "error_span": "A2／15／25",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -256,7 +256,7 @@
       "verdict": "incorrect",
       "judgement_span": "A1／10／20",
       "error_span": "A1／10／20",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-3"
     },
     {
@@ -264,7 +264,7 @@
       "verdict": "incorrect",
       "judgement_span": "A1／15／25",
       "error_span": "A1／15／25",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-4"
     }
   ],
@@ -350,6 +350,45 @@
       "literal": "/",
       "meaning": "演算、範囲または参照の記号",
       "reading": "割る"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/maritime2/2026/radio21-maritime2-2026-09-kiso-q17.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "calc",
+      "title": "2台の電流計の測定上限",
+      "rows": [
+        [
+          "分流",
+          "内部抵抗が各4 Ωなので等分"
+        ],
+        [
+          "上限",
+          "A2の10 mA"
+        ],
+        [
+          "合計",
+          "10＋10＝20 mA"
+        ]
+      ],
+      "pinned_numbers": [
+        "4 Ω",
+        "15 mA",
+        "10 mA",
+        "20 mA"
+      ],
+      "progressive": true
     }
   ]
 }

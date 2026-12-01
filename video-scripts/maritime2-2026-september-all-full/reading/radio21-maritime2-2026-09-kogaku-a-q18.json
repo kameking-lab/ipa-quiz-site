@@ -134,7 +134,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。空欄エーは、スペクトルアナライザ、空欄ビーは、搬送波です。",
+      "say": "答えは4番。スペクトルアナライザで搬送波を測ります。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "スペクトル測定で残留搬送波を分離し、与えられた抑圧条件を確認する組合せ。",
+      "say": "4番はスペクトルアナライザと搬送波です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -152,7 +152,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "1500ヘルツ離れた側波帯と残留搬送波を周波数ごとに分離して測るためスペクトルアナライザを用いる。",
+      "say": "周波数ごとの強さを測るので、1500ヘルツ離れた側波帯と残りの搬送波を分けられます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -162,7 +162,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ジェー3イーで低く抑えるべき成分は搬送波。",
+      "say": "単側波帯の送信では、情報を含む側波帯を使い、不要な搬送波は抑えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -172,7 +172,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。時間波形の観測器では二つの周波数成分を掃引分離して電力比較する指定測定にならず、低くする成分も逆。",
+      "say": "1番は時間波形の測定器と上側波帯です。周波数ごとに分けて搬送波の残りを測ります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -180,7 +180,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。搬送波を確認する点は合うが、所定の周波数掃引で二スペクトルを分離する機器はスペクトルアナライザ。",
+      "say": "2番は搬送波を選んでいます。時間波形だけより、周波数別に表示する測定器が適します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -188,7 +188,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。機器は合うが、ジェー3イーで抑圧する搬送波と、情報を運ぶ上側波帯を逆にしている。",
+      "say": "3番は測定器は合います。抑える対象は送るべき上側波帯ではなく搬送波です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -198,7 +198,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "40デシベルの電力比は10マイナス4乗以下という抑圧条件に相当する。",
+      "say": "時間の波形と周波数ごとの強さは測るものが違います。残った搬送波を分離して調べます。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -212,7 +212,7 @@
       "verdict": "incorrect",
       "judgement_span": "オシロスコープ／上側波帯",
       "error_span": "オシロスコープ／上側波帯",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -220,7 +220,7 @@
       "verdict": "incorrect",
       "judgement_span": "オシロスコープ／搬送波",
       "error_span": "オシロスコープ／搬送波",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -228,7 +228,7 @@
       "verdict": "incorrect",
       "judgement_span": "スペクトルアナライザ／上側波帯",
       "error_span": "スペクトルアナライザ／上側波帯",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-3"
     },
     {
@@ -352,6 +352,37 @@
       "literal": "⁻⁴",
       "meaning": "べき指数",
       "reading": "マイナス4乗"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/maritime2/2026/radio21-maritime2-2026-09-kogaku-a-q18.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "compare",
+      "title": "単側波帯送信機を測る",
+      "rows": [
+        [
+          "見る量",
+          "周波数別の強さ"
+        ],
+        [
+          "測定器",
+          "スペクトルアナライザ"
+        ],
+        [
+          "抑圧対象",
+          "残留搬送波"
+        ]
+      ]
     }
   ]
 }

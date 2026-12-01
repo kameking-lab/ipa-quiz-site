@@ -110,7 +110,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。捜索救助を行う航空機は、衛星イーピーアイアールビーから送信される121.5メガヘルツの電波を受信することにより、衛星イーピーアイアールビーまでの距離を検出することができる、という記述です。",
+      "say": "答えは4番。121.5メガヘルツで標識までの距離を測るという記述です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "121.5メガヘルツは方位を探るホーミング用。",
+      "say": "4番は121.5メガヘルツを受けて標識までの距離を求めるとします。",
       "transform_codes": [
         "number_unit"
       ],
@@ -131,7 +131,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "受信するだけで距離を検出できるとする機能説明が誤り。",
+      "say": "この電波はホーミング用です。救助側が発信元の向きを探るために使います。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -139,7 +139,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "121.5メガヘルツのホーミング信号は捜索側が方向を探すためのもので、単独でビーコンまでの距離を直接測定する信号ではありません。",
+      "say": "受信するだけでは、電波が飛んだ時間は分かりません。距離は直接測れません。",
       "transform_codes": [
         "number_unit"
       ],
@@ -149,7 +149,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。フロート、フリー装置は沈没時に水圧で解放され、浮上後に警報するため正しい。",
+      "say": "1番は沈没時に自動で離れて浮く型です。水圧で船から離れ、遭難信号を発します。",
       "transform_codes": [
         "format"
       ],
@@ -159,7 +159,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。中軌道系では複数受信経路の到来時間差、周波数差と衛星位置を用いて発信源を推定できるので正しい。",
+      "say": "2番は中軌道衛星で受信した時刻や周波数を使う方法です。衛星の位置が分かるため、標識の位置推定に使えます。",
       "transform_codes": [
         "format"
       ],
@@ -169,7 +169,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。誤作動時等に停止できる手動操作を持つという説明であり、正しい。",
+      "say": "3番は作動後に手動で止められるという記述です。誤作動時などに停止できます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -177,7 +177,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "位置通報系とホーミング系の機能を分ける。",
+      "say": "衛星から求める位置と、現場で電波を頼りに探す方向を区別します。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -188,7 +188,7 @@
       "verdict": "incorrect",
       "judgement_span": "フロート・フリー型の衛星EPIRBは、船舶が沈没したときに水圧センサの働きによって自動的に船体から離脱浮上し、遭難を知らせる信号を発射する",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -196,7 +196,7 @@
       "verdict": "incorrect",
       "judgement_span": "中軌道衛星を利用したシステムでは、受信信号の周波数変位や到達時間と衛星の軌道情報から、衛星EPIRBの位置を求めることができる",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -251,6 +251,27 @@
       "literal": "MHz",
       "meaning": "数値に付く単位",
       "reading": "メガヘルツ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "compare",
+      "title": "衛星EPIRBの捜索",
+      "rows": [
+        [
+          "衛星側",
+          "到達時間・周波数などから位置推定"
+        ],
+        [
+          "現場",
+          "121.5 MHzで方向を探す"
+        ]
+      ]
     }
   ]
 }

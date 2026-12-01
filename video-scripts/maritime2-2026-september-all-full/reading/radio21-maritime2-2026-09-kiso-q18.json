@@ -132,7 +132,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。1.68ボルトです。",
+      "say": "答えは3番。電圧計の接続で生じる誤差は1.68ボルトです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "電圧計をつなぐ前は、52ボルトが84キロオームと20キロオームに分かれ、20キロオームの両端は10ボルトです。",
+      "say": "3番は1.68ボルトです。電源は52ボルトで、84キロオームと20キロオームが直列です。測る抵抗の割合は20を104で割った値なので、本来は10ボルトです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -151,7 +151,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "電圧計をつなぐと、20と80キロオームの並列合成は16キロオームとなります。",
+      "say": "内部抵抗80キロオームの計器を20キロオームと並列にすると、その部分は16キロオームです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -159,7 +159,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "新たな分圧は52掛ける16を100で割って8.32ボルトです。",
+      "say": "合計100キロオームのうち16なので、つないだ後は8.32ボルトです。10との差が1.68です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -167,7 +167,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。電圧計を接続すると20キロオーム、80キロオームイコール16キロオーム。未接続10ボルトとの差は1.68ボルトで2.92ボルトではありません。",
+      "say": "1番の2.92ボルトは、計器をつないだ後の8.32と本来の10との差に合いません。",
       "transform_codes": [
         "format",
         "formula",
@@ -179,7 +179,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。負荷後の分圧は52かける16割る括弧開き、84たす16、括弧閉じイコール8.32ボルトで、真の10ボルトとの差は1.68ボルト。",
+      "say": "2番の2.68ボルトを引くと7.32になります。合成16キロオームから得る値は8.32です。",
       "transform_codes": [
         "format",
         "formula",
@@ -191,7 +191,7 @@
       "id": "reason-choice-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。電圧計内部抵抗を並列に入れたときの変化を計算すると1.68ボルトであり1.11ボルトではありません。",
+      "say": "4番の1.11ボルトは減少を小さく見ています。80キロオームの計器を並列にした効果を含めます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -201,7 +201,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "10ボルトと8.32ボルトの差は、1.68ボルトです。",
+      "say": "計器も回路の一部です。つなぐ前後で抵抗の分け方が変わります。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -212,7 +212,7 @@
       "verdict": "incorrect",
       "judgement_span": "2.92〔V〕",
       "error_span": "2.92〔V〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -220,7 +220,7 @@
       "verdict": "incorrect",
       "judgement_span": "2.68〔V〕",
       "error_span": "2.68〔V〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -236,7 +236,7 @@
       "verdict": "incorrect",
       "judgement_span": "1.11〔V〕",
       "error_span": "1.11〔V〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-4"
     }
   ],
@@ -307,6 +307,49 @@
       "literal": "+",
       "meaning": "演算、範囲または参照の記号",
       "reading": "たす"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/maritime2/2026/radio21-maritime2-2026-09-kiso-q18.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "calc",
+      "title": "電圧計による負荷",
+      "rows": [
+        [
+          "接続前",
+          "52×20/(84＋20)＝10 V"
+        ],
+        [
+          "接続後",
+          "20 kΩ ∥ 80 kΩ＝16 kΩ"
+        ],
+        [
+          "読み取り",
+          "52×16/100＝8.32 V"
+        ],
+        [
+          "誤差",
+          "10−8.32＝1.68 V"
+        ]
+      ],
+      "pinned_numbers": [
+        "52 V",
+        "84 kΩ",
+        "20 kΩ",
+        "80 kΩ",
+        "1.68 V"
+      ],
+      "progressive": true
     }
   ]
 }

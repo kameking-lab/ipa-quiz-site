@@ -132,7 +132,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。0.25メートルです。",
+      "say": "答えは4番。円筒導体の長さは0.25メートルです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "図の中空スリーブを1割る4波長とします。",
+      "say": "4番は0.25メートルです。周波数は300メガヘルツで、電波の速さは毎秒3億メートルです。割ると波長は1メートルです。",
       "transform_codes": [
         "formula"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ラムダイコールシー割るエフイコール3かける108乗、括弧開き、300かける106乗、括弧閉じイコール1メートルなのでエルイコールラムダ割る4イコール0.25メートル。",
+      "say": "短絡した円筒は、長さが4分の1波長のとき、開口端側で電流を流れにくくします。",
       "transform_codes": [
         "format",
         "formula",
@@ -166,7 +166,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。2メートルは波長1メートルの2倍で、図のシュペルトップの1割る4波長スリーブ長を満たさない。",
+      "say": "1番の2メートルは波長の2倍です。必要なのは4分の1波長です。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -177,7 +177,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。1メートルは300メガヘルツの自由空間波長そのものです。スリーブ長にはその1割る4を用いる。",
+      "say": "2番の1メートルは波1つ分です。円筒はその4分の1です。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -188,7 +188,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。0.5メートルは半波長に相当する。図の短絡スリーブを給電側で高インピーダンスに見せる長さはラムダ割る4です。",
+      "say": "3番の0.5は半波長です。指定の円筒の働きには4分の1波長を使います。",
       "transform_codes": [
         "formula",
         "label",
@@ -200,7 +200,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "ラムダイコール1メートル、エルイコールラムダ割る4イコール0.25メートル。",
+      "say": "周波数から波長を出し、その4分の1を円筒の長さにします。",
       "transform_codes": [
         "format",
         "formula",
@@ -216,7 +216,7 @@
       "verdict": "incorrect",
       "judgement_span": "2.0〔m〕",
       "error_span": "2.0〔m〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -224,7 +224,7 @@
       "verdict": "incorrect",
       "judgement_span": "1.0〔m〕",
       "error_span": "1.0〔m〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -232,7 +232,7 @@
       "verdict": "incorrect",
       "judgement_span": "0.5〔m〕",
       "error_span": "0.5〔m〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-3"
     },
     {
@@ -336,6 +336,39 @@
       "literal": ";",
       "meaning": "区切りの表記",
       "reading": "、"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/maritime2/2026/radio21-maritime2-2026-09-kogaku-b-q19.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "calc",
+      "title": "シュペルトップの長さ",
+      "rows": [
+        [
+          "波長",
+          "300,000,000/300,000,000＝1 m"
+        ],
+        [
+          "円筒長",
+          "1/4＝0.25 m"
+        ]
+      ],
+      "pinned_numbers": [
+        "300 MHz",
+        "3×10⁸ m/s",
+        "1 m",
+        "0.25 m"
+      ],
+      "progressive": true
     }
   ]
 }

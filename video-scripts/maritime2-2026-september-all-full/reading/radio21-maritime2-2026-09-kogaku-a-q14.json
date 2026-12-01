@@ -126,7 +126,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。空欄エーはシー1をシー1とシー2の和で割った値です。",
+      "say": "答えは1番。出力比はシー1を容量の和で割り、シー1が十分小さいと近似できます。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "出力をシー2から取り出す容量分圧の式と、小さいシー1を分母で無視する近似条件が一致。",
+      "say": "1番はシー1が分子で、シー1がシー2より十分小さい場合です。出力を取り出すのはシー2の両端です。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "出力は接地側シー2の端子電圧なのでイーオー割るイーアイイコールゼット2割る括弧開き、ゼット1たすゼット2、括弧閉じ。",
+      "say": "コンデンサは容量が大きいほど交流を通しやすく、電圧の分け方は容量の逆数で決まります。",
       "transform_codes": [
         "format",
         "formula",
@@ -158,7 +158,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ゼットケーイコール1割る括弧開き、ジェーオメガシーケー、括弧閉じを代入し分母分子にジェーオメガシー1シー2を掛けるとシー1割る括弧開き、シー1たすシー2、括弧閉じ。",
+      "say": "逆数の比を整理するとシー1を2つの容量の和で割る形です。シー1が小さければ和はほぼシー2です。",
       "transform_codes": [
         "format",
         "formula",
@@ -170,7 +170,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。正確な式は合うが、シー1より十分大きいシー2なら比は約1でありシー1割るシー2には近似できない。",
+      "say": "2番は分圧式は合います。シー1が大きい場合は分母のシー1を省けません。",
       "transform_codes": [
         "format",
         "formula",
@@ -182,7 +182,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。近似条件は合うが分子が逆。容量の小さい方に大きな電圧が現れ、出力シー2の比の分子はシー1。",
+      "say": "3番は分子がシー2です。シー2側の電圧比では、逆数を整理するとシー1が分子になります。",
       "transform_codes": [
         "label"
       ],
@@ -192,7 +192,7 @@
       "id": "reason-choice-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。分子も近似条件も誤り。シー1より十分大きいシー2なら本回路のイーオー割るイーアイは約1となります。",
+      "say": "4番は分子がシー2で近似もシー1が大きい側です。求めるのはシー2の端子電圧で、シー1が小さいときの近似です。",
       "transform_codes": [
         "format",
         "formula",
@@ -204,7 +204,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "シー1より十分小さいシー2なら分母はおよそシー2となります。",
+      "say": "出力側の容量が分子になるとは限りません。容量の逆数で分圧します。",
       "transform_codes": [
         "format",
         "formula",
@@ -227,7 +227,7 @@
       "verdict": "incorrect",
       "judgement_span": "C1/(C1＋C2)／C1≫C2",
       "error_span": "C1/(C1＋C2)／C1≫C2",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -235,7 +235,7 @@
       "verdict": "incorrect",
       "judgement_span": "C2/(C1＋C2)／C1≪C2",
       "error_span": "C2/(C1＋C2)／C1≪C2",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-3"
     },
     {
@@ -243,7 +243,7 @@
       "verdict": "incorrect",
       "judgement_span": "C2/(C1＋C2)／C1≫C2",
       "error_span": "C2/(C1＋C2)／C1≫C2",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-4"
     }
   ],
@@ -339,6 +339,37 @@
       "literal": "≈",
       "meaning": "演算、範囲または参照の記号",
       "reading": "はおよそ"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/maritime2/2026/radio21-maritime2-2026-09-kogaku-a-q14.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "compare",
+      "title": "容量による分圧",
+      "rows": [
+        [
+          "出力位置",
+          "C2の両端"
+        ],
+        [
+          "出力比",
+          "C1/(C1＋C2)"
+        ],
+        [
+          "C1 ≪ C2",
+          "約C1/C2"
+        ]
+      ]
     }
   ]
 }

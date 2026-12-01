@@ -151,7 +151,7 @@
       "id": "reveal-あ",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "記述あの正解は1番。正しい。",
+      "say": "記述あは1番。周波数が変わるです。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "reveal-い",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "記述いの正解は1番。正しい。",
+      "say": "記述いは1番。周波数の変化を振幅に変えるです。",
       "transform_codes": [
         "label"
       ],
@@ -171,7 +171,7 @@
       "id": "reveal-う",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "記述うの正解は1番。正しい。",
+      "say": "記述うは1番。弁別器や位相同期ループを使うです。",
       "transform_codes": [
         "label"
       ],
@@ -181,7 +181,7 @@
       "id": "reveal-え",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "記述えの正解は2番。誤っている。",
+      "say": "記述えは2番。周波数変動を除くという説明は誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -191,7 +191,7 @@
       "id": "reveal-お",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "記述おの正解は2番。誤っている。",
+      "say": "記述おは2番。雑音で音を切るのはスケルチです。",
       "transform_codes": [
         "label"
       ],
@@ -201,7 +201,7 @@
       "id": "reason-あ",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "記述あ。アは正しい。エフエムでは変調信号に比例して瞬時周波数を変化させ、情報を載せます。",
+      "say": "あは変調信号に応じて周波数が変化するという内容です。波の繰返しの速さに情報を載せます。",
       "transform_codes": [
         "label"
       ],
@@ -211,7 +211,7 @@
       "id": "reason-い",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "記述い。イは正しい。周波数弁別器は入力周波数の偏移を出力電圧の振幅変化に変換して音声を得る。",
+      "say": "いは周波数のずれを電圧の高さに変える役目です。それが音声の電圧になります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -219,7 +219,7 @@
       "id": "reason-う",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "記述う。ウは正しい。周波数弁別器のほか、ピーエルエルの制御電圧から周波数変化を復調する方法もある。",
+      "say": "うは周波数弁別器や位相同期ループを使うという記述です。両方とも周波数の変化を取り出せます。",
       "transform_codes": [
         "label"
       ],
@@ -229,7 +229,7 @@
       "id": "reason-え",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "記述え。エは誤り。振幅制限器が抑えるのは雑音やフェージングに伴う振幅変動であり、情報を担う周波数変動を除去しては復調できない。",
+      "say": "えは振幅制限器で周波数の変動を除くとしています。制限するのは波の振幅です。周波数の変化は必要です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -237,7 +237,7 @@
       "id": "reason-お",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "記述お。オは誤り。無信号時の低周波雑音をミュートするのはスケルチ回路であり、振幅制限器の目的ではありません。",
+      "say": "おは無信号時の音を消す働きを振幅制限器としています。その役目はスケルチです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -245,7 +245,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "正答は、記述あが1番、記述いが1番、記述うが1番、記述えが2番、記述おが2番です。",
+      "say": "検波前は不要な振幅変動を抑え、検波では必要な周波数変動を音声に直します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -255,7 +255,7 @@
       "slot_label": "ア",
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "F3E波は、変調信号に応じて周波数が変化する。",
+      "judgement_span": "F3E波は、変調信号に応じて周波数が変化する",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-あ"
@@ -264,16 +264,16 @@
       "slot_label": "ア",
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "F3E波は、変調信号に応じて周波数が変化する。",
-      "error_span": "誤っている",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "F3E波は、変調信号に応じて周波数が変化する",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-あ"
     },
     {
       "slot_label": "イ",
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "F3E波の復調器は、入力信号の周波数の変化を振幅の変化に置き換えるものである。",
+      "judgement_span": "F3E波の復調器は、入力信号の周波数の変化を振幅の変化に置き換えるものである",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-い"
@@ -282,16 +282,16 @@
       "slot_label": "イ",
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "F3E波の復調器は、入力信号の周波数の変化を振幅の変化に置き換えるものである。",
-      "error_span": "誤っている",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "F3E波の復調器は、入力信号の周波数の変化を振幅の変化に置き換えるものである",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-い"
     },
     {
       "slot_label": "ウ",
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "F3E波の復調器には、周波数弁別器や位相同期ループ(PLL)を用いた検波器などがある。",
+      "judgement_span": "F3E波の復調器には、周波数弁別器や位相同期ループ(PLL)を用いた検波器などがある",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-う"
@@ -300,25 +300,25 @@
       "slot_label": "ウ",
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "F3E波の復調器には、周波数弁別器や位相同期ループ(PLL)を用いた検波器などがある。",
-      "error_span": "誤っている",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "F3E波の復調器には、周波数弁別器や位相同期ループ(PLL)を用いた検波器などがある",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-う"
     },
     {
       "slot_label": "エ",
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "F3E波の復調器の前に置かれる振幅制限器は、通信路で受けた雑音やフェージングによる周波数の変動をあらかじめ除去し、変調信号を正しく復元するために設ける。",
-      "error_span": "正しい",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "F3E波の復調器の前に置かれる振幅制限器は、通信路で受けた雑音やフェージングによる周波数の変動をあらかじめ除去し、変調信号を正しく復元するために設ける",
+      "error_span": "F3E波の復調器の前に置かれる振幅制限器は、通信路で受けた雑音やフェージングによる周波数の変動をあらかじめ除去し、変調信号を正しく復元するために設ける",
+      "reason_mode": "brief",
       "covered_by": "reason-え"
     },
     {
       "slot_label": "エ",
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "F3E波の復調器の前に置かれる振幅制限器は、通信路で受けた雑音やフェージングによる周波数の変動をあらかじめ除去し、変調信号を正しく復元するために設ける。",
+      "judgement_span": "F3E波の復調器の前に置かれる振幅制限器は、通信路で受けた雑音やフェージングによる周波数の変動をあらかじめ除去し、変調信号を正しく復元するために設ける",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-え"
@@ -327,16 +327,16 @@
       "slot_label": "オ",
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "F3E波の復調器の前に置かれる振幅制限器は、入力信号が無いときに復調器の出力から発生する低周波雑音をミュートするために設ける。",
-      "error_span": "正しい",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "F3E波の復調器の前に置かれる振幅制限器は、入力信号が無いときに復調器の出力から発生する低周波雑音をミュートするために設ける",
+      "error_span": "F3E波の復調器の前に置かれる振幅制限器は、入力信号が無いときに復調器の出力から発生する低周波雑音をミュートするために設ける",
+      "reason_mode": "brief",
       "covered_by": "reason-お"
     },
     {
       "slot_label": "オ",
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "F3E波の復調器の前に置かれる振幅制限器は、入力信号が無いときに復調器の出力から発生する低周波雑音をミュートするために設ける。",
+      "judgement_span": "F3E波の復調器の前に置かれる振幅制限器は、入力信号が無いときに復調器の出力から発生する低周波雑音をミュートするために設ける",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-お"
@@ -367,6 +367,33 @@
       "literal": "FM",
       "meaning": "英字または略記",
       "reading": "エフエム"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-あ",
+        "reason-い",
+        "reason-う",
+        "reason-え",
+        "reason-お"
+      ],
+      "kind": "compare",
+      "title": "FM受信機の機能",
+      "rows": [
+        [
+          "振幅制限",
+          "不要な振幅変動を抑える"
+        ],
+        [
+          "復調",
+          "周波数変化を電圧にする"
+        ],
+        [
+          "スケルチ",
+          "無信号時に音を止める"
+        ]
+      ]
     }
   ]
 }

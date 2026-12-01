@@ -133,7 +133,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。直径はエムと等しく、抵抗率をエムの3倍、長さをエムの3倍にすると、抵抗はアールエム、単位はオーム、になる、という記述です。",
+      "say": "答えは3番。抵抗率と長さを3倍にしても元の抵抗だとする記述です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -144,7 +144,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "直径一定でローとエルを各3倍にすればアールは9アールエムになり、アールエムのままではありません。",
+      "say": "3番は直径一定で抵抗率と長さを各3倍です。抵抗率は材質の電流の通しにくさです。抵抗は9倍になります。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "アールイコールローエル割るエスイコール4ローエル割る括弧開き、パイディー2乗、括弧閉じ。",
+      "say": "抵抗は抵抗率と長さの積を断面積で割ります。",
       "transform_codes": [
         "format",
         "formula",
@@ -166,7 +166,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ローと長さには比例し、直径の二乗に反比例する。",
+      "say": "円の面積は直径の二乗に比例します。直径の倍率は二乗して分母へ入れます。",
       "transform_codes": [
         "label"
       ],
@@ -176,7 +176,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。アールに比例するローエル割るディー2乗より倍率3割る32乗イコール1割る3で正しい。誤った記述を問うので選ばない。",
+      "say": "1番は抵抗率も直径も3倍です。面積は9倍なので抵抗は3分の1です。",
       "transform_codes": [
         "formula",
         "label"
@@ -187,7 +187,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。断面積と抵抗率が一定なら長さ2倍でアールも2倍なので正しい。",
+      "say": "2番は長さだけ2倍です。断面積と材質が同じなので抵抗も2倍です。",
       "transform_codes": [
         "label"
       ],
@@ -197,7 +197,7 @@
       "id": "reason-choice-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。倍率は4割る42乗イコール1割る4なので正しい記述。",
+      "say": "4番は長さと直径が4倍です。面積が16倍になり、抵抗は4分の1です。",
       "transform_codes": [
         "formula"
       ],
@@ -207,7 +207,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "各肢の倍率は1割る3、2、9、1割る4となり、3のアールエムが誤り。",
+      "say": "抵抗率と長さは分子、直径の二乗は分母で効きます。",
       "transform_codes": [
         "formula",
         "label"
@@ -221,7 +221,7 @@
       "verdict": "incorrect",
       "judgement_span": "長さはMと等しく、抵抗率をMの3倍、直径をMの3倍にすると、抵抗はRM/3〔Ω〕になる",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -326,6 +326,44 @@
       "literal": "∝",
       "meaning": "演算、範囲または参照の記号",
       "reading": "に比例する"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/maritime2/2026/radio21-maritime2-2026-09-kiso-q04.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "calc",
+      "title": "円柱の抵抗の倍率",
+      "rows": [
+        [
+          "抵抗",
+          "抵抗率×長さ÷断面積"
+        ],
+        [
+          "3番の条件",
+          "抵抗率3倍・長さ3倍・断面積一定"
+        ],
+        [
+          "抵抗の比",
+          "3×3＝9"
+        ]
+      ],
+      "pinned_numbers": [
+        "抵抗率 3倍",
+        "長さ 3倍",
+        "直径 1倍",
+        "抵抗 9倍"
+      ],
+      "progressive": true
     }
   ]
 }

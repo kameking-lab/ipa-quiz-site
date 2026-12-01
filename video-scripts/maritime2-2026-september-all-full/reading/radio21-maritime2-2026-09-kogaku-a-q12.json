@@ -130,7 +130,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。アイエスは、アイエルが増加すると増加する、という記述です。",
+      "say": "答えは4番。負荷電流が増えると安定抵抗の電流も増えるという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "アイエスは入力とツェナー電圧の差割るアールエスで一定。",
+      "say": "4番は負荷を増やすと安定抵抗の電流も増すとしています。",
       "transform_codes": [
         "formula",
         "label"
@@ -151,7 +151,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "アイエルに応じて増加するのは定電圧モデルと矛盾する。",
+      "say": "入力電圧とツェナー電圧が一定なら、安定抵抗の両端の差も一定です。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "定電圧ブイゼットと入力ブイアイ、アールエスが一定なのでアイエスイコール括弧開き、ブイアイひくブイゼット、括弧閉じ割るアールエスは一定。",
+      "say": "抵抗値も一定なので、安定抵抗を通る電流は変わりません。",
       "transform_codes": [
         "format",
         "formula",
@@ -173,7 +173,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "節点でアイエスイコールアイエルたすアイゼットとなり、アイエル増加分はアイゼット減少分で賄う。",
+      "say": "負荷に流れる分が増えると、ダイオードを通る分が減ります。",
       "transform_codes": [
         "formula",
         "label"
@@ -184,7 +184,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。アイゼットイコールアイエスひくアイエルが減るためディーゼット損失ブイゼットアイゼットも小さくなるので、正しい。",
+      "say": "1番は負荷電流が増すとダイオードの電力が小さくなるという内容です。電圧が一定で電流が減るためです。",
       "transform_codes": [
         "formula",
         "label"
@@ -195,7 +195,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。最大ツェナー損失は10かける0.1イコール1ワット。許容損失に余裕を持たせて1ワットより大きいものを用いるので正しい。",
+      "say": "2番の条件は10ボルト、最大0.1アンペアです。掛けると1ワットなので、これより大きい許容損失の素子を選びます。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -206,7 +206,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。無負荷のアイゼットはアイエスに等しい。アイエルがアイエスまで増すとアイゼットが0となる限界を与える。厳密なアイゼットがゼロより大きい範囲ではこの値未満で使用する。",
+      "say": "3番は負荷電流の最大と無負荷時のツェナー電流を比べています。理想化した範囲で、全電流を負荷に回した値が上限です。",
       "transform_codes": [
         "format",
         "label"
@@ -217,7 +217,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "最大負荷電流の肢3はアイゼットから、次に、0の定電圧動作の限界値をいいます。",
+      "say": "安定抵抗の電流は一定です。分岐後の2つの電流の配分が変わります。",
       "transform_codes": [
         "formula",
         "label"
@@ -231,7 +231,7 @@
       "verdict": "incorrect",
       "judgement_span": "ILが大きいほどDZで消費される電力は、小さくなる",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -239,7 +239,7 @@
       "verdict": "incorrect",
       "judgement_span": "ツェナー電圧が10〔V〕で、IZの最大値が0.1〔A〕のとき、許容損失が1〔W〕より大きいDZを用いる必要がある",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -247,7 +247,7 @@
       "verdict": "incorrect",
       "judgement_span": "負荷抵抗RLに流し得る最大電流は、無負荷時におけるツェナーダイオードに流れる電流IZと等しい",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-3"
     },
     {
@@ -391,6 +391,44 @@
       "literal": "→",
       "meaning": "演算、範囲または参照の記号",
       "reading": "から、次に、"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/maritime2/2026/radio21-maritime2-2026-09-kogaku-a-q12.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "calc",
+      "title": "ツェナー回路の電流配分",
+      "rows": [
+        [
+          "安定抵抗の電流",
+          "IS＝(VI−VZ)/RS"
+        ],
+        [
+          "分流",
+          "IS＝IL＋IZ"
+        ],
+        [
+          "ダイオードの損失",
+          "10 V×0.1 A＝1 W"
+        ]
+      ],
+      "pinned_numbers": [
+        "10 V",
+        "0.1 A",
+        "1 W"
+      ],
+      "progressive": true
     }
   ]
 }

@@ -132,7 +132,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。空欄エーは0又はパイ、空欄ビーは2です。",
+      "say": "答えは1番。位相はゼロかパイで、1つの状態に2ビットです。",
       "transform_codes": [
         "label"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "二相反転0割るパイと四状態に対応する2ビットの組合せ。",
+      "say": "1番は二相変調の位相がゼロか半周で、全体で2ビットです。",
       "transform_codes": [
         "format",
         "formula"
@@ -153,7 +153,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ビーピーエスケーは符号で搬送波の符号を反転させるため、直接経路の位相は0又はパイ。",
+      "say": "2つの枝はもともと4分の1周ずれています。それぞれ正と負を選べるので、組合せは4通りです。",
       "transform_codes": [
         "format",
         "label"
@@ -164,7 +164,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。位相は合うが4ビットなら16状態必要。キューピーエスケーの4状態では2ビット。",
+      "say": "2番は位相は合いますが4ビットとします。4ビットなら16状態が要ります。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ビーピーエスケーの二値位相差はパイであり、0とパイ割る2を直接ビーピーエスケーの二状態にはしない。",
+      "say": "3番の4分の1周は枝の間をずらす角度です。枝それぞれで符号を変える角度は半周です。",
       "transform_codes": [
         "format",
         "formula",
@@ -186,7 +186,7 @@
       "id": "reason-choice-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ビーピーエスケーの反転角とキューピーエスケーの情報量の両方が誤り。",
+      "say": "4番は8分の1周と4ビットです。半周反転の枝2本で4状態、2ビットです。",
       "transform_codes": [
         "label"
       ],
@@ -196,7 +196,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "直交する二つのビーピーエスケーのプラスマイナス符号を組み合わせると4状態になりエルオージー2、4イコール2ビット割るエスワイエムビーオーエル。",
+      "say": "枝同士のずれと、各枝の反転の角度を分けます。",
       "transform_codes": [
         "formula",
         "label"
@@ -218,7 +218,7 @@
       "verdict": "incorrect",
       "judgement_span": "A=0又はπ、B=4",
       "error_span": "A=0又はπ、B=4",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -226,7 +226,7 @@
       "verdict": "incorrect",
       "judgement_span": "A=0又はπ/2、B=2",
       "error_span": "A=0又はπ/2、B=2",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-3"
     },
     {
@@ -350,6 +350,43 @@
       "literal": "=",
       "meaning": "演算、範囲または参照の記号",
       "reading": "イコール"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/maritime2/2026/radio21-maritime2-2026-09-kogaku-a-q06.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "calc",
+      "title": "2枝で4つの状態",
+      "rows": [
+        [
+          "各枝",
+          "0 または π rad"
+        ],
+        [
+          "組合せ",
+          "2×2＝4状態"
+        ],
+        [
+          "情報量",
+          "2ビット"
+        ]
+      ],
+      "pinned_numbers": [
+        "π/2 rad",
+        "π rad",
+        "4状態",
+        "2 bit"
+      ],
+      "progressive": true
     }
   ]
 }

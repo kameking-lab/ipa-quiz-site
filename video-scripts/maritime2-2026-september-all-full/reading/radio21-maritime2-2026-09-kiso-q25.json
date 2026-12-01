@@ -208,7 +208,7 @@
       "id": "reveal-あ",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "空欄あの正解は1番。オシロスコープ。",
+      "say": "空欄あは1番。オシロスコープです。",
       "transform_codes": [
         "label"
       ],
@@ -218,7 +218,7 @@
       "id": "reveal-い",
       "role": "reveal",
       "source_ref": "choices[7]",
-      "say": "空欄いの正解は7番。ボロメータブリッジ。",
+      "say": "空欄いは7番。ボロメータブリッジです。",
       "transform_codes": [
         "label"
       ],
@@ -228,7 +228,7 @@
       "id": "reveal-う",
       "role": "reveal",
       "source_ref": "choices[8]",
-      "say": "空欄うの正解は8番。キューメータ。",
+      "say": "空欄うは8番。キューメータです。",
       "transform_codes": [
         "label"
       ],
@@ -238,7 +238,7 @@
       "id": "reveal-え",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "空欄えの正解は4番。コールラウシュブリッジ。",
+      "say": "空欄えは4番。コールラウシュブリッジです。",
       "transform_codes": [
         "label"
       ],
@@ -248,7 +248,7 @@
       "id": "reveal-お",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "空欄おの正解は5番。回路計、テスタ。",
+      "say": "空欄おは5番。回路計です。",
       "transform_codes": [
         "format",
         "label"
@@ -259,7 +259,7 @@
       "id": "reason-あ",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "空欄あ。交流波形の観測はオシロスコープなので1。",
+      "say": "あは交流の形を観察する機器です。オシロスコープは電圧が時間とともにどう変わるかを表示します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -267,7 +267,7 @@
       "id": "reason-い",
       "role": "reason",
       "source_ref": "choices[7]",
-      "say": "空欄い。マイクロ波電力は熱変換による抵抗変化を検出するボロメータブリッジで測るので7。",
+      "say": "いはマイクロ波の電力です。ボロメータブリッジは熱で抵抗が変わる素子を使います。",
       "transform_codes": [],
       "choice_label": "7"
     },
@@ -275,7 +275,7 @@
       "id": "reason-う",
       "role": "reason",
       "source_ref": "choices[8]",
-      "say": "空欄う。コイルのエルや分布容量の測定には共振を用いるキューメータが対応するので8。",
+      "say": "うはコイルのインダクタンスや分布容量です。キューメータは共振という、特定の周波数で反応が強くなる性質を使います。",
       "transform_codes": [
         "label"
       ],
@@ -285,7 +285,7 @@
       "id": "reason-え",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "空欄え。電解液や接地抵抗の交流抵抗測定にはコールラウシュブリッジが対応するので4。",
+      "say": "えは電解液や接地の抵抗です。コールラウシュブリッジは交流で抵抗を測る方法です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -293,7 +293,7 @@
       "id": "reason-お",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "空欄お。携帯用に電圧、電流、抵抗を測るものは回路計、テスタ、なので5。",
+      "say": "おは携帯して電圧、電流、抵抗を測る機器です。回路計はテスタとも呼ばれます。",
       "transform_codes": [
         "format"
       ],
@@ -303,7 +303,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "正答は、空欄あが1番、空欄いが7番、空欄うが8番、空欄えが4番、空欄おが5番です。",
+      "say": "波形、電力、抵抗など、何を測りたいかで測定器を選びます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -835,6 +835,37 @@
       "literal": "・",
       "meaning": "区切りの表記",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-あ",
+        "reason-い",
+        "reason-う",
+        "reason-え",
+        "reason-お"
+      ],
+      "kind": "term_list",
+      "title": "測定の目的と原理",
+      "rows": [
+        [
+          "波形",
+          "電圧の時間変化"
+        ],
+        [
+          "マイクロ波電力",
+          "熱による抵抗変化"
+        ],
+        [
+          "コイルなど",
+          "共振"
+        ],
+        [
+          "携帯測定",
+          "回路計"
+        ]
+      ]
     }
   ]
 }

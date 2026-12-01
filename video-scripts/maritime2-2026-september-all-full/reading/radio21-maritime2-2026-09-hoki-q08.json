@@ -127,7 +127,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。ジーエムディーエスエスに参加することを要求される船舶において遭難通信、緊急通信及び安全通信の任務を担当し、又は遂行する者に最小限要求される知識、理解及び技能は、承認された海上履歴に基づくものでなければならない、という記述です。",
+      "say": "答えは5番。技能の習得を承認された海上履歴に限定した記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "必要な知識、理解、技能の根拠を承認された海上履歴に限定している点が不適合と判断する。",
+      "say": "5番は、必要な知識や技能を海上での勤務経験だけで身につけるという主張です。条約の基準は任務に足りる能力です。承認された教育や訓練でも学びます。",
       "transform_codes": [
         "format"
       ],
@@ -148,7 +148,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ジーエムディーエスエス対象船で無線通信任務を担当、遂行する者に、無線通信規則に基づいて発給または承認された適切な証明書を要求する内容であり、エスティーシーダブリュー附属書第4章の資格証明原則に適合する。",
+      "say": "1番は主管庁が発給または承認した証明を求めます。世界共通の遭難安全制度で通信を担う人の資格です。",
       "transform_codes": [
         "format",
         "label",
@@ -160,7 +160,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。エスオーエルエーエス上の無線設備搭載船で職務に就く者について、18歳以上であること、承認された教育、訓練を修了して所定の能力基準を満たすことを追加要件とする内容であり、資格証明の最小要件に適合する。",
+      "say": "2番は18歳以上と承認された教育・訓練を求めます。規定の能力基準を満たすことも必要です。",
       "transform_codes": [
         "format",
         "label"
@@ -171,7 +171,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。無線通信規則に基づく証明書の取得に必要な知識を、同規則上の資格区分と要求事項に対応させる趣旨であり、エスティーシーダブリューと無線通信規則の資格制度の連携に沿う記述と判断する。",
+      "say": "3番は証明に必要な知識を無線通信規則に基づける内容です。通信の資格と必要知識を対応させます。",
       "transform_codes": [
         "label"
       ],
@@ -181,7 +181,7 @@
       "id": "reason-choice-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。資格証明に必要な知識、理解、技能を、担当するジーエムディーエスエス無線通信任務を十分に遂行できる水準とする内容であり、能力本位のエスティーシーダブリューコードエー部の基準に適合する。",
+      "say": "4番は任務を果たせる知識、理解、技能を求めます。実際の仕事に必要な能力が基準です。",
       "transform_codes": [
         "format",
         "label",
@@ -193,7 +193,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "規定の中心は承認された教育、訓練と能力基準の達成であり、海上履歴のみを知識等の必須の基礎とする要件ではありません。",
+      "say": "海上での勤務経験は学び方の一つです。資格で確かめるのは担当業務に十分な能力です。",
       "transform_codes": [
         "format"
       ],
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "GMDSSに参加することを要求される船舶において無線通信の任務を担当し、又は遂行する者は、無線通信規則に基づき主管庁が発給し、又は承認したGMDSSに係る適当な証明書を受有しなければならない",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -214,7 +214,7 @@
       "verdict": "incorrect",
       "judgement_span": "SOLAS条約（注3）(改正を含む",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -222,7 +222,7 @@
       "verdict": "incorrect",
       "judgement_span": "無線通信規則に定める各証明書を得るために要求される知識は、当該無線通信規則に基づくものでなければならない",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-3"
     },
     {
@@ -230,7 +230,7 @@
       "verdict": "incorrect",
       "judgement_span": "GMDSSの下での無線通信士の資格証明のために最小限要求される知識、理解及び技能は、無線通信士が自己の無線通信の任務を行うのに十分なものでなければならない",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-4"
     },
     {
@@ -297,6 +297,25 @@
       "literal": "・",
       "meaning": "区切りの表記",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1"
+      ],
+      "kind": "steps",
+      "title": "海上無線の資格証明",
+      "rows": [
+        [
+          "対象となる船での証明要件",
+          "18歳以上・承認教育と訓練"
+        ],
+        [
+          "確認",
+          "役割に必要な知識と技能"
+        ]
+      ]
     }
   ]
 }

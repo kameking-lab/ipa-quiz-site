@@ -231,7 +231,7 @@
       "id": "reveal-あ",
       "role": "reveal",
       "source_ref": "choices[6]",
-      "say": "空欄あの正解は6番。アイ1たすアイ3。",
+      "say": "空欄あは6番。入る2つの電流の和です。",
       "transform_codes": [
         "formula",
         "label"
@@ -242,7 +242,7 @@
       "id": "reveal-い",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "空欄いの正解は2番。2アイ1たす3アイ2。",
+      "say": "空欄いは2番。左の抵抗の電圧降下の和です。",
       "transform_codes": [
         "formula",
         "label"
@@ -253,7 +253,7 @@
       "id": "reveal-う",
       "role": "reveal",
       "source_ref": "choices[8]",
-      "say": "空欄うの正解は8番。3アイ2たす2アイ3。",
+      "say": "空欄うは8番。右の抵抗の電圧降下の和です。",
       "transform_codes": [
         "formula",
         "label"
@@ -264,7 +264,7 @@
       "id": "reveal-え",
       "role": "reveal",
       "source_ref": "choices[9]",
-      "say": "空欄えの正解は9番。5。",
+      "say": "空欄えは9番。左の電流は5アンペアです。",
       "transform_codes": [
         "label"
       ],
@@ -274,7 +274,7 @@
       "id": "reveal-お",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "空欄おの正解は5番。3。",
+      "say": "空欄おは5番。中央の電流は3アンペアです。",
       "transform_codes": [
         "label"
       ],
@@ -284,7 +284,7 @@
       "id": "reason-あ",
       "role": "reason",
       "source_ref": "choices[6]",
-      "say": "空欄あ。エーに向かうアイ1とアイ3が流出アイ2へ合流するのでアイ2イコールアイ1たすアイ3、候補6。",
+      "say": "あは分岐点です。左右の抵抗は各2オーム、中央は3オーム、電源は左から16、3、2ボルトです。入るアイ1とアイ3を足すと出るアイ2です。",
       "transform_codes": [
         "formula",
         "label"
@@ -295,7 +295,7 @@
       "id": "reason-い",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "空欄い。電源ブイ1とブイ2の原図極性から左ループの電源和は16たす3イコール19ボルト。抵抗電圧は2アイ1たす3アイ2なので2。",
+      "say": "いは左の輪です。電源の和は19ボルトで、電圧降下は2掛けるアイ1と3掛けるアイ2の和です。",
       "transform_codes": [
         "formula",
         "label",
@@ -307,7 +307,7 @@
       "id": "reason-う",
       "role": "reason",
       "source_ref": "choices[8]",
-      "say": "空欄う。右ループの電源和は3たす2イコール5ボルト。原図の向きの式は3アイ2たす2アイ3なので8。",
+      "say": "うは右の輪です。電源は合計5ボルトで、電圧降下は3掛けるアイ2と2掛けるアイ3の和です。",
       "transform_codes": [
         "formula",
         "label",
@@ -319,7 +319,7 @@
       "id": "reason-え",
       "role": "reason",
       "source_ref": "choices[9]",
-      "say": "空欄え。アイ3イコールアイ2ひくアイ1を右式へ入れると5イコール5アイ2ひく2アイ1。左式19イコール2アイ1たす3アイ2と足してアイ2イコール3、アイ1イコール5アンペアなので9。",
+      "say": "えは左の電流です。右の式でアイ3をアイ2引くアイ1に置き換え、左の式を足してアイ1を消します。アイ2が3と分かり、左の式からアイ1は5です。",
       "transform_codes": [
         "formula",
         "label",
@@ -331,7 +331,7 @@
       "id": "reason-お",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "空欄お。同じ連立解からアイ2イコール3アンペアなので5。アイ3イコールマイナス2アンペアは仮定した上向き矢印と反対に流れることを示します。",
+      "say": "おは中央の電流です。足した式は24ボルトが8オーム掛けるアイ2です。アイ2は3アンペアとなります。",
       "transform_codes": [
         "formula",
         "label",
@@ -343,7 +343,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "正答は、空欄あが6番、空欄いが2番、空欄うが8番、空欄えが9番、空欄おが5番です。",
+      "say": "分岐で電流を数え、各輪で電圧を数えます。式をそろえて未知の電流を消せます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -917,6 +917,53 @@
       "literal": "A",
       "meaning": "数値に付く単位",
       "reading": "アンペア"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/maritime2/2026/radio21-maritime2-2026-09-kiso-q22.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-あ",
+        "reason-い",
+        "reason-う",
+        "reason-え",
+        "reason-お"
+      ],
+      "kind": "calc",
+      "title": "分岐点と閉回路の式",
+      "rows": [
+        [
+          "分岐",
+          "I2＝I1＋I3"
+        ],
+        [
+          "左側",
+          "19＝2I1＋3I2"
+        ],
+        [
+          "右側",
+          "5＝3I2＋2I3"
+        ],
+        [
+          "解",
+          "I1＝5 A、I2＝3 A"
+        ]
+      ],
+      "pinned_numbers": [
+        "16 V",
+        "3 V",
+        "2 V",
+        "2 Ω",
+        "3 Ω",
+        "5 A",
+        "3 A"
+      ],
+      "progressive": true
     }
   ]
 }

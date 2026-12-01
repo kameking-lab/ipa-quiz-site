@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。2.6ボルト毎メートルです。",
+      "say": "答えは4番。電界は約2.6ボルト毎メートルです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -123,7 +123,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "イーイコールイータ0ヘンリーはおよそ120パイかける7かける10マイナス3乗イコール2.639ボルト毎メートルで、最も近い値は2.6ボルト毎メートル。",
+      "say": "4番は約2.6ボルト毎メートルです。条件は自由空間の平面波で、磁界は毎メートル0.007アンペアです。電界と磁界の比は約377オームなので、掛けると約2.64です。",
       "transform_codes": [
         "format",
         "formula",
@@ -136,7 +136,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。0.1ボルト毎メートルではイー割るエイチはおよそ14.3オームとなり、自由空間平面波の約377オームと一致しない。",
+      "say": "1番の0.1では、電界と磁界の比が約14オームになり小さすぎます。",
       "transform_codes": [
         "formula",
         "label",
@@ -148,7 +148,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。0.7ボルト毎メートルではイー割るエイチイコール100オームとなります。自由空間平面波ではイーイコール120パイエイチなので約2.64ボルト毎メートルです。",
+      "say": "2番の0.7は倍率100オームに当たります。自由空間での比は約377です。",
       "transform_codes": [
         "format",
         "formula",
@@ -161,7 +161,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。1.5ボルト毎メートルは磁界約4ミリアンペア割るエムのときに相当する。指定された7ミリアンペア割るエムに377オームを掛けると約2.64ボルト毎メートルとなります。",
+      "say": "3番の1.5は磁界が毎メートル約0.004アンペアの場合です。条件の磁界はこれより強いです。",
       "transform_codes": [
         "formula",
         "label",
@@ -173,7 +173,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "イーイコール120パイかける7イーひく3イコール2.639ボルト毎メートル。",
+      "say": "自由空間の平面波では、磁界に約377オームを掛けると電界になります。",
       "transform_codes": [
         "format",
         "formula",
@@ -189,7 +189,7 @@
       "verdict": "incorrect",
       "judgement_span": "0.1〔V/m〕",
       "error_span": "0.1〔V/m〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -197,7 +197,7 @@
       "verdict": "incorrect",
       "judgement_span": "0.7〔V/m〕",
       "error_span": "0.7〔V/m〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -205,7 +205,7 @@
       "verdict": "incorrect",
       "judgement_span": "1.5〔V/m〕",
       "error_span": "1.5〔V/m〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-3"
     },
     {
@@ -312,6 +312,31 @@
       "literal": "e",
       "meaning": "英字または略記",
       "reading": "イー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1"
+      ],
+      "kind": "calc",
+      "title": "平面波の電界と磁界",
+      "rows": [
+        [
+          "波動インピーダンス",
+          "120π Ω≒377 Ω"
+        ],
+        [
+          "電界",
+          "377×0.007≒2.64 V/m"
+        ]
+      ],
+      "pinned_numbers": [
+        "7 mA/m",
+        "377 Ω",
+        "2.64 V/m"
+      ],
+      "progressive": true
     }
   ]
 }

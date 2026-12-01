@@ -128,7 +128,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。350ケルビンです。",
+      "say": "答えは3番。入力に換算した雑音温度は350ケルビンです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -139,7 +139,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "初段270ケルビンと入力換算した次段80ケルビンの和350ケルビンが一致します。",
+      "say": "3番は350ケルビンです。初段270ケルビン、次段400ケルビン、初段の電力利得は7デシベルです。",
       "transform_codes": [
         "number_unit"
       ],
@@ -149,7 +149,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "入力換算の総合雑音温度ティーイーイコールティー1たすティー2割るジー1。",
+      "say": "雑音温度は雑音を温度に置き換えた値です。後段の分を入口で同じ効果になる値に戻します。",
       "transform_codes": [
         "formula",
         "label"
@@ -160,7 +160,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "7デシベルは1010を底とする対数5イコール10かける括弧開き、1ひく10を底とする対数2、イコール7なのでジー1イコール5。",
+      "say": "7デシベルは電力で約5倍です。後段の400を5で割ると80ケルビンです。",
       "transform_codes": [
         "format",
         "formula",
@@ -174,7 +174,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ティーイーイコール270たす400割る5イコール350ケルビン。",
+      "say": "初段の270に80を足して350ケルビンです。",
       "transform_codes": [
         "formula",
         "label",
@@ -186,7 +186,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。次段寄与は80ケルビンであるため、315ひく270イコール45ケルビンという寄与は小さ過ぎる。",
+      "say": "1番の315は後段を45としており、400を約5で割った80に合いません。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -197,7 +197,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。330ひく270イコール60ケルビンは初段利得5で換算した400割る5イコール80ケルビンに一致しない。",
+      "say": "2番の330は後段を60としており小さすぎます。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -208,7 +208,7 @@
       "id": "reason-choice-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。次段寄与105ケルビンではジー1イコール400割る105はおよそ3.81となり7デシベルの5倍と合わない。",
+      "say": "4番の375は後段を105と見た値で、実際の入力換算80より大きいです。",
       "transform_codes": [
         "formula",
         "label",
@@ -220,7 +220,7 @@
       "id": "reason-choice-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。次段寄与140ケルビンではジー1はおよそ2.86であり、指定の初段利得と異なります。",
+      "say": "5番の410も後段分を大きく見ています。初段の利得で割ることが必要です。",
       "transform_codes": [
         "formula",
         "label",
@@ -232,7 +232,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "電力利得は真数で代入する。",
+      "say": "後段の雑音は初段の利得で割ってから、初段の雑音に足します。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -243,7 +243,7 @@
       "verdict": "incorrect",
       "judgement_span": "315〔K〕",
       "error_span": "315〔K〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -251,7 +251,7 @@
       "verdict": "incorrect",
       "judgement_span": "330〔K〕",
       "error_span": "330〔K〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -267,7 +267,7 @@
       "verdict": "incorrect",
       "judgement_span": "375〔K〕",
       "error_span": "375〔K〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-4"
     },
     {
@@ -275,7 +275,7 @@
       "verdict": "incorrect",
       "judgement_span": "410〔K〕",
       "error_span": "410〔K〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-5"
     }
   ],
@@ -359,6 +359,40 @@
       "literal": "≈",
       "meaning": "演算、範囲または参照の記号",
       "reading": "はおよそ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "calc",
+      "title": "2段増幅器の入力換算雑音",
+      "rows": [
+        [
+          "初段利得",
+          "10^(7/10)≒5"
+        ],
+        [
+          "後段の入力換算",
+          "400/5＝80 K"
+        ],
+        [
+          "合計",
+          "270＋80＝350 K"
+        ]
+      ],
+      "pinned_numbers": [
+        "270 K",
+        "400 K",
+        "7 dB",
+        "80 K",
+        "350 K"
+      ],
+      "progressive": true
     }
   ]
 }

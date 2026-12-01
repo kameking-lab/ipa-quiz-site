@@ -113,7 +113,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。10ミリボルト毎メートルです。",
+      "say": "答えは1番。最大放射方向の電界は毎メートル10ミリボルトです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -124,7 +124,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "遠方の最大方向電界イーイコール60パイアイエルイー割る括弧開き、ラムダディー、括弧閉じ。",
+      "say": "1番は毎メートル10ミリボルトです。電流は5アンペア、距離は30キロメートルです。半波長ダイポールの実効長は波長割るパイです。",
       "transform_codes": [
         "format",
         "formula",
@@ -136,7 +136,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エルイーイコールラムダ割るパイを代入するとイーイコール60アイ割るディーイコール60かける5割る30000イコール0.01ボルト毎メートルイコール10ミリボルト毎メートル。",
+      "say": "実効長を式に入れると、波長とパイが消えます。60に5を掛け、3万で割ると0.01ボルト毎メートルです。",
       "transform_codes": [
         "format",
         "formula",
@@ -149,7 +149,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。20ミリボルト毎メートルは正しい結果の2倍で、半波長ダイポールの実効長を2ラムダ割るパイにするなど係数を倍にした値です。指定エルイーイコールラムダ割るパイを用いる。",
+      "say": "2番の20は結果の2倍です。半波長ダイポールの実効長を使います。",
       "transform_codes": [
         "format",
         "formula",
@@ -162,7 +162,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。30ミリボルト毎メートルはイーイコール60かける5割る30000からの10ミリボルト毎メートルと合わない。30キロメートルをエムへ換算し、波長は実効長への代入で消える。",
+      "say": "3番では3倍になります。距離を3万メートルにそろえて割ります。",
       "transform_codes": [
         "formula",
         "label",
@@ -174,7 +174,7 @@
       "id": "reason-choice-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。40ミリボルト毎メートルは正しい電界の4倍となります。給電点電流5アンペアと所与の実効長の定義のまま係数を変更しない。",
+      "say": "4番の40も大きすぎます。60、5アンペア、3万メートルから計算します。",
       "transform_codes": [
         "number_unit"
       ],
@@ -184,7 +184,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "イーイコール60パイアイエルイー割る括弧開き、ラムダディー、括弧閉じイコール60アイ割るディーイコール10ミリボルト毎メートル。",
+      "say": "半波長ダイポールでは、実効長を入れると式が60掛ける電流割る距離になります。",
       "transform_codes": [
         "format",
         "formula",
@@ -208,7 +208,7 @@
       "verdict": "incorrect",
       "judgement_span": "20〔mV/m〕",
       "error_span": "20〔mV/m〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -216,7 +216,7 @@
       "verdict": "incorrect",
       "judgement_span": "30〔mV/m〕",
       "error_span": "30〔mV/m〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-3"
     },
     {
@@ -224,7 +224,7 @@
       "verdict": "incorrect",
       "judgement_span": "40〔mV/m〕",
       "error_span": "40〔mV/m〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-4"
     }
   ],
@@ -333,6 +333,36 @@
       "literal": "A",
       "meaning": "数値に付く単位",
       "reading": "アンペア"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "calc",
+      "title": "半波長ダイポールの電界",
+      "rows": [
+        [
+          "距離",
+          "30 km＝30,000 m"
+        ],
+        [
+          "式",
+          "60I/d"
+        ],
+        [
+          "電界",
+          "60×5/30,000＝10 mV/m"
+        ]
+      ],
+      "pinned_numbers": [
+        "5 A",
+        "30 km",
+        "10 mV/m"
+      ],
+      "progressive": true
     }
   ]
 }

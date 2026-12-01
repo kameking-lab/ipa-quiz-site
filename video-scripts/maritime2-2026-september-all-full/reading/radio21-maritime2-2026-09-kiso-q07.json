@@ -127,7 +127,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。皮相電力は600ボルトアンペア、有効電力は360ワット、力率は60パーセント、という記述です。",
+      "say": "答えは4番。600ボルトアンペア、360ワット、60パーセントです。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "皮相電力は200ボルト掛ける3アンペアで600ボルトアンペアです。",
+      "say": "4番は600、360、60の組合せです。電圧は200ボルト、電流は3アンペア、抵抗は40オームです。電圧と電流を掛けると皮相電力は600です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -145,7 +145,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "有効電力は3の二乗掛ける40で360ワットです。",
+      "say": "抵抗で熱になる分は電流の二乗掛ける40で、360ワットです。全体に対する割合は360を600で割った60パーセントです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -153,7 +153,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。皮相電力はブイアイイコール600ボルトアンペアであり846ボルトアンペアではありません。有効電力もアイ2乗アールイコール360ワットです。",
+      "say": "1番は皮相846、有効600です。皮相は電圧と電流の積、有効は抵抗で使う分です。",
       "transform_codes": [
         "formula",
         "label",
@@ -165,7 +165,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。有効電力360ワットは合うが、皮相600ボルトアンペア、力率60パーセントなのでエー割るシーが違う。",
+      "say": "2番は有効360が合っています。皮相は846でなく600なので、力率は80でなく60パーセントです。",
       "transform_codes": [
         "formula",
         "label",
@@ -177,7 +177,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。皮相600ボルトアンペアは合うが、抵抗の消費電力は360ワットで力率は60パーセントとなります。",
+      "say": "3番は皮相も有効も600です。力率が80パーセントとも矛盾し、抵抗の消費は360です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -187,7 +187,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "有効電力を皮相電力で割ると、力率は60パーセントです。",
+      "say": "電源から見える大きさ、熱として消費する分、その割合の順に求めます。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -198,7 +198,7 @@
       "verdict": "incorrect",
       "judgement_span": "846／600／60",
       "error_span": "846／600／60",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "846／360／80",
       "error_span": "846／360／80",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -214,7 +214,7 @@
       "verdict": "incorrect",
       "judgement_span": "600／600／80",
       "error_span": "600／600／80",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-3"
     },
     {
@@ -333,6 +333,45 @@
       "literal": "/",
       "meaning": "演算、範囲または参照の記号",
       "reading": "割る"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/maritime2/2026/radio21-maritime2-2026-09-kiso-q07.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "calc",
+      "title": "交流の電力と力率",
+      "rows": [
+        [
+          "皮相電力",
+          "200×3＝600 VA"
+        ],
+        [
+          "有効電力",
+          "3²×40＝360 W"
+        ],
+        [
+          "力率",
+          "360/600＝60%"
+        ]
+      ],
+      "pinned_numbers": [
+        "200 V",
+        "3 A",
+        "40 Ω",
+        "600 VA",
+        "360 W",
+        "60%"
+      ],
+      "progressive": true
     }
   ]
 }

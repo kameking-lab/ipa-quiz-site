@@ -109,7 +109,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。無線局は、電波を発射しようとする場合において当該電波と周波数を同じくする電波を受信することにより自己の電波を発射しないことを確保する機能を有することにより、という記述です。",
+      "say": "答えは4番。混信を避けるための特定の機能まで一律に求めた記述です。",
       "transform_codes": [
         "label"
       ],
@@ -119,7 +119,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "第56条は他の無線局及び指定された受信設備へ混信その他の妨害を与えないよう運用する一般的義務を定めており、すべての無線局にこの記述の送信抑止機能を備えさせる規定ではない。",
+      "say": "4番は同じ周波数を受信したら送信を止める機能を求めています。第56条の義務は運用で妨害を防ぐことです。特定の機能を全局に指定する条文ではありません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -127,7 +127,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。適合。電波法第57条第2号は、実験等無線局を運用するとき、なるべく擬似空中線回路を使用しなければならないと定めている。第56条ではなく第57条の規定です。",
+      "say": "1番は実験で擬似空中線回路をなるべく使うとしています。外へ電波を出さず、機器にアンテナ相当の負荷を与えます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -135,7 +135,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。適合。電波法第57条第1号は、無線設備の機器の試験又は調整のため運用するときに、なるべく擬似空中線回路を使用しなければならない、と明記しており、選択肢の限定は条文どおりです。",
+      "say": "2番も試験や調整で擬似空中線回路を使う内容です。外の通信を邪魔せずに機器を確かめられます。",
       "transform_codes": [
         "format"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。特定の相手方に対する無線通信について、法定の例外を除き、傍受して知った存在、内容の漏えいまたは窃用を禁じる電波法第59条の通信の秘密の規定に沿う。",
+      "say": "3番は傍受で知った内容や通信の存在を漏らさず、勝手に使わないという秘密の規定です。法定の例外があります。",
       "transform_codes": [
         "format"
       ],
@@ -155,7 +155,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "また、例外は遭難通信だけではなく第52条第1号から第4号までの通信です。",
+      "say": "混信を防ぐ運用、外に出さない試験、通信の秘密を守る義務は別の条文です。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -166,7 +166,7 @@
       "verdict": "incorrect",
       "judgement_span": "実験等無線局を運用するときは、なるべく擬似空中線回路を使用しなければならない",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -174,7 +174,7 @@
       "verdict": "incorrect",
       "judgement_span": "無線局は、無線設備の機器の試験又は調整を行うために運用するときは、なるべく擬似空中線回路を使用しなければならない",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "何人も法律に別段の定めがある場合を除くほか、特定の相手方に対して行われる無線通信(電気通信事業法第4条(秘密の保護)第1項又は第164条(適用除外等)第3項の通信であるものを除く",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-3"
     },
     {
@@ -224,6 +224,29 @@
       "literal": "・",
       "meaning": "区切りの表記",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1"
+      ],
+      "kind": "compare",
+      "title": "無線局の運用と試験",
+      "rows": [
+        [
+          "第56条",
+          "混信や妨害を回避"
+        ],
+        [
+          "第57条",
+          "試験などで擬似空中線回路"
+        ],
+        [
+          "第59条",
+          "通信の秘密"
+        ]
+      ]
     }
   ]
 }

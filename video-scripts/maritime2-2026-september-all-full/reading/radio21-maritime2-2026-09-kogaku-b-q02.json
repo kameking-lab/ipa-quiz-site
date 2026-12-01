@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。5ミリボルト毎メートルです。",
+      "say": "答えは3番。毎メートル5ミリボルトです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -123,7 +123,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "損失なし、自由空間の最大方向電界イーイコールルート、括弧開き、30ジーピー、割るディーイコールルート90000割る60000イコール0.005ボルト毎メートルイコール5ミリボルト毎メートル。",
+      "say": "3番は毎メートル5ミリボルトです。放射電力は150ワット、絶対利得は20、距離は6万メートルです。30と利得と電力を掛けて平方根を取ると300です。6万で割って0.005ボルト毎メートルです。",
       "transform_codes": [
         "format",
         "formula",
@@ -136,7 +136,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。2ミリボルト毎メートルはイーイコールルート、括弧開き、30ジーピー、割るディーへジーイコール20、ピーイコール150ワット、ディーイコール60000メートルを入れた5ミリボルト毎メートルより小さい。距離はキロメートルでなくエムにそろえる。",
+      "say": "1番の2ミリボルトは、正しい分子300を6万で割った値より小さいです。",
       "transform_codes": [
         "format",
         "formula",
@@ -149,7 +149,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。3ミリボルト毎メートルは放射電力と絶対利得を用いる自由空間式の結果と合わない。ルート、括弧開き、30かける20かける150、イコール300を60000で割る。",
+      "say": "2番の3ミリボルトでは分子が180相当です。電力と利得から求まる分子は300です。",
       "transform_codes": [
         "format",
         "formula",
@@ -161,7 +161,7 @@
       "id": "reason-choice-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。12ミリボルト毎メートルは所与の利得、放射電力、距離の組合せでは得られない。利得20は真数なのでデシベル変換して再度掛けない。",
+      "say": "4番の12ミリボルトは大きすぎます。絶対利得20はそのまま使う倍率です。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -172,7 +172,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "平方根かける括弧開き、30かける20かける150、割る60000イコール0.005ボルト毎メートル。",
+      "say": "距離をメートルにそろえます。利得と電力を掛けた部分は平方根を取ります。",
       "transform_codes": [
         "format",
         "formula",
@@ -188,7 +188,7 @@
       "verdict": "incorrect",
       "judgement_span": "2〔mV/m〕",
       "error_span": "2〔mV/m〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -196,7 +196,7 @@
       "verdict": "incorrect",
       "judgement_span": "3〔mV/m〕",
       "error_span": "3〔mV/m〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -212,7 +212,7 @@
       "verdict": "incorrect",
       "judgement_span": "12〔mV/m〕",
       "error_span": "12〔mV/m〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-4"
     }
   ],
@@ -341,6 +341,36 @@
       "literal": "*",
       "meaning": "演算、範囲または参照の記号",
       "reading": "かける"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1"
+      ],
+      "kind": "calc",
+      "title": "自由空間の放射電界",
+      "rows": [
+        [
+          "分子",
+          "√(30×20×150)＝300"
+        ],
+        [
+          "距離",
+          "60 km＝60,000 m"
+        ],
+        [
+          "電界",
+          "300/60,000＝5 mV/m"
+        ]
+      ],
+      "pinned_numbers": [
+        "150 W",
+        "利得 20",
+        "60 km",
+        "5 mV/m"
+      ],
+      "progressive": true
     }
   ]
 }

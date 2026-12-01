@@ -232,7 +232,7 @@
       "id": "reveal-あ",
       "role": "reveal",
       "source_ref": "choices[6]",
-      "say": "空欄あの正解は6番。高い。",
+      "say": "空欄あは6番。高い所に設置です。",
       "transform_codes": [
         "label"
       ],
@@ -242,7 +242,7 @@
       "id": "reveal-い",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "空欄いの正解は2番。垂直。",
+      "say": "空欄いは2番。大地に垂直です。",
       "transform_codes": [
         "label"
       ],
@@ -252,7 +252,7 @@
       "id": "reveal-う",
       "role": "reveal",
       "source_ref": "choices[8]",
-      "say": "空欄うの正解は8番。大きく。",
+      "say": "空欄うは8番。送受信間を長くです。",
       "transform_codes": [
         "label"
       ],
@@ -262,7 +262,7 @@
       "id": "reveal-え",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "空欄えの正解は4番。ホーン。",
+      "say": "空欄えは4番。ホーンアンテナです。",
       "transform_codes": [
         "label"
       ],
@@ -272,7 +272,7 @@
       "id": "reveal-お",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "空欄おの正解は5番。ピーひくピーアールたすジーアール。",
+      "say": "空欄おは5番。基準利得に受信電力の差を加えるです。",
       "transform_codes": [
         "formula",
         "label"
@@ -283,7 +283,7 @@
       "id": "reason-あ",
       "role": "reason",
       "source_ref": "choices[6]",
-      "say": "空欄あ。原問の対策はアンテナを十分高い場所へ設置して、大地反射の影響を少なくすることです。",
+      "say": "あは地面からの反射を減らす方法です。アンテナを十分高くして影響を小さくします。",
       "transform_codes": [],
       "choice_label": "6"
     },
@@ -291,7 +291,7 @@
       "id": "reason-い",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "空欄い。原問の金属反射防止板は大地に垂直に置く。水平板を反射面として追加する対策とは異なります。",
+      "say": "いは反射防止板の置き方です。大地に垂直に置き、反射経路の影響を抑えます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -299,7 +299,7 @@
       "id": "reason-う",
       "role": "reason",
       "source_ref": "choices[8]",
-      "say": "空欄う。同じ波長で開口寸法が大きいほど、開口各点からの通路差を小さくするため送受間距離を長くする。遠方界距離は一般に開口寸法の二乗に依存する。",
+      "say": "うは開口面が大きいときの間隔です。開口の端と端で波の通る距離の差を抑えるため、送受信間を長くします。",
       "transform_codes": [],
       "choice_label": "8"
     },
@@ -307,7 +307,7 @@
       "id": "reason-え",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "空欄え。マイクロ波の利得比較では既知利得のホーンアンテナが一般的な基準となります。",
+      "say": "えはマイクロ波の比較に使う基準です。利得が分かったホーンアンテナに切り替えます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -315,7 +315,7 @@
       "id": "reason-お",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "空欄お。同一入射波での利得差は受信電力差ピーひくピーアール、単位はデシベル、なのでジーイコールピーひくピーアールたすジーアールとなります。",
+      "say": "おは未知の利得の式です。同じ入射波で比較し、基準の利得に測定側と基準側の受信電力差を足します。",
       "transform_codes": [
         "formula",
         "label",
@@ -327,7 +327,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "正答は、空欄あが6番、空欄いが2番、空欄うが8番、空欄えが4番、空欄おが5番です。",
+      "say": "同じ波を基準と測定対象で受け、デシベルの差を基準利得に加えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -906,6 +906,39 @@
       "literal": "−",
       "meaning": "演算、範囲または参照の記号",
       "reading": "ひく"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/maritime2/2026/radio21-maritime2-2026-09-kogaku-b-q24.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-あ",
+        "reason-い",
+        "reason-う",
+        "reason-え",
+        "reason-お"
+      ],
+      "kind": "steps",
+      "title": "屋外でアンテナ利得を比べる",
+      "rows": [
+        [
+          "設置",
+          "反射を避ける・間隔を取る"
+        ],
+        [
+          "基準",
+          "既知利得のホーン"
+        ],
+        [
+          "利得",
+          "GR＋(P−PR)"
+        ]
+      ]
     }
   ]
 }

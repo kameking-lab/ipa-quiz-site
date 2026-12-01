@@ -115,7 +115,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。空欄エーは、広い、空欄ビーは、小さい、空欄シーは、ルート、括弧開き、エル割るシー、です。",
+      "say": "答えは2番。線の間隔は広く、誘電率が大きいと小さく、式はエルをシーで割った平方根です。",
       "transform_codes": [
         "format",
         "formula",
@@ -127,7 +127,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "平行二線は間隔拡大でゼット0が上がり、同軸はゼット0に比例する1割るルートイプシロンアールなので誘電率増大で下がります。",
+      "say": "2番は間隔が広いほど大きく、同軸の誘電率が大きいほど小さい組合せです。線路だけで決まる電圧と電流の比を、特性インピーダンスと呼びます。低損失ではインダクタンスを容量で割った平方根です。",
       "transform_codes": [
         "formula",
         "label"
@@ -138,7 +138,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。平行二線の間隔が広いほどゼット0が大きい点は合うが、同軸は誘電率増大でゼット0が小さくなります。無損失線路の式はルート、括弧開き、エル割るシー、です。",
+      "say": "1番は間隔については合います。誘電率が上がると容量が増えるので値は下がり、式では容量が分母です。",
       "transform_codes": [
         "format",
         "formula",
@@ -150,7 +150,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ルート、括弧開き、エル割るシー、は合うが、平行二線は間隔が広いほどゼット0が大きい。同軸の誘電率を大きくすればゼット0は下がります。",
+      "say": "3番は式は合います。線の間隔を広げると容量が減って値が増え、誘電率を上げると値が減ります。",
       "transform_codes": [
         "format",
         "formula",
@@ -162,7 +162,7 @@
       "id": "reason-choice-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。同軸の小さいは合うが、平行二線の間隔の大小が逆で、シー割るエルの平方根はアドミタンスの次元となります。",
+      "say": "4番は誘電率の向きは合います。間隔は広い方が値が大きく、式の分子はエルです。",
       "transform_codes": [
         "formula",
         "label"
@@ -173,7 +173,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "無損失線路ではゼット0イコールルート、括弧開き、エル割るシー。",
+      "say": "容量が増えると特性インピーダンスは下がります。線の間隔も誘電体も容量に関わります。",
       "transform_codes": [
         "format",
         "formula",
@@ -188,7 +188,7 @@
       "verdict": "incorrect",
       "judgement_span": "広い／大きい／√(C/L)",
       "error_span": "広い／大きい／√(C/L)",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -204,7 +204,7 @@
       "verdict": "incorrect",
       "judgement_span": "狭い／大きい／√(L/C)",
       "error_span": "狭い／大きい／√(L/C)",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-3"
     },
     {
@@ -212,7 +212,7 @@
       "verdict": "incorrect",
       "judgement_span": "狭い／小さい／√(C/L)",
       "error_span": "狭い／小さい／√(C/L)",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-4"
     }
   ],
@@ -301,6 +301,29 @@
       "literal": "=",
       "meaning": "演算、範囲または参照の記号",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1"
+      ],
+      "kind": "compare",
+      "title": "給電線の特性インピーダンス",
+      "rows": [
+        [
+          "低損失の式",
+          "√(L/C)"
+        ],
+        [
+          "平行線の間隔を広げる",
+          "値が上がる"
+        ],
+        [
+          "同軸の誘電率を上げる",
+          "値が下がる"
+        ]
+      ]
     }
   ]
 }

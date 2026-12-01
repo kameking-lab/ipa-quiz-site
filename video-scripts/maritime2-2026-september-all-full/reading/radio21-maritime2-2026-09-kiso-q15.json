@@ -134,7 +134,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。空欄エーは、パイ、空欄ビーは、低くです。",
+      "say": "答えは2番。増幅部の位相差はパイ、抵抗と容量の積を大きくすると周波数は下がります。",
       "transform_codes": [
         "format",
         "label"
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "三段アールシー回路によるパイの移相に増幅回路のパイ反転を加えて発振する。",
+      "say": "2番は位相差が半周で、周波数が下がる組合せです。自力で振動を続ける発振には、元と同じ向きに信号を戻します。",
       "transform_codes": [
         "format",
         "label"
@@ -156,7 +156,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "アールシー増大で発振周波数は低下する。",
+      "say": "増幅部で半周、抵抗とコンデンサの3段で半周ずらします。合わせて1周です。",
       "transform_codes": [
         "label"
       ],
@@ -166,7 +166,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "原理的な移相形発振回路では、増幅部の反転パイと三段アールシーの移相パイで一周2パイの正帰還を作る。",
+      "say": "抵抗と容量の積は充電などの時間の目安です。積が大きいほど変化が遅くなり、発振周波数が下がります。",
       "transform_codes": [
         "format",
         "label"
@@ -177,7 +177,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。増幅回路のパイ反転は合うが、アールシー時定数を大きくすると同じ位相条件になる周波数は低くなります。",
+      "say": "1番の半周は合います。抵抗と容量の積を増やすと周波数は上がらず下がります。",
       "transform_codes": [
         "format",
         "label"
@@ -188,7 +188,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。アールシー増大による低下は合うが、増幅回路の位相差はパイでありパイ割る2ではありません。",
+      "say": "3番の低くなる点は合います。増幅部は4分の1周でなく半周です。",
       "transform_codes": [
         "format",
         "formula",
@@ -200,7 +200,7 @@
       "id": "reason-choice-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。増幅回路の位相差はパイ、アールシー増大では周波数が低くなるため両欄が違う。",
+      "say": "4番は4分の1周と周波数上昇です。増幅部は半周で、抵抗と容量の積を増やすと周波数は低下します。",
       "transform_codes": [
         "format",
         "label"
@@ -211,7 +211,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "等しいアール割るシーの回路で発振周波数は1割る括弧開き、アールシー、括弧閉じに比例するので、シーかけるアールが増すと低くなります。",
+      "say": "増幅部と3段の回路で合わせて1周です。抵抗と容量の積で発振の速さが変わります。",
       "transform_codes": [
         "format",
         "formula",
@@ -226,7 +226,7 @@
       "verdict": "incorrect",
       "judgement_span": "π／高く",
       "error_span": "π／高く",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -242,7 +242,7 @@
       "verdict": "incorrect",
       "judgement_span": "π/2／低く",
       "error_span": "π/2／低く",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-3"
     },
     {
@@ -321,6 +321,41 @@
       "literal": "×",
       "meaning": "演算、範囲または参照の記号",
       "reading": "かける"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/maritime2/2026/radio21-maritime2-2026-09-kiso-q15.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "steps",
+      "title": "移相発振回路の1周",
+      "rows": [
+        [
+          "増幅部",
+          "π rad"
+        ],
+        [
+          "RC 3段",
+          "π rad"
+        ],
+        [
+          "一周",
+          "2π rad"
+        ],
+        [
+          "RCを大きくする",
+          "周波数が下がる"
+        ]
+      ]
     }
   ]
 }

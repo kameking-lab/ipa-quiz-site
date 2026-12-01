@@ -124,7 +124,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。空欄エーは、6時間以上、空欄ビーは、無線電話による通信及びデジタル選択呼出装置による通信、空欄シーは、位置情報です。",
+      "say": "答えは2番。6時間と、電話・デジタル呼出し、位置情報の組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "補助電源は所定設備を同時に6時間以上、所定の非常電源を備える場合は1時間以上、連続動作させる能力が必要です。",
+      "say": "2番は、6時間以上、電話とデジタル選択呼出し、位置情報です。補助電源は本来の電源が使えないときに備えます。所定の設備を一緒に動かします。定められた非常電源がある場合は1時間以上です。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。エーの6時間以上は適切だが、ビーは無線電話による通信に加えてデジタル選択呼出装置による通信も含む必要があります。シーも標識信号ではなく位置情報であり、ビーとシーが適合しない。",
+      "say": "1番は電話だけで、入力情報を標識信号としています。デジタルで相手を呼ぶ装置と船の位置情報も必要です。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。シーの位置情報は適切だが、エーは3時間以上ではなく6時間以上である。また、ビーは無線電話による通信だけでなくデジタル選択呼出装置による通信も含むため、エーとビーが適合しない。",
+      "say": "3番は3時間と電話だけを選んでいます。原則の6時間に足りず、デジタル呼出しも含みません。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "reason-choice-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ビーの無線電話による通信及びデジタル選択呼出装置による通信は適切だが、エーは6時間以上、シーは位置情報とする必要があり、エーとシーが適合しない。",
+      "say": "4番は3時間と標識信号です。時間は原則6時間以上で、入力するのは位置情報です。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "reason-choice-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。エーの6時間以上とシーの位置情報は適切だが、ビーからデジタル選択呼出装置による通信が欠けているため、組合せとして適合しない。",
+      "say": "5番は6時間と位置情報は合います。電話だけを選び、デジタルの呼出しを外しています。",
       "transform_codes": [
         "label"
       ],
@@ -184,7 +184,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "ビーは無線電話による通信及びデジタル選択呼出装置による通信、シーは位置情報であり、全ての空欄が規定に一致します。",
+      "say": "設備は同時に動かします。原則は6時間以上です。所定の非常電源があれば1時間以上です。",
       "transform_codes": [
         "label"
       ],
@@ -197,7 +197,7 @@
       "verdict": "incorrect",
       "judgement_span": "空欄Aは、6時間以上、空欄Bは、無線電話による通信、空欄Cは、標識信号",
       "error_span": "空欄Aは、6時間以上、空欄Bは、無線電話による通信、空欄Cは、標識信号",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -213,7 +213,7 @@
       "verdict": "incorrect",
       "judgement_span": "空欄Aは、3時間以上、空欄Bは、無線電話による通信、空欄Cは、位置情報",
       "error_span": "空欄Aは、3時間以上、空欄Bは、無線電話による通信、空欄Cは、位置情報",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-3"
     },
     {
@@ -221,7 +221,7 @@
       "verdict": "incorrect",
       "judgement_span": "空欄Aは、3時間以上、空欄Bは、無線電話による通信及びデジタル選択呼出装置による通信、空欄Cは、標識信号",
       "error_span": "空欄Aは、3時間以上、空欄Bは、無線電話による通信及びデジタル選択呼出装置による通信、空欄Cは、標識信号",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-4"
     },
     {
@@ -229,7 +229,7 @@
       "verdict": "incorrect",
       "judgement_span": "空欄Aは、6時間以上、空欄Bは、無線電話による通信、空欄Cは、位置情報",
       "error_span": "空欄Aは、6時間以上、空欄Bは、無線電話による通信、空欄Cは、位置情報",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-5"
     }
   ],
@@ -303,6 +303,33 @@
       "literal": "C",
       "meaning": "英字または略記",
       "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1"
+      ],
+      "kind": "table",
+      "title": "補助電源で動かす設備",
+      "rows": [
+        [
+          "原則",
+          "6時間以上"
+        ],
+        [
+          "所定の非常電源あり",
+          "1時間以上"
+        ],
+        [
+          "通信",
+          "無線電話・デジタル選択呼出し"
+        ],
+        [
+          "入力",
+          "位置情報など"
+        ]
+      ]
     }
   ]
 }

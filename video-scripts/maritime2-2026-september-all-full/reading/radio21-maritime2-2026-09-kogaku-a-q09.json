@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。空欄エーは、同一方位、空欄ビーは、同一距離です。",
+      "say": "答えは3番。距離分解能では方位、方位分解能では距離をそろえます。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "距離評価で同一方位、角度評価で同一距離を固定するため、二種の分解能を区別できます。",
+      "say": "3番は同一方位と同一距離の組合せです。距離分解能は同じ方向の手前と奥を見分ける力です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -129,7 +129,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "距離分解能は同じ方向の二反射を距離方向に分ける能力、主にパルス幅に依存。",
+      "say": "方位分解能では距離を同じにして、少し違う方向の二つを見分けます。",
       "transform_codes": [
         "format"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。方位分解能の条件ビーは合うが、距離分解能は同一方位で比較する。",
+      "say": "1番は距離を調べるときに方位も変えます。距離だけの効果が分かりません。",
       "transform_codes": [
         "label"
       ],
@@ -149,7 +149,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。距離と角度をそれぞれ独立に評価する条件になっておらず、エーもビーも誤る。",
+      "say": "2番は両方とも違うとしています。調べる軸以外はそろえます。",
       "transform_codes": [
         "label"
       ],
@@ -159,7 +159,7 @@
       "id": "reason-choice-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。距離分解能エーは合うが、角度分解能の比較では同一距離にそろえる。",
+      "say": "4番の同一方位は距離分解能に合います。方位分解能では距離も同じにします。",
       "transform_codes": [
         "label"
       ],
@@ -169,7 +169,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "方位分解能は同じ距離の二反射を角度方向に分ける能力、主に水平ビーム幅に依存。",
+      "say": "調べるのが距離なら方向を固定し、方向なら距離を固定します。",
       "transform_codes": [
         "format"
       ],
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "異なる方位／異なる距離",
       "error_span": "異なる方位／異なる距離",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -255,6 +255,26 @@
       "literal": "A",
       "meaning": "英字または略記",
       "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "compare",
+      "title": "レーダーの分解能",
+      "rows": [
+        [
+          "距離分解能",
+          "同じ方位で前後を区別"
+        ],
+        [
+          "方位分解能",
+          "同じ距離で左右を区別"
+        ]
+      ]
     }
   ]
 }

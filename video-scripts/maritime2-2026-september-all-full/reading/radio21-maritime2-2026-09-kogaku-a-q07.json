@@ -135,7 +135,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。107乗です。",
+      "say": "答えは2番。総合電圧利得は10の7乗です。",
       "transform_codes": [
         "formula",
         "label"
@@ -146,7 +146,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "合計140デシベルを電圧比なので20で割った107乗が一致します。",
+      "say": "2番は10の7乗です。各段は20、5、70、マイナス5、50デシベルです。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -157,7 +157,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "デシベルの電圧利得は加算できるのでジーイコール20たす5たす70ひく5たす50イコール140デシベル。",
+      "say": "デシベルでは足し算で140になります。電圧比は20で割った値を指数にして、10の7乗です。",
       "transform_codes": [
         "formula",
         "label",
@@ -169,7 +169,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。105乗なら100デシベルであり、与えられた全段合計140デシベルに足りない。",
+      "say": "1番の10の5乗は100デシベルです。5段を足した140と合いません。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -180,7 +180,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。108乗は160デシベルに相当し、合計より20デシベル大きい。",
+      "say": "3番の10の8乗は160デシベルです。検波器のマイナスも含めて足します。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -191,7 +191,7 @@
       "id": "reason-choice-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。140割る10イコール14としているが、10エルオージーを使うのは電力比。電圧比には20エルオージーを用いる。",
+      "say": "4番の10の14乗は140を10で割った値です。電圧比の換算は20で割ります。",
       "transform_codes": [
         "formula",
         "label"
@@ -202,7 +202,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "電圧比エーブイイコール10の指数が、ジー割る20、イコール107乗。",
+      "say": "段ごとのデシベルを足した後、電圧比に戻します。",
       "transform_codes": [
         "format",
         "formula",
@@ -217,7 +217,7 @@
       "verdict": "incorrect",
       "judgement_span": "10⁵",
       "error_span": "10⁵",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -241,7 +241,7 @@
       "verdict": "incorrect",
       "judgement_span": "10¹⁴",
       "error_span": "10¹⁴",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-4"
     }
   ],
@@ -352,6 +352,41 @@
       "literal": "Av",
       "meaning": "英字または略記",
       "reading": "エーブイ"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/maritime2/2026/radio21-maritime2-2026-09-kogaku-a-q07.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "calc",
+      "title": "受信機の総合電圧利得",
+      "rows": [
+        [
+          "合計",
+          "20＋5＋70−5＋50＝140 dB"
+        ],
+        [
+          "電圧比",
+          "10^(140/20)＝10⁷"
+        ]
+      ],
+      "pinned_numbers": [
+        "20 dB",
+        "5 dB",
+        "70 dB",
+        "−5 dB",
+        "50 dB",
+        "140 dB"
+      ],
+      "progressive": true
     }
   ]
 }

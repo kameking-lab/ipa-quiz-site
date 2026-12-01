@@ -113,7 +113,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。空欄エーは、吸収、空欄ビーは、比例、空欄シーは、小さいです。",
+      "say": "答えは2番。吸収、比例、開口面積より小さい、です。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "実効面積は入射エネルギーを実効的に取り込む面積。",
+      "say": "2番は吸収、比例、開口面積より小さいです。実効面積は、電波のエネルギーを使える分に換算した面積です。波長が同じなら面積が大きいほど利得が増します。実効面積は開口面積に効率を掛けた値です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -131,7 +131,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。電磁エネルギーを取り込む吸収は合うが、一定波長ではジーイコール4パイエーイー割るラムダ2乗により実効面積に比例し、開口効率を掛けた面積は一般に開口面積より小さい。",
+      "say": "1番は吸収は合います。利得は実効面積とともに大きくなり、効率を掛けた面積は一般に小さくなります。",
       "transform_codes": [
         "format",
         "formula",
@@ -143,7 +143,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。一般的な開口面積より小さい点は合うが、受動アンテナの実効面積は増幅面積でなく吸収、取込みを表し、利得には比例する。",
+      "say": "3番は増幅、反比例です。電波を取り込む話で、面積と利得は比例します。",
       "transform_codes": [
         "format"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-choice-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。比例は合うが、アンテナが入射電力を増幅する意味ではありません。開口効率を考慮すれば実効面積は通常、開口面積より小さい。",
+      "say": "4番の比例は合います。増幅ではなく取り込みで、効率を掛けると普通は小さくなります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -161,7 +161,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "ジーイコール4パイエーイー割るラムダ2乗で利得と比例し、エーイーイコールイータエーエーで開口効率イータエーより小さい1なら幾何学的開口面積より小さい。",
+      "say": "開口面積のうち、受信に役立つ分を実効面積といいます。",
       "transform_codes": [
         "format",
         "formula",
@@ -176,7 +176,7 @@
       "verdict": "incorrect",
       "judgement_span": "吸収／反比例／大きい",
       "error_span": "吸収／反比例／大きい",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "増幅／反比例／小さい",
       "error_span": "増幅／反比例／小さい",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-3"
     },
     {
@@ -200,7 +200,7 @@
       "verdict": "incorrect",
       "judgement_span": "増幅／比例／大きい",
       "error_span": "増幅／比例／大きい",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-4"
     }
   ],
@@ -309,6 +309,25 @@
       "literal": "<",
       "meaning": "演算、範囲または参照の記号",
       "reading": "より小さい"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1"
+      ],
+      "kind": "steps",
+      "title": "開口面と実効面積",
+      "rows": [
+        [
+          "実効面積",
+          "開口面積×開口効率"
+        ],
+        [
+          "同じ波長での利得",
+          "実効面積に比例"
+        ]
+      ]
     }
   ]
 }

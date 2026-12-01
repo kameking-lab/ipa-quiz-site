@@ -114,7 +114,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。空欄エーは、高い、空欄ビーは、高域です。",
+      "say": "答えは4番。高い周波数と高域です。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "高域での劣化を高域プレエンファシスと逆特性のディエンファシスで補う組合せ。",
+      "say": "4番は高い周波数で雑音の影響が強まり、高域を補う組合せです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -132,7 +132,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エフエム弁別後の雑音は高い音声周波数ほど増す一方、音声成分は一般に高域で弱くなります。",
+      "say": "周波数変調を復調すると、高い音ほど雑音が目立ちます。送信で高い音を強め、受信で元の割合に戻すと雑音も下がります。",
       "transform_codes": [
         "label"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。強調、低減する高域は合うが、復調雑音が大きくなる向きは低い方でなく高い方。",
+      "say": "1番の低い周波数は雑音が増える方向と逆です。補うのは高域です。",
       "transform_codes": [
         "format"
       ],
@@ -152,7 +152,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。雑音の周波数傾向と処理する音声帯域の両方が逆。",
+      "say": "2番は劣化も補正も低い側としています。両方とも高い側です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -160,7 +160,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。高周波側でエス割るエヌが劣化する点は合うが、対策するのは低域でなく高域。",
+      "say": "3番は高い側での劣化は合います。送信で強めるのも高域です。",
       "transform_codes": [
         "formula",
         "label"
@@ -171,7 +171,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "送信で高域を強調し、受信で高域を減衰させる相補特性で、音声の周波数特性を戻しながら高域雑音を減らす。",
+      "say": "送信で高域を持ち上げ、受信で下げると、後から入った高域の雑音も下がります。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "低い／高域",
       "error_span": "低い／高域",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -275,6 +275,30 @@
       "literal": "・",
       "meaning": "区切りの表記",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "steps",
+      "title": "FMの高域補正",
+      "rows": [
+        [
+          "送信",
+          "高い音を強める"
+        ],
+        [
+          "伝搬・受信",
+          "雑音が加わる"
+        ],
+        [
+          "受信処理",
+          "高い音と高域雑音を下げる"
+        ]
+      ]
     }
   ]
 }

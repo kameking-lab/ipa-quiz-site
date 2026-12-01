@@ -121,7 +121,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。空欄エーは、2分間、空欄ビーは、2回、空欄シーは、無線設備の機器の試験又は調整、空欄ディーは、分で表す概略の待つべき時間です。",
+      "say": "答えは2番。2分おきに2回反復し、混信時には待ち時間を伝えます。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "呼出しを2分間隔で2回反復できること、試験又は調整のための発射にも中止義務を及ぼすこと、混信通知に概略の待ち時間を分で示すことを一貫して表しており、規定に最も整合する。",
+      "say": "2番は2分間隔で2回、試験・調整の発射も対象、通知には待ち時間です。混信は別の通信が重なり聞き取りにくくなることです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -139,7 +139,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。呼出しの反復回数が過大であり、記述2、の対象も通常の通報送信ではなく無線設備の機器の試験又は調整のための発射である。さらに通知時に示す事項は混信の程度ではなく待つべき時間であるため不適切です。",
+      "say": "1番は3回反復し、混信の度合いを伝えるとしています。反復は2回で、通知に示すのはおよその待ち時間です。",
       "transform_codes": [
         "format"
       ],
@@ -149,7 +149,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ビー及びディーは規定の構造に合うものの、反復間隔を1分としている点と、呼出し中止と同様に扱う発射を通報の送信としている点が一致しない。",
+      "say": "3番は1分間隔で、通報の送信を挙げます。規定は2分間隔で、試験・調整による発射にも中止を求めます。",
       "transform_codes": [
         "label"
       ],
@@ -159,7 +159,7 @@
       "id": "reason-choice-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ビー及びシーは妥当だが、反復間隔は2分間であり、通知時に示すのは受けている混信の強弱ではなく概略の待つべき時間であるため不適切です。",
+      "say": "4番の1分間隔は短すぎます。混信の強さを知らせる代わりに、待つべき時間を分で伝えます。",
       "transform_codes": [
         "label"
       ],
@@ -169,7 +169,7 @@
       "id": "reason-choice-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。シー以外の要素が合わず、呼出しの間隔を短くし、反復回数を増やしたうえ、通知事項を待ち時間ではなく混信の度合いとしているため不適切です。",
+      "say": "5番は1分おきに3回としています。2分おきに2回で、混信時は待ち時間を通知します。",
       "transform_codes": [
         "label"
       ],
@@ -179,7 +179,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "呼出しを2分間隔で2回反復できること、試験又は調整のための発射にも中止義務を及ぼすこと、混信通知に概略の待ち時間を分で示すことを一貫して表しており、規定に最も整合する。",
+      "say": "反復、再開、混信時の通知を別々に考えます。反復後に応答がなければ、再開まで少なくとも3分待ちます。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "空欄Aは、2分間、空欄Bは、3回、空欄Cは、通報の送信、空欄Dは、受けている混信の度合い",
       "error_span": "空欄Aは、2分間、空欄Bは、3回、空欄Cは、通報の送信、空欄Dは、受けている混信の度合い",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "空欄Aは、1分間、空欄Bは、2回、空欄Cは、通報の送信、空欄Dは、分で表す概略の待つべき時間",
       "error_span": "空欄Aは、1分間、空欄Bは、2回、空欄Cは、通報の送信、空欄Dは、分で表す概略の待つべき時間",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-3"
     },
     {
@@ -214,7 +214,7 @@
       "verdict": "incorrect",
       "judgement_span": "空欄Aは、1分間、空欄Bは、2回、空欄Cは、無線設備の機器の試験又は調整、空欄Dは、受けている混信の度合い",
       "error_span": "空欄Aは、1分間、空欄Bは、2回、空欄Cは、無線設備の機器の試験又は調整、空欄Dは、受けている混信の度合い",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-4"
     },
     {
@@ -222,7 +222,7 @@
       "verdict": "incorrect",
       "judgement_span": "空欄Aは、1分間、空欄Bは、3回、空欄Cは、無線設備の機器の試験又は調整、空欄Dは、受けている混信の度合い",
       "error_span": "空欄Aは、1分間、空欄Bは、3回、空欄Cは、無線設備の機器の試験又は調整、空欄Dは、受けている混信の度合い",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-5"
     }
   ],
@@ -281,6 +281,29 @@
       "literal": "D",
       "meaning": "英字または略記",
       "reading": "ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1"
+      ],
+      "kind": "timeline",
+      "title": "海上無線電話の呼出し",
+      "rows": [
+        [
+          "反復",
+          "2分間隔で2回"
+        ],
+        [
+          "無応答後の再開",
+          "少なくとも3分待つ"
+        ],
+        [
+          "混信時の通知",
+          "概略の待ち時間を分で"
+        ]
+      ]
     }
   ]
 }

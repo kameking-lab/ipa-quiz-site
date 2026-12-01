@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。4910キロヘルツです。",
+      "say": "答えは4番。影像周波数は4910キロヘルツです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -122,7 +122,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4910のマイナス4455乗イコール455キロヘルツで希望波4000キロヘルツと同じアイエフとなるため、影像周波数に該当。",
+      "say": "4番は4910キロヘルツです。希望波は4000、変換後は455キロヘルツです。上側の局部発振は4455キロヘルツです。",
       "transform_codes": [
         "format",
         "formula",
@@ -135,7 +135,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "上側局発はエフ下付きエルオーイコール4000たす455イコール4455キロヘルツ。",
+      "say": "受信機は差で周波数を変えます。局部発振の上にも455離れた周波数があるので、4455に455を足します。",
       "transform_codes": [
         "formula",
         "number_unit",
@@ -147,7 +147,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。3090キロヘルツは下側局発の場合の影像であり、上側局発の条件に合わない。",
+      "say": "1番の3090は希望波より下なので、上側にできる今回の影像と逆です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -157,7 +157,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。3545キロヘルツは4000ひく455で、下側局発の周波数に相当し、本問の影像ではありません。",
+      "say": "2番の3545は希望波から455を引いた値です。局部発振との差は910です。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -168,7 +168,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。4455キロヘルツは上側局部発振周波数そのものであり、影像入力周波数ではありません。",
+      "say": "3番の4455は局部発振自体です。同じ周波数の差はゼロです。",
       "transform_codes": [
         "number_unit"
       ],
@@ -178,7 +178,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "局発の反対側で同じアイエフを作る影像はエフアイエムエージーイーイコールエフ下付きエルオープラス455イコール4910キロヘルツ、エフエスたす2エフ下付きアイエフ。",
+      "say": "局部発振を挟んで、希望波と同じだけ離れた反対側が影像です。",
       "transform_codes": [
         "format",
         "formula",
@@ -195,7 +195,7 @@
       "verdict": "incorrect",
       "judgement_span": "3,090〔kHz〕",
       "error_span": "3,090〔kHz〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -203,7 +203,7 @@
       "verdict": "incorrect",
       "judgement_span": "3,545〔kHz〕",
       "error_span": "3,545〔kHz〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -211,7 +211,7 @@
       "verdict": "incorrect",
       "judgement_span": "4,455〔kHz〕",
       "error_span": "4,455〔kHz〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-3"
     },
     {
@@ -298,6 +298,33 @@
       "literal": ")",
       "meaning": "区切りの表記",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "calc",
+      "title": "同じ中間周波数になる2波",
+      "rows": [
+        [
+          "局部発振",
+          "4,000＋455＝4,455 kHz"
+        ],
+        [
+          "影像周波数",
+          "4,455＋455＝4,910 kHz"
+        ]
+      ],
+      "pinned_numbers": [
+        "4,000 kHz",
+        "455 kHz",
+        "4,455 kHz",
+        "4,910 kHz"
+      ],
+      "progressive": true
     }
   ]
 }

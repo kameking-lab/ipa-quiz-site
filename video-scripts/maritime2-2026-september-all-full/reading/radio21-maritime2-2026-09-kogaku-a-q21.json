@@ -210,7 +210,7 @@
       "id": "reveal-あ",
       "role": "reveal",
       "source_ref": "choices[6]",
-      "say": "空欄あの正解は6番。捜索救助情報。",
+      "say": "空欄あは6番。捜索救助情報です。",
       "transform_codes": [
         "label"
       ],
@@ -220,7 +220,7 @@
       "id": "reveal-い",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "空欄いの正解は2番。518キロヘルツ。",
+      "say": "空欄いは2番。518キロヘルツです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -231,7 +231,7 @@
       "id": "reveal-う",
       "role": "reveal",
       "source_ref": "choices[8]",
-      "say": "空欄うの正解は8番。放送時間。",
+      "say": "空欄うは8番。放送時間です。",
       "transform_codes": [
         "label"
       ],
@@ -241,7 +241,7 @@
       "id": "reveal-え",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "空欄えの正解は4番。100ビット毎秒。",
+      "say": "空欄えは4番。毎秒100ビットです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -252,7 +252,7 @@
       "id": "reveal-お",
       "role": "reveal",
       "source_ref": "choices[10]",
-      "say": "空欄おの正解は10番。300。",
+      "say": "空欄おは10番。約300海里です。",
       "transform_codes": [
         "label"
       ],
@@ -262,7 +262,7 @@
       "id": "reason-あ",
       "role": "reason",
       "source_ref": "choices[6]",
-      "say": "空欄あ。アは捜索救助情報。航行警報、気象警報と同じく、必要な安全情報として受信排除できない。",
+      "say": "あは受信から外せない情報です。捜索救助の情報は船の安全に直接関わるためです。",
       "transform_codes": [
         "format"
       ],
@@ -272,7 +272,7 @@
       "id": "reason-い",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "空欄い。イは518キロヘルツ。国際英文ナブテックスの共通周波数であり、9月の候補番号は2。",
+      "say": "いは国際英文放送の周波数です。共通の518キロヘルツで受けます。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -283,7 +283,7 @@
       "id": "reason-う",
       "role": "reason",
       "source_ref": "choices[8]",
-      "say": "空欄う。ウは放送時間。各局の同時送信を防ぐため時間を割り当てる。",
+      "say": "うは同じ周波数を使う局の調整です。放送する時間を分けて混信を防ぎます。",
       "transform_codes": [],
       "choice_label": "8"
     },
@@ -291,7 +291,7 @@
       "id": "reason-え",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "空欄え。エは100ビット毎秒。国際ナブテックスのエフエス直接印刷電信の速度で、9月の候補番号は4。",
+      "say": "えは文字を伝える速度です。1秒に100ビットを送ります。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -303,7 +303,7 @@
       "id": "reason-お",
       "role": "reason",
       "source_ref": "choices[10]",
-      "say": "空欄お。オは300海里。問題で扱う日本沿岸からの概略的な通信圏であり、天候等に無関係な受信保証ではありません。",
+      "say": "おは日本の沿岸を基準にした通信圏の目安です。約300海里で、受信できる距離は条件でも変わります。",
       "transform_codes": [],
       "choice_label": "10"
     },
@@ -311,7 +311,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "正答は、空欄あが6番、空欄いが2番、空欄うが8番、空欄えが4番、空欄おが10番です。",
+      "say": "複数の局が共通の周波数を使うため、送信時間で重なりを防ぎます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -863,6 +863,33 @@
       "literal": "bps",
       "meaning": "数値に付く単位",
       "reading": "ビット毎秒"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-あ",
+        "reason-い",
+        "reason-う",
+        "reason-え",
+        "reason-お"
+      ],
+      "kind": "table",
+      "title": "国際ナブテックス",
+      "rows": [
+        [
+          "周波数",
+          "518 kHz"
+        ],
+        [
+          "速度",
+          "100 bit/s"
+        ],
+        [
+          "日本沿岸からの目安",
+          "約300海里"
+        ]
+      ]
     }
   ]
 }

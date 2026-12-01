@@ -132,7 +132,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。8クーロン割る5です。",
+      "say": "答えは4番。元の容量の5分の8です。",
       "transform_codes": [
         "formula",
         "label",
@@ -144,7 +144,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "空気の層は厚さが半分なので容量が2シーです。",
+      "say": "4番は5分の8シーです。元の隙間はディー、容量はシーです。空気と比誘電率4の材料が半分ずつ入ります。空気層は厚さ半分なので2シーです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -152,7 +152,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "誘電体の層は厚さが半分で比誘電率が4なので、容量は8シーです。",
+      "say": "材料の層も厚さは半分です。さらに同じ厚さの空気の4倍ためられるため、8シーになります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -160,7 +160,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "二つの層を直列と見て、その容量の積を和で割ります。",
+      "say": "電極を結ぶ方向に2層が並ぶので直列です。直列の容量は積を和で割るため、5分の8シーです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -168,7 +168,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。同じ形状で比誘電率4の部分を入れると容量は元のシーより増えるためシー割る2ではありません。",
+      "say": "1番の半分は容量を小さくしています。空気の半分を電気をためやすい材料に替えたので容量は増えます。",
       "transform_codes": [
         "formula",
         "label"
@@ -179,7 +179,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。空気だけの場合のシーから増加するので、そのままシーとはならない。",
+      "say": "2番は元のシーのままです。空気層と誘電体層は容量が違います。",
       "transform_codes": [
         "label"
       ],
@@ -189,7 +189,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。各層の逆容量を足すと全体は8クーロン割る5。6クーロン割る5ではありません。",
+      "say": "3番の5分の6は直列計算の値と違います。2シーと8シーを使います。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -200,7 +200,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "直列合成の容量は、シーの5分の8です。",
+      "say": "厚さと材料から各層の容量を出し、直列としてまとめます。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -211,7 +211,7 @@
       "verdict": "incorrect",
       "judgement_span": "C/2",
       "error_span": "C/2",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -281,6 +281,44 @@
       "literal": "/",
       "meaning": "演算、範囲または参照の記号",
       "reading": "割る"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/maritime2/2026/radio21-maritime2-2026-09-kiso-q03.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "calc",
+      "title": "厚さ方向に重なる2層",
+      "rows": [
+        [
+          "空気層",
+          "C×2＝2C"
+        ],
+        [
+          "誘電体層",
+          "2C×4＝8C"
+        ],
+        [
+          "直列合成",
+          "(2C×8C)/(2C＋8C)＝8C/5"
+        ]
+      ],
+      "pinned_numbers": [
+        "C F",
+        "d/2 m",
+        "比誘電率 4",
+        "8C/5 F"
+      ],
+      "progressive": true
     }
   ]
 }

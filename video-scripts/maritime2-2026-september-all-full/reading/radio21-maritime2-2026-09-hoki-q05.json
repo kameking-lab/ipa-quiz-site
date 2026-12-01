@@ -107,7 +107,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。空欄エーは、他の一切の無線通信に優先して、直ちにこれに応答し、空欄ビーは、最善の措置、空欄シーは、遭難通信を妨害するおそれのある電波の発射です。",
+      "say": "答えは1番。遭難通信を最優先し、妨害のおそれのある発射を止めます。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "遭難通信には他の全通信より優先して直ちに応答し、救助通信について最善の措置を執る必要がある。",
+      "say": "1番は、直ちに応答して最善の措置をとり、妨害しそうな電波を止める組合せです。救助側の通信を確保するために、救助を妨げる発射は直ちにやめます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -125,7 +125,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。エーは適切だが、救助通信に関して求められるのは、最善の措置、であり、また停止対象は妨害のおそれがある発射に限定されるため、ビーとシーが広狭ともに不適切です。",
+      "say": "2番は必要な措置と全発射の停止です。第66条は最善の措置を求め、停止するのは妨害のおそれのある発射です。",
       "transform_codes": [
         "format",
         "label"
@@ -136,7 +136,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。シーは趣旨に合うが、遭難通信への応答は単なる、できる限り速やかに、ではなく、他の一切の通信に優先して直ちに行う義務であり、ビーも、最善の措置、とする必要があります。",
+      "say": "3番は「できる限り速やかに」としています。遭難通信には他の通信より優先して直ちに応答します。",
       "transform_codes": [
         "format",
         "label"
@@ -147,7 +147,7 @@
       "id": "reason-choice-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ビーは合うものの、エーは優先、即時応答の要件を弱め、シーは停止対象を全発射へ過度に広げているため適合しない。",
+      "say": "4番も「できる限り速やかに」とし、全発射を止める内容です。応答の優先順位と停止の対象が異なります。",
       "transform_codes": [
         "format",
         "label"
@@ -158,7 +158,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "また直ちに中止する対象は遭難通信を妨害するおそれのある発射であり、全発射を無条件に止めるわけではないため、全空欄が整合する。",
+      "say": "遭難は最優先です。最善の措置をとり、妨害のおそれがある発射を直ちに止めます。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -177,7 +177,7 @@
       "verdict": "incorrect",
       "judgement_span": "空欄Aは、他の一切の無線通信に優先して、直ちにこれに応答し、空欄Bは、必要な措置、空欄Cは、すべての電波の発射",
       "error_span": "空欄Aは、他の一切の無線通信に優先して、直ちにこれに応答し、空欄Bは、必要な措置、空欄Cは、すべての電波の発射",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "空欄Aは、できる限り速やかにこれに応答し、空欄Bは、必要な措置、空欄Cは、遭難通信を妨害するおそれのある電波の発射",
       "error_span": "空欄Aは、できる限り速やかにこれに応答し、空欄Bは、必要な措置、空欄Cは、遭難通信を妨害するおそれのある電波の発射",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-3"
     },
     {
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "空欄Aは、できる限り速やかにこれに応答し、空欄Bは、最善の措置、空欄Cは、すべての電波の発射",
       "error_span": "空欄Aは、できる限り速やかにこれに応答し、空欄Bは、最善の措置、空欄Cは、すべての電波の発射",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-4"
     }
   ],
@@ -262,6 +262,29 @@
       "literal": "・",
       "meaning": "区切りの表記",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1"
+      ],
+      "kind": "steps",
+      "title": "遭難通信を受信したとき",
+      "rows": [
+        [
+          "応答",
+          "他の全通信に優先・直ちに"
+        ],
+        [
+          "救助",
+          "最善の措置"
+        ],
+        [
+          "発射停止",
+          "妨害のおそれがある電波"
+        ]
+      ]
     }
   ]
 }

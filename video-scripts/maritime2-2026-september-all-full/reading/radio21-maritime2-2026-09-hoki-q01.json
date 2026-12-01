@@ -108,7 +108,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。空欄エーは、工事落成の期限、空欄ビーは、運用許容時間、空欄シーは、工事設計、空欄ディーは、総務大臣の許可を受けです。",
+      "say": "答えは2番。工事の完成期限と運用できる時間を指定する組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "予備免許では工事落成の期限、電波の型式、周波数、識別信号、空中線電力及び運用許容時間が指定される。",
+      "say": "2番は落成期限と運用許容時間の組合せです。落成は工事の完了です。工事設計を変えるときは原則、先に許可を受けます。",
       "transform_codes": [
         "format"
       ],
@@ -128,7 +128,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。予備免許の指定事項には工事落成期限と運用許容時間が含まれるため、ビーを、運用義務時間、とする点が適合しない。また変更許可の対象を工事設計以外にも並列する表現も条文の構造と一致しない。",
+      "say": "1番の運用義務時間は、必ず運用する時間です。予備免許で指定するのは運用してよい時間です。",
       "transform_codes": [
         "format",
         "label"
@@ -139,7 +139,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。指定されるのは工事着手期限ではなく工事落成期限である。また工事設計の変更は原則として事前の許可事項であり、届出だけで足りるとする点も適合しない。",
+      "say": "3番は着工の期限と届出です。指定は完成の期限で、設計の変更は原則として許可が要ります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -147,7 +147,7 @@
       "id": "reason-choice-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。エー、ビーとも法定の指定事項の用語と異なり、工事設計変更についても原則を届出としているため、複数箇所が規定に適合しない。",
+      "say": "4番も着工の期限と届出を選んでいます。運用義務時間も含め、条文の指定とは合いません。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "予備免許を受けた者が工事設計を変更する場合は、軽微な事項を除き、事前に総務大臣の許可を受けるという組合せで全て整合する。",
+      "say": "予備免許は完成までの期限を定めます。運用は許容、工事設計の変更は原則事前許可です。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -168,7 +168,7 @@
       "verdict": "incorrect",
       "judgement_span": "空欄Aは、工事落成の期限、空欄Bは、運用義務時間、空欄Cは、工事設計、電波の型式、周波数又は空中線電力、空欄Dは、総務大臣の許可を受け",
       "error_span": "空欄Aは、工事落成の期限、空欄Bは、運用義務時間、空欄Cは、工事設計、電波の型式、周波数又は空中線電力、空欄Dは、総務大臣の許可を受け",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -184,7 +184,7 @@
       "verdict": "incorrect",
       "judgement_span": "空欄Aは、工事着手の期限、空欄Bは、運用許容時間、空欄Cは、工事設計、電波の型式、周波数又は空中線電力、空欄Dは、総務大臣に届け出",
       "error_span": "空欄Aは、工事着手の期限、空欄Bは、運用許容時間、空欄Cは、工事設計、電波の型式、周波数又は空中線電力、空欄Dは、総務大臣に届け出",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-3"
     },
     {
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "空欄Aは、工事着手の期限、空欄Bは、運用義務時間、空欄Cは、工事設計、空欄Dは、総務大臣に届け出",
       "error_span": "空欄Aは、工事着手の期限、空欄Bは、運用義務時間、空欄Cは、工事設計、空欄Dは、総務大臣に届け出",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-4"
     }
   ],
@@ -296,6 +296,29 @@
       "literal": "」",
       "meaning": "区切りの表記",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1"
+      ],
+      "kind": "steps",
+      "title": "予備免許から設計変更まで",
+      "rows": [
+        [
+          "完成",
+          "工事落成の期限"
+        ],
+        [
+          "運用",
+          "運用許容時間"
+        ],
+        [
+          "工事設計の変更",
+          "原則として事前許可"
+        ]
+      ]
     }
   ]
 }

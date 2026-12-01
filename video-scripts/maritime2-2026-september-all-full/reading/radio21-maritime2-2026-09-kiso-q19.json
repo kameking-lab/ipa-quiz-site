@@ -132,7 +132,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。2対1です。",
+      "say": "答えは2番。横の周波数と縦の周波数の比は2対1です。",
       "transform_codes": [
         "format",
         "label"
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ワイが一周期の間にエックスが二周期となると上下二つの輪の8字形になるため、エフエックス、エフワイイコール2対1が合います。",
+      "say": "2番は横対縦が2対1です。リサジュー図形は横と縦を別の周期で動かした軌跡です。",
       "transform_codes": [
         "format",
         "formula",
@@ -155,7 +155,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "原図は縦向きの8字形。",
+      "say": "条件は縦に輪が2つ並ぶ八の字です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -163,7 +163,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エックスイコールエーサインかける括弧開き、2オメガティー、ワイイコールビーサイン、オメガティー、と置くと、ワイイコール0の中央を通り上下に一つずつ輪を作り、原図を再現する。",
+      "say": "縦の電圧が正の半周期の間、横は1周期動くので上側に輪ができます。",
       "transform_codes": [
         "format",
         "formula",
@@ -175,7 +175,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "したがってエフエックス、エフワイイコール2対1。",
+      "say": "縦が負の半周期でも横が1周期動き、下側に輪ができます。",
       "transform_codes": [
         "format",
         "formula",
@@ -187,7 +187,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エックスイコールエーサインかける括弧開き、2オメガティー。",
+      "say": "上下を合わせると、縦が1周期の間に横は2周期です。",
       "transform_codes": [
         "format",
         "formula",
@@ -199,7 +199,7 @@
       "id": "reason-6",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ワイイコールビーサイン、オメガティー。",
+      "say": "これが横対縦を2対1にする理由です。",
       "transform_codes": [
         "format",
         "formula",
@@ -211,7 +211,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。エフエックス、エフワイイコール1対2なら二つの輪が左右に並ぶ形であり、原図の上下二つの輪とは異なります。",
+      "say": "1番は横が縦の半分です。輪が左右に並ぶ向きになります。",
       "transform_codes": [
         "format",
         "formula",
@@ -223,7 +223,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。周波数比2対3では上下二つだけの8字形とならず、原図の閉曲線構造に合わない。",
+      "say": "3番は横が2回、縦が3回の比です。縦1回につき横2回の図にはなりません。",
       "transform_codes": [
         "format"
       ],
@@ -233,7 +233,7 @@
       "id": "reason-choice-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。3対4ではさらに多くの節、接点を持つ図形となり、原図に合わない。",
+      "say": "4番は横が3回、縦が4回です。条件の上下2つの輪を説明できません。",
       "transform_codes": [
         "format"
       ],
@@ -243,7 +243,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "エフエックス、エフワイイコール2対1。",
+      "say": "横と縦を逆にしないよう、縦1周期の間に横が何周するかを考えます。",
       "transform_codes": [
         "format",
         "formula",
@@ -258,7 +258,7 @@
       "verdict": "incorrect",
       "judgement_span": "1：2",
       "error_span": "1：2",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -274,7 +274,7 @@
       "verdict": "incorrect",
       "judgement_span": "2：3",
       "error_span": "2：3",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-3"
     },
     {
@@ -388,6 +388,45 @@
       "literal": "・",
       "meaning": "区切りの表記",
       "reading": "、"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/maritime2/2026/radio21-maritime2-2026-09-kiso-q19.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4",
+        "reason-5",
+        "reason-6"
+      ],
+      "kind": "calc",
+      "title": "縦長のリサジュー図形",
+      "rows": [
+        [
+          "上の輪",
+          "Yの正半周期にXが1周期"
+        ],
+        [
+          "下の輪",
+          "Yの負半周期にXが1周期"
+        ],
+        [
+          "周波数比",
+          "X：Y＝2：1"
+        ]
+      ],
+      "pinned_numbers": [
+        "X 2周期",
+        "Y 1周期"
+      ],
+      "progressive": true
     }
   ]
 }

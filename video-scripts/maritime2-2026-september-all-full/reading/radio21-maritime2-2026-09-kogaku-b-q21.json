@@ -210,7 +210,7 @@
       "id": "reveal-あ",
       "role": "reveal",
       "source_ref": "choices[6]",
-      "say": "空欄あの正解は6番。円形。",
+      "say": "空欄あは6番。水平面では円形です。",
       "transform_codes": [
         "label"
       ],
@@ -220,7 +220,7 @@
       "id": "reveal-い",
       "role": "reveal",
       "source_ref": "choices[7]",
-      "say": "空欄いの正解は7番。微小ダイポール。",
+      "say": "空欄いは7番。水平面は全方向性です。",
       "transform_codes": [
         "label"
       ],
@@ -230,7 +230,7 @@
       "id": "reveal-う",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "空欄うの正解は3番。ビーム幅。",
+      "say": "空欄うは3番。ビーム幅です。",
       "transform_codes": [
         "label"
       ],
@@ -240,7 +240,7 @@
       "id": "reveal-え",
       "role": "reveal",
       "source_ref": "choices[9]",
-      "say": "空欄えの正解は9番。狭い。",
+      "say": "空欄えは9番。両面で狭いです。",
       "transform_codes": [
         "label"
       ],
@@ -250,7 +250,7 @@
       "id": "reveal-お",
       "role": "reveal",
       "source_ref": "choices[10]",
-      "say": "空欄おの正解は10番。ファンビーム。",
+      "say": "空欄おは10番。ファンビームです。",
       "transform_codes": [
         "label"
       ],
@@ -260,7 +260,7 @@
       "id": "reason-あ",
       "role": "reason",
       "source_ref": "choices[6]",
-      "say": "空欄あ。垂直軸のダイポールは水平面の各方位で同じ強さとなるのでパターンは円形です。",
+      "say": "あは垂直のダイポールの水平断面です。垂直軸の周りで条件が同じなので円形です。",
       "transform_codes": [],
       "choice_label": "6"
     },
@@ -268,7 +268,7 @@
       "id": "reason-い",
       "role": "reason",
       "source_ref": "choices[7]",
-      "say": "空欄い。垂直に置いた微小ダイポールも水平面内は全方向性です。",
+      "say": "いは微小ダイポールの水平面です。どの方位にも同じで、全方向性です。",
       "transform_codes": [],
       "choice_label": "7"
     },
@@ -276,7 +276,7 @@
       "id": "reason-う",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "空欄う。ここで狭さを比較するのは指向性の角度幅、すなわちビーム幅です。",
+      "say": "うは放射の広がりを比べる角度です。主に電波が出る方向の角度幅をビーム幅と呼びます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -284,7 +284,7 @@
       "id": "reason-え",
       "role": "reason",
       "source_ref": "choices[9]",
-      "say": "空欄え。ペンシルビームは水平、垂直の両面のビーム幅がともに非常に狭い。",
+      "say": "えは鉛筆のように細いビームです。水平面と垂直面の両方で幅が狭くなります。",
       "transform_codes": [
         "format"
       ],
@@ -294,7 +294,7 @@
       "id": "reason-お",
       "role": "reason",
       "source_ref": "choices[10]",
-      "say": "空欄お。一つの面が狭く直交する面が広い扇形の指向性をファンビームと呼ぶ。",
+      "say": "おは片方の面が狭く、直角の面で広い形です。扇に似るのでファンビームです。",
       "transform_codes": [],
       "choice_label": "10"
     },
@@ -302,7 +302,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "正答は、空欄あが6番、空欄いが7番、空欄うが3番、空欄えが9番、空欄おが10番です。",
+      "say": "指向性は断面で見方が変わります。直角の2面を比べるとビームの形が分かります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -809,6 +809,33 @@
       "literal": "・",
       "meaning": "区切りの表記",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-あ",
+        "reason-い",
+        "reason-う",
+        "reason-え",
+        "reason-お"
+      ],
+      "kind": "compare",
+      "title": "放射の広がり方",
+      "rows": [
+        [
+          "垂直ダイポールの水平断面",
+          "円形"
+        ],
+        [
+          "ペンシルビーム",
+          "両面とも狭い"
+        ],
+        [
+          "ファンビーム",
+          "片面が狭く片面が広い"
+        ]
+      ]
     }
   ]
 }

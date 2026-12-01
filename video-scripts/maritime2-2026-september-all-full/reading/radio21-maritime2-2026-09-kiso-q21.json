@@ -231,7 +231,7 @@
       "id": "reveal-あ",
       "role": "reveal",
       "source_ref": "choices[6]",
-      "say": "空欄あの正解は6番。4リットル。",
+      "say": "空欄あは6番。ビーの自己インダクタンスは4エルです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -242,7 +242,7 @@
       "id": "reveal-い",
       "role": "reveal",
       "source_ref": "choices[7]",
-      "say": "空欄いの正解は7番。1。",
+      "say": "空欄いは7番。結合係数は1です。",
       "transform_codes": [
         "label"
       ],
@@ -252,7 +252,7 @@
       "id": "reveal-う",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "空欄うの正解は3番。2リットル。",
+      "say": "空欄うは3番。相互インダクタンスは2エルです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -263,7 +263,7 @@
       "id": "reveal-え",
       "role": "reveal",
       "source_ref": "choices[9]",
-      "say": "空欄えの正解は9番。同じ。",
+      "say": "空欄えは9番。磁束は同じ方向です。",
       "transform_codes": [
         "label"
       ],
@@ -273,7 +273,7 @@
       "id": "reveal-お",
       "role": "reveal",
       "source_ref": "choices[10]",
-      "say": "空欄おの正解は10番。9リットル。",
+      "say": "空欄おは10番。全体は9エルです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -284,7 +284,7 @@
       "id": "reason-あ",
       "role": "reason",
       "source_ref": "choices[6]",
-      "say": "空欄あ。磁気回路が同一で飽和なしならエルに比例するエヌ2乗。エヌビーイコール2エヌエーよりエルビーイコール4リットルなので6。",
+      "say": "あは巻数からビーのインダクタンスを求めます。エーはエルヘンリー、ビーは巻数2倍です。芯が同じなら巻数の二乗に比例し、ビーは4エルです。",
       "transform_codes": [
         "formula",
         "label",
@@ -296,7 +296,7 @@
       "id": "reason-い",
       "role": "reason",
       "source_ref": "choices[7]",
-      "say": "空欄い。漏れ磁束なしという条件は両巻線が全磁束を共有するケーイコール1なので7。",
+      "say": "いは磁束の漏れがない条件です。磁束は磁界が断面を通る量で、全て共有するので結合係数は1です。",
       "transform_codes": [
         "formula",
         "label"
@@ -307,7 +307,7 @@
       "id": "reason-う",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "空欄う。エムイコールケールート、括弧開き、エルエーエルビー、イコールルート、括弧開き、エルかける4リットル、イコール2リットルなので3。",
+      "say": "うは相互インダクタンスです。一方のコイルの電流変化が他方へ及ぼす強さです。この場合はエルと4エルの積の平方根で2エルです。",
       "transform_codes": [
         "format",
         "formula",
@@ -320,7 +320,7 @@
       "id": "reason-え",
       "role": "reason",
       "source_ref": "choices[9]",
-      "say": "空欄え。原図の巻線向きとビーひくシーの接続をたどると両巻線の起磁力、磁束は同じ方向なので9。",
+      "say": "えは指定のつなぎ方で磁束がどう重なるかです。巻く向きと電流をたどると、両方が同じ方向です。",
       "transform_codes": [
         "format",
         "label"
@@ -331,7 +331,7 @@
       "id": "reason-お",
       "role": "reason",
       "source_ref": "choices[10]",
-      "say": "空欄お。直列加極性だからエルエーディーイコールエルエーたすエルビーたす2エムイコールエルたす4リットルプラス4リットルイコール9リットルなので10。",
+      "say": "おは直列全体です。互いに強めるのでエルと4エルの和に、相互インダクタンス2個分の4エルを加えます。",
       "transform_codes": [
         "formula",
         "label",
@@ -343,7 +343,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "正答は、空欄あが6番、空欄いが7番、空欄うが3番、空欄えが9番、空欄おが10番です。",
+      "say": "芯を共有したコイルは互いに影響します。同じ向きなら、その影響を加えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -982,6 +982,47 @@
       "literal": "Lad",
       "meaning": "英字または略記",
       "reading": "エルエーディー"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/maritime2/2026/radio21-maritime2-2026-09-kiso-q21.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-あ",
+        "reason-い",
+        "reason-う",
+        "reason-え",
+        "reason-お"
+      ],
+      "kind": "calc",
+      "title": "磁束が同じ向きの直列コイル",
+      "rows": [
+        [
+          "Bの自己インダクタンス",
+          "2²L＝4L"
+        ],
+        [
+          "相互インダクタンス",
+          "√(L×4L)＝2L"
+        ],
+        [
+          "全体",
+          "L＋4L＋2×2L＝9L"
+        ]
+      ],
+      "pinned_numbers": [
+        "巻数 2倍",
+        "L H",
+        "4L H",
+        "2L H",
+        "9L H"
+      ],
+      "progressive": true
     }
   ]
 }

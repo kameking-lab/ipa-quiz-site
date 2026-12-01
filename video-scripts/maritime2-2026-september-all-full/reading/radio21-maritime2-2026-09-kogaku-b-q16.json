@@ -133,7 +133,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。4.8メガヘルツです。",
+      "say": "答えは2番。必要な臨界周波数の最低値は4.8メガヘルツです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -144,7 +144,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "片側水平距離400キロメートル、高さ300キロメートルより斜辺500キロメートル、コサインシータイコール300割る500イコール0.6。",
+      "say": "2番は4.8メガヘルツです。条件は距離800キロメートル、高さ300キロメートル、使用周波数8メガヘルツです。反射点の真下までの片側の距離は400です。",
       "transform_codes": [
         "formula",
         "label",
@@ -156,7 +156,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エフエムイコールエフシー割るコサインシータなのでエフシー、分イコール8かける0.6イコール4.8メガヘルツ。",
+      "say": "高さ300と水平400から、斜めの距離は500キロメートルです。",
       "transform_codes": [
         "format",
         "formula",
@@ -169,7 +169,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "タンジェントシータイコール400割る300。",
+      "say": "入射角は垂直から測ります。余弦は高さ300を斜めの500で割った0.6です。",
       "transform_codes": [
         "formula",
         "label"
@@ -180,7 +180,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "コサインシータイコール300割る500。",
+      "say": "最高で使える周波数が8となる境目では、臨界周波数は8に0.6を掛けて4.8です。",
       "transform_codes": [
         "formula",
         "label"
@@ -191,7 +191,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。3.2メガヘルツではエスイーシーシータイコール5割る3を掛けてもエムユーエフはおよそ5.33メガヘルツにしかならず、8メガヘルツを支持できない。",
+      "say": "1番の3.2では、使える最高周波数が8に届きません。",
       "transform_codes": [
         "formula",
         "label",
@@ -203,7 +203,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。5.4メガヘルツならエムユーエフは9メガヘルツで8メガヘルツを支持できるが、問われた最低値ではありません。幾何からの最低値は4.8メガヘルツです。",
+      "say": "3番の5.4なら8を使えますが、問われている最低値より高いです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -214,7 +214,7 @@
       "id": "reason-choice-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。6.0メガヘルツならエムユーエフは10メガヘルツで条件を満たすが最低値でない。入射角は法線から測るシータであり、コサインシータイコール300割る500を用いる。",
+      "say": "4番の6.0でも使えます。垂直からの角度を使うと最低は4.8です。",
       "transform_codes": [
         "formula",
         "label",
@@ -226,7 +226,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "エフシー、分イコール8メガヘルツかけるコサインシータイコール4.8メガヘルツ。",
+      "say": "入射角の基準は反射面に垂直な向きです。高さを斜めの距離で割ります。",
       "transform_codes": [
         "format",
         "formula",
@@ -242,7 +242,7 @@
       "verdict": "incorrect",
       "judgement_span": "3.2〔MHz〕",
       "error_span": "3.2〔MHz〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -258,7 +258,7 @@
       "verdict": "incorrect",
       "judgement_span": "5.4〔MHz〕",
       "error_span": "5.4〔MHz〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-3"
     },
     {
@@ -266,7 +266,7 @@
       "verdict": "incorrect",
       "judgement_span": "6.0〔MHz〕",
       "error_span": "6.0〔MHz〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-4"
     }
   ],
@@ -397,6 +397,49 @@
       "literal": "*",
       "meaning": "演算、範囲または参照の記号",
       "reading": "かける"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/maritime2/2026/radio21-maritime2-2026-09-kogaku-b-q16.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "calc",
+      "title": "臨界周波数の最低値",
+      "rows": [
+        [
+          "片側の距離",
+          "800/2＝400 km"
+        ],
+        [
+          "斜めの距離",
+          "√(400²＋300²)＝500 km"
+        ],
+        [
+          "入射角の余弦",
+          "300/500＝0.6"
+        ],
+        [
+          "臨界周波数",
+          "8×0.6＝4.8 MHz"
+        ]
+      ],
+      "pinned_numbers": [
+        "800 km",
+        "300 km",
+        "8 MHz",
+        "4.8 MHz"
+      ],
+      "progressive": true
     }
   ]
 }

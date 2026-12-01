@@ -231,7 +231,7 @@
       "id": "reveal-あ",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "空欄あの正解は1番。受信開放電圧。",
+      "say": "空欄あは1番。受信開放電圧です。",
       "transform_codes": [
         "label"
       ],
@@ -241,7 +241,7 @@
       "id": "reveal-い",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "空欄いの正解は2番。最大。",
+      "say": "空欄いは2番。最大感度の方向です。",
       "transform_codes": [
         "label"
       ],
@@ -251,7 +251,7 @@
       "id": "reveal-う",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "空欄うの正解は3番。イーエルイー。",
+      "say": "空欄うは3番。電界と実効長の積です。",
       "transform_codes": [
         "label"
       ],
@@ -261,7 +261,7 @@
       "id": "reveal-え",
       "role": "reveal",
       "source_ref": "choices[9]",
-      "say": "空欄えの正解は9番。異なる。",
+      "say": "空欄えは9番。負荷と内部で分圧する式です。",
       "transform_codes": [
         "label"
       ],
@@ -271,7 +271,7 @@
       "id": "reveal-お",
       "role": "reveal",
       "source_ref": "choices[10]",
-      "say": "空欄おの正解は10番。入力インピーダンス。",
+      "say": "空欄おは10番。送信時の入力インピーダンスです。",
       "transform_codes": [
         "label"
       ],
@@ -281,7 +281,7 @@
       "id": "reason-あ",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "空欄あ。端子を開放した状態の誘起電圧は受信開放電圧です。",
+      "say": "あは負荷をつながない端子に生じる電圧です。電流が流れないので受信開放電圧と呼びます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -289,7 +289,7 @@
       "id": "reason-い",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "空欄い。アンテナを最大感度の方向へ向けた条件で実効長を用いる。",
+      "say": "いは実効長を求める比較の向きです。方向によって受かり方が違うため、最大感度の方向で考えます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -297,7 +297,7 @@
       "id": "reason-う",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "空欄う。最大感度方向、適合する偏波での開放誘起電圧はブイ0イコールイーエルイーです。",
+      "say": "うは開放電圧の式です。毎メートル当たりの電界に、受信に役立つ長さを掛けると電圧です。",
       "transform_codes": [
         "format",
         "formula",
@@ -309,7 +309,7 @@
       "id": "reason-え",
       "role": "reason",
       "source_ref": "choices[9]",
-      "say": "空欄え。端子電圧はブイイコールブイ0ゼットアール割る括弧開き、ゼットアイたすゼットアール、括弧閉じであり、負荷電流が流れると一般にブイ0とは異なります。開放極限と混同しない。",
+      "say": "えは負荷をつないだ後の電圧です。内部と負荷の通りにくさで分かれ、負荷側の取り分が端子電圧です。",
       "transform_codes": [
         "format",
         "formula",
@@ -321,7 +321,7 @@
       "id": "reason-お",
       "role": "reason",
       "source_ref": "choices[10]",
-      "say": "空欄お。受信側テブナン等価回路の内部ゼットアイは、同じ受動アンテナを送信に使ったときの入力インピーダンスに等しい。",
+      "say": "おはアンテナの内部インピーダンスです。同じ受動アンテナを送信に使ったときの入力インピーダンスと等しいです。",
       "transform_codes": [
         "label"
       ],
@@ -331,7 +331,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "正答は、空欄あが1番、空欄いが2番、空欄うが3番、空欄えが9番、空欄おが10番です。",
+      "say": "端子を開いたときと負荷をつないだときでは、内部で生じる電圧降下が違います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -920,6 +920,39 @@
       "literal": "+",
       "meaning": "演算、範囲または参照の記号",
       "reading": "たす"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/maritime2/2026/radio21-maritime2-2026-09-kogaku-b-q23.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-あ",
+        "reason-い",
+        "reason-う",
+        "reason-え",
+        "reason-お"
+      ],
+      "kind": "compare",
+      "title": "受信アンテナの等価回路",
+      "rows": [
+        [
+          "開放時",
+          "V0＝E×実効長"
+        ],
+        [
+          "負荷接続時",
+          "V0×ZR/(Zi＋ZR)"
+        ],
+        [
+          "内部インピーダンス",
+          "送信時の入力インピーダンス"
+        ]
+      ]
     }
   ]
 }

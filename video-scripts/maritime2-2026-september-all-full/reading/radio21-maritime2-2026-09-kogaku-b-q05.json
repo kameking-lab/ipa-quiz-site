@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。0.2です。",
+      "say": "答えは4番。電圧反射係数の大きさは0.2です。",
       "transform_codes": [
         "label"
       ],
@@ -122,7 +122,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "絶対値、ガンマ、の絶対値イコール括弧開き、ブイエスダブリューアールひく1、括弧閉じ、括弧開き、ブイエスダブリューアールたす1、括弧閉じイコール括弧開き、1.5ひく1、括弧閉じ、括弧開き、1.5たす1、括弧閉じイコール0.5割る2.5イコール0.2。",
+      "say": "4番は0.2です。条件は線路に損失がなく、最大電圧と最小電圧の比が1.5です。反射係数は、比から1を引いた0.5を、1を足した2.5で割ります。",
       "transform_codes": [
         "format",
         "formula",
@@ -134,7 +134,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。絶対値、ガンマ、の絶対値イコール0.8ならブイエスダブリューアールイコール括弧開き、1たす0.8、括弧閉じ、括弧開き、1ひく0.8、括弧閉じイコール9となります。指定1.5から求める反射係数ではありません。",
+      "say": "1番の0.8は反射が非常に強く、定在波比は9です。",
       "transform_codes": [
         "format",
         "formula",
@@ -146,7 +146,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。絶対値、ガンマ、の絶対値イコール0.6ならブイエスダブリューアールイコール1.6割る0.4イコール4となり、指定1.5に合わない。",
+      "say": "2番の0.6では最大と最小の比が4になります。",
       "transform_codes": [
         "format",
         "formula",
@@ -158,7 +158,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。絶対値、ガンマ、の絶対値イコール0.4ならブイエスダブリューアールイコール1.4割る0.6はおよそ2.33となり、指定値を超える。",
+      "say": "3番の0.4でも定在波比は約2.33です。指定は1.5です。",
       "transform_codes": [
         "format",
         "formula",
@@ -170,7 +170,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "1.5ひく1、割る括弧開き、1.5たす1、括弧閉じイコール0.2。",
+      "say": "反射が大きいと、線路上の電圧の山と谷の差も大きくなります。",
       "transform_codes": [
         "format",
         "formula"
@@ -184,7 +184,7 @@
       "verdict": "incorrect",
       "judgement_span": "0.8",
       "error_span": "0.8",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "0.6",
       "error_span": "0.6",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -200,7 +200,7 @@
       "verdict": "incorrect",
       "judgement_span": "0.4",
       "error_span": "0.4",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-3"
     },
     {
@@ -302,6 +302,34 @@
       "literal": "-",
       "meaning": "数式・単位・記号・書面参照の読み方",
       "reading": "ひく"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1"
+      ],
+      "kind": "calc",
+      "title": "定在波比から反射係数へ",
+      "rows": [
+        [
+          "分子",
+          "1.5−1＝0.5"
+        ],
+        [
+          "分母",
+          "1.5＋1＝2.5"
+        ],
+        [
+          "反射係数",
+          "0.5/2.5＝0.2"
+        ]
+      ],
+      "pinned_numbers": [
+        "VSWR 1.5",
+        "反射係数 0.2"
+      ],
+      "progressive": true
     }
   ]
 }
