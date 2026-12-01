@@ -1,0 +1,411 @@
+{
+  "question_id": "chusho-kigyo-shindanshi-2024-annual-keiei-joho-q8",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jf-cmca.jp/attach/test/shikenmondai/1ji2024/F1JI2024.pdf",
+    "answer_url": "https://www.jf-cmca.jp/attach/test/r06/1ji_seikai/Fv2_20240903.pdf"
+  },
+  "original": {
+    "prompt": "以下に示す、ある小売店における販売データ「取引記録」から、販売店別の商品ごとの販売個数を集計した「店舗別商品販売個数」を作成することを考える。",
+    "conditions": [
+      "以下のSQL文の空欄①～③に入る語句の組み合わせとして、最も適切なものを下記の解答群から選べ。",
+      "【SQL文】```sql SELECT商品ID，SUM（CASE ① WHEN 'Ａ' THEN ② ELSE 0 END）AS 販売店Ａ，SUM（CASE ① WHEN 'Ｂ' THEN ② ELSE 0 END）AS 販売店ＢFROM取引記録GROUP BY③ORDER BY③ ;```"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "①：商品ID　　　②：1 　　　　　③：販売店ID"
+      },
+      {
+        "label_official": "イ",
+        "text": "①：商品ID　　　②：販売個数　　③：販売店ID"
+      },
+      {
+        "label_official": "ウ",
+        "text": "①：販売店ID　　②：1 　　　　　③：商品ID"
+      },
+      {
+        "label_official": "エ",
+        "text": "①：販売店ID　　②：1 　　　　　③：販売店ID"
+      },
+      {
+        "label_official": "オ",
+        "text": "①：販売店ID　　②：販売個数　　③：商品ID"
+      }
+    ],
+    "answer_official_label": "オ"
+  },
+  "ask": {
+    "text": "以下のSQL文の空欄番号1から番号3に入る語句の組み合わせとして、最も適切なものを選択肢から、選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。SQLの条件付き集計。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "figures[fig1]",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "以下に示す、ある小売店における販売データ、取引記録、から、販売店別の商品ごとの販売個数を集計した、店舗別商品販売個数、を作成することを考える。",
+      "transform_codes": [
+        "oral_reference",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "以下のSQL文の空欄番号1から番号3に入る語句の組み合わせとして、最も適切なものを下記の解答群から選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "SQL文、sql、SELECT商品ID、SUM、CASE番号1、WHENプライムAプライム、THEN番号2、ELSE、0、END、AS販売店A、SUM、CASE番号1、WHENプライムBプライム、THEN番号2、ELSE、0、END、AS販売店BFROM取引記録GROUP、BY番号3ORDER、BY番号3。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-6",
+      "role": "figure_overview",
+      "source_ref": "figures[fig1]",
+      "say": "取引記録は取引ID、商品ID、販売店ID、販売個数の順です。ティー0001はワイ、エー、2個。ティー0002はワイ、エー、1個。ティー0003はエックス、エー、3個です。ティー0004はワイ、ビー、3個。ティー0005はワイ、エー、1個。ティー0006はエックス、ビー、2個です。ティー0007はエックス、ビー、3個。ティー0008はゼット、エー、1個。ティー0009はエックス、エー、1個です。集計表の列は商品ID、販売店エー、販売店ビーです。エックスは622個と274個。ワイは817個と351個。ゼットは151個と72個です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、番号1、商品ID番号2、1番号3、販売店ID。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、番号1、商品ID番号2、販売個数、番号3、販売店ID。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、番号1、販売店ID番号2、1番号3、商品ID。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-10",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、番号1、販売店ID番号2、1番号3、販売店ID。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "choice-11",
+      "role": "choice",
+      "source_ref": "choices[オ]",
+      "say": "オ、番号1、販売店ID番号2、販売個数、番号3、商品ID。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "ask-12",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "以下のSQL文の空欄番号1から番号3に入る語句の組み合わせとして、最も適切なものを選択肢から、選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-13",
+      "role": "reveal",
+      "source_ref": "choices[オ]",
+      "say": "正解はオ。番号1、販売店ID番号2、販売個数、番号3、商品ID。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[オ]",
+      "say": "オは、番号1、販売店ID番号2、販売個数、番号3、商品IDという内容でした。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[オ]",
+      "say": "番号1イコール販売店ID、番号2イコール販売個数、番号3イコール商品IDです。店舗条件による列への振分けと商品別の集約ができます。",
+      "transform_codes": [],
+      "choice_label": "オ"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、番号1、商品ID番号2、1番号3、販売店IDという内容でした。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-17",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "店舗の振分けは商品IDではなく販売店IDで行います。販売店IDでグループ化すると商品別の行になりません。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-18",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、番号1、商品ID番号2、販売個数、番号3、販売店IDという内容でした。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-19",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "販売個数の合計という点は合いますが、CASEの判定項目とGROUP、BYの対象が違います。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-20",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、番号1、販売店ID番号2、1番号3、商品IDという内容でした。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-21",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "販売店の判定と商品単位のグループ化は合いますが、1を足すと取引件数になり、販売個数を集計できません。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-22",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、番号1、販売店ID番号2、1番号3、販売店IDという内容でした。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-23",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "集計値が件数になり、グループも販売店別になってしまいます。商品IDごとの数量集計にはなりません。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary-24",
+      "role": "summary",
+      "source_ref": "choices[オ]",
+      "say": "1を合計すると販売数量ではなく取引の件数になります。",
+      "transform_codes": [],
+      "choice_label": "オ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "①：商品ID　　　②：1 　　　　　③：販売店ID",
+      "error_span": "①：商品ID　　　②：1 　　　　　③：販売店ID",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-16",
+        "reason-17"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "①：商品ID　　　②：販売個数　　③：販売店ID",
+      "error_span": "①：商品ID　　　②：販売個数　　③：販売店ID",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-18",
+        "reason-19"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "①：販売店ID　　②：1 　　　　　③：商品ID",
+      "error_span": "①：販売店ID　　②：1 　　　　　③：商品ID",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-20",
+        "reason-21"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "①：販売店ID　　②：1 　　　　　③：販売店ID",
+      "error_span": "①：販売店ID　　②：1 　　　　　③：販売店ID",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-22",
+        "reason-23"
+      ]
+    },
+    {
+      "choice_label": "オ",
+      "verdict": "correct",
+      "judgement_span": "①：販売店ID　　②：販売個数　　③：商品ID",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14",
+        "reason-15"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "①",
+      "meaning": "式・単位・公表ラベルの読み",
+      "reading": "番号1"
+    },
+    {
+      "literal": "③",
+      "meaning": "式・単位・公表ラベルの読み",
+      "reading": "番号3"
+    },
+    {
+      "literal": "②",
+      "meaning": "式・単位・公表ラベルの読み",
+      "reading": "番号2"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "取引記録は取引ID、商品ID、販売店ID、販売個数の順です。ティー0001はワイ、エー、2個。ティー0002はワイ、エー、1個。ティー0003はエックス、エー、3個です。ティー0004はワイ、ビー、3個。ティー0005はワイ、エー、1個。ティー0006はエックス、ビー、2個です。ティー0007はエックス、ビー、3個。ティー0008はゼット、エー、1個。ティー0009はエックス、エー、1個です。集計表の列は商品ID、販売店エー、販売店ビーです。エックスは622個と274個。ワイは817個と351個。ゼットは151個と72個です",
+      "imageUrls": [
+        "/questions/chusho-kigyo-shindanshi/2024-keiei-joho-q8.png"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/chusho-kigyo-shindanshi/2024-keiei-joho-q8.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-14",
+        "reason-15"
+      ],
+      "kind": "table",
+      "title": "SQLの条件付き集計",
+      "rows": [
+        [
+          "CASE",
+          "販売店IDで明細を振り分ける"
+        ],
+        [
+          "SUM",
+          "取引の件数ではなく販売個数を足す"
+        ],
+        [
+          "GROUP BY",
+          "商品IDごとに1行にする"
+        ]
+      ],
+      "caption": "解答の着目点"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "問題の判断に用いる公式参照資料",
+      "source": "https://www.postgresql.org/docs/current/functions-conditional.html"
+    }
+  ]
+}

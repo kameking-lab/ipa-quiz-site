@@ -1,0 +1,365 @@
+{
+  "question_id": "chusho-kigyo-shindanshi-2024-annual-keiei-joho-q20",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jf-cmca.jp/attach/test/shikenmondai/1ji2024/F1JI2024.pdf",
+    "answer_url": "https://www.jf-cmca.jp/attach/test/r06/1ji_seikai/Fv2_20240903.pdf"
+  },
+  "original": {
+    "prompt": "ある会社では、本店とＡ支店の間を通信回線で結んでいる。Ａ支店は重要な支店であるため、バックアップ回線として別の通信会社の通信回線を新たに契約することにした。バックアップ回線新設後の通信回線の信頼度を表す計算式として、最も適切なものはどれか。ただし、旧来の通信回線の信頼度をa（0 ≦a ≦1）、新しく契約する通信回線の信頼度をb（0 ≦b ≦1）とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "a × b"
+      },
+      {
+        "label_official": "イ",
+        "text": "1 － a × b"
+      },
+      {
+        "label_official": "ウ",
+        "text": "1 － （1 － a）×（1 － b）"
+      },
+      {
+        "label_official": "エ",
+        "text": "（1 － a）×（1 － b）"
+      },
+      {
+        "label_official": "オ",
+        "text": "（a × b）²"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "バックアップ回線新設後の通信回線の信頼度を表す計算式として、最も適切なものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。ある会社で。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある会社では、本店とA支店の間を通信回線で結んでいる。A支店は重要な支店であるため、バックアップ回線として別の通信会社の通信回線を新たに契約することにした。バックアップ回線新設後の通信回線の信頼度を表す計算式として、最も適切なものはどれか。ただし、旧来の通信回線の信頼度をa、0以下a以下1、新しく契約する通信回線の信頼度をb、0以下b以下1、とする。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、エーかけるビー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、1ひく、エーかけるビー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、1ひく、かっこ1ひくエーかっこ閉じ、かける、かっこ1ひくビーかっこ閉じ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、かっこ1ひくエーかっこ閉じ、かける、かっこ1ひくビーかっこ閉じ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[オ]",
+      "say": "オ、かっこエーかけるビーかっこ閉じの二乗。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "バックアップ回線新設後の通信回線の信頼度を表す計算式として、最も適切なものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。1ひく、かっこ1ひくエーかっこ閉じ、かける、かっこ1ひくビーかっこ閉じ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件です。元の回線が使える確率はエーです。新しい回線が使える確率はビーで、どちらもゼロ以上1以下です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、1ひくかっこ、1ひくa、かっこ閉じかける、1ひくb、という内容でした。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "少なくとも片方が使えれば通信できます。そこで、両方が使えない場合を先に考えます。各回線が使えない確率は、1ひくエーと1ひくビーです。2つの故障が独立なら、この2つを掛けます。全体の1から、両方使えない確率を引けば求められます。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、aばつ、bという内容でした。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "aかけるbは、両回線がともに使えることを必要とする直列系の式です。予備回線として片方で足りる条件に合いません。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、1ひくaばつ、bという内容でした。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "1ひくaかけるbは、両方が使える事象の余事象です。少なくとも一方が使える確率ではありません。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-17",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、かっこ、1ひくa、かっこ閉じかける、1ひくb、という内容でした。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-18",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "1ひくa、1ひくb、は両方が故障する確率です。求める信頼度はこれを1から引きます。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-19",
+      "role": "reason",
+      "source_ref": "choices[オ]",
+      "say": "オは、かっこ、aばつ、b、かっこ閉じの二乗という内容でした。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "reason-20",
+      "role": "reason",
+      "source_ref": "choices[オ]",
+      "say": "両回線の成功確率の積をさらに二乗しても、片方が使えればよい条件を表せません。",
+      "transform_codes": [],
+      "choice_label": "オ"
+    },
+    {
+      "id": "summary-21",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "並列の信頼度は、全体から両方が故障する確率を引いて求めます。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "a × b",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13",
+        "reason-14"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "1 － a × b",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-15",
+        "reason-16"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "1 － （1 － a）×（1 － b）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11",
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "（1 － a）×（1 － b）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-17",
+        "reason-18"
+      ]
+    },
+    {
+      "choice_label": "オ",
+      "verdict": "incorrect",
+      "judgement_span": "（a × b）²",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-19",
+        "reason-20"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "≦",
+      "meaning": "式・単位・公表ラベルの読み",
+      "reading": "以下"
+    },
+    {
+      "literal": "(1 - a)",
+      "meaning": "演算の範囲",
+      "reading": "かっこ、1 - a、かっこ閉じ"
+    },
+    {
+      "literal": " - ",
+      "meaning": "式の差",
+      "reading": "ひく"
+    },
+    {
+      "literal": "×",
+      "meaning": "式・単位・公表ラベルの読み",
+      "reading": "かける"
+    },
+    {
+      "literal": "×",
+      "meaning": "真偽のラベル",
+      "reading": "ばつ"
+    },
+    {
+      "literal": "(a × b)",
+      "meaning": "演算の範囲",
+      "reading": "かっこ、a × b、かっこ閉じ"
+    },
+    {
+      "literal": "²",
+      "meaning": "式・単位・公表ラベルの読み",
+      "reading": "の二乗"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-10",
+        "reason-11",
+        "reason-12"
+      ],
+      "kind": "calc",
+      "title": "ある会社で",
+      "rows": [
+        [
+          "各回線が使えない確率",
+          "1 − a、1 − b"
+        ],
+        [
+          "両方が使えない確率",
+          "(1 − a) × (1 − b)"
+        ],
+        [
+          "どちらかが使える確率",
+          "1 − (1 − a) × (1 − b)"
+        ]
+      ],
+      "progressive": true,
+      "caption": "条件と求める値を順に確認",
+      "pinned_numbers": [
+        "旧回線 a：0〜1",
+        "新回線 b：0〜1"
+      ]
+    }
+  ]
+}
