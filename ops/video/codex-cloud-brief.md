@@ -99,3 +99,10 @@ R5 reading JSON のトップレベルに任意の `visuals` 配列を置く。`s
 2. ops/video/codex-cloud-tasks.json の自分のタスク名の branches（2本）を fetch し、1本目から `cx/<タスク名>-20261201` を作って2本目を merge する。
 3. 各 video-scripts/<unit>/reading/*.json について、問題文・選択肢の読み上げ（title / figure_notice / prompt / condition / figure_overview / choice / ask）は変えず、reveal・reason・summary の say と explanations と visuals を A2・A3 で1問ずつ考えて書き直す（中学生向けに前提知識を渡す・各選択肢の解説は原文のポイントを振り返ってから・計算は pinned_numbers・画面文字は算用数字・スライドは詰め込まない）。型の流し込みはしない。
 4. check.json を更新し、unit ごとにコミットして push。最後に元ブランチをもう一度 fetch して、増えた unit も同じく書き直す。止まらず最後まで。
+
+
+## D. 台本の点検と仕上げ（タスク名 aud01〜）
+1. `git fetch origin ops/video-script-brief main` し、この文書の A・A2・A3 を読む。
+2. ops/video/codex-cloud-tasks.json の自分のタスク名の branches（書き直し済みの cx/rev* ブランチ）を fetch し、1本目から `cx/<タスク名>-20261201` を作って残りを merge する。
+3. 全台本を1問ずつ点検し、足りないところを直す：各選択肢の解説の頭に原文ポイントの振り返りがあるか／中学生が前提から分かるか（専門用語の言い換え・なぜそうなるか）／計算問題に pinned_numbers があり、式の数字が条件と一致するか／画面文字が算用数字か／公式正答と一致するか／visuals が詰め込み過ぎでなく、理解を助ける問に入っているか（表・途中式・対比・図への印）。直したら check.json を更新。
+4. unit ごとにコミットして push。止まらず最後まで。最後に「点検した問数・直した問数・よくあった不足」を review-d.md に書く。
