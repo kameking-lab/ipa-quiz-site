@@ -1,0 +1,125 @@
+{
+  "question_id": "building-cleaning-1-2025-gakka-a10",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://cdn.j-bma.or.jp/wp-content/uploads/2026/02/04100749/1%E7%B4%9A_%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93.pdf",
+    "answer_url": "https://cdn.j-bma.or.jp/wp-content/uploads/2026/02/04100749/1%E7%B4%9A_%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93.pdf",
+    "official_question_label": "A群 問10"
+  },
+  "original": {
+    "prompt": "ポリッシャーの操作中に、異常音が発生する原因のひとつには、モーター内部への入水による ものがある。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "正",
+        "text": "正"
+      },
+      {
+        "label_official": "誤",
+        "text": "誤"
+      }
+    ],
+    "answer_official_label": "誤"
+  },
+  "ask": {
+    "text": "この記述は正しいですか、誤っていますか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。ポリッシャーの異常音。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ポリッシャーの操作中に、異常音が発生する原因のひとつには、モーター内部への入水によるものがある。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[正]",
+      "say": "せい。正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[誤]",
+      "say": "ご。誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいですか、誤っていますか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[誤]",
+      "say": "正解はご。誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[誤]",
+      "say": "公表正答は誤です。公表資料はモーター内部への入水と、操作中の異常音との関係について、判定理由を示していません。",
+      "transform_codes": [],
+      "choice_label": "誤"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[誤]",
+      "say": "異常音がした場合は運転を止め、機器の取扱手順に従って点検します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "正",
+      "verdict": "incorrect",
+      "judgement_span": "ポリッシャーの操作中に、異常音が発生する原因のひとつには、モーター内部への入水による ものがある。",
+      "error_span": "モーター内部への入水による ものがある",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "誤",
+      "verdict": "correct",
+      "judgement_span": "ポリッシャーの操作中に、異常音が発生する原因のひとつには、モーター内部への入水による ものがある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    }
+  ]
+}

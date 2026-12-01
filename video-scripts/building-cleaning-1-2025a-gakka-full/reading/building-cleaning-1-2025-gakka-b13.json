@@ -1,0 +1,179 @@
+{
+  "question_id": "building-cleaning-1-2025-gakka-b13",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://cdn.j-bma.or.jp/wp-content/uploads/2026/02/04100749/1%E7%B4%9A_%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93.pdf",
+    "answer_url": "https://cdn.j-bma.or.jp/wp-content/uploads/2026/02/04100749/1%E7%B4%9A_%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93.pdf",
+    "official_question_label": "B群 問13"
+  },
+  "original": {
+    "prompt": "石材系床材の日常清掃として、最も不適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "油剤を含んだモップでの除じん"
+      },
+      {
+        "label_official": "イ",
+        "text": "真空掃除機での除じん"
+      },
+      {
+        "label_official": "ウ",
+        "text": "自動床洗浄機での水洗浄"
+      },
+      {
+        "label_official": "エ",
+        "text": "自在ぼうきでの除じん"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "石材系床材の日常清掃として、最も不適切なものはどれか。一つ選びなさい。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問38。石材系床材の日常清掃。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "石材系床材の日常清掃として、最も不適切なものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。油剤を含んだモップでの除じん。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。真空掃除機での除じん。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。自動床洗浄機での水洗浄。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。自在ぼうきでの除じん。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "石材系床材の日常清掃として、最も不適切なものはどれか。一つ選びなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。油剤を含んだモップでの除じんです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "油剤が石材にしみ込むと、しみや変色の原因になります。油剤を含むモップは石材の除じんに不適切です。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "自動床洗浄機で水洗浄する場合も、床材に適合する条件を確かめます。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[ア]",
+      "say": "石材では、ほこりを取り除く方法と、しみを残さない方法を選びます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "油剤を含んだモップでの除じん",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "真空掃除機での除じん",
+      "error_span": "真空掃除機での除じん",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "自動床洗浄機での水洗浄",
+      "error_span": "自動床洗浄機での水洗浄",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "自在ぼうきでの除じん",
+      "error_span": "自在ぼうきでの除じん",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ]
+}
