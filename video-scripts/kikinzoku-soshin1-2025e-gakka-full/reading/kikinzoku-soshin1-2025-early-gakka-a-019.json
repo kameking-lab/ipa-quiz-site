@@ -1,0 +1,154 @@
+{
+  "question_id": "kikinzoku-soshin1-2025-early-gakka-a-019",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B83-%E8%B2%B4%E9%87%91%E5%B1%9E%E8%A3%85%E8%BA%AB%E5%85%B7%E8%A3%BD%E4%BD%9C%EF%BC%88%E8%B2%B4%E9%87%91%E5%B1%9E%E8%A3%85%E8%BA%AB%E5%85%B7%E8%A3%BD%E4%BD%9C%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B83-%E8%B2%B4%E9%87%91%E5%B1%9E%E8%A3%85%E8%BA%AB%E5%85%B7%E8%A3%BD%E4%BD%9C%EF%BC%88%E8%B2%B4%E9%87%91%E5%B1%9E%E8%A3%85%E8%BA%AB%E5%85%B7%E8%A3%BD%E4%BD%9C%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "ラウンド・ブリリアント・カットのダイヤモンドにおいて、1ctの直径は約6.5mmであるが、1/4ctの直径は約1.6mmである。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "ダイヤモンドのカラットと直径の組合せは正しいですか、誤りですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。ダイヤモンドの質量と直径。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ラウンド・ブリリアント・カットのダイヤモンドにおいて、1カラットの直径は約6.5ミリメートルであるが、4分の1カラットの直径は約1.6ミリメートルである。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ダイヤモンドのカラットと直径の組合せは正しいですか、誤りですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "06",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。記述は誤りです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "07",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "カラットは質量の単位で、直径に比例するものではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "質量が4分の1になっても直径は4分の1にはならないため、後半の説明が誤りです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "ラウンド・ブリリアント・カットのダイヤモンドにおいて、1ctの直径は約6.5mmであるが、1/4ctの直径は約1.6mmである。",
+      "error_span": "ラウンド・ブリリアント・カットのダイヤモンドにおいて、1ctの直径は約6.5mmであるが、1/4ctの直径は約1.6mmである。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "×"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "ラウンド・ブリリアント・カットのダイヤモンドにおいて、1ctの直径は約6.5mmであるが、1/4ctの直径は約1.6mmである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1/4ct",
+      "meaning": "分数",
+      "reading": "4分の1カラット"
+    },
+    {
+      "literal": "ct",
+      "meaning": "単位",
+      "reading": "カラット"
+    },
+    {
+      "literal": "mm",
+      "meaning": "単位",
+      "reading": "ミリメートル"
+    }
+  ]
+}
