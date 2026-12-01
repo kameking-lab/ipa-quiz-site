@@ -135,7 +135,7 @@
       "id": "9",
       "role": "reveal",
       "source_ref": "choices[⑤]",
-      "say": "正解は五番。商品ビーの販売数は、商品エーの販売数より四百五十四個多いです。",
+      "say": "正解は5番。商品ビーが、商品エーより四百五十四個多く売れました。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "先月の商品エーとビーの合計は八百六十個です。エーの五パーセント減とビーの十パーセント増を合わせて、五十個の増加です。これを連立方程式で解くと、先月はエーが二百四十個、ビーが六百二十個です。今月はエーが二百二十八個、ビーが六百八十二個で、ビーが四百五十四個多くなります。",
+      "say": "5番は、ビーが四百五十四個多い、という答えでした。条件は、先月の合計が八百六十個、今月はエーが五パーセント減り、ビーが十パーセント増えて、合計が五十個増えたことです。先月のエーをエックス個とすると、ビーは八百六十からエックスを引いた個数です。もし八百六十個が全部ビーなら、今月は八十六個増えます。そのうち一個がビーからエーに替わるごとに、増加数がゼロ点一五個分下がります。八十六と五十の差は三十六なので、三十六をゼロ点一五で割って、先月のエーは二百四十個です。ビーは六百二十個です。今月はエーが二百二十八個、ビーが六百八十二個です。差を取ると四百五十四個です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -157,7 +157,7 @@
       "id": "11",
       "role": "summary",
       "source_ref": "choices[⑤]",
-      "say": "増減率は、商品ごとに先月の販売数を基準にして掛けます。",
+      "say": "増減率は、各商品の先月の数にそれぞれ掛けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -169,7 +169,7 @@
       "choice_label": "①",
       "verdict": "incorrect",
       "judgement_span": "商品Bの販売数は、商品Aの販売数より325個多い。",
-      "error_span": "商品Bの販売数は、商品Aの販売数より325個多い。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "10"
     },
@@ -177,7 +177,7 @@
       "choice_label": "②",
       "verdict": "incorrect",
       "judgement_span": "商品Aの販売数は、商品Bの販売数より380個多い。",
-      "error_span": "商品Aの販売数は、商品Bの販売数より380個多い。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "10"
     },
@@ -185,7 +185,7 @@
       "choice_label": "③",
       "verdict": "incorrect",
       "judgement_span": "商品Bの販売数は、商品Aの販売数より380個多い。",
-      "error_span": "商品Bの販売数は、商品Aの販売数より380個多い。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "10"
     },
@@ -193,7 +193,7 @@
       "choice_label": "④",
       "verdict": "incorrect",
       "judgement_span": "商品Aの販売数は、商品Bの販売数より454個多い。",
-      "error_span": "商品Aの販売数は、商品Bの販売数より454個多い。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "10"
     },
@@ -246,6 +246,39 @@
       "literal": "⑤",
       "meaning": "公式選択肢のラベル",
       "reading": "五番"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "先月の内訳から今月の差を出す",
+      "rows": [
+        [
+          "全部Bと仮定した増加",
+          "860 × 0.10 ＝ 86個"
+        ],
+        [
+          "先月のAとB",
+          "Aは (86 − 50) ÷ 0.15 ＝ 240個、Bは620個"
+        ],
+        [
+          "今月の販売数",
+          "Aは240 × 0.95 ＝ 228個、Bは620 × 1.10 ＝ 682個"
+        ],
+        [
+          "今月の差",
+          "682 − 228 ＝ 454個"
+        ]
+      ],
+      "caption": "増減率の違いから先月の内訳を求める",
+      "progressive": true,
+      "after_segment": "10",
+      "pinned_numbers": [
+        "先月の合計 860個",
+        "Aは5%減",
+        "Bは10%増",
+        "合計で50個増"
+      ]
     }
   ]
 }

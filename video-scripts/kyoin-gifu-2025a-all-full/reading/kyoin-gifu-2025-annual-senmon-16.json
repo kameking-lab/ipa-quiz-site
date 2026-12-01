@@ -135,7 +135,7 @@
       "id": "9",
       "role": "reveal",
       "source_ref": "choices[④]",
-      "say": "正解は四番。六ルート三センチメートルです。",
+      "say": "正解は4番。六ルート三センチメートルです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "円錐の側面を開くと、半径六センチメートルの扇形です。弧の長さが底面の円周、四パイセンチメートルなので、中心角は百二十度です。糸をぴんと張ると弧の両端を結ぶ弦になり、その長さは二掛ける六掛けるサイン六十度、つまり六ルート三センチメートルです。",
+      "say": "4番は六ルート三センチメートルでした。条件は、底面の半径が二センチ、母線が六センチです。母線は頂点から底のふちまでの斜めの長さです。側面を開くと半径六センチの扇形になります。弧は底面のふちと同じ長さなので、四パイセンチです。半径六センチの円の周りは十二パイですから、その三分の一の百二十度です。最短の糸は扇形の弧の両端を直線でつなぎます。その中央で中心角を半分にすると、六十度の直角三角形ができます。中央から頂点までは、六の半分の三センチです。三平方の定理で、糸の半分は六の二乗から三の二乗を引いた数の平方根です。三ルート三を二倍して、六ルート三になります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -157,7 +157,7 @@
       "id": "11",
       "role": "summary",
       "source_ref": "choices[④]",
-      "say": "立体の表面を通る最短経路は、展開図で直線として考えます。",
+      "say": "円錐の表面を開いて平らにすると、最短の道は扇形の弧の端を結ぶ直線になります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -169,7 +169,7 @@
       "choice_label": "①",
       "verdict": "incorrect",
       "judgement_span": "3√3 cm",
-      "error_span": "3√3 cm",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "10"
     },
@@ -177,7 +177,7 @@
       "choice_label": "②",
       "verdict": "incorrect",
       "judgement_span": "6 cm",
-      "error_span": "6 cm",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "10"
     },
@@ -185,7 +185,7 @@
       "choice_label": "③",
       "verdict": "incorrect",
       "judgement_span": "6√2 cm",
-      "error_span": "6√2 cm",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "10"
     },
@@ -201,7 +201,7 @@
       "choice_label": "⑤",
       "verdict": "incorrect",
       "judgement_span": "8√3 cm",
-      "error_span": "8√3 cm",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "10"
     }
@@ -241,6 +241,37 @@
       "literal": "⑤",
       "meaning": "公式選択肢のラベル",
       "reading": "五番"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "円錐の側面を開いて最短距離を求める",
+      "rows": [
+        [
+          "底面の円周",
+          "2π × 2 ＝ 4π cm"
+        ],
+        [
+          "扇形の中心角",
+          "360° × 4π ÷ 12π ＝ 120°"
+        ],
+        [
+          "直角三角形の高さ",
+          "6 × cos 60° ＝ 3 cm"
+        ],
+        [
+          "弦の長さ",
+          "2 × √(6² − 3²) ＝ 6√3 cm"
+        ]
+      ],
+      "caption": "扇形の弧の両端を直線で結ぶ",
+      "progressive": true,
+      "after_segment": "10",
+      "pinned_numbers": [
+        "底面半径 2 cm",
+        "母線 6 cm"
+      ]
     }
   ]
 }

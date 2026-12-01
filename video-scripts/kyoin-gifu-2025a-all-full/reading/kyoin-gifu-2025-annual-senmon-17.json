@@ -157,7 +157,7 @@
       "id": "11",
       "role": "reveal",
       "source_ref": "choices[③]",
-      "say": "正解は三番。一組の箱が九、十八、三十回、二組の箱が十二、十八、三十四回の箱ひげ図です。",
+      "say": "正解は3番。両方の組に合う箱ひげ図は、図の三番です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "最小値、第一四分位数、中央値、第三四分位数、最大値の順に、一組は二、九、十八、三十、五十二回です。二組は五、十二、十八、三十四、五十五回です。この両方に合うのは三番です。",
+      "say": "3番は、一組と二組の五つの値がどちらも合う図でした。条件は、一組が十一人、二組が十二人です。箱の中の線は、数字を順に並べたときの真ん中です。一組の真ん中は六番目の十八回です。その一つを除き、下の五人の真ん中は九回、上の五人の真ん中は三十回です。二組の真ん中は六番目の十七回と七番目の十九回を平均して十八回です。下と上の六人も、それぞれ真ん中の二人を平均し、十二回と三十四回です。ひげの先は、一組が二回と五十二回、二組が五回と五十五回です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -179,7 +179,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[③]",
-      "say": "箱ひげ図では、ひげの両端と箱の両端、箱の中の線を確認します。",
+      "say": "箱ひげ図では、最小値、下半分の中央、全体の中央、上半分の中央、最大値を照合します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -191,7 +191,7 @@
       "choice_label": "①",
       "verdict": "incorrect",
       "judgement_span": "図①",
-      "error_span": "図①",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "12"
     },
@@ -199,7 +199,7 @@
       "choice_label": "②",
       "verdict": "incorrect",
       "judgement_span": "図②",
-      "error_span": "図②",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "12"
     },
@@ -215,7 +215,7 @@
       "choice_label": "④",
       "verdict": "incorrect",
       "judgement_span": "図④",
-      "error_span": "図④",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "12"
     },
@@ -223,7 +223,7 @@
       "choice_label": "⑤",
       "verdict": "incorrect",
       "judgement_span": "図⑤",
-      "error_span": "図⑤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "12"
     }
@@ -261,5 +261,40 @@
       "meaning": "公式選択肢のラベル",
       "reading": "五番"
     }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "2クラスの箱ひげ図を照合する",
+      "rows": [
+        [
+          "1組の中央と四分位数",
+          "6番目は18回、下半分は9回、上半分は30回"
+        ],
+        [
+          "2組の中央値",
+          "(17 ＋ 19) ÷ 2 ＝ 18回"
+        ],
+        [
+          "2組の四分位数",
+          "(10 ＋ 14) ÷ 2 ＝ 12回、(32 ＋ 36) ÷ 2 ＝ 34回"
+        ],
+        [
+          "ひげの両端",
+          "1組は2・52回、2組は5・55回"
+        ]
+      ],
+      "caption": "どちらの組も中央値は18回",
+      "progressive": true,
+      "after_segment": "12",
+      "pinned_numbers": [
+        "1組 11人",
+        "2組 12人",
+        "回数は小さい順"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "/questions/kyoin-gifu/2025/senmon-17.webp"
   ]
 }
