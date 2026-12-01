@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番、電波の型式及び周波数です。",
+      "say": "正解は1番。総務大臣が指定するのは電波の型式及び周波数です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "予備免許で指定する事項に、電波の型式及び周波数が明記されている。",
+      "say": "1番は電波の型式及び周波数でした。予備免許は、本免許の前に無線局を作る段階の免許です。型式は電波に情報を載せる方法などの種類で、周波数は電波が振動する速さです。この両方が、予備免許を出すときの指定事項に入ります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -124,7 +124,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。無線局の目的は、この条が列挙する予備免許の指定事項にはない。",
+      "say": "2番は無線局の目的でした。例えば仕事用かどうかという、局の用途の話です。発射する電波について予備免許で指定する事項とは別です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -132,7 +132,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。通信の相手方及び通信事項は、この条の予備免許の指定事項にはない。",
+      "say": "3番は通信の相手方と通信事項でした。誰と何の連絡をするかという話で、出す電波の条件として列挙されるものではありません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -140,7 +140,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。免許の有効期間は、この条の予備免許の指定事項にはない。",
+      "say": "4番は免許の有効期間でした。本免許をいつまで使えるかと、予備免許でいつまでに設備を完成させるかは違います。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -148,7 +148,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "予備免許で指定する事項に、電波の型式及び周波数が明記されている。",
+      "say": "予備免許の段階で、電波をどんな方式で、どの周波数で出すかが指定されます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -167,7 +167,7 @@
       "verdict": "incorrect",
       "judgement_span": "無線局の目的",
       "error_span": "無線局の目的",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -175,7 +175,7 @@
       "verdict": "incorrect",
       "judgement_span": "通信の相手方及び通信事項",
       "error_span": "通信の相手方及び通信事項",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -185,6 +185,27 @@
       "error_span": "免許の有効期間",
       "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "予備免許と本免許の段階",
+      "rows": [
+        [
+          "予備免許",
+          "電波の型式と周波数を指定"
+        ],
+        [
+          "本免許の有効期間",
+          "本免許が効力を持つ期間"
+        ]
+      ],
+      "caption": "設問は予備免許の指定事項"
     }
   ]
 }

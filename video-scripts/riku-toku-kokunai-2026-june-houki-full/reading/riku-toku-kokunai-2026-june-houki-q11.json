@@ -110,7 +110,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、1、相手局の呼出符号1回、2、ディーイー1回、3、自局の呼出符号1回です。",
+      "say": "正解は2番。相手局の呼出符号1回、ディーイー1回、自局の呼出符号1回です。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "同一電波で通報を送る場合、第1から3号の相手局呼出符号、ディーイー、自局呼出符号を省略できる。",
+      "say": "2番は、相手局の呼出符号、ディーイー、自局の呼出符号をそれぞれ1回でした。呼出符号は局を識別する名前のようなものです。ディーイーは後ろに送信元を示す合図です。同じ電波で続けて通報する場合、この3つを省略できます。",
       "transform_codes": [
         "format",
         "label",
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。省略できるのは相手局の呼出符号とディーイーだけでなく、自局の呼出符号も含む。",
+      "say": "1番は相手局の符号とディーイーだけでした。送信元を示す自局の呼出符号も省略できます。",
       "transform_codes": [
         "label"
       ],
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。相手局呼出符号だけでは、省略可能な第1から3号の全体を示していない。",
+      "say": "3番は相手局の符号だけでした。ディーイーと自局の呼出符号も、省略できる範囲に入ります。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。ディーイーと自局呼出符号だけでは、第1号の相手局呼出符号を落としている。",
+      "say": "4番はディーイーと自局の符号だけでした。冒頭にある相手局の呼出符号も、省略できる範囲に入ります。",
       "transform_codes": [
         "label"
       ],
@@ -163,7 +163,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "同一電波で通報を送る場合、第1から3号の相手局呼出符号、ディーイー、自局呼出符号を省略できる。",
+      "say": "呼出しに使ったのと同じ電波で通報する場合は、相手局の符号、ディーイー、自局の符号の3つを省略できます。",
       "transform_codes": [
         "format",
         "label",
@@ -178,7 +178,7 @@
       "verdict": "incorrect",
       "judgement_span": "(1) 相手局の呼出符号   １回(2) ＤＥ         １回",
       "error_span": "(1) 相手局の呼出符号   １回(2) ＤＥ         １回",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "相手局の呼出符号     １回",
       "error_span": "相手局の呼出符号     １回",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "(1) ＤＥ         １回(2) 自局の呼出符号    １回",
       "error_span": "(1) ＤＥ         １回(2) 自局の呼出符号    １回",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     }
   ],
@@ -216,6 +216,33 @@
       "literal": "~",
       "meaning": "数値または単位",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "steps",
+      "title": "同一の電波で続ける通報",
+      "rows": [
+        [
+          "相手局の呼出符号",
+          "1回"
+        ],
+        [
+          "DE",
+          "1回"
+        ],
+        [
+          "自局の呼出符号",
+          "1回"
+        ]
+      ],
+      "caption": "次の3つを省略できる"
     }
   ]
 }

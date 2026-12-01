@@ -109,7 +109,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番、混信を与えるおそれのある電波の発射を停止して傍受するです。",
+      "say": "正解は1番。混信のおそれのある電波の発射を止め、通信を聞き取ります。",
       "transform_codes": [
         "label"
       ],
@@ -119,7 +119,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "オーエスオーを前置した呼出しを受信した局は、応答する場合を除き、混信を与えるおそれのある発射を止めて傍受する。",
+      "say": "1番は混信のおそれのある発射を止めて傍受するでした。オーエスオーは非常通信を示す合図です。傍受は、応答せずに通信を受信することです。応答する局を除き、非常通信を妨げるおそれのある電波を止め、内容を聞き取ります。",
       "transform_codes": [
         "label"
       ],
@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。非常災害対策本部への即時通知は、この受信時の措置に定められていない。",
+      "say": "2番は非常災害対策本部に直ちに通知するでした。呼出しを受信した段階で求められるのは、まず通信を妨げずに聞くことです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。停止対象は混信を与えるおそれのある電波であり、全電波の無条件停止ではない。",
+      "say": "3番はすべての電波を止めるでした。止める対象は、非常通信に混信を与えるおそれのある電波です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。付近の無線局への即時通報ではなく、対象の発射を止めて傍受する。",
+      "say": "4番は付近の無線局へすぐ通報するでした。受信した局に定められているのは傍受と必要な発射の停止で、すぐに周囲へ知らせる決まりではありません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -153,7 +153,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "オーエスオーを前置した呼出しを受信した局は、応答する場合を除き、混信を与えるおそれのある発射を止めて傍受する。",
+      "say": "オーエスオーを聞いて自局が応答しない場合は、妨げになるおそれのある発射を止めて傍受します。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "verdict": "incorrect",
       "judgement_span": "直ちに非常災害対策本部に通知する。",
       "error_span": "直ちに非常災害対策本部に通知する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "すべての電波の発射を停止する。",
       "error_span": "すべての電波の発射を停止する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "直ちに付近の無線局に通報する。",
       "error_span": "直ちに付近の無線局に通報する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     }
   ],
@@ -199,6 +199,27 @@
       "literal": "OSO",
       "meaning": "原文の記号または識別子",
       "reading": "オーエスオー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s11"
+      ],
+      "kind": "steps",
+      "title": "OSOの付いた呼出し",
+      "rows": [
+        [
+          "発射を停止",
+          "混信のおそれがある電波が対象"
+        ],
+        [
+          "傍受",
+          "非常通信を受信する"
+        ]
+      ],
+      "caption": "自局が応答する場合を除く"
     }
   ]
 }

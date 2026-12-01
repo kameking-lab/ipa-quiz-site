@@ -109,7 +109,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、その通信が終了した後に呼出しを行うです。",
+      "say": "正解は3番。ほかの通信が終了してから呼び出します。",
       "transform_codes": [
         "label"
       ],
@@ -119,7 +119,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "他の通信に混信を与えるおそれがあるときは、その通信が終了した後に呼び出す。",
+      "say": "3番は、ほかの通信が終わった後で呼び出すでした。混信は、電波が重なって話を受け取りにくくなることです。遭難通信などを除く通常の呼出しでは、すでにやり取りしている局の通信が終わるのを待ちます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。混信の程度を確かめるだけでは足りず、混信のおそれがあれば先行する通信の終了を待つ。",
+      "say": "1番は混信の程度を確かめてから呼び出すでした。妨げるおそれが分かった段階で待つので、妨げの強さを調べただけでは呼び出せません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。急を要するとの自局の判断だけで先行通信中に呼び出せるとは定めていない。",
+      "say": "2番は急ぐ内容ならすぐ呼び出すでした。自分の用件が急ぎだという判断だけでは、他の通信に割り込める条件になりません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -143,7 +143,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。一律に5分待つ規定ではなく、先行する通信の終了が条件である。",
+      "say": "4番は5分以上待って呼び出すでした。5分が過ぎても、先の通信が続いていれば待つ必要があります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -151,7 +151,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "他の通信に混信を与えるおそれがあるときは、その通信が終了した後に呼び出す。",
+      "say": "通常の呼出しで混信のおそれがあれば、時計で待ち時間を決めず、先に行われている通信の終了を待ちます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -162,7 +162,7 @@
       "verdict": "incorrect",
       "judgement_span": "現に通信を行っている他の無線局の通信に対する混信の程度を確かめてから呼出しを行う。",
       "error_span": "現に通信を行っている他の無線局の通信に対する混信の程度を確かめてから呼出しを行う。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -170,7 +170,7 @@
       "verdict": "incorrect",
       "judgement_span": "自局の行おうとする通信が急を要する内容のものであれば、直ちに呼出しを行う。",
       "error_span": "自局の行おうとする通信が急を要する内容のものであれば、直ちに呼出しを行う。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "５分間以上待って呼出しを行う。",
       "error_span": "５分間以上待って呼出しを行う。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     }
   ]
