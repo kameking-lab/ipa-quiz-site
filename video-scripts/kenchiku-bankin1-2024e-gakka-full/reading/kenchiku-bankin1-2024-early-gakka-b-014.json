@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はろ。1.2です。",
+      "say": "正解はロ。60ヘルツでは、50ヘルツのときの約1.2倍の回転数です。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "同じ極数なら回転数は周波数にほぼ比例し、60割る50イコール1.2です。",
+      "say": "条件は、同じ誘導電動機で50ヘルツから60ヘルツに変えることです。極数が同じなら、磁界の回転速度は周波数に比例します。新しい60を前の50で割ると、1.2です。実際の回転数もこの比に近く、ロです。",
       "transform_codes": [
         "formula"
       ],
@@ -131,7 +131,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "い。周波数は増えるので、回転数が小さくなる比ではありません。",
+      "say": "イの「0.8倍」は、周波数を上げたのに回転数が下がる比なので違います。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -139,7 +139,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "は。周波数の比60割る50より大きすぎます。",
+      "say": "ハの「1.5倍」は、元の周波数に対する増え方を大きく見積もっています。",
       "transform_codes": [
         "formula"
       ],
@@ -149,7 +149,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "に。周波数の比に一致しません。",
+      "say": "ニの「1.7倍」も、60を50で割った比にはなりません。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -157,7 +157,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "60割る50イコール1.2です。",
+      "say": "回転数の倍率は、今回の周波数を元の周波数で割って求めます。",
       "transform_codes": [
         "formula"
       ],
@@ -218,6 +218,29 @@
       "literal": "=",
       "meaning": "演算、範囲または参照の記号",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "calc",
+      "title": "誘導電動機の回転数の比",
+      "rows": [
+        [
+          "新旧の比",
+          "60 Hz ÷ 50 Hz"
+        ],
+        [
+          "回転数の目安",
+          "約1.2倍"
+        ]
+      ],
+      "pinned_numbers": [
+        "変更前 50 Hz",
+        "変更後 60 Hz",
+        "極数は同じ"
+      ],
+      "progressive": true
     }
   ]
 }

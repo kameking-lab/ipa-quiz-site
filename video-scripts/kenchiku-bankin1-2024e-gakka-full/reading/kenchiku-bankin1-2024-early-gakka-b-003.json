@@ -130,7 +130,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はは。140ミリメートルです。",
+      "say": "正解はハ。板取りの長さは概略140ミリメートルです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -141,7 +141,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "斜面の実長は、60の二乗と80の二乗を足した値の平方根で、100ミリメートルです。両端の20ミリメートルずつを足します。",
+      "say": "条件は斜面が横に60ミリメートル、縦に80ミリメートルで、両端に20ミリメートルずつの部分があります。横と縦は直角です。それぞれを二乗して足すと1万です。平方根を取ると斜面は100ミリメートルです。両端に20を1つずつ足すので、合計140で、ハです。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -149,7 +149,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "板取りの概略寸法は140ミリメートルです。",
+      "say": "概略寸法は、斜めの実長を先に出してから、両端の長さを加えます。",
       "transform_codes": [],
       "choice_label": "ハ"
     }
@@ -200,6 +200,30 @@
       "literal": "mm",
       "meaning": "数値に付く単位",
       "reading": "ミリメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "calc",
+      "title": "斜めを含む板取りの長さ",
+      "rows": [
+        [
+          "斜面の実長",
+          "√(60² ＋ 80²) ＝ 100 mm"
+        ],
+        [
+          "概略の全長",
+          "20 ＋ 100 ＋ 20 ＝ 140 mm"
+        ]
+      ],
+      "pinned_numbers": [
+        "水平 60 mm",
+        "高低差 80 mm",
+        "両端 各20 mm",
+        "板厚 3 mm"
+      ],
+      "progressive": true
     }
   ]
 }

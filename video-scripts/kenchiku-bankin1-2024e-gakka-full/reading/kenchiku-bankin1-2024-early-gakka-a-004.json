@@ -79,7 +79,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。展開した円すいの側面は、短辺600ミリメートルの板に収まりません。",
       "transform_codes": [
         "label"
       ],
@@ -89,7 +89,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "円錐の展開半径は母線長ルート、6002乗プラス2502乗、イコール650ミリメートルです。",
+      "say": "条件は板が600ミリメートルかける1,200ミリメートル、円すいの高さが600、底の直径が500です。底の半径は250です。高さと底の半径が直角に交わります。斜めの母線は、2つをそれぞれ二乗して足し、平方根を取ると650ミリメートルです。側面を開くと、この母線を半径とする扇形になります。弧の長さは円すいの底の円周です。底の半径250を展開の半径650で割り、360度を掛けると、扇形の角は約138度です。90度より大きく、どの向きでも600ミリメートルの幅に収まりません。",
       "transform_codes": [
         "format",
         "formula",
@@ -101,7 +101,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "展開扇形を考慮すると、600ミリメートルかける1200ミリメートルの板には1枚で収まりません。",
+      "say": "円すいを板から取るときは、底の直径だけでなく、側面を開いた形が板に入るかを見ます。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -113,15 +113,15 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "600mm×1200mmの板からは、高さが600mm、底部の直径が500mmの円錐を1枚取りすることができる。",
-      "error_span": "600mm×1200mmの板からは、高さが600mm、底部の直径が500mmの円錐を1枚取りすることができる。",
+      "judgement_span": "円錐を1枚取りすることができる",
+      "error_span": "円錐を1枚取りすることができる",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-correct"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "600mm×1200mmの板からは、高さが600mm、底部の直径が500mmの円錐を1枚取りすることができる。",
+      "judgement_span": "円錐を1枚取りすることができる",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-correct"
@@ -172,6 +172,37 @@
       "literal": ")",
       "meaning": "区切りの表記",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "calc",
+      "title": "円すいの側面を板に展開",
+      "rows": [
+        [
+          "底の半径",
+          "500 ÷ 2 ＝ 250 mm"
+        ],
+        [
+          "母線長",
+          "√(600² ＋ 250²) ＝ 650 mm"
+        ],
+        [
+          "扇形の角度",
+          "360° × 250 ÷ 650 ≈ 138°"
+        ],
+        [
+          "板に入るか",
+          "必要な幅650 mm ＞ 板の短辺600 mm"
+        ]
+      ],
+      "pinned_numbers": [
+        "板 600 × 1,200 mm",
+        "高さ 600 mm",
+        "底の直径 500 mm"
+      ],
+      "progressive": true
     }
   ]
 }

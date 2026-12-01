@@ -130,7 +130,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はろ。寄棟です。",
+      "say": "正解はロ。中央の棟から四方へ下がる、寄棟です。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "四方に勾配面があり、中央の棟と隅棟を持つ寄棟です。",
+      "say": "ロの「寄棟」は、屋根の頂上に横の棟があり、その両端にも斜めに下がる面があります。このため、建物の四方に屋根面が回ります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -148,7 +148,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "い。方形は一つの頂点へ各面が集まる形で、図の棟とは異なります。",
+      "say": "イの「方形」は屋根面が頂上の1点に集まるので、横に長い棟がありません。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -156,7 +156,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "は。入母屋は、上部に切妻の三角形の壁があり、その下にも勾配面がある形です。",
+      "say": "ハの「入母屋」は、端の上に三角形の壁が残り、その下に屋根面があります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -164,7 +164,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "に。切妻は二つの勾配面でつくる形です。",
+      "say": "ニの「切妻」は、棟から主に2方向へ下がり、棟の両端に三角形の壁が見えます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -172,7 +172,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "中央の水平な棟と四方の勾配面を持つ形が寄棟です。",
+      "say": "頂上に長い棟があり、棟の端からも屋根面が下がるかを見ます。",
       "transform_codes": [],
       "choice_label": "ロ"
     }
@@ -199,7 +199,7 @@
       "verdict": "incorrect",
       "judgement_span": "入母屋",
       "error_span": "入母屋",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -216,6 +216,31 @@
       "id": "figure-1",
       "kind": "diagram",
       "audio_mode": "overview"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "compare",
+      "title": "屋根の頂上と面",
+      "rows": [
+        [
+          "寄棟",
+          "長い棟から4方向"
+        ],
+        [
+          "方形",
+          "頂上の1点から4方向"
+        ],
+        [
+          "入母屋",
+          "端に三角の壁とその下の屋根面"
+        ],
+        [
+          "切妻",
+          "棟から2方向"
+        ]
+      ]
     }
   ]
 }

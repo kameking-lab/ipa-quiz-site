@@ -78,7 +78,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。スパイラルダクトの呼称寸法は内径で決めます。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "令和4年版1.14.4.1では、直管の呼称寸法は内径基準です。",
+      "say": "「らせん状の継ぎ目を持つダクトの呼称寸法は外径が基準」とありました。呼称寸法は、製品の大きさを伝える名前に使う寸法です。標準仕様書で直管の基準にするのは、外の端から端までではなく、空気が通る内側の径です。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -96,7 +96,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "外径基準となる差込み継手と区別します。",
+      "say": "円いダクトの呼称寸法は、内側の直径で読みます。",
       "transform_codes": [],
       "choice_label": "×"
     }
@@ -105,15 +105,15 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "公共建築工事標準仕様書(機械設備工事編)によれば、スパイラルダクトの呼称寸法は、ダクトの外径を基準とする。",
-      "error_span": "公共建築工事標準仕様書(機械設備工事編)によれば、スパイラルダクトの呼称寸法は、ダクトの外径を基準とする。",
+      "judgement_span": "ダクトの外径を基準とする",
+      "error_span": "ダクトの外径を基準とする",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-correct"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "公共建築工事標準仕様書(機械設備工事編)によれば、スパイラルダクトの呼称寸法は、ダクトの外径を基準とする。",
+      "judgement_span": "ダクトの外径を基準とする",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-correct"
@@ -145,6 +145,23 @@
     {
       "claim": "令和4年版1.14.4.1では、直管の呼称寸法は内径基準です。外径基準となる差込み継手と区別します。",
       "source": "https://www.mlit.go.jp/gobuild/content/001879206.pdf#page=158"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "compare",
+      "title": "ダクトの直径を測る位置",
+      "rows": [
+        [
+          "内径",
+          "空気が流れる内側、呼称の基準"
+        ],
+        [
+          "外径",
+          "管の外側"
+        ]
+      ]
     }
   ]
 }

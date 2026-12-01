@@ -110,7 +110,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はに。1対6です。",
+      "say": "正解はニ。短辺と長辺が1対6の長方形は、設問の縦横比の条件を超えます。",
       "transform_codes": [
         "formula",
         "label"
@@ -121,7 +121,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "長辺、短辺が6となり、原則4以下の条件を超えます。",
+      "say": "ニの「1対6」は、短い辺に対して長い辺が6倍です。長方形のダクトでは、細長くなり過ぎないよう、長辺と短辺の比を抑えます。標準仕様書の原則は、長辺が短辺の4倍以下です。",
       "transform_codes": [
         "format"
       ],
@@ -131,7 +131,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "い。長辺、短辺が1なので、原則4以下の条件内です。",
+      "say": "イの「1対1」は両辺が等しいので、条件内です。",
       "transform_codes": [
         "format"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ろ。長辺、短辺が2なので、条件内です。",
+      "say": "ロの「1対2」は長辺が短辺の2倍なので、条件内です。",
       "transform_codes": [
         "format"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "は。長辺、短辺が4で、原則の上限に相当します。",
+      "say": "ハの「1対4」は上限ちょうどで、4以下に含まれます。",
       "transform_codes": [
         "format"
       ],
@@ -161,7 +161,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "令和4年版1.14.3.3参照。",
+      "say": "辺の順番を確かめ、長い辺が短い辺の4倍以下かを判断します。",
       "transform_codes": [],
       "choice_label": "ニ"
     }
@@ -226,6 +226,27 @@
     {
       "claim": "長辺/短辺が6となり、原則4以下の条件を超えます。令和4年版1.14.3.3参照。",
       "source": "https://www.mlit.go.jp/gobuild/content/001879206.pdf#page=155"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "table",
+      "title": "長方形ダクトの縦横比",
+      "rows": [
+        [
+          "原則の上限",
+          "長辺は短辺の4倍まで"
+        ],
+        [
+          "1対4",
+          "上限の範囲内"
+        ],
+        [
+          "1対6",
+          "上限を超える"
+        ]
+      ]
     }
   ]
 }

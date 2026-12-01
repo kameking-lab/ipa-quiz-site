@@ -108,7 +108,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はは。ナットの緩みを防ぐためです。",
+      "say": "正解はハ。スプリングワッシャの用途は、ナットの緩みを抑えることです。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ばね作用などによってナットの緩みを抑えることを目的に使います。",
+      "say": "ハの「ナットの緩みを防ぐ」が設問の目的です。ワッシャはナットの下に入れる座金です。スプリングワッシャは、ばねのように押し返す働きなどで緩みを抑えるために使います。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -126,7 +126,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "い。締付け力そのものを増大させる目的ではありません。",
+      "say": "イの「締付け力を大きくする」は目的ではありません。ボルトを締めた力を増幅する道具ではありません。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -134,7 +134,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ろ。ナット自体の材料強度を高めるものではありません。",
+      "say": "ロの「ナットの強度を上げる」も目的ではありません。ナット自体の材質は変わりません。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -142,7 +142,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "に。荷重を広い面へ分散するのは主に平座金の役割です。",
+      "say": "ニの「力がかかる面積を広くする」は、平らな座金で力を広い面に分ける用途です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -150,7 +150,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "ばね作用などによってナットの緩みを抑えることを目的に使います。",
+      "say": "緩みを抑える座金と、押さえる面を広くする座金を区別します。",
       "transform_codes": [],
       "choice_label": "ハ"
     }
@@ -161,7 +161,7 @@
       "verdict": "incorrect",
       "judgement_span": "締付け力を大きくするため",
       "error_span": "締付け力を大きくするため",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -169,7 +169,7 @@
       "verdict": "incorrect",
       "judgement_span": "ナットの強度を上げるため",
       "error_span": "ナットの強度を上げるため",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -187,6 +187,23 @@
       "error_span": "対象物にナットの締付け力が加わる面積を大きくするため",
       "reason_mode": "brief",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "compare",
+      "title": "座金の使い分け",
+      "rows": [
+        [
+          "スプリングワッシャ",
+          "緩みを抑える目的"
+        ],
+        [
+          "平座金",
+          "広い範囲へ力を分散する"
+        ]
+      ]
     }
   ]
 }

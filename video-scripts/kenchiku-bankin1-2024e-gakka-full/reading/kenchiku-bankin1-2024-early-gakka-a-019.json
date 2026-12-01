@@ -80,7 +80,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。設問の長さのダクトでは、フランジの山形鋼の最小寸法は40かける40かける5ミリメートルです。",
       "transform_codes": [
         "label"
       ],
@@ -90,7 +90,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "令和4年版の表3.1.16では、長辺が2200ミリメートルを超える場合の最小寸法は40かける40かける5ミリメートルです。",
+      "say": "「長辺が2,200ミリメートルを超えても、山形鋼の厚さは3ミリメートルでよい」とありました。山形鋼は断面がエル字形の鋼材です。各辺は40ミリメートルでも、標準仕様書で求める厚さは5ミリメートルです。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -101,7 +101,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "厚さ3ミリメートルでは不足します。",
+      "say": "幅が同じでも、最後の数字は鋼材の厚さなので確認します。",
       "transform_codes": [
         "number_unit"
       ],
@@ -112,15 +112,15 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "公共建築工事標準仕様書(機械設備工事編)によれば、アングルフランジ工法ダクトにおいて、ダクトの長辺が2200mmを超えるダクトの接合用フランジの山形鋼の最小寸法は、40mm×40mm×3mmである。",
-      "error_span": "公共建築工事標準仕様書(機械設備工事編)によれば、アングルフランジ工法ダクトにおいて、ダクトの長辺が2200mmを超えるダクトの接合用フランジの山形鋼の最小寸法は、40mm×40mm×3mmである。",
+      "judgement_span": "40mm×40mm×3mm",
+      "error_span": "40mm×40mm×3mm",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-correct"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "公共建築工事標準仕様書(機械設備工事編)によれば、アングルフランジ工法ダクトにおいて、ダクトの長辺が2200mmを超えるダクトの接合用フランジの山形鋼の最小寸法は、40mm×40mm×3mmである。",
+      "judgement_span": "40mm×40mm×3mm",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-correct"
@@ -157,6 +157,27 @@
     {
       "claim": "令和4年版の表3.1.16では、長辺が2200mmを超える場合の最小寸法は40×40×5mmです。厚さ3mmでは不足します。",
       "source": "https://www.mlit.go.jp/gobuild/content/001879206.pdf#page=156"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "table",
+      "title": "長辺が2,200 mmを超えるダクトの山形鋼",
+      "rows": [
+        [
+          "2辺の寸法",
+          "40 mm・40 mm"
+        ],
+        [
+          "最小の厚さ",
+          "5 mm"
+        ],
+        [
+          "設問の厚さ",
+          "3 mm"
+        ]
+      ]
     }
   ]
 }

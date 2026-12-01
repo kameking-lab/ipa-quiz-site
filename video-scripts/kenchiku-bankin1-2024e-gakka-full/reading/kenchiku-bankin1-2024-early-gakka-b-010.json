@@ -106,7 +106,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はは。板厚の2乗に比例する、という記述です。",
+      "say": "正解はハ。ほかの条件が同じなら、曲げ荷重は板厚の2乗に比例します。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "同じ材料、曲げ長さ、型条件では、曲げ荷重は板厚の2乗に比例します。",
+      "say": "ハの「板厚の二乗に比例」が曲げ荷重の関係です。二乗とは、その値を自分自身に掛けることです。厚さを2倍にすると、同じ条件で曲げる力は2の二乗で4倍になります。",
       "transform_codes": [
         "format"
       ],
@@ -126,7 +126,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "い。板厚に対して1次ではなく2次で増えます。",
+      "say": "イの「板厚に比例」なら2倍ですが、実際は二乗の関係です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -134,7 +134,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ろ。板が厚いほど荷重は増えるので、反比例ではありません。",
+      "say": "ロの「板厚に反比例」なら厚くするほど力が減りますが、逆に増えます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -142,7 +142,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "に。板厚の2乗は分母ではなく分子側に現れます。",
+      "say": "ニの「板厚の二乗に反比例」でも、厚くすると力が減ることになり、関係が逆です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -150,7 +150,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "曲げ荷重は板厚の2乗に比例します。",
+      "say": "このブイ曲げでは、板厚だけを変えたとき、荷重は厚さより急に増えます。",
       "transform_codes": [
         "format"
       ],
@@ -201,6 +201,28 @@
       "literal": "・",
       "meaning": "区切りの表記",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "calc",
+      "title": "板厚だけを2倍にした場合",
+      "rows": [
+        [
+          "厚さの比",
+          "2"
+        ],
+        [
+          "必要な荷重の比",
+          "2² ＝ 4"
+        ]
+      ],
+      "pinned_numbers": [
+        "板厚の比 2倍の例",
+        "材料・型・曲げ長さは同じ"
+      ],
+      "progressive": true
     }
   ]
 }
