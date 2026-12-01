@@ -1,0 +1,167 @@
+{
+  "question_id": "haikan-plant2-2023-late-gakka-a-018",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-2-B47-%E9%85%8D%E7%AE%A1%EF%BC%88%E3%83%97%E3%83%A9%E3%83%B3%E3%83%88%E9%85%8D%E7%AE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-2-B47-%E9%85%8D%E7%AE%A1%EF%BC%88%E3%83%97%E3%83%A9%E3%83%B3%E3%83%88%E9%85%8D%E7%AE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-%EF%BC%92%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "日本産業規格(JIS)のフランジの種類において、SOP(板フランジ)が使用できるのは、JIS 10Kフランジまでである。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "材料について、記述は正しいか、誤りか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q18.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。材料。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "日本産業規格、JIS、のフランジの種類において、SOP、板フランジ、が使用できるのは、JIS 10Kフランジまでである。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "○",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q18.04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "×",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q18.05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "材料について、記述は正しいか、誤りか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.06",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。正しいです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q18.07",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "フランジとは、管同士をボルトでつなぐためのつばです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.08",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "記述では、日本産業規格、JIS、のフランジの種類において、SOP、板フランジ、が使用できるのは、JIS 10Kフランジまでである。この記述は正しいです。この設問の板フランジSOPの使用範囲は、JIS 10Kまでです。フランジ形式と使用できる呼び圧力の組合せを確認します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q18.09",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "フランジ形式と使用できる呼び圧力の組合せを確認します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "日本産業規格(JIS)のフランジの種類において、SOP(板フランジ)が使用できるのは、JIS 10Kフランジまでである",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q18.08"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "日本産業規格(JIS)のフランジの種類において、SOP(板フランジ)が使用できるのは、JIS 10Kフランジまでである",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q18.08"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q18.08"
+      ],
+      "kind": "term_list",
+      "title": "材料",
+      "rows": [
+        [
+          "まる",
+          "この設問の板フランジSOPの使用範囲は、JIS 10Kまでです"
+        ]
+      ],
+      "active": {
+        "q18.08": 0
+      }
+    }
+  ]
+}
