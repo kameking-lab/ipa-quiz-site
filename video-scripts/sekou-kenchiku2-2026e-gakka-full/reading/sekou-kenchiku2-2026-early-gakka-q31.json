@@ -1,0 +1,252 @@
+{
+  "question_id": "sekou-kenchiku2-2026-early-gakka-q31",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.fcip-shiken.jp/pdf/r08_2kgz_mondai.pdf",
+    "answer_url": "https://www.fcip-shiken.jp/pdf/r08_2kgz_mondai.pdf"
+  },
+  "original": {
+    "prompt": "工程管理に関する記述として，最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "工程計画を立てるに当たっては，その地域の雨天日や強風日等を推定した作業不能日を考慮し，全体の日程を求める。"
+      },
+      {
+        "label_official": "2",
+        "text": "基本工程表には，監理者の検査，承認等の日程を記入する。"
+      },
+      {
+        "label_official": "3",
+        "text": "各作業の実働日数は，作業の総施工数量に1日当たりの施工数量を乗じて求める。"
+      },
+      {
+        "label_official": "4",
+        "text": "暦日とは，実働日数に作業休止日を考慮した日数である。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "工程管理に関する記述として、最も不適当なものはどれか。1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q31.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問31。工程管理に関する記述。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q31.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "工程管理に関する記述として、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q31.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。工程計画を立てるに当たっては、その地域の雨天日や強風日等を推定した作業不能日を考慮し、全体の日程を求める。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q31.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。基本工程表には、監理者の検査、承認等の日程を記入する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q31.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。各作業の実働日数は、作業の総施工数量に1日当たりの施工数量を乗じて求める。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q31.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。暦日とは、実働日数に作業休止日を考慮した日数である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q31.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "工程管理に関する記述として、最も不適当なものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q31.08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番、各作業の実働日数は、作業の総施工数量に1日当たりの施工数量を乗じて求めるです。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q31.09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、各作業の実働日数は、作業の総施工数量に1日当たりの施工数量を乗じて求めるという内容でした。実働日数は総施工数量を1日当たり施工数量で割って求める。乗じるのは誤り。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q31.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、工程計画を立てるに当たっては、その地域の雨天日や強風日等を推定した作業不能日を考慮し、全体の日程を求めるという内容でした。地域の雨天や強風による作業不能日を見込んで日程を設定する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q31.11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、基本工程表には、監理者の検査、承認等の日程を記入するという内容でした。監理者の検査や承認の時点を基本工程表に入れ、後続作業との関係を調整する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q31.12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、暦日とは、実働日数に作業休止日を考慮した日数であるという内容でした。暦日は実働日数に休日や作業休止日を加味したカレンダー上の日数である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q31.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "実働日数は総施工数量を1日当たり施工数量で割って求める。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "工程計画を立てるに当たっては，その地域の雨天日や強風日等を推定した作業不能日を考慮し，全体の日程を求める",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q31.10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "基本工程表には，監理者の検査，承認等の日程を記入する",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q31.11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "各作業の実働日数は，作業の総施工数量に1日当たりの施工数量を乗じて求める",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q31.09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "暦日とは，実働日数に作業休止日を考慮した日数である",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q31.12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q31.10",
+        "q31.11",
+        "q31.09",
+        "q31.12",
+        "q31.13"
+      ],
+      "kind": "compare",
+      "title": "工程管理に関する記述",
+      "rows": [
+        [
+          "1番",
+          "地域の雨天や強風による作業不能日を見込んで日程を設定する"
+        ],
+        [
+          "2番",
+          "監理者の検査や承認の時点を基本工程表に入れ，後続作業との関係を調整する"
+        ],
+        [
+          "3番",
+          "実働日数は総施工数量を1日当たり施工数量で割って求める"
+        ],
+        [
+          "4番",
+          "暦日は実働日数に休日や作業休止日を加味したカレンダー上の日数である"
+        ]
+      ],
+      "active": {
+        "q31.10": 0,
+        "q31.11": 1,
+        "q31.09": 2,
+        "q31.12": 3
+      }
+    }
+  ]
+}

@@ -1,0 +1,245 @@
+{
+  "question_id": "sekou-kenchiku2-2026-early-gakka-q49",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.fcip-shiken.jp/pdf/r08_2kgz_mondai.pdf",
+    "answer_url": "https://www.fcip-shiken.jp/pdf/r08_2kgz_mondai.pdf",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "建設工事に使用する資材のうち，「建設工事に係る資材の再資源化等に関する法律（建設リサイクル法）」上，特定建設資材に該当するものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "タイル"
+      },
+      {
+        "label_official": "2",
+        "text": "粘土瓦"
+      },
+      {
+        "label_official": "3",
+        "text": "モルタル"
+      },
+      {
+        "label_official": "4",
+        "text": "パーティクルボード"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "建設工事に使用する資材について、条件に合うものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q49.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問49。建設工事に使用する資材。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q49.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建設工事に使用する資材のうち、建設工事に係る資材の再資源化等に関する法律、建設リサイクル法、上、特定建設資材に該当するものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q49.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。タイル。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q49.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。粘土瓦。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q49.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。モルタル。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q49.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。パーティクルボード。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q49.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建設工事に使用する資材について、条件に合うものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q49.08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番、パーティクルボードです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q49.09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、パーティクルボードという内容でした。パーティクルボードは木材に該当する。木材は特定建設資材の一つである。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q49.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、タイルという内容でした。タイルは建設リサイクル法の特定建設資材には含まれない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q49.11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、粘土瓦という内容でした。粘土瓦は特定建設資材として列挙された資材には含まれない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q49.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、モルタルという内容でした。モルタルはコンクリートと区別され、特定建設資材には含まれない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q49.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "パーティクルボードは木材に該当する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "タイル",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q49.10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "粘土瓦",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q49.11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "モルタル",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q49.12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "パーティクルボード",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q49.09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q49.10",
+        "q49.11",
+        "q49.12",
+        "q49.09",
+        "q49.13"
+      ],
+      "kind": "compare",
+      "title": "建設工事に使用する資材",
+      "rows": [
+        [
+          "1番",
+          "タイルは建設リサイクル法の特定建設資材には含まれない"
+        ],
+        [
+          "2番",
+          "粘土瓦は特定建設資材として列挙された資材には含まれない"
+        ],
+        [
+          "3番",
+          "モルタルはコンクリートと区別され，特定建設資材には含まれない"
+        ],
+        [
+          "4番",
+          "パーティクルボードは木材に該当する"
+        ]
+      ],
+      "active": {
+        "q49.10": 0,
+        "q49.11": 1,
+        "q49.12": 2,
+        "q49.09": 3
+      }
+    }
+  ]
+}
