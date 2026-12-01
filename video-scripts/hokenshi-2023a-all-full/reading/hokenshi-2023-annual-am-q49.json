@@ -1,0 +1,328 @@
+{
+  "question_id": "hokenshi-2023-annual-am-q49",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-03a_01.pdf#page=29",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-03seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "抽出した2,500人のうち2,000人が調査に参加し、参加者の性別と年齢の分布に偏りはなかった。抗体保有者は1,800人であった。調査で判明した抗体保有率はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0.09%"
+      },
+      {
+        "label_official": "2",
+        "text": "0.9%"
+      },
+      {
+        "label_official": "3",
+        "text": "72%"
+      },
+      {
+        "label_official": "4",
+        "text": "80%"
+      },
+      {
+        "label_official": "5",
+        "text": "90%"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "調査に参加した人の抗体保有率を1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q49.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問49。抗体保有率の計算。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q49.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "抽出した2500人のうち2000人が調査に参加し、参加者の性別と年齢の分布に偏りはなかった。抗体保有者は1800人であった。調査で判明した抗体保有率はどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q49.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。0.09パーセント。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q49.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。0.9パーセント。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q49.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。72パーセント。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q49.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。80パーセント。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q49.c07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。90パーセント。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q49.c08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "調査に参加した人の抗体保有率を1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q49.c09",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は、5番の、90パーセントという選択肢です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q49.c10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、90パーセントという内容でした。条件は、抽出した2500人のうち、調査に参加した人が2000人、抗体があった人が1800人です。抗体保有率は、検査をして結果が分かった人のうち、抗体があった人の割合です。だから1800を2000で割ります。0.9に100をかけて、90パーセントです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q49.c11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、0.09パーセントという内容でした。県の人口を分母にすると0.09パーセントになりますが、全県民の抗体保有を測ったわけではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q49.c12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、0.9パーセントという内容でした。1800割る2000の0.9は割合を小数で表した値です。百分率への換算が必要です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q49.c13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、72パーセントという内容でした。抽出者2500人には、保有の有無が分からない不参加者も含まれています。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q49.c14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、80パーセントという内容でした。2000割る2500は参加率です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q49.c15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "分母は調査の候補に選んだ人数ではなく、実際に参加して抗体を測った人数です。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "90%",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q49.c10"
+      ]
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "0.09%",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q49.c11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "0.9%",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q49.c12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "72%",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q49.c13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "80%",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q49.c14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "％",
+      "meaning": "原典のラベル・記号",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "÷",
+      "meaning": "除算",
+      "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q49.c10",
+      "kind": "calc",
+      "title": "抗体保有率の計算",
+      "rows": [
+        [
+          "分子",
+          "1,800人"
+        ],
+        [
+          "分母",
+          "参加した2,000人"
+        ],
+        [
+          "抗体保有率",
+          "1,800 ÷ 2,000 × 100 = 90%"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "抽出数",
+          "2,500人"
+        ],
+        [
+          "参加者",
+          "2,000人"
+        ],
+        [
+          "抗体保有者",
+          "1,800人"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

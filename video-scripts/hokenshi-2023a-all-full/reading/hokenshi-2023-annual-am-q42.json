@@ -1,0 +1,236 @@
+{
+  "question_id": "hokenshi-2023-annual-am-q42",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-03a_01.pdf#page=24",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-03seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "保健センターの保健師は、改めてこの集合住宅を含む地域についてアセスメントを行うことにした。対象とするデータで優先度が高いのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "地域密着型サービスの事業所数"
+      },
+      {
+        "label_official": "2",
+        "text": "在宅療養支援診療所数"
+      },
+      {
+        "label_official": "3",
+        "text": "世帯構造別世帯数"
+      },
+      {
+        "label_official": "4",
+        "text": "生活保護世帯数"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "対象とするデータで優先度が高いものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q42.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問42。集合住宅の地域診断。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q42.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "保健センターの保健師は、改めてこの集合住宅を含む地域についてアセスメントを行うことにした。対象とするデータで優先度が高いのはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q42.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。地域密着型サービスの事業所数。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q42.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。在宅療養支援診療所数。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q42.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。世帯構造別世帯数。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q42.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。生活保護世帯数。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q42.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "対象とするデータで優先度が高いものを1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q42.c08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は、3番の、世帯構造別世帯数という選択肢です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q42.c09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、世帯構造別世帯数という内容でした。単身世帯や高齢者のみの世帯の分布を把握でき、地域診断の優先度が高いデータです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q42.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、地域密着型サービスの事業所数という内容でした。サービス供給の把握には役立ちますが、孤立し得る住民の規模を直接示しません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q42.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、在宅療養支援診療所数という内容でした。在宅医療の資源を把握する項目です。単身世帯の実態を知るには世帯構造が適しています。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q42.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、生活保護世帯数という内容でした。経済的な困難に関わる情報です。この事例の主要課題である一人暮らしと孤立を把握するには対象が限られます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q42.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "孤立を防ぐ課題を考えるときは、地区の住民がどのようにつながっているかに注目します。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "世帯構造別世帯数",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q42.c09"
+      ]
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "地域密着型サービスの事業所数",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q42.c10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "在宅療養支援診療所数",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q42.c11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "生活保護世帯数",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q42.c12"
+      ]
+    }
+  ]
+}

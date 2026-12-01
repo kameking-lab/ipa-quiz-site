@@ -1,0 +1,292 @@
+{
+  "question_id": "hokenshi-2023-annual-pm-q48",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-03b_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-03seitou.pdf"
+  },
+  "original": {
+    "prompt": "48 A さんの居住する寮および大学がB 保健所管内であり、接触者健康診断を実施\n することになった。B 保健所の保健師がA さんに面接で確認した状況を以下に示\n す。",
+    "conditions": [
+      "       接触者               接触状況\n  同じ講義を履修している学生  週に2 回、3 時間\n                 トイレ、風呂、食堂を共用し、朝食・夕食を共\n  同じ寮で生活している学生\n                 にする\n  別の大学の友人                11 月に1 回、3 時間会食\n  講義を担当している大学の教員 週に1 回、90 分間",
+      " 　最優先に接触者健康診断を行うことが望ましい接触者はどれか。\n   1．同じ講義を履修している学生\n   2．同じ寮で生活している学生\n   3．別の大学の友人\n   4．講義を担当している大学の教員"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "同じ講義を履修している学生"
+      },
+      {
+        "label_official": "2",
+        "text": "同じ寮で生活している学生"
+      },
+      {
+        "label_official": "3",
+        "text": "別の大学の友人"
+      },
+      {
+        "label_official": "4",
+        "text": "講義を担当している大学の教員"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "最優先に接触者健康診断を行うことが望ましい接触者を1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q48.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問48。結核の接触者健康診断。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q48.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "48エーさんの居住する寮および大学がビー保健所管内であり、接触者健康診断を実施することになった。ビー保健所の保健師がエーさんに面接で確認した状況を以下に示す。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q48.c03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "接触者接触状況同じ講義を履修している学生週に2回、3時間トイレ、風呂、食堂を共用し、朝食・夕食を共同じ寮で生活している学生にする別の大学の友人11月に1回、3時間会食講義を担当している大学の教員週に1回、90分間。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q48.c04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "最優先に接触者健康診断を行うことが望ましい接触者はどれか。1。同じ講義を履修している学生。2。同じ寮で生活している学生。3。別の大学の友人。4。講義を担当している大学の教員。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q48.c05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。同じ講義を履修している学生。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q48.c06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。同じ寮で生活している学生。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q48.c07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。別の大学の友人。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q48.c08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。講義を担当している大学の教員。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q48.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "最優先に接触者健康診断を行うことが望ましい接触者を1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q48.c10",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は、2番の、同じ寮で生活している学生という選択肢です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q48.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、同じ寮で生活している学生という内容でした。同じ寮で生活する学生は、共用の場所で長時間、繰り返し接触しています。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q48.c12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、同じ講義を履修している学生という内容でした。講義での接触はありますが、寮で日常的に長く過ごす人を先に調べます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q48.c13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、別の大学の友人という内容でした。友人であるという関係だけでは、一緒に過ごした時間の長さは分かりません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q48.c14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、講義を担当している大学の教員という内容でした。教員は授業で接触しますが、同じ生活空間を共有する学生の方が優先です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q48.c15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "どの接触者を先に調べるかは、同じ空間で過ごした時間や頻度から判断します。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "同じ寮で生活している学生",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q48.c11"
+      ]
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "同じ講義を履修している学生",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q48.c12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "別の大学の友人",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q48.c13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "講義を担当している大学の教員",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q48.c14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "略語・ラベルの文字読み",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "略語・ラベルの文字読み",
+      "reading": "ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q48.c11",
+      "kind": "compare",
+      "title": "結核の接触者健康診断",
+      "rows": [
+        [
+          "接触者の優先判断",
+          "頻度・時間・生活空間の近さ"
+        ],
+        [
+          "この事例で先に調べる人",
+          "同じ寮の学生"
+        ]
+      ]
+    }
+  ]
+}
