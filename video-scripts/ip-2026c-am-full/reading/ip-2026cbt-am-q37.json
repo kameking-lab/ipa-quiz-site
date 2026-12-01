@@ -1,0 +1,184 @@
+{
+  "question_id": "ip-2026cbt-am-q37",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2026r08_ip_qs.pdf#page=17",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2026r08_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "Aさんは新規プロジェクトの計画段階の作業をしており、開発コストの見積りに着手した。この段階で短期的に概算費用を見積もる方法として、最も適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "FP法を用いて見積もる。"
+      },
+      {
+        "label_official": "イ",
+        "text": "作業単位のコストを見積もり，合算して全体を見積もる。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "予想されるソフトウェアのコード行数を基に見積もる。"
+      },
+      {
+        "label_official": "エ",
+        "text": "類似プロジェクトを参考に見積もる。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "計画段階で短期的に概算費用を見積もる方法として、最も適切なのはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問37。開発コストの見積り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーさんは新規プロジェクトの計画段階の作業をしており、開発コストの見積りに着手した。この段階で短期的に概算費用を見積もる方法として、最も適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。エフピー法を用いて見積もる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。作業単位のコストを見積もり、合算して全体を見積もる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。予想されるソフトウェアのコード行数を基に見積もる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。類似プロジェクトを参考に見積もる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "計画段階で短期的に概算費用を見積もる方法として、最も適切なのはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。類似プロジェクトを参考に見積もるです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "類似プロジェクトの実績を参考にする方法は、詳細な作業分解や仕様がそろう前でも概算しやすい。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s10",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "作業ごとの積上げは詳細な情報が必要なので、計画初期に短期間で概算するという条件ではエを選びます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "FP法を用いて見積もる。",
+      "error_span": "FP法を用いて見積もる。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "作業単位のコストを見積もり，合算して全体を見積もる。",
+      "error_span": "作業単位のコストを見積もり，合算して全体を見積もる。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "予想されるソフトウェアのコード行数を基に見積もる。",
+      "error_span": "予想されるソフトウェアのコード行数を基に見積もる。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "類似プロジェクトを参考に見積もる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "FP",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "エフピー"
+    }
+  ]
+}

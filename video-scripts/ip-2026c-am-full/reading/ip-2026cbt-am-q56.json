@@ -1,0 +1,188 @@
+{
+  "question_id": "ip-2026cbt-am-q56",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2026r08_ip_qs.pdf#page=26",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2026r08_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "DBMSにおけるチェックポイントの説明として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "トランザクションが正常に処理されたときに，トランザクションの一連の処理を確定させること"
+      },
+      {
+        "label_official": "イ",
+        "text": "トランザクションが何らかの理由で正常に処理されなかったときに，データベースをトランザクションの処理開始前の状態に戻すこと"
+      },
+      {
+        "label_official": "ウ",
+        "text": "複数のトランザクションを並列に処理しているときに，ロックの影響によってトランザクション同士が互いに相手のロックの解放を待つ状態になること"
+      },
+      {
+        "label_official": "エ",
+        "text": "複数のトランザクションによるメモリ上のデータ更新の結果を，一度にまとめてHDDなどの外部記憶装置に書き込む操作や，操作が行われた時点のこと"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "ディービーエムエスにおけるチェックポイントの説明として、適切なものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問56。データベースの障害復旧。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ディービーエムエスにおけるチェックポイントの説明として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。トランザクションが正常に処理されたときに、トランザクションの一連の処理を確定させること。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。トランザクションが何らかの理由で正常に処理されなかったときに、データベースをトランザクションの処理開始前の状態に戻すこと。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。複数のトランザクションを並列に処理しているときに、ロックの影響によってトランザクション同士が互いに相手のロックの解放を待つ状態になること。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。複数のトランザクションによるメモリ上のデータ更新の結果を、一度にまとめてエイチディーディーなどの外部記憶装置に書き込む操作や、操作が行われた時点のこと。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ディービーエムエスにおけるチェックポイントの説明として、適切なものはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。複数のトランザクションによるメモリ上のデータ更新の結果を、一度にまとめてエイチディーディーなどの外部記憶装置に書き込む操作や、操作が行われた時点のことです。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "チェックポイントは、メモリ上の更新結果を外部記憶装置へ反映する操作やその時点。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s10",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "処理の確定はコミット、処理開始前に戻すのはロールバック、相互にロック解放を待つのはデッドロックであり、別の概念。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "トランザクションが正常に処理されたときに，トランザクションの一連の処理を確定させること",
+      "error_span": "トランザクションが正常に処理されたときに，トランザクションの一連の処理を確定させること",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "トランザクションが何らかの理由で正常に処理されなかったときに，データベースをトランザクションの処理開始前の状態に戻すこと",
+      "error_span": "トランザクションが何らかの理由で正常に処理されなかったときに，データベースをトランザクションの処理開始前の状態に戻すこと",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "複数のトランザクションを並列に処理しているときに，ロックの影響によってトランザクション同士が互いに相手のロックの解放を待つ状態になること",
+      "error_span": "複数のトランザクションを並列に処理しているときに，ロックの影響によってトランザクション同士が互いに相手のロックの解放を待つ状態になること",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "複数のトランザクションによるメモリ上のデータ更新の結果を，一度にまとめてHDDなどの外部記憶装置に書き込む操作や，操作が行われた時点のこと",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "DBMS",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "ディービーエムエス"
+    },
+    {
+      "literal": "HDD",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "エイチディーディー"
+    }
+  ]
+}

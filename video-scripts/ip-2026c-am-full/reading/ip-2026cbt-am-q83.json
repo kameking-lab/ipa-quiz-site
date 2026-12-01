@@ -1,0 +1,250 @@
+{
+  "question_id": "ip-2026cbt-am-q83",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2026r08_ip_qs.pdf#page=40",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2026r08_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "職場のPCに適用する情報セキュリティ対策aからcのうち、マルウェア対策ソフトの導入のほかに、マルウェア感染を防止するための対策として、適切なものだけを全て挙げたものはどれか。",
+    "conditions": [
+      "a OSのセキュリティパッチ、修正モジュールの適用",
+      "b 起動ドライブとなっているハードディスクに対するパスワード設定",
+      "c 複雑かつ十分な長さをもつログインパスワードの導入"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "a"
+      },
+      {
+        "label_official": "イ",
+        "text": "a，b"
+      },
+      {
+        "label_official": "ウ",
+        "text": "b"
+      },
+      {
+        "label_official": "エ",
+        "text": "c"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "マルウェア感染を防止するために適切な対策だけを全て挙げた選択肢はどれですか。",
+    "direction": "correct",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問83。マルウェアの感染防止。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "職場のピーシーに適用する情報セキュリティ対策エーからシーのうち、マルウェア対策ソフトの導入のほかに、マルウェア感染を防止するための対策として、適切なものだけを全て挙げたものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エー。オーエスのセキュリティパッチ、修正モジュールの適用。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ビー。起動ドライブとなっているハードディスクに対するパスワード設定。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "シー。複雑かつ十分な長さをもつログインパスワードの導入。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。エー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。エー、ビー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。ビー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。シー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "マルウェア感染を防止するために適切な対策だけを全て挙げた選択肢はどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。エー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "セキュリティパッチを適用すると、攻撃に悪用されるオーエスの脆弱性を修正できます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "choices[ア]",
+      "say": "ドライブやログインのパスワード設定は不正利用への対策だが、ソフトウェアの弱点を利用したマルウェア感染を直接防ぐ対策としてはエーを選びます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "a",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "a，b",
+      "error_span": "a，b",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "b",
+      "error_span": "b",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "c",
+      "error_span": "c",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "PC",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "ピーシー"
+    },
+    {
+      "literal": "a",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "c",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "シー"
+    },
+    {
+      "literal": "a ",
+      "meaning": "問題文中の記述ラベル",
+      "reading": "エー。"
+    },
+    {
+      "literal": "OS",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "オーエス"
+    },
+    {
+      "literal": "b ",
+      "meaning": "問題文中の記述ラベル",
+      "reading": "ビー。"
+    },
+    {
+      "literal": "c ",
+      "meaning": "問題文中の記述ラベル",
+      "reading": "シー。"
+    }
+  ]
+}

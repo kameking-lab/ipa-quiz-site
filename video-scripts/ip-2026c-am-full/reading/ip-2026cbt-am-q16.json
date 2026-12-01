@@ -1,0 +1,166 @@
+{
+  "question_id": "ip-2026cbt-am-q16",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2026r08_ip_qs.pdf#page=8",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2026r08_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "教師あり学習において、正解となる情報を付与する作業を表す用語として、最も適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "アノテーション"
+      },
+      {
+        "label_official": "イ",
+        "text": "エンコード"
+      },
+      {
+        "label_official": "ウ",
+        "text": "データクレンジング"
+      },
+      {
+        "label_official": "エ",
+        "text": "フィルタリング"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "教師あり学習において、正解となる情報を付与する作業を表す用語として、最も適切なものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。教師あり学習。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "教師あり学習において、正解となる情報を付与する作業を表す用語として、最も適切なものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。アノテーション。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。エンコード。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。データクレンジング。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。フィルタリング。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "教師あり学習において、正解となる情報を付与する作業を表す用語として、最も適切なものはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。アノテーションです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アノテーションは、画像の分類名など、学習に使うデータへ正解ラベルや注釈を付ける作業。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s10",
+      "role": "summary",
+      "source_ref": "choices[ア]",
+      "say": "データの誤りや不整合を整えるデータクレンジング、形式を符号化するエンコードとは区別します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "アノテーション",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "エンコード",
+      "error_span": "エンコード",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "データクレンジング",
+      "error_span": "データクレンジング",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "フィルタリング",
+      "error_span": "フィルタリング",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    }
+  ]
+}

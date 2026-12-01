@@ -1,0 +1,176 @@
+{
+  "question_id": "ip-2026cbt-am-q78",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2026r08_ip_qs.pdf#page=38",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2026r08_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "IoTデバイスとIoTサーバで構成され、IoTデバイスが計測した外気温をIoTサーバへ送り、IoTサーバからの指示でIoTデバイスが窓を開閉するシステムがある。このシステムのIoTデバイスに搭載された、外気温を電気信号に変換する役割をもつものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "アクチュエーター"
+      },
+      {
+        "label_official": "イ",
+        "text": "エッジコンピューティング"
+      },
+      {
+        "label_official": "ウ",
+        "text": "キャリアアグリゲーション"
+      },
+      {
+        "label_official": "エ",
+        "text": "センサー"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "外気温を電気信号に変換する役割をもつものはどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問78。外気温による窓の制御。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アイオーティーデバイスとアイオーティーサーバで構成され、アイオーティーデバイスが計測した外気温をアイオーティーサーバへ送り、アイオーティーサーバからの指示でアイオーティーデバイスが窓を開閉するシステムがある。このシステムのアイオーティーデバイスに搭載された、外気温を電気信号に変換する役割をもつものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。アクチュエーター。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。エッジコンピューティング。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。キャリアアグリゲーション。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。センサー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "外気温を電気信号に変換する役割をもつものはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。センサー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "温度などの物理量を検出し電気信号へ変換するのはセンサー。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s10",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "指示を受けて窓を動かす側はアクチュエーターであり、測定する役割と実際に動作させる役割を分けると判断できます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "アクチュエーター",
+      "error_span": "アクチュエーター",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "エッジコンピューティング",
+      "error_span": "エッジコンピューティング",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "キャリアアグリゲーション",
+      "error_span": "キャリアアグリゲーション",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "センサー",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "IoT",
+      "meaning": "略語・単位の読み",
+      "reading": "アイオーティー"
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "question_id": "ip-2026cbt-am-q44",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2026r08_ip_qs.pdf#page=20",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2026r08_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "あるサービスデスクでは、電子メールによる問合せに対応しており、受付担当者がメールの内容を確認し、回答担当者の割当てをしていた。このたび、割当て業務の効率化を目的に、自動割当てツールを導入した。自動割当てツールは、メールの内容を基に自動で回答担当者の割当てを行うが、割当てができないことや割当てミスをすることがあり、それらについては、人手で対応している。導入前及び導入半年後の状況が次のとき、割当ての時間はサービスデスク全体で何パーセント削減できたか。",
+    "conditions": [
+      "割当ての時間の削減率は小数第1位を四捨五入するものとする。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "80"
+      },
+      {
+        "label_official": "イ",
+        "text": "81"
+      },
+      {
+        "label_official": "ウ",
+        "text": "85"
+      },
+      {
+        "label_official": "エ",
+        "text": "86"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "割当ての時間はサービスデスク全体で何パーセント削減できましたか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問44。問合せ業務の効率。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "あるサービスデスクでは、電子メールによる問合せに対応しており、受付担当者がメールの内容を確認し、回答担当者の割当てをしていた。このたび、割当て業務の効率化を目的に、自動割当てツールを導入した。自動割当てツールは、メールの内容を基に自動で回答担当者の割当てを行うが、割当てができないことや割当てミスをすることがあり、それらについては、人手で対応している。導入前及び導入半年後の状況が次のとき、割当ての時間はサービスデスク全体で何パーセント削減できたか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "割当ての時間の削減率は小数第1位を四捨五入するものとする。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "導入前は1日1000件、割当ての時間は1件2分です。導入半年後も1日1000件です。自動割当てができた割合は90パーセントで、割当ての時間は1件0分です。このうち割当てミスの割合は5パーセントで、1件4分です。自動割当てができなかった割合は10パーセントで、1件2分です。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。80パーセント。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。81パーセント。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。85パーセント。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。86パーセント。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "割当ての時間はサービスデスク全体で何パーセント削減できましたか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。81パーセントです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "導入前は1000件に2分をかけて、1日2000分です。半年後は、1000件の90パーセントのうち5パーセント、つまり45件の修正に、1件4分で180分かかります。自動で割り当てられない100件には、1件2分で200分かかります。合計は380分です。2000分から380分を引き、導入前の2000分で割って100をかけると、81パーセントです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "割当てミスの5パーセントは、自動で割り当てられた件数を母数にします。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "80",
+      "error_span": "80",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "81",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "85",
+      "error_span": "85",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "86",
+      "error_span": "86",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "question_id": "ip-2026cbt-am-q88",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2026r08_ip_qs.pdf#page=43",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2026r08_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "プログラミングすることによって、ペンの上げ下げ、直進及び右回りの方向転換が可能なロボットがある。このロボットに1辺が1メートルの正六角形を描画させるプログラムを作成した。正六角形描画プログラムの空欄エーと空欄ビーに入れる字句の適切な組合せはどれか。",
+    "conditions": [
+      "正六角形描画プログラム。手順1。ペンを下ろす。手順2。処理回数のカウンタに空欄エーを設定する。手順3。次の処理を順に実行する。1メートル直進する。右回りに空欄ビー度方向転換する。処理回数のカウンタに1を加える。手順4。処理回数のカウンタが6未満の場合は、手順3に戻る。手順5。ペンを上げる。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "a：0，b：60"
+      },
+      {
+        "label_official": "イ",
+        "text": "a：0，b：120"
+      },
+      {
+        "label_official": "ウ",
+        "text": "a：1，b：60"
+      },
+      {
+        "label_official": "エ",
+        "text": "a：1，b：120"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "正六角形描画プログラムの空欄エーと空欄ビーの適切な組合せはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問88。ロボットによる図形描画。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "プログラミングすることによって、ペンの上げ下げ、直進及び右回りの方向転換が可能なロボットがある。このロボットに1辺が1メートルの正六角形を描画させるプログラムを作成した。正六角形描画プログラムの空欄エーと空欄ビーに入れる字句の適切な組合せはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "正六角形描画プログラム。手順1。ペンを下ろす。手順2。処理回数のカウンタに空欄エーを設定する。手順3。次の処理を順に実行する。1メートル直進する。右回りに空欄ビー度方向転換する。処理回数のカウンタに1を加える。手順4。処理回数のカウンタが6未満の場合は、手順3に戻る。手順5。ペンを上げる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。空欄エーは、0、空欄ビーは、60。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。空欄エーは、0、空欄ビーは、120。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。空欄エーは、1、空欄ビーは、60。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。空欄エーは、1、空欄ビーは、120。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "正六角形描画プログラムの空欄エーと空欄ビーの適切な組合せはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。空欄エーは、0、空欄ビーは、60です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "正六角形は6本の辺を描き、方向転換には外角360割る、6は、60度を使う。処理後にカウンタを1増やして6未満なら繰り返すので、初期値は0にすると6回になります。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "choices[ア]",
+      "say": "内角120度と混同しない。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "a：0，b：60",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "a：0，b：120",
+      "error_span": "a：0，b：120",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "a：1，b：60",
+      "error_span": "a：1，b：60",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "a：1，b：120",
+      "error_span": "a：1，b：120",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a：",
+      "meaning": "穴埋め選択肢内の列ラベル",
+      "reading": "空欄エーは、"
+    },
+    {
+      "literal": "b：",
+      "meaning": "穴埋め選択肢内の列ラベル",
+      "reading": "空欄ビーは、"
+    },
+    {
+      "literal": "＝",
+      "meaning": "式・単位・順序などの記号",
+      "reading": "は、"
+    },
+    {
+      "literal": "÷",
+      "meaning": "式・単位・順序などの記号",
+      "reading": "割る、"
+    }
+  ]
+}

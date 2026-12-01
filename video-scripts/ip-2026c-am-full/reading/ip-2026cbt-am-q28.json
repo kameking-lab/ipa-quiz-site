@@ -1,0 +1,170 @@
+{
+  "question_id": "ip-2026cbt-am-q28",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2026r08_ip_qs.pdf#page=12",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2026r08_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "インターネット上の商取引に関連したリスクのうち、エスクローサービスを利用することによって低減できるリスクとして、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "オークションサイトに誤った購入金額を入力したときに，取引を取り消せない。"
+      },
+      {
+        "label_official": "イ",
+        "text": "商品の代金を支払ったにもかかわらず，商品が配送されない。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ショッピングサイトで使用しているパスワードが漏えいする。"
+      },
+      {
+        "label_official": "エ",
+        "text": "発注した商品を一旦受け取ると，自己都合では解約できない。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "エスクローサービスで低減できる商取引のリスクとして、適切なのはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問28。電子商取引のリスク。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "インターネット上の商取引に関連したリスクのうち、エスクローサービスを利用することによって低減できるリスクとして、適切なものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。オークションサイトに誤った購入金額を入力したときに、取引を取り消せない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。商品の代金を支払ったにもかかわらず、商品が配送されない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。ショッピングサイトで使用しているパスワードが漏えいする。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。発注した商品を一旦受け取ると、自己都合では解約できない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エスクローサービスで低減できる商取引のリスクとして、適切なのはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。商品の代金を支払ったにもかかわらず、商品が配送されない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "エスクローでは第三者が代金をいったん預かり、商品の受渡しなどを確認してから売り手へ支払う。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s10",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "先払いしたのに商品が届かないというリスクを減らす仕組みであり、パスワード漏えいなどを防ぐ仕組みではありません。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "オークションサイトに誤った購入金額を入力したときに，取引を取り消せない。",
+      "error_span": "オークションサイトに誤った購入金額を入力したときに，取引を取り消せない。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "商品の代金を支払ったにもかかわらず，商品が配送されない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "ショッピングサイトで使用しているパスワードが漏えいする。",
+      "error_span": "ショッピングサイトで使用しているパスワードが漏えいする。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "発注した商品を一旦受け取ると，自己都合では解約できない。",
+      "error_span": "発注した商品を一旦受け取ると，自己都合では解約できない。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    }
+  ]
+}

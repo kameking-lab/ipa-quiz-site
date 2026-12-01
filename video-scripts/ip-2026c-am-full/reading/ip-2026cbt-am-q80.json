@@ -1,0 +1,198 @@
+{
+  "question_id": "ip-2026cbt-am-q80",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2026r08_ip_qs.pdf#page=39",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2026r08_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "バイオメトリクス認証に関する次の記述中のa、bに入れる字句の適切な組合せはどれか。",
+    "conditions": [
+      "バイオメトリクス認証を利用したシステムの設計を始めるときには、システムの目的と認証の用途を明らかにし、認証精度の設定方針を策定することが必要である。他人受入率が空欄エーなるように設定した場合は、安全性を重視した認証になり、本人拒否率が空欄ビーなるように設定した場合は、本人の利便性を重視した認証になるといえる。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "a：高く，b：高く"
+      },
+      {
+        "label_official": "イ",
+        "text": "a：高く，b：低く"
+      },
+      {
+        "label_official": "ウ",
+        "text": "a：低く，b：高く"
+      },
+      {
+        "label_official": "エ",
+        "text": "a：低く，b：低く"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "バイオメトリクス認証に関する空欄エーと空欄ビーの適切な組合せはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問80。生体認証の精度。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "バイオメトリクス認証に関する次の記述中の空欄エーと空欄ビーに入れる字句の適切な組合せはどれか。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "バイオメトリクス認証を利用したシステムの設計を始めるときには、システムの目的と認証の用途を明らかにし、認証精度の設定方針を策定することが必要である。他人受入率が空欄エーなるように設定した場合は、安全性を重視した認証になり、本人拒否率が空欄ビーなるように設定した場合は、本人の利便性を重視した認証になるといえる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。空欄エーは、高く、空欄ビーは、高く。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。空欄エーは、高く、空欄ビーは、低く。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。空欄エーは、低く、空欄ビーは、高く。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。空欄エーは、低く、空欄ビーは、低く。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "バイオメトリクス認証に関する空欄エーと空欄ビーの適切な組合せはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。空欄エーは、低く、空欄ビーは、低くです。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "安全性を重視するなら、他人を本人として通してしまう他人受入率を低くします。本人の使いやすさを重視するなら、本人なのに拒否される本人拒否率を低くします。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "設問の二つの目的にそれぞれ対応するためエ。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "a：高く，b：高く",
+      "error_span": "a：高く，b：高く",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "a：高く，b：低く",
+      "error_span": "a：高く，b：低く",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "a：低く，b：高く",
+      "error_span": "a：低く，b：高く",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "a：低く，b：低く",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a：",
+      "meaning": "穴埋め選択肢内の列ラベル",
+      "reading": "空欄エーは、"
+    },
+    {
+      "literal": "b：",
+      "meaning": "穴埋め選択肢内の列ラベル",
+      "reading": "空欄ビーは、"
+    }
+  ]
+}
