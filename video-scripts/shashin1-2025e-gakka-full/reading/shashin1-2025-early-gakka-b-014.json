@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。ブロードライティングです。",
+      "say": "正解はロ。ブロードライティングが、頬をふっくら見せる照明です。",
       "transform_codes": [
         "label"
       ],
@@ -122,7 +122,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "カメラから見える広い側を明るくするため、頬をふっくらと見せる表現に適します。頬の陰を広げる照明と、見える頬の面を広く明るくする照明の違いです。",
+      "say": "ロは「ブロードライティング」でした。ブロードは幅が広いという意味です。顔を少し横に向けると、カメラから広く見える頬と狭く見える頬ができます。広く見える頬を照らすと、影が少なく、ふっくら見えやすいです。ショートライティングは、反対に狭く見える側を主に照らします。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -133,7 +133,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ブロードライティングでは、カメラから見える広い方の面に主光を当てます。",
+      "say": "頬を広く見せたいときは、カメラから広く見える側に主光を当てます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -146,7 +146,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "ショートライティング",
-      "error_span": "ショートライティング",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -162,7 +162,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "スプリットライティング(サイドライティング)",
-      "error_span": "スプリットライティング(サイドライティング)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -170,9 +170,27 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "バックライティング",
-      "error_span": "バックライティング",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "compare",
+      "title": "肖像の頬を照らす側",
+      "rows": [
+        [
+          "ブロード",
+          "広く見える頬を照らす"
+        ],
+        [
+          "ショート",
+          "狭く見える頬を照らす"
+        ]
+      ],
+      "caption": "カメラから見える顔の面積に注目"
     }
   ]
 }

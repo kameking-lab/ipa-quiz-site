@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。無彩色は、色の三属性のうち、明度の属性のみを持つという記述です。",
+      "say": "正解はロ。無彩色が持つ属性は明度だけ、という記述です。",
       "transform_codes": [
         "label"
       ],
@@ -122,7 +122,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "無彩色は色みと鮮やかさを持たず、明るさで区別します。したがって明度の属性のみを持ちます。",
+      "say": "ロは「無彩色には明度の属性だけがある」でした。無彩色は、白、灰色、黒のような色です。赤や青といった色みがなく、鮮やかさもありません。白から黒までの違いは、明るさで表せます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -133,7 +133,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。無彩色には色相がありません。色相は赤や黄などの色みを表します。",
+      "say": "イの「色相に無彩色も含む」は誤りです。色相とは、赤か青かといった色みで、黒や灰色には色相がありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。色材の三原色はシアン、マゼンタ、イエローです。青、緑、赤は光の三原色です。",
+      "say": "ハの「青、緑、赤は色材の三原色」は誤りです。赤、緑、青は光の三原色です。色材の三原色はシアン、マゼンタ、イエローです。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "色相、明度、彩度のうち、白、灰色、黒の違いを表すのは明度です。",
+      "say": "無彩色は白から黒までの明るさだけで区別します。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -166,9 +166,9 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "色相には、無彩色も含む。",
-      "error_span": "色相には、無彩色も含む。",
-      "reason_mode": "brief",
+      "judgement_span": "無彩色も含む",
+      "error_span": "無彩色も含む",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
@@ -182,18 +182,40 @@
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
-      "judgement_span": "色材の三原色は、青、緑及び赤である。",
-      "error_span": "色材の三原色は、青、緑及び赤である。",
+      "judgement_span": "青、緑及び赤",
+      "error_span": "青、緑及び赤",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
-      "judgement_span": "補色とは、光の三原色のうち2色の組合せのことをいう。",
-      "error_span": "補色とは、光の三原色のうち2色の組合せのことをいう。",
+      "judgement_span": "光の三原色のうち2色の組合せ",
+      "error_span": "光の三原色のうち2色の組合せ",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "term_list",
+      "title": "色の3属性と無彩色",
+      "rows": [
+        [
+          "色相",
+          "赤や青などの色み"
+        ],
+        [
+          "明度",
+          "明るさ"
+        ],
+        [
+          "彩度",
+          "鮮やかさ"
+        ]
+      ],
+      "caption": "白・灰・黒の違いは明度で表せる"
     }
   ]
 }

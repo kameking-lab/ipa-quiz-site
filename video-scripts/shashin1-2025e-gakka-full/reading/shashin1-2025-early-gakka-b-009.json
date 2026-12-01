@@ -110,7 +110,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。アール小文字のエーです。",
+      "say": "正解はニ。アールエーが平均演色評価数です。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "アールに平均を表す小文字のエーを付けた記号が、平均演色評価数です。アイを付けた指標は試験色ごとの評価数です。",
+      "say": "ニは「アールエー」でした。演色は、照明によって物の色がどう見えるかという意味です。アールエーは、決められた複数の試験色の評価を平均した指標です。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -131,7 +131,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。アールアイは個々の試験色の特殊演色評価数を表します。平均の記号ではありません。",
+      "say": "ハの「アールアイ」は、試験色1つずつについて出す評価です。平均に使うアールエーと区別します。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -142,7 +142,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "演色の評価では、平均値と試験色別の値を使い分けます。",
+      "say": "平均の演色評価はアールエー、個々の試験色の演色評価はアールアイです。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -155,7 +155,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "SSI",
-      "error_span": "SSI",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -163,7 +163,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "TLCI",
-      "error_span": "TLCI",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -171,8 +171,8 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "Ri",
-      "error_span": "Ri",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
@@ -199,6 +199,24 @@
       "literal": "Ri",
       "meaning": "個別評価数の記号",
       "reading": "アール小文字のアイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "compare",
+      "title": "演色評価の記号",
+      "rows": [
+        [
+          "Ra",
+          "試験色の評価を平均する"
+        ],
+        [
+          "Ri",
+          "個々の試験色を評価する"
+        ]
+      ],
+      "caption": "平均と個別の違い"
     }
   ]
 }

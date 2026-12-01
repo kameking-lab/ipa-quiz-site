@@ -80,7 +80,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつ。標準レンズの焦点距離が画面の対角線の2倍だという記述は誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -90,7 +90,7 @@
       "id": "reason-6",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "標準レンズの焦点距離は、画面の対角線長に近い値が目安です。",
+      "say": "記述は「撮像素子やフィルムの対角線の2倍が焦点距離」でした。対角線は、四角い画面の向かい合う角を結ぶ長さです。標準レンズの焦点距離は、その対角線と近い長さが目安です。画面の大きさが変わると、標準と呼ぶ焦点距離も変わります。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -101,7 +101,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "対角線長の2倍とする点が誤りです。",
+      "say": "標準レンズの焦点距離は、画面の対角線に近い長さが目安です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -112,7 +112,7 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "撮影用標準レンズの焦点距離は、撮像素子やフィルム画面における対角線の長さの2倍とされている。",
+      "judgement_span": "対角線の長さの2倍",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-6"
@@ -120,10 +120,28 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "撮影用標準レンズの焦点距離は、撮像素子やフィルム画面における対角線の長さの2倍とされている。",
-      "error_span": "撮影用標準レンズの焦点距離は、撮像素子やフィルム画面における対角線の長さの2倍とされている。",
+      "judgement_span": "対角線の長さの2倍",
+      "error_span": "対角線の長さの2倍",
       "reason_mode": "detailed",
       "covered_by": "reason-6"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-6",
+      "kind": "compare",
+      "title": "標準レンズの焦点距離の目安",
+      "rows": [
+        [
+          "見る長さ",
+          "画面の対角線"
+        ],
+        [
+          "標準レンズ",
+          "対角線に近い焦点距離"
+        ]
+      ],
+      "caption": "画面の大きさによって変わる"
     }
   ]
 }

@@ -117,7 +117,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。約9メガバイトです。",
+      "say": "正解はハ。10枚を保存するのに約9メガバイトが必要です。",
       "transform_codes": [
         "label"
       ],
@@ -127,7 +127,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "1枚には640かける480で30万7200画素あります。1画素につき3色で、1色8ビットは1バイトなので、画素数に3と10枚分を掛けます。921万6000バイトで約9メガバイトです。",
+      "say": "ハは「約9メガバイト」でした。画像は横640、縦480で、10枚あります。1画素には赤、緑、青の3色があり、1色は8ビットです。まず横と縦を掛けると、1枚は30万7200画素です。8ビットは1バイトなので、1画素は3バイトです。画素数に3バイトと10枚を掛けると921万6000バイト、約9メガバイトです。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -138,7 +138,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。各色8ビット、合計24ビットの条件を満たすには約9メガバイトが必要です。",
+      "say": "ロは「約6メガバイト」でしたが、3色分で必要な約9メガバイトを保存するには足りません。",
       "transform_codes": [
         "oral_syntax",
         "format",
@@ -150,7 +150,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "非圧縮の容量は、画素数、色ごとのビット数、色の数、画像の枚数を使って求めます。",
+      "say": "圧縮しない画像の容量は、画素数、1画素のバイト数、枚数を掛けて求めます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -163,7 +163,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "約3MB",
-      "error_span": "約3MB",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -171,8 +171,8 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "約6MB",
-      "error_span": "約6MB",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
@@ -187,7 +187,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "約12MB",
-      "error_span": "約12MB",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     }
@@ -202,6 +202,34 @@
       "literal": "MB",
       "meaning": "計量単位",
       "reading": "メガバイト"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "calc",
+      "title": "圧縮しない画像10枚の容量",
+      "rows": [
+        [
+          "1枚の画素数",
+          "640 × 480 ＝ 307,200"
+        ],
+        [
+          "1画素の容量",
+          "3色 × 8ビット ＝ 3バイト"
+        ],
+        [
+          "10枚の容量",
+          "307,200 × 3 × 10 ＝ 9,216,000バイト"
+        ]
+      ],
+      "caption": "各色8ビットなので1画素は3バイト",
+      "pinned_numbers": [
+        "640 × 480",
+        "各色8ビット",
+        "3色",
+        "10枚"
+      ]
     }
   ]
 }

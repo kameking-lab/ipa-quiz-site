@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。エルエスアイです。",
+      "say": "正解はハ。エルエスアイは、レンズの描写を評価する指標として不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -122,7 +122,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "エルエスアイは大規模集積回路を指します。レンズの描写特性を評価する指標ではありません。光学系の伝達を扱う三つの略語と、電子回路の略語を区別します。",
+      "say": "ハは「エルエスアイ」でした。これは電子回路を多く集めた集積回路を表す略語です。レンズの評価では、細かい模様や明暗の差を像にどこまで伝えられるかを見ます。",
       "transform_codes": [
         "oral_syntax",
         "format",
@@ -134,7 +134,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。エムティーエフは、被写体の細かな模様の明暗差を、レンズが像にどの程度伝えるかを評価します。",
+      "say": "イの「エムティーエフ」は、細かい模様の明暗差を像がどれだけ保つかを表す指標です。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -145,7 +145,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。オーティーエフは光学系の伝達特性を表す関数で、描写の評価に関係します。",
+      "say": "ロの「オーティーエフ」は、レンズなどが模様の情報を像にどう伝えるかを表す関数です。",
       "transform_codes": [
         "oral_syntax",
         "format",
@@ -157,7 +157,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。シーティーエフはコントラストの伝達を扱うため、レンズの描写評価に関係します。",
+      "say": "ニの「シーティーエフ」は、明暗の差であるコントラストが像にどの程度残るかに関係します。",
       "transform_codes": [
         "oral_syntax",
         "format",
@@ -169,7 +169,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "レンズの評価指標は、光学系が像に情報を伝える特性を扱います。",
+      "say": "光学系の伝達を評価する用語と、電子回路の用語を区別します。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -191,14 +191,14 @@
       "verdict": "incorrect",
       "judgement_span": "OTF",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "ハ",
       "verdict": "correct",
       "judgement_span": "LSI",
-      "error_span": "LSI",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-8"
     },
@@ -207,7 +207,7 @@
       "verdict": "incorrect",
       "judgement_span": "CTF",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     }
   ],
@@ -231,6 +231,28 @@
       "literal": "CTF",
       "meaning": "略語、元素記号又は項目の読み",
       "reading": "シーティーエフ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "term_list",
+      "title": "レンズ評価に関わる略語",
+      "rows": [
+        [
+          "MTF",
+          "細かい模様の明暗差の伝わり方"
+        ],
+        [
+          "OTF",
+          "光学系が模様を伝える特性"
+        ],
+        [
+          "CTF",
+          "コントラストの伝わり方"
+        ]
+      ],
+      "caption": "LSIは集積回路を指す"
     }
   ]
 }

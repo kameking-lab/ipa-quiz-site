@@ -110,7 +110,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。緑色です。",
+      "say": "正解はロ。緑色がマゼンタの補色です。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "マゼンタと緑は補色の関係です。光の混色では両者を合わせると無彩色になります。赤とシアン、青と黄の対応も一緒に整理すると、三原色と補色を区別できます。",
+      "say": "ロは「緑色」でした。マゼンタの光は、赤と青の光を合わせた色です。そこへ緑の光を同じバランスで加えると、光の3原色がそろい、色みがなくなります。こうした関係の色を補色と呼びます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -131,7 +131,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "光の三原色では、ある一色と残る二色を合わせた光が補色の関係になります。",
+      "say": "光の組合せでは、赤と青を含むマゼンタに、残る緑が対応します。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -144,7 +144,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "赤色",
-      "error_span": "赤色",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -160,7 +160,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "黄色",
-      "error_span": "黄色",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -168,9 +168,31 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "青色",
-      "error_span": "青色",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "steps",
+      "title": "マゼンタと緑の補色関係",
+      "rows": [
+        [
+          "マゼンタ",
+          "赤の光と青の光"
+        ],
+        [
+          "補う色",
+          "緑の光"
+        ],
+        [
+          "釣り合って重なる",
+          "無彩色"
+        ]
+      ],
+      "caption": "光の3原色がそろうと色みが消える"
     }
   ]
 }

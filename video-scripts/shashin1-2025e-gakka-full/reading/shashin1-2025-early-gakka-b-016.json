@@ -113,7 +113,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。40です。",
+      "say": "正解はハ。アイエスオー400でのガイドナンバー40です。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ガイドナンバーは感度の平方根に比例します。400は100の4倍で、その平方根は2です。20に2を掛けると40になります。",
+      "say": "ハは「40」でした。条件は、アイエスオー100でガイドナンバー20です。アイエスオーは光への感度を示す数です。400を100で割ると感度は4倍です。ガイドナンバーに掛けるのは感度倍率の平方根で、4の平方根は2です。20に2を掛けて40になります。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -134,7 +134,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "感度を4倍にしても、ガイドナンバーは2倍になります。",
+      "say": "感度が4倍なら、同じストロボでのガイドナンバーは2倍です。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -147,7 +147,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "20",
-      "error_span": "20",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -155,7 +155,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "28",
-      "error_span": "28",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -171,7 +171,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "48",
-      "error_span": "48",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     }
@@ -181,6 +181,32 @@
       "literal": "ISO",
       "meaning": "略語、元素記号又は項目の読み",
       "reading": "アイエスオー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "calc",
+      "title": "ISO感度とガイドナンバー",
+      "rows": [
+        [
+          "感度の倍率",
+          "400 ÷ 100 ＝ 4"
+        ],
+        [
+          "ガイドナンバーの倍率",
+          "√4 ＝ 2"
+        ],
+        [
+          "変更後",
+          "20 × 2 ＝ 40"
+        ]
+      ],
+      "caption": "感度倍率の平方根を使う",
+      "pinned_numbers": [
+        "ISO100 → ISO400",
+        "元のガイドナンバー20"
+      ]
     }
   ]
 }

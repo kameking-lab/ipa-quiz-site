@@ -113,7 +113,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。写真館が撮影した卒業アルバムの写真を、教師が自分のクラスでの教材に使ったという記述です。",
+      "say": "正解はロ。教師が自分のクラスの授業で教材として使う場合です。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "教員が担当する授業で教材として使う場合は、著作権法の授業のための複製に関する規定が関係します。学校案内の広報や外部業者の制作とは用途が異なります。",
+      "say": "ロは「教師が自分のクラスの教材に写真を使う」でした。著作権法では、授業に必要な範囲の利用に例外があります。教育目的なら何でも使えるという決まりではなく、授業でどう使うかが判断の軸です。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -134,7 +134,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。無償配布であっても、学校案内という用途だけで授業のための利用にはなりません。",
+      "say": "イの「無償の学校案内に写真を使う」は、授業用の教材ではなく学校の広報です。ただで配ることだけでは授業利用の条件に当たりません。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -145,7 +145,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。外部業者へ写真を利用させることは、教師が授業で使う場合とは異なります。",
+      "say": "ハの「ほかのアルバム業者に使わせる」は、教師が授業で必要な写真を使う場面ではありません。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -156,7 +156,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。学年共通テキストへの掲載を、教師が自分の授業で必要な範囲に使う場合と同一には扱っていません。公式正答はロです。",
+      "say": "ニは「学年共通のテキストに掲載する」でした。配布の範囲や使い方が具体的に示されていないので、設問では自分のクラスで使うロを選びます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -167,7 +167,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "授業で必要な範囲の利用かどうかが判断の軸です。",
+      "say": "授業目的の例外は、使う人、使う場面、授業に必要な範囲を見て判断します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,14 +180,14 @@
       "verdict": "incorrect",
       "judgement_span": "写真館が撮影した卒業アルバムの写真を、学校案内の無償パンフレットに使った。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
       "choice_label": "ロ",
       "verdict": "correct",
       "judgement_span": "写真館が撮影した卒業アルバムの写真を、教師が自分のクラスでの教材に使った。",
-      "error_span": "写真館が撮影した卒業アルバムの写真を、教師が自分のクラスでの教材に使った。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-8"
     },
@@ -196,7 +196,7 @@
       "verdict": "incorrect",
       "judgement_span": "写真館が撮影した卒業アルバムの写真を、他のアルバムを作る業者に使わせた。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -206,6 +206,34 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-11"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "compare",
+      "title": "学校での写真の使い方",
+      "rows": [
+        [
+          "クラスの授業教材",
+          "著作権法の授業目的の例外が関係"
+        ],
+        [
+          "学校案内",
+          "無償でも用途は広報"
+        ],
+        [
+          "外部業者への提供",
+          "教師の授業利用とは異なる"
+        ]
+      ],
+      "caption": "授業で必要な範囲かを確認"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "著作権法第35条の、授業の過程で必要と認められる範囲の複製等の規定",
+      "source": "https://laws.e-gov.go.jp/law/345AC0000000048"
     }
   ]
 }

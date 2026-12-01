@@ -110,7 +110,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。エスアールエーエムです。",
+      "say": "正解はニ。エスアールエーエムが揮発性メモリです。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "エスアールエーエムは電源供給が途絶えると記憶を失う揮発性メモリです。電源を切った後も保持できる不揮発性メモリとの違いを押さえます。",
+      "say": "ニは「エスアールエーエム」でした。揮発性メモリは、電源が切れると記憶を失うメモリです。エスアールエーエムでは、電源が入っている間は電子回路が値を保ちます。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -131,7 +131,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。イーピーロムは電源を切っても保持する不揮発性メモリです。",
+      "say": "イは「ユーエスビーメモリ」でした。抜き差しして電源が途切れてもファイルを保持できるので、揮発性メモリには当たりません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -141,7 +141,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "電源を切ったときに記憶が失われるかが、揮発性を見分ける基準です。",
+      "say": "揮発性かどうかは、電力が途切れても記憶が残るかで判断します。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -154,7 +154,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "USBメモリ",
-      "error_span": "USBメモリ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
@@ -162,7 +162,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "EPROM",
-      "error_span": "EPROM",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -170,7 +170,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "CD-ROM",
-      "error_span": "CD-ROM",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -203,6 +203,24 @@
       "literal": "SRAM",
       "meaning": "略語、元素記号又は項目の読み",
       "reading": "エスアールエーエム"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "compare",
+      "title": "電子メモリと電源",
+      "rows": [
+        [
+          "SRAM",
+          "電源を失うと記憶が消える"
+        ],
+        [
+          "USBメモリ",
+          "電源なしでもファイルを保持"
+        ]
+      ],
+      "caption": "電源を切ったときに記憶が残るかを見る"
     }
   ]
 }

@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。シャープネスなど鮮鋭度を向上する作業は、1枚の画像データに対して複数回に分けて行うという記述です。",
+      "say": "正解はロ。鮮鋭度を上げる処理を同じ画像に複数回重ねるという記述が不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -122,7 +122,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "鮮鋭化を繰り返すと輪郭の強調やノイズの増加が重なります。必要な処理を管理し、無計画に複数回重ねないことが要点です。",
+      "say": "ロは「同じ画像にシャープネスを複数回かける」でした。シャープネスは輪郭を目立たせる処理です。無計画に重ねると、輪郭の周りに不自然な縁ができたり、ざらつきが強まったりします。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -133,7 +133,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。レイヤーで処理を分けると、元画像を保ったまま修正しやすくなります。",
+      "say": "イの「レイヤー機能を使う」は、元の画像と編集を層に分ける作業です。やり直すときに元の画像を使えます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -144,7 +144,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。拡大表示で細部を確かめるのは、ピント確認に適した作業です。",
+      "say": "ハの「ピントは表示を拡大して確認する」は、小さな表示では見えにくいぼけを確認する方法です。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -155,7 +155,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。元データの保全と復旧のため、バックアップと作業用コピーを用いるのは適切です。",
+      "say": "ニの「バックアップを取りコピーで作業する」は、編集に失敗しても元画像を取り戻せる方法です。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -166,7 +166,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "鮮鋭化は繰り返して適用する前に、必要な量と画質への影響を確かめます。",
+      "say": "元画像を保ち、鮮鋭化の効果は細部を確かめながら管理します。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -180,14 +180,14 @@
       "verdict": "incorrect",
       "judgement_span": "画像劣化を防ぐ為に、可能な限りレイヤー機能を使用する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
       "choice_label": "ロ",
       "verdict": "correct",
-      "judgement_span": "シャープネスなど鮮鋭度を向上する作業は、1枚の画像データに対して複数回に分けて行う。",
-      "error_span": "シャープネスなど鮮鋭度を向上する作業は、1枚の画像データに対して複数回に分けて行う。",
+      "judgement_span": "複数回に分けて行う",
+      "error_span": "複数回に分けて行う",
       "reason_mode": "detailed",
       "covered_by": "reason-8"
     },
@@ -196,7 +196,7 @@
       "verdict": "incorrect",
       "judgement_span": "ピントの確認の際は、表示サイズを拡大して行う。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -204,8 +204,30 @@
       "verdict": "incorrect",
       "judgement_span": "画像データはバックアップを取り、コピーした画像データで作業するのが好ましい。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "table",
+      "title": "画像を保ちながら編集する",
+      "rows": [
+        [
+          "レイヤー",
+          "元画像と処理を分ける"
+        ],
+        [
+          "拡大表示",
+          "ピントや縁の状態を確認"
+        ],
+        [
+          "作業用コピー",
+          "元データを保つ"
+        ]
+      ],
+      "caption": "同じ鮮鋭化を無計画に重ねない"
     }
   ]
 }

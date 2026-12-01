@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。色相、エイチ、明度、ブイ、彩度、シーです。",
+      "say": "正解はニ。色相がエイチ、明度がブイ、彩度がシーという組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -122,7 +122,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "色相を表すヒューはエイチ、明度を表すバリューはブイ、彩度を表すクロマはシーです。この順に並べます。",
+      "say": "ニは「色相エイチ、明度ブイ、彩度シー」でした。色みを表す色相は、英語でヒューです。明るさを表す明度はバリューです。鮮やかさを表す彩度はクロマです。それぞれの英語の頭文字で答えられます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -133,7 +133,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "マンセル表記では、色相を先に、明度と彩度をその後に示します。",
+      "say": "色相から順に、ヒューのエイチ、バリューのブイ、クロマのシーです。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -146,7 +146,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "色相：H、明度：C、彩度：V",
-      "error_span": "色相：H、明度：C、彩度：V",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -154,7 +154,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "色相：V、明度：C、彩度：H",
-      "error_span": "色相：V、明度：C、彩度：H",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -162,7 +162,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "色相：C、明度：H、彩度：V",
-      "error_span": "色相：C、明度：H、彩度：V",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -195,6 +195,28 @@
       "literal": ":",
       "meaning": "ラベル又は記述の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "term_list",
+      "title": "マンセル表色系の記号",
+      "rows": [
+        [
+          "H",
+          "色相。Hue"
+        ],
+        [
+          "V",
+          "明度。Value"
+        ],
+        [
+          "C",
+          "彩度。Chroma"
+        ]
+      ],
+      "caption": "英語の頭文字から記号が分かる"
     }
   ]
 }

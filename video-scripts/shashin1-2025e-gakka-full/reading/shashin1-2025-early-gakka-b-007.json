@@ -117,7 +117,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。105ミリメートルです。",
+      "say": "正解はハ。105ミリメートルが、ほぼ同じ画角になります。",
       "transform_codes": [
         "label"
       ],
@@ -127,7 +127,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "同じ画角には、焦点距離と画面の対角線長の比をそろえます。6センチメートルかける7センチメートルの対角線は約9点2センチメートル、4インチかける5インチは約16点3センチメートルです。180ミリメートルに9点2を16点3で割った値を掛けると約102ミリメートルで、最も近い選択肢は105ミリメートルです。",
+      "say": "ハは「105ミリメートル」でした。条件は、4インチかける5インチの画面で焦点距離180ミリメートルです。これを6センチメートルかける7センチメートルの画面と比べます。画角は写真に入る範囲の広さです。同じ画角には、焦点距離を画面の対角線に合わせて縮めます。対角線を求めるには、縦と横をそれぞれ2乗して足します。その値の平方根、つまり2乗するとその値になる長さを求めます。対角線は小さい方が約9点ニーセンチメートル、大きい方が約16点サンセンチメートルです。180に9点ニーを16点サンで割った値を掛けると約102です。選択肢では105ミリメートルが最も近い値です。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -138,7 +138,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "画面の大きさが違うカメラで画角を合わせるには、焦点距離も変えます。",
+      "say": "同じ画角を保つには、画面の対角線が小さくなる割合だけ焦点距離を短くします。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -151,7 +151,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "50mm",
-      "error_span": "50mm",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -159,7 +159,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "75mm",
-      "error_span": "75mm",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -175,7 +175,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "127mm",
-      "error_span": "127mm",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     }
@@ -185,6 +185,33 @@
       "literal": "mm",
       "meaning": "計量単位",
       "reading": "ミリメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "calc",
+      "title": "画角をそろえる焦点距離",
+      "rows": [
+        [
+          "小さい画面の対角線",
+          "√(6² ＋ 7²) ≈ 9.2 cm"
+        ],
+        [
+          "大きい画面の対角線",
+          "√(4² ＋ 5²) × 2.54 ≈ 16.3 cm"
+        ],
+        [
+          "必要な焦点距離",
+          "180 × 9.2 ÷ 16.3 ≈ 102 mm → 105 mm"
+        ]
+      ],
+      "caption": "対角線の比で焦点距離を換算",
+      "pinned_numbers": [
+        "6 cm × 7 cm",
+        "4 inch × 5 inch",
+        "焦点距離180 mm"
+      ]
     }
   ]
 }

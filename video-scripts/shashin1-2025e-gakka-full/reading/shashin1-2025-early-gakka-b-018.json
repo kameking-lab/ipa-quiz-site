@@ -116,7 +116,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。1000ギガバイトです。",
+      "say": "正解はハ。1テラバイトは1000ギガバイトです。",
       "transform_codes": [
         "label"
       ],
@@ -126,7 +126,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "本問は十進の接頭語で扱い、1テラバイトイコール1000ギガバイトです。二進接頭語によるテビバイトとは表記を区別して扱います。",
+      "say": "ハは「1000ギガバイト」でした。この問題ではテラやギガを10進の単位で使います。テラは10の12乗、ギガは10の9乗です。バイトの数で割り算すると10の3乗、つまり1000ギガバイトです。",
       "transform_codes": [
         "oral_syntax",
         "format",
@@ -140,7 +140,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "情報量の単位は、十進接頭語か二進接頭語かを確認して換算します。",
+      "say": "10進の単位では、1テラバイトは1000ギガバイトです。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -153,7 +153,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "10GB",
-      "error_span": "10GB",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -161,7 +161,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "100GB",
-      "error_span": "100GB",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -177,7 +177,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "10000GB",
-      "error_span": "10000GB",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     }
@@ -202,6 +202,33 @@
       "literal": "=",
       "meaning": "演算、前後関係又は範囲",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "calc",
+      "title": "テラバイトとギガバイト",
+      "rows": [
+        [
+          "1 TB",
+          "10¹²バイト"
+        ],
+        [
+          "1 GB",
+          "10⁹バイト"
+        ],
+        [
+          "換算",
+          "10¹² ÷ 10⁹ ＝ 1000 GB"
+        ]
+      ],
+      "caption": "TBとGBは10進の単位",
+      "pinned_numbers": [
+        "1 TB",
+        "10¹²バイト/TB",
+        "10⁹バイト/GB"
+      ]
     }
   ]
 }

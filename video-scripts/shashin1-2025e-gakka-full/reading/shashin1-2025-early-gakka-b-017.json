@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。測定絞り値に、レンズの主点からフィルム面までの距離を焦点距離で割った値を掛ける式です。",
+      "say": "正解はニ。測定絞り値に、フィルムまでの距離を焦点距離で割った値を掛ける式です。",
       "transform_codes": [
         "label"
       ],
@@ -122,7 +122,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "測定した絞り値に、フィルム面までの距離を焦点距離で割った比を掛けます。接写で主点からフィルム面までの距離が伸びると、実効絞り値が大きくなります。",
+      "say": "ニは「測定絞り値に、レンズの主点からフィルム面までの距離を焦点距離で割った値を掛ける」でした。主点は、レンズで距離を考えるために使う基準点です。接写では、レンズとフィルム面の距離が伸び、面に届く光が少なくなります。距離を焦点距離で割った倍率を測定値に掛けると、実際の暗さに対応する実効絞り値になります。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -133,7 +133,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "接写で使う倍率の比では、主点からフィルム面までの距離が分子です。",
+      "say": "接写では主点からフィルムまでの距離が長くなる分、実効絞り値が大きくなります。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -146,7 +146,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "実効絞り値＝測定絞り値－レンズの焦点距離／レンズの主点からフィルム面までの距離",
-      "error_span": "実効絞り値＝測定絞り値－レンズの焦点距離／レンズの主点からフィルム面までの距離",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -154,7 +154,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "実効絞り値＝測定絞り値×レンズの焦点距離／レンズの主点からフィルム面までの距離",
-      "error_span": "実効絞り値＝測定絞り値×レンズの焦点距離／レンズの主点からフィルム面までの距離",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -162,7 +162,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "実効絞り値＝測定絞り値＋レンズの焦点距離／レンズの主点からフィルム面までの距離",
-      "error_span": "実効絞り値＝測定絞り値＋レンズの焦点距離／レンズの主点からフィルム面までの距離",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -200,6 +200,29 @@
       "literal": "＋",
       "meaning": "足し算",
       "reading": "足す"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "calc",
+      "title": "接写の実効絞り値",
+      "rows": [
+        [
+          "補正する倍率",
+          "主点からフィルム面までの距離 ÷ 焦点距離"
+        ],
+        [
+          "実効絞り値",
+          "測定絞り値 × 補正する倍率"
+        ]
+      ],
+      "caption": "接写で伸びる距離を分子に置く",
+      "pinned_numbers": [
+        "測定絞り値",
+        "主点からフィルム面までの距離",
+        "焦点距離"
+      ]
     }
   ]
 }

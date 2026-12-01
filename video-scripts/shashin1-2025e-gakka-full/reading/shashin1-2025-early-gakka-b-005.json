@@ -113,7 +113,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。エックス線、可視光線、放送用電波の順です。",
+      "say": "正解はニ。波長が短い方からエックス線、可視光線、放送用電波です。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "エックス線は可視光線より短く、放送用電波は可視光線より長いので、この順序になります。波長の大小は、周波数の大小とは逆の順序になります。",
+      "say": "ニは「エックス線、可視光線、放送用電波」でした。波長は、波の山から次の山までの間隔です。目に見える光よりエックス線の波長は短く、放送用電波は長いので、この順になります。",
       "transform_codes": [
         "oral_syntax",
         "format",
@@ -135,7 +135,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "波長が短くなるほど、電磁波の周波数は高くなります。",
+      "say": "短い方から、エックス線、目に見える光、放送用電波と並びます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -148,7 +148,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "放送用電波－可視光線－赤外線",
-      "error_span": "放送用電波－可視光線－赤外線",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -156,7 +156,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "放送用電波－紫外線－可視光線",
-      "error_span": "放送用電波－紫外線－可視光線",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -164,7 +164,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "放送用電波－X線－可視光線",
-      "error_span": "放送用電波－X線－可視光線",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -187,6 +187,28 @@
       "literal": "← →",
       "meaning": "波長の並び順",
       "reading": "短いものから長いものへ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "table",
+      "title": "電磁波の波長の順序",
+      "rows": [
+        [
+          "短い",
+          "X線"
+        ],
+        [
+          "中間",
+          "可視光線"
+        ],
+        [
+          "長い",
+          "放送用電波"
+        ]
+      ],
+      "caption": "波長は波の山から次の山までの間隔"
     }
   ]
 }

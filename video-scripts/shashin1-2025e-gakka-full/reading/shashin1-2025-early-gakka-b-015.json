@@ -113,7 +113,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。反射光式露出計では、被写体の色の違いによって測定値が異なる場合があるという記述です。",
+      "say": "正解はイ。反射光式では被写体の色により測定値が変わる場合がある、という記述です。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "反射光式は被写体から戻る光を測るため、同じ照明でも色や反射率によって測定値が変わります。",
+      "say": "イは「反射光式では被写体の色で測定値が異なる場合がある」でした。同じ光が当たっても、白い物と黒い物では戻る光の量が違います。反射光式は、その戻る光を測ります。ニの「入射光式が輝度を測る」は逆で、入射光式は被写体へ向かって届く光を測ります。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -134,7 +134,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "反射光式は戻る光を、入射光式は被写体に届く光を測ります。",
+      "say": "反射光式は被写体から戻る光、入射光式は被写体へ届く光を測ります。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -155,7 +155,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "反射光式露出計は、照度比を測定するのに適している。",
-      "error_span": "反射光式露出計は、照度比を測定するのに適している。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -163,15 +163,15 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "反射光式露出計は、測定基準値となる反射率が28%である。",
-      "error_span": "反射光式露出計は、測定基準値となる反射率が28%である。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
-      "judgement_span": "入射光式露出計は、被写体の輝度を測定する。",
-      "error_span": "入射光式露出計は、被写体の輝度を測定する。",
+      "judgement_span": "被写体の輝度",
+      "error_span": "被写体の輝度",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     }
@@ -181,6 +181,24 @@
       "literal": "%",
       "meaning": "計量単位",
       "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "compare",
+      "title": "入射光式と反射光式の測定",
+      "rows": [
+        [
+          "反射光式",
+          "被写体からカメラ側へ戻る光"
+        ],
+        [
+          "入射光式",
+          "被写体に届く光"
+        ]
+      ],
+      "caption": "同じ照明でも戻る光は被写体の色で変わり得る"
     }
   ]
 }
