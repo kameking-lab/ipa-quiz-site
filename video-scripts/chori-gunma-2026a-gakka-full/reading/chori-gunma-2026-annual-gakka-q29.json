@@ -107,7 +107,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。植物は、イヌサフラン。有毒物質は、リナマリン。",
+      "say": "正解は2番。イヌサフランとリナマリンの組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "イヌサフランの主な毒はコルヒチンである。リナマリンはキャッサバなどに含まれる。",
+      "say": "2番は、イヌサフランの有毒成分をリナマリンとしています。イヌサフランの主な有毒成分はコルヒチンです。食用かどうか分からない野草は、採って食べないことが大切です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。トリカブトにはアコニチン類の有毒成分があります。",
+      "say": "1番。トリカブトとアコニチンの組合せです。アコニチン類が有毒成分として含まれます。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。じゃがいもの芽や緑色の部分にはチャコニンやソラニンなどが多くなる。",
+      "say": "3番。じゃがいもとチャコニンの組合せです。芽や緑色になった部分で特に注意が必要です。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。未熟なウメの種子などには、青酸配糖体のアミグダリンが含まれる。",
+      "say": "4番。青梅とアミグダリンの組合せです。未熟な梅の種などに含まれます。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "イヌサフランの主な毒はコルヒチンです。",
+      "say": "イヌサフランはコルヒチンと結び付けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -163,7 +163,7 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "トリカブト ― アコニチン",
       "error_span": null,
       "reason_mode": "detailed",
@@ -171,7 +171,7 @@
     },
     {
       "choice_label": "2",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "イヌサフラン ― リナマリン",
       "error_span": "イヌサフラン ― リナマリン",
       "reason_mode": "detailed",
@@ -179,7 +179,7 @@
     },
     {
       "choice_label": "3",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "ジャガイモ ― チャコニン",
       "error_span": null,
       "reason_mode": "detailed",
@@ -187,11 +187,37 @@
     },
     {
       "choice_label": "4",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "青梅 ― アミグダリン",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "植物性自然毒の例",
+      "rows": [
+        [
+          "トリカブト",
+          "アコニチン類"
+        ],
+        [
+          "イヌサフラン",
+          "コルヒチン"
+        ],
+        [
+          "じゃがいも",
+          "チャコニンなど"
+        ],
+        [
+          "青梅",
+          "アミグダリン"
+        ]
+      ],
+      "caption": "種類の分からない野草は食べない",
+      "after_segment": "reason-main"
     }
   ]
 }

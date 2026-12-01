@@ -108,7 +108,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。分類は、圧搾用器具。主な調理器具は、すり鉢、ポテトマッシャー、ミートチョッパー。",
+      "say": "正解は4番。すり鉢などを圧搾用器具とする組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "すり鉢やマッシャーなどは食品を細かくしたりつぶしたりする器具であり、液体をしぼり出す圧搾用の器具とは区別する。",
+      "say": "4番は、すり鉢、ポテトマッシャー、ミートチョッパーを圧搾用としています。すり鉢はすりつぶし、マッシャーは押しつぶし、チョッパーは細かく切ります。圧搾は、押して液体などをしぼり出す操作です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -126,7 +126,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。はかり、温度計、タイマーは量や時間などを計測するために用いる。",
+      "say": "1番。はかり、温度計、タイマーは計量用です。重さ、温度、時間をそれぞれ測ります。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。しゃもじやへらは、材料を混ぜ合わせる操作に用いられる。",
+      "say": "2番。しゃもじ、へら、フライ返しは材料を混ぜたり動かしたりするのに使います。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。粉ふるい、茶こし、シノワは固形物と液体などを分けるために使う。",
+      "say": "3番。粉ふるい、茶こし、シノワは網などでこし分ける器具です。",
       "transform_codes": [
         "label"
       ],
@@ -156,7 +156,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "すり鉢やマッシャーなどは食品を細かくしたりつぶしたりする器具であり、液体をしぼり出す圧搾用の器具とは区別する。",
+      "say": "材料を細かくする道具と、液をしぼり出す道具を分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -164,7 +164,7 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "計量用器具 ― はかり、温度計、タイマー",
       "error_span": null,
       "reason_mode": "detailed",
@@ -172,27 +172,53 @@
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "混合・撹拌用器具 ― しゃもじ、へら、フライ返し",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "ろ過用器具 ― 粉ふるい、茶こし、シノワ",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "圧搾用器具 ― すり鉢、ポテトマッシャー、ミートチョッパー",
       "error_span": "圧搾用器具 ― すり鉢、ポテトマッシャー、ミートチョッパー",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "器具と操作",
+      "rows": [
+        [
+          "計量",
+          "はかり・温度計・タイマー"
+        ],
+        [
+          "混合・かくはん",
+          "しゃもじ・へらなど"
+        ],
+        [
+          "ろ過",
+          "粉ふるい・茶こし・シノワ"
+        ],
+        [
+          "粉砕や磨砕など",
+          "すり鉢・マッシャー・ミートチョッパー"
+        ]
+      ],
+      "caption": "圧搾は液をしぼり出す操作",
+      "after_segment": "reason-main"
     }
   ]
 }

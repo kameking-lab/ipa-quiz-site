@@ -115,7 +115,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "水俣病は、メチル水銀を蓄積した魚介類などを摂取することで発生した。",
+      "say": "4番はメチル水銀です。海に流れ込んだメチル水銀が魚介類にたまり、それを食べた人に水俣病が起きました。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -123,7 +123,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。二酸化硫黄は硫黄酸化物で、四日市ぜんそくに関係する。",
+      "say": "1番。二酸化硫黄は、大気汚染を通じて四日市ぜんそくに関係しました。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。カドミウムの長期摂取はイタイイタイ病の原因となった。",
+      "say": "2番。カドミウムは、イタイイタイ病の原因です。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ダイオキシン類は環境汚染物質だが、水俣病の原因物質はメチル水銀です。",
+      "say": "3番。ダイオキシン類も環境汚染物質ですが、水俣病の原因物質はメチル水銀です。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "水俣病は、メチル水銀を蓄積した魚介類などを摂取することで発生した。",
+      "say": "水俣病は、魚介類を通じて取り込んだメチル水銀と結び付けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -164,7 +164,7 @@
       "verdict": "incorrect",
       "judgement_span": "二酸化硫黄",
       "error_span": "二酸化硫黄",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -172,7 +172,7 @@
       "verdict": "incorrect",
       "judgement_span": "カドミウム",
       "error_span": "カドミウム",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -180,7 +180,7 @@
       "verdict": "incorrect",
       "judgement_span": "ダイオキシン類",
       "error_span": "ダイオキシン類",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -190,6 +190,28 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "水俣病の経路",
+      "rows": [
+        [
+          "排水",
+          "メチル水銀が海へ"
+        ],
+        [
+          "魚介類",
+          "体内に蓄積"
+        ],
+        [
+          "人",
+          "魚介類を食べて取り込む"
+        ]
+      ],
+      "caption": "汚染物質が食物を通じて移る",
+      "after_segment": "reason-main"
     }
   ]
 }

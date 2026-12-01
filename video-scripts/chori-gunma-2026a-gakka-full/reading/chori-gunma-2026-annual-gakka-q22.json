@@ -105,7 +105,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。たんぱく質は、すべてアミノ酸まで分解されてから吸収される。",
+      "say": "正解は3番。全部アミノ酸になってから吸収されるという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "たんぱく質はアミノ酸のほか、二つまたは三つのアミノ酸からなる小さなペプチドとしても小腸で吸収される。",
+      "say": "3番は、たんぱく質が全部アミノ酸に分解されてから吸収されるとしています。小腸は、アミノ酸が2つや3つつながった短いペプチドも取り込めます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -123,7 +123,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。バリン、イソロイシン、フェニルアラニンはいずれも食事からとる必要のある必須アミノ酸です。",
+      "say": "1番。バリン、イソロイシン、フェニルアラニンは、いずれも食事からとる必要がある必須アミノ酸です。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。アミノ酸評定パターンに対して最も不足する必須アミノ酸が第一制限アミノ酸です。",
+      "say": "2番。最も不足するアミノ酸を第1制限アミノ酸と呼ぶ記述です。食品に含まれる量を、必要な量の目安と比べて決めます。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。筋肉や皮膚などの組織のほか、毛髪や爪を構成するケラチンもたんぱく質です。",
+      "say": "4番。筋肉、皮膚、毛髪、爪にたんぱく質が使われるという記述です。毛髪や爪のケラチンもたんぱく質です。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "たんぱく質はアミノ酸のほか、二つまたは三つのアミノ酸からなる小さなペプチドとしても小腸で吸収される。",
+      "say": "たんぱく質は、アミノ酸と短いペプチドの形で吸収されます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,15 +161,15 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "バリン、イソロイシン、フェニルアラニンは、必須アミノ酸である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "たんぱく質の構成アミノ酸のうち、アミノ酸評定パターンに対して最も不足するアミノ酸を第1制限アミノ酸という。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -177,7 +177,7 @@
     },
     {
       "choice_label": "3",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "たんぱく質は、すべてアミノ酸まで分解されてから吸収される。",
       "error_span": "たんぱく質は、すべてアミノ酸まで分解されてから吸収される。",
       "reason_mode": "detailed",
@@ -185,11 +185,33 @@
     },
     {
       "choice_label": "4",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "たんぱく質は、筋肉、皮膚、毛髪、爪など生体の構成成分である。",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "たんぱく質の消化と吸収",
+      "rows": [
+        [
+          "消化",
+          "長いつながりを細かく切る"
+        ],
+        [
+          "単体",
+          "アミノ酸を取り込む"
+        ],
+        [
+          "短いつながり",
+          "2個や3個のペプチドも取り込む"
+        ]
+      ],
+      "caption": "小腸で吸収",
+      "after_segment": "reason-main"
     }
   ]
 }

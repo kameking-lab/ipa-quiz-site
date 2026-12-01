@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。検食は、食品ごとに50グラムずつ清潔な容器にいれ、10度以下で2週間以上保存する。",
+      "say": "正解は3番。検食を10度以下で保存するという記述です。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "検食は原材料と調理済み食品から約50グラムずつ採り、マイナス20度以下で2週間以上保存する。",
+      "say": "3番は、検食を50グラムずつ取り、10度以下で2週間以上保存するとしています。検食は食中毒が疑われるとき、原因を調べるために取っておく食品です。原材料と調理済み食品を約50グラムずつ、マイナス20度以下で2週間以上保存します。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -136,7 +136,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。大量調理施設衛生管理マニュアルの対象は、同じメニューを1回300食以上または1日750食以上提供する施設です。",
+      "say": "1番。同じ献立で1回300食以上か1日750食以上の施設を対象とする記述です。どちらかの食数に達すれば対象になります。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。調理後は、調理終了から2時間以内に食べることが望ましいとされる。",
+      "say": "2番。調理終了後2時間以内の喫食が望ましいという記述です。起算点は調理を終えた時点です。",
       "transform_codes": [
         "label"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。調理済み食品を配送する場合は10度以下または65度以上で管理し、配送時刻などを記録する。",
+      "say": "4番。配送中は10度以下か65度以上で管理するという記述です。調理済み食品の温度に加え、配送の時刻なども記録します。",
       "transform_codes": [
         "format",
         "label",
@@ -168,7 +168,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "検食は原材料と調理済み食品から約50グラムずつ採り、マイナス20度以下で2週間以上保存する。",
+      "say": "検食を保存する温度と、料理を冷やして配送する温度を区別します。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -180,7 +180,7 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "同一メニューを1回300食以上又は1日750食以上提供する調理施設を対象としている。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -188,7 +188,7 @@
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "調理後の食品は、調理終了後から2時間以内に喫食することが望ましい。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -196,7 +196,7 @@
     },
     {
       "choice_label": "3",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "検食は、食品ごとに50ｇずつ清潔な容器にいれ、10℃以下で2週間以上保存する。",
       "error_span": "検食は、食品ごとに50ｇずつ清潔な容器にいれ、10℃以下で2週間以上保存する。",
       "reason_mode": "detailed",
@@ -204,7 +204,7 @@
     },
     {
       "choice_label": "4",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "調理済み食品の配送過程においては、10℃以下又は65℃以上の温度管理を行い、配送時刻の記録を行う。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -226,6 +226,32 @@
       "literal": "−",
       "meaning": "負符号または減算",
       "reading": "マイナス"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "大量調理施設の衛生管理",
+      "rows": [
+        [
+          "対象",
+          "同一メニュー1回300食以上、または1日750食以上"
+        ],
+        [
+          "調理後",
+          "終了から2時間以内の喫食が望ましい"
+        ],
+        [
+          "検食",
+          "約50 g、−20 ℃以下で2週間以上"
+        ],
+        [
+          "配送",
+          "10 ℃以下または65 ℃以上、時刻を記録"
+        ]
+      ],
+      "caption": "段階によって温度の基準が変わる",
+      "after_segment": "reason-main"
     }
   ]
 }

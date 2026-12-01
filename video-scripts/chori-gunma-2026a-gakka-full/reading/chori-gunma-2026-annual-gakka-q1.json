@@ -130,7 +130,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。空欄エーは、精神的。空欄ビーは、社会的。空欄シーは、疾病。",
+      "say": "正解は4番。精神的、社会的、疾病の組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ダブリューエイチオー憲章は、単に病気でないことに加え、身体的、精神的、社会的に良好な状態を健康とします。",
+      "say": "4番は、精神的、社会的、疾病の順です。世界保健機関は、体と心、人や社会との関わりが良好なことを健康と定義します。病気や虚弱がないだけでは足りません。1番。文化的、経済的、低栄養の組合せです。憲章が挙げるのは精神面と社会面で、病気全般について述べています。2番。精神的、経済的、疾病の組合せです。精神的と疾病は合っていますが、真ん中は社会的です。3番。文化的、社会的、低栄養の組合せです。社会的は合っています。残りは精神的と疾病です。",
       "transform_codes": [
         "format",
         "label"
@@ -151,7 +151,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "健康の定義には、体と心の状態だけでなく社会的な状態も含まれます。",
+      "say": "健康の定義では、体、心、社会の3つを見ます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -162,7 +162,7 @@
       "verdict": "incorrect",
       "judgement_span": "文化的 ― 経済的 ― 低栄養",
       "error_span": "文化的 ― 経済的 ― 低栄養",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
@@ -170,7 +170,7 @@
       "verdict": "incorrect",
       "judgement_span": "精神的 ― 経済的 ― 疾病",
       "error_span": "精神的 ― 経済的 ― 疾病",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
@@ -178,7 +178,7 @@
       "verdict": "incorrect",
       "judgement_span": "文化的 ― 社会的 ― 低栄養",
       "error_span": "文化的 ― 社会的 ― 低栄養",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
@@ -220,6 +220,28 @@
       "literal": "~",
       "meaning": "範囲",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "term_list",
+      "title": "憲章の健康の定義",
+      "rows": [
+        [
+          "肉体的",
+          "体の状態"
+        ],
+        [
+          "精神的",
+          "心の状態"
+        ],
+        [
+          "社会的",
+          "人や社会との関わり"
+        ]
+      ],
+      "caption": "病気がないことにとどまらない",
+      "after_segment": "reason-main"
     }
   ]
 }

@@ -113,7 +113,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。90分間以内に中心温度3度以下まで冷却です。",
+      "say": "正解は3番。90分以内に中心温度を3度以下まで急冷です。",
       "transform_codes": [
         "format",
         "label",
@@ -125,7 +125,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "クックチルでは加熱後90分以内に、食品の中心温度を3度以下に急冷する。",
+      "say": "3番は、90分以内に中心温度を3度以下にするという組合せです。クックチルは、調理した料理を急速に冷やして冷蔵し、提供時に再加熱する方式です。冷えにくい中心の温度を確かめます。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -136,7 +136,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。15度はクックチルの最終温度の目安である3度より高い。",
+      "say": "1番。30分以内で中心温度15度以下としています。クックチルで目指す中心温度は、さらに低い3度以下です。",
       "transform_codes": [
         "format",
         "label",
@@ -148,7 +148,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。10度までの冷却は一般の大量調理施設で示される目安の一つだが、クックチルでは中心温度3度以下まで急冷する。",
+      "say": "2番。60分以内で10度以下としています。大量調理の冷却で示されることがある温度ですが、クックチルの目安は中心3度以下です。",
       "transform_codes": [
         "format",
         "label",
@@ -160,7 +160,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。クックチルの目安は120分で0度以下ではなく、90分以内で中心温度3度以下です。",
+      "say": "4番。120分以内で0度以下としています。クックチルの目安は90分以内に3度以下です。",
       "transform_codes": [
         "format",
         "label",
@@ -172,7 +172,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "クックチルでは加熱後90分以内に、食品の中心温度を3度以下に急冷する。",
+      "say": "クックチルの急冷は、90分以内に中心3度以下が目安です。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -219,6 +219,28 @@
       "literal": "℃",
       "meaning": "単位",
       "reading": "度"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "クックチル",
+      "rows": [
+        [
+          "加熱調理",
+          "提供前にまとめて調理"
+        ],
+        [
+          "急冷",
+          "90分以内に中心3 ℃以下"
+        ],
+        [
+          "保管・提供",
+          "冷蔵し、提供時に再加熱"
+        ]
+      ],
+      "caption": "表面温度ではなく中心温度を測る",
+      "after_segment": "reason-main"
     }
   ]
 }

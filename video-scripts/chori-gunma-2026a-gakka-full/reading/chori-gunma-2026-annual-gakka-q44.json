@@ -105,7 +105,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ビタミンなどの栄養素の損失が大きい。",
+      "say": "正解は3番。電子レンジではビタミンなどの損失が大きいという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "短時間かつ少量の水で加熱する場合は、栄養成分の損失が抑えられることもある。",
+      "say": "3番は、電子レンジ調理はビタミンなどを多く失うとしています。短時間で加熱でき、水も少なく済む場合があるので、水に溶ける栄養素などの損失を抑えられることがあります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -123,7 +123,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。電子レンジはマイクロ波のエネルギーが食品中で熱に変わるため、短時間で加熱できる場合が多い。",
+      "say": "1番。食品の内部で熱が発生し効率がよいという記述です。マイクロ波のエネルギーが食品の中で熱に変わります。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。マイクロ波は樹脂など多くの非金属を通過する。加熱に使う容器には電子レンジ対応のものを選ぶ。",
+      "say": "2番。マイクロ波がプラスチックを通るという記述です。容器にはレンジ対応の表示があるものを使います。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。通常の電子レンジ加熱では高温の直火に触れないため、表面に焼き色は付きにくい。",
+      "say": "4番。表面に焦げ目がつかないという記述です。通常のレンジ加熱は、直火などで食品の表面を焼く場合と比べて焼き色が付きにくくなります。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "短時間かつ少量の水で加熱する場合は、栄養成分の損失が抑えられることもある。",
+      "say": "レンジ調理の栄養素の損失は、加熱時間や水の量にもよります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,7 +161,7 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "食品内部での発熱のため、熱効率がよい。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -169,7 +169,7 @@
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "マイクロ波は、プラスチックを通過する。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -177,7 +177,7 @@
     },
     {
       "choice_label": "3",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "ビタミンなどの栄養素の損失が大きい。",
       "error_span": "ビタミンなどの栄養素の損失が大きい。",
       "reason_mode": "detailed",
@@ -185,11 +185,12 @@
     },
     {
       "choice_label": "4",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "表面に焦げ目がつかない。",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
-  ]
+  ],
+  "visuals": []
 }

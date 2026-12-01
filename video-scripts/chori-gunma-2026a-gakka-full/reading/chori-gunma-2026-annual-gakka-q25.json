@@ -105,7 +105,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。飲食店を営もうとする者は、あらかじめ厚生労働大臣の許可を受けなければならない。",
+      "say": "正解は4番。飲食店営業には厚生労働大臣の許可が必要という記述です。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "飲食店営業の許可は、施設所在地を管轄する都道府県知事などが行う。",
+      "say": "4番は、飲食店を営む際に厚生労働大臣の許可が必要としています。営業の前に許可が必要な点は合っています。許可するのは、店の所在地を管轄する都道府県知事などです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -123,7 +123,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。食肉製品を製造する一定の施設には専任の食品衛生管理者を置く必要があります。",
+      "say": "1番。食肉製品の製造施設ごとに専任の食品衛生管理者を置くという記述です。この製造業は専任の管理者を置く対象です。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。医師は食中毒患者等を診断したとき、直ちに最寄りの保健所長へ届け出る。",
+      "say": "2番。食中毒と診断した医師が最寄りの保健所長に届けるという記述です。診断後、直ちに届け出ます。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。食品等事業者は安全性を確保するため、衛生に関する知識、技術の習得に努める。",
+      "say": "3番。食品等事業者が安全のため知識や技術を学ぶという記述です。事業者自身が食品の安全性を確保する責任を負います。",
       "transform_codes": [
         "format",
         "label"
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "飲食店営業の許可は、施設所在地を管轄する都道府県知事などが行う。",
+      "say": "飲食店の営業許可は、店の所在地を管轄する機関が扱います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -162,7 +162,7 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "食肉製品を製造する営業者は、施設ごとに専任の食品衛生管理者を置かなければならない。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -170,7 +170,7 @@
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "食中毒の患者であると診断した医師は、直ちに最寄りの保健所長にその旨を届出なければならない。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -178,7 +178,7 @@
     },
     {
       "choice_label": "3",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "食品等事業者は、自らの責任において安全性を確保するため、知識および技術の習得に努めなければならない。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -186,11 +186,33 @@
     },
     {
       "choice_label": "4",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "飲食店を営もうとする者は、あらかじめ厚生労働大臣の許可を受けなければならない。",
       "error_span": "飲食店を営もうとする者は、あらかじめ厚生労働大臣の許可を受けなければならない。",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "食品衛生法の役割",
+      "rows": [
+        [
+          "食品を扱う事業者",
+          "安全性の確保に努める"
+        ],
+        [
+          "食中毒と診断した医師",
+          "直ちに最寄りの保健所長へ届出"
+        ],
+        [
+          "飲食店の営業許可",
+          "施設所在地の都道府県知事など"
+        ]
+      ],
+      "caption": "誰が行うかを整理",
+      "after_segment": "reason-main"
     }
   ]
 }

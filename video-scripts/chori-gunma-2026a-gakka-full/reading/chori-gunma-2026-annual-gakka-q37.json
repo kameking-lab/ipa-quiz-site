@@ -115,7 +115,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。食品群は、牛乳。基準値は、50ベクレル毎キログラム。",
+      "say": "正解は2番。牛乳が50ベクレル毎キログラムの組合せです。",
       "transform_codes": [
         "format",
         "label",
@@ -127,7 +127,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "食品衛生法に基づく牛乳の放射性セシウムの基準値は50ベクレル毎キログラムです。",
+      "say": "2番は、牛乳の放射性セシウムの基準値を50ベクレル毎キログラムとしています。ベクレルは放射性物質が変化を起こす回数を表す単位で、ここでは食品1キログラム当たりの値を見ます。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -138,7 +138,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。飲料水の基準値は10ベクレル毎キログラムです。",
+      "say": "1番。飲料水を100としています。飲料水の基準値は10ベクレル毎キログラムです。",
       "transform_codes": [
         "format",
         "label",
@@ -150,7 +150,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。一般食品の基準値は100ベクレル毎キログラムです。",
+      "say": "3番。一般食品を10としています。一般食品の基準値は100ベクレル毎キログラムです。",
       "transform_codes": [
         "format",
         "label",
@@ -162,7 +162,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。乳児用食品の基準値は50ベクレル毎キログラムです。",
+      "say": "4番。乳児用食品を10としています。乳児用食品は牛乳と同じ50ベクレル毎キログラムです。",
       "transform_codes": [
         "format",
         "label",
@@ -174,7 +174,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "放射性セシウムの基準値は、飲料水、牛乳、乳児用食品、一般食品で区分されています。",
+      "say": "牛乳と乳児用食品は50、飲料水は10、一般食品は100ベクレル毎キログラムです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "飲料水 ― 100Bq/kg",
       "error_span": "飲料水 ― 100Bq/kg",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "一般食品 ― 10Bq/kg",
       "error_span": "一般食品 ― 10Bq/kg",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -209,7 +209,7 @@
       "verdict": "incorrect",
       "judgement_span": "乳児用食品 ― 10Bq/kg",
       "error_span": "乳児用食品 ― 10Bq/kg",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
   ],
@@ -218,6 +218,32 @@
       "literal": "Bq/kg",
       "meaning": "単位",
       "reading": "ベクレル毎キログラム"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "放射性セシウムの基準",
+      "rows": [
+        [
+          "飲料水",
+          "10 Bq/kg"
+        ],
+        [
+          "牛乳",
+          "50 Bq/kg"
+        ],
+        [
+          "一般食品",
+          "100 Bq/kg"
+        ],
+        [
+          "乳児用食品",
+          "50 Bq/kg"
+        ]
+      ],
+      "caption": "食品の区分ごとに定められる",
+      "after_segment": "reason-main"
     }
   ]
 }

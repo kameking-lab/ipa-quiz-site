@@ -109,7 +109,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。菓子、嗜好飲料です。",
+      "say": "正解は4番。菓子と嗜好飲料です。",
       "transform_codes": [
         "format",
         "label"
@@ -120,7 +120,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "菓子や嗜好飲料は食事を楽しむ要素として、コマを回すひもで表される。",
+      "say": "4番の菓子と嗜好飲料は、コマを回すひもで表します。食事バランスガイドでは、菓子や好みで飲む飲み物は、食事とは分けて適度に楽しむものとしています。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -128,7 +128,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。主食はコマの本体を構成する料理区分です。",
+      "say": "1番。主食は、ご飯などを表すコマ本体の区分です。",
       "transform_codes": [
         "label"
       ],
@@ -138,7 +138,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。副菜は野菜などを主材料とする料理区分で、コマの本体に描かれる。",
+      "say": "2番。副菜は、野菜などを使う料理を表すコマ本体の区分です。",
       "transform_codes": [
         "label"
       ],
@@ -148,7 +148,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。果物はコマの下部に示される料理区分の一つです。",
+      "say": "3番。果物は、コマ本体の下の方に描かれます。",
       "transform_codes": [
         "label"
       ],
@@ -158,7 +158,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "菓子や嗜好飲料は食事を楽しむ要素として、コマを回すひもで表される。",
+      "say": "コマのひもは菓子や嗜好飲料、軸は水やお茶です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -177,7 +177,7 @@
       "verdict": "incorrect",
       "judgement_span": "副菜",
       "error_span": "副菜",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -195,6 +195,28 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "食事バランスガイド",
+      "rows": [
+        [
+          "コマ本体",
+          "主食・副菜・主菜・牛乳乳製品・果物"
+        ],
+        [
+          "軸",
+          "水やお茶"
+        ],
+        [
+          "ひも",
+          "菓子や嗜好飲料"
+        ]
+      ],
+      "caption": "描かれる場所に意味がある",
+      "after_segment": "reason-main"
     }
   ]
 }

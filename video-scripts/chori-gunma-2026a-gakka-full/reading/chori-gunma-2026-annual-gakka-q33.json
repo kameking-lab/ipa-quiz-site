@@ -113,7 +113,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ハサップによる衛生管理を行うことで、実施状況の記録や保存を省略することができる。",
+      "say": "正解は4番。実施状況の記録と保存を省略できるという記述です。",
       "transform_codes": [
         "format",
         "label"
@@ -124,7 +124,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "衛生管理を実施した状況は記録し、保管して適切に行われたかを検証する。",
+      "say": "4番は、ハサップを使えば実施状況の記録や保存を省けるとしています。ハサップは、食品を作る途中で起こり得る危害を考え、確実に管理する方法です。管理できたか後から確かめるために、記録を作って保存します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -132,7 +132,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ハサップは宇宙飛行士の食品の安全を確保する必要性などから開発された。",
+      "say": "1番。宇宙食の安全を守るために開発されたという記述です。食品事故を未然に防ぐ目的で使われました。",
       "transform_codes": [
         "format",
         "label"
@@ -143,7 +143,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ハサップに基づく衛生管理では、コーデックスの7原則に沿い、衛生管理計画を作る。",
+      "say": "2番。コーデックスの7原則を使って計画を作るという記述です。危害の分析や管理方法の決定は、その原則に入ります。",
       "transform_codes": [
         "format",
         "label"
@@ -154,7 +154,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。小規模事業者などは、業界団体の手引書を使って規模や業種に応じた衛生管理を行える。",
+      "say": "3番。手引書を使えるという記述です。小規模な事業者などは、業界ごとの手引書を参考にして取り組めます。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "衛生管理の記録は、計画どおり実施できたかを振り返るために使います。",
+      "say": "衛生管理は計画し、実施し、その結果を記録します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -172,7 +172,7 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "宇宙食の安全確保のために開発された食品衛生管理システムである。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -180,7 +180,7 @@
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "「ＨACCＰに基づく衛生管理」では、コーデックスのＨACCＰ7原則に従って衛生管理計画を作成する。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -188,7 +188,7 @@
     },
     {
       "choice_label": "3",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "「ＨACCＰの考え方を取り入れた衛生管理」では、手引書を参考に、比較的容易に取り組むことができる。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -196,7 +196,7 @@
     },
     {
       "choice_label": "4",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "ＨACCＰによる衛生管理を行うことで、実施状況の記録や保存を省略することができる。",
       "error_span": "ＨACCＰによる衛生管理を行うことで、実施状況の記録や保存を省略することができる。",
       "reason_mode": "detailed",
@@ -213,6 +213,28 @@
       "literal": "HACCP7",
       "meaning": "英字・略号",
       "reading": "エイチ、エー、シー、シー、ピー、7"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "ハサップの基本",
+      "rows": [
+        [
+          "計画",
+          "危害と管理方法を整理"
+        ],
+        [
+          "実施",
+          "決めた方法で管理"
+        ],
+        [
+          "記録",
+          "実施状況を保存して検証"
+        ]
+      ],
+      "caption": "記録が計画の見直しに役立つ",
+      "after_segment": "reason-main"
     }
   ]
 }

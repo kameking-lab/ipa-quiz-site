@@ -109,7 +109,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。死亡率、粗死亡率、は、人口1000人に対する年間の死亡数のことである。",
+      "say": "正解は2番。人口千人当たりの年間死亡数です。",
       "transform_codes": [
         "format",
         "label"
@@ -120,7 +120,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "年間の死亡数を人口1000人当たりで表したのが粗死亡率です。",
+      "say": "2番は、粗死亡率を人口千人当たりの年間死亡数とする説明です。年齢構成による補正をせず、総人口を基準にした率です。",
       "transform_codes": [
         "format"
       ],
@@ -130,7 +130,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。令和6年の死亡数は悪性新生物が第1位で、心疾患が第2位だった。",
+      "say": "1番。心疾患が1位で老衰が2位としています。令和6年は悪性新生物が1位、心疾患が2位でした。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。乳児死亡率は出生1000人に対する生後1年未満の死亡数を示します。",
+      "say": "3番。3歳未満の死亡を数えるとしています。乳児死亡率は出生千人当たりの1歳未満の死亡です。",
       "transform_codes": [
         "format",
         "label"
@@ -151,7 +151,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。合計特殊出生率の計算には15から49歳の女性の年齢別出生率を用います。",
+      "say": "4番。20歳から49歳を合計するという説明です。合計特殊出生率は15歳から49歳の年齢別出生率を使います。",
       "transform_codes": [
         "format",
         "label",
@@ -163,7 +163,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "年間の死亡数を人口1000人当たりで表したのが粗死亡率です。",
+      "say": "粗死亡率と乳児死亡率では、分母が違います。",
       "transform_codes": [
         "format"
       ],
@@ -214,6 +214,24 @@
       "literal": "〜",
       "meaning": "範囲",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "死亡率を比べる",
+      "rows": [
+        [
+          "粗死亡率",
+          "人口1,000人当たりの年間死亡数"
+        ],
+        [
+          "乳児死亡率",
+          "出生1,000人当たりの1歳未満の死亡数"
+        ]
+      ],
+      "caption": "何を基準にするかを確認",
+      "after_segment": "reason-main"
     }
   ]
 }

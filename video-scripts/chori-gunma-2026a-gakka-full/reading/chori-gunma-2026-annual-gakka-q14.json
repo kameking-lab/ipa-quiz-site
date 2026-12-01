@@ -116,7 +116,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "コレステロールは一般的な栄養成分表示で義務付けられる5項目に含まれない。",
+      "say": "3番のコレステロールは、一般消費者向けの加工食品などに義務付けられた栄養成分表示の5項目に入りません。脂質の量とは別の項目です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -124,7 +124,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。熱量は一般の消費者向け加工食品等の栄養成分表示で必須の項目です。",
+      "say": "1番。熱量は、食品から得られるエネルギーを示す義務項目です。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。脂質は栄養成分表示の義務項目です。",
+      "say": "2番。脂質は、栄養成分表示が義務付けられた項目です。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。たんぱく質は栄養成分表示の義務項目です。",
+      "say": "4番。たんぱく質の量も、表示する必要があります。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "コレステロールは一般的な栄養成分表示で義務付けられる5項目に含まれない。",
+      "say": "熱量、たんぱく質、脂質、炭水化物、食塩相当量を押さえます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -162,15 +162,15 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "熱量（エネルギー）",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "脂質",
       "error_span": null,
       "reason_mode": "brief",
@@ -178,7 +178,7 @@
     },
     {
       "choice_label": "3",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "コレステロール",
       "error_span": "コレステロール",
       "reason_mode": "detailed",
@@ -186,11 +186,33 @@
     },
     {
       "choice_label": "4",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "たんぱく質",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "term_list",
+      "title": "表示が義務の5項目",
+      "rows": [
+        [
+          "エネルギー",
+          "熱量"
+        ],
+        [
+          "主要栄養素",
+          "たんぱく質・脂質・炭水化物"
+        ],
+        [
+          "ナトリウム",
+          "食塩相当量で表示"
+        ]
+      ],
+      "caption": "対象は一般消費者向け加工食品など",
+      "after_segment": "reason-main"
     }
   ]
 }

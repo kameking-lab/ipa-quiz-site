@@ -109,7 +109,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。寄生虫は、サルコシスティスフェアリー。主な原因食品は、馬肉。",
+      "say": "正解は4番。サルコシスティス・フェアリーと馬肉の組合せです。",
       "transform_codes": [
         "format",
         "label"
@@ -120,7 +120,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "馬肉に寄生したサルコシスティスフェアリーは、馬刺しなどの食中毒の原因になる。",
+      "say": "4番は、サルコシスティス・フェアリーと馬肉の組合せです。馬肉にいることがある寄生虫で、馬刺しなどに関係した食中毒が報告されています。",
       "transform_codes": [
         "format"
       ],
@@ -130,7 +130,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。採取した魚介のうち、アニサキスは主に海産魚やイカに寄生する。",
+      "say": "1番。アニサキスの原因食品をフナやコイとしています。主に海の魚やイカに寄生します。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。エキノコックスは、感染したキツネなどの便に由来する虫卵が口に入ることで感染する。",
+      "say": "2番。エキノコックスの原因をアジやイカとしています。主にキツネなどの便に由来する虫卵を口から取り込むことで感染します。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。クドアセプテンプンクタータによる食中毒は主にヒラメの生食に関連する。",
+      "say": "3番。クドア・セプテンプンクタータの原因を野菜としています。主に生のヒラメに関係します。",
       "transform_codes": [
         "format",
         "label"
@@ -161,7 +161,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "馬肉に寄生したサルコシスティスフェアリーは、馬刺しなどの食中毒の原因になる。",
+      "say": "寄生虫ごとに、関係する食品を区別します。",
       "transform_codes": [
         "format"
       ],
@@ -200,6 +200,32 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "寄生虫と感染に関わる食品など",
+      "rows": [
+        [
+          "サルコシスティス・フェアリー",
+          "馬肉"
+        ],
+        [
+          "アニサキス",
+          "海産魚やイカ"
+        ],
+        [
+          "エキノコックス",
+          "キツネなどの便に由来する虫卵"
+        ],
+        [
+          "クドア",
+          "生のヒラメ"
+        ]
+      ],
+      "caption": "食材と感染経路を照合",
+      "after_segment": "reason-main"
     }
   ]
 }

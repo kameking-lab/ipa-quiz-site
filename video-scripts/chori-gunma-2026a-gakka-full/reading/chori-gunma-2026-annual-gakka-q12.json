@@ -107,7 +107,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。分類は、茎菜類。種類は、きゅうり、さやいんげん。",
+      "say": "正解は4番。きゅうりとさやいんげんを茎菜類とする組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "きゅうりやさやいんげんは果実やさやを食べる果菜類です。",
+      "say": "4番は、きゅうりとさやいんげんを茎菜類に入れています。食べるのは茎ではなく果実やさやですから、果菜類です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ほうれん草やキャベツは主に葉を食べる葉菜類です。",
+      "say": "1番。ほうれん草とキャベツは、主に葉を食べる葉菜類です。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。かぶやごぼうは根の部分を主として食べる根菜類に分類される。",
+      "say": "2番。かぶとごぼうは、主に根の部分を食べる根菜類です。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。なすやかぼちゃは果実を食べる果菜類です。",
+      "say": "3番。なすとかぼちゃは、果実を食べる果菜類です。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "きゅうりやさやいんげんは果実やさやを食べる果菜類です。",
+      "say": "野菜は、普段どの部分を食べるかで分類できます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -163,23 +163,23 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "葉菜類 ― ほうれん草、キャベツ",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "根菜類 ― かぶ、ごぼう",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "果菜類 ― なす、かぼちゃ",
       "error_span": null,
       "reason_mode": "brief",
@@ -187,11 +187,37 @@
     },
     {
       "choice_label": "4",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "茎菜類 ― きゅうり、さやいんげん",
       "error_span": "茎菜類 ― きゅうり、さやいんげん",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "野菜の分類",
+      "rows": [
+        [
+          "葉菜類",
+          "ほうれん草、キャベツ"
+        ],
+        [
+          "根菜類",
+          "かぶ、ごぼう"
+        ],
+        [
+          "果菜類",
+          "なす、かぼちゃ、きゅうりなど"
+        ],
+        [
+          "茎菜類",
+          "アスパラガスなど"
+        ]
+      ],
+      "caption": "食べる部位が分類の手掛かり",
+      "after_segment": "reason-main"
     }
   ]
 }

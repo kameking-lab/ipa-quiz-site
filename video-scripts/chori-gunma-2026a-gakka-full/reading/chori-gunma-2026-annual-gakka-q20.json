@@ -106,7 +106,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。胃腸のぜん動運動は、物理的消化である。",
+      "say": "正解は2番。胃腸のぜん動運動は物理的消化です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "胃腸のぜん動運動は食物を混ぜたり送り出したりする物理的な働きです。",
+      "say": "2番は、ぜん動運動を物理的消化としています。胃腸の壁が順に縮んで広がり、食べ物を混ぜたり先へ送ったりします。食物を動かして消化を助ける働きです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -124,7 +124,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。そしゃくは歯や舌で食物を砕き、だ液と混ぜる物理的な消化です。",
+      "say": "1番。そしゃくを生物的消化としています。歯で食べ物を砕くのは物理的消化です。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。消化酵素が栄養素を分解するのは化学的消化です。",
+      "say": "3番。消化酵素による分解を生物的消化としています。酵素で分子を小さくするのは化学的消化です。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。腸内細菌による発酵は微生物の働きであり、そしゃくのような物理的消化とは異なる。",
+      "say": "4番。腸内細菌による発酵を物理的消化としています。これは微生物の働きです。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "胃腸のぜん動運動は食物を混ぜたり送り出したりする物理的な働きです。",
+      "say": "動きで変える物理的消化と、酵素で分解する化学的消化を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -181,7 +181,7 @@
       "verdict": "incorrect",
       "judgement_span": "消化液（消化酵素）による栄養素の分解は、生物的消化である。",
       "error_span": "消化液（消化酵素）による栄養素の分解は、生物的消化である。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -191,6 +191,28 @@
       "error_span": "腸内細菌による発酵は、物理的消化である。",
       "reason_mode": "detailed",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "消化に関わる働き",
+      "rows": [
+        [
+          "物理的",
+          "かむ、混ぜる、送る"
+        ],
+        [
+          "化学的",
+          "消化酵素で分解"
+        ],
+        [
+          "生物的",
+          "腸内細菌による発酵"
+        ]
+      ],
+      "caption": "何が働くかで分類",
+      "after_segment": "reason-main"
     }
   ]
 }

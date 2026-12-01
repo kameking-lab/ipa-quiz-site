@@ -106,7 +106,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。土鍋は、熱伝導率が高いので温まりやすく、すぐに冷める。",
+      "say": "正解は4番。土鍋は熱伝導率が高くすぐ冷めるという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "土鍋は金属より熱伝導率が低く、厚みもあるため、一度温まると冷めにくい。",
+      "say": "4番は、土鍋は熱を伝えやすくすぐ冷めるとしています。土鍋は金属より熱を伝えにくく、厚みもあるので、温まるまでに時間がかかり、一度温まると冷めにくくなります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -124,7 +124,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。比熱が小さくても、鍋を厚くして質量を増やすと熱容量が大きくなる。",
+      "say": "1番。比熱の小さい材料を厚くするという記述です。同じ材料なら厚くして重さを増やすと、鍋全体に蓄えられる熱は増えます。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。中華鍋は形状と火力の使い分けにより、炒める、揚げる、煮るなどに使える。",
+      "say": "2番。中華鍋で汁物や煮物、揚げ物、炒め物ができるという記述です。深さや曲面を生かして使い分けられます。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。アルミニウムはステンレス鋼より熱を伝えやすい。",
+      "say": "3番。アルミニウムはステンレスより熱が伝わりやすいという記述です。アルミニウムの方が熱伝導率は高くなります。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "土鍋は金属より熱伝導率が低く、厚みもあるため、一度温まると冷めにくい。",
+      "say": "熱の伝わりやすさと、鍋が蓄える熱の量を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -162,7 +162,7 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "比熱の小さい材料で冷めにくい鍋をつくるには、厚手にするとよい。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -170,7 +170,7 @@
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "中華鍋は、1 つで汁物、煮物、揚げ物、炒め物まで使える万能鍋である。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -178,19 +178,20 @@
     },
     {
       "choice_label": "3",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "アルミニウム鍋は、ステンレス鍋と比べて熱伝導率が高い。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "土鍋は、熱伝導率が高いので温まりやすく、すぐに冷める。",
       "error_span": "土鍋は、熱伝導率が高いので温まりやすく、すぐに冷める。",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
     }
-  ]
+  ],
+  "visuals": []
 }
