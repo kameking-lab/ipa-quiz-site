@@ -1,0 +1,139 @@
+{
+  "question_id": "zenkou-pc-2025-second-gakka-II-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/50pc_kekka.pdf#page=35",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/50pc_kekka.pdf#page=40"
+  },
+  "original": {
+    "prompt": "横6000ピクセル、縦8000ピクセルの画像を600dpiの印刷能力を持つプリンタで印刷した場合、横のサイズは何cmになるか答えなさい。ただし１インチは2.54cmとする。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "25.4"
+  },
+  "segments": [
+    {
+      "id": "q26.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問26。表計算。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q26.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "横6000ピクセル、縦8000ピクセルの画像を600 ディーピーアイの印刷能力を持つプリンタで印刷した場合、横のサイズは何cmになるか答えなさい。ただし1インチは2点54cmとする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null,
+      "pause_after_seconds": 0.6
+    },
+    {
+      "id": "q26.03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "求められた答えを言ってください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q26.04",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "公式の解答は、25点4センチメートル。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q26.05",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "答えは25点4センチメートルです。横幅は6000ピクセルです。600ディーピーアイなので、1インチに600ピクセルを並べます。6000を600で割って10インチです。1インチを2点54センチメートルとして10倍します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q26.06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "画像の横幅だけを使い、印刷の密度で割って単位を換えます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "ask": {
+    "text": "求められた答えを言ってください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "visuals": [
+    {
+      "after_segment": "q26.05",
+      "kind": "calc",
+      "title": "表計算",
+      "pinned_numbers": [
+        [
+          "画像の横幅",
+          "6,000ピクセル"
+        ],
+        [
+          "印刷解像度",
+          "600 dpi"
+        ],
+        [
+          "1インチ",
+          "2.54 cm"
+        ]
+      ],
+      "rows": [
+        [
+          "インチ幅",
+          "6,000 ÷ 600 = 10インチ"
+        ],
+        [
+          "センチメートル幅",
+          "10 × 2.54 = 25.4 cm"
+        ]
+      ],
+      "progressive": true,
+      "caption": "画像の横幅だけを使い、印刷の密度で割って単位を換えます"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "＝",
+      "meaning": "等式",
+      "reading": "イコール"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "かける"
+    }
+  ]
+}

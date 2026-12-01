@@ -1,0 +1,158 @@
+{
+  "question_id": "zenkou-pc-2025-second-gakka-I-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/50pc_kekka.pdf#page=22",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/50pc_kekka.pdf#page=28"
+  },
+  "original": {
+    "prompt": "次の仕様を持つハードディスク装置の全記憶容量［GB］を計算しなさい。ただし、1GB＝1,000MB、1MB＝1,000kB、1kB＝1,000Bとする。\n平均シークタイム：25 ms\nシリンダ数／ディスク：5,000\nトラック数／シリンダ：４\nセクタ数／トラック：2,000\nバイト数／セクタ：500",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "20"
+  },
+  "segments": [
+    {
+      "id": "q13.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。データベース。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の仕様を持つハードディスク装置の全記憶容量［ジービー］を計算しなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null,
+      "pause_after_seconds": 0.6
+    },
+    {
+      "id": "q13.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ただし、1ギガバイトイコール1000メガバイト、1メガバイトイコール1000 キロバイト、1 キロバイトイコール1点0、0、0、ビー、とする。平均シークタイム、25ミリ秒。シリンダ数またはディスク、5000。トラック数またはシリンダ、4。セクタ数またはトラック、2000。バイト数またはセクタ、500。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null,
+      "pause_after_seconds": 0.6
+    },
+    {
+      "id": "q13.04",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "求められた答えを言ってください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.05",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "公式の解答は、20ギガバイト。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.06",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "答えは20ギガバイトです。シリンダは5000、各シリンダにトラックが4本あります。各トラックに2000セクタあり、1セクタは500バイトです。記憶の区画を小さい単位まで順に数えて、5000かける4かける2000かける500です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.07",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "容量は区画の総数で決まり、データを探す時間は容量の計算に使いません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "ask": {
+    "text": "求められた答えを言ってください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "visuals": [
+    {
+      "after_segment": "q13.06",
+      "kind": "calc",
+      "title": "データベース",
+      "pinned_numbers": [
+        [
+          "シリンダ数",
+          "5,000"
+        ],
+        [
+          "トラック数／シリンダ",
+          "4"
+        ],
+        [
+          "セクタ数／トラック",
+          "2,000"
+        ],
+        [
+          "バイト数／セクタ",
+          "500"
+        ]
+      ],
+      "rows": [
+        [
+          "全容量",
+          "5,000 × 4 × 2,000 × 500 = 20,000,000,000バイト"
+        ],
+        [
+          "容量の換算",
+          "20,000,000,000 ÷ 1,000,000,000 = 20 GB"
+        ]
+      ],
+      "progressive": true,
+      "caption": "容量は区画の総数で決まり、データを探す時間は容量の計算に使いません"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "＝",
+      "meaning": "等式",
+      "reading": "イコール"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "かける"
+    }
+  ]
+}
