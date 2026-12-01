@@ -1,0 +1,306 @@
+{
+  "question_id": "shika-ishi-2024-annual-mondai-d-q29",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-02d_01.pdf#page=23",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-02seitou.pdf#page=2"
+  },
+  "original": {
+    "prompt": "診察室血圧で成人におけるⅡ度高血圧に分類されるのはどれか。2 つ選べ。収縮期血圧　/　拡張期血圧（mmHg）",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "150     /      85"
+      },
+      {
+        "label_official": "b",
+        "text": "150     /      105"
+      },
+      {
+        "label_official": "c",
+        "text": "155     /      98"
+      },
+      {
+        "label_official": "d",
+        "text": "165     /      95"
+      },
+      {
+        "label_official": "e",
+        "text": "165     /      115"
+      }
+    ],
+    "answer_official_label": [
+      "b",
+      "d"
+    ]
+  },
+  "ask": {
+    "text": "診察室血圧で成人について、当てはまるものを2つ選べ。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q29.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問29。診察室血圧で成人。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q29.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "診察室血圧で成人におけるローマ数字2度高血圧に分類されるのはどれか。2 つ選べ。収縮期血圧毎拡張期血圧、mmHg。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q29.03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー番。85分の150。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "a",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q29.04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー番。105分の150。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "b",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q29.05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー番。98分の155。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "c",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q29.06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー番。95分の165。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "d",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q29.07",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー番。115分の165。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "e",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q29.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "診察室血圧で成人について、当てはまるものを2つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q29.09",
+      "role": "reveal",
+      "source_ref": "choices[b]",
+      "say": "正解は、ビー番、105分の150。ディー番、95分の165。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "q29.10",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "ビー番は、105分の150という内容でした。拡張期105mmHgがローマ数字2度に当たる。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "q29.11",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "ディー番は、95分の165という内容でした。収縮期165mmHgがローマ数字2度に当たる。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "q29.12",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エー番は、85分の150という内容でした。85分の150はローマ数字2度に達していない。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "q29.13",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シー番は、98分の155という内容でした。98分の155はローマ数字2度に達していない。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "q29.14",
+      "role": "reason",
+      "source_ref": "choices[e]",
+      "say": "イー番は、115分の165という内容でした。拡張期115mmHgはローマ数字2度より高い区分となる。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "q29.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ローマ数字2度高血圧は、収縮期160から179mmHgまたは拡張期100から109mmHgに対応する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "150     /      85",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q29.12"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "correct",
+      "judgement_span": "150     /      105",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q29.10"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "155     /      98",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q29.13"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "correct",
+      "judgement_span": "165     /      95",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q29.11"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "incorrect",
+      "judgement_span": "165     /      115",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q29.14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q29.10",
+        "q29.11",
+        "q29.12",
+        "q29.13"
+      ],
+      "kind": "compare",
+      "title": "診察室血圧で成人",
+      "rows": [
+        [
+          "b番",
+          "拡張期105mmHgがII度に当たる"
+        ],
+        [
+          "d番",
+          "収縮期165mmHgがII度に当たる"
+        ],
+        [
+          "a番",
+          "150/85はII度に達していない"
+        ],
+        [
+          "c番",
+          "155/98はII度に達していない"
+        ]
+      ],
+      "active": {
+        "q29.10": 0,
+        "q29.11": 1,
+        "q29.12": 2,
+        "q29.13": 3
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "設問と解説の参照資料",
+      "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp240424-02.html"
+    }
+  ]
+}
