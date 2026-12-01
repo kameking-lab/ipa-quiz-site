@@ -31,7 +31,7 @@
     "answer_official_label": "2"
   },
   "ask": {
-    "text": "標高と高低差を求める水準測量について、最も適当ものを1つ選んでください。",
+    "text": "標高や土地の高低差を測る方法として、最も適当なものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -40,7 +40,7 @@
       "id": "q32.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問32。標高と高低差を求める水準測量。",
+      "say": "問32。測量の方法。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -104,7 +104,7 @@
       "id": "q32.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "標高と高低差を求める水準測量について、最も適当ものを1つ選んでください。",
+      "say": "標高や土地の高低差を測る方法として、最も適当なものを一つ選んでください。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -137,7 +137,7 @@
       "id": "q32.reason2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "水準測量では、基準点からの高低差を順に測り、対象点の標高を求める。",
+      "say": "標高は、基準となる高さからどれだけ高いかを表します。水準測量では、高さの分かっている場所から出発します。途中の高低差を順に測り、求めたい点の標高を出します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -256,5 +256,35 @@
       "covered_by": "q32.reason8"
     }
   ],
-  "display_title": "問32。標高と高低差を求める水準測量。"
+  "display_title": "問32。測量の方法。",
+  "visuals": [
+    {
+      "after_segment": [
+        "q32.reason2",
+        "q32.reason4",
+        "q32.reason6",
+        "q32.reason8"
+      ],
+      "kind": "compare",
+      "title": "測量方法と目的",
+      "rows": [
+        [
+          "距離測量",
+          "2点間の距離"
+        ],
+        [
+          "水準測量",
+          "高低差と標高"
+        ],
+        [
+          "平板測量",
+          "現地で地物の位置を図面に写す"
+        ],
+        [
+          "トラバース測量",
+          "距離と角度を順につないで位置を求める"
+        ]
+      ]
+    }
+  ]
 }
