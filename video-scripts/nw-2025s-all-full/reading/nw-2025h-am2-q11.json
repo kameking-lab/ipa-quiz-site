@@ -1,6 +1,6 @@
 {
   "question_id": "nw-2025h-am2-q11",
-  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
   "source": {
     "paper_url": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2025h07_1/2025h07h_nw_am2_qs.pdf",
     "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_nw_am2_ans.pdf",
@@ -27,7 +27,7 @@
         "text": "TIME-WAIT"
       }
     ],
-    "answer_official_label": "イ"
+    "answer_official_label": "ア"
   },
   "ask": {
     "text": "TCP の通信において、サーバがクライアントから要求を受けて3ウェイハンドシェイクを用いた TCP コネクションを確立するとき、サーバが SYN フラグの付いたパケットを受け付けるのはどの状態のときか。",
@@ -133,20 +133,20 @@
     {
       "id": "reveal-1",
       "role": "reveal",
-      "source_ref": "choices[イ]",
-      "say": "正本データの正答欄はイ、シンリシーブドですが、公式解答と一致しません。公式解答はア、リッスンです。",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。リッスンです。",
       "transform_codes": [
         "label",
         "number_unit",
         "oral_syntax"
       ],
-      "choice_label": "イ"
+      "choice_label": "ア"
     },
     {
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "サーバが最初のシンを受け付ける前は、接続を待つリッスン状態です。受信してシンアックを返すと、シンリシーブドへ移ります。アイピーエー公式解答はアですが、正本データの正答欄はイで食い違っています。",
+      "say": "アは、リッスンでした。リッスンは、サーバが接続の申し込みを待つ状態です。最初の接続要求を受けるのはこの状態です。イのシンリシーブドは、要求を受けたあと、相手の最後の確認を待つ状態です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウのシンセントは、自分から接続を要求し、シンを送った側の状態です。",
+      "say": "ウは、シンセントでした。自分から接続を申し込んだ側が、相手からの返事を待つ状態です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エのタイムウェイトは、接続の終了時に残存パケットなどを考慮して待つ状態です。",
+      "say": "エは、タイムウェイトでした。接続を終える側が、遅れて届く通信などに備えて一定時間待つ状態です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "最初の接続要求を受け付ける待受け状態と、要求を受けた後の状態を区別します。",
+      "say": "サーバが最初の接続要求を受ける前の状態は、リッスンです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -190,20 +190,20 @@
   "explanations": [
     {
       "choice_label": "ア",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "LISTEN",
-      "error_span": "LISTEN",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-1"
       ]
     },
     {
       "choice_label": "イ",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "SYN-RECEIVED",
-      "error_span": null,
-      "reason_mode": "detailed",
+      "error_span": "SYN-RECEIVED",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-1"
       ]
@@ -283,6 +283,31 @@
     {
       "claim": "解説で補足した用語・仕様・判断基準",
       "source": "https://www.rfc-editor.org/rfc/rfc9293.html#section-3.3.2"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "timeline",
+      "title": "接続を待つ側の状態",
+      "rows": [
+        [
+          "接続要求を待つ",
+          "LISTEN"
+        ],
+        [
+          "接続要求を受けた後",
+          "SYN-RECEIVED"
+        ],
+        [
+          "最後の確認を受けた後",
+          "ESTABLISHED"
+        ]
+      ]
     }
   ]
 }

@@ -49,6 +49,11 @@ def main():
     cloud = json.loads(git_show(manifest['brief_revision'], 'ops/video/cloud-units.json'))
     unit = next(u for u in cloud['@kakomon-ai'] if u['unitId'] == 'nw-2025s-all-full')
     held = {q['question_id']: q for q in manifest['held']}
+    released = {entry['question_id']: entry for entry in manifest.get('audit_released', [])}
+    for qid, entry in released.items():
+        text = git_show(entry['source_revision'], entry['data_path'])
+        current = next(q for q in json.loads(text[text.index('[\n'):text.rindex(']') + 1]) if q['id'] == qid)
+        questions[qid] = current
     results = []
     global_failures = []
     if manifest['unitId'] != unit['unitId'] or manifest['channel'] != unit['channelHandle']:
@@ -77,7 +82,7 @@ def main():
             for name in ['question_id', 'source_revision', 'source', 'original', 'ask', 'segments', 'explanations']:
                 require(bool(data.get(name)), '必須項目が空: ' + name)
             require(data['question_id'] == qid, 'question_id不一致')
-            require(data['source_revision'] == revision, 'source_revision不一致')
+            require(data['source_revision'] == released.get(qid, {}).get('source_revision', revision), 'source_revision不一致')
             original = data['original']
             require(original['prompt'] == q['question'], 'original.promptが正本と不一致')
             require(isinstance(original.get('conditions'), list), 'conditionsは配列が必要')
@@ -173,6 +178,13 @@ def main():
                     if key == 'segments' else value
                 ) for key, value in doc.items()
                     if key not in {'explanations', 'visuals', 'imageUrls', 'original_pages'}}
+            if qid in released:
+                prior['source_revision'] = data['source_revision']
+                prior['original']['answer_official_label'] = q['answer']
+                prior.pop('answer_discrepancy', None)
+                for segment in prior['segments']:
+                    if segment['role'] == 'reveal':
+                        segment.update(choice_label=q['answer'], source_ref=f"choices[{q['answer']}]")
             if qid in held:
                 require(data == prior, '保留問の台本が変更された')
             else:
