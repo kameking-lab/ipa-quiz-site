@@ -124,7 +124,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。30です。",
+      "say": "正解は2番。ホスト用の部分が5ビットなので、32個のうち30個を機器に割り当てられます。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "アイピーブイ4の32ビットからネットワーク部の27ビットを引くと、ホスト部は5ビットです。2の5乗でアドレスは32個あります。ネットワークアドレスとブロードキャストアドレスを一つずつ除くため、ホストに使えるのは30個です。",
+      "say": "30台です。条件はアイピーブイ4の住所で、先頭の27ビットがネットワーク部です。住所全体は32ビットなので、機器用の残りは5ビットです。2の5乗は32です。ネットワーク全体を表す住所と、一斉送信の住所を1つずつ外すと30です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -142,7 +142,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。14台は割る28の2の4ひく2であり、割る27のホスト数ではない。",
+      "say": "1番の14は、機器用の部分が4ビットの場合に、16から2を引いた値です。この問では5ビットです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -150,7 +150,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。62台は割る26の2の6ひく2であり、問題のプレフィックスより1ビット広い。",
+      "say": "3番の62は、使い分ける部分が6ビットあれば得られます。今回は32ビットのうち27がすでに決まっています。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -158,7 +158,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。126台は割る25の2の7ひく2であり、割る27では収容できない。",
+      "say": "4番の126は、7ビットで全体128個の場合です。設問の範囲より広くなります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -166,7 +166,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "プレフィックス長でホスト部のビット数を求め、予約される両端のアドレスを除きます。",
+      "say": "住所全体のうち、ネットワークを示す部分を引き、残りのビットで組合せの数を求めます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -185,7 +185,7 @@
       "verdict": "correct",
       "judgement_span": "30",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
@@ -233,6 +233,34 @@
       "source": [
         "https://www.rfc-editor.org/rfc/rfc4632"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "IPv4で機器に割り当てられる数",
+      "caption": "ネットワーク部の27ビットは固定",
+      "rows": [
+        [
+          "機器を区別する部分",
+          "32 − 27 = 5ビット"
+        ],
+        [
+          "住所の総数",
+          "2⁵ = 32個"
+        ],
+        [
+          "機器に割当て可能",
+          "32 − 2 = 30個"
+        ]
+      ],
+      "pinned_numbers": [
+        "192.168.10.96/27",
+        "IPv4は32ビット",
+        "予約する住所は2個"
+      ],
+      "progressive": true,
+      "after_segment": "reason-9"
     }
   ]
 }

@@ -116,7 +116,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。発光素子である半導体レーザの注入電流を変化させると光出力も変化することを利用して、外部変調を行うことができる、という記述です。",
+      "say": "正解は4番。レーザに流す電流を変えるのは、光源そのものを使う直接変調です。",
       "transform_codes": [
         "label"
       ],
@@ -126,7 +126,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "半導体レーザの注入電流を変えて光出力を変化させるのは光源を直接駆動する直接変調。外部変調はレーザの外に設けた光変調器で光強度や位相を変える。",
+      "say": "「半導体レーザの電流を変えて外部変調する」が誤りです。変調とは、情報を送るために光などの強さや位相を変えることです。レーザの電流を変えて光源そのものを調整するのは直接変調です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。異波長の光を1本のファイバへまとめる装置は波長合波器で、ダブリューディーエムに用いる。",
+      "say": "1番の光合波器は、異なる波長の光をまとめて1本のファイバへ入れます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -142,7 +142,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。光ファイバ増幅器は光を電気信号に戻さず、光領域でまとめて増幅できる。",
+      "say": "2番の光ファイバ増幅器は、信号を電気に戻さず、弱くなった光を光のまま強めます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -150,7 +150,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。アバランシェホトダイオードは高電界でキャリアの衝突電離を起こし、内部増倍により受信感度を高める。",
+      "say": "3番の受光素子では、高い電圧を利用して、光でできた電子などが増えます。弱い光も受け取りやすくなります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -158,7 +158,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "よって4が不適当。",
+      "say": "光が作られる時に変えるか、光が出てから別の装置で変えるかで、変調の種類が決まります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -185,15 +185,15 @@
       "verdict": "incorrect",
       "judgement_span": "受光素子であるアバランシェホトダイオードは，高い電圧をかけて電子－ 正孔の対を増倍し PIN ホトダイオードよりも感度を上げている。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "発光素子である半導体レーザの注入電流を変化させると光出力も変化することを利用して，外部変調を行うことができる。",
-      "error_span": "発光素子である半導体レーザの注入電流を変化させると光出力も変化することを利用して，外部変調を行うことができる。",
-      "reason_mode": "brief",
+      "judgement_span": "外部変調",
+      "error_span": "外部変調",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     }
   ],
@@ -212,6 +212,24 @@
       "literal": "WDM",
       "meaning": "英字・式・略語の読み",
       "reading": "ダブリューディーエム"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "光の直接変調と外部変調",
+      "caption": "光の性質をどこで変えるか",
+      "rows": [
+        [
+          "直接変調",
+          "光源のレーザに流す電流を変える"
+        ],
+        [
+          "外部変調",
+          "出てきた光を別の変調器で変える"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

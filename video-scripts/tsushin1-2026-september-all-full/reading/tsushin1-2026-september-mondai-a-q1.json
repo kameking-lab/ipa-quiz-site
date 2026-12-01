@@ -144,7 +144,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。6.0かける10のマイナス1乗ニュートンです。",
+      "say": "正解は4番。クーロンの法則で計算すると、0.60ニュートンです。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "クーロンの法則で、二つの電荷をクーロンで表して積を取り、距離の二乗で割って比例定数をかけます。9.0かける10の9乗に、2かける10のマイナス6乗と、3かける10のマイナス6乗を順にかけ、0.3の二乗で割ると0.60ニュートンです。",
+      "say": "0.60ニュートンです。電荷はプラス2とプラス3マイクロクーロン、距離は0.3メートルです。マイクロは100万分の1です。クーロンの法則では、比例定数に電荷2つを掛け、距離の二乗で割ります。分子が0.054、距離の二乗が0.09なので、割ると0.60です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -162,7 +162,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。4.9かける10マイナスの3乗、エヌは電荷のミューイコール10マイナスの6乗と距離の二乗を正しく代入した値ではない。",
+      "say": "1番は約0.005ニュートンです。距離0.3メートルを二乗した0.09で割ると、この値より大きくなります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -170,7 +170,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。1.6かける10マイナスの2乗、エヌは0.60ニュートンに一致しない。距離0.3メートルは二乗して0.09、平方メートルで割る。",
+      "say": "2番は0.016ニュートンです。2つの電荷と比例定数を掛けると、割る前の値だけでも0.054です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -178,7 +178,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。1.8かける10マイナスの1乗、エヌは分子0.054を0.3で割った値で、距離を二乗していない。",
+      "say": "3番の0.18ニュートンは0.054を0.3で割った値です。距離そのものではなく二乗で割ります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -186,7 +186,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "両方の電荷が正なので向きは反発で、求める大きさは0.60ニュートンです。",
+      "say": "電荷をクーロンにそろえ、電荷の積を距離の二乗で割ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -197,7 +197,7 @@
       "verdict": "incorrect",
       "judgement_span": "4.9 × 10⁻³［N］",
       "error_span": "4.9 × 10⁻³［N］",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -205,7 +205,7 @@
       "verdict": "incorrect",
       "judgement_span": "1.6 × 10⁻²［N］",
       "error_span": "1.6 × 10⁻²［N］",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -213,7 +213,7 @@
       "verdict": "incorrect",
       "judgement_span": "1.8 × 10⁻¹［N］",
       "error_span": "1.8 × 10⁻¹［N］",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     },
     {
@@ -221,7 +221,7 @@
       "verdict": "correct",
       "judgement_span": "6.0 × 10⁻¹［N］",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     }
   ],
@@ -308,6 +308,35 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "2つの点電荷の間に働く力",
+      "caption": "距離は二乗して分母に置く",
+      "rows": [
+        [
+          "電荷の単位をそろえる",
+          "2 × 10⁻⁶ Cと3 × 10⁻⁶ C"
+        ],
+        [
+          "分子",
+          "9.0 × 10⁹ × 2 × 10⁻⁶ × 3 × 10⁻⁶ = 0.054"
+        ],
+        [
+          "静電力",
+          "0.054 ÷ 0.3² = 0.60 N"
+        ]
+      ],
+      "pinned_numbers": [
+        "Q₁ = +2 µC",
+        "Q₂ = +3 µC",
+        "L = 0.3 m",
+        "k = 9.0 × 10⁹ N・m²/C²"
+      ],
+      "progressive": true,
+      "after_segment": "reason-11"
     }
   ]
 }

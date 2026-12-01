@@ -114,7 +114,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。カプセル方式の接着系アンカーは、アンカー筋の埋込み後、アンカー筋を動かし接着剤の硬化を促進させるです。",
+      "say": "正解は2番。埋め込んだアンカーは、接着剤が固まるまで動かさずに置きます。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "カプセル式接着系アンカーは埋込み時に接着剤を撹拌した後、所定の養生時間はアンカー筋を静置して硬化させる。硬化を促すために動かすと接着層を乱して付着強度を損なう。",
+      "say": "「埋め込んだアンカー筋を動かして硬化を促す」が誤りです。アンカーは、コンクリートなどに部材を固定するための金物です。接着剤を混ぜて埋め込んだあとに動かすと、接着する層が乱れます。所定の時間、動かさずに固めます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。横向き、上向き施工では未硬化樹脂の漏出とアンカー筋の脱落を防ぐ措置が必要。",
+      "say": "1番の横向きや上向きでは、接着剤が流れ出たり、金物が落ちたりしないようにします。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -140,7 +140,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。締付け式金属拡張アンカーはトルクレンチ等で指定トルクまで締める。",
+      "say": "3番の締付け方式では、決められた強さで締めるため、トルクレンチを使います。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -148,7 +148,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。打込み式は拡張が確実に成立したか施工後の目視、打音で確認する。",
+      "say": "4番の打込み方式は、施工後に見た目やたたいた音で、固定されたかを確かめます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -156,7 +156,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "横向き、上向きの漏出対策、金属拡張アンカーの指定トルクや固着確認は適切な施工管理です。",
+      "say": "接着剤を混ぜる段階と、固まるまで静かに待つ段階を分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -175,7 +175,7 @@
       "verdict": "correct",
       "judgement_span": "カプセル方式の接着系アンカーは，アンカー筋の埋込み後，アンカー筋を動かし接着剤の硬化を促進させる。",
       "error_span": "カプセル方式の接着系アンカーは，アンカー筋の埋込み後，アンカー筋を動かし接着剤の硬化を促進させる。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
@@ -193,6 +193,24 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "timeline",
+      "title": "接着系アンカーが固まるまで",
+      "caption": "埋込み後に動かすと接着を損なう",
+      "rows": [
+        [
+          "施工時",
+          "接着剤を混ぜて埋め込む"
+        ],
+        [
+          "硬化中",
+          "所定の時間、動かさずに待つ"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

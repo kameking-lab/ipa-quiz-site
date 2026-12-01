@@ -116,7 +116,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。放送衛星から垂直偏波及び水平偏波の電波で放送されているです。",
+      "say": "正解は4番。ビーエスデジタル放送は、水平や垂直でなく円偏波を使います。",
       "transform_codes": [
         "label"
       ],
@@ -126,7 +126,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "日本のビーエスデジタル放送で用いる電波は右旋、左旋の円偏波であり、水平、垂直という直線偏波ではない。肢4は偏波の種類を取り違えている。",
+      "say": "「垂直偏波と水平偏波の電波で放送する」が誤りです。垂直や水平の偏波は、電界が一定の向きで振れる直線偏波です。国内のビーエスデジタル放送では、電界の向きが回る円偏波を使います。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。耐降雨性と伝送効率の異なる変調を組み合わせる階層変調が可能。",
+      "say": "1番の階層変調では、速いが雨に弱い方法と、遅いが雨に強い方法を組み合わせます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -142,7 +142,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。従来ビーエスデジタルではティーシー8ピーエスケーにより約52エムビーピーエスの伝送容量を確保。",
+      "say": "2番のティーシー8ピーエスケーでは、複数の位相を使い、多くの情報を送れます。この方式の容量は最大約52メガビット毎秒です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -150,7 +150,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。ビーエスの12ギガヘルツ帯はエスエイチエフの3から30ギガヘルツに含まれる。",
+      "say": "3番のエスエイチエフ帯は、ビーエスの放送に使う電波の周波数の区分です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -158,7 +158,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "他の肢は、耐降雨性を考えた階層変調、ティーシー8ピーエスケーによる伝送、エスエイチエフ帯の利用を述べている。",
+      "say": "偏波は電波の電界がどの向きに振れるかを表します。円偏波では向きが回転します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -177,7 +177,7 @@
       "verdict": "incorrect",
       "judgement_span": "伝送方式として TC8PSK を採用することで，最大約 52 Mbps の伝送容量を確保できる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -191,9 +191,9 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "放送衛星から垂直偏波及び水平偏波の電波で放送されている。",
-      "error_span": "放送衛星から垂直偏波及び水平偏波の電波で放送されている。",
-      "reason_mode": "brief",
+      "judgement_span": "垂直偏波及び水平偏波",
+      "error_span": "垂直偏波及び水平偏波",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     }
   ],
@@ -227,6 +227,24 @@
       "literal": "〜",
       "meaning": "記号の読み",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "電波の偏波の違い",
+      "caption": "日本のBSデジタル放送では円偏波",
+      "rows": [
+        [
+          "直線偏波",
+          "電界が一定の方向に振れる"
+        ],
+        [
+          "円偏波",
+          "電界の向きが回る"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

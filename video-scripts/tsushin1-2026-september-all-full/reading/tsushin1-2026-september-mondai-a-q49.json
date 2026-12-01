@@ -124,7 +124,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。定格電流、30アンペア、の配線用遮断器に直径2ミリメートル、の電線を配線し、定格電流、15アンペア、のコンセントを1個取り付けるです。",
+      "say": "正解は1番。30アンペアの回路に、直径2ミリの軟銅線と15アンペアのコンセントは適合しません。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "解釈第149条の分岐回路では、30アンペアの配線用遮断器に対して直径2ミリメートルの軟銅線、15アンペアコンセントの組合せは不適合。",
+      "say": "30アンペアの遮断器、直径2ミリの線、15アンペアのコンセントの組です。30アンペアの分岐回路では、軟銅線は原則として直径2.6ミリ以上です。コンセントは20アンペア以上、30アンペア以下です。2つの条件を満たしていません。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -142,7 +142,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。20アンペア分岐回路では直径1.6ミリメートル以上の軟銅線と20アンペアコンセントの組合せが許容される。",
+      "say": "2番は20アンペアの配線用遮断器、直径1.6ミリ、20アンペアのコンセントです。この種類の遮断器では条件を満たします。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -150,7 +150,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。15アンペア遮断器、直径1.6ミリメートル線、15アンペアコンセントは15アンペア分岐回路の規定と整合する。",
+      "say": "3番は15アンペアの遮断器とコンセント、直径1.6ミリの組です。15アンペアの分岐回路に合います。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -158,7 +158,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。30アンペア遮断器、直径2.6ミリメートル線、30アンペアコンセントは30アンペア分岐回路の規定を満たす。",
+      "say": "4番は30アンペアの回路で直径2.6ミリ、コンセントも30アンペアなので、両方の条件を満たします。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -166,7 +166,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "コンセントの分岐回路は、設問の条件と各記述を照らし合わせて判断します。",
+      "say": "遮断器が30アンペアなら、電線の太さとコンセントの定格を両方確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -177,7 +177,7 @@
       "verdict": "correct",
       "judgement_span": "定格電流 30 A の配線用遮断器に直径2 mm の電線を配線し，定格電流 15 A のコンセントを1 個取り付ける。",
       "error_span": "定格電流 30 A の配線用遮断器に直径2 mm の電線を配線し，定格電流 15 A のコンセントを1 個取り付ける。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "定格電流 20 A の配線用遮断器に直径 1.6 mm の電線を配線し，定格電流 20 A のコンセントを1 個取り付ける。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "定格電流 15 A の配線用遮断器に直径 1.6 mm の電線を配線し，定格電流 15 A のコンセントを1 個取り付ける。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "定格電流 30 A の配線用遮断器に直径 2.6 mm の電線を配線し，定格電流 30 A のコンセントを1 個取り付ける。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -228,6 +228,28 @@
       "source": [
         "https://www.meti.go.jp/policy/safety_security/industrial_safety/law/files/dengikaishaku.pdf"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "30 Aの低圧分岐回路の組合せ",
+      "caption": "太さとコンセントの定格を両方照合",
+      "rows": [
+        [
+          "軟銅線の直径",
+          "原則2.6 mm以上"
+        ],
+        [
+          "コンセントの定格",
+          "20 A以上30 A以下"
+        ],
+        [
+          "選択肢1",
+          "2 mm・15 Aなのでどちらも不足"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

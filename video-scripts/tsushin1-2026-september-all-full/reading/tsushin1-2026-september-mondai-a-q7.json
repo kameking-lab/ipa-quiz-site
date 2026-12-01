@@ -144,7 +144,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。135、時間、5、時間です。",
+      "say": "正解は1番。2回分の稼働時間を平均して135時間、修復にかかった時間を平均して5時間です。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "稼働時間は120時間と150時間を足して270時間です。故障2回で割ると、平均故障間隔は135時間です。停止時間は6時間と4時間を足して10時間です。これを故障2回で割ると平均修復時間は5時間です。",
+      "say": "平均故障間隔が135時間、平均修復時間が5時間です。条件は稼働が120と150時間、停止が6と4時間、故障は2回です。稼働の合計270を2で割ると135です。停止の合計10を2で割ると5です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -162,7 +162,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。エムティービーエフの135時間は合うが、エムティーティーアールを6時間とするのは初回停止だけを採用し、2回目4時間を平均に含めていない。",
+      "say": "2番の6時間は最初の停止だけです。2回目の4時間も足して平均を出します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -170,7 +170,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。エムティーティーアールの5時間は合うが、エムティービーエフを140時間とするのは停止時間10時間を稼働時間に混入している。",
+      "say": "3番の140時間は、稼働と停止を一緒にした280時間を2で割った値です。平均故障間隔には、ここでは稼働時間だけを使います。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -178,7 +178,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。140時間、6時間は稼働と停止の区別、2回平均の双方が合わない。",
+      "say": "4番は稼働に停止を含めた140時間と、初回だけの修復6時間です。稼働と停止を分けて計算し直します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -186,7 +186,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "故障の回数で割るとき、稼働時間の合計と停止時間の合計は区別します。",
+      "say": "稼働と停止は別々に足します。それぞれ故障の回数で割ると平均になります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -197,7 +197,7 @@
       "verdict": "correct",
       "judgement_span": "135［時間］ 5 ［時間］",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -205,7 +205,7 @@
       "verdict": "incorrect",
       "judgement_span": "135［時間］ 6 ［時間］",
       "error_span": "135［時間］ 6 ［時間］",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -213,7 +213,7 @@
       "verdict": "incorrect",
       "judgement_span": "140［時間］ 5 ［時間］",
       "error_span": "140［時間］ 5 ［時間］",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -253,6 +253,30 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "MTBFとMTTRを求める",
+      "caption": "停止と稼働を混ぜずに平均する",
+      "rows": [
+        [
+          "平均故障間隔（MTBF）",
+          "(120 + 150) ÷ 2 = 135時間"
+        ],
+        [
+          "平均修復時間（MTTR）",
+          "(6 + 4) ÷ 2 = 5時間"
+        ]
+      ],
+      "pinned_numbers": [
+        "稼働120時間・150時間",
+        "停止6時間・4時間",
+        "故障2回"
+      ],
+      "progressive": true,
+      "after_segment": "reason-11"
     }
   ]
 }

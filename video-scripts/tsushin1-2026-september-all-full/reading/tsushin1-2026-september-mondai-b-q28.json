@@ -118,7 +118,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。作業床の高さが、12メートル、の高所作業車の運転、道路上を走行させる運転を除く。の業務です。",
+      "say": "正解は4番。作業床が12メートルの高所作業車には技能講習が必要です。",
       "transform_codes": [
         "label"
       ],
@@ -128,7 +128,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "作業床高さ10メートル以上の高所作業車の運転には技能講習修了等が必要で、特別教育のみの対象は10メートル未満。",
+      "say": "12メートルの高所作業車の運転です。作業床は、作業する人が乗る場所です。高さが10メートル以上の車を運転するには技能講習の修了などが必要です。特別教育の対象として挙げるのは10メートル未満です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。つり上げ荷重5トン未満のクレーン運転は特別教育の対象で、3トンは該当する。",
+      "say": "1番の3トンのクレーンは、移動式ではなく、つり上げ荷重が5トン未満なので特別教育の対象です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。酸素欠乏危険場所のマンホール内作業には酸素欠乏危険作業の特別教育が必要。",
+      "say": "2番の酸素が不足するおそれのあるマンホール内では、危険性や安全な作業方法を学ぶ特別教育が必要です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -152,7 +152,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。高圧、特別高圧の電路や支持物の敷設、点検等は特別教育の対象。",
+      "say": "3番は電圧がかかった高圧の線路の支持物に関わる作業です。このような電気の作業も特別教育の対象です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -160,7 +160,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "特別教育の対象業務は、設問の条件と各記述を照らし合わせて判断します。",
+      "say": "高所作業車では、作業床が10メートル未満か、10メートル以上かで必要な教育が変わります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -194,8 +194,8 @@
       "choice_label": "4",
       "verdict": "correct",
       "judgement_span": "作業床の高さが 12 m の高所作業車の運転（道路上を走行させる運転を除く。）の業務",
-      "error_span": "作業床の高さが 12 m の高所作業車の運転（道路上を走行させる運転を除く。）の業務",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     }
   ],
@@ -218,6 +218,24 @@
         "https://laws.e-gov.go.jp/law/347AC0000000057",
         "https://laws.e-gov.go.jp/law/347M50002000032"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "高所作業車の運転に必要な教育",
+      "caption": "道路上を走行させる運転は設問の対象外",
+      "rows": [
+        [
+          "作業床が10 m未満",
+          "特別教育"
+        ],
+        [
+          "作業床が10 m以上",
+          "技能講習の修了など"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

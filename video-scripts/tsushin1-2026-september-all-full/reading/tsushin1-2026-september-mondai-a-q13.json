@@ -116,7 +116,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ダブリューディーエム、は複数のチャネルの信号を同じ波長の光信号に変換後、それらを多重化して1、心の光ファイバを用いて伝送する、という記述です。",
+      "say": "正解は4番。光を重ねて送るダブリューディーエムでは、チャネルごとに波長を変えます。",
       "transform_codes": [
         "label"
       ],
@@ -126,7 +126,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ダブリューディーエムは光信号を異なる波長に分けて同じ光ファイバに重ねます。",
+      "say": "「同じ波長に変えて重ねる」が誤りです。ダブリューディーエムは波長分割多重です。波長は光の色の違いに当たります。異なる色の光を同じファイバで送り、受信側で色ごとに分けます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。オーエフディーエムは直交するサブキャリアを重ねて周波数利用効率を高めます。",
+      "say": "1番のオーエフディーエムは、細い周波数の通り道を、互いに影響しにくい間隔で並べます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -142,7 +142,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。ティーディーエムは時間を分けて複数チャネルを伝送します。",
+      "say": "2番のティーディーエムは時間で分けます。順番を決めて、同じ伝送路を交代で使います。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -150,7 +150,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。シーディーエムは異なる符号を用いてチャネルを区別します。",
+      "say": "3番のシーディーエムは異なる符号を使い、受信側で目的の信号を取り出します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -158,7 +158,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "同じ波長、とする選択肢4が不適当です。",
+      "say": "同じ光ファイバを通しても、波長が異なれば受信側で分けられます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -191,9 +191,9 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "WDM は複数のチャネルの信号を同じ波長の光信号に変換後，それらを多重化して1 心の光ファイバを用いて伝送する。",
-      "error_span": "WDM は複数のチャネルの信号を同じ波長の光信号に変換後，それらを多重化して1 心の光ファイバを用いて伝送する。",
-      "reason_mode": "brief",
+      "judgement_span": "同じ波長",
+      "error_span": "同じ波長",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     }
   ],
@@ -217,6 +217,28 @@
       "literal": "WDM",
       "meaning": "英字・式・略語の読み",
       "reading": "ダブリューディーエム"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "多重化で信号を分ける方法",
+      "caption": "1本の伝送路を複数の信号で使う",
+      "rows": [
+        [
+          "WDM",
+          "光の波長で分ける"
+        ],
+        [
+          "TDM",
+          "時間の順番で分ける"
+        ],
+        [
+          "CDM",
+          "チャネルごとの符号で分ける"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

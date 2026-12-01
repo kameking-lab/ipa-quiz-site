@@ -120,7 +120,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ネットワークトポロジーは、マスター局1台とスレーブ局1台から構成されるポイント、ツー、ポイント型である、という記述です。",
+      "say": "正解は3番。ジグビーは1対1に限られません。複数の機器をつなぐ形にも対応します。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ゼットアイジービーイーイーはアイイーイーイー、802.15.4の物理層、エムエーシー層を使う低消費電力の無線規格で、送信前にチャネルを確認するシーエスエムエー、シーエーも利用する。",
+      "say": "「親機と子機各1台のポイント・ツー・ポイントだけ」という記述です。ジグビーでは、複数の機器を1か所につなぐスター型や、機器同士が中継するメッシュ型を作れます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -138,7 +138,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。低電力で電池駆動センサに向く。",
+      "say": "1番の低消費電力は、電池で長く使うセンサなどを近い範囲でつなぐのに役立ちます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。ピーエイチワイ、エムエーシー層はアイイーイーイー、802.15.4を用いる。",
+      "say": "2番の規格は、電波の送り方や、順番に通信するための基本部分を定めます。その上にジグビーの通信の約束が載ります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -154,7 +154,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。シーエスエムエー、シーエーで送信前にチャネルを調べ衝突を減らす。干渉を完全には排除しない。",
+      "say": "4番は送信前に同じ周波数が使われていないかを調べます。複数の機器が同時に送ってぶつかることを減らします。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -162,7 +162,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "コーディネータ、ルータ、端末によって複数ノードのスター型、ツリー型、メッシュ型を構成でき、肢3の一対一限定は誤り。",
+      "say": "離れたセンサをつなぐ規格では、機器同士が中継する形なども使えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -189,7 +189,7 @@
       "verdict": "correct",
       "judgement_span": "ネットワークトポロジーは，マスター局1 台とスレーブ局1 台から構成されるポイント・ ツー・ポイント型である。",
       "error_span": "ネットワークトポロジーは，マスター局1 台とスレーブ局1 台から構成されるポイント・ ツー・ポイント型である。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
@@ -197,7 +197,7 @@
       "verdict": "incorrect",
       "judgement_span": "送信前にキャリアセンスを行う CSMA/CA によるアクセス制御方式により，他ノードや他システムへの干渉を回避している。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -226,6 +226,24 @@
       "literal": "PHY/MAC",
       "meaning": "規格・方式の併記",
       "reading": "ピーエイチワイ、エムエーシー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "ジグビーで作れる接続の形",
+      "caption": "1対1に限らない",
+      "rows": [
+        [
+          "スター型",
+          "複数の機器が中心の機器につながる"
+        ],
+        [
+          "メッシュ型",
+          "機器同士も中継しながらつながる"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

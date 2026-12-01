@@ -114,7 +114,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。データの暗号化です。",
+      "say": "正解は2番。送る側は受け取る人の公開鍵で暗号化し、受け取る人が秘密鍵で戻します。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "アールエスエーの秘匿通信では、送信者が受信者の公開鍵でデータを暗号化し、受信者だけが持つ対応する秘密鍵で復号する。公開鍵は秘密鍵を作り出す鍵ではなく、共通鍵そのものを生成する役割でもない。",
+      "say": "データの暗号化です。アールエスエーでは、公開鍵と秘密鍵が対になります。秘密にして送るときは、受信者が公開した鍵でデータを暗号化します。暗号を読める文へ戻すには、対になる秘密鍵が必要です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。秘匿通信での復号は受信者が保持する秘密鍵を用いる。",
+      "say": "1番の復号は暗号を元に戻すことです。この問の秘匿通信では、受信者の秘密鍵を使います。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -140,7 +140,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。秘密鍵は鍵生成処理で作成、保持し、公開鍵で後から生成するものではない。",
+      "say": "3番は公開鍵で秘密鍵を作るとします。公開鍵と秘密鍵は対として作られ、公開鍵から秘密鍵を簡単には求められません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -148,7 +148,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。アールエスエーの公開鍵は共通鍵そのものを生成する機能ではない。ハイブリッド暗号では生成済みの共通鍵を公開鍵で保護できる。",
+      "say": "4番は公開鍵で共通鍵を作るとします。別に作った共通鍵を安全に届けるために、公開鍵で暗号化することはあります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -156,7 +156,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "鍵の公開範囲と暗号化、復号の向きを押さえる。",
+      "say": "公開鍵は知らせてもよい鍵です。秘密鍵を持つ受け取り手だけが、内容を読めるようにします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -175,7 +175,7 @@
       "verdict": "correct",
       "judgement_span": "データの暗号化",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
@@ -191,7 +191,7 @@
       "verdict": "incorrect",
       "judgement_span": "共通鍵の生成",
       "error_span": "共通鍵の生成",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -200,6 +200,24 @@
       "literal": "RSA",
       "meaning": "英字・式・略語の読み",
       "reading": "アールエスエー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "RSAで内容を秘密にして送る",
+      "caption": "署名ではなく、秘匿通信での鍵の使い方",
+      "rows": [
+        [
+          "送信側",
+          "受信者の公開鍵で暗号化"
+        ],
+        [
+          "受信側",
+          "対応する自分の秘密鍵で復号"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

@@ -116,7 +116,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。問題とする特性と、それに影響を及ぼしていると思われる要因との関連を整理して、魚の骨のような図に体系的にまとめたものである、という記述です。",
+      "say": "正解は2番。問題を魚の頭に置き、影響しそうな原因を骨のように分けて描きます。",
       "transform_codes": [
         "label"
       ],
@@ -126,7 +126,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "特性要因図は品質上の結果である、特性、を魚の頭に置き、それに影響しそうな要因を骨状に分けて関連を整理する図です。他の選択肢は図の形と目的が異なる。",
+      "say": "「特性とその要因を、魚の骨のように整理する」です。特性は品質上の問題など、注目する結果です。原因の候補を、材料、機械、作業方法などに分け、図の枝に書いていきます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。棒グラフと累積曲線で問題の大きさを示すのはパレート図。",
+      "say": "1番の棒グラフと累積曲線はパレート図です。件数の多い問題などを順に見ます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -142,7 +142,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。対になった2変量を点で表し相関を見るのは散布図。",
+      "say": "3番はデータの組を点で描く散布図です。2つの値が一緒に変わるかを見ます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -150,7 +150,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。中心線と管理限界線に時系列の値を記すのは管理図。",
+      "say": "4番は中央の線と限界線がある管理図です。時間に沿った値の変化から、異常がないかを見ます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -158,7 +158,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "棒と累積曲線はパレート図、2変量の点は散布図、中心線と管理限界線を使うのは管理図です。",
+      "say": "図の形だけでなく、結果と原因の候補を整理する図だと覚えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -168,7 +168,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "不良，クレーム，故障，事故などの問題とその現象や原因別に分類し，その大きさを棒グラフと累積曲線で表したものである。",
-      "error_span": "不良，クレーム，故障，事故などの問題とその現象や原因別に分類し，その大きさを棒グラフと累積曲線で表したものである。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-10"
     },
@@ -177,14 +177,14 @@
       "verdict": "correct",
       "judgement_span": "問題とする特性と，それに影響を及ぼしていると思われる要因との関連を整理して，魚の骨のような図に体系的にまとめたものである。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "2 つの対になったデータをグラフ上に点で表し，2 つのデータの関係性を表したものである。",
-      "error_span": "2 つの対になったデータをグラフ上に点で表し，2 つのデータの関係性を表したものである。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-11"
     },
@@ -192,9 +192,35 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "中心線や管理限界線の書かれたグラフの中に，統計的に処理したデータを点として書き入れたものである。",
-      "error_span": "中心線や管理限界線の書かれたグラフの中に，統計的に処理したデータを点として書き入れたものである。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "品質管理で使う図を見分ける",
+      "caption": "何を見たいかで図を選ぶ",
+      "rows": [
+        [
+          "特性要因図",
+          "結果に影響しそうな原因を分類"
+        ],
+        [
+          "パレート図",
+          "件数などの多い順に表す"
+        ],
+        [
+          "散布図",
+          "2つの値のつながりを点で表す"
+        ],
+        [
+          "管理図",
+          "値が限界内かを時系列で確認"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

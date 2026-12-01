@@ -114,7 +114,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。ネットワーク機器の管理のために機器の動作状況を取得するためのプロトコルである、という記述です。",
+      "say": "正解は1番。ルータなどの状態や通信量を確認する、ネットワーク管理のための取り決めです。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エスエヌエムピーはルータやスイッチなどの管理対象機器から状態や統計値を取得し、設定管理、通知にも使うネットワーク管理プロトコル。",
+      "say": "「機器の動作状況を得て管理する」です。エスエヌエムピーは、機器の状態や統計情報を管理のために取得します。通信量や機器の状態を調べ、異常の通知にも使われます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。通信内容の暗号化自体を目的とするプロトコルではない。エスエヌエムピーブイ3には管理通信を保護する機能があるが、設問の説明とは異なる。",
+      "say": "2番の通信を暗号化するのは、内容をほかの人が読めないようにする働きです。機器の状態を集める役割とは異なります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -140,7 +140,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。遠隔ログインはエスエスエイチなどの用途であり、エスエヌエムピーの基本用途ではない。",
+      "say": "3番の遠隔ログインは、別のコンピュータに接続して操作することです。例えばエスエスエイチが使われます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -148,7 +148,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。ネットワーク時刻同期にはエヌティーピーを使い、エスエヌエムピーとは役割が違う。",
+      "say": "4番の時刻の同期では、複数の機器の時計をそろえます。例えばエヌティーピーを使います。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -156,7 +156,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "動作状況の取得を述べる1が適当。",
+      "say": "機器の状態を集める、通信を守る、遠隔操作する、時刻を合わせるという用途を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -167,7 +167,7 @@
       "verdict": "correct",
       "judgement_span": "ネットワーク機器の管理のために機器の動作状況を取得するためのプロトコルである。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
@@ -175,7 +175,7 @@
       "verdict": "incorrect",
       "judgement_span": "ネットワークを流れる通信を暗号化するためのプロトコルである。",
       "error_span": "ネットワークを流れる通信を暗号化するためのプロトコルである。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -215,6 +215,28 @@
       "literal": "NTP",
       "meaning": "英字・式・略語の読み",
       "reading": "エヌティーピー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "ネットワークの取り決めと用途",
+      "caption": "SNMPは機器の状態を調べる",
+      "rows": [
+        [
+          "SNMP",
+          "ネットワーク機器を管理する"
+        ],
+        [
+          "SSH",
+          "離れた機器へ安全にログインする"
+        ],
+        [
+          "NTP",
+          "機器の時刻を合わせる"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

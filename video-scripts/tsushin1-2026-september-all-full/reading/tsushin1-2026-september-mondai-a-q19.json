@@ -142,7 +142,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。分子はジー添字1かけるジー添字2。分母は1足す、ジー添字1かけるジー添字2かけるジー添字3です。",
+      "say": "正解は1番。前に進む2つの働きを掛け合わせ、負帰還を表す分母に1と一周の積を足します。",
       "transform_codes": [
         "label"
       ],
@@ -152,7 +152,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "直列の前向き伝達は、ジー添字1とジー添字2の積です。この積を、入力エックスから帰還信号を引いた値にかけると、出力ワイになります。ワイが付いた項を左に集めると、ワイに、1と三つのジーの積を足したものがかかります。",
+      "say": "ジー1かけるジー2を、1にジー1、ジー2、ジー3の積を足した値で割る式です。図の前向きの2つは直列なので、両方を掛けます。入力から出力の一部を引いた値が、この直列部分に入ります。出力を含む項を左へ移すと、分母が足し算になります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -160,7 +160,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。分母が1マイナスジー添字1ジー添字2ジー添字3なら正帰還を表す。図の和算点では帰還が減算されている。",
+      "say": "2番は分子の積までは合っています。負帰還で出力を含む項を左に移すため、分母は引き算ではなく足し算です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -168,7 +168,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。ジー添字1プラスジー添字2という分子は二ブロックの並列接続に対応するが、図は直列接続。",
+      "say": "3番は前向きの2つを足します。直列では前の出力が後ろに入力されるので、それぞれの働きを掛けます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -176,7 +176,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。分子の和は接続に、分母のマイナスは帰還符号に、それぞれ反する。",
+      "say": "4番は直列の部分を足し、分母を引き算にしています。図の直列と負帰還に合いません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -184,7 +184,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "負帰還の式をワイ割るエックスについて解くと、分母の帰還項は足し算になります。",
+      "say": "直列のブロックは掛け算です。戻ってきた信号を引くため、式を整理すると分母は足し算になります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -195,7 +195,7 @@
       "verdict": "correct",
       "judgement_span": "G₁G₂/(1 ＋ G₁G₂G₃)",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -203,7 +203,7 @@
       "verdict": "incorrect",
       "judgement_span": "G₁G₂/(1 － G₁G₂G₃)",
       "error_span": "G₁G₂/(1 － G₁G₂G₃)",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -271,6 +271,34 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "負帰還の伝達関数を求める",
+      "caption": "分母の符号は出力の項を移して確かめる",
+      "rows": [
+        [
+          "回路の関係",
+          "Y = G₁G₂(X − G₃Y)"
+        ],
+        [
+          "Yの項を左に集める",
+          "Y(1 + G₁G₂G₃) = G₁G₂X"
+        ],
+        [
+          "出力と入力の比",
+          "Y/X = G₁G₂/(1 + G₁G₂G₃)"
+        ]
+      ],
+      "pinned_numbers": [
+        "前向き経路：G₁とG₂の直列",
+        "帰還経路：G₃",
+        "入力側で帰還信号を引く"
+      ],
+      "progressive": true,
+      "after_segment": "reason-11"
     }
   ]
 }

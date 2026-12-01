@@ -114,7 +114,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。設計値を十分満足するような品質を実現するためには、ばらつきの度合いにかかわらず中央値が規格値を満足することを目標とする、という記述です。",
+      "say": "正解は3番。中心の値が規格内でも、ばらつきが大きければ、上限や下限から外れる物が出ます。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "中央値だけが規格内でも、ばらつきが大きいと上下限を外れる製品が出る。",
+      "say": "「ばらつきに関係なく中央値が規格を満たせばよい」が誤りです。中央値は値を並べた真ん中です。真ん中が規格内でも、測った値が広く散らばれば、基準から外れた物が含まれます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。設計図書で要求性能を読み、測定、管理すべき品質特性を選ぶ。",
+      "say": "1番は設計図書にある要求品質から、何を測り管理するかを決めます。試験や確認の出発点です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -140,7 +140,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。早期に測定でき、品質への影響が大きい特性を選べば不良を前工程で抑えられる。",
+      "say": "2番は影響が大きく、早く測れる特性を選びます。異常が見つかったとき、後の作業が進む前に修正できます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -148,7 +148,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。作業手順と各段階の検査、試験方法を具体化するのは品質管理計画の基本。",
+      "say": "4番は作業方法や順序と、その段階ごとの管理や試験のやり方を決めます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -156,7 +156,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "分布の中心と散らばりを併せて管理する。",
+      "say": "値の中心と、どれくらい散らばっているかを両方確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -181,9 +181,9 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "設計値を十分満足するような品質を実現するためには，ばらつきの度合いにかかわらず中央値が規格値を満足することを目標とする。",
-      "error_span": "設計値を十分満足するような品質を実現するためには，ばらつきの度合いにかかわらず中央値が規格値を満足することを目標とする。",
-      "reason_mode": "brief",
+      "judgement_span": "ばらつきの度合いにかかわらず",
+      "error_span": "ばらつきの度合いにかかわらず",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
@@ -193,6 +193,24 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "品質を確認する2つの観点",
+      "caption": "真ん中が規格内でも、全体が入るとは限らない",
+      "rows": [
+        [
+          "中央値",
+          "測った値の真ん中"
+        ],
+        [
+          "ばらつき",
+          "上限・下限から外れる値がないかを見る"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

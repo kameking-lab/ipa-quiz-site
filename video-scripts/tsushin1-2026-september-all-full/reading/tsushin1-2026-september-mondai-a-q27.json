@@ -114,7 +114,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。空欄アは空間多重伝送、空欄イはビームフォーミングです。",
+      "say": "正解は1番。同時に別の情報を運ぶのが空間多重伝送で、特定の方向を強めるのがビームフォーミングです。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "複数の送受信アンテナで独立したデータ流を同時送信する空間多重伝送がスループットを増やす。アレイ信号処理で特定方向へ指向性を作る技術はビームフォーミング。",
+      "say": "空間多重伝送とビームフォーミングです。マイモでは複数のアンテナで送受信します。異なる情報を同時に送り分けると、一度に運べる量が増えます。また、アンテナの信号の重ね方を変えると、特定の方向を強くできます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。空間多重は合うが、レイク受信は主に遅延した複数の伝搬成分を合成する技術で、指向性パターンの生成ではない。",
+      "say": "2番のレイク受信は、別々の経路から届いた信号をそろえて利用します。送る電波を特定の向きに強める名前ではありません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -140,7 +140,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。ビームフォーミングは合うが、時間多重は送信時刻を分けるため同時空間流によるスループット増加の説明と違う。",
+      "say": "3番の時間多重は送る時間を分けます。設問の方法は複数のアンテナを使い、同時に送ります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -148,7 +148,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。時間多重はアの、レイク受信はイの説明にそれぞれ合わない。",
+      "say": "4番は時間で分ける伝送と、到着した信号を合わせる受信です。問題は同時に送ることと、向きを作ることを尋ねます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -156,7 +156,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "よって1。",
+      "say": "アンテナが複数あると、運ぶ情報の数を増やす使い方と、電波の向きを調整する使い方ができます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -167,7 +167,7 @@
       "verdict": "correct",
       "judgement_span": "空間多重伝送 ／ ビームフォーミング",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
@@ -175,7 +175,7 @@
       "verdict": "incorrect",
       "judgement_span": "空間多重伝送 ／ レイク受信",
       "error_span": "空間多重伝送 ／ レイク受信",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "時間多重伝送 ／ ビームフォーミング",
       "error_span": "時間多重伝送 ／ ビームフォーミング",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -200,6 +200,24 @@
       "literal": "MIMO",
       "meaning": "英字・式・略語の読み",
       "reading": "エムアイエムオー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "複数のアンテナを使う2つの技術",
+      "caption": "量を増やすか、向きを作るかを分ける",
+      "rows": [
+        [
+          "空間多重伝送",
+          "複数の情報を同時に送り、伝送量を増やす"
+        ],
+        [
+          "ビームフォーミング",
+          "特定方向の電波を強める"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

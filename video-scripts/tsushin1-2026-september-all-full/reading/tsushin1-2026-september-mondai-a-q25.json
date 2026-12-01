@@ -116,7 +116,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。イーエーピーハイフンティーエルエス、のクライアント認証は、ハッシュ関数を使用するチャレンジレスポンス認証方式である、という記述です。",
+      "say": "正解は3番。イーエーピー・ティーエルエスは、接続する端末もデジタル証明書を使って認証します。",
       "transform_codes": [
         "label"
       ],
@@ -126,7 +126,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "イーエーピーハイフンティーエルエスはサーバ、クライアントの証明書を用いるティーエルエスベースの相互認証。クライアントをハッシュ関数によるチャレンジレスポンス方式と説明する3が不適当。",
+      "say": "「イーエーピー・ティーエルエスの端末認証はハッシュ関数で応答する方式」が誤りです。ティーエルエスは通信を守る仕組みです。この方法ではサーバと端末の両方が証明書を使って、互いが本物だと確認します。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。イーエーピーハイフンティーエルエスのサーバ認証ではサーバ証明書を検証する。",
+      "say": "1番はサーバのデジタル証明書を使うとします。接続先が本物かを端末側が確かめます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -142,7 +142,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。ピーイーエーピーでも外側のティーエルエストンネルを確立する際にサーバ証明書を用いる。",
+      "say": "2番のイーエーピー・ピープでも、まずサーバの証明書を確認して暗号化した通り道を作ります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -150,7 +150,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。ピーイーエーピーはティーエルエスで保護したトンネル内にユーザ名、パスワードを用いる内部認証を収められる。",
+      "say": "4番は、その暗号化した通り道の中で、端末側の利用者名とパスワードなどをやり取りする説明です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -158,7 +158,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "ピーイーエーピーはサーバ証明書でティーエルエストンネルを作り、その中で内部認証を行う。",
+      "say": "接続先が本物かを確かめる方法と、接続する端末が本物か確かめる方法を分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -183,9 +183,9 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "EAP-TLS のクライアント認証は，ハッシュ関数を使用するチャレンジレスポンス認証方式である。",
-      "error_span": "EAP-TLS のクライアント認証は，ハッシュ関数を使用するチャレンジレスポンス認証方式である。",
-      "reason_mode": "brief",
+      "judgement_span": "チャレンジレスポンス認証方式",
+      "error_span": "チャレンジレスポンス認証方式",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "EAP-PEAP のクライアント認証は，暗号化した通信路でユーザ名とパスワードなどの認証情報を保護する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -242,6 +242,24 @@
         "https://1.ieee802.org/security/802-1x/",
         "https://learn.microsoft.com/en-us/windows-server/networking/technologies/nps/nps-manage-cert-requirements"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "ネットワーク認証の証明書と認証情報",
+      "caption": "サーバと端末は別々に確認する",
+      "rows": [
+        [
+          "EAP-TLS",
+          "サーバ・端末ともに証明書"
+        ],
+        [
+          "EAP-PEAP",
+          "サーバは証明書。端末の認証情報は暗号化した経路で送る"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

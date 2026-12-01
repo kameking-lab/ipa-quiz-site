@@ -114,7 +114,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。設計者の氏名です。",
+      "say": "正解は2番。工事現場の標識は、施工する建設業者を示します。設計者の氏名はこの記載事項に含みません。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "建設業法上の工事現場の標識には商号、代表者、一般、特定の別などを記します。",
+      "say": "設計者の氏名です。ここでいう標識は、建設業の許可を受けた施工業者が現場に掲げます。業者の名称や代表者、許可の区分などを示すためのものです。設計した人の氏名は列挙されていません。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。商号又は名称は標識に記載します。",
+      "say": "1番の商号や名称は、工事を行う建設業者を見分けるために記します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -140,7 +140,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。一般建設業又は特定建設業の別を記載します。",
+      "say": "3番の一般と特定の別は、受けている建設業許可の区分を示す項目です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -148,7 +148,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。代表者の氏名を記載します。",
+      "say": "4番の代表者の氏名は、その建設業者を代表する人の情報です。標識の記載事項にあります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -156,7 +156,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "設計者の氏名は標識の法定記載事項ではないため、選択肢2が正解です。",
+      "say": "現場の標識で確かめるのは、工事を行う業者と、その業者が受けた許可の情報です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,7 +166,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "商号又は名称",
-      "error_span": "商号又は名称",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-10"
     },
@@ -175,14 +175,14 @@
       "verdict": "correct",
       "judgement_span": "設計者の氏名",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "一般建設業又は特定建設業の別",
-      "error_span": "一般建設業又は特定建設業の別",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-11"
     },
@@ -190,7 +190,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "代表者の氏名",
-      "error_span": "代表者の氏名",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-12"
     }

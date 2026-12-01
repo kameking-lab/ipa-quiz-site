@@ -116,7 +116,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。記述1記述4です。",
+      "say": "正解は2番。作業方法は場所や荷、機械の能力から先に決め、アウトリガーは原則として最大限に張り出します。",
       "transform_codes": [
         "label"
       ],
@@ -126,7 +126,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "移動式クレーンの作業前には場所、地盤、荷の重量、機種や能力を踏まえて方法を決め、アウトリガーは原則最大限に張り出す。これが記述1記述4の組合せである。",
+      "say": "1と4です。作業前に広さや地盤、荷の重さ、機械の能力を確かめ、方法を決めます。アウトリガーは機械を横から支える張り出し脚です。転倒を防ぐため、原則として最大限に張り出します。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。記述1は事前に場所、地盤、荷重、機種を検討する点で正しいが、記述27トンは小型移動式クレーン技能講習の範囲5トン未満を超える。",
+      "say": "1番にある記述2では、7トンの運転を小型の技能講習で行うとします。5トン以上では運転士免許が必要です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -142,7 +142,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。記述27トンには移動式クレーン運転士免許が必要。記述3定格荷重はジブ長、傾斜角、作業半径で変化する。",
+      "say": "3番にある記述3は、腕の長さや角度を変えても定格荷重が同じとします。腕が伸びるなどして荷が遠くに行くと、持ち上げられる重さは変わります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -150,7 +150,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。記述3定格荷重が不変という点が誤り。記述4最大張出しは適当でも組合せとして不適当。",
+      "say": "4番の脚を最大限張り出す点は合っています。腕の位置が変わっても持ち上げられる荷が同じという記述は誤りです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -158,7 +158,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "つり上げ荷重7トンの移動式クレーンの運転は5トン未満を対象とする小型移動式クレーン技能講習の範囲外で、定格荷重もジブの長さや角度に応じて変わる。",
+      "say": "移動式クレーンは、安定した場所で、機械が安全に扱える荷の範囲を確認して使います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -169,7 +169,7 @@
       "verdict": "incorrect",
       "judgement_span": "①②",
       "error_span": "①②",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -177,7 +177,7 @@
       "verdict": "correct",
       "judgement_span": "①④",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "②③",
       "error_span": "②③",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -237,6 +237,32 @@
         "https://laws.e-gov.go.jp/law/347M50002000032",
         "https://laws.e-gov.go.jp/law/347M50002000034"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "移動式クレーンの安定と資格",
+      "caption": "荷重、作業半径、支え方を確認",
+      "rows": [
+        [
+          "作業前",
+          "地盤・荷の重さ・機械の能力から方法を決める"
+        ],
+        [
+          "定格荷重",
+          "ジブの長さや角度などで変化"
+        ],
+        [
+          "アウトリガー",
+          "原則最大限に張り出す"
+        ],
+        [
+          "7 tの移動式クレーン",
+          "運転士免許が必要"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

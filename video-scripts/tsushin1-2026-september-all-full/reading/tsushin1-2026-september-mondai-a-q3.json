@@ -144,7 +144,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。6、倍、120ミリアンペアです。",
+      "say": "正解は4番。分流後に比べる元の範囲は20ミリアンペアです。全体で120なので、6倍です。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "電流計の最大目盛では20ミリアンペア、つまり0.02アンペアが流れます。これに50オームをかけると1ボルトです。並列の分流器にも1ボルトがかかるので、10オームで割って0.10アンペアが流れます。二つを足すと0.12アンペアです。",
+      "say": "6倍で120ミリアンペアです。条件は電流計が50オーム、最大20ミリアンペアです。分流器は10オームです。電流計の最大時の電圧は20ミリアンペアに50オームを掛けて1ボルトです。分流器にも1ボルトかかるので100ミリアンペアです。20と100を足し、元の20で割ると6倍になります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -162,7 +162,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。3倍なら全電流60ミリアンペアだが、分流器だけで100ミリアンペア流れるので小さすぎる。",
+      "say": "1番の60ミリアンペアは、分流器を流れる100ミリアンペアにも届きません。全体は電流計の分も足します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -170,7 +170,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。4倍、80ミリアンペアも、並列抵抗の電流比アール割るアールイコール5を反映していない。",
+      "say": "2番の80ミリアンペアも、分流器の100ミリアンペアより小さいです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -178,7 +178,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。5倍、100ミリアンペアは分流器電流のみを総電流と誤認した値。電流計自身の20ミリアンペアを足す。",
+      "say": "3番の100ミリアンペアは分流器だけの値です。電流計自身の20を足します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -186,7 +186,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "最大電流は120ミリアンペアで、元の最大目盛20ミリアンペアの6倍です。",
+      "say": "分流器を並列につなぐと、電流計を通らない電流も測れる範囲に加わります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -197,7 +197,7 @@
       "verdict": "incorrect",
       "judgement_span": "3 倍 60［mA］",
       "error_span": "3 倍 60［mA］",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -213,7 +213,7 @@
       "verdict": "incorrect",
       "judgement_span": "5 倍 100［mA］",
       "error_span": "5 倍 100［mA］",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     },
     {
@@ -221,7 +221,7 @@
       "verdict": "correct",
       "judgement_span": "6 倍 120［mA］",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     }
   ],
@@ -263,6 +263,34 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "分流器を付けた電流計の範囲",
+      "caption": "並列なので電流計と分流器の電圧は同じ",
+      "rows": [
+        [
+          "電流計が最大のとき",
+          "0.020 A × 50 Ω = 1 V"
+        ],
+        [
+          "分流器の電流",
+          "1 V ÷ 10 Ω = 100 mA"
+        ],
+        [
+          "合計と倍率",
+          "20 + 100 = 120 mA。120 ÷ 20 = 6倍"
+        ]
+      ],
+      "pinned_numbers": [
+        "50 Ω（電流計の抵抗）",
+        "20 mA（電流計の最大）",
+        "10 Ω（分流器）"
+      ],
+      "progressive": true,
+      "after_segment": "reason-11"
     }
   ]
 }

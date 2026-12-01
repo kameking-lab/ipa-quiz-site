@@ -114,7 +114,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。アはバーチャート、イは斜線式工程表、ウはグラフ式工程表です。",
+      "say": "正解は2番。アは作業期間を棒で示す図、イは距離と日数の斜線、ウは出来高比率と日数のグラフです。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "アは工種ごとの日程を棒で示すバーチャート、イは距離程と日数を斜線で示す斜線式、ウは出来高率と日数を示すグラフ式工程表。",
+      "say": "バーチャート、斜線式工程表、グラフ式工程表の順です。アは作業ごとに、日数を横棒で示します。イは工事がどこまで進むかを距離との関係で示します。ウは日数と出来高比率の関係を示します。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。アは合うが、イは距離程を使う斜線式であり、ウも出来高累計曲線とは限らない工種別グラフ式。",
+      "say": "1番はアが合います。イは距離程と日数なので、斜線式工程表です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -140,7 +140,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。アは棒線なのでグラフ式ではない。イも繰り返し作業のタクト工程表ではなく距離程を取る斜線式。",
+      "say": "3番はアをグラフ式にしています。アでは出来高比率ではなく、作業ごとの日程を棒で表します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -148,7 +148,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。アは斜線式ではなくバーチャート。ウは工種別進捗のグラフ式で累計曲線ではない。",
+      "say": "4番はアを斜線式とします。距離程を使う斜線式に当たるのはイです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -156,7 +156,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "工程表の種類は、設問の条件と各記述を照らし合わせて判断します。",
+      "say": "工程表の名称は、まず縦軸と横軸に何を取るかで見分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -167,7 +167,7 @@
       "verdict": "incorrect",
       "judgement_span": "ア：バーチャート／イ：グラフ式工程表／ウ：出来高累計曲線",
       "error_span": "ア：バーチャート／イ：グラフ式工程表／ウ：出来高累計曲線",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -175,7 +175,7 @@
       "verdict": "correct",
       "judgement_span": "ア：バーチャート／イ：斜線式工程表／ウ：グラフ式工程表",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "ア：グラフ式工程表／イ：タクト工程表／ウ：斜線式工程表",
       "error_span": "ア：グラフ式工程表／イ：タクト工程表／ウ：斜線式工程表",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -205,6 +205,28 @@
       "literal": "/",
       "meaning": "記号の読み",
       "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "3つの工程表で見る軸",
+      "caption": "横棒、距離、出来高比率を区別",
+      "rows": [
+        [
+          "バーチャート",
+          "作業と日数を横棒で表す"
+        ],
+        [
+          "斜線式工程表",
+          "距離程と日数の関係を表す"
+        ],
+        [
+          "グラフ式工程表",
+          "日数と出来高比率の関係を表す"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

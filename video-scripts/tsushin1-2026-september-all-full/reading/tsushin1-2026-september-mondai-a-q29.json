@@ -136,7 +136,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。周波数、エフ添字2と周波数、エフ添字4は、同じ周波数である、という記述です。",
+      "say": "正解は2番。同じ向きの隣り合う区間で2つの周波数を交互に使うので、エフ2とエフ4は同じです。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "図の左向き伝送はエフ添字1、エフ添字2、エフ添字3、エフ添字4、右向きはエフ添字5、エフ添字6、エフ7、エフ8。隣接区間は周波数を交互に切り替え、同じ向きで一つおきの区間が同じ周波数となる。",
+      "say": "エフ2とエフ4が同じ周波数です。中継では、隣り合う区間で信号が混ざらないよう、2つの周波数を交互に使います。エフ2の次のエフ3で切り替わり、さらに次のエフ4でエフ2と同じ周波数に戻ります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -154,7 +154,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。エフ添字4は左向き、エフ8は右向きで、同じ区間の逆方向。送受信の分離のため異なる周波数を割り当てる。",
+      "say": "1番のエフ4とエフ8は、同じ区間を逆向きに送ります。同時に使うため別の周波数にします。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -162,7 +162,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。エフ添字2とエフ添字3は隣接区間の左向きで、干渉回避のため別の周波数にする。",
+      "say": "3番のエフ2とエフ3は、同じ向きで隣り合う区間なので周波数を変えます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -170,7 +170,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。エフ添字5とエフ添字6は隣接区間の右向きで、交互配置では異なる周波数。",
+      "say": "4番のエフ5とエフ6も、反対向きの列で隣り合う区間です。周波数を交互に変えます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -178,7 +178,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "左向き第2区間エフ添字2と第4区間エフ添字4が同じなので2。",
+      "say": "同じ向きに一つおきの区間をたどると、同じ周波数に戻ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -189,7 +189,7 @@
       "verdict": "incorrect",
       "judgement_span": "周波数 f₄と周波数 f₈は，同じ周波数である。",
       "error_span": "周波数 f₄と周波数 f₈は，同じ周波数である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -197,7 +197,7 @@
       "verdict": "correct",
       "judgement_span": "周波数 f₂と周波数 f₄は，同じ周波数である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -270,6 +270,28 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "2周波中継で周波数を交互に使う",
+      "caption": "同じ向きで1区間おきに同じ周波数",
+      "rows": [
+        [
+          "f₂の区間",
+          "片方の周波数"
+        ],
+        [
+          "f₃の区間",
+          "もう片方の周波数"
+        ],
+        [
+          "f₄の区間",
+          "f₂と同じ周波数"
+        ]
+      ],
+      "after_segment": "reason-11"
     }
   ]
 }

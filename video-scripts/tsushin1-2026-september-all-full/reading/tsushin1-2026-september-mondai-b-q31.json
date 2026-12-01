@@ -116,7 +116,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。記述2記述3です。",
+      "say": "正解は2番。接続や移設に備えた長さを残し、垂れ具合は気温などを考えて決めます。",
       "transform_codes": [
         "label"
       ],
@@ -126,7 +126,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "記述2余長確保と記述3設計弛度が適当。",
+      "say": "2と3です。余長は、端を接続する加工や、あとで移すために残す長さです。弛度は、支点の間でケーブルが下へ垂れる量です。ケーブルの種類、支点の間隔、気温などを見て計算します。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。記述1の、0.5メートル以下、はハンガを取付ける場合の間隔。ラッシングロッドは移動しないよう1ピッチ重複して巻く。記述3は適当だが記述1が違う。",
+      "say": "1番の記述1の0.5メートル以内は、ハンガでつるす場合の間隔です。ラッシングロッドでは、ずれないよう巻き重ねます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -142,7 +142,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。記述1はハンガ間隔とラッシングロッドの施工法を混同。記述4も金属シースやテンションメンバの接地を省略できない。",
+      "say": "3番には記述4も入っています。光には電磁誘導が起きなくても、ケーブルに含まれる金属に生じることがあります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -150,7 +150,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。記述2は適当だが、記述4は金属部が誘導、雷サージを受け得るため必要な接地を省けない。",
+      "say": "4番の余長は正しいですが、金属の部分があっても接地を省けるという記述4が誤りです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -158,7 +158,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "記述1ラッシングロッドの固定間隔の記述と記述4金属構成材の接地不要が不適当。",
+      "say": "ケーブルをつなぐ余裕と、張ったときの垂れ具合は、別の条件から決めます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -169,7 +169,7 @@
       "verdict": "incorrect",
       "judgement_span": "①③",
       "error_span": "①③",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -177,7 +177,7 @@
       "verdict": "correct",
       "judgement_span": "②③",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "①④",
       "error_span": "①④",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -240,6 +240,28 @@
       "source": [
         "https://www.mlit.go.jp/gobuild/content/001879364.pdf"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "架空光ケーブルの施工で見る条件",
+      "caption": "光が通る部分と金属部材を区別",
+      "rows": [
+        [
+          "余長",
+          "接続加工や移設のために残す"
+        ],
+        [
+          "弛度",
+          "支点の間隔、種類、気温から計算"
+        ],
+        [
+          "金属を含むとき",
+          "必要な接地を行う"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

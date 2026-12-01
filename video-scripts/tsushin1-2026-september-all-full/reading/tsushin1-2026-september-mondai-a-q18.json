@@ -136,7 +136,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。増幅度エーの増幅回路と帰還率ベータの帰還回路で構成された発振回路を発振させるための条件は、エーかけるベータを1より小さくする必要がある、という記述です。",
+      "say": "正解は2番。1周して弱くなるようでは発振が続きません。最初は一周の利得が1を超える必要があります。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "発振を始めるとき、信号は回路を一周して弱まらないことが必要です。増幅度と帰還率の積が1未満なら、一周ごとに信号が減衰します。安定して発振するときの一周の利得は1です。",
+      "say": "「増幅度と帰還率の積が1より小さい」が誤りです。帰還は出力の一部を入力へ戻すことです。一周の利得が1より小さければ毎回信号が弱まります。発振の開始には1を超え、安定すれば利得が1になる条件を考えます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -154,7 +154,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。帰還経路に周波数選択回路を置くと、条件を満たす周波数を優先的に帰還できる。",
+      "say": "1番の周波数選択回路は、戻したい周波数を選ぶ部分です。特定の周波数の振動が続くようにします。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -162,7 +162,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。ハートレー発振器はコイルとコンデンサのエルシー共振を利用する。",
+      "say": "3番のハートレー発振回路では、コイルとコンデンサで発振する周波数を選びます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -170,7 +170,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。帰還出力ブイ添字エフが入力ブイ添字アイと同位相なら正帰還となり、発振の位相条件を満たす。",
+      "say": "4番の同位相は、元の波と同じ時刻に山が来ることです。戻った波が元の波を打ち消さずに強めます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -178,7 +178,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "発振には一周の利得だけでなく、戻ってきた信号の位相も関係します。",
+      "say": "戻ってきた波が次の波を強めるには、大きさと位相の両方がそろうことが必要です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -197,7 +197,7 @@
       "verdict": "correct",
       "judgement_span": "増幅度 A の増幅回路と帰還率βの帰還回路で構成された発振回路を発振させるための条件は，Aβ ＜ 1 にする必要がある。",
       "error_span": "増幅度 A の増幅回路と帰還率βの帰還回路で構成された発振回路を発振させるための条件は，Aβ ＜ 1 にする必要がある。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -213,7 +213,7 @@
       "verdict": "incorrect",
       "judgement_span": "発振回路を発振させるための帰還回路の出力 Vと増幅回路の入力 Vの位相条件は，同位相にする必要がある。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     }
   ],
@@ -280,6 +280,28 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "発振を続ける一周の条件",
+      "caption": "増幅した信号の一部を入力に戻す",
+      "rows": [
+        [
+          "発振開始の利得",
+          "1より大きい"
+        ],
+        [
+          "安定して発振する利得",
+          "1"
+        ],
+        [
+          "位相の条件",
+          "戻った波が元の波を強める"
+        ]
+      ],
+      "after_segment": "reason-11"
     }
   ]
 }

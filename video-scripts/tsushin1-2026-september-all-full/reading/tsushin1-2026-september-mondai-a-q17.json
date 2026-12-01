@@ -136,7 +136,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。入力電圧、ブイ添字アイエヌ、と出力電圧、ブイ添字オーユーティー、は逆位相である、という記述です。",
+      "say": "正解は3番。この回路は非反転型です。出力の増減は、入力と同じ向きです。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "入力がプラス端子に加わる非反転増幅回路です。入力端子には電流が流れない理想条件なので、二つの帰還抵抗には同じ電流が流れます。出力は入力と同位相です。",
+      "say": "「入力と出力が逆位相」が誤りです。図では入力をオペアンプのプラス端子へ加えています。これは非反転型です。非反転とは、入力が上がれば出力も上がるという意味です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -154,7 +154,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。エー点へ流れ込む理想オペアンプ入力電流は0なので、アール添字2とアール添字1の電流の大きさは等しい。",
+      "say": "1番では2つの抵抗を流れる電流を比べています。理想オペアンプの入力には電流が入らないので、同じ電流が続けて流れます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -162,7 +162,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。負帰還が働く線形領域では仮想短絡によりエー点、マイナス端子、の電位はプラス端子のブイ添字アイエヌとほぼ等しい。",
+      "say": "2番のエー点はマイナス端子につながります。出力の一部を戻すと、この電位はプラス側の入力と同じになります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -170,7 +170,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。抵抗分圧ブイ添字アイエヌイコールブイ添字オーユーティー、アール添字1割る、アール添字1プラスアール添字2、から、電圧利得1プラスアール添字2割るアール添字1が導ける。",
+      "say": "4番の増幅度は1にアール2をアール1で割った値を足します。正の値なので、出力の向きは反転しません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -178,7 +178,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "入力がプラス端子かマイナス端子かで、反転の有無を見分けます。",
+      "say": "信号をプラス入力に加える増幅回路では、出力を入力と同じ向きに変化させます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -189,7 +189,7 @@
       "verdict": "incorrect",
       "judgement_span": "R₂を流れる電流はそのまま R₁に流れる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -197,15 +197,15 @@
       "verdict": "incorrect",
       "judgement_span": "本回路の a 点の電位は V_in［V］である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "入力電圧 V_in と出力電圧 V_out は逆位相である。",
-      "error_span": "入力電圧 V_in と出力電圧 V_out は逆位相である。",
-      "reason_mode": "brief",
+      "judgement_span": "逆位相",
+      "error_span": "逆位相",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -213,7 +213,7 @@
       "verdict": "incorrect",
       "judgement_span": "電圧増幅度 A は，A ＝ V_out/V_in ＝ 1 ＋ R₂/R₁ である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     }
   ],
@@ -290,6 +290,24 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "非反転増幅回路の増幅度と向き",
+      "caption": "プラス端子に入力を加える",
+      "rows": [
+        [
+          "電圧増幅度",
+          "1 + R₂/R₁"
+        ],
+        [
+          "入力と出力の位相",
+          "同じ向きに変化"
+        ]
+      ],
+      "after_segment": "reason-11"
     }
   ]
 }

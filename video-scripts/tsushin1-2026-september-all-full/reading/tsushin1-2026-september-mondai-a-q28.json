@@ -114,7 +114,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。地球局から衛星への電波をアップリンク、衛星から地球局への電波をダウンリンクといい、アップリンクとダウンリンクで同じ周波数が用いられる、という記述です。",
+      "say": "正解は3番。衛星への電波と、衛星からの電波は、通常、別の周波数を使います。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "衛星中継では地球局から衛星へのアップリンクと、衛星から地球局へのダウンリンクを通常別の周波数帯に分け、同時送受信時の干渉を避ける。",
+      "say": "「アップリンクとダウンリンクで同じ周波数を使う」が誤りです。地上から衛星への上りをアップリンク、衛星から地上への下りをダウンリンクと呼びます。衛星が同時に送受信する場合も混信しないよう、通常は周波数を分けます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。春分、秋分付近には静止衛星が地球の影に入り得るため、食によって太陽電池出力が一時低下する。",
+      "say": "1番の食は、衛星が地球の陰に入り太陽光が当たらないことです。静止衛星では春分や秋分の前後に起こります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -140,7 +140,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。ケーユー割るケーエー帯は周波数が高く、降雨減衰が回線設計上重要となる。",
+      "say": "2番のケーユー帯やケーエー帯は、雨粒により電波が弱くなる影響を受けます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -148,7 +148,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。多数の小型ブイエスエーティーを管理する制御地球局では大型、高利得アンテナを使う構成がある。",
+      "say": "4番は多くの小型地球局を管理する局で、大型の反射鏡を使うアンテナが用いられるという記述です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -156,7 +156,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "同じ周波数とする3が不適当。",
+      "say": "上りと下りが同時に使われても互いの信号が混ざらないように、周波数を分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -167,7 +167,7 @@
       "verdict": "incorrect",
       "judgement_span": "静止衛星の場合には，太陽，地球，通信衛星が一直線に並んだときに地球の陰に通信衛星が入り太陽電池の機能が停止する食は，春分及び秋分の頃に発生する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -181,9 +181,9 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "地球局から衛星への電波をアップリンク，衛星から地球局への電波をダウンリンクといい，アップリンクとダウンリンクで同じ周波数が用いられる。",
-      "error_span": "地球局から衛星への電波をアップリンク，衛星から地球局への電波をダウンリンクといい，アップリンクとダウンリンクで同じ周波数が用いられる。",
-      "reason_mode": "brief",
+      "judgement_span": "同じ周波数",
+      "error_span": "同じ周波数",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
@@ -191,7 +191,7 @@
       "verdict": "incorrect",
       "judgement_span": "複数の VSAT 地球局を監視・制御する VSAT 制御地球局では，大型のカセグレンアンテナが用いられることが多い。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -215,6 +215,24 @@
       "literal": "/",
       "meaning": "記号の読み",
       "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "衛星通信の上りと下り",
+      "caption": "送受信の電波の周波数を分ける",
+      "rows": [
+        [
+          "アップリンク",
+          "地球局から衛星へ"
+        ],
+        [
+          "ダウンリンク",
+          "衛星から地球局へ"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

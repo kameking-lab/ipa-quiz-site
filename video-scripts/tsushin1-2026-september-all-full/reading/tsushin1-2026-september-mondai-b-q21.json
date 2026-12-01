@@ -134,7 +134,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。アは施工出来高、イは損益分岐点です。",
+      "say": "正解は3番。横軸のアは施工出来高で、収入と原価が同じになるイは損益分岐点です。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "原本図の横軸アは施工出来高、交点イは売上線と工事原価線が一致して利益ゼロとなる損益分岐点。",
+      "say": "アが施工出来高、イが損益分岐点です。出来高は、済んだ工事の量や金額を表します。売上と原価が等しい場所では、差し引きの利益はゼロです。赤字と黒字の境になるので、損益分岐点と呼びます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -152,7 +152,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。横軸は日数を示す工期ではなく、売上、出来高が増える施工出来高。交点名は損益分岐点だが組合せが違う。",
+      "say": "1番の損益分岐点は合います。アはかかった時間である工期ではなく、工事がどれだけ進んだかです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -160,7 +160,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。工期でも変曲点でもない。曲線の曲がりではなく売上線と原価線の交点。",
+      "say": "2番は時間と変曲点の組です。変曲点は曲線の曲がり方が変わる点です。ここは収入と原価の交点です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -168,7 +168,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。アは合うがイは変曲点ではない。ここで総収入と総原価が等しくなる。",
+      "say": "4番の施工出来高は合います。イは、曲がり方ではなく売上と原価が等しい点です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -176,7 +176,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "工事の利益図表は、設問の条件と各記述を照らし合わせて判断します。",
+      "say": "利益が出始める位置は、売上と費用の線が交わる点です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -185,16 +185,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ア：工期／イ：損益分岐点",
-      "error_span": "ア：工期／イ：損益分岐点",
-      "reason_mode": "detailed",
+      "judgement_span": "工期",
+      "error_span": "工期",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ア：工期／イ：変曲点",
-      "error_span": "ア：工期／イ：変曲点",
+      "judgement_span": "変曲点",
+      "error_span": "変曲点",
       "reason_mode": "brief",
       "covered_by": "reason-13"
     },
@@ -203,14 +203,14 @@
       "verdict": "correct",
       "judgement_span": "ア：施工出来高／イ：損益分岐点",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ア：施工出来高／イ：変曲点",
-      "error_span": "ア：施工出来高／イ：変曲点",
+      "judgement_span": "変曲点",
+      "error_span": "変曲点",
       "reason_mode": "brief",
       "covered_by": "reason-14"
     }
@@ -233,6 +233,24 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "利益図表の横軸と交点",
+      "caption": "売上と原価の差から利益を見る",
+      "rows": [
+        [
+          "ア・横軸",
+          "施工出来高"
+        ],
+        [
+          "イ・売上と工事原価の交点",
+          "利益0の損益分岐点"
+        ]
+      ],
+      "after_segment": "reason-11"
     }
   ]
 }

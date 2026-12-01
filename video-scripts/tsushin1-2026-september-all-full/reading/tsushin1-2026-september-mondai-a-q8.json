@@ -124,7 +124,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。マイナス108です。",
+      "say": "正解は1番。先頭が1のため負の数です。残りの位を計算するとマイナス108です。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "8ビットで一番左が1なので負の数です。各ビットのゼロとイチを入れ替え、1を足すと、ゼロ、イチ、イチ、ゼロ、イチ、イチ、ゼロ、ゼロです。これは64足す32足す8足す4で108です。",
+      "say": "マイナス108です。条件は8ビットの10010100です。2の補数で負の数を表すと、先頭の1はマイナス128です。そのほか1があるのは16と4の位です。マイナス128に16と4を足すと、マイナス108です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -142,7 +142,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。反転後の値や符号を取り違えるとハイフン76になります。",
+      "say": "2番のマイナス76にするには、マイナス128に52を足すことになります。この並びで足すのは20です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -150,7 +150,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。01101100は108であり、マイナス40ではありません。",
+      "say": "3番のマイナス40には、先頭以外の位を実際より大きく数える必要があります。この並びで1なのは16と4の位です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -158,7 +158,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。計算した絶対値は108であり、マイナス20ではありません。",
+      "say": "4番のマイナス20は、先頭以外の16と4を足して負にした値です。先頭はマイナス128の重みを持ちます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -166,7 +166,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "元の値は負なのでマイナス108です。",
+      "say": "8ビットの2の補数では、最も左の位だけ負の重みを持ちます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -177,7 +177,7 @@
       "verdict": "correct",
       "judgement_span": "－108",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
@@ -215,6 +215,29 @@
       "literal": "-",
       "meaning": "記号の読み",
       "reading": "ハイフン"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "8ビットの2の補数を10進数にする",
+      "caption": "最上位の重みは−128",
+      "rows": [
+        [
+          "1が立っている位",
+          "−128、16、4"
+        ],
+        [
+          "10進数で表す",
+          "−128 + 16 + 4 = −108"
+        ]
+      ],
+      "pinned_numbers": [
+        "10010100（8ビット）",
+        "最上位の重み−128"
+      ],
+      "progressive": true,
+      "after_segment": "reason-9"
     }
   ]
 }

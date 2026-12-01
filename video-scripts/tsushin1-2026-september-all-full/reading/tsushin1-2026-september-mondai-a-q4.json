@@ -144,7 +144,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。1アンペアです。",
+      "say": "正解は2番。コイルとコンデンサの電流が打ち消し合い、抵抗の1アンペアが残ります。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "各枝の電流は抵抗枝1アンペア、コイル枝1アンペア遅れ、コンデンサ枝1アンペア進み。リアクタンス枝の電流は互いに打ち消し合い、電源電流は抵抗枝の1アンペアだけとなる。",
+      "say": "1アンペアです。電圧は100ボルトで、抵抗と2つのリアクタンスはすべて100オームです。各枝の電流は100を100で割った1アンペアです。コイルは電圧より遅れ、コンデンサは同じだけ進みます。互いに反対向きになるので打ち消し合います。残るのは抵抗の1アンペアです。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -162,7 +162,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。0.33アンペアは並列の3枝を直列抵抗300オームのように扱った値です。",
+      "say": "1番の0.33アンペアは、100オームを3つ足して電圧を割った値に近いです。この回路は並列です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -170,7 +170,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。2.2アンペアは3枝の位相を無視した合成値であり、同じ大きさの進み電流と遅れ電流を相殺していない。",
+      "say": "3番の2.2アンペアは、同じ大きさの進む電流と遅れる電流が打ち消し合うことを反映していません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -178,7 +178,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。3アンペアは三つの枝の電流を単純加算した値。交流電流は位相を考慮して合成する。",
+      "say": "4番の3アンペアは、電流の大きさをそのまま足した値です。交流では位相の違いを考えます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -186,7 +186,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "正答は2。",
+      "say": "並列の3つの枝には同じ電圧がかかります。電流は山が来る時刻の違いにも注意して足します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -205,7 +205,7 @@
       "verdict": "correct",
       "judgement_span": "1 ［A］",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -213,7 +213,7 @@
       "verdict": "incorrect",
       "judgement_span": "2.2 ［A］",
       "error_span": "2.2 ［A］",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -318,6 +318,35 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "RLC並列回路の電源電流",
+      "caption": "コイルとコンデンサは互いに反対の位相",
+      "rows": [
+        [
+          "各枝の電流",
+          "100 V ÷ 100 Ω = 1 A"
+        ],
+        [
+          "コイルとコンデンサ",
+          "1 Aずつで相殺する"
+        ],
+        [
+          "電源の電流",
+          "抵抗の枝の1 A"
+        ]
+      ],
+      "pinned_numbers": [
+        "100 V（電源）",
+        "R = 100 Ω",
+        "X_L = 100 Ω",
+        "X_C = 100 Ω"
+      ],
+      "progressive": true,
+      "after_segment": "reason-11"
     }
   ]
 }

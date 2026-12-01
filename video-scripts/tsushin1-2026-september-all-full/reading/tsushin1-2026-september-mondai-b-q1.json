@@ -114,7 +114,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。現場代理人は、請負代金額の変更、請負代金の請求及び受領、契約の解除に係る権限を行使することができる、という記述です。",
+      "say": "正解は3番。現場代理人の権限からは、請負代金の変更、請求、受領、契約解除などが除かれます。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "公共工事標準請負契約約款では、現場代理人の権限から請負代金額の変更、請求、受領、契約解除などを除いています。",
+      "say": "「現場代理人が代金の変更や請求、受領、契約解除の権限を行使できる」が誤りです。現場代理人は工事現場で受注者を代表しますが、請負代金や契約そのものに関わるこれらの権限は約款で除かれています。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。監督員の指示、承諾は原則として書面によります。",
+      "say": "1番の監督員の指示や承諾は、何を認めたか後で確認できるよう、原則として書面で行います。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -140,7 +140,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。搬入した工事材料の現場外搬出には原則として監督員の承諾が必要です。",
+      "say": "2番の搬入した材料を現場から出すには、原則として監督員の承諾を得ます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -148,7 +148,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。現場代理人と監理技術者等、専門技術者は兼務できます。",
+      "say": "4番の現場代理人と監理技術者などは兼任できます。それぞれの役割に必要な条件は満たします。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -156,7 +156,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "これらを行使できるとする選択肢3が不適当です。",
+      "say": "現場で工事を進める権限と、契約そのものを変えたり終わらせたりする権限を分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -183,7 +183,7 @@
       "verdict": "correct",
       "judgement_span": "現場代理人は，請負代金額の変更，請負代金の請求及び受領，契約の解除に係る権限を行使することができる。",
       "error_span": "現場代理人は，請負代金額の変更，請負代金の請求及び受領，契約の解除に係る権限を行使することができる。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
@@ -193,6 +193,24 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "現場代理人の権限の範囲",
+      "caption": "工事現場での権限と契約上の権限を区別",
+      "rows": [
+        [
+          "現場代理人が担当",
+          "現場の運営など"
+        ],
+        [
+          "約款で除かれる",
+          "代金の変更・請求・受領、契約解除など"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

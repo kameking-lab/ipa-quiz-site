@@ -144,7 +144,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。0.1ミリワットです。",
+      "say": "正解は2番。送信の1ミリワットが10分の1になるので、受信は0.1ミリワットです。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "0ディービーエムは1ミリワットです。マイナス10デシベルは、10のマイナス1乗、つまり0.1倍の電力比です。",
+      "say": "0.1ミリワットです。条件は送信が0ディービーエムで、回路ではマイナス10デシベルです。0ディービーエムは基準と同じ1ミリワットです。電力のマイナス10デシベルは10分の1なので、受信は0.1ミリワットです。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -162,7 +162,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。0.01ミリワットはマイナス20ディービーエム相当で、10デシベルでなく20デシベル減衰させた値。",
+      "say": "1番の0.01ミリワットは、1ミリワットに対して100分の1です。これはマイナス20デシベルに当たります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -170,7 +170,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。10ミリワットはプラス10ディービーエム相当で、減衰でなく10倍の増幅になっている。",
+      "say": "3番の10ミリワットは送信の10倍です。マイナスの伝送量は電力が減ることを表します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -178,7 +178,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。100ミリワットはプラス20ディービーエム相当で、指定されたマイナス10デシベルの伝送量に一致しない。",
+      "say": "4番の100ミリワットは送信の100倍です。回路の前より大きくなる条件ではありません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -186,7 +186,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "送信電力1ミリワットに0.1をかけ、受信電力は0.1ミリワットです。",
+      "say": "ディービーエムは電力そのものを基準と比べた表し方で、ディービーは前後の比を表します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -197,7 +197,7 @@
       "verdict": "incorrect",
       "judgement_span": "0.01［mW］",
       "error_span": "0.01［mW］",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -205,7 +205,7 @@
       "verdict": "correct",
       "judgement_span": "0.1 ［mW］",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -221,7 +221,7 @@
       "verdict": "incorrect",
       "judgement_span": "100 ［mW］",
       "error_span": "100 ［mW］",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     }
   ],
@@ -313,6 +313,34 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "伝送後の電力をmWに直す",
+      "caption": "0 dBmの基準は1 mW",
+      "rows": [
+        [
+          "送信電力",
+          "0 dBm = 1 mW"
+        ],
+        [
+          "伝送による比",
+          "−10 dB = 10⁻¹ = 0.1倍"
+        ],
+        [
+          "受信電力",
+          "1 mW × 0.1 = 0.1 mW"
+        ]
+      ],
+      "pinned_numbers": [
+        "0 dBm（送信）",
+        "−10 dB（伝送量）",
+        "基準1 mW"
+      ],
+      "progressive": true,
+      "after_segment": "reason-11"
     }
   ]
 }

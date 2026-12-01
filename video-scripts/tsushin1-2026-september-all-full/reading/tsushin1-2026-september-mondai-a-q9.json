@@ -134,7 +134,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エーの否定とビーの論理積。それと、エーとビーの否定の論理積との論理和です。",
+      "say": "正解は3番。エーとビーが違うときだけ、出力が1になる式です。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ナンドは、二つの入力の論理積を取ってから否定します。ここでは上段のエーの否定とビーの論理和、下段のエーとビーの否定の論理和を入力します。ド、モルガンの法則で積の否定をそれぞれの否定の論理和に変えると、エーとビーの値が異なる二通りを表します。",
+      "say": "エーが0でビーが1、またはエーが1でビーが0、を表す式です。図では上と下の論理和をナンドに入れています。ナンドは2つが両方1のときだけ0です。エーとビーが同じと出力は0、違うと1になります。この動きを排他的論理和と呼びます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -152,7 +152,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。Āプラスビーは上段オーアール単独の出力であり、下段オーアールと最終エヌエーエヌディーを反映しない。",
+      "say": "1番のエーの否定とビーの論理和は、エーもビーも0なら1です。図の回路の出力は0です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -160,7 +160,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。エープラスビーは単純オーアールで、エーイコールビーイコール1でも1となるが実回路の出力は0。",
+      "say": "2番のエーとビーの論理和では、両方1でも出力が1になります。図の回路はその場合0です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -168,7 +168,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。エービープラスĀビーの否定は一致時に1となるエックスエヌオーアールであり、実回路のエックスオーアールとは逆。",
+      "say": "4番は2つが同じときだけ1になります。図の回路と逆です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -176,7 +176,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "出力エフは、エーだけが1かビーだけが1のときに1になります。",
+      "say": "2つが同じ場合と異なる場合を並べると、出力の式を見分けられます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "Ā ＋ B",
       "error_span": "Ā ＋ B",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -195,7 +195,7 @@
       "verdict": "incorrect",
       "judgement_span": "A ＋ B",
       "error_span": "A ＋ B",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -203,7 +203,7 @@
       "verdict": "correct",
       "judgement_span": "Ā・B ＋ A・B̄",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -211,7 +211,7 @@
       "verdict": "incorrect",
       "judgement_span": "A・B ＋ Ā・B̄",
       "error_span": "A・B ＋ Ā・B̄",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     }
   ],
@@ -273,6 +273,32 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "回路の入力と出力",
+      "caption": "入力が異なる2通りで、出力が1",
+      "rows": [
+        [
+          "AとBがどちらも0",
+          "Fは0"
+        ],
+        [
+          "Aだけが1",
+          "Fは1"
+        ],
+        [
+          "Bだけが1",
+          "Fは1"
+        ],
+        [
+          "AとBがどちらも1",
+          "Fは0"
+        ]
+      ],
+      "after_segment": "reason-11"
     }
   ]
 }

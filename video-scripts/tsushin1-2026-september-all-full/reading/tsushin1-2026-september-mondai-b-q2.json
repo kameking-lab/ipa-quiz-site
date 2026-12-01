@@ -134,7 +134,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。アはカメラ、イは入室操作器です。",
+      "say": "正解は4番。監視装置へつながるアはカメラ、電気錠の近くにあるイは入室操作器です。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "原本図ではアは各階同形の横長記号で監視装置に結ばれるカメラ、イは電気錠の脇にある操作器です。",
+      "say": "アがカメラ、イが入室操作器です。アは各階にあり、監視装置へ映像を送る系統につながります。イは扉の電気錠のそばにあり、入室するときに使う操作器です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -152,7 +152,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。アを警報灯とする点が誤り。各階で監視装置へ接続するアはカメラで、イも警報センサではなく電気錠に隣接する入室操作器。",
+      "say": "1番の警報灯は、危険を光で知らせる装置です。アは監視装置へ映像を届ける記号です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -160,7 +160,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。イは入室操作器だが、アは警報灯ではなくカメラ。監視装置へ映像を送る系統です。",
+      "say": "2番のイは合っています。アは光で警報を出す装置ではなく、監視するためのカメラです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -168,7 +168,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。アのカメラは合うが、イは警報センサではない。電気錠の直近にある操作器の記号。",
+      "say": "3番のアは合っています。イは警報センサではなく、扉の近くの入室操作器です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -176,7 +176,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "両記号を図上の位置と接続先から判定する。",
+      "say": "機器の記号は、図のどこにあり、どの装置へ線が続くかでも判断できます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "ア：警報灯／イ：警報センサ",
       "error_span": "ア：警報灯／イ：警報センサ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -211,7 +211,7 @@
       "verdict": "correct",
       "judgement_span": "ア：カメラ／イ：入室操作器",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     }
   ],
@@ -228,6 +228,24 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "防犯設備系統図の機器",
+      "caption": "監視と入室の系統を分ける",
+      "rows": [
+        [
+          "ア・監視装置につながる",
+          "カメラ"
+        ],
+        [
+          "イ・電気錠の近く",
+          "入室操作器"
+        ]
+      ],
+      "after_segment": "reason-11"
     }
   ]
 }

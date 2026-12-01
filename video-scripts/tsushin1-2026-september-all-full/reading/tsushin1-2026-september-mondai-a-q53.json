@@ -118,7 +118,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。粉末消火設備に用いられる消火剤は、その成分により4種類あり、このうち第3種粉末は、エービーシー、消火剤とも呼ばれ淡紅色の着色が施されているです。",
+      "say": "正解は1番。第3種粉末はエービーシー消火剤で、薄い赤色に着色されています。",
       "transform_codes": [
         "label"
       ],
@@ -128,7 +128,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "第3種粉末消火剤はエービーシー火災に対応し、淡紅色に着色されるため肢1が適当。湿式、乾式、予作動式は閉鎖型スプリンクラーヘッドの方式であり、二酸化炭素全域放出には避難のための遅延を設ける。",
+      "say": "「第3種粉末はエービーシー消火剤で淡紅色」です。エーは普通の火災、ビーは油、シーは電気に関係する火災です。この粉末はそれらに対応し、薄い赤色で見分けます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。湿式、乾式、予作動式は閉鎖型ヘッドの方式。開放型は一斉開放弁で同時放水する。",
+      "say": "2番の湿式、乾式、予作動式では、ふだん閉じているヘッドを使います。開放型とするのが誤りです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。二酸化炭素全域放出では警報と避難のため遅延時間を設ける。感知器作動直後の即時放出ではない。",
+      "say": "3番は感知器が動くと二酸化炭素をすぐ放出するとします。区画にいる人が退避する時間を取ります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -152,7 +152,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。ハロン1301は常温、常圧では気体。液体として容器に加圧貯蔵しても、常態を液体とする説明は誤る。",
+      "say": "4番のハロン1301は、常温で大気圧なら気体です。容器の中で加圧して液体になる状態と区別します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -160,7 +160,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "ハロン1301も常温常圧で液体ではない。",
+      "say": "消火剤の種類は、どの火災に使えるかと、見分ける色を組にします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -171,7 +171,7 @@
       "verdict": "correct",
       "judgement_span": "粉末消火設備に用いられる消火剤は，その成分により4種類あり，このうち第3種粉末は ABC 消火剤とも呼ばれ淡紅色の着色が施されている。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "不活性ガス消火設備は，二酸化炭素を消火剤とする全域放出方式の場合には火災感知器の作動後ただちに消火剤が放出される。",
       "error_span": "不活性ガス消火設備は，二酸化炭素を消火剤とする全域放出方式の場合には火災感知器の作動後ただちに消火剤が放出される。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -195,7 +195,7 @@
       "verdict": "incorrect",
       "judgement_span": "ハロゲン化物消火設備に用いられるハロン 1301 は，常温，常圧において液体であり，噴射ヘッドから霧状で防護対象物に放射される。",
       "error_span": "ハロゲン化物消火設備に用いられるハロン 1301 は，常温，常圧において液体であり，噴射ヘッドから霧状で防護対象物に放射される。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -204,6 +204,28 @@
       "literal": "ABC",
       "meaning": "英字・式・略語の読み",
       "reading": "エービーシー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "第3種粉末が対応する火災",
+      "caption": "ABC消火剤は淡紅色",
+      "rows": [
+        [
+          "A",
+          "普通火災"
+        ],
+        [
+          "B",
+          "油火災"
+        ],
+        [
+          "C",
+          "電気火災"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

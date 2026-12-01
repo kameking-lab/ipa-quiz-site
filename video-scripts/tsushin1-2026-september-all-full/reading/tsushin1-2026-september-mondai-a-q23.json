@@ -114,7 +114,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。同心円状の内部導体と外部導体からなる伝送線路であり、平衡形給電線として利用されているです。",
+      "say": "正解は2番。外側の導体が戻り道と遮へいを兼ねるため、同軸ケーブルは不平衡形です。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "同軸ケーブルは中心導体と同心の外部導体で構成する不平衡線路。外部導体は戻り経路かつ遮へい導体となる。",
+      "say": "「同軸ケーブルは平衡形給電線として使う」が誤りです。中心の導体の周りを、筒のような外部導体が囲みます。外部導体は電流の戻り道になり、基準の電位にもつながるため、不平衡形です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。同軸線路の特性インピーダンスは導体径の比と誘電体の比誘電率により決まる。",
+      "say": "1番の特性インピーダンスは信号の流れ方を表す値です。導体の太さの関係と、その間の絶縁体の性質で決まります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -140,7 +140,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。電磁界は主として内外導体間に閉じ込められ、外部への放射と外来雑音の侵入を抑える。",
+      "say": "3番の電界と磁界は、中心と外側の導体の間にほぼ閉じ込められ、外に漏れにくくなります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -148,7 +148,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。アンテナの給電線やシーエーティーブイの伝送路は同軸ケーブルの典型的用途。",
+      "say": "4番のアンテナと機器をつなぐ線や、ケーブルテレビの伝送路に使うという説明は合っています。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -156,7 +156,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "平衡形とした2が不適当。",
+      "say": "同軸の内側と外側は役割が異なります。対等な2本の線を使う平衡形と区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -173,9 +173,9 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "同心円状の内部導体と外部導体からなる伝送線路であり，平衡形給電線として利用されている。",
-      "error_span": "同心円状の内部導体と外部導体からなる伝送線路であり，平衡形給電線として利用されている。",
-      "reason_mode": "brief",
+      "judgement_span": "平衡形給電線",
+      "error_span": "平衡形給電線",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
@@ -200,6 +200,24 @@
       "literal": "CATV",
       "meaning": "英字・式・略語の読み",
       "reading": "シーエーティーブイ"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "同軸ケーブルの2つの導体",
+      "caption": "中心と周囲の役割が異なる不平衡形",
+      "rows": [
+        [
+          "内部導体",
+          "中心で信号を伝える"
+        ],
+        [
+          "外部導体",
+          "周りを囲み、戻り道と遮へいを兼ねる"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

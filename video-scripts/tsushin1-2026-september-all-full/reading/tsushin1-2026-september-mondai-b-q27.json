@@ -114,7 +114,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。電気通信工事で、エルエーエヌ、機器の設置を含む場合、エルエーエヌ、機器設置完了後に、ピーアイエヌジー、試験を行い、機器の接続動作確認をする、という記述です。",
+      "say": "正解は3番。機器を設置したあと、ピングで相手の機器から応答が返るか確かめます。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エルエーエヌ機器を含む工事では設置後にピーアイエヌジーでアイピー到達性を確認できる。",
+      "say": "「機器を設置したあとにピング試験を行う」です。ピングは、相手に応答を求める合図を送り、返事が来るかを見る試験です。設置した機器に、ネットワークを通じて到達できるかを確かめます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。光損失は光源、光パワーメータ等で測り、断線距離はオーティーディーアールで特定する。一般の銅線ケーブルテスタの説明として混同。",
+      "say": "1番の光の損失や断線の位置には、光ファイバ用の測定器を使います。一般の銅線ケーブルの試験とは区別します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -140,7 +140,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。対の遠端を短絡して測る直流ループ抵抗は抵抗計等を用い、絶縁抵抗計は絶縁性を測るための高電圧試験器。",
+      "say": "2番の直流ループ抵抗は抵抗計などで測ります。絶縁抵抗計は、本来電流が流れない所に漏れにくいかを調べます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -148,7 +148,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。オーティーディーアールは光ファイバの反射、損失や距離を測る装置。銅線エルエーエヌの伝搬遅延合否判定には専用エルエーエヌ認証試験器を使う。",
+      "say": "4番のオーティーディーアールは、光ファイバの損失や反射を距離に沿って調べます。銅線の伝搬の遅れには別の認証試験器を使います。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -156,7 +156,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "配線物理試験とは役割が異なる。",
+      "say": "ケーブル単体の性能と、設置した機器同士で通信できるかは別の試験です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -167,7 +167,7 @@
       "verdict": "incorrect",
       "judgement_span": "ケーブルテスタを用いて光伝送損失を測定し，断線している場合は断線箇所までの距離を測定する。",
       "error_span": "ケーブルテスタを用いて光伝送損失を測定し，断線している場合は断線箇所までの距離を測定する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -175,7 +175,7 @@
       "verdict": "incorrect",
       "judgement_span": "対の遠端を短絡させ近端にて絶縁抵抗計を用いて，直流ループ抵抗を測定する。",
       "error_span": "対の遠端を短絡させ近端にて絶縁抵抗計を用いて，直流ループ抵抗を測定する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -183,7 +183,7 @@
       "verdict": "correct",
       "judgement_span": "電気通信工事で LAN 機器の設置を含む場合，LAN 機器設置完了後に ping 試験を行い，機器の接続動作確認をする。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
@@ -191,7 +191,7 @@
       "verdict": "incorrect",
       "judgement_span": "OTDR 測定装置を用いて LAN ケーブルの性能評価を行い，伝搬遅延が規定値を満足しているか合否判定を行う。",
       "error_span": "OTDR 測定装置を用いて LAN ケーブルの性能評価を行い，伝搬遅延が規定値を満足しているか合否判定を行う。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -215,6 +215,28 @@
       "literal": "IP",
       "meaning": "英字・式・略語の読み",
       "reading": "アイピー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "通信工事後に確かめること",
+      "caption": "測る対象に合わせて試験を変える",
+      "rows": [
+        [
+          "ping試験",
+          "IP通信で相手に到達できるか"
+        ],
+        [
+          "OTDR",
+          "光ファイバの反射や損失を位置ごとに調べる"
+        ],
+        [
+          "LAN認証試験器",
+          "銅線の伝搬遅延などを測る"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

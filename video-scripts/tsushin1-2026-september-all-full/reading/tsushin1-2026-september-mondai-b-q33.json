@@ -116,7 +116,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。記述3記述4です。",
+      "say": "正解は4番。つり足場は労働基準監督署長に、指定地域の特定建設作業は市町村長に届けます。",
       "transform_codes": [
         "label"
       ],
@@ -126,7 +126,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "記述3つり足場の90日設置は所轄労働基準監督署長、記述4指定地域の特定建設作業は市町村長への届出。",
+      "say": "3と4です。つり足場の設置は作業者の安全に関わるので、所轄の労働基準監督署長へ届けます。指定地域の特定建設作業は、工事の騒音から地域の生活を守る制度なので、市町村長へ届けます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。記述1特殊車両通行許可の申請先は道路管理者であり警察署長ではない。記述2道路使用許可は所轄警察署長であり都道府県知事ではない。",
+      "say": "1番の記述1は特殊車両の通行を警察署長に申請するとします。道路管理者に申請します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -142,7 +142,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。記述1は道路管理者が相手で不適当。記述4の市町村長への特定建設作業届は適当。",
+      "say": "2番には正しい騒音の届出が含まれますが、特殊車両の通行許可の提出先が誤りです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -150,7 +150,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。記述2は警察署長への申請が正しい。記述3の90日設置のつり足場の届出は適当。",
+      "say": "3番の記述2は道路使用許可を都道府県知事に申請するとします。工事で道路を使う許可は所轄警察署長に申請します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -158,7 +158,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "建設工事の申請と提出先は、設問の条件と各記述を照らし合わせて判断します。",
+      "say": "道路、作業者の安全、騒音のどのルールに基づく書類かで提出先を判断します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -169,7 +169,7 @@
       "verdict": "incorrect",
       "judgement_span": "①②",
       "error_span": "①②",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -193,7 +193,7 @@
       "verdict": "correct",
       "judgement_span": "③④",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     }
   ],
@@ -234,6 +234,32 @@
         "https://www.mlit.go.jp/road/tokusya/",
         "https://laws.e-gov.go.jp/law/343AC0000000098"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "工事に関わる書類の提出先",
+      "caption": "許可や届出を所管する機関を確認",
+      "rows": [
+        [
+          "特殊車両通行許可",
+          "道路管理者"
+        ],
+        [
+          "道路使用許可",
+          "所轄警察署長"
+        ],
+        [
+          "つり足場の設置届",
+          "所轄労働基準監督署長"
+        ],
+        [
+          "特定建設作業実施届",
+          "市町村長"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

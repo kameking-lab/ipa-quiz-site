@@ -116,7 +116,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。記述1記述2です。",
+      "say": "正解は1番。強い衝撃を受ける場所では防護が必要です。28ミリの管を曲げる内側の半径は内径の6倍以上です。",
       "transform_codes": [
         "label"
       ],
@@ -126,7 +126,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "記述1は重量物の圧力や強い衝撃からブイイー管を守る条件、記述2は太さ28ミリメートルの管を曲げる際に内半径を管内径の6倍以上とする条件に合う。一方、記述3の支持点間隔2メートルは上限1.5メートルを超える。",
+      "say": "1と2です。合成樹脂の管は、重い物や強い衝撃が加わる場所では、防護を施します。28ミリの管を曲げるときは、極端に曲がって中の線が通りにくくならないよう、内側の半径を管の内径の6倍以上にします。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。記述1はよいが記述4の差し込み深さ0.6倍は不足。接着剤を使用しても管外径の0.8倍以上、使用しなければ1.2倍以上の差込みを要する。",
+      "say": "2番にある記述4の差し込み深さ0.6倍は足りません。接着剤を使っても管の外径の0.8倍以上が必要です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -142,7 +142,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。記述2はよいが記述3の支持間隔2メートル以下は長すぎる。合成樹脂管の支持点は原則1.5メートル以下。",
+      "say": "3番にある記述3は、支える点の間隔が2メートルまでとします。原則の上限は1.5メートルです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -150,7 +150,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。記述3支持間隔2メートルと記述4差込み0.6倍はどちらも規定を満たさない。",
+      "say": "4番には、支持間隔を2メートルとする記述と、差し込み深さを0.6倍とする記述が入っています。両方とも基準を満たしません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -158,7 +158,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "記述4の差込み0.6倍も不足し、接着剤を使っても管外径の0.8倍以上が必要です。",
+      "say": "合成樹脂の管では、つぶれないようにする条件、曲げ方、支持や接続の寸法をそれぞれ確かめます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -169,7 +169,7 @@
       "verdict": "correct",
       "judgement_span": "①②",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
@@ -177,7 +177,7 @@
       "verdict": "incorrect",
       "judgement_span": "①④",
       "error_span": "①④",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "②③",
       "error_span": "②③",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -245,6 +245,28 @@
       "source": [
         "https://www.meti.go.jp/policy/safety_security/industrial_safety/law/denjikokuji.html"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "合成樹脂管の施工で見る寸法",
+      "caption": "曲げ、支持、接続の基準を区別",
+      "rows": [
+        [
+          "28 mm管の曲げ内半径",
+          "管の内径の6倍以上"
+        ],
+        [
+          "支持点間の距離",
+          "原則1.5 m以下"
+        ],
+        [
+          "差し込み深さ",
+          "接着剤を使用しても外径の0.8倍以上"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

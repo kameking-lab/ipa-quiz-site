@@ -142,7 +142,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。点2、3、4、5を通って2に戻る曲線を一まわりするときに消費される電気エネルギーは、その曲線内の面積に比例する、という記述です。",
+      "say": "正解は3番。閉じた曲線の内側の面積が、磁化を一周させるときの損失に対応します。",
       "transform_codes": [
         "label"
       ],
@@ -152,7 +152,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "磁性体のビーハイフンエイチ曲線の閉ループ面積は、磁化を一周期変化させる際に熱などとして失われる単位体積当たりのエネルギーに相当する。",
+      "say": "2から3、4、5を経て2へ戻る曲線の面積です。磁性体は、外からの磁界を変えると磁化しますが、その変化には履歴が残ります。一周で失われるエネルギーは、同じ体積の材料なら、履歴を表す曲線の内側の面積に比例します。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -160,7 +160,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。記述1から記述2は初磁化曲線であり、無負荷飽和曲線という名称ではない。",
+      "say": "1番の1から2は、初めて磁界を強くしたときの初磁化曲線です。無負荷飽和曲線という名前ではありません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -168,7 +168,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。記述2から、次に記述3から、次に記述4から、次に記述5から、次に記述2は磁気ヒステリシスループであり、負荷特性曲線ではない。",
+      "say": "2番の2から始まり2に戻る閉じた曲線は、ヒステリシス曲線です。磁化がたどった履歴を表します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -176,7 +176,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。図のエーはエイチイコール0で残るビー、すなわち残留磁束密度、ビーはビーイコール0に戻すための逆向きエイチ、すなわち保磁力であり、説明が逆。",
+      "say": "4番はエーとビーの意味が逆です。縦軸で磁界がゼロでも残る値が残留磁気で、横軸で磁束密度をゼロに戻す磁界が保磁力です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -184,7 +184,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "したがって3が正答。",
+      "say": "磁界を強めてから戻すと、磁束密度は同じ道を通りません。一周してできる面積に注目します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -203,7 +203,7 @@
       "verdict": "incorrect",
       "judgement_span": "②～③～④～⑤～②の曲線は，負荷特性曲線と呼ばれる。",
       "error_span": "②～③～④～⑤～②の曲線は，負荷特性曲線と呼ばれる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -211,7 +211,7 @@
       "verdict": "correct",
       "judgement_span": "②～③～④～⑤～②の曲線を一まわりするときに消費される電気エネルギーは，この曲線内の面積に比例する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -219,7 +219,7 @@
       "verdict": "incorrect",
       "judgement_span": "図に示す a は保磁力を表し，b は残留磁気を表す。",
       "error_span": "図に示す a は保磁力を表し，b は残留磁気を表す。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     }
   ],
@@ -306,6 +306,24 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "磁化に履歴が残る曲線",
+      "caption": "閉じた曲線の面積はエネルギーの損失に対応",
+      "rows": [
+        [
+          "縦軸との交点",
+          "磁界を0にしても磁束密度が残る"
+        ],
+        [
+          "横軸との交点",
+          "残った磁束密度を0にするための磁界"
+        ]
+      ],
+      "after_segment": "reason-11"
     }
   ]
 }

@@ -122,7 +122,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。温度差換気を行う場合、屋内外の圧力差が0、ゼロ、となる中性帯の位置に換気口を設けると良いです。",
+      "say": "正解は2番。屋内外の圧力差がゼロなら、温度差による空気の流れを起こしにくいです。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "温度差換気は屋内外の温度差による圧力差を利用するが、中性帯ではその圧力差がゼロになる。したがって換気口を中性帯だけに設けても空気の出入りを促しにくく、肢2が不適当。",
+      "say": "「中性帯の位置に換気口を置くと良い」が誤りです。中性帯は、外と中で空気の圧力が同じになる高さです。空気を動かす圧力差が得にくいため、温度差換気では、離れた高い場所と低い場所を使います。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -140,7 +140,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。換気回数、回割るエイチ、イコール換気量、立方メートル割るエイチ、割る室容積、立方メートル。",
+      "say": "1番の換気回数は、1時間に入れ替える空気の量を、部屋の容積で割った値です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -148,7 +148,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。第1種は給気、排気を共に機械で行い、風量調整により室圧を制御する。",
+      "say": "3番の第1種は、空気を入れる側と出す側の両方に機械を使います。両方の量を調節できます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。第2種は機械給気、自然排気で正圧を作り、外部汚染の流入を抑える。",
+      "say": "4番の第2種は機械で空気を入れます。室内の圧力を高くし、外から汚れた空気が入るのを抑えます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -164,7 +164,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "換気回数の計算式や第1種、第2種機械換気の給排気構成は正しい。",
+      "say": "温度差換気では、入口と出口を圧力差のある高さに置きます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -175,7 +175,7 @@
       "verdict": "incorrect",
       "judgement_span": "換気回数は，1 時間あたりの換気量を室容積で割ることで求められ，換気回数が多いほど空気の入れ替わりが多い。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -183,7 +183,7 @@
       "verdict": "correct",
       "judgement_span": "温度差換気を行う場合，屋内外の圧力差が0 （ゼロ）となる中性帯の位置に換気口を設けると良い。",
       "error_span": "温度差換気を行う場合，屋内外の圧力差が0 （ゼロ）となる中性帯の位置に換気口を設けると良い。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
@@ -228,6 +228,28 @@
       "literal": "/",
       "meaning": "記号の読み",
       "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "換気で空気を動かす仕組み",
+      "caption": "空気は圧力の高い方から低い方へ動く",
+      "rows": [
+        [
+          "温度差換気",
+          "中性帯から離れた高低の開口を使う"
+        ],
+        [
+          "第1種機械換気",
+          "入れる側と出す側に機械"
+        ],
+        [
+          "第2種機械換気",
+          "入れる側だけに機械"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

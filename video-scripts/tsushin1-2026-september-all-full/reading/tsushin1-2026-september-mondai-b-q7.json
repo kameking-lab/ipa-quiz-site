@@ -122,7 +122,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。使用者は、労働時間が8時間を超える場合においては少くとも、45分の休憩時間を労働時間の途中に与えなければならない、という記述です。",
+      "say": "正解は1番。8時間を超えて働く場合、休憩は45分では足りず、1時間以上です。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "休憩の下限は労働時間の長さで変わる。労働基準法34条では6時間超なら45分以上、8時間超なら1時間以上を労働時間の途中に与える。選択肢は8時間超にも45分で足りるとしており不足する。",
+      "say": "「8時間を超えるときの休憩が45分以上」が誤りです。6時間を超え、8時間までなら休憩は45分以上です。8時間も超えるなら1時間以上で、どちらも仕事の途中に取れるようにします。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -140,7 +140,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。法32条の原則は休憩を除き1週40時間以下。変形労働時間制等は別途条件を要する。",
+      "say": "2番の週40時間は、休憩を除いた原則の労働時間の上限です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -148,7 +148,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。法39条は6か月継続勤務かつ8割以上出勤で10労働日の年休を定める。",
+      "say": "3番は6か月続けて働き、全労働日の8割以上出勤した場合の有給休暇です。通常の労働者には原則10労働日を与えます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。法35条は原則毎週少なくとも1日の休日を定める。",
+      "say": "4番の毎週1回以上の休日は、法律が定める原則です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -164,7 +164,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "週40時間、年休、週1回の休日はそれぞれ原則に沿う。",
+      "say": "休憩の下限は、労働時間が6時間を超えるか、8時間を超えるかで変わります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -173,9 +173,9 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "使用者は，労働時間が8 時間を超える場合においては少くとも 45 分の休憩時間を労働時間の途中に与えなければならない。",
-      "error_span": "使用者は，労働時間が8 時間を超える場合においては少くとも 45 分の休憩時間を労働時間の途中に与えなければならない。",
-      "reason_mode": "brief",
+      "judgement_span": "45 分",
+      "error_span": "45 分",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
@@ -209,6 +209,24 @@
       "source": [
         "https://laws.e-gov.go.jp/law/322AC0000000049"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "労働時間と必要な休憩",
+      "caption": "休憩は労働時間の途中に与える",
+      "rows": [
+        [
+          "6時間超・8時間以内",
+          "45分以上"
+        ],
+        [
+          "8時間超",
+          "1時間以上"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

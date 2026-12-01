@@ -124,7 +124,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。1.5ビットです。",
+      "say": "正解は4番。3つの事象がそれぞれ0.5ビットずつ平均に寄与し、合計は1.5ビットです。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "平均情報量は、各事象の確率に、その確率の底2の対数のマイナスをかけた値を合計して求めます。確率0.5の項は0.5ビット。確率0.25の項も一つ当たり0.5ビットで、これが二つあります。",
+      "say": "1.5ビットです。確率は0.5、0.25、0.25です。2分の1の出来事の情報量は1ビット、4分の1は2ビットです。起こる確率を重みにして、0.5に1を掛け、0.25に2を掛けます。後者は2つあるので、0.5を3つ足して1.5になります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -142,7 +142,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。情報量は負にはなりません。計算結果の符号が逆です。",
+      "say": "1番はマイナス1.5です。確率の対数は負ですが、定義ではその符号を反対にして情報量を求めます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -150,7 +150,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。0.13ビットは各事象の確率を重み付けした合計ではありません。",
+      "say": "2番のマイナス0.13は、符号と単位に注意します。ビットでは底が2の対数で求め、情報量は負になりません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -158,7 +158,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。0.13ビットにはなりません。各確率の対数を重み付けして加えます。",
+      "say": "3番の0.13ビットは、3つの事象の寄与を足した値に比べて小さいです。1つ目だけでも0.5ビットです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -166,7 +166,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "三つの項を足すと、平均情報量は1.5ビットです。",
+      "say": "確率の低い出来事ほど、起きたときに新しく知る情報は多くなります。平均では確率も掛けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -201,7 +201,7 @@
       "verdict": "correct",
       "judgement_span": "1.5 ［bit］",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     }
   ],
@@ -260,6 +260,34 @@
       "literal": "+",
       "meaning": "記号の読み",
       "reading": "プラス"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "平均情報量を求める",
+      "caption": "情報量に起こる確率を掛けて合計",
+      "rows": [
+        [
+          "Aの寄与",
+          "0.5 × 1 bit = 0.5 bit"
+        ],
+        [
+          "BとCの寄与",
+          "それぞれ0.25 × 2 bit = 0.5 bit"
+        ],
+        [
+          "合計",
+          "0.5 + 0.5 + 0.5 = 1.5 bit"
+        ]
+      ],
+      "pinned_numbers": [
+        "P(A) = 0.5",
+        "P(B) = P(C) = 0.25",
+        "対数の底は2"
+      ],
+      "progressive": true,
+      "after_segment": "reason-9"
     }
   ]
 }

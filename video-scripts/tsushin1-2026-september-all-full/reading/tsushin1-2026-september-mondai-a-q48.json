@@ -120,7 +120,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。低圧幹線の許容電流が、低圧幹線の電源側に接続する他の低圧幹線を保護する過電流遮断器の定格電流の、50パーセント、であるため、当該低圧幹線の電源側電路に過電流遮断器を施設しないことができる、という記述です。",
+      "say": "正解は3番。50パーセントという条件だけでは、分岐する幹線の電源側遮断器を省けません。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "電気設備の技術基準の解釈第148、149条。",
+      "say": "「許容電流が上位の遮断器の定格の50パーセントなので省ける」が誤りです。許容電流は電線が安全に流せる電流です。電流の比だけで省ける場合は、上位の遮断器の定格の55パーセント以上が必要です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -138,7 +138,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。分岐回路の遮断器は分岐点から3メートル以下が原則。許容電流20パーセントでも2メートルならこの原則内。",
+      "say": "1番は許容電流が20パーセントでも、分岐点から2メートルに置きます。この位置は原則の3メートル以内です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。電動機等がなく、負荷定格電流の合計を基礎に幹線許容電流を決め、需要率が明らかなら修正できる。",
+      "say": "2番の需要率は、すべての機器が同時に定格で使われるとは限らないことを示します。明らかなら合計の電流を修正できます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -154,7 +154,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。分岐点から8メートル以下で分岐電線の許容電流が上位遮断器定格の35パーセント以上なら、遮断器を3メートル超に設けられる。40パーセントで6メートルは満たす。",
+      "say": "4番は6メートルで40パーセントです。長さが8メートル以内で、許容電流が35パーセント以上なら、3メートルを超えて置けます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -162,7 +162,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "幹線側遮断器の50パーセントの許容電流では、分岐した低圧幹線の電源側遮断器を省略する条件を満たさない。",
+      "say": "幹線で遮断器を省く条件と、分岐回路で遮断器を置く距離の条件は別です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -173,7 +173,7 @@
       "verdict": "incorrect",
       "judgement_span": "低圧分岐回路に使用する電線の許容電流が，低圧幹線を保護する過電流遮断器の定格電流の 20 ％ であるため，低圧幹線の分岐点からの電線の長さが2 m の箇所に低圧分岐回路を保護する過電流遮断器を施設する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -181,15 +181,15 @@
       "verdict": "incorrect",
       "judgement_span": "低圧幹線の電線として，当該低圧幹線を通じて供給される電気使用機械器具の定格電流の合計値以上の許容電流のものを使用するが，需要率が明らかな場合には，需要率によって修正した電流値とすることができる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "低圧幹線の許容電流が，低圧幹線の電源側に接続する他の低圧幹線を保護する過電流遮断器の定格電流の 50 ％ であるため，当該低圧幹線の電源側電路に過電流遮断器を施設しないことができる。",
-      "error_span": "低圧幹線の許容電流が，低圧幹線の電源側に接続する他の低圧幹線を保護する過電流遮断器の定格電流の 50 ％ であるため，当該低圧幹線の電源側電路に過電流遮断器を施設しないことができる。",
-      "reason_mode": "brief",
+      "judgement_span": "50 ％",
+      "error_span": "50 ％",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
@@ -197,7 +197,7 @@
       "verdict": "incorrect",
       "judgement_span": "低圧分岐回路に使用する電線の許容電流が，低圧幹線を保護する過電流遮断器の定格電流の40 ％ であるため，低圧幹線の分岐点からの電線の長さが6 m の箇所に低圧分岐回路を保護する過電流遮断器を施設する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -219,6 +219,28 @@
       "source": [
         "https://www.meti.go.jp/policy/safety_security/industrial_safety/law/files/dengikaishaku.pdf"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "低圧回路の遮断器を置く条件",
+      "caption": "幹線の省略と分岐回路の位置を区別",
+      "rows": [
+        [
+          "幹線の電源側を電流比だけで省略",
+          "上位遮断器の定格の55％以上"
+        ],
+        [
+          "分岐回路の位置の原則",
+          "分岐点から3 m以内"
+        ],
+        [
+          "分岐回路の位置の例外",
+          "8 m以内かつ許容電流35％以上"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

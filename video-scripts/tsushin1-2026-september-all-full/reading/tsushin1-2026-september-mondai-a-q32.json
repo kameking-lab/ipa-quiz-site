@@ -114,7 +114,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ファイアウォールは、起動時に、アイピー、アドレスの割り当てを要求してきた内部ネットワークの、ピーシー、に、アイピー、アドレスを割り当てるです。",
+      "say": "正解は4番。新しくつながった機器へアドレスを配るのは、通常ディーエイチシーピーの役割です。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ファイアウォールは通信を検査、制御する境界装置です。",
+      "say": "「内部の機器にアイピーアドレスを割り当てる」が誤りです。アイピーアドレスはネットワーク上で機器を見分ける住所です。普通はディーエイチシーピーが配ります。ファイアウォールは送られる通信を見て、通してよいか判断します。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。内部ネットワークと外部ネットワークの境界で通信を制御し、不正な到達を抑える。",
+      "say": "1番は組織内とインターネットの間に置く説明です。許可しない通信を遮断し、内側を守ります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -140,7 +140,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。送信元、宛先アイピーアドレス、ポート番号などを規則と照合して通過、遮断を決める。",
+      "say": "2番のパケットフィルタリングは、送る側と受け取る側の住所や、通信に使うポート番号などで通過を判断します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -148,7 +148,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。ダブリューエーエフはエイチティーティーピー等のダブリューイービーアプリケーションへのリクエスト内容を検査し、攻撃パターンを遮断する。",
+      "say": "3番のワフは、ウェブアプリに届けられる入力などを検査し、不正な通信を止める仕組みです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -156,7 +156,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "アイピーアドレスの動的払い出しはディーエイチシーピーサーバの機能。",
+      "say": "ファイアウォールは通信を通す条件を管理します。機器へ住所を配る働きと区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "Web アプリケーションに対する攻撃の防御に特化したファイアウォールを WAF といい， Web アプリケーションに渡される入力データなどを検査し，不正な通信をブロックする。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -191,7 +191,7 @@
       "verdict": "correct",
       "judgement_span": "ファイアウォールは，起動時に IP アドレスの割り当てを要求してきた内部ネットワークの PC に IP アドレスを割り当てる。",
       "error_span": "ファイアウォールは，起動時に IP アドレスの割り当てを要求してきた内部ネットワークの PC に IP アドレスを割り当てる。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     }
   ],
@@ -225,6 +225,28 @@
       "literal": "HTTP",
       "meaning": "英字・式・略語の読み",
       "reading": "エイチティーティーピー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "ファイアウォールとアドレスの割当て",
+      "caption": "通信の制御と機器の設定を分ける",
+      "rows": [
+        [
+          "ファイアウォール",
+          "許可された通信を通す"
+        ],
+        [
+          "DHCP",
+          "接続機器にIPアドレスなどを配る"
+        ],
+        [
+          "WAF",
+          "ウェブアプリに向かう通信を検査"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }
