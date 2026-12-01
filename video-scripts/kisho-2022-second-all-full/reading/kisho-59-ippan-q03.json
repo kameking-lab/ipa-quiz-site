@@ -1,0 +1,317 @@
+{
+  "question_id": "kisho-59-ippan-q03",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jmbsc.or.jp/jp/examination/z/cwfe_59_z.zip",
+    "answer_url": "https://www.jmbsc.or.jp/jp/examination/z/cwfe_59_z.zip"
+  },
+  "original": {
+    "prompt": "地点 A、B、C における地上（高度 0m）から高度 1000m までの気層の気温の平均値\nがそれぞれ TA 、TB 、TC 、混合比がそれぞれ q A 、q B 、q C であり、また、TA < TB = TC か\nつ q A = q B < q C となっている。各地点の地上気圧が等しいとき、地点 A、B、C におけ\nる高度 1000m の気圧 PA 、PB 、PC の大小関係として正しいものを下記の①〜⑤の中か\nら 1 つ選べ。ただし、いずれの地点でも大気は静力学平衡の状態にあり、重力加速度は\n一定とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "PA < PB < PC"
+      },
+      {
+        "label_official": "2",
+        "text": "PA < PB = PC"
+      },
+      {
+        "label_official": "3",
+        "text": "PA < PC< PB"
+      },
+      {
+        "label_official": "4",
+        "text": "PA = PB < PC"
+      },
+      {
+        "label_official": "5",
+        "text": "PA > PB > PC"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "高度1000メートルの3地点の気圧の大小関係で、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q3.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。気温と湿度による気圧差。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "地点エー、ビー、シーでは、地上の高さゼロメートルから1000メートルまでの気層の平均気温を、それぞれティーエー、ティービー、ティーシーとします。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.c03",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "混合比はそれぞれキューエー、キュービー、キューシーです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.c04",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "ティーエーはティービーより低く、ティービーとティーシーは等しいです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.c05",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "キューエーとキュービーは等しく、キューシーより小さいです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.c06",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "各地点の地上気圧は等しいものとします。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.c07",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "高さ1000メートルの気圧、ピーエー、ピービー、ピーシーの大小関係として正しいものを、1番から5番の中から1つ選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.c08",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "ただし、いずれの地点でも大気は静力学平衡の状態にあり、重力加速度は一定とする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.c09",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーの気圧がビーより低く、ビーの気圧がシーより低い。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q3.c10",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エーの気圧がビーより低く、ビーとシーの気圧は等しい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q3.c11",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エーの気圧がシーより低く、シーの気圧がビーより低い。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q3.c12",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エーとビーの気圧が等しく、ビーの気圧がシーより低い。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q3.c13",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エーの気圧がビーより高く、ビーの気圧がシーより高い。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q3.c14",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "高度1000メートルの3地点の気圧の大小関係で、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.c15",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は1番、エーの気圧がビーより低く、ビーの気圧がシーより低い。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q3.c16",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "気圧は上にある空気の重みです。地上気圧が同じなら、地上から同じ高さまでに重い空気が多い場所ほど、その上の気圧は低くなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.c17",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の内容を振り返ります。エーの気圧がビーより低く、ビーの気圧がシーより低い。エーとビーは水蒸気の混合比が同じです。温度の低いエーの方が密度が大きくなります。ビーとシーの温度は同じです。シーの方が軽い水蒸気を多く含むので、密度は小さくなります。地表から1000メートル上がるとき、気圧は密度が大きい方ほど急に下がります。したがって1000メートルの気圧は、エー、ビー、シーの順に高くなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q3.c18",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "地上気圧が等しいとき、密度の小さい空気の層では上へ行っても気圧が下がりにくくなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "PA < PB < PC",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q3.c17"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "PA < PB = PC",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q3.c17"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "PA < PC< PB",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q3.c17"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "PA = PB < PC",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q3.c17"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "PA > PB > PC",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q3.c17"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q3.c16",
+        "q3.c17"
+      ],
+      "kind": "compare",
+      "title": "気温と湿度による気圧差",
+      "rows": [
+        [
+          "AとB",
+          "暖かいBの方が密度が小さい"
+        ],
+        [
+          "BとC",
+          "湿ったCの方が密度が小さい"
+        ],
+        [
+          "高度1,000 mの気圧",
+          "A ＜ B ＜ C"
+        ]
+      ],
+      "progressive": false,
+      "caption": "AとBを確認"
+    }
+  ]
+}
