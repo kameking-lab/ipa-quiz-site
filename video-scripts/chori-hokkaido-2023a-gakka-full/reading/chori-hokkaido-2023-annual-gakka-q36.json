@@ -1,0 +1,269 @@
+{
+  "question_id": "chori-hokkaido-2023-annual-gakka-q36",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.hokkaido.lg.jp/fs/1/2/9/6/0/3/3/7/_/R5%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=9",
+    "answer_url": "https://www.pref.hokkaido.lg.jp/fs/1/2/9/6/0/3/3/6/_/R5%20%E8%A7%A3%E7%AD%94.pdf#page=1",
+    "law_reference_date": "2023-08-29"
+  },
+  "original": {
+    "prompt": "次の食品の取扱いに関する記述のうち、誤っているものを1つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "海産魚介類は、必ず塩水で洗浄する。"
+      },
+      {
+        "label_official": "2",
+        "text": "野菜・果物は、清潔な専用の容器に入れて10℃前後で保管する。"
+      },
+      {
+        "label_official": "3",
+        "text": "未殺菌液卵は、細菌数が100万/g以下でなくてはならない。"
+      },
+      {
+        "label_official": "4",
+        "text": "生肉を扱う場合は、専用のまな板や包丁、ボウルなどを使用する。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "食品の取扱いについて、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問36。食品の取扱い。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の食品の取扱いに関する記述のうち、誤っているものを1つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。海産魚介類は、必ず塩水で洗浄する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。野菜、果物は、清潔な専用の容器に入れて10度前後で保管する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。未殺菌液卵は、細菌数が100万毎グラム以下でなくてはならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。生肉を扱う場合は、専用のまな板や包丁、ボウルなどを使用する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "食品の取扱いについて、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。海産魚介類は、必ず塩水で洗浄する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、海産魚介類は、必ず塩水で洗浄する、という内容でした。海産魚介類の表面を洗う場合は飲用に適した流水を使います。腸炎ビブリオは塩分を好む。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、野菜、果物は、清潔な専用の容器に入れて10度前後で保管する、という内容でした。野菜、果物は清潔な専用容器で、品目に応じて低温に保ちます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、未殺菌液卵は、細菌数が100万毎グラム以下でなくてはならない、という内容でした。未殺菌液卵には細菌数100万毎グラム以下という成分規格があります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、生肉を扱う場合は、専用のまな板や包丁、ボウルなどを使用する、という内容でした。生肉専用の器具を使うと、それ以外の食品への二次汚染を防げる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "腸炎ビブリオは塩分を好む。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "海産魚介類は、必ず塩水で洗浄する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "野菜・果物は、清潔な専用の容器に入れて10℃前後で保管する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "未殺菌液卵は、細菌数が100万/g以下でなくてはならない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "生肉を扱う場合は、専用のまな板や包丁、ボウルなどを使用する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "title": "問36。食品の取扱い。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "食品の取扱い",
+      "rows": [
+        [
+          "1番",
+          "海産魚介類の表面を洗う場合は飲用に適した流水を使う"
+        ],
+        [
+          "2番",
+          "野菜・果物は清潔な専用容器で、品目に応じて低温に保つ"
+        ],
+        [
+          "3番",
+          "未殺菌液卵には細菌数100万/g以下という成分規格がある"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "食品の取扱い"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "℃",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "度"
+    }
+  ]
+}

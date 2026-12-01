@@ -1,0 +1,262 @@
+{
+  "question_id": "chori-hokkaido-2023-annual-gakka-q33",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.hokkaido.lg.jp/fs/1/2/9/6/0/3/3/7/_/R5%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=9",
+    "answer_url": "https://www.pref.hokkaido.lg.jp/fs/1/2/9/6/0/3/3/6/_/R5%20%E8%A7%A3%E7%AD%94.pdf#page=1",
+    "law_reference_date": "2023-08-29"
+  },
+  "original": {
+    "prompt": "次の食品の鮮度に関する記述のうち、正しいものを1つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "卵は鮮度が良好なものほど、割ったときに卵黄と卵白が広く広がる。"
+      },
+      {
+        "label_official": "2",
+        "text": "牛乳は、新鮮なものほど酸度が高い。"
+      },
+      {
+        "label_official": "3",
+        "text": "鮮度のよい貝類は、たたき合わせると、澄んだよい音がする。"
+      },
+      {
+        "label_official": "4",
+        "text": "食肉の鮮度を示す揮発性塩基窒素量は、腐敗が進むと低下する。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "食品の鮮度について、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問33。食品の鮮度。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の食品の鮮度に関する記述のうち、正しいものを1つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。卵は鮮度が良好なものほど、割ったときに卵黄と卵白が広く広がる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。牛乳は、新鮮なものほど酸度が高い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。鮮度のよい貝類は、たたき合わせると、澄んだよい音がする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。食肉の鮮度を示す揮発性塩基窒素量は、腐敗が進むと低下する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "食品の鮮度について、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。鮮度のよい貝類は、たたき合わせると、澄んだよい音がする。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、鮮度のよい貝類は、たたき合わせると、澄んだよい音がする、という内容でした。生きた貝の殻がよく閉じていると、打ち合わせたときに澄んだ音がします。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、卵は鮮度が良好なものほど、割ったときに卵黄と卵白が広く広がる、という内容でした。新鮮な卵は卵黄が盛り上がり、濃厚卵白がまとまって広がりにくい。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、牛乳は、新鮮なものほど酸度が高い、という内容でした。牛乳の酸度は保存中に乳酸などが生じると高くなることがあります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、食肉の鮮度を示す揮発性塩基窒素量は、腐敗が進むと低下する、という内容でした。揮発性塩基窒素はたんぱく質などの分解により、腐敗が進むと通常は増加します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "生きた貝の殻がよく閉じていると、打ち合わせたときに澄んだ音がします。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "卵は鮮度が良好なものほど、割ったときに卵黄と卵白が広く広がる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "牛乳は、新鮮なものほど酸度が高い。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "鮮度のよい貝類は、たたき合わせると、澄んだよい音がする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "食肉の鮮度を示す揮発性塩基窒素量は、腐敗が進むと低下する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "title": "問33。食品の鮮度。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "食品の鮮度",
+      "rows": [
+        [
+          "3番",
+          "生きた貝の殻がよく閉じていると、打ち合わせたときに澄んだ音がする"
+        ],
+        [
+          "1番",
+          "新鮮な卵は卵黄が盛り上がり、濃厚卵白がまとまって広がりにくい"
+        ],
+        [
+          "2番",
+          "牛乳の酸度は保存中に乳酸などが生じると高くなることがある"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "食品の鮮度"
+    }
+  ]
+}

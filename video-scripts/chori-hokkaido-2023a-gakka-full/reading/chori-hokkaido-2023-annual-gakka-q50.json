@@ -1,0 +1,262 @@
+{
+  "question_id": "chori-hokkaido-2023-annual-gakka-q50",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.hokkaido.lg.jp/fs/1/2/9/6/0/3/3/7/_/R5%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=13",
+    "answer_url": "https://www.pref.hokkaido.lg.jp/fs/1/2/9/6/0/3/3/6/_/R5%20%E8%A7%A3%E7%AD%94.pdf#page=1",
+    "law_reference_date": "2023-08-29"
+  },
+  "original": {
+    "prompt": "次の調理操作と器具の組み合わせに関する記述のうち、誤っているものを1つ選びなさい。（調理操作） （調理器具）",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "混合・撹拌 ― 泡立て器、しゃくし、しゃもじ、へら、フライ返し類"
+      },
+      {
+        "label_official": "2",
+        "text": "摩砕 ― 皮むき、卵切り、料理ばさみ、かつお節削り器、氷かき"
+      },
+      {
+        "label_official": "3",
+        "text": "ろ過 ― 裏ごし器、粉ふるい、こし器、シノワ"
+      },
+      {
+        "label_official": "4",
+        "text": "圧搾 ― のし棒、のし板、押し枠、菓子型、巻きす"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "調理操作と器具について、誤っている組み合わせを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問50。調理操作と器具。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の調理操作と器具の組み合わせに関する記述のうち、誤っているものを1つ選びなさい。調理操作、調理器具。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。混合、撹拌、組み合わせは、泡立て器、しゃくし、しゃもじ、へら、フライ返し類。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。摩砕、組み合わせは、皮むき、卵切り、料理ばさみ、かつお節削り器、氷かき。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ろ過、組み合わせは、裏ごし器、粉ふるい、こし器、シノワ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。圧搾、組み合わせは、のし棒、のし板、押し枠、菓子型、巻きす。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "調理操作と器具について、誤っている組み合わせを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。摩砕、組み合わせは、皮むき、卵切り、料理ばさみ、かつお節削り器、氷かき。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、摩砕、組み合わせは、皮むき、卵切り、料理ばさみ、かつお節削り器、氷かき、という内容でした。摩砕にはおろし金やすり鉢などを使います。皮むき器や料理ばさみは主に切削用です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、混合、撹拌、組み合わせは、泡立て器、しゃくし、しゃもじ、へら、フライ返し類、という内容でした。泡立て器やしゃもじなどは食材を混ぜたりかき混ぜたりするときに用います。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、ろ過、組み合わせは、裏ごし器、粉ふるい、こし器、シノワ、という内容でした。粉ふるいやこし器、シノワなどは固形物や粒を分離するために使います。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、圧搾、組み合わせは、のし棒、のし板、押し枠、菓子型、巻きす、という内容でした。のし棒や押し枠などは食品を押し広げる、または圧力を加えて形を整えるために使います。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "皮むき器や料理ばさみは主に切削用です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "混合・撹拌 ― 泡立て器、しゃくし、しゃもじ、へら、フライ返し類",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "摩砕 ― 皮むき、卵切り、料理ばさみ、かつお節削り器、氷かき",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ろ過 ― 裏ごし器、粉ふるい、こし器、シノワ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "圧搾 ― のし棒、のし板、押し枠、菓子型、巻きす",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "title": "問50。調理操作と器具。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "調理操作と器具",
+      "rows": [
+        [
+          "2番",
+          "摩砕にはおろし金やすり鉢などを使う"
+        ],
+        [
+          "1番",
+          "泡立て器やしゃもじなどは食材を混ぜたりかき混ぜたりするときに用いる"
+        ],
+        [
+          "3番",
+          "粉ふるいやこし器、シノワなどは固形物や粒を分離するために使う"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "調理操作と器具"
+    }
+  ]
+}
