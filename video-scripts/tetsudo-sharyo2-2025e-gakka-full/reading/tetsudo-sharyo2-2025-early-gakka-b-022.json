@@ -110,7 +110,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。軸箱支持装置。",
+      "say": "正解はイ。輪軸を台車枠に対して位置決めするのは軸箱支持装置です。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "軸箱支持装置は、台車枠に対する輪軸の位置を保ちつつ、必要な動きを許す役割があります。",
+      "say": "イの軸箱支持装置は、台車の枠に対して輪軸の位置を保ちます。輪軸は左右の車輪とそれをつなぐ車軸です。軸箱は車軸の端を支える部分です。支持装置は、その箱を支えながら必要な動きを許します。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -128,7 +128,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。車体支持装置は車体と台車との間を支持する装置で、輪軸を台車枠に位置決めする装置とは異なります。",
+      "say": "ロの車体支持装置は、乗客が乗る車体を台車の上で支える部品です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -136,7 +136,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。駆動装置は動力を輪軸へ伝える装置であり、設問の輪軸の位置保持を主目的とするものではありません。",
+      "say": "ハの駆動装置は、モーターなどの力を輪軸へ伝えて車輪を回します。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。基礎ブレーキ装置は制動力を車輪などに伝える装置で、輪軸の位置保持とは役割が異なります。",
+      "say": "ニの基礎ブレーキ装置は、ブレーキの力を車輪などへ伝えて車両を減速させます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -152,7 +152,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "台車枠と輪軸の問いでは、イを選びます。",
+      "say": "台車枠と輪軸の位置を結び付ける役割は、軸箱支持装置です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -171,7 +171,7 @@
       "verdict": "incorrect",
       "judgement_span": "車体支持装置",
       "error_span": "車体支持装置",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "10-reason"
     },
     {
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "駆動装置",
       "error_span": "駆動装置",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "基礎ブレーキ装置",
       "error_span": "基礎ブレーキ装置",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     }
   ],
@@ -211,6 +211,43 @@
       "literal": "ニ",
       "meaning": "公式選択肢のラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "10-reason",
+        "11-reason",
+        "12-reason"
+      ],
+      "kind": "table",
+      "title": "台車まわりの装置の役割",
+      "rows": [
+        [
+          "軸箱支持",
+          "輪軸の位置を保つ"
+        ],
+        [
+          "車体支持",
+          "車体を支える"
+        ],
+        [
+          "駆動",
+          "動力を車輪へ伝える"
+        ],
+        [
+          "基礎ブレーキ",
+          "制動力を伝える"
+        ]
+      ],
+      "caption": "どの部品に対して何をするかを確認",
+      "active": {
+        "09-reason": 0,
+        "10-reason": 1,
+        "11-reason": 2,
+        "12-reason": 3
+      }
     }
   ]
 }

@@ -110,7 +110,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。ブローホール。",
+      "say": "正解はイ。溶接金属の中の球状の空洞はブローホールです。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "溶接金属中にガスなどで生じる空洞がブローホールです。",
+      "say": "イのブローホールは、溶接した金属の中にできる丸い空洞です。溶けた金属の中に気体が残ったまま固まると、泡の形の穴ができます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -128,7 +128,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。スラグ巻込みは溶接金属内にスラグが残る不完全部であり、球状の空洞とは異なります。",
+      "say": "ロのスラグ巻込みは、溶接のときに出たかすが金属の中に残る欠陥です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -136,7 +136,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。アンダカットは溶接の止端付近に生じる溝状の部分で、内部の球状空洞ではありません。",
+      "say": "ハのアンダカットは、溶接した部分の端の近くにできる溝です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。オーバラップは溶接金属が母材に十分融合せずに覆いかぶさる部分で、空洞の名称ではありません。",
+      "say": "ニのオーバラップは、溶接金属が下の金属と十分につながらず、表面にかぶさった欠陥です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -152,7 +152,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "設問の球状の空洞に対応します。",
+      "say": "球状の空洞ならブローホール、固いかすが残るならスラグ巻込みです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -171,7 +171,7 @@
       "verdict": "incorrect",
       "judgement_span": "スラグ巻込み",
       "error_span": "スラグ巻込み",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "10-reason"
     },
     {
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "アンダカット",
       "error_span": "アンダカット",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "オーバラップ",
       "error_span": "オーバラップ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     }
   ],
@@ -231,6 +231,43 @@
       "literal": "ニ",
       "meaning": "公式選択肢のラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "10-reason",
+        "11-reason",
+        "12-reason"
+      ],
+      "kind": "table",
+      "title": "溶接の不完全部",
+      "rows": [
+        [
+          "ブローホール",
+          "球状の空洞"
+        ],
+        [
+          "スラグ巻込み",
+          "かすが残る"
+        ],
+        [
+          "アンダカット",
+          "端に溝ができる"
+        ],
+        [
+          "オーバラップ",
+          "表面へかぶさる"
+        ]
+      ],
+      "caption": "形と位置で区別する",
+      "active": {
+        "09-reason": 0,
+        "10-reason": 1,
+        "11-reason": 2,
+        "12-reason": 3
+      }
     }
   ]
 }

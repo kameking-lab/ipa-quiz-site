@@ -110,7 +110,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。焼入れ。",
+      "say": "正解はイ。静止した空気中より早く鋼を冷やす操作は焼入れです。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "焼入れは鋼を急冷する操作に対応します。",
+      "say": "イの焼入れでは、熱した鋼の温度を速く下げます。鋼の中の組織は、温度を下げる速さによって変わります。この速い冷却を利用して、一般に鋼を硬くします。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -128,7 +128,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。焼戻しは焼入れ後の鋼を再加熱して性質を調整する処理で、急冷の名称ではありません。",
+      "say": "ロの焼戻しは、焼入れの後に再加熱し、硬さやねばりを整えます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -136,7 +136,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。焼ならしは空冷を用いる熱処理で、静止空気中より迅速に冷却するという定義とは異なります。",
+      "say": "ハの焼ならしは、加熱した鋼を空気中で冷まし、組織を整える処理です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。焼なましは軟化などを目的に緩やかに冷却する熱処理であり、設問の急冷とは逆の方向です。",
+      "say": "ニの焼なましは、ゆっくり冷やすなどして鋼を軟らかくし、加工しやすくします。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -152,7 +152,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "静止空気中より速い冷却という条件が手掛かりです。",
+      "say": "空気中より速い冷却という条件が、焼入れを選ぶ手がかりです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -171,7 +171,7 @@
       "verdict": "incorrect",
       "judgement_span": "焼戻し",
       "error_span": "焼戻し",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "10-reason"
     },
     {
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "焼ならし",
       "error_span": "焼ならし",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "焼なまし",
       "error_span": "焼なまし",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     }
   ],
@@ -226,6 +226,43 @@
       "literal": "ニ",
       "meaning": "公式選択肢のラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "10-reason",
+        "11-reason",
+        "12-reason"
+      ],
+      "kind": "table",
+      "title": "鋼の熱処理を見分ける",
+      "rows": [
+        [
+          "焼入れ",
+          "速く冷やす"
+        ],
+        [
+          "焼戻し",
+          "焼入れ後に再加熱"
+        ],
+        [
+          "焼ならし",
+          "空気中などで冷ます"
+        ],
+        [
+          "焼なまし",
+          "ゆっくり冷やすなどして軟化"
+        ]
+      ],
+      "caption": "冷却方法や再加熱に着目",
+      "active": {
+        "09-reason": 0,
+        "10-reason": 1,
+        "11-reason": 2,
+        "12-reason": 3
+      }
     }
   ]
 }

@@ -80,7 +80,7 @@
       "id": "06-reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤り。",
+      "say": "正解はばつ。車輪の圧入では、寸法に加えて押し込む力の推移も管理します。",
       "transform_codes": [
         "label"
       ],
@@ -90,7 +90,7 @@
       "id": "07-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "圧入では締め代に関わる寸法だけでなく、圧入力の推移や圧入状態も管理します。",
+      "say": "車輪の穴と車軸の寸法だけを見ればよい、とあります。圧入は、穴より少し太い軸を力で押し込んで固定する作業です。押し込む間の力を記録し、ずれや異常がないか確かめます。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -98,7 +98,7 @@
       "id": "08-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "寸法が合っていても異常な圧入は起こり得るため、寸法管理だけでは不十分です。",
+      "say": "圧入の良し悪しは、はめ合いの寸法と、実際に押し込んだときの力を合わせて見ます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -115,8 +115,8 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "車輪と車軸の圧入作業の管理は、車輪内径と車軸外径の寸法管理だけをすればよい。",
-      "error_span": "車輪と車軸の圧入作業の管理は、車輪内径と車軸外径の寸法管理だけをすればよい。",
+      "judgement_span": "寸法管理だけをすればよい",
+      "error_span": "寸法管理だけをすればよい",
       "reason_mode": "detailed",
       "covered_by": "07-reason"
     }
@@ -131,6 +131,24 @@
       "literal": "×",
       "meaning": "公式選択肢のラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "07-reason",
+      "kind": "table",
+      "title": "車輪と車軸の圧入管理",
+      "rows": [
+        [
+          "作業前",
+          "穴の内径と車軸の外径を確認"
+        ],
+        [
+          "作業中",
+          "押し込む力の推移を確認"
+        ]
+      ],
+      "caption": "寸法と力の両方を見る"
     }
   ]
 }

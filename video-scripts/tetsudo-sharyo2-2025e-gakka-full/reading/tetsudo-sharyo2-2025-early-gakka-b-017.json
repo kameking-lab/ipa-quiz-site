@@ -110,7 +110,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。最大荷重5トン未満のフォークリフトの運転の業務。",
+      "say": "正解はロ。フォークリフトの特別教育を最大荷重5トン未満とした点が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "フォークリフト運転の特別教育の区分は最大荷重1トン未満です。",
+      "say": "ロは、最大荷重5トン未満なら特別教育の対象だとしています。法令では、フォークリフトの特別教育は最大荷重1トン未満です。最大荷重1トン以上は、原則として技能講習の修了などが必要な区分になります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -128,7 +128,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。研削といしの取替えと取替え時の試運転は、特別教育の対象に挙げられる業務です。",
+      "say": "イの研削といしの取替えや、取替え時の試運転は特別教育の対象です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -136,7 +136,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。作業床の高さが10メートル未満の高所作業車の運転は、特別教育の対象となる業務です。",
+      "say": "ハの高所作業車は、作業床の高さが10メートル未満なら特別教育の対象です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。つり上げ荷重5トン未満のクレーンの運転は、特別教育の対象となる業務です。",
+      "say": "ニのつり上げ荷重5トン未満のクレーンの運転は、規則で定める特別教育の対象です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -152,7 +152,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "5トン未満とするこの選択肢は範囲が誤っています。",
+      "say": "フォークリフトの区分は最大荷重1トンが境目で、クレーンの5トンと区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,33 +161,33 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "研削といしの取替え又は取替え時の試運転の業務",
+      "judgement_span": "研削といしの取替え又は取替え時の試運転",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "ロ",
       "verdict": "correct",
-      "judgement_span": "最大荷重5トン未満のフォークリフトの運転の業務",
-      "error_span": "最大荷重5トン未満のフォークリフトの運転の業務",
+      "judgement_span": "最大荷重5トン未満",
+      "error_span": "最大荷重5トン未満",
       "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
-      "judgement_span": "作業床の高さ10 m未満の高所作業車の運転の業務",
+      "judgement_span": "作業床の高さ10 m未満の高所作業車",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
-      "judgement_span": "つり上げ荷重5トン未満のクレーンの運転の業務",
+      "judgement_span": "つり上げ荷重5トン未満のクレーン",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     }
   ],
@@ -222,6 +222,32 @@
     {
       "claim": "フォークリフト運転の特別教育の区分は最大荷重1トン未満です。",
       "source": "https://www.mhlw.go.jp/web/t_doc?dataId=74003000&dataType=0"
+    },
+    {
+      "claim": "特別教育を必要とする業務",
+      "source": "https://laws.e-gov.go.jp/law/347M50002000032#Mp-At_36"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "table",
+      "title": "機械の特別教育の区分",
+      "rows": [
+        [
+          "フォークリフト",
+          "最大荷重1 t未満"
+        ],
+        [
+          "高所作業車",
+          "作業床の高さ10 m未満"
+        ],
+        [
+          "クレーン",
+          "つり上げ荷重5 t未満"
+        ]
+      ],
+      "caption": "機械ごとに見る量と境界が違う"
     }
   ]
 }

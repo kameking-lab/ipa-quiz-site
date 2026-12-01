@@ -110,7 +110,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。黒色。",
+      "say": "正解はロ。容器保安規則で、酸素ガス容器の塗色は黒色です。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "酸素ガスの容器の塗色は黒色です。",
+      "say": "ロは黒色です。高圧ガスを入れる容器は、中に入るガスの種類を見分けられるよう、法令で塗色の区分を定めています。この区分で酸素ガスに対応するのは黒です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -128,7 +128,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。赤色は本問の酸素ガスの塗色ではありません。ガスごとの容器の塗色を区別します。",
+      "say": "イの赤色は、規則の表では水素ガスに対応します。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -136,7 +136,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。緑色は本問の酸素ガスに対応しません。酸素ガスは黒色を選びます。",
+      "say": "ハの緑色は、規則の表では液化炭酸ガスに対応します。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。白色は本問の酸素ガスの塗色ではありません。容器の色と内容のガスの対応を確認します。",
+      "say": "ニの白色は、規則の表では液化アンモニアに対応します。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -152,7 +152,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "ガス名と塗色の組合せを対応させます。",
+      "say": "酸素ガスは、容器保安規則の塗色区分で黒色です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -163,7 +163,7 @@
       "verdict": "incorrect",
       "judgement_span": "赤色",
       "error_span": "赤色",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "10-reason"
     },
     {
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "緑色",
       "error_span": "緑色",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "白色",
       "error_span": "白色",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     }
   ],
@@ -222,6 +222,47 @@
     {
       "claim": "酸素ガスの容器の塗色は黒色です。",
       "source": "https://www.caa.go.jp/policies/policy/consumer_safety/product_safety_pledge/assets/consumer_policy_cms205_231225_05.pdf#page=3"
+    },
+    {
+      "claim": "容器保安規則によるガス容器の塗色",
+      "source": "https://laws.e-gov.go.jp/law/341M50000400050#Mp-At_10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "10-reason",
+        "11-reason",
+        "12-reason"
+      ],
+      "kind": "table",
+      "title": "容器保安規則の塗色区分",
+      "rows": [
+        [
+          "酸素ガス",
+          "黒"
+        ],
+        [
+          "水素ガス",
+          "赤"
+        ],
+        [
+          "液化炭酸ガス",
+          "緑"
+        ],
+        [
+          "液化アンモニア",
+          "白"
+        ]
+      ],
+      "caption": "ガス名と色を対応させる",
+      "active": {
+        "09-reason": 0,
+        "10-reason": 1,
+        "11-reason": 2,
+        "12-reason": 3
+      }
     }
   ]
 }

@@ -110,7 +110,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。保安ブレーキ装置は、車両点検時に車両が動かないようにするためのブレーキ装置である。",
+      "say": "正解はロ。点検中に車両が動かないようにするものを、保安ブレーキとした点が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "保安ブレーキは、常用ブレーキなどが使えない場合に備える装置です。",
+      "say": "ロは、点検時に車両をその場に止めておく役目を挙げています。保安ブレーキは、通常使う常用ブレーキとは別の系統です。常用の系統に故障などがあったときに、車両を止めるために備えます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -128,7 +128,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。ばねの力で制輪子を車輪に押し付けて制動するという、ばねブレーキの働きを正しく述べています。",
+      "say": "ハは、ばねで制輪子を車輪に押す方法です。制輪子は、車輪に当たって摩擦を生む部品です。押し当てる力にばねの力を使うのがばねブレーキです。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -136,7 +136,7 @@
       "id": "11-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "点検中の車両の移動防止を目的とする説明とは区別します。",
+      "say": "保安ブレーキの役目は、常用ブレーキと別の系統で停止に備えることです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -153,15 +153,15 @@
     {
       "choice_label": "ロ",
       "verdict": "correct",
-      "judgement_span": "保安ブレーキ装置は、車両点検時に車両が動かないようにするためのブレーキ装置である。",
-      "error_span": "保安ブレーキ装置は、車両点検時に車両が動かないようにするためのブレーキ装置である。",
+      "judgement_span": "車両点検時に車両が動かないようにする",
+      "error_span": "車両点検時に車両が動かないようにする",
       "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
-      "judgement_span": "ばねブレーキ装置は、ばね力によって制輪子を車輪に押し付けるブレーキ装置である。",
+      "judgement_span": "ばね力によって制輪子を車輪に押し付ける",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "10-reason"
@@ -215,6 +215,30 @@
       "literal": "ニ",
       "meaning": "公式選択肢のラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "compare",
+      "title": "ブレーキの役割",
+      "rows": [
+        [
+          "常用ブレーキ",
+          "通常の減速・停止"
+        ],
+        [
+          "保安ブレーキ",
+          "別系統で故障などに備える"
+        ]
+      ],
+      "caption": "停車中の動き止めとは役割が違う"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "JIS E 4001の保安ブレーキ装置の定義",
+      "source": "https://kikakurui.com/e/E4001-2011-01.html"
     }
   ]
 }

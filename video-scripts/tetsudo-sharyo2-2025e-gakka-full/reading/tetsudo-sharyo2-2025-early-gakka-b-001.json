@@ -110,7 +110,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。前後両連結器の連結面間。",
+      "say": "正解はニ。前後両方の連結器の連結面の間を測ります。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "前後の連結器の連結面を基準に、その間の水平距離を車両の全長として扱います。",
+      "say": "ニの連結面間とは、車両の前後で、連結器が相手とつながる面の間です。連結器は車両同士をつなぐ部品です。車両の全長は、この2つの面の間を水平に測った距離と定義します。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -128,7 +128,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。先端間と連結面間は区別します。全長の基準は、前後の連結器の連結面です。",
+      "say": "イの先端間は突き出た先端を起点としますが、規格は相手が接する連結面を使います。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -136,7 +136,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。車体両妻の外面間は車体そのものの長さに関する基準で、連結面間の全長とは異なります。",
+      "say": "ロの両妻外面は車体の両端の壁の外側で、車体自体の長さを測るときの考え方です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。連結器を除いた最突出部を基準にすると、設問の全長の定義である連結面間になりません。",
+      "say": "ハは連結器を除いて測るため、連結器の面を使う全長の定義に合いません。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -152,7 +152,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "車両全長の測り方の問いでは、ニを選びます。",
+      "say": "鉄道車両の全長は、前後の連結器で相手とつながる面を起点とします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -163,7 +163,7 @@
       "verdict": "incorrect",
       "judgement_span": "車両前後連結器の先端間",
       "error_span": "車両前後連結器の先端間",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "10-reason"
     },
     {
@@ -171,7 +171,7 @@
       "verdict": "incorrect",
       "judgement_span": "車体両妻外面間",
       "error_span": "車体両妻外面間",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "連結器を除く車両前後の最突出部間",
       "error_span": "連結器を除く車両前後の最突出部間",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     },
     {
@@ -241,6 +241,24 @@
       "literal": "ニ",
       "meaning": "公式選択肢のラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "compare",
+      "title": "車両の長さを測る起点",
+      "rows": [
+        [
+          "車両全長",
+          "前後両連結器の連結面"
+        ],
+        [
+          "車体の長さ",
+          "車体両妻の外面"
+        ]
+      ],
+      "caption": "何の長さかで測る起点が変わる"
     }
   ]
 }

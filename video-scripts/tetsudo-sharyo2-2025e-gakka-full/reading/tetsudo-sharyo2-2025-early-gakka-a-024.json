@@ -80,7 +80,7 @@
       "id": "06-reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しい。",
+      "say": "正解はまる。一般に、動荷重の許容応力は静荷重より小さく取ります。",
       "transform_codes": [
         "label"
       ],
@@ -90,7 +90,7 @@
       "id": "07-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "動荷重では荷重の変動や衝撃、繰返しによる疲労を考慮します。",
+      "say": "動く力がかかる場合に、許容応力を小さく取るという説明が合っています。許容応力は、部材にかけてもよいとする面積あたりの力です。力が変わったり繰り返しかかったりすると、衝撃や疲労で傷むおそれがあります。その分を設計に見込みます。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -98,7 +98,7 @@
       "id": "08-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "このため、一般に静荷重の場合よりも許容応力を小さく設定します。",
+      "say": "動荷重では、力の強さに加えて、衝撃や繰り返しを考えて許容応力を決めます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -107,7 +107,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "材料の許容応力は、一般に、静荷重がかかる場合よりも動荷重がかかる場合の方が、その値が小さくなる。",
+      "judgement_span": "動荷重がかかる場合の方が、その値が小さくなる",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "07-reason"
@@ -131,6 +131,24 @@
       "literal": "×",
       "meaning": "公式選択肢のラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "07-reason",
+      "kind": "compare",
+      "title": "荷重と許容応力",
+      "rows": [
+        [
+          "静荷重",
+          "力がほぼ一定"
+        ],
+        [
+          "動荷重",
+          "変動や衝撃、疲労を考慮"
+        ]
+      ],
+      "caption": "一般に動荷重で許容応力を小さく取る"
     }
   ]
 }

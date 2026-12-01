@@ -110,7 +110,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。パレート図。",
+      "say": "正解はニ。頻度の大きい項目から並べ、累積和を示すパレート図です。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "パレート図は項目を頻度の大きい順に並べ、累積和も示します。",
+      "say": "ニのパレート図は、件数の多い項目から順に並べます。累積和は、先頭からその項目までの件数を足した値です。例えば不良の種類を並べると、どの原因から対策すると多くの件数を減らせるか見やすくなります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -128,7 +128,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。特性要因図は結果と原因の関係を枝分かれで整理します。頻度順の棒と累積和を示す図ではありません。",
+      "say": "イの特性要因図は、結果に対する原因を魚の骨のような枝に分けて整理します。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -136,7 +136,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。散布図は二つの量の対応を点で示し、相関などを調べます。項目を頻度順に並べる図ではありません。",
+      "say": "ロの散布図は、2つの値の組を点にして、どのように関係するかを調べます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。ヒストグラムは値を区間に分けて度数分布を示します。項目の頻度順と累積和を示す図とは区別します。",
+      "say": "ハのヒストグラムは測った値を区間に分け、その区間に入る個数を棒で表します。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -152,7 +152,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "重点的に改善する項目を見つけるのに役立ちます。",
+      "say": "パレート図の目印は、件数の多い順と、そこまでを足した累積和です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -163,7 +163,7 @@
       "verdict": "incorrect",
       "judgement_span": "特性要因図",
       "error_span": "特性要因図",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "10-reason"
     },
     {
@@ -171,7 +171,7 @@
       "verdict": "incorrect",
       "judgement_span": "散布図",
       "error_span": "散布図",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "ヒストグラム",
       "error_span": "ヒストグラム",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     },
     {
@@ -216,6 +216,43 @@
       "literal": "ニ",
       "meaning": "公式選択肢のラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "10-reason",
+        "11-reason",
+        "12-reason"
+      ],
+      "kind": "table",
+      "title": "品質管理で使う4つの図",
+      "rows": [
+        [
+          "パレート図",
+          "頻度順と累積和"
+        ],
+        [
+          "特性要因図",
+          "結果への原因を枝分け"
+        ],
+        [
+          "散布図",
+          "2つの値の組を点で示す"
+        ],
+        [
+          "ヒストグラム",
+          "区間ごとの個数"
+        ]
+      ],
+      "caption": "累積和は先頭から足した合計",
+      "active": {
+        "09-reason": 0,
+        "10-reason": 1,
+        "11-reason": 2,
+        "12-reason": 3
+      }
     }
   ]
 }

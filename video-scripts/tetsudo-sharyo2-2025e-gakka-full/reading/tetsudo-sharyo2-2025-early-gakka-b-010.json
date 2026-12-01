@@ -110,7 +110,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。エイチエフ、ダブリューブイ1。",
+      "say": "正解はニ。エイチエフ、ダブリューブイ1は、設問の規格に含まれない形式です。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "公式正答はエイチエフ、ダブリューブイ1です。",
+      "say": "ニはダブリューブイの末尾が1の形式です。ハロゲンフリー電線は、ハロゲンという種類の元素を含まない材料を使う電線です。設問で挙げた規格の形式では、ダブリューブイには末尾が0のものが含まれます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -128,7 +128,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。エイチエフ、ダブリューエル1は、設問で対象とするハロゲンフリー電線の規定に含まれるため、選びません。",
+      "say": "イのダブリューエル1は、ハロゲンフリー電線の形式として規定に含まれます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -136,7 +136,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。エイチエフ、ダブリューエル2は、設問で対象とするハロゲンフリー電線の規定に含まれる形式です。",
+      "say": "ロのダブリューエルは、末尾2の形式も含まれます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。エイチエフ、ダブリューブイ0は、設問で対象とする規定に含まれます。末尾の数字まで含めて形式を区別します。",
+      "say": "ハのダブリューブイ0は、規定にあるダブリューブイの形式です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -152,7 +152,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "規定されていない形式を問うため、似た名称のエイチエフ、ダブリューブイ0と取り違えないようにします。",
+      "say": "設問の規格で形式を選ぶときは、ダブリューの次の文字と最後の数字まで読みます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -163,7 +163,7 @@
       "verdict": "incorrect",
       "judgement_span": "HF―WL1",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "10-reason"
     },
     {
@@ -171,7 +171,7 @@
       "verdict": "incorrect",
       "judgement_span": "HF―WL2",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "HF―WV0",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     },
     {
@@ -241,6 +241,24 @@
       "literal": "ニ",
       "meaning": "公式選択肢のラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "table",
+      "title": "設問のハロゲンフリー電線",
+      "rows": [
+        [
+          "規格にある",
+          "HF-WL1・HF-WL2・HF-WV0"
+        ],
+        [
+          "規格にない",
+          "HF-WV1"
+        ]
+      ],
+      "caption": "WVの末尾は0"
     }
   ]
 }

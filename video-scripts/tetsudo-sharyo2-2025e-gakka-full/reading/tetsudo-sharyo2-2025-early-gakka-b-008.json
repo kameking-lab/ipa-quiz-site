@@ -110,7 +110,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。歯付き座金、エイチダブリュー。",
+      "say": "正解はハ。歯付き座金の略号をエイチダブリューとした組合せが誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "歯付き座金にエイチダブリューを対応させる組合せが誤りです。",
+      "say": "ハは歯付き座金の略号をエイチダブリューとしています。座金は、ねじの頭などの下に入れる部品です。歯付きのものは細かな歯を持ち、略号はティーダブリューです。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -128,7 +128,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。ばね座金とエスダブリューの組合せは正しく、ばね作用のある座金の種類と略号が対応しています。",
+      "say": "イのばね座金とエスダブリューの組合せは合っています。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -136,7 +136,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。皿ばね座金とシーダブリューの組合せは正しいため、誤った組合せを選ぶ本問では選びません。",
+      "say": "ロの皿ばね座金は、皿のような形でばねの働きをし、シーダブリューが対応します。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。波形ばね座金とダブリューダブリューの組合せは正しく、波状の形状によるばね作用を利用します。",
+      "say": "ニの波形ばね座金は波の形でばねの働きをし、ダブリューダブリューと表します。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -152,7 +152,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "座金は形状の名称と略号を対で識別します。",
+      "say": "歯付き座金に対応するのはティーダブリューです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -163,7 +163,7 @@
       "verdict": "incorrect",
       "judgement_span": "ばね座金　SW",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "10-reason"
     },
     {
@@ -171,7 +171,7 @@
       "verdict": "incorrect",
       "judgement_span": "皿ばね座金　CW",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "波形ばね座金　WW",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     }
   ],
@@ -231,6 +231,49 @@
       "literal": "WW",
       "meaning": "英字の読み",
       "reading": "ダブリューダブリュー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "10-reason",
+        "11-reason",
+        "12-reason"
+      ],
+      "kind": "table",
+      "title": "ばね作用を持つ座金の略号",
+      "rows": [
+        [
+          "歯付き座金",
+          "TW"
+        ],
+        [
+          "ばね座金",
+          "SW"
+        ],
+        [
+          "皿ばね座金",
+          "CW"
+        ],
+        [
+          "波形ばね座金",
+          "WW"
+        ]
+      ],
+      "caption": "歯付き座金の先頭はT",
+      "active": {
+        "09-reason": 0,
+        "10-reason": 1,
+        "11-reason": 2,
+        "12-reason": 3
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "ばね作用を持つ座金の略号",
+      "source": "https://www.yura-sansyo.co.jp/handbook/handbookV8-5.pdf#page=36"
     }
   ]
 }

@@ -110,7 +110,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。引張試験にて応力が最大となる点を降伏点と呼ぶ。",
+      "say": "正解はハ。引張試験で最大になる応力を降伏点と呼ぶのが誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "応力が最大となるときの値は引張強さです。",
+      "say": "ハは、引っ張ったときの応力が最大の点を降伏点としています。応力は面積あたりにかかる力で、ひずみは伸びた割合です。降伏は、荷重を除いても変形が残る領域に入ることです。最大の応力は引張強さと呼びます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -128,7 +128,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。比例限度内ではフックの法則が成り立ち、応力をひずみで割った値は一定となるため、正しい記述です。",
+      "say": "イの比例限度内では、力を増やした割合と伸びの割合がそろうため、応力とひずみの比は一定です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -136,7 +136,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。荷重を取り除くと変形が元に戻る範囲の上限が弾性限度なので、正しい記述です。",
+      "say": "ロの弾性限度は、力を除くと元の形に戻れる応力の上限です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。除荷しても永久ひずみが残る範囲を塑性域というため、正しい記述です。",
+      "say": "ニの塑性域は、力を抜いても伸びた一部が残る範囲です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -152,7 +152,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "降伏点は塑性変形が進み始める点であり、両者を混同しています。",
+      "say": "引張強さは最大の応力で、降伏は元に戻らない変形を始めるときに関わります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,33 +161,33 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "比例限度内では、応力とひずみの比は一定である。",
+      "judgement_span": "応力とひずみの比は一定",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
-      "judgement_span": "荷重を除くとひずみが元の状態に戻る応力の上限を、弾性限度と呼ぶ。",
+      "judgement_span": "ひずみが元の状態に戻る応力の上限",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "ハ",
       "verdict": "correct",
-      "judgement_span": "引張試験にて応力が最大となる点を降伏点と呼ぶ。",
-      "error_span": "引張試験にて応力が最大となる点を降伏点と呼ぶ。",
+      "judgement_span": "応力が最大となる点を降伏点",
+      "error_span": "応力が最大となる点を降伏点",
       "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
-      "judgement_span": "外力を取り除いても、ひずみが元の状態に戻らない範囲を塑性域と呼ぶ。",
+      "judgement_span": "ひずみが元の状態に戻らない範囲",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     }
   ],
@@ -211,6 +211,24 @@
       "literal": "ニ",
       "meaning": "公式選択肢のラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "compare",
+      "title": "降伏と引張強さ",
+      "rows": [
+        [
+          "降伏",
+          "元に戻らない変形が始まる"
+        ],
+        [
+          "引張強さ",
+          "応力が最大となる値"
+        ]
+      ],
+      "caption": "最大点を降伏点とするのは誤り"
     }
   ]
 }

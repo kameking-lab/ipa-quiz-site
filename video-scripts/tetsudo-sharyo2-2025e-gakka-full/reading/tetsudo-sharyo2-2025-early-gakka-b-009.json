@@ -110,7 +110,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。アイは、ブイをアールで割った値。",
+      "say": "正解はイ。電流は、電圧を抵抗で割って求めます。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "オームの法則では、電圧ブイは、電流アイに抵抗アールを掛けた値です。両辺をアールで割ると、電流アイは電圧ブイを抵抗アールで割った値になります。",
+      "say": "イは、ブイで表す電圧を、アールで表す抵抗で割る式です。オームの法則では、電圧は電流と抵抗の積です。両側を抵抗で割ると、電流だけが残ります。例えば電圧が6ボルトで抵抗が3オームなら、電流は2アンペアです。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -128,7 +128,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。分子と分母が逆です。この式では電圧を上げると電流が減ります。",
+      "say": "ハの抵抗を電圧で割る式では、同じ抵抗で電圧を上げるほど結果が小さくなってしまいます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -136,7 +136,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。電圧を抵抗で割るところを、掛け算にしています。",
+      "say": "ロの電圧と抵抗を掛ける式では、抵抗が増えるほど電流も増える形になります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。抵抗で一度割る式なので、抵抗の二乗は使いません。",
+      "say": "ニは抵抗を2乗して掛けていますが、オームの法則から電流を出すときは抵抗で一度割ります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -152,7 +152,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "電圧が同じなら、抵抗が大きいほど電流は小さくなります。",
+      "say": "オームの法則から電流を出すときは、電圧を先に置いて抵抗で割ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "I＝R/V",
       "error_span": "I＝R/V",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "10-reason"
     },
     {
@@ -231,6 +231,33 @@
       "literal": "I＝VR²",
       "meaning": "原典の記号・用語",
       "reading": "アイは、ブイにアールの二乗を掛けた値"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "calc",
+      "title": "電圧と抵抗から電流を求める",
+      "rows": [
+        [
+          "オームの法則",
+          "V = I × R"
+        ],
+        [
+          "電流に直す",
+          "I = V ÷ R"
+        ],
+        [
+          "数値の例",
+          "6 V ÷ 3 Ω = 2 A"
+        ]
+      ],
+      "caption": "電圧を抵抗で割る",
+      "progressive": true,
+      "pinned_numbers": [
+        "6 V（電圧の例）",
+        "3 Ω（抵抗の例）"
+      ]
     }
   ]
 }

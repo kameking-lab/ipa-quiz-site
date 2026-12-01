@@ -110,7 +110,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。連結器高さとは、レール上面から連結器胴受のすり板上面までの高さである。",
+      "say": "正解はニ。連結器高さの終点を胴受のすり板上面とした点が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "連結器高さは連結器の中心を基準にします。",
+      "say": "ニではレールの上面から、連結器を受ける板の上面まで測るとしています。連結器高さでは、レール上面から連結器の中心までを測ります。中心の高さを合わせると、車両同士の連結に必要な位置がそろいます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -128,7 +128,7 @@
       "id": "10-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "胴受のすり板上面を基準とする点が誤りです。",
+      "say": "床面高さと連結器高さはレール上面が起点で、終点はそれぞれ床面と連結器中心です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,8 +161,8 @@
     {
       "choice_label": "ニ",
       "verdict": "correct",
-      "judgement_span": "連結器高さとは、レール上面から連結器胴受のすり板上面までの高さである。",
-      "error_span": "連結器高さとは、レール上面から連結器胴受のすり板上面までの高さである。",
+      "judgement_span": "連結器胴受のすり板上面",
+      "error_span": "連結器胴受のすり板上面",
       "reason_mode": "detailed",
       "covered_by": "09-reason"
     }
@@ -187,6 +187,24 @@
       "literal": "ニ",
       "meaning": "公式選択肢のラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "table",
+      "title": "鉄道車両の高さの測り方",
+      "rows": [
+        [
+          "床面高さ",
+          "レール上面から床面まで"
+        ],
+        [
+          "連結器高さ",
+          "レール上面から連結器中心まで"
+        ]
+      ],
+      "caption": "同じ起点から測るが終点が違う"
     }
   ]
 }

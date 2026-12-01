@@ -110,7 +110,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。安全弁。",
+      "say": "正解はロ。圧力が所定の値を超えると空気を逃がす安全弁です。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "安全弁は圧力が設定を超えると開いて空気を逃がし、回路の過圧を防ぎます。",
+      "say": "ロの安全弁は、空気回路の圧力を上げ過ぎないために使います。空気を押し込むと回路内の圧力が上がります。設定した値を超えると弁が開き、所定の圧力に戻るまで空気を外へ出します。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -128,7 +128,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。急動弁はブレーキの急動に関する弁です。過大圧力を逃がすという設問の働きとは異なります。",
+      "say": "イの急動弁はブレーキをすばやく作用させる側の弁で、圧力の上限を守るための弁とは役目が違います。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -136,7 +136,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。非常弁は非常ブレーキに関する弁であり、圧力の上限を守る弁の名称ではありません。",
+      "say": "ハの非常弁は非常ブレーキを働かせる場合に使う弁です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。車掌弁は車掌の操作に関する弁です。設問は過圧時に自動作動する安全弁の定義です。",
+      "say": "ニの車掌弁は、車掌が操作するための弁です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -152,7 +152,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "空気回路の弁の問いでは、ロを選びます。",
+      "say": "安全弁は、圧力が設定を超えたときに自動で空気を逃がします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -163,7 +163,7 @@
       "verdict": "incorrect",
       "judgement_span": "急動弁",
       "error_span": "急動弁",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "10-reason"
     },
     {
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "非常弁",
       "error_span": "非常弁",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "車掌弁",
       "error_span": "車掌弁",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     }
   ],
@@ -241,6 +241,28 @@
       "literal": "ニ",
       "meaning": "公式選択肢のラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "steps",
+      "title": "空気回路の安全弁",
+      "rows": [
+        [
+          "圧力が上がる",
+          "所定の圧力を超える"
+        ],
+        [
+          "弁が開く",
+          "圧力空気を放出"
+        ],
+        [
+          "圧力が下がる",
+          "所定の圧力に戻る"
+        ]
+      ],
+      "caption": "回路の圧力が上がり過ぎるのを防ぐ"
     }
   ]
 }

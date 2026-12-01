@@ -110,7 +110,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。30ミリメートル。",
+      "say": "正解はハ。エム20の六角ボルトに適するスパナの呼びは30ミリメートルです。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "本問ではエム20六角ボルトの頭部に対応する30ミリメートルを選びます。",
+      "say": "ハの30ミリメートルは、六角の頭の向かい合う平らな面の間隔です。これを二面幅と呼びます。スパナは頭の向かい合う面をつかむので、二面幅と同じ寸法の工具を選びます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -128,7 +128,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。エム20の20はねじの呼び径を表し、スパナを掛ける頭部の二面幅を表すものではありません。",
+      "say": "イの20ミリメートルは、エム20の名前にあるねじの呼び径です。スパナを掛ける六角形の頭の間隔とは測る場所が違います。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -136,7 +136,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。本問のエム20六角ボルトに適するスパナの呼びは30ミリメートルです。24ミリメートルでは対応しません。",
+      "say": "ロの24ミリメートルは、この六角の頭の二面幅より小さく、スパナを掛けられません。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。36ミリメートルは本問のエム20六角ボルトに対応する呼びではありません。頭部の二面幅に合う工具を選びます。",
+      "say": "ニの36ミリメートルは、頭の二面幅より大きいので、すき間ができて適しません。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -152,7 +152,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "ねじ径とスパナの呼びを区別します。",
+      "say": "エム20の20はねじの呼び径で、スパナを選ぶ二面幅は30ミリメートルです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -171,7 +171,7 @@
       "verdict": "incorrect",
       "judgement_span": "24 mm",
       "error_span": "24 mm",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "36 mm",
       "error_span": "36 mm",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     }
   ],
@@ -226,6 +226,24 @@
       "literal": "ニ",
       "meaning": "公式選択肢のラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "compare",
+      "title": "M20のボルトとスパナ",
+      "rows": [
+        [
+          "ねじの呼び径",
+          "20 mm"
+        ],
+        [
+          "頭の2面幅",
+          "30 mm・スパナでつかむ寸法"
+        ]
+      ],
+      "caption": "工具は頭の平らな面の間隔で選ぶ"
     }
   ]
 }

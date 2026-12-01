@@ -110,7 +110,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。制動力。",
+      "say": "正解はニ。車輪とレールの間で発揮できる制動力です。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "空転は駆動時、滑走は制動時の粘着に関係します。",
+      "say": "ニの制動力は、車両を減速させる力です。車輪がレールをしっかり捉える性質を粘着といいます。駆動時に粘着が足りないと空転し、ブレーキ時には滑走します。引張力と制動力が安定して出せる程度を示すのが期待粘着係数です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -128,7 +128,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。車輪の回転一般を表す語では、引張力と対になるブレーキ時の力を示せません。",
+      "say": "イの回転力は車輪を回す力に関係する語で、滑走する前に得られるブレーキの力とは異なります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -136,7 +136,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。慣性力は加速度に関係する力であり、車輪とレール間で発揮する制動力そのものではありません。",
+      "say": "ロの慣性力は加速している物体を基準にした見かけの力で、車輪がレールに伝える制動力とは別です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。加速時の作用は前半の引張力と重なり、滑走に関係する制動時の力を補えません。",
+      "say": "ハの加速力は進む速さを増やす側です。引張力と対になるのは、ブレーキで速さを下げる力です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -152,7 +152,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "引張力と対になる語は制動力です。",
+      "say": "駆動する側は引張力、ブレーキをかける側は制動力です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -163,7 +163,7 @@
       "verdict": "incorrect",
       "judgement_span": "回転力",
       "error_span": "回転力",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "10-reason"
     },
     {
@@ -171,7 +171,7 @@
       "verdict": "incorrect",
       "judgement_span": "慣性力",
       "error_span": "慣性力",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "加速力",
       "error_span": "加速力",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     },
     {
@@ -221,6 +221,24 @@
       "literal": "ニ",
       "meaning": "公式選択肢のラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "compare",
+      "title": "車輪とレールの粘着",
+      "rows": [
+        [
+          "駆動時",
+          "引張力・粘着不足で空転"
+        ],
+        [
+          "ブレーキ時",
+          "制動力・粘着不足で滑走"
+        ]
+      ],
+      "caption": "両方の力を安定して出す条件"
     }
   ]
 }

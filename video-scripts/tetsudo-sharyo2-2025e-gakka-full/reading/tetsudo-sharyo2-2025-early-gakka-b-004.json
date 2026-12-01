@@ -110,7 +110,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。一般にエスエム材と呼ばれる。",
+      "say": "正解はロ。溶接構造用圧延鋼材はエスエム材です。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "エスエムが溶接構造用圧延鋼材の記号です。",
+      "say": "ロのエスエムは、溶接で組み立てる構造に使う圧延鋼材です。圧延は、回るロールで鋼を押し延ばして板などにする加工です。溶接して使うことを想定した鋼材をエスエムと呼びます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -128,7 +128,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。エスエスは一般構造用圧延鋼材の記号であり、溶接構造用のエスエムとは区別します。",
+      "say": "イのエスエスは一般構造用圧延鋼材の記号です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -136,7 +136,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。エスシーは鋳鋼の材料記号に用いられ、溶接構造用圧延鋼材のエスエムとは異なります。",
+      "say": "ハのエスシーは、溶かした鋼を型に流して作る炭素鋼鋳鋼品などに使われます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。設問の溶接構造用圧延鋼材に対応する記号はエスエムであり、エスジーではありません。",
+      "say": "ニのエスジーは、溶接構造用圧延鋼材と対になるこの規格の記号ではありません。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -152,7 +152,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "材料を選ぶ際は用途に合う種類記号を確認します。",
+      "say": "一般構造用のエスエスと、溶接構造用のエスエムを区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,15 +161,15 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "一般にSS材と呼ばれる。",
-      "error_span": "一般にSS材と呼ばれる。",
-      "reason_mode": "detailed",
+      "judgement_span": "SS材",
+      "error_span": "SS材",
+      "reason_mode": "brief",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "ロ",
       "verdict": "correct",
-      "judgement_span": "一般にSM材と呼ばれる。",
+      "judgement_span": "SM材",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -177,17 +177,17 @@
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
-      "judgement_span": "一般にSC材と呼ばれる。",
-      "error_span": "一般にSC材と呼ばれる。",
-      "reason_mode": "detailed",
+      "judgement_span": "SC材",
+      "error_span": "SC材",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
-      "judgement_span": "一般にSG材と呼ばれる。",
-      "error_span": "一般にSG材と呼ばれる。",
-      "reason_mode": "detailed",
+      "judgement_span": "SG材",
+      "error_span": "SG材",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     }
   ],
@@ -231,6 +231,37 @@
       "literal": "SG",
       "meaning": "英字の読み",
       "reading": "エスジー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "10-reason",
+        "11-reason"
+      ],
+      "kind": "table",
+      "title": "名前から鋼材を区別",
+      "rows": [
+        [
+          "SM",
+          "溶接構造用圧延鋼材"
+        ],
+        [
+          "SS",
+          "一般構造用圧延鋼材"
+        ],
+        [
+          "SC",
+          "炭素鋼鋳鋼品など"
+        ]
+      ],
+      "caption": "圧延した材料か、型に流した材料かも手がかり",
+      "active": {
+        "09-reason": 0,
+        "10-reason": 1,
+        "11-reason": 2
+      }
     }
   ]
 }

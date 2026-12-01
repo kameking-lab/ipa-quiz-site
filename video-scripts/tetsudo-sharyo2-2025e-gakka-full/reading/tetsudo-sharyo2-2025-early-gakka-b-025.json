@@ -131,7 +131,7 @@
       "id": "10-reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。安全弁。",
+      "say": "正解はイ。空気配管の記号が示すのは安全弁です。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "配管から分岐した先に、上が丸い縦長の形を置いた表示は、空気配管標準で安全弁を示します。",
+      "say": "イの安全弁を示す記号です。配管の線から枝が分かれ、その先に上が丸い縦長の形があります。安全弁は空気の圧力が設定を超えると開き、空気を逃がします。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -149,7 +149,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。ちりこしは配管中の異物を取り除く機器ですが、図に示す記号はちりこしではありません。",
+      "say": "ロのちりこしは、配管の空気から細かなごみを取り除く部品です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -157,7 +157,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。アングルコックは空気の流れを開閉する機器であり、本図に対応する名称ではありません。",
+      "say": "ハのアングルコックは、向きが曲がるところで流れを開閉する弁です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -165,7 +165,7 @@
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。止め弁も流路の開閉に使いますが、設問の記号は安全弁に対応し、止め弁とは区別します。",
+      "say": "ニの止め弁は流れを止めるための弁で、設定圧を超えた空気を自動で逃がす弁とは役割が異なります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -173,7 +173,7 @@
       "id": "15-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "接続点から分岐して上端を丸くした記号が、安全弁です。",
+      "say": "空気配管では、枝の先の上が丸い縦長の記号が安全弁を示します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "ちりこし",
       "error_span": "ちりこし",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     },
     {
@@ -200,7 +200,7 @@
       "verdict": "incorrect",
       "judgement_span": "アングルコック",
       "error_span": "アングルコック",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "13-reason"
     },
     {
@@ -208,7 +208,7 @@
       "verdict": "incorrect",
       "judgement_span": "止め弁",
       "error_span": "止め弁",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "14-reason"
     }
   ],
@@ -241,5 +241,30 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "11-reason",
+      "kind": "steps",
+      "title": "空気配管での安全弁",
+      "rows": [
+        [
+          "配管の枝",
+          "回路から分岐する"
+        ],
+        [
+          "弁の記号",
+          "上が丸い縦長の形"
+        ],
+        [
+          "働き",
+          "所定圧力を超えた空気を逃がす"
+        ]
+      ],
+      "caption": "空気配管標準で記号を確認"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/tetsudo-sharyo2/2025-early/b-025.png"
   ]
 }

@@ -110,7 +110,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。リード。",
+      "say": "正解はニ。ねじを1周したときに軸方向へ進む距離はリードです。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ねじのつる巻き線を一周したときの軸方向の進み量がリードです。",
+      "say": "ニのリードは、ねじを1回転させたときに前へ進む距離です。ねじ山はらせんを描きます。そのらせんに沿って1周すると、軸の長い方向へ一定の距離だけ移動します。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -128,7 +128,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。ピッチは隣り合うねじ山間の軸方向距離です。一回転の進み量とは区別します。",
+      "say": "イのピッチは、隣り合うねじ山の間隔です。1本のらせんだけならリードと同じになります。らせんが複数あるねじでは、1回転の進みはピッチより大きくなります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -136,7 +136,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。フランクはねじ山の側面を指す名称で、軸方向に進む距離の名称ではありません。",
+      "say": "ロのフランクは、ねじ山の斜めの側面を指す言葉です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。グリップ長さは締結される部分の長さに関するもので、つる巻き線一周の進み量ではありません。",
+      "say": "ハのグリップ長さは、ボルトなどで締め付ける部材の厚さに関わる寸法です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -152,7 +152,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "多条ねじではピッチと区別が必要です。",
+      "say": "ピッチは山の間隔で、リードはねじを1回転させたときの進み量です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -171,7 +171,7 @@
       "verdict": "incorrect",
       "judgement_span": "フランク",
       "error_span": "フランク",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "グリップ長さ",
       "error_span": "グリップ長さ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     },
     {
@@ -236,6 +236,31 @@
       "literal": "ニ",
       "meaning": "公式選択肢のラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "10-reason"
+      ],
+      "kind": "compare",
+      "title": "ねじの進みと間隔",
+      "rows": [
+        [
+          "リード",
+          "1回転で軸方向に進む距離"
+        ],
+        [
+          "ピッチ",
+          "隣り合うねじ山の間隔"
+        ]
+      ],
+      "caption": "複数のらせんを持つねじでは一致しない",
+      "active": {
+        "09-reason": 0,
+        "10-reason": 1
+      }
     }
   ]
 }
