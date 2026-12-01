@@ -7,6 +7,7 @@ import { TurnstileWidget } from "@/components/TurnstileWidget";
 import { cn } from "@/lib/utils";
 import { posthogCapture } from "@/lib/posthog";
 import { submitSupport } from "@/lib/feedback/submit";
+import { FloatingField } from "@/components/ui/FloatingField";
 
 // Inlined at build time. When unset (dev / CI / pre-activation) the widget is
 // not rendered and the server verification fails open, so the form behaves
@@ -148,13 +149,7 @@ export function ContactForm({ initialCategory = "improvement" }: { initialCatego
         </div>
       </div>
 
-      <div>
-        <label
-          htmlFor="contact-name"
-          className="mb-1 block text-sm font-medium text-zinc-800 dark:text-zinc-100"
-        >
-          お名前 <span className="text-xs text-zinc-400">（任意）</span>
-        </label>
+      <FloatingField id="contact-name" className="k-floating-contact" label={<>お名前 <span className="text-xs text-zinc-400">（任意）</span></>}>
         <input
           id="contact-name"
           disabled={status === "sending"}
@@ -165,15 +160,9 @@ export function ContactForm({ initialCategory = "improvement" }: { initialCatego
           placeholder="山田 太郎"
           className="w-full rounded-xl border border-zinc-300 bg-white px-3 py-2.5 text-base placeholder:text-sm placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-sky-500 dark:border-zinc-700 dark:bg-zinc-900 dark:placeholder:text-zinc-600"
         />
-      </div>
+      </FloatingField>
 
-      <div>
-        <label
-          htmlFor="contact-email"
-          className="mb-1 block text-sm font-medium text-zinc-800 dark:text-zinc-100"
-        >
-          メールアドレス <span className="text-xs text-zinc-400">（任意・返信が必要な場合）</span>
-        </label>
+      <FloatingField id="contact-email" className="k-floating-contact" label={<>メールアドレス <span className="text-xs text-zinc-400">（任意・返信が必要な場合）</span></>}>
         <input
           id="contact-email"
           disabled={status === "sending"}
@@ -188,15 +177,10 @@ export function ContactForm({ initialCategory = "improvement" }: { initialCatego
           aria-describedby={invalidField === "email" ? "contact-error" : undefined}
           className="w-full rounded-xl border border-zinc-300 bg-white px-3 py-2.5 text-base placeholder:text-sm placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-sky-500 dark:border-zinc-700 dark:bg-zinc-900 dark:placeholder:text-zinc-600"
         />
-      </div>
+      </FloatingField>
 
       <div>
-        <label
-          htmlFor="contact-body"
-          className="mb-1 block text-sm font-medium text-zinc-800 dark:text-zinc-100"
-        >
-          お問い合わせ内容 <span className="text-xs text-rose-500">*</span>
-        </label>
+        <FloatingField id="contact-body" className="k-floating-contact" label={<>お問い合わせ内容 <span className="text-xs text-rose-500">*</span></>}>
         <textarea
           id="contact-body"
           disabled={status === "sending"}
@@ -212,6 +196,7 @@ export function ContactForm({ initialCategory = "improvement" }: { initialCatego
           placeholder="どんなことでもお気軽にどうぞ"
           className="w-full resize-vertical rounded-xl border border-zinc-300 bg-white px-3 py-2.5 text-base placeholder:text-sm placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-sky-500 dark:border-zinc-700 dark:bg-zinc-900 dark:placeholder:text-zinc-600"
         />
+        </FloatingField>
         <p
           className={cn(
             "mt-1 text-right text-xs tabular-nums",

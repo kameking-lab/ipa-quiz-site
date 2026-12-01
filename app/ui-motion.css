@@ -12,7 +12,26 @@
 /* 08 Skeleton: the shape of the coming content, gently shimmering. */
 .k-skel { background-color: var(--muted, #f1f5f9); }
 
+/* 16 Floating labels. Space is reserved; only the label transforms. */
+.k-floating-field { position: relative; padding-top: 0.5rem; --k-field-background: var(--background, #fff); }
+.k-floating-field > input, .k-floating-field > textarea { display: block; width: 100%; }
+.k-floating-label { position: absolute; top: 1.25rem; left: 0.65rem; padding: 0 0.2rem; max-width: calc(100% - 1.3rem); color: var(--muted-foreground, #64748b); background: var(--k-field-background); font-size: 14px; line-height: 20px; transform-origin: left center; pointer-events: auto; }
+.k-floating-label span { font-size: inherit; }
+.k-floating-field > :is(input, textarea):is(:focus, :not(:placeholder-shown), :autofill, [aria-invalid="true"]) ~ .k-floating-label { transform: translateY(-1.25rem) scale(0.86); max-width: calc(116% - 1.3rem); }
+.k-floating-field > :is(input, textarea):placeholder-shown:not(:focus)::placeholder { opacity: 0; }
+.k-floating-contact { --k-field-background: #fff; }
+.dark .k-floating-contact { --k-field-background: #18181b; }
+
+/* 14 Native pull refresh. Fixed overlay leaves list geometry unchanged. */
+.k-pull-refresh { position: fixed; z-index: 80; top: calc(var(--safe-top, 0px) + 0.5rem); left: calc(50% - 22px); display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--border); border-radius: 50%; background: var(--background, #fff); color: var(--primary); box-shadow: 0 2px 8px #0002; pointer-events: none; opacity: 0; }
+.k-pull-refresh:not([data-state="idle"]) { opacity: 1; }
+.k-pull-rotor { display: grid; place-items: center; }
+
 @media (prefers-reduced-motion: no-preference) {
+  .k-floating-label { transition: transform 160ms ease-out; }
+  .k-pull-refresh { transform: translateY(var(--k-pull-y, 0px)); transition: opacity 120ms ease-out; }
+  .k-pull-rotor { transform: rotate(var(--k-pull-turn, 0deg)); }
+  .k-pull-refresh[data-state="loading"] .k-pull-rotor { animation: k-pull-spin 700ms linear infinite; }
   /* 01 Button press: the pressed control sinks a little, only while pressed. */
   .p3-choice { transition-property: color, background-color, border-color, transform; transition-duration: 150ms; }
   .p3-choice:not(:disabled):active { transform: scale(0.985); }
@@ -65,6 +84,7 @@
   45% { transform: translateX(-5px); }
   57% { transform: translateX(5px); }
 }
+@keyframes k-pull-spin { to { transform: rotate(calc(var(--k-pull-turn, 0deg) + 360deg)); } }
 @keyframes k-rise {
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }

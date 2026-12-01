@@ -6,6 +6,7 @@ import { signIn, signOut } from "next-auth/react";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { trackEvent } from "@/lib/analytics/events";
+import { FloatingField } from "@/components/ui/FloatingField";
 
 export function EmailSignInForm({ callbackUrl, clearSession = false }: { callbackUrl?: string; clearSession?: boolean }) {
   const [email, setEmail] = useState("");
@@ -62,9 +63,7 @@ export function EmailSignInForm({ callbackUrl, clearSession = false }: { callbac
 
   return (
     <form onSubmit={onSubmit} className="flex flex-col gap-2">
-      <label htmlFor="email" className="text-xs font-medium text-muted-foreground">
-        メールアドレスでログイン
-      </label>
+      <FloatingField id="email" label="メールアドレスでログイン">
       <input
         id="email"
         ref={emailRef}
@@ -80,6 +79,7 @@ export function EmailSignInForm({ callbackUrl, clearSession = false }: { callbac
         onChange={(e) => setEmail(e.target.value)}
         disabled={loading}
       />
+      </FloatingField>
       {error && (
         <p id="email-signin-error" role="alert" className="text-xs text-destructive">
           {error}

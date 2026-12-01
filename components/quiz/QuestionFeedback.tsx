@@ -7,6 +7,7 @@ import { readQuestionReportContext, questionReportContextLines, type QuestionRep
 import { LS_KEYS } from "@/lib/storage/keys";
 import { submitSupport } from "@/lib/feedback/submit";
 import { readLocalFeedback } from "@/lib/feedback/local-data";
+import { FloatingField } from "@/components/ui/FloatingField";
 
 type Rating = "helpful" | "unclear" | "report";
 
@@ -166,16 +167,12 @@ function QuestionFeedbackForm({ questionId, context }: { questionId: string; con
               {questionReportContextLines(context, questionId).map(line => <li key={line}>{line}</li>)}
             </ul>
           </div>
-          <label
-            htmlFor={`feedback-${questionId}`}
-            className="block text-[11px] text-muted-foreground"
-          >
-            {submitted === "report"
-              ? "どこが誤っていますか？（任意・800 文字まで）"
-              : "どこが分かりにくかったですか？（任意・800 文字まで）"}
-          </label>
+          <FloatingField id={`feedback-${questionId}`} label={submitted === "report"
+              ? "どこが誤っていますか？"
+              : "どこが分かりにくかったですか？"}>
           <textarea
             id={`feedback-${questionId}`}
+            aria-describedby={`feedback-hint-${questionId}`}
             rows={3}
             maxLength={800}
             value={comment}
@@ -184,6 +181,8 @@ function QuestionFeedbackForm({ questionId, context }: { questionId: string; con
             className="w-full rounded-xl border border-border bg-background p-2.5 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
             placeholder="例: 解説の選択肢ウの説明が事実と異なります"
           />
+          </FloatingField>
+          <p id={`feedback-hint-${questionId}`} className="text-xs text-muted-foreground">（任意・800 文字まで）</p>
           <div className="flex items-center gap-2">
             <button
               type="button"
