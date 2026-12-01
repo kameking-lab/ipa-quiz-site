@@ -83,7 +83,13 @@ export const NW_QUESTIONS_2015_SPRING_AM1: Question[] = [
       "エ": "nがa-bの倍数"
     },
     "answer": "イ",
-    "explanation": "ハッシュ衝突とは、異なるキーaとbに対して同じハッシュ値h(a) = h(b)が生成されることです。h(x) = x mod nなので、衝突条件は a mod n = b mod n となります。これは、aとbをnで割った余りが等しいことを意味し、数学的にはa-bがnの倍数であることと同義です。",
+    "explanation": "ハッシュ関数は、データの番号を格納先の番号に変換します。この問題ではnで割った余りが格納先です。例えばn＝10なら、3と23の余りはどちらも3です。二つの数をnで割った余りが同じなら引き算で余りが打ち消されるので、差はnの倍数になります。",
+    "choiceExplanations": {
+      "ア": "n＝10で3と7を足すと10ですが、それぞれの余りは3と7です。和がnの倍数でも、同じ格納先とは限りません。",
+      "イ": "aとbの余りが同じrなら、a＝kn＋r、b＝ln＋rと書けます。引くとrが消え、a−b＝(k−l)nになります。",
+      "ウ": "例えばn＝12、a＝1、b＝2では、12は和の3の倍数です。しかし余りは1と2で、格納される場所が違います。",
+      "エ": "n＝10でa＝23、b＝3なら、余りは同じ3です。nは差20の倍数ではなく、差20の方がnの倍数です。"
+    },
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2015h-3_1/2015h-3h_nw_am1_qs.pdf",
     "license": "IPA-public"
