@@ -136,9 +136,10 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。消毒以外の異常なにおいや味がないことは、臭味に関する要件です。",
+      "say": "3番は「異常な臭味がないこと。ただし、消毒による臭味を除く」でした。消毒以外の異常なにおいや味がないことは、臭味に関する要件です。",
       "transform_codes": [
-        "label"
+        "label",
+        "oral_syntax"
       ],
       "choice_label": "3"
     },
@@ -146,10 +147,11 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。異常な酸性やアルカリ性を示さないことは、ピーエイチの基準などで確認します。",
+      "say": "4番は「異常な酸性またはアルカリ性を呈しないこと」でした。異常な酸性やアルカリ性を示さないことは、ピーエイチの基準などで確認します。",
       "transform_codes": [
         "format",
-        "label"
+        "label",
+        "oral_syntax"
       ],
       "choice_label": "4"
     },
@@ -165,7 +167,7 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "一般細菌は検出されないこと。",
       "error_span": "一般細菌は検出されないこと。",
       "reason_mode": "detailed",
@@ -173,7 +175,7 @@
     },
     {
       "choice_label": "2",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "外観は、ほとんど無色透明であること。",
       "error_span": null,
       "reason_mode": "brief",
@@ -181,7 +183,7 @@
     },
     {
       "choice_label": "3",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "異常な臭味がないこと。ただし、消毒による臭味を除く。",
       "error_span": null,
       "reason_mode": "brief",
@@ -189,7 +191,7 @@
     },
     {
       "choice_label": "4",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "異常な酸性またはアルカリ性を呈しないこと。",
       "error_span": null,
       "reason_mode": "brief",
