@@ -133,7 +133,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。イソブチルアルコールです。",
+      "say": "正解は四番。この中で極性が最も高いのは、イソブチルアルコールです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -144,7 +144,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "イソブチルアルコールかっこ、かっこ、シー、エイチ添字3、かっこ閉じ添字2、シー、エイチ、シー、エイチ添字2、オー、エイチ、かっこ閉じはヒドロキシ基を持つプロトン性溶媒で、水素結合の供与体にも受容体にもなる。オーエイチを持つのは5物質中この1つだけで、極性が最も高い。",
+      "say": "極性は、分子の中で電気が偏る性質です。四番のイソブチルアルコールには、酸素と水素が結び付いたオーエイチの部分があります。そこで分子同士が引き合う水素結合を作れます。出題の比較ではこの特徴が決め手です。",
       "transform_codes": [
         "oral_syntax",
         "formula",
@@ -156,7 +156,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "トルエンはベンゼン環にメチル基が付いただけの芳香族炭化水素で、極性官能基がなく双極子モーメントも小さい。5物質中で最も極性が低い部類に入り、最も極性が高いものには当たらない。",
+      "say": "一番のトルエンは炭素と水素からできています。極性の強い部分がなく、電荷の偏りは小さい物質です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,7 +166,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "テトラヒドロフランは環状エーテルで、酸素の非共有電子対により水素結合の受容性と中程度の極性を持つ。ただし水素結合供与体となるオーエイチがないため、アルコールほど極性は高くない。",
+      "say": "二番のテトラヒドロフランは輪の中に酸素があります。極性はありますが、アルコールのように水素結合を与えるオーエイチはありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -176,7 +176,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "クロロベンゼンはシーからシー小文字のエル結合による双極子を持つが、分子の大部分は疎水的なベンゼン環で、水素結合性もない。ヒドロキシ基を持つイソブチルアルコールより極性は低く、最大ではない。",
+      "say": "三番のクロロベンゼンは、炭素と塩素の結合で電気が偏ります。ただしアルコールのような水素結合を作る部分はありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,7 +186,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "酢酸イソプロピルはエステル基かっこ、からシー、オー、オーから、かっこ閉じのカルボニル酸素によって極性を持つが、水素結合供与性のオーエイチがない非プロトン性溶媒です。アルキル部分も大きく、アルコールより極性は低い。",
+      "say": "五番の酢酸イソプロピルは酸素を含むエステルです。電気の偏りはありますが、オーエイチの水素を渡す部分はありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -196,7 +196,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "極性は官能基による分子全体の電荷分布から考えます。",
+      "say": "分子に酸素があるかだけでなく、酸素が水素と結び付くオーエイチの部分があるかも確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -209,8 +209,8 @@
       "verdict": "incorrect",
       "judgement_span": "トルエン",
       "error_span": null,
-      "reason_mode": "detailed",
-      "covered_by": null
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
@@ -218,15 +218,15 @@
       "judgement_span": "テトラヒドロフラン",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "クロロベンゼン",
       "error_span": null,
-      "reason_mode": "detailed",
-      "covered_by": null
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
@@ -234,7 +234,7 @@
       "judgement_span": "イソブチルアルコール",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
@@ -242,7 +242,7 @@
       "judgement_span": "酢酸イソプロピル",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "reason-5"
     }
   ],
   "symbols": [
@@ -310,6 +310,24 @@
       "literal": "COO",
       "meaning": "大文字の略号",
       "reading": "シー、オー、オー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-4",
+      "kind": "compare",
+      "title": "溶剤の極性を比べる手掛かり",
+      "rows": [
+        [
+          "イソブチルアルコール",
+          "OHで水素結合をつくる"
+        ],
+        [
+          "エーテル・エステル",
+          "酸素を持つがOHはない"
+        ]
+      ],
+      "caption": "選択肢でOHを持つのはアルコール"
     }
   ]
 }

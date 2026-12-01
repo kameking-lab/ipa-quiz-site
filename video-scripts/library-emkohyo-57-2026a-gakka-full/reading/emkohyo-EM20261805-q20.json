@@ -135,7 +135,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。水素炎イオン化検出器かっこ、エフ、アイ、ディー、かっこ閉じは検量線の直線範囲が広いため、標準試料の濃度範囲を超える高濃度の際は、検量線を延長して定量を行うという記述です。",
+      "say": "正解は四番。標準に使った濃度範囲を超える試料に、検量線を延長して使うという記述です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -147,7 +147,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "誤りの記述なので正答。エフアイディーは定量範囲が広いが、検量線は直線性が示される範囲内の標準溶液で作る。厚生労働省の標準的測定方法は、測定値が検量線の直線範囲から外れる場合、分析条件を検討して検量線を作り直し再測定するとしており、延長して定量はしない。",
+      "say": "検量線は、濃度が分かっている試料を測り、濃度と測定器の信号の関係を表したものです。四番は信号が直線になる検出器なら、標準の範囲外にも線を延ばすとしています。その範囲でも同じ関係が成り立つと確認していません。測定条件や標準を調整して、確かめられる範囲で測り直します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -157,7 +157,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "正しい記述なので正答ではない。日本薬局方2点02、ガスクロマトグラフィー、は被検成分になるべく近い保持時間を持ち他のピークと完全に分離する安定な物質を内標準物質に選ぶとし、測定の妨げとなる物質を含まないものを用いるとする。環境省の精度管理指針も、選定条件に試料マトリックス中に存在しないこと、可能な限り対象物質と似た挙動をとることを挙げている。",
+      "say": "一番の内標準物質は、量が分かるよう試料に加える目印です。目的の物と似た動きをし、元の試料に含まれず、測定を妨げないものを使います。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -168,7 +168,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "正しい記述なので正答ではない。内標準法は内標準物質に対する被検成分のピーク面積、高さ、の比から検量線で定量する。環境省の資料も、内標準物質は試料注入誤差や分析装置の変動を補正し、溶媒抽出法では試料注入量のばらつきの影響を補正するために添加するとしており、導入体積を厳密に量る必要はない。",
+      "say": "二番の内標準法では、目的物と目印の信号の比を使います。少し多く注入すると両方の信号が増えるので、体積のばらつきが比に出にくくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -178,7 +178,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "正しい記述なので正答ではない。厚生労働省の室内空気の標準的測定方法では、捕集管の吸着剤から二硫化炭素1ミリリットルで抽出して試験液とし、標準溶液も標準原液を同じ二硫化炭素で希釈して調製する。日本薬局方2点00も直線性が示される範囲内で複数濃度の標準溶液を調製するとする。",
+      "say": "三番では、実際の試料を取り出すのに使う溶媒で標準物質を薄め、適切な濃度の標準を作ります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -189,7 +189,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "正しい記述なので正答ではない。環境省の精度管理指針は、標準溶液を保管する場合は有効期限を明確にし使用前に濃度変化がないことを確認するとし、揮発性有機物質のジーシー割るエムエス法も冷却してアンプルに溶封すれば冷暗所で1から3か月保存できるとする。標準溶液はその標準原液を希釈して調製し、付表5も検量線の作成は試料測定時に行うとする。",
+      "say": "五番は濃い原液を冷暗所で保管し、測定のたびに必要な濃さへ薄めて、一連の標準液を作るという説明です。",
       "transform_codes": [
         "oral_syntax",
         "formula",
@@ -201,7 +201,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "検量線を使うときは、標準の条件と、定量できる範囲を確認します。",
+      "say": "濃度は、標準で確かめた検量線の範囲内で読み取ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -212,42 +212,42 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "内標準法で用いられる内標準物質には、目的物質と物理的・化学的によく似ており、実際の試料中に含まれず、かつ、測定を妨害しない物質を選択する。",
+      "judgement_span": "実際の試料中に含まれず",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "内標準法では、ガスクロマトグラフに導入した試料の体積を厳密に測定する必要がない。",
+      "judgement_span": "導入した試料の体積を厳密に測定する必要がない",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "標準溶液は、対象の標準物質を脱着溶媒で適切な濃度範囲内に希釈したものを用いる。",
+      "judgement_span": "適切な濃度範囲内に希釈",
       "error_span": null,
-      "reason_mode": "detailed",
-      "covered_by": null
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "水素炎イオン化検出器（FID）は検量線の直線範囲が広いため、標準試料の濃度範囲を超える高濃度の際は、検量線を延長して定量を行う。",
-      "error_span": "水素炎イオン化検出器（FID）は検量線の直線範囲が広いため、標準試料の濃度範囲を超える高濃度の際は、検量線を延長して定量を行う。",
+      "judgement_span": "検量線を延長して定量を行う",
+      "error_span": "検量線を延長して定量を行う",
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "比較的高濃度の溶液を標準原液として冷暗所に保管し、検量線作成の都度、適切に希釈して標準系列液を調製する。",
+      "judgement_span": "検量線作成の都度",
       "error_span": null,
-      "reason_mode": "detailed",
-      "covered_by": null
+      "reason_mode": "brief",
+      "covered_by": "reason-5"
     }
   ],
   "symbols": [
@@ -350,6 +350,37 @@
     {
       "claim": "環境庁 要調査項目等調査マニュアル（水質、底質、水生生物）Ⅰ 揮発性有機物質の分析法（ヘッドスペースGC/MS法）",
       "source": "https://www.env.go.jp/content/900539427.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-4",
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "table",
+      "title": "検量線と内標準の使い方",
+      "rows": [
+        [
+          "検量線の範囲外",
+          "条件を見直して再測定"
+        ],
+        [
+          "内標準物質",
+          "試料中に元からなく、目的物と似た動きをする"
+        ],
+        [
+          "内標準法",
+          "目的物と内標準の信号の比を使う"
+        ]
+      ],
+      "caption": "標準を実際に測って定量範囲を確かめる",
+      "active": {
+        "reason-4": 0,
+        "reason-1": 1,
+        "reason-2": 2
+      }
     }
   ]
 }

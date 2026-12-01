@@ -134,7 +134,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。サンプリング速度は、温度や気流の影響を受けないという記述です。",
+      "say": "正解は三番。受動型の採取速度は温度や気流に左右されない、という記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "この記述は誤り。厚生労働省の個人サンプラー報告書は、気流が拡散部へ入ると濃度勾配が崩れ、サンプリング速度が安定しなくなると明記する。温度の寄与を数値で断定しなくても、温度や気流の影響を受けないという断定は、気流の反例だけで誤りと分かる。",
+      "say": "受動型の採取ではポンプで吸わず、成分が濃い側から薄い側へ広がる拡散を使います。三番は温度や気流の影響を否定しています。例えば風が拡散の通り道に入ると、濃度の差が乱れて採取速度が変わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "この記述は正しい。パッシブサンプラーはポンプを使わない。捕集面と捕集剤の間の拡散部にできる濃度勾配で、物質が濃度の低い捕集剤側へ移動する。濃度計算はフィックの拡散法則に基づく。",
+      "say": "一番は拡散で採取するという説明です。成分は空気側から、成分を取り除く捕集剤側へ進みます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,7 +165,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "この記述は正しい。フィックの式ではサンプリング速度がディー、エー割るエルで表されるため、拡散面積エーと拡散長エルが一定なら拡散係数ディーかっこ、分あたり平方センチメートル、かっこ閉じに比例する。ただし実際の値は理論値と若干異なるため、メーカーの実験値を優先する。",
+      "say": "二番の拡散係数は、成分がどれだけ広がりやすいかを表す値です。器具の形が同じなら、これに採取速度が比例します。",
       "transform_codes": [
         "oral_syntax",
         "formula",
@@ -177,7 +177,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "この記述は正しい。サンプリング速度ディー、エー割るエルのうち、拡散面積エーと拡散長エルはサンプラーの形状で決まる。同じ物質でも機種の構造が違えば速度が異なるので、機種ごと、物質ごとの値を用います。",
+      "say": "四番は器具の構造が採取速度に効くという説明です。拡散する場所の広さや、捕集剤までの距離でも変わります。",
       "transform_codes": [
         "oral_syntax",
         "formula"
@@ -188,7 +188,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "この記述は正しい。ポンプ式ではスイッチ操作の時刻が開始時刻になる。パッシブサンプラーでは捕集面の開口部を開放した時が開始時刻、塞いだ時が終了時刻で、両者の記録から捕集時間ティーを求めます。",
+      "say": "五番では捕集面を開けた時刻を開始とします。そこから試料が器具の中に入るためです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -198,7 +198,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "受動型の採取では、試料が捕集面に達する拡散条件を考えます。",
+      "say": "採取速度は、成分の広がりやすさ、器具の形、外から入る気流などの条件に左右されます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -209,42 +209,42 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "サンプリング原理は、拡散現象を利用している。",
+      "judgement_span": "拡散現象",
       "error_span": null,
-      "reason_mode": "detailed",
-      "covered_by": null
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "サンプリング速度は、拡散係数（cm²・min⁻¹）に比例する。",
+      "judgement_span": "拡散係数（cm²・min⁻¹）に比例",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "サンプリング速度は、温度や気流の影響を受けない。",
-      "error_span": "サンプリング速度は、温度や気流の影響を受けない。",
+      "judgement_span": "温度や気流の影響を受けない",
+      "error_span": "温度や気流の影響を受けない",
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "サンプリング速度は、サンプラーの構造により異なる。",
+      "judgement_span": "サンプラーの構造により異なる",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "サンプリング開始時刻は、捕集面開口部を開放した時刻とする。",
+      "judgement_span": "捕集面開口部を開放した時刻",
       "error_span": null,
-      "reason_mode": "detailed",
-      "covered_by": null
+      "reason_mode": "brief",
+      "covered_by": "reason-5"
     }
   ],
   "symbols": [
@@ -328,6 +328,37 @@
     {
       "claim": "厚生労働省 個人サンプラーを用いた測定法の基盤整備報告書",
       "source": "https://www.mhlw.go.jp/content/000616847.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-3",
+        "reason-2",
+        "reason-4"
+      ],
+      "kind": "table",
+      "title": "受動型採取の速度を決めるもの",
+      "rows": [
+        [
+          "外の気流",
+          "拡散部の濃度の差を乱す場合がある"
+        ],
+        [
+          "拡散係数",
+          "同じ形の器具なら速度は比例"
+        ],
+        [
+          "器具の構造",
+          "拡散面積・距離で速度が変わる"
+        ]
+      ],
+      "caption": "ポンプを使わず拡散で採る",
+      "active": {
+        "reason-3": 0,
+        "reason-2": 1,
+        "reason-4": 2
+      }
     }
   ]
 }

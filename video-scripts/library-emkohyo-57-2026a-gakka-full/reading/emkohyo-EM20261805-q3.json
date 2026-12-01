@@ -133,7 +133,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。7です。",
+      "say": "正解は一番。五つの分子に含まれる酸素原子を足すと、七個です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -144,7 +144,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "モデルエスディーエスの分子式は、アセトンシー3エイチ6オーかっこ、オー1、かっこ閉じ、エチレングリコールモノエチルエーテルアセテートシー6エイチ12オー3かっこ、オー3、かっこ閉じ、キシレンシー8エイチ10かっこ、オー0、かっこ閉じ、酢酸イソブチルシーエイチ3シーオーオーシーエイチ2シーエイチかっこ、シー、エイチ3、かっこ閉じ2かっこ、酸素、かっこ閉じ、ディー、エム、エフ、シー3エイチ7エヌオーかっこ、オー1、かっこ閉じ。合計は1プラス3プラス0プラス2プラス1イコール7個です。",
+      "say": "一番の七個は、問題の五つの分子を一個ずつ数えた合計です。アセトンでは酸素一個、エチレングリコールモノエチルエーテルアセテートでは三個です。キシレンは炭素と水素だけなのでゼロ個です。酢酸イソブチルでは二個、エヌ・エヌ・ジメチルホルムアミドでは一個です。順に一、三、ゼロ、二、一を足すと七個です。",
       "transform_codes": [
         "oral_syntax",
         "formula",
@@ -156,7 +156,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "酸素原子を数えるときは、各分子の官能基に含まれる酸素の数を足します。",
+      "say": "分子式の酸素の数だけを数え、酸素を含まない分子はゼロとして足します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,39 +170,39 @@
       "judgement_span": "7",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "8",
-      "error_span": "8",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-1"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "9",
-      "error_span": "9",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-1"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "10",
-      "error_span": "10",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-1"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "11",
-      "error_span": "11",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-1"
     }
   ],
   "symbols": [
@@ -302,6 +302,36 @@
     {
       "claim": "厚生労働省 職場のあんぜんサイト モデルSDS N,N-ジメチルホルムアミド",
       "source": "https://anzeninfo.mhlw.go.jp/anzen/gmsds/68-12-2.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "5種類の分子の酸素原子を数える",
+      "rows": [
+        [
+          "最初の2種類",
+          "1 ＋ 3 ＝ 4個"
+        ],
+        [
+          "キシレンと酢酸イソブチル",
+          "0 ＋ 2 ＝ 2個"
+        ],
+        [
+          "全体",
+          "4 ＋ 2 ＋ 1 ＝ 7個"
+        ]
+      ],
+      "caption": "各分子1個ずつの酸素原子数を合計",
+      "pinned_numbers": [
+        "アセトン C₃H₆O",
+        "エーテルアセテート C₆H₁₂O₃",
+        "キシレン C₈H₁₀",
+        "酢酸イソブチル C₆H₁₂O₂",
+        "ジメチルホルムアミド C₃H₇NO"
+      ],
+      "progressive": true
     }
   ]
 }
