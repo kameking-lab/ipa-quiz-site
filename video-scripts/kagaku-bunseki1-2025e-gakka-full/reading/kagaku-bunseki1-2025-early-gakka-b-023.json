@@ -110,7 +110,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。フェノール樹脂です。",
+      "say": "正解はニ。熱を加えて固める種類は、フェノール樹脂です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -121,17 +121,47 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "フェノール樹脂は、硬化反応で分子同士が結び付いて網目を作ります。いったん硬化すると、再加熱で元のように軟らかくなって成形できる性質ではありません。",
+      "say": "ニのフェノール樹脂は、硬化すると分子どうしが結び付き、網目の構造になります。一度できた網目は、再び温めても元のように流れません。これが熱硬化性です。",
       "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": "ニ"
     },
     {
+      "id": "reveal.r1",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イのナイロンろくろくは、熱で柔らかくなり成形できる熱可塑性樹脂です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reveal.r2",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロの塩化ビニル樹脂も、熱で形を変えられる熱可塑性樹脂です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "reveal.r3",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハのポリエチレンも熱可塑性で、温めると成形できます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ナイロン66、塩化ビニル樹脂、ポリエチレンは熱可塑性樹脂です。",
+      "say": "もう一度熱を加えて形を変えられるかが、樹脂を区別する目安です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -144,24 +174,24 @@
       "verdict": "incorrect",
       "judgement_span": "ナイロン66",
       "error_span": "ナイロン66",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason_correct"
+      "reason_mode": "brief",
+      "covered_by": "reveal.r1"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "塩化ビニル樹脂",
       "error_span": "塩化ビニル樹脂",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason_correct"
+      "reason_mode": "brief",
+      "covered_by": "reveal.r2"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "ポリエチレン",
       "error_span": "ポリエチレン",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason_correct"
+      "reason_mode": "brief",
+      "covered_by": "reveal.r3"
     },
     {
       "choice_label": "ニ",
@@ -170,6 +200,30 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason_correct"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reveal.r1",
+        "reveal.r2",
+        "reveal.r3",
+        "summary"
+      ],
+      "kind": "compare",
+      "title": "熱を加えたときの樹脂",
+      "rows": [
+        [
+          "熱硬化性",
+          "フェノール樹脂、硬化後は再加熱で成形しにくい"
+        ],
+        [
+          "熱可塑性",
+          "ナイロン66、塩化ビニル樹脂、ポリエチレン"
+        ]
+      ],
+      "caption": "いったん硬化した後の変化を比べる"
     }
   ]
 }

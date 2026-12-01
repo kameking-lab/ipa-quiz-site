@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。水銀と、塩酸でピーエイチを約1にする処理の組合せです。",
+      "say": "正解はニ。公式正答はニ。水銀の試料の保存に塩酸を使う記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -134,7 +134,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "公式正答はニです。水銀の試料を保存する本問の処理で使う酸は硝酸です。塩酸でピーエイチを約1にするという組合せは誤っています。",
+      "say": "ニは、水銀の試料を塩酸で保存するという記述です。試料の保存では、分析するまで濃度が変わりにくい条件を選びます。この水銀の保存処理に使う酸は硝酸です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -144,7 +144,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。ヨウ化物イオンの試料は、設問のとおりアルカリ性に調整して保存します。",
+      "say": "イは、ヨウ化物イオンの試料をアルカリ性にして保存する組み合わせです。設問の処理に合います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -154,7 +154,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。有機体炭素の試料は、低温の暗所に置いて試料の変化を抑えます。",
+      "say": "ロの有機体炭素は、低温の暗い所で保存します。採取後に試料が変化するのを抑えるためです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -164,7 +164,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。ハの試薬名は公式問題のとおり読みました。フェノール類の保存に使う試薬は、硫化銅ではなく硫酸銅、二価の五水和物です。",
+      "say": "ハのフェノール類について、公式問題には硫化銅と書かれています。保存方法の資料に記載されているのは、硫酸銅の五水和物です。試薬名が異なる点に注意してください。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -174,7 +174,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "同じ酸性への調整でも、保存には対象成分に合う酸を選びます。",
+      "say": "水銀の試料で使うのは硝酸です。フェノール類の肢では、硫化銅と硫酸銅を区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,7 +186,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "ヨウ化物イオン ― 水酸化ナトリウム溶液（200 g/L）を加えてpHを約10にして保存する。",
-      "error_span": "ヨウ化物イオン ― 水酸化ナトリウム溶液（200 g/L）を加えてpHを約10にして保存する。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason_1"
     },
@@ -194,7 +194,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "有機体炭素（TOC） ― 0～10 ℃の暗所に保存する。",
-      "error_span": "有機体炭素（TOC） ― 0～10 ℃の暗所に保存する。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason_2"
     },
@@ -202,7 +202,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "フェノール類 ― りん酸を加えてpHを約4にし、試料1 Lにつき、硫化銅（Ⅱ）・五水和物1 gを加えて振り混ぜ、0～10 ℃の暗所に保存する。",
-      "error_span": "フェノール類 ― りん酸を加えてpHを約4にし、試料1 Lにつき、硫化銅（Ⅱ）・五水和物1 gを加えて振り混ぜ、0～10 ℃の暗所に保存する。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason_3"
     },
@@ -271,6 +271,34 @@
     {
       "claim": "フェノール類の試料には硫酸銅の五水和物、水銀の試料には硝酸を用いる",
       "source": "https://www.mlit.go.jp/river/shishin_guideline/kasen/suishitsu/youryou_ref8.pdf#page=39"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reason_1",
+        "reason_2",
+        "reason_3",
+        "summary"
+      ],
+      "kind": "compare",
+      "title": "試料の種類と保存方法",
+      "rows": [
+        [
+          "水銀",
+          "保存に使う酸は硝酸"
+        ],
+        [
+          "有機体炭素",
+          "低温の暗所で保存"
+        ],
+        [
+          "フェノール類",
+          "保存方法の資料は硫酸銅五水和物"
+        ]
+      ],
+      "caption": "公式正答は水銀に塩酸を組み合わせたニ"
     }
   ]
 }

@@ -113,7 +113,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。硫化亜鉛は白色で、中性から塩基性の溶液で沈殿するという記述です。",
+      "say": "正解はニ。中性から塩基性の溶液では、硫化亜鉛の白い沈殿ができます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "硫化亜鉛は白色の沈殿で、この問では中性から塩基性の溶液でできると判断します。",
+      "say": "ニは、中性から塩基性でできる硫化亜鉛が白い沈殿だという説明です。沈殿は、水に溶けきれずにできる固体です。硫化亜鉛は、この液の条件で白い固体になります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。硫化水素は毒性が高い気体です。低毒性だとする説明は誤りです。",
+      "say": "イでは、硫化水素を毒性の低い気体としています。硫化水素は毒性が高く、においで安全を判断できません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -144,7 +144,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。硫化水素は一般に還元作用を示します。",
+      "say": "ロの強い酸化作用という説明は逆です。硫化水素は、一般に相手に電子を渡す還元作用を示します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -154,7 +154,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。硫化鉛は難溶性で、酸性でも黒色の沈殿を生じ得ます。",
+      "say": "ハは、酸性だと黒い硫化鉛はできないとしています。硫化鉛は水に溶けにくく、酸性でも黒い沈殿を作ることがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "硫化物の沈殿は、金属の種類によって色や生成する条件が違います。",
+      "say": "硫化物の沈殿を判断するときは、色と、どのような液で沈むかを確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -203,6 +203,30 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason_correct"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reason_1",
+        "reason_2",
+        "reason_3",
+        "summary"
+      ],
+      "kind": "table",
+      "title": "硫化物の沈殿の違い",
+      "rows": [
+        [
+          "硫化亜鉛",
+          "中性〜塩基性で白色沈殿"
+        ],
+        [
+          "硫化鉛",
+          "酸性でも黒色沈殿ができる場合がある"
+        ]
+      ],
+      "caption": "物質によって沈殿の色と条件が異なる"
     }
   ]
 }

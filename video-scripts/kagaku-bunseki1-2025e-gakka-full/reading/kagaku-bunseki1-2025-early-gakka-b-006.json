@@ -120,7 +120,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。数です。",
+      "say": "正解はニ。乾いた排ガスのダスト濃度を、粒の数とする部分が誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -131,17 +131,47 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ダスト濃度は、標準状態の乾いた排ガスの単位体積に含まれるダストの質量で表します。粒子の数とする部分が誤りです。",
+      "say": "ニの数は、ダストの粒を何個かで表しています。規格では、標準の温度と圧力にそろえた乾いた気体の体積に、ダストが何グラム入っているかで表します。",
       "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": "ニ"
     },
     {
+      "id": "reveal.r1",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イの0度は、気体の体積をそろえるための基準温度です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reveal.r2",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロの101.32キロパスカルは、体積を比べるための基準圧力です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "reveal.r3",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハの1立方メートルは、ダストの質量をその体積で表すための基準です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "気体の体積を比べるときは、温度と圧力の条件をそろえます。",
+      "say": "排ガスのダスト濃度は、基準の状態にそろえた乾いた気体1立方メートル当たりの質量です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,25 +183,25 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "273.15 K（0 ℃）",
-      "error_span": "273.15 K（0 ℃）",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason_correct"
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reveal.r1"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "101.32 kPa",
-      "error_span": "101.32 kPa",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason_correct"
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reveal.r2"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "1 m³中",
-      "error_span": "1 m³中",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason_correct"
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reveal.r3"
     },
     {
       "choice_label": "ニ",
@@ -212,6 +242,34 @@
       "literal": "［　］",
       "meaning": "解答欄",
       "reading": "空欄"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reveal.r1",
+        "reveal.r2",
+        "reveal.r3",
+        "summary"
+      ],
+      "kind": "table",
+      "title": "排ガスのダスト濃度",
+      "rows": [
+        [
+          "基準温度",
+          "273.15 K、0 ℃"
+        ],
+        [
+          "基準圧力",
+          "101.32 kPa"
+        ],
+        [
+          "表示",
+          "乾き排ガス 1 m³ 当たりのダスト質量"
+        ]
+      ],
+      "caption": "粒子数ではなく質量を測る"
     }
   ]
 }

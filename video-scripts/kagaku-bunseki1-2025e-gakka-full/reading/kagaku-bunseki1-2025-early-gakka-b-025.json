@@ -137,7 +137,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。水100グラム当たり31.6グラムです。",
+      "say": "正解はロ。無水の硫酸銅の溶解度は、水100グラム当たり約31.6グラムです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,17 +148,27 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "無水の硫酸銅は、60に160を掛けて250で割った38.4グラムです。結晶水は60から38.4を引いた21.6グラムなので、溶液の水は121.6グラムです。38.4を121.6で割って100を掛けると、水100グラム当たり約31.6グラムです。",
+      "say": "ロは、水100グラム当たり31.6グラムです。条件は、最初の水が100グラム、水和物が60グラム。式量は無水の塩が160、水和物全体が250です。60に160を掛け、250で割ると、塩が38.4グラムです。残りの21.6グラムは、結晶に含まれていた水です。溶けた後の水は121.6グラムになります。塩の38.4を水の121.6で割り、100を掛けると、約31.6です。",
       "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": "ロ"
     },
     {
+      "id": "reveal.r1",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イの0.316は、塩の量を水1グラム当たりにした値です。水100グラム当たりに直すために、100倍します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。38.4グラムは実際に溶けた無水の硫酸銅の質量で、水100グラム当たりに換算する前の値です。",
+      "say": "ハの38.4グラムは、液の中に溶けた無水の塩の量です。水100グラム当たりに直した値ではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -168,7 +178,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。60グラムは水和物全体の質量で、求める無水の硫酸銅の質量ではありません。",
+      "say": "ニの60グラムは、水を含む結晶を量った値です。結晶に入っていた水と無水の塩に分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -178,7 +188,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "水和物を溶かしたときは、結晶水を溶媒の水に加えてから換算します。",
+      "say": "水和物の溶解度を換算するときは、結晶水も水の合計に入れます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -191,8 +201,8 @@
       "verdict": "incorrect",
       "judgement_span": "0.316 g/100 g水",
       "error_span": "0.316 g/100 g水",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason_correct"
+      "reason_mode": "detailed",
+      "covered_by": "reveal.r1"
     },
     {
       "choice_label": "ロ",
@@ -239,6 +249,44 @@
       "literal": "=",
       "meaning": "式量がその値であることを表す",
       "reading": "式量がその値であることを表す"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reveal.r1",
+        "reason_3",
+        "reason_4",
+        "summary"
+      ],
+      "kind": "calc",
+      "title": "水和物から無水塩の溶解度を求める",
+      "rows": [
+        [
+          "無水の塩",
+          "60 × 160 ÷ 250 ＝ 38.4 g"
+        ],
+        [
+          "結晶水",
+          "60 − 38.4 ＝ 21.6 g"
+        ],
+        [
+          "溶液中の水",
+          "100 ＋ 21.6 ＝ 121.6 g"
+        ],
+        [
+          "水100 g当たり",
+          "38.4 ÷ 121.6 × 100 ≒ 31.6 g"
+        ]
+      ],
+      "caption": "結晶水も溶液の水に足す",
+      "pinned_numbers": [
+        "水 100 g",
+        "硫酸銅五水和物 60 g",
+        "無水硫酸銅の式量 160",
+        "五水和物の式量 250"
+      ]
     }
   ]
 }

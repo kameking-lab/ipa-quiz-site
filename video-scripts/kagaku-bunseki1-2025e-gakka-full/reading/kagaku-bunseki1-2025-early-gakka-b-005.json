@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。炭酸塩ピーエイチ標準液と炭酸水素カリウムの組合せです。",
+      "say": "正解はニ。炭酸塩の標準液に炭酸水素カリウムを使う、という組み合わせが不適切です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -134,7 +134,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "炭酸塩ピーエイチ標準液の原料には、炭酸水素ナトリウムと炭酸ナトリウムを使います。炭酸水素カリウムとの組合せが適切でありません。",
+      "say": "ニは、炭酸塩ピーエイチ標準液の原料を炭酸水素カリウムとしています。標準液は、正確なピーエイチが分かっている液です。ここでは炭酸水素ナトリウムと炭酸ナトリウムを使い、カリウムの塩を使うという組み合わせは違います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -144,7 +144,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。フタル酸塩標準液には、フタル酸水素カリウムを使います。",
+      "say": "イのフタル酸塩標準液には、フタル酸水素カリウムを使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -154,7 +154,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。しゅう酸塩標準液の原料は、二しゅう酸三水素カリウム二水和物です。",
+      "say": "ロのしゅう酸塩標準液に対応する原料は、二しゅう酸三水素カリウム二水和物です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -164,7 +164,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。ほう酸塩標準液には、四ほう酸ナトリウム十水和物を使います。",
+      "say": "ハのほう酸塩標準液は、四ほう酸ナトリウム十水和物を使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -174,7 +174,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "炭酸塩標準液の原料は、陰イオンだけでなく相手の陽イオンまで確認します。",
+      "say": "ピーエイチ標準液の名前と、実際に使う原料の名称を対にして確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,24 +186,24 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "フタル酸塩pH標準液 ― フタル酸水素カリウム",
-      "error_span": "フタル酸塩pH標準液 ― フタル酸水素カリウム",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "しゅう酸塩pH標準液 ― 二しゅう酸三水素カリウム二水和物",
-      "error_span": "しゅう酸塩pH標準液 ― 二しゅう酸三水素カリウム二水和物",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "ほう酸塩pH標準液 ― 四ほう酸ナトリウム十水和物",
-      "error_span": "ほう酸塩pH標準液 ― 四ほう酸ナトリウム十水和物",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -230,6 +230,38 @@
       "literal": "［　］",
       "meaning": "解答欄",
       "reading": "空欄"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reason_1",
+        "reason_2",
+        "reason_3",
+        "summary"
+      ],
+      "kind": "table",
+      "title": "pH標準液と原料",
+      "rows": [
+        [
+          "フタル酸塩",
+          "フタル酸水素カリウム"
+        ],
+        [
+          "しゅう酸塩",
+          "二しゅう酸三水素カリウム二水和物"
+        ],
+        [
+          "ほう酸塩",
+          "四ほう酸ナトリウム十水和物"
+        ],
+        [
+          "炭酸塩",
+          "炭酸水素ナトリウム、炭酸ナトリウム"
+        ]
+      ],
+      "caption": "炭酸塩標準液の原料はナトリウム塩"
     }
   ]
 }

@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。31マイクログラム毎グラム以下です。",
+      "say": "正解はイ。ガラス1グラム当たり、31マイクログラム以下です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -134,7 +134,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "この等級のアルカリ溶出量の上限は、ガラス1グラム当たり31マイクログラムです。",
+      "say": "イは、ガラス1グラム当たり31マイクログラム以下です。溶出量は、ガラスから液へ移り出た成分の量です。設問のほうけい酸ガラスの等級では、アルカリ成分が出る量にこの上限があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -144,7 +144,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "等級の規定値は、単位と「以下」の条件を一緒に確認します。",
+      "say": "アルカリ溶出量の等級は、ガラス1グラムから出てくる量の上限で比べます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -205,6 +205,27 @@
       "literal": "JIS",
       "meaning": "問題文・選択肢の表記",
       "reading": "ジス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "summary"
+      ],
+      "kind": "table",
+      "title": "ほうけい酸ガラス1の溶出量",
+      "rows": [
+        [
+          "対象",
+          "化学分析用ガラス器具"
+        ],
+        [
+          "アルカリ溶出量",
+          "31 μg/g 以下"
+        ]
+      ],
+      "caption": "量の単位はガラス1 g当たり"
     }
   ]
 }

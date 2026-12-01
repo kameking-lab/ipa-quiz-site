@@ -110,7 +110,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。少量のサンプル液で数回すすいでから、サンプル液を標線まで吸い上げるとよいという記述です。",
+      "say": "正解はニ。全量ピペットは、少量の試料ですすいでから標線まで吸います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -121,7 +121,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "少量の試料でピペットの内側をすすいでから、標線に合わせて試料を吸い上げます。これで器壁に残った水による希釈を防ぎます。",
+      "say": "ニは、少量の試料で数回すすいでから、線まで試料を入れる方法です。全量ピペットは決まった体積を移す器具です。内側に残った水で試料が薄まらないよう、同じ試料ですすぎます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -131,7 +131,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。ピペットは容量を正しく保つため、バーナーで加熱して乾燥させません。",
+      "say": "イは、バーナーで遠くからあぶって乾かす方法です。体積が正確な器具は、加熱で形や体積が変わるのを防ぎます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -141,7 +141,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。全量ピペットは指定の条件で液を自然に流出させます。残った液を一気に吹き出すと、所定の体積になりません。",
+      "say": "ロは、液を一気に吹き出す方法です。指定の条件に従って自然に流し、決まった体積を移します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -151,7 +151,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。吸い上げには安全ピペッターなどを使います。有毒な液を口で吸うと、飛沫や蒸気に触れるおそれがあります。",
+      "say": "ハは、有毒な液を口で吸ってよいとしています。液や飛沫などに触れる危険があるため、ピペッターで吸います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -161,7 +161,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "測る前の共洗いと、標線への合わせ方が量り取りの精度を支えます。",
+      "say": "一定の体積を正しく移すには、内側に残る水と液の出し方に注意します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -200,6 +200,34 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason_correct"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reason_1",
+        "reason_2",
+        "reason_3",
+        "summary"
+      ],
+      "kind": "steps",
+      "title": "全量ピペットで試料を移す",
+      "rows": [
+        [
+          "すすぐ",
+          "少量の試料で内側の残り水を置き換える"
+        ],
+        [
+          "量を取る",
+          "試料を標線に合わせる"
+        ],
+        [
+          "流す",
+          "指定の条件で自然に流出させる"
+        ]
+      ],
+      "caption": "口で吸わず、ピペッターを使う"
     }
   ]
 }

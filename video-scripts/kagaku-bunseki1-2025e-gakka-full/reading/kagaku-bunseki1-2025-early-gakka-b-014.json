@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。アセトンです。",
+      "say": "正解はイ。250から400ナノメートルの範囲を測るなら、アセトンは溶媒に適しません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -122,7 +122,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "アセトンには、この波長範囲に溶媒自体の吸収があります。溶媒が十分に光を通さなければ、試料の吸収を正確に測れません。",
+      "say": "イのアセトンは、この範囲の中に溶媒自身が吸う波長を持ちます。吸収スペクトルとは、光の波長ごとに吸われた量を示すものです。溶媒が強く吸うと、試料による光の変化を調べにくくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -132,7 +132,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "吸光測定には、測定する波長域で吸収が小さい溶媒を選びます。",
+      "say": "試料が吸う光を測るには、その波長で光を十分に通す溶媒を選びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -152,7 +152,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "アセトニトリル",
-      "error_span": "アセトニトリル",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -160,7 +160,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "メタノール",
-      "error_span": "メタノール",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -168,7 +168,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "水",
-      "error_span": "水",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     }
@@ -183,6 +183,27 @@
       "literal": "nm",
       "meaning": "単位",
       "reading": "ナノメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "summary"
+      ],
+      "kind": "compare",
+      "title": "光を使う測定での溶媒選び",
+      "rows": [
+        [
+          "測定範囲",
+          "250〜400 nm"
+        ],
+        [
+          "アセトン",
+          "この範囲に吸収があり不適切"
+        ]
+      ],
+      "caption": "溶媒自身が光を吸う範囲に注意"
     }
   ]
 }

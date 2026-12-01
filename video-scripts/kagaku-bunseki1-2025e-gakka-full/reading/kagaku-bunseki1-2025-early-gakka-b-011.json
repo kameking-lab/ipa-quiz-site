@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。エフイーシーエルスリー、塩化鉄の三価の化合物です。",
+      "say": "正解はニ。水分を吸いやすい三価の塩化鉄は、ひょう量形に適しません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -134,7 +134,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "塩化鉄の三価の化合物は吸湿性があり、量っている間に水分の影響を受けやすいので、安定したひょう量形に適しません。",
+      "say": "ニの塩化鉄は、空気中の水分を吸いやすい固体です。ひょう量形は、分析で最後に重さを量る物質の形です。水分で重さが変わると、測りたい元素の量を正しく求められません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -144,7 +144,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。塩化銀は塩化物の定量で、一定の組成の沈殿として量ります。",
+      "say": "イの塩化銀は、塩化物を安定した沈殿として量るときに使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -154,7 +154,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。硫酸バリウムは溶けにくく、硫酸イオンの重量分析に使えます。",
+      "say": "ロの硫酸バリウムは、水に溶けにくいので、硫酸イオンを固体として量るのに用います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -164,7 +164,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。酸化アルミニウムは、アルミニウムの定量に使う安定なひょう量形です。",
+      "say": "ハの酸化アルミニウムは、アルミニウムの量を求めるときの安定した固体です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -174,7 +174,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ひょう量形には、質量を安定して測れて、組成が一定の物質を使います。",
+      "say": "重量分析で量る固体は、空気中の水分などで重さが変わりにくい形にします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,24 +186,24 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "AgCl",
-      "error_span": "AgCl",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "BaSO₄",
-      "error_span": "BaSO₄",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "Al₂O₃",
-      "error_span": "Al₂O₃",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -235,6 +235,30 @@
       "literal": "FeCl3",
       "meaning": "化学式・命名・等級の表記",
       "reading": "エフイーシーエルスリー、塩化鉄の三価の化合物"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reason_1",
+        "reason_2",
+        "reason_3",
+        "summary"
+      ],
+      "kind": "compare",
+      "title": "重量分析で量る固体",
+      "rows": [
+        [
+          "使える例",
+          "塩化銀、硫酸バリウム、酸化アルミニウム"
+        ],
+        [
+          "不適切な例",
+          "吸湿性のある塩化鉄"
+        ]
+      ],
+      "caption": "空気中の水で重さが変わりにくいことが必要"
     }
   ]
 }
