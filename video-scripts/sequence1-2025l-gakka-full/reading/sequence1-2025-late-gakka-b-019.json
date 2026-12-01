@@ -1,0 +1,244 @@
+{
+  "question_id": "sequence1-2025-late-gakka-b-019",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B11-%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%EF%BC%88%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=8",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B11-%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%EF%BC%88%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "PLCの回路に以下のラダー図を追加し、オシロスコープで出力1を観測した。その際、オン時間が10ms〜30msの範囲でばらついた。そのときの考え方や対処として、次のうち適切でないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "設備動作の変動で、PLCの処理（スキャンタイム）がばらついていると考えた。"
+      },
+      {
+        "label_official": "ロ",
+        "text": "波形の観測を行った計測器のサンプリングが速すぎると考え、サンプリングを遅くした。"
+      },
+      {
+        "label_official": "ハ",
+        "text": "波形の観測を行った計測器に異常があるかもしれないと考え、計測器を確認した。"
+      },
+      {
+        "label_official": "ニ",
+        "text": "追加したラダーが毎スキャン処理されていない可能性があると考えた。"
+      }
+    ],
+    "answer_official_label": "ロ",
+    "question_label_official": "B群 19"
+  },
+  "ask": {
+    "text": "ピーエルシーの出力時間のばらつきについて、適切でないものを一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問44。ピーエルシーの出力時間のばらつき。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ピーエルシーの回路にこれから読み上げるラダー回路を追加し、オシロスコープで出力1を観測した。その際、オン時間が10ミリ秒から30ミリ秒の範囲でばらついた。そのときの考え方や対処として、次のうち適切でないものはどれか。",
+      "transform_codes": [
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "ラダー図は一段です。出力1自身のビー接点が、出力1のコイルに直列につながっています。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。設備動作の変動で、ピーエルシーの処理、スキャンタイム、がばらついていると考えた。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。波形の観測を行った計測器のサンプリングが速すぎると考え、サンプリングを遅くした。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。波形の観測を行った計測器に異常があるかもしれないと考え、計測器を確認した。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。追加したラダーが毎スキャン処理されていない可能性があると考えた。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ピーエルシーの出力時間のばらつきについて、適切でないものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[ロ]",
+      "say": "正解はロ。サンプリングが速すぎると考えて、サンプリングを遅くしたという対処です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "サンプリングを遅くすると、短いオン時間や切り替わりを捉えにくくなります。この状況で、速すぎると決めて遅くする対処は適切でありません。",
+      "transform_codes": [],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イについて。スキャンタイムの変動を調べる考え方は適切です。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハについて。計測器の異常の可能性を確認する考え方は適切です。",
+      "transform_codes": [],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニについて。毎スキャンの処理対象かを調べる考え方は適切です。",
+      "transform_codes": [],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "短いパルスの観測には、その変化を捉えられるサンプリング間隔が必要です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "設備動作の変動で、PLCの処理（スキャンタイム）がばらついていると考えた。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "correct",
+      "judgement_span": "波形の観測を行った計測器のサンプリングが速すぎると考え、サンプリングを遅くした。",
+      "error_span": "波形の観測を行った計測器のサンプリングが速すぎると考え、サンプリングを遅くした。",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "波形の観測を行った計測器に異常があるかもしれないと考え、計測器を確認した。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "追加したラダーが毎スキャン処理されていない可能性があると考えた。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "PLC",
+      "meaning": "原文の英字表記",
+      "reading": "ピーエルシー"
+    },
+    {
+      "literal": "ms",
+      "meaning": "数値の単位",
+      "reading": "ミリ秒"
+    },
+    {
+      "literal": "〜",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "",
+      "source_image": "/images/questions/sequence1/sequence1-2025-late-044.png"
+    }
+  ]
+}
