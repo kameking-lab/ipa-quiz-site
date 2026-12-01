@@ -1,0 +1,315 @@
+{
+  "question_id": "kokka-ippan-dai-2026-annual-kiso-q17",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018471.pdf",
+    "answer_url": "https://www.jinji.go.jp/content/000018471.pdf"
+  },
+  "original": {
+    "prompt": "一辺の長さが1の立方体8個（白4個、黒4個）を組み合わせて、表のとおり一辺の長さが2の立方体を作った。表中の「手前、奥、左、右」はこの立方体のある面を正面としたときの一辺の長さが1の立方体の位置を示している。一辺の長さが2の立方体を様々な角度から見たとき、この立方体の見方を表している図として妥当なもののみを挙げているのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Ａ、Ｄ"
+      },
+      {
+        "label_official": "2",
+        "text": "Ａ、Ｅ"
+      },
+      {
+        "label_official": "3",
+        "text": "Ｂ、Ｃ"
+      },
+      {
+        "label_official": "4",
+        "text": "Ｂ、Ｄ"
+      },
+      {
+        "label_official": "5",
+        "text": "Ｃ、Ｅ"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "立方体の妥当な見方のみを挙げているのはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。白黒の立方体。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "一辺の長さが1の立方体8個、白4個、黒4個、を組み合わせて、表のとおり一辺の長さが2の立方体を作った。表中の、手前、奥、左、右、はこの立方体のある面を正面としたときの一辺の長さが1の立方体の位置を示している。一辺の長さが2の立方体を様々な角度から見たとき、この立方体の見方を表している図として妥当なもののみを挙げているのはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "候補は三面から見たエーからイーまでの五つです。正面は上の段、下の段の順で、それぞれ左から読みます。エーは白白、白黒。ビーは黒黒、白白。シーは黒白、白黒。ディーは白黒、白黒。イーは白白、黒黒です。上面は奥の列、手前の列の順です。エーは黒黒、白白。ビーは黒白、黒黒。シーは黒白、黒白。ディーは白黒、白黒。イーは黒黒、白白です。右面は上の段、下の段の順で、それぞれ手前から読みます。エーは白黒、黒白。ビーは黒白、白白。シーは白白、黒黒。ディーは黒黒、黒白。イーは白黒、黒白です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "condition",
+      "source_ref": "figure-2",
+      "say": "表の各段は、手前の左と右、続いて奥の左と右の順です。上段は黒、白、白、黒です。下段は白、黒、白、黒です。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エー、ディー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エー、イー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ビー、シー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ビー、ディー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。シー、イー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "立方体の妥当な見方のみを挙げているのはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s12",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。エー、ディー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "表の前後、左右、上下を固定して8個の色を配置し、立方体全体の向きだけを変えて確認します。エーとディーは同じ配色の立方体を回転させて得られる。ビー、シー、イーは、見える三面の共有する辺の色を同時に合わせることができません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。イーは三面を同時に原表の配色へ合わせられない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。ビーとシーは、見えている三面全体の配色が一致しない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。ディーは可能だが、ビーは配色が一致しない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s17",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。シーとイーは、同じ立方体の回転として得られない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s18",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "各面を別々に回転させず、一つの立方体として比較するのが要点。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "Ａ、Ｄ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "Ａ、Ｅ",
+      "error_span": "Ａ、Ｅ",
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "Ｂ、Ｃ",
+      "error_span": "Ｂ、Ｃ",
+      "reason_mode": "brief",
+      "covered_by": "s15"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "Ｂ、Ｄ",
+      "error_span": "Ｂ、Ｄ",
+      "reason_mode": "brief",
+      "covered_by": "s16"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "Ｃ、Ｅ",
+      "error_span": "Ｃ、Ｅ",
+      "reason_mode": "brief",
+      "covered_by": "s17"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "D",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "ディー"
+    },
+    {
+      "literal": "E",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "イー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "シー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "候補五図を同じ順で聞き分けるため三面の配色を読み上げる。"
+    },
+    {
+      "id": "figure-2",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ]
+}

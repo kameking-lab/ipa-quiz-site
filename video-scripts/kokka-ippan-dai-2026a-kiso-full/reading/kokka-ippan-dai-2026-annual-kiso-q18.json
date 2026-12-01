@@ -1,0 +1,272 @@
+{
+  "question_id": "kokka-ippan-dai-2026-annual-kiso-q18",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018471.pdf",
+    "answer_url": "https://www.jinji.go.jp/content/000018471.pdf"
+  },
+  "original": {
+    "prompt": "ある食品工場で、商品開発のため、濃度15％の砂糖水を300kg用意した。この砂糖水に対して「30kgを使用するためにくみ出した後、新しい水30kgを足して十分に攪拌する」という作業を毎日１回ずつ繰り返していったとき、作業終了後の砂糖水の濃度が初めて10％より低くなるのは、この作業を開始した日（１日目）から数えて何日目か。\nただし、作業を開始した日以降、砂糖水に砂糖を新たに追加することはせず、蒸発による砂糖水の減少はないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "3日目"
+      },
+      {
+        "label_official": "2",
+        "text": "4日目"
+      },
+      {
+        "label_official": "3",
+        "text": "5日目"
+      },
+      {
+        "label_official": "4",
+        "text": "6日目"
+      },
+      {
+        "label_official": "5",
+        "text": "7日目"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "砂糖水の濃度が初めて10パーセントより低くなるのは何日目ですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。砂糖水の濃度。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある食品工場で、商品開発のため、濃度15パーセントの砂糖水を300キログラム用意した。この砂糖水に対して、30キログラムを使用するためにくみ出した後、新しい水30キログラムを足して十分に攪拌する、という作業を毎日1回ずつ繰り返していったとき、作業終了後の砂糖水の濃度が初めて10パーセントより低くなるのは、この作業を開始した日、1日目、から数えて何日目か。ただし、作業を開始した日以降、砂糖水に砂糖を新たに追加することはせず、蒸発による砂糖水の減少はないものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。3日目。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。4日目。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。5日目。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。6日目。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。7日目。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "砂糖水の濃度が初めて10パーセントより低くなるのは何日目ですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。4日目です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "毎回300キログラムのうち30キログラム、すなわち10パーセントをくみ出すため、砂糖の量は前日の90パーセントになります。水を加えた後の全量は常に300キログラムなので、濃度も毎回0.9倍となります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。3日目の濃度は10.935パーセントで、まだ10パーセント以上です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。5日目には既に10パーセントを下回っているが、最初の日ではありません。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。6日目より前の4日目に、既に10パーセントを下回る。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。7日目より前の4日目に、既に10パーセントを下回る。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "3日目は15かける、0.93乗は、10.935パーセント、4日目は15かける、0.94乗は、9.8415パーセントで、初めて10パーセントを下回る。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "3日目",
+      "error_span": "3日目",
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "4日目",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "5日目",
+      "error_span": "5日目",
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "6日目",
+      "error_span": "6日目",
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "7日目",
+      "error_span": "7日目",
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "kg",
+      "meaning": "略語・単位の読み",
+      "reading": "キログラム"
+    },
+    {
+      "literal": "%",
+      "meaning": "式・単位・順序などの記号",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "³",
+      "meaning": "上付きの指数・電荷",
+      "reading": "3乗"
+    },
+    {
+      "literal": "⁴",
+      "meaning": "上付きの指数・電荷",
+      "reading": "4乗"
+    },
+    {
+      "literal": "＝",
+      "meaning": "式・単位・順序などの記号",
+      "reading": "は、"
+    },
+    {
+      "literal": "×",
+      "meaning": "式・単位・順序などの記号",
+      "reading": "かける、"
+    }
+  ]
+}

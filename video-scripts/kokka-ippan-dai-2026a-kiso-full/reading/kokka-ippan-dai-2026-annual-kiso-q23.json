@@ -1,0 +1,219 @@
+{
+  "question_id": "kokka-ippan-dai-2026-annual-kiso-q23",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018471.pdf#page=30",
+    "answer_url": "https://www.jinji.go.jp/content/000018471.pdf#page=38"
+  },
+  "original": {
+    "prompt": "次の表は、ある年における学習費調査の結果の一部であり、経費は各区分ごとに保護者が1年間に支出した子供一人当たりの経費を、伸び率は前回の調査結果に対する増加率を表している。これから確実にいえることとして、最も妥当なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "私立の高等学校についてみると、教科外活動費と学習塾費の合計額は、前回の調査よりも今回の調査の方が高くなっている。"
+      },
+      {
+        "label_official": "2",
+        "text": "高等学校についてみると、前回と今回の調査において、公立学校の方が私立学校よりも経費が高い区分は同じである。"
+      },
+      {
+        "label_official": "3",
+        "text": "修学旅行費についてみると、前回の調査では公立、私立とも高等学校より中学校の方が高かった。"
+      },
+      {
+        "label_official": "4",
+        "text": "私立学校のPTA会費についてみると、今回の調査では中学校の方が高いが、前回の調査では高等学校の方が高かった。"
+      },
+      {
+        "label_official": "5",
+        "text": "今回の調査において、通学費と通学用品費の合計額が最も高いのは、私立の高等学校である。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "学習費調査の結果から確実にいえることとして、最も妥当なのはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。学習費調査。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の表は、ある年における学習費調査の結果の一部であり、経費は各区分ごとに保護者が1年間に支出した子供一人当たりの経費を、伸び率は前回の調査結果に対する増加率を表している。これから確実にいえることとして、最も妥当なのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "公立中学校、私立中学校、公立高校、私立高校の順です。各校種について、経費を円、伸び率をパーセントで読みます。高等学校は全日制に限ります。三角の印はマイナスを表します。修学旅行費。18199、53.5。31978、149.1。29680、89.7。48433、191.5。ピー、ティー、エー会費。3159、マイナス8.8。9248、7.6。6581、11.0。7995、マイナス14.3。教科外活動費。27315、13.0。65131、75.2。49371、25.3。56800、20.8。通学費。8687、19.9。85095、1.0。55020、5.2。86646、6.8。通学用品費。12205、10.8。18461、5.1。14390、12.6。13527、13.0。学習塾費。230343、マイナス7.9。168058、4.2。147746、22.7。112639、マイナス34.2。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。私立の高等学校についてみると、教科外活動費と学習塾費の合計額は、前回の調査よりも今回の調査の方が高くなっている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。高等学校についてみると、前回と今回の調査において、公立学校の方が私立学校よりも経費が高い区分は同じである。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。修学旅行費についてみると、前回の調査では公立、私立とも高等学校より中学校の方が高かった。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。私立学校のピーティーエー会費についてみると、今回の調査では中学校の方が高いが、前回の調査では高等学校の方が高かった。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。今回の調査において、通学費と通学用品費の合計額が最も高いのは、私立の高等学校である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "学習費調査の結果から確実にいえることとして、最も妥当なのはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。私立学校のピーティーエー会費についてみると、今回の調査では中学校の方が高いが、前回の調査では高等学校の方が高かったです。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "前回の経費は、今回の経費を、1に伸び率を小数に直して足した値で割って求めます。私立のピーティーエー会費は、今回、中学校が9248円、高等学校が7995円です。前回は中学校が約8595円、高等学校が約9329円で、大小が逆になります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s12",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "伸び率が負のときは、今回の値が前回より小さくなります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "私立の高等学校についてみると、教科外活動費と学習塾費の合計額は、前回の調査よりも今回の調査の方が高くなっている。",
+      "error_span": "私立の高等学校についてみると、教科外活動費と学習塾費の合計額は、前回の調査よりも今回の調査の方が高くなっている。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "高等学校についてみると、前回と今回の調査において、公立学校の方が私立学校よりも経費が高い区分は同じである。",
+      "error_span": "高等学校についてみると、前回と今回の調査において、公立学校の方が私立学校よりも経費が高い区分は同じである。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "修学旅行費についてみると、前回の調査では公立、私立とも高等学校より中学校の方が高かった。",
+      "error_span": "修学旅行費についてみると、前回の調査では公立、私立とも高等学校より中学校の方が高かった。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "私立学校のPTA会費についてみると、今回の調査では中学校の方が高いが、前回の調査では高等学校の方が高かった。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "今回の調査において、通学費と通学用品費の合計額が最も高いのは、私立の高等学校である。",
+      "error_span": "今回の調査において、通学費と通学用品費の合計額が最も高いのは、私立の高等学校である。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "PTA",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "ピーティーエー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ]
+}

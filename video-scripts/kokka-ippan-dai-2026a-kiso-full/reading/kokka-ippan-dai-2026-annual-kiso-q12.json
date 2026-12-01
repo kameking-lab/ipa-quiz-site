@@ -1,0 +1,259 @@
+{
+  "question_id": "kokka-ippan-dai-2026-annual-kiso-q12",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018471.pdf",
+    "answer_url": "https://www.jinji.go.jp/content/000018471.pdf"
+  },
+  "original": {
+    "prompt": "次の文のア、イに当てはまる数の組合せとして最も妥当なのはどれか。\n大学生60人にアルバイトについてのアンケート調査を行ったところ、飲食店で働いている大学生が48人、学習塾で働いている大学生が34人、コンビニエンスストアで働いている大学生が26人、アルバイトをしていない大学生が８人という結果が得られた。\nこのとき、飲食店と学習塾とコンビニエンスストアの三つで働いている大学生は、最も少ない場合【ア】人である。また、飲食店とコンビニエンスストアの二つで働き、学習塾では働いていない大学生は、最も多い場合【イ】人である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ア：０、イ：26"
+      },
+      {
+        "label_official": "2",
+        "text": "ア：４、イ：18"
+      },
+      {
+        "label_official": "3",
+        "text": "ア：８、イ：14"
+      },
+      {
+        "label_official": "4",
+        "text": "ア：14、イ：12"
+      },
+      {
+        "label_official": "5",
+        "text": "ア：22、イ：４"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "アルバイトに関する空欄アとイの人数の組合せで、最も妥当なのはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。アルバイトの掛け持ち。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の文の空欄アとイに当てはまる数の組合せとして最も妥当なのはどれか。大学生60人にアルバイトについてのアンケート調査を行ったところ、飲食店で働いている大学生が48人、学習塾で働いている大学生が34人、コンビニエンスストアで働いている大学生が26人、アルバイトをしていない大学生が8人という結果が得られた。このとき、飲食店と学習塾とコンビニエンスストアの三つで働いている大学生は、最も少ない場合空欄ア人である。また、飲食店とコンビニエンスストアの二つで働き、学習塾では働いていない大学生は、最も多い場合空欄イ人である。",
+      "transform_codes": [
+        "oral_reference",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。空欄アは、0人、空欄イは、26人。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。空欄アは、4人、空欄イは、18人。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。空欄アは、8人、空欄イは、14人。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。空欄アは、14人、空欄イは、12人。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。空欄アは、22人、空欄イは、4人。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "アルバイトに関する空欄アとイの人数の組合せで、最も妥当なのはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。空欄アは、4人、空欄イは、18人です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "働いている人は52人で、延べ人数は48たす、34たす、26は、108人。全員が二つまでなら延べ104人までなので、三つで働く人は最低4人必要となります。また学習塾で働かない人は52ひく、34は、18人なので、飲食店とコンビニだけの人数は最大18人。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。延べ108人を52人の二つ以下の勤務先で賄うことはできず、三つ勤務0人は不可能。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。三つ勤務を4人にできるため、8人は最少ではありません。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。三つ勤務14人は最少ではなく、飲食店とコンビニだけの人数も18人まで可能。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。三つ勤務22人は最少ではなく、二つだけの人数4人も最大ではありません。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "いずれも条件を満たす割当を作れる。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ア：０、イ：26",
+      "error_span": "ア：０、イ：26",
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "ア：４、イ：18",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ア：８、イ：14",
+      "error_span": "ア：８、イ：14",
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ア：14、イ：12",
+      "error_span": "ア：14、イ：12",
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ア：22、イ：４",
+      "error_span": "ア：22、イ：４",
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "−",
+      "meaning": "数値の範囲・減算",
+      "reading": "ひく、"
+    },
+    {
+      "literal": "＝",
+      "meaning": "式・単位・順序などの記号",
+      "reading": "は、"
+    },
+    {
+      "literal": "+",
+      "meaning": "式・単位・順序などの記号",
+      "reading": "たす、"
+    }
+  ]
+}
