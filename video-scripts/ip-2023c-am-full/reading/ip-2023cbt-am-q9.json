@@ -1,0 +1,300 @@
+{
+  "question_id": "ip-2023cbt-am-q9",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "ソーシャルメディアポリシーを制定する目的として、適切なものだけを全て挙げたものはどれか。",
+    "conditions": [
+      "a 企業がソーシャルメディアを使用する際の心得やルールなどを取り決めて、社外の人々が理解できるようにするため",
+      "b 企業に属する役員や従業員が、公私限らずにソーシャルメディアを使用する際のルールを示すため",
+      "c ソーシャルメディアが企業に対して取材や問合せを行う際の条件や窓口での取扱いのルールを示すため"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "a"
+      },
+      {
+        "label_official": "イ",
+        "text": "a, b"
+      },
+      {
+        "label_official": "ウ",
+        "text": "a, c"
+      },
+      {
+        "label_official": "エ",
+        "text": "b, c"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "ソーシャルメディアポリシーを制定する目的について。該当するものだけを、全て挙げたものはどれか。",
+    "direction": "correct",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q9.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。ソーシャルメディアポリシーを制定する目的。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ソーシャルメディアポリシーを制定する目的として、適切なものだけを全て挙げたものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エー、企業がソーシャルメディアを使用する際の心得やルールなどを取り決めて、社外の人々が理解できるようにするため。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ビー、企業に属する役員や従業員が、公私限らずにソーシャルメディアを使用する際のルールを示すため。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "シー、ソーシャルメディアが企業に対して取材や問合せを行う際の条件や窓口での取扱いのルールを示すため。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.06",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、エー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q9.07",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、エー, ビー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q9.08",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、エー, シー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q9.09",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、ビー, シー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q9.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ソーシャルメディアポリシーを制定する目的について。該当するものだけを、全て挙げたものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q9.11",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。エー, ビー。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q9.12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、エー, ビー、という内容でした。会社がソーシャルメディアを使う方針を外部に知らせるほか、役員や従業員にも、業務や私用で利用するときの守るべき行動を示します。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q9.13",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、エー、という内容でした。会社の発信方針を社外に示すaは当てはまります。また、個人の利用でも所属先に関わる情報を発信する場合があるため、bの行動ルールも対象です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q9.14",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、エー, シー、という内容でした。aは該当しますが、cは外部からの取材や問合せを受ける際の応対ルールです。会社や従業員のソーシャルメディアの利用を定める目的とは異なります。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q9.15",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、ビー, シー、という内容でした。従業員の利用ルールを示すbは該当しますが、cは広報窓口での取材対応などの話です。会社の利用方針を外部に示すaも含めます。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q9.16",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "cは企業が取材等を受ける際の報道対応のルールであり、SNS利用の方針そのものではありません。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "a",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q9.13"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "a, b",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q9.12"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "a, c",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q9.14"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "b, c",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q9.15"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a",
+      "meaning": "原文の表記「a」",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "原文の表記「b」",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "原文の表記「c」",
+      "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q9.13",
+        "q9.14",
+        "q9.15"
+      ],
+      "kind": "compare",
+      "title": "ソーシャルメディアポリシーを制定する目的",
+      "rows": [
+        [
+          "ア",
+          "会社の発信方針を社外に示すaは当てはまります"
+        ],
+        [
+          "ウ",
+          "aは該当しますが、cは外部からの取材や問合せを受ける際の応対ルールです"
+        ],
+        [
+          "エ",
+          "従業員の利用ルールを示すbは該当しますが、cは広報窓口での取材対応などの話です"
+        ]
+      ],
+      "active": {
+        "q9.13": 0,
+        "q9.14": 1,
+        "q9.15": 2
+      }
+    }
+  ]
+}

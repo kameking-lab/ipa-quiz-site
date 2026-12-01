@@ -1,0 +1,314 @@
+{
+  "question_id": "ip-2023cbt-am-q95",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "情報セキュリティにおける機密性,完全性及び可用性に関する記述のうち、完全性が確保されなかった例だけを全て挙げたものはどれか。",
+    "conditions": [
+      "a オペレーターが誤ったデータを入力し、顧客名簿に矛盾が生じた。",
+      "b ショッピングサイトがシステム障害で一時的に利用できなかった。",
+      "c データベースで管理していた顧客の個人情報が漏えいした。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "a"
+      },
+      {
+        "label_official": "イ",
+        "text": "a, b"
+      },
+      {
+        "label_official": "ウ",
+        "text": "b"
+      },
+      {
+        "label_official": "エ",
+        "text": "c"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "情報セキュリティについて。該当するものだけを、全て挙げたものはどれか。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q95.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問95。情報セキュリティ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q95.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "情報セキュリティにおける機密性,完全性及び可用性に関する記述のうち、完全性が確保されなかった例だけを全て挙げたものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q95.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エー、オペレーターが誤ったデータを入力し、顧客名簿に矛盾が生じた。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q95.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ビー、ショッピングサイトがシステム障害で一時的に利用できなかった。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q95.05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "シー、データベースで管理していた顧客の個人情報が漏えいした。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q95.06",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、エー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q95.07",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、エー, ビー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q95.08",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、ビー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q95.09",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、シー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q95.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "情報セキュリティについて。該当するものだけを、全て挙げたものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q95.11",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。エー。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q95.12",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "情報セキュリティは、情報が漏れたり、書き換えられたりするのを防ぎ、必要なとき使えるようにすることです。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q95.13",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、エー、という内容でした。aでは誤った入力により、顧客名簿の情報が正確でなくなっています。データの正しさや一貫性を保つ完全性が損なわれた例です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q95.14",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、エー, ビー、という内容でした。aは名簿に矛盾が出たため完全性の問題です。bのように利用したいときにサービスを使えないことは、可用性の問題です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q95.15",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、ビー、という内容でした。サイトの障害でサービスにアクセスできないのは可用性の低下です。記録内容が誤っているという完全性の問題はaです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q95.16",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、シー、という内容でした。個人情報が権限のない人に知られたので、損なわれたのは機密性です。記録内容の正確性が損なわれたことを示すのはaです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q95.17",
+      "role": "summary",
+      "source_ref": "choices[ア]",
+      "say": "記述bは可用性の問題、記述cは機密性の問題に該当します。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "a",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q95.13"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "a, b",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q95.14"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "b",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q95.15"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "c",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q95.16"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a",
+      "meaning": "原文の表記「a」",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "原文の表記「b」",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "原文の表記「c」",
+      "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q95.13",
+        "q95.14",
+        "q95.15",
+        "q95.16"
+      ],
+      "kind": "compare",
+      "title": "情報セキュリティ",
+      "rows": [
+        [
+          "ア",
+          "aでは誤った入力により、顧客名簿の情報が正確でなくなっています"
+        ],
+        [
+          "イ",
+          "aは名簿に矛盾が出たため完全性の問題です"
+        ],
+        [
+          "ウ",
+          "サイトの障害でサービスにアクセスできないのは可用性の低下です"
+        ],
+        [
+          "エ",
+          "個人情報が権限のない人に知られたので、損なわれたのは機密性です"
+        ]
+      ],
+      "active": {
+        "q95.13": 0,
+        "q95.14": 1,
+        "q95.15": 2,
+        "q95.16": 3
+      }
+    }
+  ]
+}

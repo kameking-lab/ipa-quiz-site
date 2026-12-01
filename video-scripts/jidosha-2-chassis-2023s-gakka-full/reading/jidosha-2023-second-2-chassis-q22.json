@@ -1,0 +1,318 @@
+{
+  "question_id": "jidosha-2023-second-2-chassis-q22",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2023/20240324_2c.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2023/20240324_kai.pdf"
+  },
+  "original": {
+    "prompt": "図に示す電気回路において、電流計Aが示す電流値として、適切なものは次のうちどれか。ただし、バッテリ、配線等の抵抗はないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1.5 A"
+      },
+      {
+        "label_official": "2",
+        "text": "2 A"
+      },
+      {
+        "label_official": "3",
+        "text": "8 A"
+      },
+      {
+        "label_official": "4",
+        "text": "18 A"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "並列回路の電流について。適切なものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q22.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。並列回路の電流。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.02",
+      "role": "figure_notice",
+      "source_ref": "f1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図で説明する電気回路において、電流計Aが示す電流値として、適切なものは次のうちどれか。ただし、バッテリ、配線等の抵抗はないものとする。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.04",
+      "role": "figure_overview",
+      "source_ref": "f1",
+      "say": "6オームの抵抗が4本、並列につながっています。電池は12ボルトです。電流計Aは、4本の枝の手前の共通の道にあります。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、1.5アンペア。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q22.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、2アンペア。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q22.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、8アンペア。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q22.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、18アンペア。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q22.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "並列回路の電流について。適切なものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q22.10",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。8アンペア。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q22.11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "条件は、電池12ボルト、抵抗6オーム掛ける4本です。どの枝にも12ボルトがかかります。電流は電圧を抵抗で割るので、1本あたり12割る6で2アンペア。4本分を足すと8アンペアです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q22.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、8アンペア、という内容でした。各抵抗に12Vがかかり2Aずつ流れるので、電流計の読みは2掛ける4イコール8Aになる。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q22.13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、1.5アンペア、という内容でした。1.5は回路の合成抵抗6割る4の値で、単位はオームです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q22.14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、2アンペア、という内容でした。2Aは各6オームの抵抗を流れる電流です。電流計には並列4枝の合計が流れる。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q22.15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、18アンペア、という内容でした。並列回路の合成抵抗は1.5オームなので、電流は12割る1.5イコール8Aです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q22.16",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "各抵抗に12Vがかかり2Aずつ流れるので、電流計の読みは2掛ける4イコール8Aになる。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1.5 A",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q22.13"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "2 A",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q22.14"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "8 A",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q22.12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "18 A",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q22.15"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "単位",
+      "reading": "アンペア"
+    },
+    {
+      "literal": "V",
+      "meaning": "単位",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "×",
+      "meaning": "原文の表記「×」",
+      "reading": "掛ける"
+    },
+    {
+      "literal": "Ω",
+      "meaning": "原文の表記「Ω」",
+      "reading": "オーム"
+    },
+    {
+      "literal": "=",
+      "meaning": "原文の表記「=」",
+      "reading": "イコール"
+    },
+    {
+      "literal": "÷",
+      "meaning": "原文の表記「÷」",
+      "reading": "割る"
+    }
+  ],
+  "figures": [
+    {
+      "id": "f1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "imageUrls": [
+        "/automotive/jidosha-2023-second-2-chassis-q22.webp"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "/automotive/jidosha-2023-second-2-chassis-q22.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q22.11",
+        "q22.12"
+      ],
+      "kind": "calc",
+      "title": "並列回路の電流",
+      "rows": [
+        [
+          "1本の電流",
+          "12 ÷ 6 ＝ 2 A"
+        ],
+        [
+          "電流計",
+          "2 × 4 ＝ 8 A"
+        ]
+      ],
+      "pinned_numbers": [
+        "電池12 V",
+        "抵抗6 Ω×4本"
+      ],
+      "progressive": true
+    }
+  ]
+}

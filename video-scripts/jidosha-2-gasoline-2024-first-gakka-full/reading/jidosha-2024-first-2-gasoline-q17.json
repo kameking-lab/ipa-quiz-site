@@ -1,0 +1,269 @@
+{
+  "question_id": "jidosha-2024-first-2-gasoline-q17",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20241006_2g.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20241006_kai.pdf"
+  },
+  "original": {
+    "prompt": "トルク・コンバータに関する記述として、適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "コンバータ・レンジでは、全ての範囲において速度比に比例して伝達効率が上昇する。"
+      },
+      {
+        "label_official": "2",
+        "text": "速度比がゼロのときの伝達効率は100％である。"
+      },
+      {
+        "label_official": "3",
+        "text": "カップリング・レンジにおけるトルク比は、2.0～2.5である。"
+      },
+      {
+        "label_official": "4",
+        "text": "速度比は、タービン軸の回転速度をポンプ軸の回転速度で除して求める。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "トルク・コンバータについて。適切なものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q17.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。トルク、コンバータ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "トルク、コンバータに関する記述として、適切なものは次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、コンバータ、レンジでは、全ての範囲において速度比に比例して伝達効率が上昇する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q17.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、速度比がゼロのときの伝達効率は100パーセントである。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q17.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、カップリング、レンジにおけるトルク比は、2.0から2.5である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q17.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、速度比は、タービン軸の回転速度をポンプ軸の回転速度で除して求める。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q17.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "トルク、コンバータについて。適切なものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。速度比は、タービン軸の回転速度をポンプ軸の回転速度で除して求める。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q17.09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、速度比は、タービン軸の回転速度をポンプ軸の回転速度で除して求める、という内容でした。速度比は出力側タービンの回転速度を入力側ポンプの回転速度で割る。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "q17.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、コンバータ、レンジでは、全ての範囲において速度比に比例して伝達効率が上昇する、という内容でした。効率は全域で速度比に単純比例せず、ピーク後には低下する。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q17.11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、速度比がゼロのときの伝達効率は100パーセントである、という内容でした。タービン停止時は出力仕事がないので効率は0パーセントです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q17.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、カップリング、レンジにおけるトルク比は、2.0から2.5である、という内容でした。カップリング、レンジではトルク増幅がなくなり、トルク比はほぼ1になる。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q17.13",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "速度比は出力側タービンの回転速度を入力側ポンプの回転速度で割る。",
+      "transform_codes": [],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "コンバータ・レンジでは、全ての範囲において速度比に比例して伝達効率が上昇する",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q17.10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "速度比がゼロのときの伝達効率は100％である",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q17.11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "カップリング・レンジにおけるトルク比は、2.0～2.5である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q17.12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "速度比は、タービン軸の回転速度をポンプ軸の回転速度で除して求める",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q17.09"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "原文の表記「・」",
+      "reading": "、"
+    },
+    {
+      "literal": "%",
+      "meaning": "原文の表記「%」",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "~",
+      "meaning": "原文の表記「~」",
+      "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q17.09",
+        "q17.10",
+        "q17.11",
+        "q17.12"
+      ],
+      "kind": "compare",
+      "title": "トルク・コンバータ",
+      "rows": [
+        [
+          "4",
+          "速度比は出力側タービンの回転速度を入力側ポンプの回転速度で割る"
+        ],
+        [
+          "1",
+          "効率は全域で速度比に単純比例せず、ピーク後には低下する"
+        ],
+        [
+          "2",
+          "タービン停止時は出力仕事がないので効率は0％です"
+        ],
+        [
+          "3",
+          "カップリング・レンジではトルク増幅がなくなり、トルク比はほぼ1になる"
+        ]
+      ],
+      "active": {
+        "q17.09": 0,
+        "q17.10": 1,
+        "q17.11": 2,
+        "q17.12": 3
+      }
+    }
+  ]
+}

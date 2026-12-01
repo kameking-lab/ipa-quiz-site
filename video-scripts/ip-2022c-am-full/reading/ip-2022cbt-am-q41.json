@@ -1,0 +1,256 @@
+{
+  "question_id": "ip-2022cbt-am-q41",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2022r04_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2022r04_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "テレワークを推進しているある会社では、サテライトオフィスを構築している。サテライトオフィスで使用するネットワーク機器や PC を対象に、落雷による過電流を防止するための対策を検討した。有効な対策として、最も適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "グリーン ITに対応した機器の設置"
+      },
+      {
+        "label_official": "イ",
+        "text": "サージ防護に対応した機器の設置"
+      },
+      {
+        "label_official": "ウ",
+        "text": "無線LANルータの設置"
+      },
+      {
+        "label_official": "エ",
+        "text": "無停電電源装置の設置"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "有効な対策として、最も適切なものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q41.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問41。テレワークを推進しているある会社。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q41.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "テレワークを推進しているある会社では、サテライトオフィスを構築している。サテライトオフィスで使用するネットワーク機器やピーシーを対象に、落雷による過電流を防止するための対策を検討した。有効な対策として、最も適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q41.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、グリーンアイティーに対応した機器の設置。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q41.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、サージ防護に対応した機器の設置。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q41.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、無線LANルータの設置。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q41.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、無停電電源装置の設置。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q41.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "有効な対策として、最も適切なものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q41.08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。サージ防護に対応した機器の設置。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q41.09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、サージ防護に対応した機器の設置、という内容でした。サージ防護機器は、落雷などによる瞬間的な過電圧が機器に伝わるのを抑えます。過大な電流が流れて機器が損傷するのを防ぐ対策です。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q41.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、グリーンアイティーに対応した機器の設置、という内容でした。グリーンアイティーは、アイティー機器の効率的な運用などでエネルギー消費や環境負荷を低減する取組です。落雷に伴う大きな電圧や電流への対策はサージ防護です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q41.11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、無線LANルータの設置、という内容でした。無線LANルータは機器をネットワークに無線で接続します。設置するだけで、電源線などからの雷サージに対処できるわけではありません。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q41.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、無停電電源装置の設置、という内容でした。無停電電源装置の主な役割は、停電時にも機器に一時的に電力を供給することです。落雷の過電圧を抑える目的にはサージ防護機器が直接対応します。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q41.13",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "これらは、瞬間的な過電圧、過電流、サージ、が機器に流れ込むのを防ぎ、故障から保護します。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "グリーン ITに対応した機器の設置",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q41.10"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "サージ防護に対応した機器の設置",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q41.09"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "無線LANルータの設置",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q41.11"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "無停電電源装置の設置",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q41.12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "PC",
+      "meaning": "原文の表記「PC」",
+      "reading": "ピーシー"
+    },
+    {
+      "literal": "IT",
+      "meaning": "原文の表記「IT」",
+      "reading": "アイティー"
+    },
+    {
+      "literal": "・",
+      "meaning": "原文の表記「・」",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q41.09",
+        "q41.11",
+        "q41.12"
+      ],
+      "kind": "compare",
+      "title": "テレワークを推進しているある会社",
+      "rows": [
+        [
+          "イ",
+          "サージ防護機器は、落雷などによる瞬間的な過電圧が機器に伝わるのを抑えます"
+        ],
+        [
+          "ウ",
+          "無線LANルータは機器をネットワークに無線で接続します"
+        ],
+        [
+          "エ",
+          "無停電電源装置の主な役割は、停電時にも機器に一時的に電力を供給することです"
+        ]
+      ],
+      "active": {
+        "q41.09": 0,
+        "q41.11": 1,
+        "q41.12": 2
+      }
+    }
+  ]
+}

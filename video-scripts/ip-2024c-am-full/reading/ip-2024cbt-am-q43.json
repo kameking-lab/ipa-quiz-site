@@ -1,0 +1,307 @@
+{
+  "question_id": "ip-2024cbt-am-q43",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2024r06_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2024r06_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "情報システムに関する施設や設備を維持・保全するために行うリスク対策のうち、ファシリティマネジメントの観点から行う対策として、適切なものだけを全て挙げたものはどれか。",
+    "conditions": [
+      "a コンピュータ室への入室を、認可した者だけに限定する。",
+      "b コンピュータの設置場所を示す標識を掲示しない。",
+      "c 利用者のPCにマルウェア対策ソフトを導入する。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "a"
+      },
+      {
+        "label_official": "イ",
+        "text": "a, b"
+      },
+      {
+        "label_official": "ウ",
+        "text": "a, c"
+      },
+      {
+        "label_official": "エ",
+        "text": "b, c"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "情報システムについて。該当するものだけを、全て挙げたものはどれか。",
+    "direction": "correct",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q43.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問43。情報システム。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q43.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "情報システムに関する施設や設備を維持、保全するために行うリスク対策のうち、ファシリティマネジメントの観点から行う対策として、適切なものだけを全て挙げたものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q43.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エー、コンピュータ室への入室を、認可した者だけに限定する。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q43.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ビー、コンピュータの設置場所を示す標識を掲示しない。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q43.05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "シー、利用者のピーシーにマルウェア対策ソフトを導入する。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q43.06",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、エー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q43.07",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、エー, ビー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q43.08",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、エー, シー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q43.09",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、ビー, シー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q43.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "情報システムについて。該当するものだけを、全て挙げたものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q43.11",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。エー, ビー。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q43.12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、エー, ビー、という内容でした。入室できる人を制限し、設備の場所を外から特定されにくくするのは、施設や設備を物理的な接近から守る対策です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q43.13",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、エー、という内容でした。許可された人だけが入室できるようにするaは物理的な対策です。設置場所の標識を掲示せず、場所を特定されにくくするbも該当します。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q43.14",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、エー, シー、という内容でした。aは入室管理に該当します。cはピーシー上で不正なソフトウェアを検知、防止する論理的な対策で、施設や設備の維持、保全とは区別します。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q43.15",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、ビー, シー、という内容でした。bは物理的な設置場所を守る対策ですが、cはピーシー内でのソフトウェアによるマルウェア対策です。cはファシリティマネジメントの観点に当たりません。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q43.16",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "マルウェア対策ソフトの導入、シー、は論理的セキュリティ対策に該当します。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "a",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q43.13"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "a, b",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q43.12"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "a, c",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q43.14"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "b, c",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q43.15"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "原文の表記「・」",
+      "reading": "、"
+    },
+    {
+      "literal": "a",
+      "meaning": "原文の表記「a」",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "原文の表記「b」",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "原文の表記「c」",
+      "reading": "シー"
+    },
+    {
+      "literal": "PC",
+      "meaning": "原文の表記「PC」",
+      "reading": "ピーシー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q43.13",
+        "q43.14"
+      ],
+      "kind": "compare",
+      "title": "情報システム",
+      "rows": [
+        [
+          "ア",
+          "許可された人だけが入室できるようにするaは物理的な対策です"
+        ],
+        [
+          "ウ",
+          "aは入室管理に該当します"
+        ]
+      ],
+      "active": {
+        "q43.13": 0,
+        "q43.14": 1
+      }
+    }
+  ]
+}

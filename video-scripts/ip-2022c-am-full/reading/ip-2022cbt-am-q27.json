@@ -1,0 +1,216 @@
+{
+  "question_id": "ip-2022cbt-am-q27",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2022r04_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2022r04_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "個人情報保護法で定められた、特に取扱いに配慮が必要となる“要配慮個人情報”に該当するものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "学歴"
+      },
+      {
+        "label_official": "イ",
+        "text": "国籍"
+      },
+      {
+        "label_official": "ウ",
+        "text": "資産額"
+      },
+      {
+        "label_official": "エ",
+        "text": "信条"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "ストラテジについて。該当するものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q27.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問27。ストラテジ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q27.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "個人情報保護法で定められた、特に取扱いに配慮が必要となる、要配慮個人情報、に該当するものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q27.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、学歴。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q27.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、国籍。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q27.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、資産額。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q27.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、信条。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q27.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ストラテジについて。該当するものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q27.08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。信条。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q27.09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、信条、という内容でした。個人情報保護法は、偏見や差別などにつながり得る情報を特に区別しています。個人の思想や信仰などに関わる信条は、その対象に含まれます。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q27.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、学歴、という内容でした。学歴から個人を識別できる場合は個人情報ですが、個人情報保護法の要配慮個人情報の項目に、学歴そのものは含まれていません。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q27.11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、国籍、という内容でした。個人情報保護法は人種を要配慮個人情報に含めていますが、どの国の国籍を持つかという情報は、人種とは区別して扱われます。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q27.12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、資産額、という内容でした。資産額は慎重に取り扱うべき場合がありますが、資産額そのものは、個人情報保護法が定める要配慮個人情報には含まれません。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q27.13",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "学歴、国籍、資産額は通常の個人情報に分類されます。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "学歴",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q27.10"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "国籍",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q27.11"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "資産額",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q27.12"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "信条",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q27.09"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "“",
+      "meaning": "原文の表記「“」",
+      "reading": "、"
+    },
+    {
+      "literal": "”",
+      "meaning": "原文の表記「”」",
+      "reading": "、"
+    }
+  ]
+}

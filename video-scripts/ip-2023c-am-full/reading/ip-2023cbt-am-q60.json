@@ -1,0 +1,375 @@
+{
+  "question_id": "ip-2023cbt-am-q60",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "手続 printArray は、配列 integerArray の要素を並べ替えて出力する。手続 printArray を呼び出したときの出力はどれか。ここで、配列の要素番号は1から始まる。",
+    "conditions": [
+      "[プログラム]",
+      "○printArray()",
+      "整数型:n, m",
+      "整数型の配列: integerArray ← {2, 4, 1, 3}",
+      "for (nを1から (integerArray の要素数 - 1) まで1ずつ増やす)",
+      "for (mを1から (integerArray の要素数 -n)まで1 ずつ増やす)",
+      "if (integerArray [m] > integerArray[m + 1])",
+      "integerArray[m] と integerArray [m + 1]の値を入れ替える",
+      "endif",
+      "endfor",
+      "endfor",
+      "integerArray の全ての要素を先頭から順にコンマ区切りで出力する"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "1,2,3,4"
+      },
+      {
+        "label_official": "イ",
+        "text": "1,3,2,4"
+      },
+      {
+        "label_official": "ウ",
+        "text": "3,1,4,2"
+      },
+      {
+        "label_official": "エ",
+        "text": "4,3,2,1"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "手続 printArray を呼び出したときの出力はどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q60.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問60。配列の並べ替え。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q60.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "手続 printArray は、配列 integerArray の要素を並べ替えて出力する。手続 printArray を呼び出したときの出力はどれか。ここで、配列の要素番号は1から始まる。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q60.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "プログラムを読みます。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q60.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "手続きの名前はプリント、アレイです。",
+      "transform_codes": [
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q60.05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "整数型の変数エヌとエムを使います。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q60.06",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "整数型の配列インテジャー、アレイの初期値は、順に2、4、1、3です。",
+      "transform_codes": [
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q60.07",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "エヌを1から、配列の要素数から1を引いた数まで、1ずつ増やして繰り返します。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q60.08",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "その中でエムを1から、配列の要素数からエヌを引いた数まで、1ずつ増やして繰り返します。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q60.09",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "配列のエム番目の値が、エムに1を足した番目の値より大きい場合にだけ、次の処理をします。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q60.10",
+      "role": "condition",
+      "source_ref": "conditions[7]",
+      "say": "配列のエム番目と、エムに1を足した番目の値を入れ替えます。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q60.11",
+      "role": "condition",
+      "source_ref": "conditions[8]",
+      "say": "大小を調べる条件分岐はここまでです。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q60.12",
+      "role": "condition",
+      "source_ref": "conditions[9]",
+      "say": "エムについての繰返しはここまでです。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q60.13",
+      "role": "condition",
+      "source_ref": "conditions[10]",
+      "say": "エヌについての繰返しはここまでです。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q60.14",
+      "role": "condition",
+      "source_ref": "conditions[11]",
+      "say": "配列の全ての要素を、先頭から順にコンマで区切って出力します。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q60.15",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、1,2,3,4。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q60.16",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、1,3,2,4。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q60.17",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、3,1,4,2。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q60.18",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、4,3,2,1。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q60.19",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "手続 printArray を呼び出したときの出力はどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q60.20",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。1,2,3,4。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q60.21",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、1,2,3,4、という内容でした。隣り合う要素の左が大きいときに交換します。外側の反復ごとに未整列部分の最大値が右端に移るので、最終的な出力は1,2,3,4です。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q60.22",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、1,3,2,4、という内容でした。一巡目の結果は2,1,3,4で、次の巡回で先頭の2と1を交換すると1,2,3,4です。3と2がこの順で隣り合う状態は残りません。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q60.23",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、3,1,4,2、という内容でした。条件が成り立つたびに、小さい値が左、大きい値が右へ移動します。一巡目だけでも最大の4は配列の末尾へ移るので、この順序にはなりません。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q60.24",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、4,3,2,1、という内容でした。左の値が右の値より大きいときに交換するため、値は昇順に整列します。降順に整列するには、大小を判定する条件を逆にします。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q60.25",
+      "role": "summary",
+      "source_ref": "choices[ア]",
+      "say": "最終的に配列の要素は 、1, 2, 3, 4、 となり、この順序で出力されるためアが正解です。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "1,2,3,4",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q60.21"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "1,3,2,4",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q60.22"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "3,1,4,2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q60.23"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "4,3,2,1",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q60.24"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "原文の表記「・」",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q60.21",
+        "q60.23",
+        "q60.24"
+      ],
+      "kind": "compare",
+      "title": "配列の並べ替え",
+      "rows": [
+        [
+          "ア",
+          "隣り合う要素の左が大きいときに交換します"
+        ],
+        [
+          "ウ",
+          "条件が成り立つたびに、小さい値が左、大きい値が右へ移動します"
+        ],
+        [
+          "エ",
+          "左の値が右の値より大きいときに交換するため、値は昇順に整列します"
+        ]
+      ],
+      "active": {
+        "q60.21": 0,
+        "q60.23": 1,
+        "q60.24": 2
+      }
+    }
+  ]
+}

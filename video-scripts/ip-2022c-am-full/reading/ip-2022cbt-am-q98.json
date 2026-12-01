@@ -1,0 +1,389 @@
+{
+  "question_id": "ip-2022cbt-am-q98",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2022r04_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2022r04_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "関係データベースで管理している“従業員”表から、氏名の列だけを取り出す操作を何というか。",
+    "conditions": [
+      "従業員",
+      "従業員番号 | 氏名 | 所属コード",
+      "H001 | 試験花子 | G02",
+      "H002 | 情報太郎 | G01",
+      "H003 | 高度次郎 | G03",
+      "H004 | 午前桜子 | G03",
+      "H005 | 午後三郎 | G02"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "結合"
+      },
+      {
+        "label_official": "イ",
+        "text": "射影"
+      },
+      {
+        "label_official": "ウ",
+        "text": "選択"
+      },
+      {
+        "label_official": "エ",
+        "text": "和"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "データベースについて。条件に当てはまるものはどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q98.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問98。データベース。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q98.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "関係データベースで管理している、従業員、表から、氏名の列だけを取り出す操作を何というか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q98.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "従業員。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q98.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "従業員番号、氏名、所属コード。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q98.05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "エイチ001、試験花子、ジー02。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q98.06",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "エイチ002、情報太郎、ジー01。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q98.07",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "エイチ003、高度次郎、ジー03。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q98.08",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "エイチ004、午前桜子、ジー03。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q98.09",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "エイチ005、午後三郎、ジー02。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q98.10",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、結合。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q98.11",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、射影。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q98.12",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、選択。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q98.13",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、和。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q98.14",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "データベースについて。条件に当てはまるものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q98.15",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。射影。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q98.16",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "データベースは、後から探したり更新したりしやすく整理したデータの集まりです。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q98.17",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、射影、という内容でした。行に条件を付けず、項目として氏名だけを指定して取り出します。表から必要な列だけを残す操作が射影です。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q98.18",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、結合、という内容でした。結合は、例えば共通する所属コードで別の表と行を対応付ける操作です。設問は一つの表から一つの列だけを取り出しています。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q98.19",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、選択、という内容でした。選択は、例えばある所属コードに該当する従業員の行だけを取り出す操作です。設問では行ではなく氏名という列を取り出します。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q98.20",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、和、という内容でした。和は、同じ構造を持つ二つの表の行を合わせる集合演算です。従業員表から氏名の列だけを残す操作には別の名称があります。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q98.21",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "問題文の、氏名の列だけを取り出す、という記述は、この射影操作に該当します。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "結合",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q98.18"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "射影",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q98.17"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "選択",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q98.19"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "和",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q98.20"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "“",
+      "meaning": "原文の表記「“」",
+      "reading": "、"
+    },
+    {
+      "literal": "”",
+      "meaning": "原文の表記「”」",
+      "reading": "、"
+    },
+    {
+      "literal": " | ",
+      "meaning": "表の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "H001",
+      "meaning": "原文の表記「H001」",
+      "reading": "エイチ001"
+    },
+    {
+      "literal": "G02",
+      "meaning": "原文の表記「G02」",
+      "reading": "ジー02"
+    },
+    {
+      "literal": "H002",
+      "meaning": "原文の表記「H002」",
+      "reading": "エイチ002"
+    },
+    {
+      "literal": "G01",
+      "meaning": "原文の表記「G01」",
+      "reading": "ジー01"
+    },
+    {
+      "literal": "H003",
+      "meaning": "原文の表記「H003」",
+      "reading": "エイチ003"
+    },
+    {
+      "literal": "G03",
+      "meaning": "原文の表記「G03」",
+      "reading": "ジー03"
+    },
+    {
+      "literal": "H004",
+      "meaning": "原文の表記「H004」",
+      "reading": "エイチ004"
+    },
+    {
+      "literal": "H005",
+      "meaning": "原文の表記「H005」",
+      "reading": "エイチ005"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q98.17",
+        "q98.18",
+        "q98.19",
+        "q98.20"
+      ],
+      "kind": "compare",
+      "title": "データベース",
+      "rows": [
+        [
+          "イ",
+          "行に条件を付けず、項目として氏名だけを指定して取り出します"
+        ],
+        [
+          "ア",
+          "結合は、例えば共通する所属コードで別の表と行を対応付ける操作です"
+        ],
+        [
+          "ウ",
+          "選択は、例えばある所属コードに該当する従業員の行だけを取り出す操作です"
+        ],
+        [
+          "エ",
+          "和は、同じ構造を持つ2つの表の行を合わせる集合演算です"
+        ]
+      ],
+      "active": {
+        "q98.17": 0,
+        "q98.18": 1,
+        "q98.19": 2,
+        "q98.20": 3
+      }
+    }
+  ]
+}

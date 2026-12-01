@@ -1,0 +1,247 @@
+{
+  "question_id": "ip-2024cbt-am-q74",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2024r06_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2024r06_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "トランザクション処理に関する記述のうち、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "コミットとは、トランザクションが正常に処理されなかったときに、データベースをトランザクション開始前の状態に戻すことである。"
+      },
+      {
+        "label_official": "イ",
+        "text": "排他制御とは、トランザクションが正常に処理されたときに、データベースの内容を確定させることである。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ロールバックとは、複数のトランザクションが同時に同一データを更新しようとしたときに、データの矛盾が起きないようにすることである。"
+      },
+      {
+        "label_official": "エ",
+        "text": "ログとは、データベースの更新履歴を記録したファイルのことである。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "トランザクション処理に関する記述のうち、適切なものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q74.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問74。トランザクション処理。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q74.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "トランザクション処理に関する記述のうち、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q74.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、コミットとは、トランザクションが正常に処理されなかったときに、データベースをトランザクション開始前の状態に戻すことである。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q74.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、排他制御とは、トランザクションが正常に処理されたときに、データベースの内容を確定させることである。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q74.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、ロールバックとは、複数のトランザクションが同時に同一データを更新しようとしたときに、データの矛盾が起きないようにすることである。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q74.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、ログとは、データベースの更新履歴を記録したファイルのことである。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q74.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "トランザクション処理に関する記述のうち、適切なものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q74.08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。ログとは、データベースの更新履歴を記録したファイルのことである。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q74.09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "データベースは、後から探したり更新したりしやすく整理したデータの集まりです。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q74.10",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、ログとは、データベースの更新履歴を記録したファイルのことである、という内容でした。更新ログにはデータベースを更新した履歴が記録されます。障害時には、その記録を使って適切な状態まで復旧できる場合があります。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q74.11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、データベースをトランザクション開始前の状態に戻すことである、という内容でした。失敗時などに変更を取り消して開始前の状態に戻すのはロールバックです。コミットは、正常に完了した更新を確定するときに行います。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q74.12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、排他制御とは、トランザクションが正常に処理されたときに、データベースの内容を確定させることである、という内容でした。正常に完了したトランザクションの変更を確定するのはコミットです。排他制御は、同時に行う処理が互いに矛盾しないように調整します。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q74.13",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、データの矛盾が起きないようにすることである、という内容でした。複数の処理が同じデータを同時に更新するとき、競合を防ぐのは排他制御です。ロールバックは、未確定の変更を取り消す処理です。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q74.14",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "未完了のトランザクションをそのまま再実行することをロールフォワードと呼ぶわけではありません。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "データベースをトランザクション開始前の状態に戻すことである",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q74.11"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "排他制御とは、トランザクションが正常に処理されたときに、データベースの内容を確定させることである",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q74.12"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "データの矛盾が起きないようにすることである",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q74.13"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "ログとは、データベースの更新履歴を記録したファイルのことである",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q74.10"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q74.10",
+        "q74.11",
+        "q74.12",
+        "q74.13"
+      ],
+      "kind": "compare",
+      "title": "トランザクション処理",
+      "rows": [
+        [
+          "エ",
+          "更新ログにはデータベースを更新した履歴が記録されます"
+        ],
+        [
+          "ア",
+          "失敗時などに変更を取り消して開始前の状態に戻すのはロールバックです"
+        ],
+        [
+          "イ",
+          "正常に完了したトランザクションの変更を確定するのはコミットです"
+        ],
+        [
+          "ウ",
+          "複数の処理が同じデータを同時に更新するとき、競合を防ぐのは排他制御です"
+        ]
+      ],
+      "active": {
+        "q74.10": 0,
+        "q74.11": 1,
+        "q74.12": 2,
+        "q74.13": 3
+      }
+    }
+  ]
+}

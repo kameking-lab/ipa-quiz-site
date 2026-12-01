@@ -1,0 +1,250 @@
+{
+  "question_id": "ip-2022cbt-am-q83",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2022r04_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2022r04_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "データを行と列から成る表形式で表すデータベースのモデルはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "オブジェクトモデル"
+      },
+      {
+        "label_official": "イ",
+        "text": "階層モデル"
+      },
+      {
+        "label_official": "ウ",
+        "text": "関係モデル"
+      },
+      {
+        "label_official": "エ",
+        "text": "ネットワークモデル"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "データを行と列から成る表形式で表すデータベースのモデルはどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q83.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問83。データベース。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q83.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "データを行と列から成る表形式で表すデータベースのモデルはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q83.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、オブジェクトモデル。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q83.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、階層モデル。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q83.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、関係モデル。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q83.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、ネットワークモデル。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q83.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "データを行と列から成る表形式で表すデータベースのモデルはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q83.08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。関係モデル。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q83.09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "データベースは、後から探したり更新したりしやすく整理したデータの集まりです。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q83.10",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、関係モデル、という内容でした。関係モデルは、データの項目を列、各データの組を行として、表の形で表します。関係データベースはこのモデルに基づきます。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q83.11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、オブジェクトモデル、という内容でした。オブジェクトモデルでは、データとその振る舞いをまとめたオブジェクトとして扱います。行と列を持つ表で表す分類とは異なります。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q83.12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、階層モデル、という内容でした。階層モデルでは、データを上位と下位の親子関係とする木構造で表します。データの並びを行と列の表で表すのは関係モデルです。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q83.13",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、ネットワークモデル、という内容でした。ネットワークモデルでは、レコード同士をつながりで表します。設問のように、行と列で構成する表を基本にするモデルは関係モデルです。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q83.14",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "リレーショナルデータベース、アールディービー、はこの関係モデルに基づいています。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "オブジェクトモデル",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q83.11"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "階層モデル",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q83.12"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "関係モデル",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q83.10"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "ネットワークモデル",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q83.13"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "RDB",
+      "meaning": "原文の表記「RDB」",
+      "reading": "アールディービー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q83.10",
+        "q83.12",
+        "q83.13"
+      ],
+      "kind": "compare",
+      "title": "データベース",
+      "rows": [
+        [
+          "ウ",
+          "関係モデルは、データの項目を列、各データの組を行として、表の形で表します"
+        ],
+        [
+          "イ",
+          "階層モデルでは、データを上位と下位の親子関係とする木構造で表します"
+        ],
+        [
+          "エ",
+          "ネットワークモデルでは、レコード同士をつながりで表します"
+        ]
+      ],
+      "active": {
+        "q83.10": 0,
+        "q83.12": 1,
+        "q83.13": 2
+      }
+    }
+  ]
+}

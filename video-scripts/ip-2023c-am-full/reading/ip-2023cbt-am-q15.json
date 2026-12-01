@@ -1,0 +1,335 @@
+{
+  "question_id": "ip-2023cbt-am-q15",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "パスワードに関連した不適切な行為a~dのうち、不正アクセス禁止法で規制されている行為だけを全て挙げたものはどれか。",
+    "conditions": [
+      "a 業務を代行してもらうために、社内データベースアクセス用の自分の ID とパスワードを同僚に伝えた。",
+      "b 自分の PC に、社内データベースアクセス用の自分のパスワードのメモを貼り付けた。",
+      "c 電子メールに添付されていた文書をPCに取り込んだ。その文書の閲覧用パスワードを、その文書を見る権利のない人に教えた。",
+      "d 人気のショッピングサイトに登録されている他人の ID とパスワードを、無断で第三者に伝えた。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "a, b, c, d"
+      },
+      {
+        "label_official": "イ",
+        "text": "a, c, d"
+      },
+      {
+        "label_official": "ウ",
+        "text": "a, d"
+      },
+      {
+        "label_official": "エ",
+        "text": "d"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "ストラテジについて。該当するものだけを、全て挙げたものはどれか。",
+    "direction": "incorrect",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q15.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。ストラテジ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "パスワードに関連した不適切な行為aからdのうち、不正アクセス禁止法で規制されている行為だけを全て挙げたものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エー、業務を代行してもらうために、社内データベースアクセス用の自分のアイディーとパスワードを同僚に伝えた。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ビー、自分のピーシーに、社内データベースアクセス用の自分のパスワードのメモを貼り付けた。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "シー、電子メールに添付されていた文書をピーシーに取り込んだ。その文書の閲覧用パスワードを、その文書を見る権利のない人に教えた。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.06",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "ディー、人気のショッピングサイトに登録されている他人のアイディーとパスワードを、無断で第三者に伝えた。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.07",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、エー, ビー, シー, ディー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q15.08",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、エー, シー, ディー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q15.09",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、エー, ディー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q15.10",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、ディー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q15.11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ストラテジについて。該当するものだけを、全て挙げたものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q15.12",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。ディー。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q15.13",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "データベースは、後から探したり更新したりしやすく整理したデータの集まりです。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q15.14",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、ディー、という内容でした。正当な理由なく、他人のアカウントの識別符号を、アクセス管理者やその利用権者以外の人に提供することは規制されています。dが該当します。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q15.15",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、エー, ビー, シー, ディー、という内容でした。bのメモは安全管理上の問題ですが、不正アクセス禁止法で規制する他人の識別符号の提供ではありません。aは自分のものを伝えた事例です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q15.16",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、エー, シー, ディー、という内容でした。aは自分の認証情報を伝える行為です。cも不適切ですが、文書の閲覧用パスワードは、通信回線経由のアクセスを制御する識別符号とは異なります。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q15.17",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、エー, ディー、という内容でした。dは他人の識別符号の無断提供です。一方、aは自分の認証情報の共有で、設問にある共有行為自体は、他人の識別符号の提供に当たりません。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q15.18",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "dの行為は、他人のIDとパスワードを無断で第三者に伝達する行為であり、不正アクセス禁止法で規制対象となります。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "a, b, c, d",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q15.15"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "a, c, d",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q15.16"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "a, d",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q15.17"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "d",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q15.14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "meaning": "原文の表記「~」",
+      "reading": "から"
+    },
+    {
+      "literal": "a",
+      "meaning": "原文の表記「a」",
+      "reading": "エー"
+    },
+    {
+      "literal": "ID",
+      "meaning": "原文の表記「ID」",
+      "reading": "アイディー"
+    },
+    {
+      "literal": "b",
+      "meaning": "原文の表記「b」",
+      "reading": "ビー"
+    },
+    {
+      "literal": "PC",
+      "meaning": "原文の表記「PC」",
+      "reading": "ピーシー"
+    },
+    {
+      "literal": "c",
+      "meaning": "原文の表記「c」",
+      "reading": "シー"
+    },
+    {
+      "literal": "d",
+      "meaning": "原文の表記「d」",
+      "reading": "ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q15.16",
+        "q15.17"
+      ],
+      "kind": "compare",
+      "title": "ストラテジ",
+      "rows": [
+        [
+          "イ",
+          "aは自分の認証情報を伝える行為です"
+        ],
+        [
+          "ウ",
+          "dは他人の識別符号の無断提供です"
+        ]
+      ],
+      "active": {
+        "q15.16": 0,
+        "q15.17": 1
+      }
+    }
+  ]
+}

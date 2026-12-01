@@ -1,0 +1,227 @@
+{
+  "question_id": "ip-2022cbt-am-q81",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2022r04_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2022r04_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "CPUの性能に関する記述のうち、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "32ビット CPUと64ビット CPUでは、64ビット CPUの方が一度に処理するデータ長を大きくできる。"
+      },
+      {
+        "label_official": "イ",
+        "text": "CPU内のキャッシュメモリの容量は、少ないほどCPUの処理速度が向上する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "同じ構造のCPUにおいて、クロック周波数を下げると処理速度が向上する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "デュアルコアCPUとクアッドコア CPUでは、デュアルコアCPUの方が同時に実行する処理の数を多くできる。"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "CPUの性能に関する記述のうち、適切なものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q81.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問81。CPUの性能。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q81.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "CPUの性能に関する記述のうち、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q81.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、32ビット CPUと64ビット CPUでは、64ビット CPUの方が一度に処理するデータ長を大きくできる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q81.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、CPU内のキャッシュメモリの容量は、少ないほどCPUの処理速度が向上する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q81.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、同じ構造のCPUにおいて、クロック周波数を下げると処理速度が向上する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q81.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、デュアルコアCPUとクアッドコア CPUでは、デュアルコアCPUの方が同時に実行する処理の数を多くできる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q81.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "CPUの性能に関する記述のうち、適切なものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q81.08",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。32ビット CPUと64ビット CPUでは、64ビット CPUの方が一度に処理するデータ長を大きくできる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q81.09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、64ビット CPUの方が一度に処理するデータ長を大きくできる、という内容でした。64ビットCPUでは、32ビットCPUより長い整数データを一つのレジスタや命令で扱えます。設問は、そのデータ長の比較です。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q81.10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、CPU内のキャッシュメモリの容量は、少ないほどCPUの処理速度が向上する、という内容でした。キャッシュに必要なデータがあれば、主記憶より速く取り出せます。容量を小さくすると保持できるデータは減り、処理が速くなるとはいえません。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q81.11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、同じ構造のCPUにおいて、クロック周波数を下げると処理速度が向上する、という内容でした。同じ構造で他の条件も同じなら、クロックを下げると単位時間当たりの動作回数は減ります。下げること自体が高速化につながるわけではありません。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q81.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、デュアルコアCPUの方が同時に実行する処理の数を多くできる、という内容でした。デュアルコアは二つ、クアッドコアは四つのコアを備えます。コアごとに処理を分担できる場合は、後者の方が多くの処理を並行できます。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q81.13",
+      "role": "summary",
+      "source_ref": "choices[ア]",
+      "say": "実際の処理速度には、クロック周波数、キャッシュ、コア数なども関わります。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "64ビット CPUの方が一度に処理するデータ長を大きくできる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q81.09"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "CPU内のキャッシュメモリの容量は、少ないほどCPUの処理速度が向上する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q81.10"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "同じ構造のCPUにおいて、クロック周波数を下げると処理速度が向上する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q81.11"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "デュアルコアCPUの方が同時に実行する処理の数を多くできる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q81.12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q81.10",
+        "q81.12"
+      ],
+      "kind": "compare",
+      "title": "CPUの性能",
+      "rows": [
+        [
+          "イ",
+          "キャッシュに必要なデータがあれば、主記憶より速く取り出せます"
+        ],
+        [
+          "エ",
+          "デュアルコアは2つ、クアッドコアは4つのコアを備えます"
+        ]
+      ],
+      "active": {
+        "q81.10": 0,
+        "q81.12": 1
+      }
+    }
+  ]
+}

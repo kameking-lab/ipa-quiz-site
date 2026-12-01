@@ -1,0 +1,276 @@
+{
+  "question_id": "jidosha-2023-second-2-chassis-q27",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2023/20240324_2c.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2023/20240324_kai.pdf"
+  },
+  "original": {
+    "prompt": "「道路運送車両の保安基準」に照らし、次の文章の（イ）と（ロ）に当てはまるものとして、下の組み合わせのうち、適切なものはどれか。",
+    "conditions": [
+      "「輪荷重」とは、自動車の（イ）の車輪を通じて路面に加わる鉛直荷重をいう。自動車（牽引自動車は除く。）の輪荷重は、（ロ）を超えてはならない。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "4個／20 t"
+      },
+      {
+        "label_official": "2",
+        "text": "2個／10 t"
+      },
+      {
+        "label_official": "3",
+        "text": "1個／10 t"
+      },
+      {
+        "label_official": "4",
+        "text": "1個／5 t"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "輪荷重について。当てはまるものの組合せはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q27.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問27。輪荷重。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q27.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "道路運送車両の保安基準、に照らし、次の文章の、イ、と、ロ、に当てはまるものとして、下の組み合わせのうち、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q27.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "輪荷重、とは、自動車の、イ、の車輪を通じて路面に加わる鉛直荷重をいう。自動車、牽引自動車は除く。、の輪荷重は、ロ、を超えてはならない。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q27.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、4個、または、20ティー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q27.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、2個、または、10ティー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q27.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、1個、または、10ティー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q27.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、1個、または、5ティー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q27.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "輪荷重について。当てはまるものの組合せはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q27.09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。1個、または、5ティー。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q27.10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、1個、または、5ティー、という内容でした。輪荷重は1個の車輪から路面に伝わる鉛直荷重で、この条件での上限は5tです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q27.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、4個、または、20ティー、という内容でした。輪荷重は車輪4個の合計ではなく、車輪1個当たりで定義され、上限は5tです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q27.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、2個、または、10ティー、という内容でした。2個の車輪が同じ車軸にある場合の合計は軸重として扱う。輪荷重の上限は5tです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q27.13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、1個、または、10ティー、という内容でした。車輪1個という定義は合うが、牽引自動車を除く輪荷重の上限は5tです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q27.14",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "輪荷重は1個の車輪から路面に伝わる鉛直荷重で、この条件での上限は5tです。",
+      "transform_codes": [],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "4個／20 t",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q27.11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "2個／10 t",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q27.12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "1個／10 t",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q27.13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "1個／5 t",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q27.10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "t",
+      "meaning": "原文の表記「t」",
+      "reading": "ティー"
+    },
+    {
+      "literal": "/",
+      "meaning": "並列表記",
+      "reading": "、または、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q27.10",
+        "q27.11",
+        "q27.12",
+        "q27.13"
+      ],
+      "kind": "compare",
+      "title": "輪荷重",
+      "rows": [
+        [
+          "4",
+          "輪荷重は1個の車輪から路面に伝わる鉛直荷重で、この条件での上限は5 tです"
+        ],
+        [
+          "1",
+          "輪荷重は車輪4個の合計ではなく、車輪1個当たりで定義され、上限は5 tです"
+        ],
+        [
+          "2",
+          "2個の車輪が同じ車軸にある場合の合計は軸重として扱う"
+        ],
+        [
+          "3",
+          "車輪1個という定義は合うが、牽引自動車を除く輪荷重の上限は5 tです"
+        ]
+      ],
+      "active": {
+        "q27.10": 0,
+        "q27.11": 1,
+        "q27.12": 2,
+        "q27.13": 3
+      }
+    }
+  ]
+}

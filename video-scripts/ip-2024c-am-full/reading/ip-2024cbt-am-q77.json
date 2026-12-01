@@ -1,0 +1,233 @@
+{
+  "question_id": "ip-2024cbt-am-q77",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2024r06_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2024r06_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "出所が不明のプログラムファイルの使用を避けるために、その発行元を調べたい。このときに確認する情報として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "そのプログラムファイルのアクセス権"
+      },
+      {
+        "label_official": "イ",
+        "text": "そのプログラムファイルの所有者情報"
+      },
+      {
+        "label_official": "ウ",
+        "text": "そのプログラムファイルのデジタル署名"
+      },
+      {
+        "label_official": "エ",
+        "text": "そのプログラムファイルのハッシュ値"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "このときに確認する情報として、適切なものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q77.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問77。セキュリティ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q77.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "出所が不明のプログラムファイルの使用を避けるために、その発行元を調べたい。このときに確認する情報として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q77.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、そのプログラムファイルのアクセス権。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q77.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、そのプログラムファイルの所有者情報。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q77.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、そのプログラムファイルのデジタル署名。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q77.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、そのプログラムファイルのハッシュ値。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q77.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "このときに確認する情報として、適切なものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q77.08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。そのプログラムファイルのデジタル署名。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q77.09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、そのプログラムファイルのデジタル署名、という内容でした。デジタル署名を検証し、信頼できる証明書で署名者を確認すれば発行元を確かめられます。署名後にファイルが改変されていないかも検証できます。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q77.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、そのプログラムファイルのアクセス権、という内容でした。アクセス権は、誰がファイルを読めるか、変更できるかなどを定めます。その権限の設定からは、プログラムを発行した人や組織は分かりません。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q77.11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、そのプログラムファイルの所有者情報、という内容でした。ファイルの所有者情報は、現在のファイルシステム上で誰が所有するかを示します。保存した人が発行元とは限らず、配布時の署名とは別です。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q77.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、そのプログラムファイルのハッシュ値、という内容でした。ハッシュ値は、信頼できる照合先の値があればファイルが一致するかを確認できます。値そのものに発行元の情報は含まれません。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q77.13",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "プログラムファイルの発行元を確認し、その信頼性を保証するためには、デジタル署名が適切な情報となります。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "そのプログラムファイルのアクセス権",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q77.10"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "そのプログラムファイルの所有者情報",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q77.11"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "そのプログラムファイルのデジタル署名",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q77.09"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "そのプログラムファイルのハッシュ値",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q77.12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q77.10",
+        "q77.11",
+        "q77.12"
+      ],
+      "kind": "compare",
+      "title": "セキュリティ",
+      "rows": [
+        [
+          "ア",
+          "アクセス権は、誰がファイルを読めるか、変更できるかなどを定めます"
+        ],
+        [
+          "イ",
+          "ファイルの所有者情報は、現在のファイルシステム上で誰が所有するかを示します"
+        ],
+        [
+          "エ",
+          "ハッシュ値は、信頼できる照合先の値があればファイルが一致するかを確認できます"
+        ]
+      ],
+      "active": {
+        "q77.10": 0,
+        "q77.11": 1,
+        "q77.12": 2
+      }
+    }
+  ]
+}

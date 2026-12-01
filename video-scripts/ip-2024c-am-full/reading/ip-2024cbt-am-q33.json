@@ -1,0 +1,319 @@
+{
+  "question_id": "ip-2024cbt-am-q33",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2024r06_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2024r06_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "次の記述のうち、業務要件定義が曖昧なことが原因で起こり得る問題だけを全て挙げたものはどれか。",
+    "conditions": [
+      "a 企画プロセスでシステム化構想がまとまらず、システム化の承認を得られない。",
+      "b コーディングのミスによって、システムが意図したものと違う動作をする。",
+      "c システムの開発中に仕様変更による手戻りが頻発する。",
+      "d システムを受け入れるための適切な受入れテストを設計できない。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "a, b"
+      },
+      {
+        "label_official": "イ",
+        "text": "b, c"
+      },
+      {
+        "label_official": "ウ",
+        "text": "b, d"
+      },
+      {
+        "label_official": "エ",
+        "text": "c, d"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "ストラテジについて。該当するものだけを、全て挙げたものはどれか。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q33.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問33。ストラテジ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q33.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述のうち、業務要件定義が曖昧なことが原因で起こり得る問題だけを全て挙げたものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q33.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エー、企画プロセスでシステム化構想がまとまらず、システム化の承認を得られない。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q33.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ビー、コーディングのミスによって、システムが意図したものと違う動作をする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q33.05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "シー、システムの開発中に仕様変更による手戻りが頻発する。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q33.06",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "ディー、システムを受け入れるための適切な受入れテストを設計できない。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q33.07",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、エー, ビー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q33.08",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、ビー, シー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q33.09",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、ビー, ディー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q33.10",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、シー, ディー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q33.11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ストラテジについて。該当するものだけを、全て挙げたものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q33.12",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。シー, ディー。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q33.13",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、シー, ディー、という内容でした。業務要件が曖昧だと、開発中に解釈の違いが判明して手戻りが発生します。何を満たせば合格かも決められず、受入れテストを設計しにくくなります。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q33.14",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、エー, ビー、という内容でした。aはシステム化構想をまとめる企画段階、bはプログラムの実装段階の問題です。どちらも記述上は業務要件の曖昧さから生じた問題ではありません。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q33.15",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、ビー, シー、という内容でした。cは、要件の解釈がそろわず仕様変更が増える例です。一方、bで動作が意図と異なる直接の原因はコーディングのミスです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q33.16",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、ビー, ディー、という内容でした。dは、満たすべき業務上の条件が曖昧だと受入れの判定基準を決められないことを示します。bの原因はコーディングのミスです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q33.17",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "また、システムが何を実現すべきかが不明確なため、適切な受け入れテストの設計、ディー、も困難になります。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "a, b",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q33.14"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "b, c",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q33.15"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "b, d",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q33.16"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "c, d",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q33.13"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a",
+      "meaning": "原文の表記「a」",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "原文の表記「b」",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "原文の表記「c」",
+      "reading": "シー"
+    },
+    {
+      "literal": "d",
+      "meaning": "原文の表記「d」",
+      "reading": "ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q33.13",
+        "q33.14",
+        "q33.15"
+      ],
+      "kind": "compare",
+      "title": "ストラテジ",
+      "rows": [
+        [
+          "エ",
+          "業務要件が曖昧だと、開発中に解釈の違いが判明して手戻りが発生します"
+        ],
+        [
+          "ア",
+          "aはシステム化構想をまとめる企画段階、bはプログラムの実装段階の問題です"
+        ],
+        [
+          "イ",
+          "cは、要件の解釈がそろわず仕様変更が増える例です"
+        ]
+      ],
+      "active": {
+        "q33.13": 0,
+        "q33.14": 1,
+        "q33.15": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,244 @@
+{
+  "question_id": "ip-2023cbt-am-q57",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "IoT デバイスにおけるセキュリティ対策のうち、耐タンパ性をもたせる対策として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "サーバからの接続認証が連続して一定回数失敗したら、接続できないようにする。"
+      },
+      {
+        "label_official": "イ",
+        "text": "通信するデータを暗号化し、データの機密性を確保する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "内蔵ソフトウェアにオンラインアップデート機能をもたせ、最新のパッチが適用されるようにする。"
+      },
+      {
+        "label_official": "エ",
+        "text": "内蔵ソフトウェアを難読化し、解読に要する時間を増大させる。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "IoT デバイスについて。適切なものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q57.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問57。アイオーティーデバイス。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q57.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アイオーティーデバイスにおけるセキュリティ対策のうち、耐タンパ性をもたせる対策として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q57.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、サーバからの接続認証が連続して一定回数失敗したら、接続できないようにする。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q57.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、通信するデータを暗号化し、データの機密性を確保する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q57.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、内蔵ソフトウェアにオンラインアップデート機能をもたせ、最新のパッチが適用されるようにする。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q57.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、内蔵ソフトウェアを難読化し、解読に要する時間を増大させる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q57.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "アイオーティーデバイスについて。適切なものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q57.08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。内蔵ソフトウェアを難読化し、解読に要する時間を増大させる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q57.09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、内蔵ソフトウェアを難読化し、解読に要する時間を増大させる、という内容でした。耐タンパ性は、装置内部に対する不正な解析や改変への抵抗性です。内蔵ソフトウェアを解析しにくくする難読化が、設問の対策に該当します。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q57.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、サーバからの接続認証が連続して一定回数失敗したら、接続できないようにする、という内容でした。認証に何度も失敗した接続を止めるのは、認証の試行を制限する対策です。端末に格納されたソフトウェアを解析しにくくする対策ではありません。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q57.11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、通信するデータを暗号化し、データの機密性を確保する、という内容でした。通信を暗号化するのは、機器間でやり取りするデータを読まれにくくする対策です。機器内部の情報やプログラムの解析への対策とは対象が異なります。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q57.12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、内蔵ソフトウェアにオンラインアップデート機能をもたせ、最新のパッチが適用されるようにする、という内容でした。最新のパッチを適用できるようにするのは、既知のソフトウェアの問題を修正する対策です。内部の構造を容易に解読されないようにする対策とは異なります。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q57.13",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "他の選択肢は、認証、通信の機密性、脆弱性対策に該当します。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "サーバからの接続認証が連続して一定回数失敗したら、接続できないようにする",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q57.10"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "通信するデータを暗号化し、データの機密性を確保する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q57.11"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "内蔵ソフトウェアにオンラインアップデート機能をもたせ、最新のパッチが適用されるようにする",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q57.12"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "内蔵ソフトウェアを難読化し、解読に要する時間を増大させる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q57.09"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "IoT",
+      "meaning": "原文の表記「IoT」",
+      "reading": "アイオーティー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q57.09",
+        "q57.10",
+        "q57.11"
+      ],
+      "kind": "compare",
+      "title": "IoT デバイス",
+      "rows": [
+        [
+          "エ",
+          "耐タンパ性は、装置内部に対する不正な解析や改変への抵抗性です"
+        ],
+        [
+          "ア",
+          "認証に何度も失敗した接続を止めるのは、認証の試行を制限する対策です"
+        ],
+        [
+          "イ",
+          "通信を暗号化するのは、機器間でやり取りするデータを読まれにくくする対策です"
+        ]
+      ],
+      "active": {
+        "q57.09": 0,
+        "q57.10": 1,
+        "q57.11": 2
+      }
+    }
+  ]
+}

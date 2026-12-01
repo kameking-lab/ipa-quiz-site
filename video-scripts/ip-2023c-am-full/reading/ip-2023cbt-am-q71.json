@@ -1,0 +1,250 @@
+{
+  "question_id": "ip-2023cbt-am-q71",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "IoT システムにおけるエッジコンピューティングに関する記述として、最も適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "IoT デバイスの増加による IoT サーバの負荷を軽減するために、IoT デバイスに近いところで可能な限りのデータ処理を行う。"
+      },
+      {
+        "label_official": "イ",
+        "text": "一定時間ごとに複数の取引をまとめたデータを作成し、そのデータに直前のデータのハッシュ値を埋め込むことによって、データを相互に関連付け、改ざんすることを困難にすることによって、データの信頼性を高める。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ネットワークの先にあるデータセンター上に集約されたコンピュータ資源を、ネットワークを介して遠隔地から利用する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "明示的にプログラミングすることなく、入力されたデータからコンピュータが新たな知識やルールを獲得できるようにする。"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "IoT システムについて。最も適切なものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q71.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問71。アイオーティーシステム。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q71.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アイオーティーシステムにおけるエッジコンピューティングに関する記述として、最も適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q71.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、アイオーティーデバイスの増加によるアイオーティーサーバの負荷を軽減するために、アイオーティーデバイスに近いところで可能な限りのデータ処理を行う。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q71.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、一定時間ごとに複数の取引をまとめたデータを作成し、そのデータに直前のデータのハッシュ値を埋め込むことによって、データを相互に関連付け、改ざんすることを困難にすることによって、データの信頼性を高める。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q71.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、ネットワークの先にあるデータセンター上に集約されたコンピュータ資源を、ネットワークを介して遠隔地から利用する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q71.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、明示的にプログラミングすることなく、入力されたデータからコンピュータが新たな知識やルールを獲得できるようにする。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q71.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "アイオーティーシステムについて。最も適切なものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q71.08",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。アイオーティーデバイスに近いところで可能な限りのデータ処理を行う。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q71.09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、アイオーティーデバイスに近いところで可能な限りのデータ処理を行う、という内容でした。データの発生源に近い機器で集計や判定を行うと、中央サーバへ送るデータと処理を減らせます。応答を早めることにもつながります。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q71.10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、改ざんすることを困難にすることによって、という内容でした。取引をまとめたデータをハッシュ値でつなぐ方式はブロックチェーンの説明です。データの発生源に近い場所で処理する構成とは別です。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q71.11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、ネットワークを介して遠隔地から利用する、という内容でした。遠隔のデータセンターに資源を集約して使うのは、クラウドの利用例です。処理をデータの発生源の近くへ分散するのがエッジコンピューティングです。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q71.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、入力されたデータからコンピュータが新たな知識やルールを獲得できるようにする、という内容でした。与えたデータから傾向や規則を獲得するのは機械学習です。エッジコンピューティングはどこで処理を行うかという構成の話です。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q71.13",
+      "role": "summary",
+      "source_ref": "choices[ア]",
+      "say": "エッジコンピューティングは、アイオーティーデバイスなどデータが発生する場所、エッジ、に近いネットワーク上で、データ処理を行う技術です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "IoT デバイスに近いところで可能な限りのデータ処理を行う",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q71.09"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "改ざんすることを困難にすることによって",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q71.10"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "ネットワークを介して遠隔地から利用する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q71.11"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "入力されたデータからコンピュータが新たな知識やルールを獲得できるようにする",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q71.12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "IoT",
+      "meaning": "原文の表記「IoT」",
+      "reading": "アイオーティー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q71.10",
+        "q71.11",
+        "q71.12"
+      ],
+      "kind": "compare",
+      "title": "IoT システム",
+      "rows": [
+        [
+          "イ",
+          "取引をまとめたデータをハッシュ値でつなぐ方式はブロックチェーンの説明です"
+        ],
+        [
+          "ウ",
+          "遠隔のデータセンターに資源を集約して使うのは、クラウドの利用例です"
+        ],
+        [
+          "エ",
+          "与えたデータから傾向や規則を獲得するのは機械学習です"
+        ]
+      ],
+      "active": {
+        "q71.10": 0,
+        "q71.11": 1,
+        "q71.12": 2
+      }
+    }
+  ]
+}

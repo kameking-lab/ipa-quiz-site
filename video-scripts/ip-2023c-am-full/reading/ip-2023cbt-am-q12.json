@@ -1,0 +1,323 @@
+{
+  "question_id": "ip-2023cbt-am-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "スマートフォンに内蔵された非接触型ICチップと外部のRFID リーダーによって,実現しているサービスの事例だけを全て挙げたものはどれか。",
+    "conditions": [
+      "a 移動中の通話の際に基地局を自動的に切り替えて通話を保持する。",
+      "b 駅の自動改札を通過する際の定期券として利用する。",
+      "c 海外でも国内と同じ電子メールなどのサービスを利用する。",
+      "d 決済手続情報を得るためにQRコードを読み込む。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "a, b, c, d"
+      },
+      {
+        "label_official": "イ",
+        "text": "a, b, d"
+      },
+      {
+        "label_official": "ウ",
+        "text": "b"
+      },
+      {
+        "label_official": "エ",
+        "text": "b, d"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "ストラテジについて。該当するものだけを、全て挙げたものはどれか。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q12.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。ストラテジ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "スマートフォンに内蔵された非接触型ICチップと外部のRFID リーダーによって,実現しているサービスの事例だけを全て挙げたものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エー、移動中の通話の際に基地局を自動的に切り替えて通話を保持する。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ビー、駅の自動改札を通過する際の定期券として利用する。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "シー、海外でも国内と同じ電子メールなどのサービスを利用する。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.06",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "ディー、決済手続情報を得るためにQRコードを読み込む。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.07",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、エー, ビー, シー, ディー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q12.08",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、エー, ビー, ディー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q12.09",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、ビー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q12.10",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、ビー, ディー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q12.11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ストラテジについて。該当するものだけを、全て挙げたものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q12.12",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。ビー。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q12.13",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、ビー、という内容でした。自動改札機は、端末を近づけると内蔵ICチップと無線で情報をやり取りします。非接触型ICチップと外部の読取機を使うのはbだけです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q12.14",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、エー, ビー, シー, ディー、という内容でした。bではスマートフォンのICチップを改札機が読み取ります。一方、aとcは携帯電話網の機能で、dはカメラでQRコードを読み取ります。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q12.15",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、エー, ビー, ディー、という内容でした。bは該当します。aは携帯電話網で通話を維持する機能、dはQRコードという画像の読取りなので、いずれも外部のRFIDリーダーを使いません。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q12.16",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、ビー, ディー、という内容でした。bは改札機と非接触型ICチップの通信を使います。dはスマートフォンのカメラでコードを撮影して読むので、RFIDリーダーの利用ではありません。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q12.17",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "非接触型ICチップとRFIDリーダーは、電波を利用して無線でデータのやり取りを行う技術です。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "a, b, c, d",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q12.14"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "a, b, d",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q12.15"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "b",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q12.13"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "b, d",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q12.16"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a",
+      "meaning": "原文の表記「a」",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "原文の表記「b」",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "原文の表記「c」",
+      "reading": "シー"
+    },
+    {
+      "literal": "d",
+      "meaning": "原文の表記「d」",
+      "reading": "ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q12.13",
+        "q12.14",
+        "q12.15",
+        "q12.16"
+      ],
+      "kind": "compare",
+      "title": "ストラテジ",
+      "rows": [
+        [
+          "ウ",
+          "自動改札機は、端末を近づけると内蔵ICチップと無線で情報をやり取りします"
+        ],
+        [
+          "ア",
+          "bではスマートフォンのICチップを改札機が読み取ります"
+        ],
+        [
+          "イ",
+          "bは該当します"
+        ],
+        [
+          "エ",
+          "bは改札機と非接触型ICチップの通信を使います"
+        ]
+      ],
+      "active": {
+        "q12.13": 0,
+        "q12.14": 1,
+        "q12.15": 2,
+        "q12.16": 3
+      }
+    }
+  ]
+}

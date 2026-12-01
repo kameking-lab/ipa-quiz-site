@@ -1,0 +1,345 @@
+{
+  "question_id": "jidosha-2023-second-2-diesel-q34",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2023/20240324_2d.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2023/20240324_kai.pdf"
+  },
+  "original": {
+    "prompt": "図の24 Vの電気回路で、A–B間はテスタ接続前に4 V、接続後に2.4 Vだった。R1とテスタの内部抵抗R2を求めよ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "R1＝4.8 kΩ／R2＝6.0 kΩ"
+      },
+      {
+        "label_official": "2",
+        "text": "R1＝6.0 kΩ／R2＝4.8 kΩ"
+      },
+      {
+        "label_official": "3",
+        "text": "R1＝2.6 kΩ／R2＝6.0 kΩ"
+      },
+      {
+        "label_official": "4",
+        "text": "R1＝4.8 kΩ／R2＝2.6 kΩ"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "分圧とテスタの抵抗について。条件に当てはまるものはどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q34.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問34。分圧とテスタの抵抗。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q34.02",
+      "role": "figure_notice",
+      "source_ref": "f1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q34.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図の24Vの電気回路で、AとB間はテスタ接続前に4ボルト、接続後に2.4Vだった。R1とテスタの内部抵抗アールの2乗を求めよ。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q34.04",
+      "role": "figure_overview",
+      "source_ref": "f1",
+      "say": "最初は24ボルト電源にR1と24キロオームの抵抗を直列につなぎます。次にテスタをR1と同じ2点につなぎ、テスタの内部抵抗アールの2乗がR1と並列になります。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q34.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、アール1イコール4.8キロオーム、または、アールの2乗イコール6.0キロオーム。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q34.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、アール1イコール6.0キロオーム、または、アールの2乗イコール4.8キロオーム。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q34.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、アール1イコール2.6キロオーム、または、アールの2乗イコール6.0キロオーム。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q34.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、アール1イコール4.8キロオーム、または、アールの2乗イコール2.6キロオーム。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q34.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "分圧とテスタの抵抗について。条件に当てはまるものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q34.10",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。アール1イコール4.8キロオーム、または、アールの2乗イコール6.0キロオーム。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q34.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "条件は、電源24ボルト、直列抵抗24キロオーム、測定前4ボルト、測定時2.4Vです。直列回路では電圧の比が抵抗の比です。測定前の24キロオーム側の電圧は20ボルトです。24に4を掛けて20で割ると、R1は4.8キロオーム。測定時は24キロオーム側が21.6ボルトなので、並列部分の抵抗は24に2.4を掛けて21.6で割った3分の8キロオームです。並列抵抗の逆数は枝ごとの抵抗の逆数の和です。差をとって逆数に直すと、アールの2乗は6キロオームです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q34.12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、アール1イコール4.8キロオーム、または、アールの2乗イコール6.0キロオーム、という内容でした。接続前は4対20の分圧からR1イコール24掛ける4割る20イコール4.8キロオームになる。接続後の合成抵抗は24掛ける2.4割る21.6イコール3分の8キロオームで、並列の式からアールの2乗イコール6.0キロオームとなる。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q34.13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、アール1イコール6.0キロオーム、または、アールの2乗イコール4.8キロオーム、という内容でした。接続前の電圧比は4対20であり、R1は6.0キロオームになりません。4.8キロオームはアールの2乗ではなくR1です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q34.14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、アール1イコール2.6キロオーム、または、アールの2乗イコール6.0キロオーム、という内容でした。約2.67キロオームはテスタを接続した後の並列合成抵抗です。テスタを付ける前からあるR1は4.8キロオームです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q34.15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、アール1イコール4.8キロオーム、または、アールの2乗イコール2.6キロオーム、という内容でした。R1の4.8キロオームは正しい。約2.67キロオームは並列全体の抵抗値であり、テスタ単体の抵抗値は6.0キロオームです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q34.16",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "接続後の合成抵抗は24掛ける2.4割る21.6イコール3分の8キロオームで、並列の式からアールの2乗イコール6.0キロオームとなる。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "R1＝4.8 kΩ／R2＝6.0 kΩ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q34.12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "R1＝6.0 kΩ／R2＝4.8 kΩ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q34.13"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "R1＝2.6 kΩ／R2＝6.0 kΩ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q34.14"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "R1＝4.8 kΩ／R2＝2.6 kΩ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q34.15"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "V",
+      "meaning": "単位",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "R2",
+      "meaning": "累乗",
+      "reading": "アールの2乗"
+    },
+    {
+      "literal": "kΩ",
+      "meaning": "原文の表記「kΩ」",
+      "reading": "キロオーム"
+    },
+    {
+      "literal": "R1",
+      "meaning": "原文の表記「R1」",
+      "reading": "アール1"
+    },
+    {
+      "literal": "=",
+      "meaning": "原文の表記「=」",
+      "reading": "イコール"
+    },
+    {
+      "literal": "/",
+      "meaning": "並列表記",
+      "reading": "、または、"
+    },
+    {
+      "literal": "8/3",
+      "meaning": "分数",
+      "reading": "3分の8"
+    },
+    {
+      "literal": "÷",
+      "meaning": "原文の表記「÷」",
+      "reading": "割る"
+    },
+    {
+      "literal": "×",
+      "meaning": "原文の表記「×」",
+      "reading": "掛ける"
+    }
+  ],
+  "figures": [
+    {
+      "id": "f1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "imageUrls": [
+        "/images/questions/jidosha/2023-second-2-diesel/q34.webp"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/jidosha/2023-second-2-diesel/q34.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q34.11",
+        "q34.12"
+      ],
+      "kind": "calc",
+      "title": "分圧とテスタの抵抗",
+      "rows": [
+        [
+          "R1",
+          "24 × 4 ÷ (24 − 4) ＝ 4.8 kΩ"
+        ],
+        [
+          "並列部分",
+          "24 × 2.4 ÷ (24 − 2.4) ＝ 8/3 kΩ"
+        ],
+        [
+          "R2の逆数",
+          "3/8 − 1/4.8 ＝ 1/6"
+        ],
+        [
+          "R2",
+          "6.0 kΩ"
+        ]
+      ],
+      "pinned_numbers": [
+        "電源24 V",
+        "直列抵抗24 kΩ",
+        "測定前4 V",
+        "測定時2.4 V"
+      ],
+      "progressive": true
+    }
+  ]
+}

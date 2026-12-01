@@ -1,0 +1,328 @@
+{
+  "question_id": "ip-2022cbt-am-q25",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2022r04_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2022r04_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "a~d のうち、業務プロセスの改善に当たり、業務プロセスを表記するために用いられる図表だけを全て挙げたものはどれか。",
+    "conditions": [
+      "a DFD",
+      "b アクティビティ図",
+      "c パレート図",
+      "d レーダチャート"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "a, b"
+      },
+      {
+        "label_official": "イ",
+        "text": "a, c"
+      },
+      {
+        "label_official": "ウ",
+        "text": "b, d"
+      },
+      {
+        "label_official": "エ",
+        "text": "c, d"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "ストラテジについて。該当するものだけを、全て挙げたものはどれか。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q25.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問25。ストラテジ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q25.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーからディーのうち、業務プロセスの改善に当たり、業務プロセスを表記するために用いられる図表だけを全て挙げたものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q25.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エー、ディーエフディー。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q25.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ビー、アクティビティ図。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q25.05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "シー、パレート図。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q25.06",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "ディー、レーダチャート。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q25.07",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、エー, ビー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q25.08",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、エー, シー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q25.09",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、ビー, ディー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q25.10",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、シー, ディー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q25.11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ストラテジについて。該当するものだけを、全て挙げたものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q25.12",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。エー, ビー。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q25.13",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、エー, ビー、という内容でした。DFDではデータの流れと処理の関係を示し、アクティビティ図では作業の順序や担当を表せます。どちらも業務の流れを整理するために使えます。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q25.14",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、エー, シー、という内容でした。DFDは、どの業務でデータが使われるかを表せます。パレート図は、件数などの大きい項目を優先して調べるための図です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q25.15",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、ビー, ディー、という内容でした。アクティビティ図は業務で行う作業の順序などを表します。レーダチャートは複数の指標を比較する図で、処理の流れは示しません。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q25.16",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、シー, ディー、という内容でした。パレート図は項目の大きさの順を示し、レーダチャートは複数の指標を比較します。どちらも作業やデータの流れを記述するための図ではありません。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q25.17",
+      "role": "summary",
+      "source_ref": "choices[ア]",
+      "say": "パレート図やレーダチャートはデータ分析や評価に用いられるグラフであり、業務プロセスそのものを記述する図表ではありません。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "a, b",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q25.13"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "a, c",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q25.14"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "b, d",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q25.15"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "c, d",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q25.16"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a",
+      "meaning": "原文の表記「a」",
+      "reading": "エー"
+    },
+    {
+      "literal": "d",
+      "meaning": "原文の表記「d」",
+      "reading": "ディー"
+    },
+    {
+      "literal": "~",
+      "meaning": "原文の表記「~」",
+      "reading": "から"
+    },
+    {
+      "literal": "DFD",
+      "meaning": "原文の表記「DFD」",
+      "reading": "ディーエフディー"
+    },
+    {
+      "literal": "b",
+      "meaning": "原文の表記「b」",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "原文の表記「c」",
+      "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q25.14",
+        "q25.15",
+        "q25.16"
+      ],
+      "kind": "compare",
+      "title": "ストラテジ",
+      "rows": [
+        [
+          "イ",
+          "DFDは、どの業務でデータが使われるかを表せます"
+        ],
+        [
+          "ウ",
+          "アクティビティ図は業務で行う作業の順序などを表します"
+        ],
+        [
+          "エ",
+          "パレート図は項目の大きさの順を示し、レーダチャートは複数の指標を比較します"
+        ]
+      ],
+      "active": {
+        "q25.14": 0,
+        "q25.15": 1,
+        "q25.16": 2
+      }
+    }
+  ]
+}

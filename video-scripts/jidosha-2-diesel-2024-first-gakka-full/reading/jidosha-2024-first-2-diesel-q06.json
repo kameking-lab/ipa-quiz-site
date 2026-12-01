@@ -1,0 +1,282 @@
+{
+  "question_id": "jidosha-2024-first-2-diesel-q06",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20241006_2d.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20241006_kai.pdf"
+  },
+  "original": {
+    "prompt": "4サイクル直列6シリンダ・エンジンの着火順序は1－5－3－6－2－4。第4シリンダが排気上死点にある位置から600°回転させると、圧縮上死点にあるのはどのシリンダか。そこから第1シリンダが吸入下死点に達するまでさらに何度回転するか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "第3シリンダ／420°"
+      },
+      {
+        "label_official": "2",
+        "text": "第3シリンダ／480°"
+      },
+      {
+        "label_official": "3",
+        "text": "第5シリンダ／420°"
+      },
+      {
+        "label_official": "4",
+        "text": "第5シリンダ／480°"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "着火順序・行程について。条件に当てはまるものはどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q6.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。着火順序、行程。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "4サイクル直列6シリンダ、エンジンの着火順序は1、5、3、6、2から4。第4シリンダが排気上死点にある位置から600度回転させると、圧縮上死点にあるのはどのシリンダか。そこから第1シリンダが吸入下死点に達するまでさらに何度回転するか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、第3シリンダ、または、420度。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q6.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、第3シリンダ、または、480度。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q6.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、第5シリンダ、または、420度。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q6.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、第5シリンダ、または、480度。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q6.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "着火順序、行程について。条件に当てはまるものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。第5シリンダ、または、420度。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q6.09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "条件は、4、6、1、5、3、2です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "q6.10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、第5シリンダ、または、420度、という内容でした。第4シリンダの圧縮上死点は360度、次の第1、第5シリンダの圧縮上死点は480度、600度です。第1シリンダの次の吸入下死点は480+720引く180イコール1020度なので、追加角は420度となる。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q6.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、第3シリンダ、または、420度、という内容でした。追加角の420度は合うが、600度で圧縮上死点にあるのは第5シリンダです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q6.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、第3シリンダ、または、480度、という内容でした。第3シリンダの圧縮上死点は基準の0度で、600度の位置には当たりません。第1シリンダの吸入下死点までの追加角も420度です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q6.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、第5シリンダ、または、480度、という内容でした。第5シリンダは合っているが、第1シリンダの吸入下死点は基準から1020度にあるので、追加角は420度です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q6.14",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "第1シリンダの次の吸入下死点は480+720引く180イコール1020度なので、追加角は420度となる。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "第3シリンダ／420°",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q6.11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "第3シリンダ／480°",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q6.12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "第5シリンダ／420°",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q6.10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "第5シリンダ／480°",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q6.13"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "原文の表記「・」",
+      "reading": "、"
+    },
+    {
+      "literal": "-",
+      "meaning": "減算",
+      "reading": "引く"
+    },
+    {
+      "literal": "°",
+      "meaning": "原文の表記「°」",
+      "reading": "度"
+    },
+    {
+      "literal": "/",
+      "meaning": "並列表記",
+      "reading": "、または、"
+    },
+    {
+      "literal": "=",
+      "meaning": "原文の表記「=」",
+      "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q6.09",
+        "q6.10"
+      ],
+      "kind": "calc",
+      "title": "着火順序・行程",
+      "rows": [
+        [
+          "1段階",
+          "第1シリンダの次の吸入下死点は480＋720－180＝1020°なので、追加角は420°となる"
+        ]
+      ],
+      "pinned_numbers": [
+        "4",
+        "6",
+        "1",
+        "5",
+        "3",
+        "2"
+      ],
+      "progressive": true
+    }
+  ]
+}

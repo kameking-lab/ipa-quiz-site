@@ -1,0 +1,291 @@
+{
+  "question_id": "ishi-2026-annual-mondai-b-q13",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01b_01.pdf#page=9",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "関節リウマチでみられないのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "A",
+        "text": "関節腫脹"
+      },
+      {
+        "label_official": "B",
+        "text": "骨棘形成"
+      },
+      {
+        "label_official": "C",
+        "text": "CRP 高値"
+      },
+      {
+        "label_official": "D",
+        "text": "抗CCP 抗体陽性"
+      },
+      {
+        "label_official": "E",
+        "text": "リウマトイド因子〈RF〉陽性"
+      }
+    ],
+    "answer_official_label": "B"
+  },
+  "ask": {
+    "text": "関節リウマチでみられないのはどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q13.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。関節の炎症と画像所見。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "関節リウマチでみられないのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.03",
+      "role": "choice",
+      "source_ref": "choices[A]",
+      "say": "エー、関節腫脹。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "A"
+    },
+    {
+      "id": "q13.04",
+      "role": "choice",
+      "source_ref": "choices[B]",
+      "say": "ビー、骨棘形成。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "B"
+    },
+    {
+      "id": "q13.05",
+      "role": "choice",
+      "source_ref": "choices[C]",
+      "say": "シー、シーアールピー高値。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "C"
+    },
+    {
+      "id": "q13.06",
+      "role": "choice",
+      "source_ref": "choices[D]",
+      "say": "ディー、抗CCP 抗体陽性。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "D"
+    },
+    {
+      "id": "q13.07",
+      "role": "choice",
+      "source_ref": "choices[E]",
+      "say": "イー、リウマトイド因子、アールエフ、陽性。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "E"
+    },
+    {
+      "id": "q13.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "関節リウマチでみられないのはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q13.09",
+      "role": "reveal",
+      "source_ref": "choices[B]",
+      "say": "正解はビー。骨棘形成。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "B"
+    },
+    {
+      "id": "q13.10",
+      "role": "reason",
+      "source_ref": "choices[B]",
+      "say": "ビーは、骨棘形成、という内容でした。骨棘は骨のふちにできる突起です。軟骨がすり減る変形性関節症で典型的です。関節リウマチでは炎症で骨の表面が削れる骨びらんが特徴です。",
+      "transform_codes": [],
+      "choice_label": "B"
+    },
+    {
+      "id": "q13.11",
+      "role": "reason",
+      "source_ref": "choices[A]",
+      "say": "エーは、関節腫脹、という内容でした。関節の内側をおおう滑膜が炎症を起こすと、関節が腫れます。",
+      "transform_codes": [],
+      "choice_label": "A"
+    },
+    {
+      "id": "q13.12",
+      "role": "reason",
+      "source_ref": "choices[C]",
+      "say": "シーは、シーアールピー高値、という内容でした。CRPは体内の炎症が強いと上がるたんぱく質です。関節の炎症でも上がります。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "C"
+    },
+    {
+      "id": "q13.13",
+      "role": "reason",
+      "source_ref": "choices[D]",
+      "say": "ディーは、抗CCP 抗体陽性、という内容でした。抗CCP抗体は関節リウマチを疑うときに確認する抗体です。",
+      "transform_codes": [],
+      "choice_label": "D"
+    },
+    {
+      "id": "q13.14",
+      "role": "reason",
+      "source_ref": "choices[E]",
+      "say": "イーは、リウマトイド因子、アールエフ、陽性、という内容でした。リウマトイド因子も関節リウマチで陽性になることがあります。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "E"
+    },
+    {
+      "id": "q13.15",
+      "role": "summary",
+      "source_ref": "choices[B]",
+      "say": "関節リウマチの骨びらんと、変形性関節症の骨棘を区別します。",
+      "transform_codes": [],
+      "choice_label": "B"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "A",
+      "verdict": "incorrect",
+      "judgement_span": "関節腫脹",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q13.11"
+      ]
+    },
+    {
+      "choice_label": "B",
+      "verdict": "correct",
+      "judgement_span": "骨棘形成",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q13.10"
+      ]
+    },
+    {
+      "choice_label": "C",
+      "verdict": "incorrect",
+      "judgement_span": "CRP 高値",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q13.12"
+      ]
+    },
+    {
+      "choice_label": "D",
+      "verdict": "incorrect",
+      "judgement_span": "抗CCP 抗体陽性",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q13.13"
+      ]
+    },
+    {
+      "choice_label": "E",
+      "verdict": "incorrect",
+      "judgement_span": "リウマトイド因子〈RF〉陽性",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q13.14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "CRP",
+      "meaning": "原文の表記「CRP」",
+      "reading": "シーアールピー"
+    },
+    {
+      "literal": "RF",
+      "meaning": "原文の表記「RF」",
+      "reading": "アールエフ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q13.10",
+        "q13.11",
+        "q13.12",
+        "q13.13",
+        "q13.14"
+      ],
+      "kind": "compare",
+      "title": "関節の炎症と画像所見",
+      "rows": [
+        [
+          "B",
+          "骨棘は骨のふちにできる突起です"
+        ],
+        [
+          "A",
+          "関節の内側をおおう滑膜が炎症を起こすと、関節が腫れます"
+        ],
+        [
+          "C",
+          "CRPは体内の炎症が強いと上がるたんぱく質です"
+        ],
+        [
+          "D",
+          "抗CCP抗体は関節リウマチを疑うときに確認する抗体です"
+        ]
+      ],
+      "active": {
+        "q13.10": 0,
+        "q13.11": 1,
+        "q13.12": 2,
+        "q13.13": 3
+      }
+    }
+  ]
+}

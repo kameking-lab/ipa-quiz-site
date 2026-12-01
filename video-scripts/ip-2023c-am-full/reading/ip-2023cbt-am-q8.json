@@ -1,0 +1,318 @@
+{
+  "question_id": "ip-2023cbt-am-q8",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "A社の営業部門では、成約件数を増やすことを目的として、営業担当者が企画を顧客に提案する活動を始めた。この営業活動の達成度を測るための指標として KGI (Key Goal Indicator) と KPI (Key Performance Indicator)を定めたい。本活動における KGI と KPI の組合せとして、最も適切なものはどれか。",
+    "conditions": [
+      "KGI | KPI",
+      "ア 成約件数 | 売上高",
+      "イ 成約件数 | 提案件数",
+      "ウ 提案件数 | 売上高",
+      "エ 提案件数 | 成約件数"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "成約件数, 売上高"
+      },
+      {
+        "label_official": "イ",
+        "text": "成約件数, 提案件数"
+      },
+      {
+        "label_official": "ウ",
+        "text": "提案件数, 売上高"
+      },
+      {
+        "label_official": "エ",
+        "text": "提案件数, 成約件数"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "ストラテジについて。最も適切なものの組合せはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q8.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。ストラテジ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "A社の営業部門では、成約件数を増やすことを目的として、営業担当者が企画を顧客に提案する活動を始めた。この営業活動の達成度を測るための指標としてケージーアイ 、Key Goal Indicator、 とケーピーアイ 、Key Performance Indicator、を定めたい。本活動におけるケージーアイとケーピーアイの組合せとして、最も適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ケージーアイ、ケーピーアイ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ア成約件数、売上高。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "イ成約件数、提案件数。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.06",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "ウ提案件数、売上高。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.07",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "エ提案件数、成約件数。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.08",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、成約件数, 売上高。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q8.09",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、成約件数, 提案件数。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q8.10",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、提案件数, 売上高。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q8.11",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、提案件数, 成約件数。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q8.12",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ストラテジについて。最も適切なものの組合せはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q8.13",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。成約件数, 提案件数。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q8.14",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、成約件数, 提案件数、という内容でした。営業活動の最終目標は成約件数を増やすことなので、成約件数がKGIです。その途中で、何件の提案を行ったかをKPIとして追えます。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q8.15",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、成約件数, 売上高、という内容でした。成約件数をKGIとするのは合っています。ただし、売上高は契約の金額にも左右される事後の成果で、提案活動の進み具合は提案件数で測れます。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q8.16",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、提案件数, 売上高、という内容でした。提案件数は活動の進捗を示しますが、提案を増やすこと自体が最終目的ではありません。設問のKGIは、その先の成約件数です。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q8.17",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、提案件数, 成約件数、という内容でした。提案は成約につなげるための行動で、成約はその結果です。この選択肢では活動を測るKPIと、目標の達成を測るKGIが逆です。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q8.18",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "提案すること自体が最終目的ではなく、売上高も設問で設定された最終目標ではありません。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "成約件数, 売上高",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q8.15"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "成約件数, 提案件数",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q8.14"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "提案件数, 売上高",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q8.16"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "提案件数, 成約件数",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q8.17"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "KGI",
+      "meaning": "原文の表記「KGI」",
+      "reading": "ケージーアイ"
+    },
+    {
+      "literal": "KPI",
+      "meaning": "原文の表記「KPI」",
+      "reading": "ケーピーアイ"
+    },
+    {
+      "literal": " | ",
+      "meaning": "表の区切り",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q8.14",
+        "q8.15",
+        "q8.16",
+        "q8.17"
+      ],
+      "kind": "compare",
+      "title": "ストラテジ",
+      "rows": [
+        [
+          "イ",
+          "営業活動の最終目標は成約件数を増やすことなので、成約件数がKGIです"
+        ],
+        [
+          "ア",
+          "成約件数をKGIとするのは合っています"
+        ],
+        [
+          "ウ",
+          "提案件数は活動の進捗を示しますが、提案を増やすこと自体が最終目的ではありません"
+        ],
+        [
+          "エ",
+          "提案は成約につなげるための行動で、成約はその結果です"
+        ]
+      ],
+      "active": {
+        "q8.14": 0,
+        "q8.15": 1,
+        "q8.16": 2,
+        "q8.17": 3
+      }
+    }
+  ]
+}

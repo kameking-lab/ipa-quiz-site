@@ -1,0 +1,352 @@
+{
+  "question_id": "ip-2023cbt-am-q41",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "次のアローダイアグラムに基づき作業を行った結果、作業Dが2日遅延し、作業Fが3日前倒しで完了した。作業全体の所要日数は予定と比べてどれくらい変化したか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "3日遅延"
+      },
+      {
+        "label_official": "イ",
+        "text": "1日前倒し"
+      },
+      {
+        "label_official": "ウ",
+        "text": "2日前倒し"
+      },
+      {
+        "label_official": "エ",
+        "text": "3日前倒し"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "工程全体の所要日数について。条件に当てはまるものはどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q41.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問41。工程全体の所要日数。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q41.02",
+      "role": "figure_notice",
+      "source_ref": "f1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q41.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のアローダイアグラムに基づき作業を行った結果、作業ディーが2日遅延し、作業Fが3日前倒しで完了した。作業全体の所要日数は予定と比べてどれくらい変化したか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q41.04",
+      "role": "figure_overview",
+      "source_ref": "f1",
+      "say": "開始からエーが2日、次のシーが4日です。別の経路はビーが3日で、そこからディーが1日、またはイーが1日です。シーとディーが合流してFが5日、EのあとにはGが5日で、FとGが終点で合流します。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q41.05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、3日遅延。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q41.06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、1日前倒し。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q41.07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、2日前倒し。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q41.08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、3日前倒し。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q41.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "工程全体の所要日数について。条件に当てはまるものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q41.10",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。2日前倒し。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q41.11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "条件は、エー 2日、ビー 3日、シー 4日、ディー 1日+遅れ2日、エフ 5日マイナス前倒し3日、イー 1日、ジー 5日です。予定では、エーとシーとFの道が11日で最長です。変更後はFが2日、ディーが3日になり、エーとシーとFの道は8日、ビーとディーとFの道も8日です。ビーとイーとGの道は変わらず9日で、これが最長です。予定の11日より2日早く終わります。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q41.12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、2日前倒し、という内容でした。予定はAからシーからFの11日です。変更後はFを通る二つの経路が8日になり、ビーからイーからGの9日が最長なので、全体は2日前倒しです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q41.13",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、3日遅延、という内容でした。Dの遅延は2日で、変更後のBからディーからFは3+3+2イコール8日です。この経路は予定全体の11日より短く、3日の遅延は生じません。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q41.14",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、1日前倒し、という内容でした。Dの2日遅延とFの3日短縮を単純に相殺すると1日短縮です。しかし予定の最長経路AからシーからFにディーは含まれず、経路ごとに計算する必要があります。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q41.15",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、3日前倒し、という内容でした。Fだけを見ると3日短縮で、Fを通る経路は8日になります。しかし、Fを通らないBからイーからGには9日を要するので、全体は8日では終わりません。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q41.16",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "ビーからイーからGの9日が変更後の全体の所要日数になるので、予定より2日早く終わります。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "3日遅延",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q41.13"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "1日前倒し",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q41.14"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "2日前倒し",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q41.12"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "3日前倒し",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q41.15"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "D",
+      "meaning": "原文の表記「D」",
+      "reading": "ディー"
+    },
+    {
+      "literal": "A",
+      "meaning": "原文の表記「A」",
+      "reading": "エー"
+    },
+    {
+      "literal": "C",
+      "meaning": "原文の表記「C」",
+      "reading": "シー"
+    },
+    {
+      "literal": "B",
+      "meaning": "原文の表記「B」",
+      "reading": "ビー"
+    },
+    {
+      "literal": "E",
+      "meaning": "原文の表記「E」",
+      "reading": "イー"
+    },
+    {
+      "literal": "F",
+      "meaning": "原文の表記「F」",
+      "reading": "エフ"
+    },
+    {
+      "literal": "G",
+      "meaning": "原文の表記「G」",
+      "reading": "ジー"
+    },
+    {
+      "literal": "−",
+      "meaning": "原文の表記「−」",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "・",
+      "meaning": "原文の表記「・」",
+      "reading": "、"
+    },
+    {
+      "literal": "→",
+      "meaning": "原文の表記「→」",
+      "reading": "から"
+    },
+    {
+      "literal": "=",
+      "meaning": "原文の表記「=」",
+      "reading": "イコール"
+    }
+  ],
+  "figures": [
+    {
+      "id": "f1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "imageUrls": [
+        "https://www.itpassportsiken.com/kakomon/05_haru/img/41.png"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.itpassportsiken.com/kakomon/05_haru/img/41.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q41.11",
+        "q41.12"
+      ],
+      "kind": "calc",
+      "title": "工程全体の所要日数",
+      "rows": [
+        [
+          "A・C・F",
+          "予定11日、変更後8日"
+        ],
+        [
+          "B・D・F",
+          "予定9日、変更後8日"
+        ],
+        [
+          "B・E・G",
+          "予定も変更後も9日"
+        ],
+        [
+          "予定との差",
+          "11 − 9 ＝ 2日の前倒し"
+        ]
+      ],
+      "pinned_numbers": [
+        "A 2日",
+        "B 3日",
+        "C 4日",
+        "D 1日＋遅れ2日",
+        "F 5日−前倒し3日",
+        "E 1日・G 5日"
+      ],
+      "progressive": true
+    }
+  ]
+}

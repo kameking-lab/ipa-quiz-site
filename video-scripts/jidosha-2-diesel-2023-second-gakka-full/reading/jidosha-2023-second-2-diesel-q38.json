@@ -1,0 +1,249 @@
+{
+  "question_id": "jidosha-2023-second-2-diesel-q38",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2023/20240324_2d.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2023/20240324_kai.pdf"
+  },
+  "original": {
+    "prompt": "道路運送車両法と同法施行規則に照らし、長さ4.69 m、幅1.69 m、高さ1.99 m、排気量2.4 Lのジーゼル車の区分はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "小型自動車"
+      },
+      {
+        "label_official": "2",
+        "text": "軽自動車"
+      },
+      {
+        "label_official": "3",
+        "text": "普通自動車"
+      },
+      {
+        "label_official": "4",
+        "text": "大型自動車"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "自動車の種別について。条件に当てはまるものはどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q38.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問38。自動車の種別。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q38.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "道路運送車両法と同法施行規則に照らし、長さ4.69メートル、幅1.69メートル、高さ1.99メートル、排気量2.4Lのジーゼル車の区分はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q38.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、小型自動車。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q38.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、軽自動車。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q38.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、普通自動車。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q38.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、大型自動車。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q38.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "自動車の種別について。条件に当てはまるものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q38.08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。小型自動車。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q38.09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、小型自動車、という内容でした。小型自動車の寸法上限は長さ4.7メートル、幅1.7メートル、高さ2.0mです。ジーゼル車はこの区分について2Lの排気量上限が適用されない。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q38.10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、軽自動車、という内容でした。軽自動車の寸法上限は小型自動車より小さく、原動機の排気量にも別の基準がある。この車は軽自動車の範囲を超える。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "q38.11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、普通自動車、という内容でした。ジーゼル車は2Lを超えるだけで普通自動車になるわけではない。三つの寸法はいずれも小型自動車の上限内です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "q38.12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、大型自動車、という内容でした。設問は道路運送車両法上の種別を問うている。この車両は施行規則の小型自動車の寸法要件を満たす。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "q38.13",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "ジーゼル車はこの区分について2Lの排気量上限が適用されない。",
+      "transform_codes": [],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "小型自動車",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q38.09"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "軽自動車",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q38.10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "普通自動車",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q38.11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "大型自動車",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q38.12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m",
+      "meaning": "単位",
+      "reading": "メートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q38.09",
+        "q38.10",
+        "q38.11",
+        "q38.12"
+      ],
+      "kind": "compare",
+      "title": "自動車の種別",
+      "rows": [
+        [
+          "1",
+          "小型自動車の寸法上限は長さ4.7 m、幅1.7 m、高さ2.0 mです"
+        ],
+        [
+          "2",
+          "軽自動車の寸法上限は小型自動車より小さく、原動機の排気量にも別の基準がある"
+        ],
+        [
+          "3",
+          "ジーゼル車は2 Lを超えるだけで普通自動車になるわけではない"
+        ],
+        [
+          "4",
+          "設問は道路運送車両法上の種別を問うている"
+        ]
+      ],
+      "active": {
+        "q38.09": 0,
+        "q38.10": 1,
+        "q38.11": 2,
+        "q38.12": 3
+      }
+    }
+  ]
+}

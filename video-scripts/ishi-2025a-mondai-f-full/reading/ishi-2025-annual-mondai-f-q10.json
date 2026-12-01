@@ -1,0 +1,282 @@
+{
+  "question_id": "ishi-2025-annual-mondai-f-q10",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-01f_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2025/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "国民生活基礎調査に含まれないのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "A",
+        "text": "医　療"
+      },
+      {
+        "label_official": "B",
+        "text": "教　育"
+      },
+      {
+        "label_official": "C",
+        "text": "所　得"
+      },
+      {
+        "label_official": "D",
+        "text": "福　祉"
+      },
+      {
+        "label_official": "E",
+        "text": "保　健"
+      }
+    ],
+    "answer_official_label": "B"
+  },
+  "ask": {
+    "text": "国民生活基礎調査に含まれないのはどれか。1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q10.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。国民生活基礎調査に含まれないの。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "国民生活基礎調査に含まれないのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.03",
+      "role": "choice",
+      "source_ref": "choices[A]",
+      "say": "エー、医療。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "A"
+    },
+    {
+      "id": "q10.04",
+      "role": "choice",
+      "source_ref": "choices[B]",
+      "say": "ビー、教育。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "B"
+    },
+    {
+      "id": "q10.05",
+      "role": "choice",
+      "source_ref": "choices[C]",
+      "say": "シー、所得。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "C"
+    },
+    {
+      "id": "q10.06",
+      "role": "choice",
+      "source_ref": "choices[D]",
+      "say": "ディー、福祉。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "D"
+    },
+    {
+      "id": "q10.07",
+      "role": "choice",
+      "source_ref": "choices[E]",
+      "say": "イー、保健。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "E"
+    },
+    {
+      "id": "q10.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "国民生活基礎調査に含まれないのはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q10.09",
+      "role": "reveal",
+      "source_ref": "choices[B]",
+      "say": "正解はビー。教育。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "B"
+    },
+    {
+      "id": "q10.10",
+      "role": "reason",
+      "source_ref": "choices[B]",
+      "say": "ビーは、教育、という内容でした。教育は示された調査領域の中に含まれない。",
+      "transform_codes": [],
+      "choice_label": "B"
+    },
+    {
+      "id": "q10.11",
+      "role": "reason",
+      "source_ref": "choices[A]",
+      "say": "エーは、医療、という内容でした。医療や通院の状況に関する項目を含む。",
+      "transform_codes": [],
+      "choice_label": "A"
+    },
+    {
+      "id": "q10.12",
+      "role": "reason",
+      "source_ref": "choices[C]",
+      "say": "シーは、所得、という内容でした。世帯の所得が調査対象に含まれる。",
+      "transform_codes": [],
+      "choice_label": "C"
+    },
+    {
+      "id": "q10.13",
+      "role": "reason",
+      "source_ref": "choices[D]",
+      "say": "ディーは、福祉、という内容でした。介護など福祉に関する状況を扱う。",
+      "transform_codes": [],
+      "choice_label": "D"
+    },
+    {
+      "id": "q10.14",
+      "role": "reason",
+      "source_ref": "choices[E]",
+      "say": "イーは、保健、という内容でした。国民の健康状態に関する項目を含む。",
+      "transform_codes": [],
+      "choice_label": "E"
+    },
+    {
+      "id": "q10.15",
+      "role": "summary",
+      "source_ref": "choices[B]",
+      "say": "国民生活基礎調査は保健、医療、福祉、所得などを対象にする。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "B"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "A",
+      "verdict": "incorrect",
+      "judgement_span": "医　療",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q10.11"
+      ]
+    },
+    {
+      "choice_label": "B",
+      "verdict": "correct",
+      "judgement_span": "教　育",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q10.10"
+      ]
+    },
+    {
+      "choice_label": "C",
+      "verdict": "incorrect",
+      "judgement_span": "所　得",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q10.12"
+      ]
+    },
+    {
+      "choice_label": "D",
+      "verdict": "incorrect",
+      "judgement_span": "福　祉",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q10.13"
+      ]
+    },
+    {
+      "choice_label": "E",
+      "verdict": "incorrect",
+      "judgement_span": "保　健",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q10.14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "原文の表記「・」",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q10.10",
+        "q10.11",
+        "q10.12",
+        "q10.13",
+        "q10.14"
+      ],
+      "kind": "compare",
+      "title": "国民生活基礎調査に含まれないの",
+      "rows": [
+        [
+          "B",
+          "教育は示された調査領域の中に含まれない"
+        ],
+        [
+          "A",
+          "医療や通院の状況に関する項目を含む"
+        ],
+        [
+          "C",
+          "世帯の所得が調査対象に含まれる"
+        ],
+        [
+          "D",
+          "介護など福祉に関する状況を扱う"
+        ]
+      ],
+      "active": {
+        "q10.10": 0,
+        "q10.11": 1,
+        "q10.12": 2,
+        "q10.13": 3
+      }
+    }
+  ]
+}

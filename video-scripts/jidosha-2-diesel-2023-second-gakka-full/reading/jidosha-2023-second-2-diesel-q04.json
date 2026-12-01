@@ -1,0 +1,268 @@
+{
+  "question_id": "jidosha-2023-second-2-diesel-q04",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2023/20240324_2d.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2023/20240324_kai.pdf"
+  },
+  "original": {
+    "prompt": "ピストン・リングのフラッタが起こりやすい拡張力・ピストン速度と、フラッタを防ぐためのリング幅の組合せはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "小さい／遅い／広く"
+      },
+      {
+        "label_official": "2",
+        "text": "大きい／遅い／広く"
+      },
+      {
+        "label_official": "3",
+        "text": "小さい／速い／狭く"
+      },
+      {
+        "label_official": "4",
+        "text": "大きい／速い／狭く"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "ピストン・リングについて。条件に合う組合せはどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q4.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。ピストン、リング。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ピストン、リングのフラッタが起こりやすい拡張力、ピストン速度と、フラッタを防ぐためのリング幅の組合せはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、小さい、または、遅い、または、広く。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q4.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、大きい、または、遅い、または、広く。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q4.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、小さい、または、速い、または、狭く。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q4.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、大きい、または、速い、または、狭く。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q4.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ピストン、リングについて。条件に合う組合せはどれか。1つ選んでください。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。小さい、または、速い、または、狭く。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q4.09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、小さい、または、速い、または、狭く、という内容でした。リングの拡張力が小さく、ピストンが速いほど浮き上がりやすい。リング幅を狭くすると面圧を高め、フラッタを抑えられる。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q4.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、小さい、または、遅い、または、広く、という内容でした。拡張力が小さい点は合う。速度は速い方が慣性の影響が強く、リング幅を狭くする方が面圧を上げやすい。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q4.11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、大きい、または、遅い、または、広く、という内容でした。シリンダ壁へ押し付ける拡張力が大きい場合は、リングが浮き上がりにくい。フラッタはピストンが速いときに起きやすい。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q4.12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、大きい、または、速い、または、狭く、という内容でした。速度が速くリング幅を狭くする点は合っている。起きやすいのは拡張力が大きいときではなく、小さいときです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q4.13",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "リング幅を狭くすると面圧を高め、フラッタを抑えられる。",
+      "transform_codes": [],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "小さい／遅い／広く",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q4.10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "大きい／遅い／広く",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q4.11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "小さい／速い／狭く",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q4.09"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "大きい／速い／狭く",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q4.12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "原文の表記「・」",
+      "reading": "、"
+    },
+    {
+      "literal": "/",
+      "meaning": "並列表記",
+      "reading": "、または、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q4.09",
+        "q4.10",
+        "q4.11",
+        "q4.12"
+      ],
+      "kind": "compare",
+      "title": "ピストン・リング",
+      "rows": [
+        [
+          "3",
+          "リングの拡張力が小さく、ピストンが速いほど浮き上がりやすい"
+        ],
+        [
+          "1",
+          "拡張力が小さい点は合う"
+        ],
+        [
+          "2",
+          "シリンダ壁へ押し付ける拡張力が大きい場合は、リングが浮き上がりにくい"
+        ],
+        [
+          "4",
+          "速度が速くリング幅を狭くする点は合っている"
+        ]
+      ],
+      "active": {
+        "q4.09": 0,
+        "q4.10": 1,
+        "q4.11": 2,
+        "q4.12": 3
+      }
+    }
+  ]
+}

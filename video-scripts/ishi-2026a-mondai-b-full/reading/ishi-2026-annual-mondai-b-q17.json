@@ -1,0 +1,204 @@
+{
+  "question_id": "ishi-2026-annual-mondai-b-q17",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01b_01.pdf#page=10",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "リスクファクターに曝露している群と曝露していない群の罹患率の比で計算でき るのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "A",
+        "text": "感 度"
+      },
+      {
+        "label_official": "B",
+        "text": "特異度"
+      },
+      {
+        "label_official": "C",
+        "text": "信頼区間"
+      },
+      {
+        "label_official": "D",
+        "text": "寄与危険度"
+      },
+      {
+        "label_official": "E",
+        "text": "相対危険度"
+      }
+    ],
+    "answer_official_label": "E"
+  },
+  "ask": {
+    "text": "診療の基礎について。条件に当てはまるものはどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q17.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。診療の基礎。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "リスクファクターに曝露している群と曝露していない群の罹患率の比で計算できるのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.03",
+      "role": "choice",
+      "source_ref": "choices[A]",
+      "say": "エー、感度。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "A"
+    },
+    {
+      "id": "q17.04",
+      "role": "choice",
+      "source_ref": "choices[B]",
+      "say": "ビー、特異度。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "B"
+    },
+    {
+      "id": "q17.05",
+      "role": "choice",
+      "source_ref": "choices[C]",
+      "say": "シー、信頼区間。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "C"
+    },
+    {
+      "id": "q17.06",
+      "role": "choice",
+      "source_ref": "choices[D]",
+      "say": "ディー、寄与危険度。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "D"
+    },
+    {
+      "id": "q17.07",
+      "role": "choice",
+      "source_ref": "choices[E]",
+      "say": "イー、相対危険度。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "E"
+    },
+    {
+      "id": "q17.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "診療の基礎について。条件に当てはまるものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q17.09",
+      "role": "reveal",
+      "source_ref": "choices[E]",
+      "say": "正解はイー。相対危険度。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "E"
+    },
+    {
+      "id": "q17.10",
+      "role": "reason",
+      "source_ref": "choices[E]",
+      "say": "イーは、相対危険度、という内容でした。曝露群の罹患率を非曝露群の罹患率で割った比は相対危険度。罹患率の差とは別の指標です。",
+      "transform_codes": [],
+      "choice_label": "E"
+    },
+    {
+      "id": "q17.11",
+      "role": "summary",
+      "source_ref": "choices[E]",
+      "say": "罹患率の差とは別の指標です。",
+      "transform_codes": [],
+      "choice_label": "E"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "A",
+      "verdict": "incorrect",
+      "judgement_span": "感 度",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q17.10"
+      ]
+    },
+    {
+      "choice_label": "B",
+      "verdict": "incorrect",
+      "judgement_span": "特異度",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q17.10"
+      ]
+    },
+    {
+      "choice_label": "C",
+      "verdict": "incorrect",
+      "judgement_span": "信頼区間",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q17.10"
+      ]
+    },
+    {
+      "choice_label": "D",
+      "verdict": "incorrect",
+      "judgement_span": "寄与危険度",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q17.10"
+      ]
+    },
+    {
+      "choice_label": "E",
+      "verdict": "correct",
+      "judgement_span": "相対危険度",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q17.10"
+      ]
+    }
+  ]
+}

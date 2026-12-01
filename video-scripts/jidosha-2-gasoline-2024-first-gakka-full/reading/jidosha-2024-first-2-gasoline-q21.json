@@ -1,0 +1,275 @@
+{
+  "question_id": "jidosha-2024-first-2-gasoline-q21",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20241006_2g.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20241006_kai.pdf"
+  },
+  "original": {
+    "prompt": "タイヤに関する記述として、適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ダイナミック・アンバランスとは、タイヤ（ホイール付き）の一部が他の部分より重い場合、ゆっくり回転させると重い部分が下になって止まることをいう。"
+      },
+      {
+        "label_official": "2",
+        "text": "タイヤの変形による抵抗とは、タイヤが回転するごとに路面により圧縮され、再び原形に戻ることを繰り返すことにより発生する抵抗をいう。"
+      },
+      {
+        "label_official": "3",
+        "text": "タイヤに10 mmの縦たわみを与えるために必要な静的縦荷重を静的縦ばね定数といい、この値が小さいほど路面から受ける衝撃を吸収しやすく、乗り心地がよい。"
+      },
+      {
+        "label_official": "4",
+        "text": "タイヤの偏平率（％）とは、「断面幅」を「断面高さ」で除したものに、100を乗じた値をいう。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "タイヤについて。適切なものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q21.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。タイヤ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "タイヤに関する記述として、適切なものは次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、ダイナミック、アンバランスとは、タイヤ、ホイール付き、の一部が他の部分より重い場合、ゆっくり回転させると重い部分が下になって止まることをいう。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q21.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、タイヤの変形による抵抗とは、タイヤが回転するごとに路面により圧縮され、再び原形に戻ることを繰り返すことにより発生する抵抗をいう。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q21.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、タイヤに10ミリメートルの縦たわみを与えるために必要な静的縦荷重を静的縦ばね定数といい、この値が小さいほど路面から受ける衝撃を吸収しやすく、乗り心地がよい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q21.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、タイヤの偏平率、パーセント、とは、断面幅、を、断面高さ、で除したものに、100を乗じた値をいう。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q21.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "タイヤについて。適切なものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q21.08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。再び原形に戻ることを繰り返すことにより発生する抵抗をいう。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q21.09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、再び原形に戻ることを繰り返すことにより発生する抵抗をいう、という内容でした。接地部が繰り返し変形するとゴムの内部でエネルギーが失われ、転がり抵抗が生じる。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "q21.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、ゆっくり回転させると重い部分が下になって止まることをいう、という内容でした。重い側が下に来て止まるのはスタティック、アンバランスです。動的不釣合いでは回転時に左右方向の振れが生じる。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q21.11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、この値が小さいほど路面から受ける衝撃を吸収しやすく、という内容でした。静的縦ばね定数はたわみ1ミリメートル当たりの荷重の増分として表す。10ミリメートルのたわみに必要な荷重そのものではない。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q21.12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、タイヤの偏平率、パーセント、とは、断面幅、を、断面高さ、で除したものに、100を乗じた値をいう、という内容でした。偏平率の式は断面高さ割る断面幅掛ける100であり、分子と分母が逆です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q21.13",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "接地部が繰り返し変形するとゴムの内部でエネルギーが失われ、転がり抵抗が生じる。",
+      "transform_codes": [],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ゆっくり回転させると重い部分が下になって止まることをいう",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q21.10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "再び原形に戻ることを繰り返すことにより発生する抵抗をいう",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q21.09"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "この値が小さいほど路面から受ける衝撃を吸収しやすく",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q21.11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "タイヤの偏平率（％）とは、「断面幅」を「断面高さ」で除したものに、100を乗じた値をいう",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q21.12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "原文の表記「・」",
+      "reading": "、"
+    },
+    {
+      "literal": "mm",
+      "meaning": "原文の表記「mm」",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "%",
+      "meaning": "原文の表記「%」",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "÷",
+      "meaning": "原文の表記「÷」",
+      "reading": "割る"
+    },
+    {
+      "literal": "×",
+      "meaning": "原文の表記「×」",
+      "reading": "掛ける"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q21.09",
+        "q21.10",
+        "q21.11",
+        "q21.12"
+      ],
+      "kind": "compare",
+      "title": "タイヤ",
+      "rows": [
+        [
+          "2",
+          "接地部が繰り返し変形するとゴムの内部でエネルギーが失われ、転がり抵抗が生じる"
+        ],
+        [
+          "1",
+          "重い側が下に来て止まるのはスタティック・アンバランスです"
+        ],
+        [
+          "3",
+          "静的縦ばね定数はたわみ1 mm当たりの荷重の増分として表す"
+        ],
+        [
+          "4",
+          "偏平率の式は断面高さ÷断面幅×100であり、分子と分母が逆です"
+        ]
+      ],
+      "active": {
+        "q21.09": 0,
+        "q21.10": 1,
+        "q21.11": 2,
+        "q21.12": 3
+      }
+    }
+  ]
+}

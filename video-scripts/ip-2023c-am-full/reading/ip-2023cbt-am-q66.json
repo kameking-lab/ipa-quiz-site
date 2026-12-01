@@ -1,0 +1,247 @@
+{
+  "question_id": "ip-2023cbt-am-q66",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "トランザクション処理におけるコミットの説明として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "あるトランザクションが共有データを更新しようとしたとき、そのデータに対する他のトランザクションからの更新を禁止すること"
+      },
+      {
+        "label_official": "イ",
+        "text": "トランザクションが正常に処理されたときに、データベースへの更新を確定させること"
+      },
+      {
+        "label_official": "ウ",
+        "text": "何らかの理由で、トランザクションが正常に処理されなかったときに、データベースをトランザクション開始前の状態にすること"
+      },
+      {
+        "label_official": "エ",
+        "text": "複数の表を、互いに関係付ける列をキーとして、一つの表にすること"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "トランザクション処理におけるコミットの説明として、適切なものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q66.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問66。トランザクション処理。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q66.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "トランザクション処理におけるコミットの説明として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q66.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、あるトランザクションが共有データを更新しようとしたとき、そのデータに対する他のトランザクションからの更新を禁止すること。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q66.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、トランザクションが正常に処理されたときに、データベースへの更新を確定させること。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q66.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、何らかの理由で、トランザクションが正常に処理されなかったときに、データベースをトランザクション開始前の状態にすること。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q66.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、複数の表を、互いに関係付ける列をキーとして、一つの表にすること。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q66.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "トランザクション処理におけるコミットの説明として、適切なものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q66.08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。トランザクションが正常に処理されたときに、データベースへの更新を確定させること。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q66.09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "データベースは、後から探したり更新したりしやすく整理したデータの集まりです。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q66.10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、トランザクションが正常に処理されたときに、データベースへの更新を確定させること、という内容でした。一まとまりの処理が正常に終了したとき、その処理による変更を確定します。変更を取り消すロールバックとは逆の操作です。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q66.11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、そのデータに対する他のトランザクションからの更新を禁止すること、という内容でした。更新中に別の処理の更新を待たせるのは、同時更新による矛盾を防ぐ排他制御の例です。コミットは処理結果を確定するときに行います。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q66.12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、データベースをトランザクション開始前の状態にすること、という内容でした。処理の途中で問題が起きたときに、未確定の変更を取り消すのはロールバックです。正常に終えた変更を残す操作はコミットです。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q66.13",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、複数の表を、互いに関係付ける列をキーとして、一つの表にすること、という内容でした。対応する列の値に基づいて複数の表の行を組み合わせるのは結合です。トランザクションで加えた変更を確定する操作とは別です。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q66.14",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "これにより、トランザクションによる変更が確定し、他のユーザーからも参照可能になります。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "そのデータに対する他のトランザクションからの更新を禁止すること",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q66.11"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "トランザクションが正常に処理されたときに、データベースへの更新を確定させること",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q66.10"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "データベースをトランザクション開始前の状態にすること",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q66.12"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "複数の表を、互いに関係付ける列をキーとして、一つの表にすること",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q66.13"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q66.10",
+        "q66.11",
+        "q66.12",
+        "q66.13"
+      ],
+      "kind": "compare",
+      "title": "トランザクション処理",
+      "rows": [
+        [
+          "イ",
+          "一まとまりの処理が正常に終了したとき、その処理による変更を確定します"
+        ],
+        [
+          "ア",
+          "更新中に別の処理の更新を待たせるのは、同時更新による矛盾を防ぐ排他制御の例です"
+        ],
+        [
+          "ウ",
+          "処理の途中で問題が起きたときに、未確定の変更を取り消すのはロールバックです"
+        ],
+        [
+          "エ",
+          "対応する列の値に基づいて複数の表の行を組み合わせるのは結合です"
+        ]
+      ],
+      "active": {
+        "q66.10": 0,
+        "q66.11": 1,
+        "q66.12": 2,
+        "q66.13": 3
+      }
+    }
+  ]
+}

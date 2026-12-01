@@ -1,0 +1,307 @@
+{
+  "question_id": "ip-2022cbt-am-q79",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2022r04_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2022r04_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "流れ図で示す処理を終了したとき、xの値はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "0"
+      },
+      {
+        "label_official": "イ",
+        "text": "14"
+      },
+      {
+        "label_official": "ウ",
+        "text": "28"
+      },
+      {
+        "label_official": "エ",
+        "text": "56"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "流れ図で示す処理を終了したとき、xの値はどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q79.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問79。繰返し処理の流れ図。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q79.02",
+      "role": "figure_notice",
+      "source_ref": "f1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q79.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "流れ図で示す処理を終了したとき、xの値はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q79.04",
+      "role": "figure_overview",
+      "source_ref": "f1",
+      "say": "エックスの初期値は98、ワイは42です。終了条件は2つの値が等しいことです。等しくない間は、エックスがワイより大きければエックスからワイを引いてエックスを更新し、それ以外はワイからエックスを引いてワイを更新します。更新してから、同じ判定に戻ります。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q79.05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、0。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q79.06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、14。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q79.07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、28。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q79.08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、56。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q79.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "流れ図で示す処理を終了したとき、xの値はどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q79.10",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。14。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q79.11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "条件は、初期値エックスイコール98、初期値ワイイコール42です。98から42を引いてエックスは56です。56から42を引いて14です。次はワイのほうが大きく、42から14を引いて28です。さらに28から14を引くと14です。2つが等しいので、エックスが14の状態で終わります。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q79.12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、14、という内容でした。初期値、エックス、ワイ、は、98、42、です。大きい方から小さい方を引くと、56、42、14、42、14、28、14、14、となり、xは14です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q79.13",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、0、という内容でした。xとyが同じ値になった時点で、ループは終わります。二つの値の差は0ですが、等しくなった後にその差をxへ入れる処理はありません。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q79.14",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、28、という内容でした。28は、14、42、からyを42から14に更新した途中の値です。このときxは14で、次にyを14に更新すると終了します。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q79.15",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、56、という内容でした。56は最初の引き算98から42で得るxの途中の値です。この時点ではyは42で一致していないため、引き算を続けます。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q79.16",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "二つが等しくなって終了するため、xは14です。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "0",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q79.13"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "14",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q79.12"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "28",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q79.14"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "56",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q79.15"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "x",
+      "meaning": "原文の表記「x」",
+      "reading": "エックス"
+    },
+    {
+      "literal": "y",
+      "meaning": "原文の表記「y」",
+      "reading": "ワイ"
+    },
+    {
+      "literal": "=",
+      "meaning": "原文の表記「=」",
+      "reading": "イコール"
+    },
+    {
+      "literal": "-",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    }
+  ],
+  "figures": [
+    {
+      "id": "f1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "imageUrls": [
+        "https://www.itpassportsiken.com/kakomon/04_haru/img/79.png"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.itpassportsiken.com/kakomon/04_haru/img/79.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q79.11",
+        "q79.12"
+      ],
+      "kind": "calc",
+      "title": "繰返し処理の流れ図",
+      "rows": [
+        [
+          "初期状態",
+          "x＝98、y＝42"
+        ],
+        [
+          "xの更新",
+          "x＝56、次にx＝14"
+        ],
+        [
+          "yの更新",
+          "y＝28、次にy＝14"
+        ],
+        [
+          "終了",
+          "x＝y＝14"
+        ]
+      ],
+      "pinned_numbers": [
+        "初期値 x＝98",
+        "初期値 y＝42"
+      ],
+      "progressive": true
+    }
+  ]
+}

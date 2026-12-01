@@ -1,0 +1,333 @@
+{
+  "question_id": "ip-2023cbt-am-q78",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "関係データベースの主キーの設定に関する記述として、適切なものだけを全て挙げたものはどれか。",
+    "conditions": [
+      "a 値が他のレコードと重複するものは主キーとして使用できない。",
+      "b インデックスとの重複設定はできない。",
+      "c 主キーの値は数値でなければならない。",
+      "d 複数のフィールドを使って主キーを構成できる。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "a, c"
+      },
+      {
+        "label_official": "イ",
+        "text": "a, d"
+      },
+      {
+        "label_official": "ウ",
+        "text": "b, c"
+      },
+      {
+        "label_official": "エ",
+        "text": "b, d"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "関係データベースの主キーの設定について。該当するものだけを、全て挙げたものはどれか。",
+    "direction": "correct",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q78.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問78。関係データベースの主キーの設定。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q78.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "関係データベースの主キーの設定に関する記述として、適切なものだけを全て挙げたものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q78.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エー、値が他のレコードと重複するものは主キーとして使用できない。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q78.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ビー、インデックスとの重複設定はできない。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q78.05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "シー、主キーの値は数値でなければならない。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q78.06",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "ディー、複数のフィールドを使って主キーを構成できる。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q78.07",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、エー, シー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q78.08",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、エー, ディー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q78.09",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、ビー, シー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q78.10",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、ビー, ディー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q78.11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "関係データベースの主キーの設定について。該当するものだけを、全て挙げたものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q78.12",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。エー, ディー。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q78.13",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "データベースは、後から探したり更新したりしやすく整理したデータの集まりです。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q78.14",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、エー, ディー、という内容でした。主キーは、同じ識別値を持つ別の行が存在しないように設定します。一つの項目で区別できないときは、複数の項目の組合せを使えます。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q78.15",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、エー, シー、という内容でした。aのとおり主キーは行を一意に識別しますが、cのように数値に限られません。重複しない文字列の社員番号なども利用できます。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q78.16",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、ビー, シー、という内容でした。主キーにインデックスを使用することはでき、値は数値に限られません。bのインデックスに関する制限とcのデータ型に関する制限はいずれも誤りです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q78.17",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、ビー, ディー、という内容でした。dの複数項目を組み合わせる主キーは設定できます。bは誤りで、データベースによっては主キーに対応するインデックスを自動的に作成します。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q78.18",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "また、複数のフィールドを組み合わせて主キーを構成することも可能です、ディー。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "a, c",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q78.15"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "a, d",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q78.14"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "b, c",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q78.16"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "b, d",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q78.17"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a",
+      "meaning": "原文の表記「a」",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "原文の表記「b」",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "原文の表記「c」",
+      "reading": "シー"
+    },
+    {
+      "literal": "d",
+      "meaning": "原文の表記「d」",
+      "reading": "ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q78.14",
+        "q78.15",
+        "q78.16",
+        "q78.17"
+      ],
+      "kind": "compare",
+      "title": "関係データベースの主キーの設定",
+      "rows": [
+        [
+          "イ",
+          "主キーは、同じ識別値を持つ別の行が存在しないように設定します"
+        ],
+        [
+          "ア",
+          "aのとおり主キーは行を一意に識別しますが、cのように数値に限られません"
+        ],
+        [
+          "ウ",
+          "主キーにインデックスを使用することはでき、値は数値に限られません"
+        ],
+        [
+          "エ",
+          "dの複数項目を組み合わせる主キーは設定できます"
+        ]
+      ],
+      "active": {
+        "q78.14": 0,
+        "q78.15": 1,
+        "q78.16": 2,
+        "q78.17": 3
+      }
+    }
+  ]
+}

@@ -1,0 +1,292 @@
+{
+  "question_id": "ip-2022cbt-am-q59",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2022r04_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2022r04_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "次のデータの平均値と中央値の組合せはどれか。",
+    "conditions": [
+      "[データ]",
+      "10, 20, 20, 20, 40, 50, 100, 440, 2000"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "平均値: 20, 中央値: 40"
+      },
+      {
+        "label_official": "イ",
+        "text": "平均値: 40, 中央値: 20"
+      },
+      {
+        "label_official": "ウ",
+        "text": "平均値: 300, 中央値: 20"
+      },
+      {
+        "label_official": "エ",
+        "text": "平均値: 300, 中央値: 40"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "データの平均値と中央値の組合せについて。条件に合う組合せはどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q59.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問59。データの平均値と中央値の組合せ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q59.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のデータの平均値と中央値の組合せはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q59.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "データ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q59.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "10, 20, 20, 20, 40, 50, 100, 440, 2000。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q59.05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、平均値、 20, 中央値、 40。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q59.06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、平均値、 40, 中央値、 20。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q59.07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、平均値、 300, 中央値、 20。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q59.08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、平均値、 300, 中央値、 40。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q59.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "データの平均値と中央値の組合せについて。条件に合う組合せはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q59.10",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。平均値、 300, 中央値、 40。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q59.11",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、平均値、 300, 中央値、 40、という内容でした。9個の数の合計は2700なので、平均値は300です。並び順の中央は、9+1、割る2イコール5番目なので、中央値は40です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q59.12",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、平均値、 20, 中央値、 40、という内容でした。中央値の40は合っていますが、20は何度も現れる値です。平均値は全数値の合計2700を個数9で割った300です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q59.13",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、平均値、 40, 中央値、 20、という内容でした。40は並べた9個の中央にある値なので中央値です。20は複数回現れますが、9個を順に並べたときの中央にはありません。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q59.14",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、平均値、 300, 中央値、 20、という内容でした。平均値を300とする点は合っています。中央値は登場回数の多い20ではなく、小さい順に並べたときの5番目の40です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q59.15",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "中央値はデータを小さい順に並べたときの中央、5番目、の値であり、40です。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "平均値: 20, 中央値: 40",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q59.12"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "平均値: 40, 中央値: 20",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q59.13"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "平均値: 300, 中央値: 20",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q59.14"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "平均値: 300, 中央値: 40",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q59.11"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": ":",
+      "meaning": "原文の表記「:」",
+      "reading": "、"
+    },
+    {
+      "literal": "=",
+      "meaning": "原文の表記「=」",
+      "reading": "イコール"
+    },
+    {
+      "literal": "÷",
+      "meaning": "原文の表記「÷」",
+      "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q59.11",
+        "q59.12",
+        "q59.13",
+        "q59.14"
+      ],
+      "kind": "compare",
+      "title": "データの平均値と中央値の組合せ",
+      "rows": [
+        [
+          "エ",
+          "9個の数の合計は2,700なので、平均値は300です"
+        ],
+        [
+          "ア",
+          "中央値の40は合っていますが、20は何度も現れる値です"
+        ],
+        [
+          "イ",
+          "40は並べた9個の中央にある値なので中央値です"
+        ],
+        [
+          "ウ",
+          "平均値を300とする点は合っています"
+        ]
+      ],
+      "active": {
+        "q59.11": 0,
+        "q59.12": 1,
+        "q59.13": 2,
+        "q59.14": 3
+      }
+    }
+  ]
+}

@@ -1,0 +1,245 @@
+{
+  "question_id": "ip-2023cbt-am-q26",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "組立製造販売業A社では経営効率化の戦略として、部品在庫を極限まで削減するためにかんばん方式を導入することにした。この戦略実現のために、A社が在庫管理システムとオンラインで連携させる情報システムとして、最も適切なものはどれか。",
+    "conditions": [
+      "なお、A社では在庫管理システムで部品在庫も管理している。また、現在は他のどのシステムも在庫管理システムと連携していないものとする。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "会計システム"
+      },
+      {
+        "label_official": "イ",
+        "text": "部品購買システム"
+      },
+      {
+        "label_official": "ウ",
+        "text": "顧客管理システム"
+      },
+      {
+        "label_official": "エ",
+        "text": "販売管理システム"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "組立製造販売業A社では経営効率化の戦略について。最も適切なものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q26.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問26。組立製造販売業A社では経営効率化の戦略。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q26.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "組立製造販売業A社では経営効率化の戦略として、部品在庫を極限まで削減するためにかんばん方式を導入することにした。この戦略実現のために、A社が在庫管理システムとオンラインで連携させる情報システムとして、最も適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q26.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "なお、A社では在庫管理システムで部品在庫も管理している。また、現在は他のどのシステムも在庫管理システムと連携していないものとする。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q26.04",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、会計システム。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q26.05",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、部品購買システム。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q26.06",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、顧客管理システム。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q26.07",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、販売管理システム。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q26.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "組立製造販売業A社では経営効率化の戦略について。最も適切なものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q26.09",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。部品購買システム。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q26.10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、部品購買システム、という内容でした。部品在庫の減少を在庫管理システムから購買システムに伝えれば、不足する前に必要な量を発注できます。必要な時期の補充に直結します。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q26.11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、会計システム、という内容でした。会計システムは在庫の金額や仕入先への支払を記録します。部品の消費状況を受けて必要な部品の注文を出すには、部品購買システムと連携します。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q26.12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、顧客管理システム、という内容でした。顧客管理システムは、顧客情報や対応履歴などを管理します。製造に使われた部品の量を受けて、購買で補充する用途には直接つながりません。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q26.13",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、販売管理システム、という内容でした。販売管理システムは製品の受注や売上などを扱います。製品需要を知るには役立ちますが、消費された部品の補充を直接担うのは購買です。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q26.14",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "かんばん方式は、必要な部品を必要な時に必要な量だけ調達することで在庫を最小化する生産方式です。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "会計システム",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q26.11"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "部品購買システム",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q26.10"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "顧客管理システム",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q26.12"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "販売管理システム",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q26.13"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q26.11",
+        "q26.12",
+        "q26.13"
+      ],
+      "kind": "compare",
+      "title": "組立製造販売業A社では経営効率化の戦略",
+      "rows": [
+        [
+          "ア",
+          "会計システムは在庫の金額や仕入先への支払を記録します"
+        ],
+        [
+          "ウ",
+          "顧客管理システムは、顧客情報や対応履歴などを管理します"
+        ],
+        [
+          "エ",
+          "販売管理システムは製品の受注や売上などを扱います"
+        ]
+      ],
+      "active": {
+        "q26.11": 0,
+        "q26.12": 1,
+        "q26.13": 2
+      }
+    }
+  ]
+}

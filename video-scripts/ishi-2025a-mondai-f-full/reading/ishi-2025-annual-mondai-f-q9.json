@@ -1,0 +1,390 @@
+{
+  "question_id": "ishi-2025-annual-mondai-f-q9",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-01f_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2025/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "治療薬A の疾患B に対する治療効果を調べるための臨床試験を行った。疾患B患者を対象として、治療薬A 投与群〈介入群〉とプラセボ投与群〈対照群〉にランダムに割り付けた。対象者数は240 人で、治療効果を3 日目症状消失率で比較検討した。得られた結果を表に示す。",
+    "conditions": [
+      "|  | 介入群 | 対照群 | P 値 |",
+      "| --- | --- | --- | --- |",
+      "| 対象者数 | 120 人 | 120 人 |  |",
+      "| 3 日目症状消失率 | 28 % | 15 % | 0.02 |",
+      "この臨床試験の統計解析手法はどれか。"
+    ],
+    "choices": [
+      {
+        "label_official": "A",
+        "text": "t 検定"
+      },
+      {
+        "label_official": "B",
+        "text": "χ2 検定"
+      },
+      {
+        "label_official": "C",
+        "text": "生存分析"
+      },
+      {
+        "label_official": "D",
+        "text": "線形回帰"
+      },
+      {
+        "label_official": "E",
+        "text": "比例ハザードモデル"
+      }
+    ],
+    "answer_official_label": "B"
+  },
+  "ask": {
+    "text": "この臨床試験の統計解析手法はどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q9.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。問題F。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "治療薬A の疾患B に対する治療効果を調べるための臨床試験を行った。疾患B患者を対象として、治療薬A 投与群、介入群〉とプラセボ投与群〈対照群、にランダムに割り付けた。対象者数は240人で、治療効果を3日目症状消失率で比較検討した。得られた結果を表に示す。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "介入群、対照群、ピー値。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "---、---、---、---。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "対象者数、120人、120人。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.06",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "3日目症状消失率、28パーセント、15パーセント、0.02。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.07",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "この臨床試験の統計解析手法はどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.08",
+      "role": "choice",
+      "source_ref": "choices[A]",
+      "say": "エー、ティー検定。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "A"
+    },
+    {
+      "id": "q9.09",
+      "role": "choice",
+      "source_ref": "choices[B]",
+      "say": "ビー、χ2検定。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "B"
+    },
+    {
+      "id": "q9.10",
+      "role": "choice",
+      "source_ref": "choices[C]",
+      "say": "シー、生存分析。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "C"
+    },
+    {
+      "id": "q9.11",
+      "role": "choice",
+      "source_ref": "choices[D]",
+      "say": "ディー、線形回帰。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "D"
+    },
+    {
+      "id": "q9.12",
+      "role": "choice",
+      "source_ref": "choices[E]",
+      "say": "イー、比例ハザードモデル。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "E"
+    },
+    {
+      "id": "q9.13",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この臨床試験の統計解析手法はどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q9.14",
+      "role": "reveal",
+      "source_ref": "choices[B]",
+      "say": "正解はビー。χ2検定。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "B"
+    },
+    {
+      "id": "q9.15",
+      "role": "reason",
+      "source_ref": "choices[B]",
+      "say": "ビーは、χ2検定、という内容でした。二群の、消失あり、なし、の度数を比較する。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "B"
+    },
+    {
+      "id": "q9.16",
+      "role": "reason",
+      "source_ref": "choices[A]",
+      "say": "エーは、ティー検定、という内容でした。通常は連続変数の平均の差を比較する。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "A"
+    },
+    {
+      "id": "q9.17",
+      "role": "reason",
+      "source_ref": "choices[C]",
+      "say": "シーは、生存分析、という内容でした。本問では消失までの時間を分析していない。",
+      "transform_codes": [],
+      "choice_label": "C"
+    },
+    {
+      "id": "q9.18",
+      "role": "reason",
+      "source_ref": "choices[D]",
+      "say": "ディーは、線形回帰、という内容でした。提示された表では連続量の回帰を行っていない。",
+      "transform_codes": [],
+      "choice_label": "D"
+    },
+    {
+      "id": "q9.19",
+      "role": "reason",
+      "source_ref": "choices[E]",
+      "say": "イーは、比例ハザードモデル、という内容でした。事象が発生するまでの時間が必要で、この表には示されていない。",
+      "transform_codes": [],
+      "choice_label": "E"
+    },
+    {
+      "id": "q9.20",
+      "role": "summary",
+      "source_ref": "choices[B]",
+      "say": "二群の度数の比較にはカイ二乗検定が該当する。",
+      "transform_codes": [],
+      "choice_label": "B"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "A",
+      "verdict": "incorrect",
+      "judgement_span": "t 検定",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q9.16"
+      ]
+    },
+    {
+      "choice_label": "B",
+      "verdict": "correct",
+      "judgement_span": "χ2 検定",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q9.15"
+      ]
+    },
+    {
+      "choice_label": "C",
+      "verdict": "incorrect",
+      "judgement_span": "生存分析",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q9.17"
+      ]
+    },
+    {
+      "choice_label": "D",
+      "verdict": "incorrect",
+      "judgement_span": "線形回帰",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q9.18"
+      ]
+    },
+    {
+      "choice_label": "E",
+      "verdict": "incorrect",
+      "judgement_span": "比例ハザードモデル",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q9.19"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "P",
+      "meaning": "原文の表記「P」",
+      "reading": "ピー"
+    },
+    {
+      "literal": "|  ",
+      "meaning": "表の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "| ",
+      "meaning": "表の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": " | ",
+      "meaning": "表の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": " |",
+      "meaning": "表の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": " |  ",
+      "meaning": "表の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "|",
+      "meaning": "表の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "%",
+      "meaning": "原文の表記「%」",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "t",
+      "meaning": "原文の表記「t」",
+      "reading": "ティー"
+    },
+    {
+      "literal": "・",
+      "meaning": "原文の表記「・」",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q9.15",
+        "q9.16",
+        "q9.17",
+        "q9.18",
+        "q9.19"
+      ],
+      "kind": "compare",
+      "title": "問題F",
+      "rows": [
+        [
+          "B",
+          "2群の「消失あり・なし」の度数を比較する"
+        ],
+        [
+          "A",
+          "通常は連続変数の平均の差を比較する"
+        ],
+        [
+          "C",
+          "本問では消失までの時間を分析していない"
+        ],
+        [
+          "D",
+          "提示された表では連続量の回帰を行っていない"
+        ]
+      ],
+      "active": {
+        "q9.15": 0,
+        "q9.16": 1,
+        "q9.17": 2,
+        "q9.18": 3
+      }
+    }
+  ]
+}

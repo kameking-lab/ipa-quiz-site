@@ -1,0 +1,326 @@
+{
+  "question_id": "ip-2023cbt-am-q13",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "ある製品の今月の売上高と費用は表のとおりであった。販売単価を1,000円から800円に変更するとき、赤字にならないためには少なくとも毎月何個を販売する必要があるか。ここで、固定費及び製品1個当たりの変動費は変化しないものとする。",
+    "conditions": [
+      "売上高 | 2,000,000円",
+      "販売単価 | 1,000円",
+      "販売個数 | 2,000個",
+      "固定費 | 600,000円",
+      "1個当たりの変動費 | 700円"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "2,400"
+      },
+      {
+        "label_official": "イ",
+        "text": "2,500"
+      },
+      {
+        "label_official": "ウ",
+        "text": "4,800"
+      },
+      {
+        "label_official": "エ",
+        "text": "6,000"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "ストラテジについて。条件に当てはまるものはどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q13.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。ストラテジ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある製品の今月の売上高と費用は表のとおりであった。販売単価を1000円から800円に変更するとき、赤字にならないためには少なくとも毎月何個を販売する必要があるか。ここで、固定費及び製品1個当たりの変動費は変化しないものとする。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "売上高、2000000円。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "販売単価、1000円。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "販売個数、2000個。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.06",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "固定費、600000円。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.07",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "1個当たりの変動費、700円。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.08",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、2400。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q13.09",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、2500。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q13.10",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、4800。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q13.11",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、6000。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q13.12",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ストラテジについて。条件に当てはまるものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q13.13",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。6000。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q13.14",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、6000、という内容でした。値下げ後は、1個販売するごとに800引く700イコール100円が固定費の回収に回ります。固定費60万円を100円で割ると、必要なのは6000個です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q13.15",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、2400、という内容でした。2400個では、1個当たりの限界利益100円の合計が24万円です。固定費60万円を賄えず、36万円の赤字になります。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q13.16",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、2500、という内容でした。2500個は、価格を下げても元の売上高200万円になる数量です。しかし利益は売上高だけで決まらず、固定費も賄う必要があります。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q13.17",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、4800、という内容でした。4800は6000個を単価800円で売ったときの売上高の千円単位の値です。4800個の販売では限界利益が48万円で、固定費に届きません。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q13.18",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "毎月の固定費60万円を賄うためには、60万円割る100円イコール6000個以上を販売する必要があります。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "2,400",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q13.15"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "2,500",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q13.16"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "4,800",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q13.17"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "6,000",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q13.14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": " | ",
+      "meaning": "表の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "-",
+      "meaning": "減算",
+      "reading": "引く"
+    },
+    {
+      "literal": "=",
+      "meaning": "原文の表記「=」",
+      "reading": "イコール"
+    },
+    {
+      "literal": "÷",
+      "meaning": "原文の表記「÷」",
+      "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q13.14",
+        "q13.15",
+        "q13.16",
+        "q13.17"
+      ],
+      "kind": "compare",
+      "title": "ストラテジ",
+      "rows": [
+        [
+          "エ",
+          "値下げ後は、1個販売するごとに800－700＝100円が固定費の回収に回ります"
+        ],
+        [
+          "ア",
+          "2,400個では、1個当たりの限界利益100円の合計が24万円です"
+        ],
+        [
+          "イ",
+          "2,500個は、価格を下げても元の売上高200万円になる数量です"
+        ],
+        [
+          "ウ",
+          "4,800は6,000個を単価800円で売ったときの売上高の千円単位の値です"
+        ]
+      ],
+      "active": {
+        "q13.14": 0,
+        "q13.15": 1,
+        "q13.16": 2,
+        "q13.17": 3
+      }
+    }
+  ]
+}

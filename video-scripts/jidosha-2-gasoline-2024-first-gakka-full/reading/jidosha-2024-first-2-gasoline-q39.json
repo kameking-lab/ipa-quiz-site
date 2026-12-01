@@ -1,0 +1,278 @@
+{
+  "question_id": "jidosha-2024-first-2-gasoline-q39",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20241006_2g.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20241006_kai.pdf"
+  },
+  "original": {
+    "prompt": "「道路運送車両法」及び「道路運送車両の保安基準」に照らし、次の文章の（　）に当てはまるものとして、適切なものはどれか。",
+    "conditions": [
+      "車両総重量とは、車両重量、最大積載量及び（　）に乗車定員を乗じて得た重量の総和をいう。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "50 kg"
+      },
+      {
+        "label_official": "2",
+        "text": "55 kg"
+      },
+      {
+        "label_official": "3",
+        "text": "60 kg"
+      },
+      {
+        "label_official": "4",
+        "text": "65 kg"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "道路運送車両法について。当てはまるものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q39.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問39。自動車整備。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q39.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "道路運送車両法、及び、道路運送車両の保安基準、に照らし、次の文章の空欄に当てはまるものとして、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q39.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "車両総重量とは、車両重量、最大積載量及び空欄に乗車定員を乗じて得た重量の総和をいう。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q39.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、50キログラム。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q39.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、55キログラム。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q39.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、60キログラム。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q39.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、65キログラム。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q39.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "道路運送車両法について。当てはまるものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q39.09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。55キログラム。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q39.10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、55キログラム、という内容でした。乗車定員に1人当たり55キログラムを掛け、その値を車両重量と最大積載量に足す。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q39.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、50キログラム、という内容でした。乗員1人当たりの算定重量は50キログラムではなく55キログラムと定められている。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q39.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、60キログラム、という内容でした。実際の乗員の体重によらず、法令の定義上は1人当たり55キログラムとする。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q39.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、65キログラム、という内容でした。65キログラムを用いる定義ではない。車両総重量の乗員分は55キログラム掛ける乗車定員です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q39.14",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "乗車定員に1人当たり55キログラムを掛け、その値を車両重量と最大積載量に足す。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "50 kg",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q39.11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "55 kg",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q39.10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "60 kg",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q39.12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "65 kg",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q39.13"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "kg",
+      "meaning": "原文の表記「kg」",
+      "reading": "キログラム"
+    },
+    {
+      "literal": "×",
+      "meaning": "原文の表記「×」",
+      "reading": "掛ける"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q39.10",
+        "q39.11",
+        "q39.12",
+        "q39.13"
+      ],
+      "kind": "compare",
+      "title": "自動車整備",
+      "rows": [
+        [
+          "2",
+          "乗車定員に1人当たり55 kgを掛け、その値を車両重量と最大積載量に足す"
+        ],
+        [
+          "1",
+          "乗員1人当たりの算定重量は50 kgではなく55 kgと定められている"
+        ],
+        [
+          "3",
+          "実際の乗員の体重によらず、法令の定義上は1人当たり55 kgとする"
+        ],
+        [
+          "4",
+          "65 kgを用いる定義ではない"
+        ]
+      ],
+      "active": {
+        "q39.10": 0,
+        "q39.11": 1,
+        "q39.12": 2,
+        "q39.13": 3
+      }
+    }
+  ]
+}

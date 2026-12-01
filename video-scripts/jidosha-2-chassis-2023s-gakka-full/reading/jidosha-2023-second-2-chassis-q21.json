@@ -1,0 +1,260 @@
+{
+  "question_id": "jidosha-2023-second-2-chassis-q21",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2023/20240324_2c.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2023/20240324_kai.pdf"
+  },
+  "original": {
+    "prompt": "初速度15 km/hの自動車が、一定に加速して5秒後に87 km/hの速度になったときの加速度として、適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "4 m/s²"
+      },
+      {
+        "label_official": "2",
+        "text": "7.2 m/s²"
+      },
+      {
+        "label_official": "3",
+        "text": "8 m/s²"
+      },
+      {
+        "label_official": "4",
+        "text": "20 m/s²"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "加速度について。適切なものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q21.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。加速度。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "初速度15キロメートル毎時の自動車が、一定に加速して5秒後に87キロメートル毎時の速度になったときの加速度として、適切なものは次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、4メートル秒当たり2。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q21.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、7.2メートル秒当たり2。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q21.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、8メートル秒当たり2。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q21.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、20メートル秒当たり2。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q21.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "加速度について。適切なものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q21.08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。4メートル秒当たり2。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q21.09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、4メートル秒当たり2、という内容でした。速度差72キロメートル毎時を20メートル秒当たりに換算し、5sで割ると4メートル秒当たり2になる。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q21.10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、7.2メートル秒当たり2、という内容でした。速度差72キロメートル毎時は20メートル秒当たりであり、5sで割った値は4メートル秒当たり2です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q21.11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、8メートル秒当たり2、という内容でした。40メートル秒当たりの速度差なら5sで8メートル秒当たり2となるが、この問題の速度差は20メートル秒当たりです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q21.12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、20メートル秒当たり2、という内容でした。20は速度差の値で単位はm秒当たりです。加速度を求めるにはさらに5sで割る。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q21.13",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "速度差72キロメートル毎時を20メートル秒当たりに換算し、5sで割ると4メートル秒当たり2になる。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "4 m/s²",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q21.09"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "7.2 m/s²",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q21.10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "8 m/s²",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q21.11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "20 m/s²",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q21.12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m",
+      "meaning": "単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "/s",
+      "meaning": "単位量",
+      "reading": "秒当たり"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q21.09",
+        "q21.10",
+        "q21.12"
+      ],
+      "kind": "compare",
+      "title": "加速度",
+      "rows": [
+        [
+          "1",
+          "速度差72 km/hを20 m/sに換算し、5 sで割ると4 m/s²になる"
+        ],
+        [
+          "2",
+          "速度差72 km/hは20 m/sであり、5 sで割った値は4 m/s²です"
+        ],
+        [
+          "4",
+          "20は速度差の値で単位はm/sです"
+        ]
+      ],
+      "active": {
+        "q21.09": 0,
+        "q21.10": 1,
+        "q21.12": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,239 @@
+{
+  "question_id": "ip-2023cbt-am-q39",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "運用中のソフトウェアの仕様書がないので、ソースコードを解析してプログラムの仕様書を作成した。この手法を何というか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "コードレビュー"
+      },
+      {
+        "label_official": "イ",
+        "text": "デザインレビュー"
+      },
+      {
+        "label_official": "ウ",
+        "text": "リバースエンジニアリング"
+      },
+      {
+        "label_official": "エ",
+        "text": "リファクタリング"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "マネジメントについて。条件に当てはまるものはどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q39.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問39。マネジメント。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q39.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "運用中のソフトウェアの仕様書がないので、ソースコードを解析してプログラムの仕様書を作成した。この手法を何というか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q39.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、コードレビュー。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q39.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、デザインレビュー。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q39.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、リバースエンジニアリング。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q39.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、リファクタリング。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q39.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "マネジメントについて。条件に当てはまるものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q39.08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。リバースエンジニアリング。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q39.09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、リバースエンジニアリング、という内容でした。完成済みのソフトウェアから、その設計や動作を逆に読み取ります。ソースコードを手掛かりに仕様書を起こすのはリバースエンジニアリングです。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q39.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、コードレビュー、という内容でした。コードレビューでは、ソースコードの誤りや設計上の問題を点検します。コードを読む点は共通しますが、設問は既存の実装から仕様を再構成する作業です。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q39.11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、デザインレビュー、という内容でした。デザインレビューは、設計が要件を満たすかなどを関係者が点検します。先にできているプログラムから失われた設計や仕様を調べる作業とは異なります。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q39.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、リファクタリング、という内容でした。リファクタリングは、外部から見た動作を変えずコードの内部構造を改善します。設問ではコードを書き換えず、動作や仕様を文書化しています。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q39.13",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "仕様書がないソフトウェアからソースコードを解析して仕様書を作成する行為に該当します。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "コードレビュー",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q39.10"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "デザインレビュー",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q39.11"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "リバースエンジニアリング",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q39.09"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "リファクタリング",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q39.12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q39.09",
+        "q39.10",
+        "q39.11",
+        "q39.12"
+      ],
+      "kind": "compare",
+      "title": "マネジメント",
+      "rows": [
+        [
+          "ウ",
+          "完成済みのソフトウェアから、その設計や動作を逆に読み取ります"
+        ],
+        [
+          "ア",
+          "コードレビューでは、ソースコードの誤りや設計上の問題を点検します"
+        ],
+        [
+          "イ",
+          "デザインレビューは、設計が要件を満たすかなどを関係者が点検します"
+        ],
+        [
+          "エ",
+          "リファクタリングは、外部から見た動作を変えずコードの内部構造を改善します"
+        ]
+      ],
+      "active": {
+        "q39.09": 0,
+        "q39.10": 1,
+        "q39.11": 2,
+        "q39.12": 3
+      }
+    }
+  ]
+}

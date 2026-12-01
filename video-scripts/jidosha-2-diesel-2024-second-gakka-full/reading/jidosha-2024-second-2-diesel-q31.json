@@ -1,0 +1,314 @@
+{
+  "question_id": "jidosha-2024-second-2-diesel-q31",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20250323_2d.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20250323_kai.pdf"
+  },
+  "original": {
+    "prompt": "図の電気回路でスイッチを閉じたとき、接点の両端の電圧が6 Vであった。接点の接触抵抗はいくらか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "2.4 Ω"
+      },
+      {
+        "label_official": "2",
+        "text": "3.2 Ω"
+      },
+      {
+        "label_official": "3",
+        "text": "4.8 Ω"
+      },
+      {
+        "label_official": "4",
+        "text": "9.6 Ω"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "接点の電圧と抵抗について。条件に当てはまるものはどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q31.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問31。接点の電圧と抵抗。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q31.02",
+      "role": "figure_notice",
+      "source_ref": "f1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q31.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図の電気回路でスイッチを閉じたとき、接点の両端の電圧が6Vであった。接点の接触抵抗はいくらか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q31.04",
+      "role": "figure_overview",
+      "source_ref": "f1",
+      "say": "24ボルトの電池とスイッチに続き、抵抗の枝が2本あります。一方は12オームが2つ、もう一方は2オームと14オームです。各枝では抵抗が直列で、枝同士は並列です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q31.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、2.4オーム。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q31.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、3.2オーム。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q31.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、4.8オーム。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q31.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、9.6オーム。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q31.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "接点の電圧と抵抗について。条件に当てはまるものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q31.10",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。3.2オーム。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q31.11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "条件は、電源24ボルト、接点6ボルト、上の枝12オーム+12オーム、下の枝2オーム+14オームです。枝ごとに抵抗を足すと24オームと16オームです。並列の抵抗は24掛ける16を、24と16の和で割った9.6オームです。枝の電圧は24から6を引いた18ボルトです。全電流は18割る9.6で1.875アンペア。接点の6ボルトをこの電流で割ると3.2オームです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q31.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、3.2オーム、という内容でした。二つの枝は24オームと16オームで、並列の合成抵抗は9.6オームです。枝には18Vがかかるので、接点の抵抗は6割る、18割る9.6、イコール3.2オームです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q31.13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、2.4オーム、という内容でした。2.4オームでは枝の合成抵抗9.6オームとの比が1対4となり、接点にかかる電圧は6Vになりません。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q31.14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、4.8オーム、という内容でした。4.8オームとすると9.6オームに対する比は1対2で、24Vのうち接点の電圧は8Vとなる。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q31.15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、9.6オーム、という内容でした。9.6オームは二つの枝の並列合成抵抗です。接点の抵抗も9.6オームならば12Vずつに分圧され、実測と合わない。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q31.16",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "枝には18Vがかかるので、接点の抵抗は6割る、18割る9.6、イコール3.2オームです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "2.4 Ω",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q31.13"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "3.2 Ω",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q31.12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "4.8 Ω",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q31.14"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "9.6 Ω",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q31.15"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Ω",
+      "meaning": "原文の表記「Ω」",
+      "reading": "オーム"
+    },
+    {
+      "literal": "V",
+      "meaning": "単位",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "=",
+      "meaning": "原文の表記「=」",
+      "reading": "イコール"
+    },
+    {
+      "literal": "÷",
+      "meaning": "原文の表記「÷」",
+      "reading": "割る"
+    }
+  ],
+  "figures": [
+    {
+      "id": "f1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "imageUrls": [
+        "/images/questions/jidosha/2024-second-2-diesel/q31.webp"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/jidosha/2024-second-2-diesel/q31.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q31.11",
+        "q31.12"
+      ],
+      "kind": "calc",
+      "title": "接点の電圧と抵抗",
+      "rows": [
+        [
+          "並列部分",
+          "24 × 16 ÷ (24 ＋ 16) ＝ 9.6 Ω"
+        ],
+        [
+          "全電流",
+          "(24 − 6) ÷ 9.6 ＝ 1.875 A"
+        ],
+        [
+          "接触抵抗",
+          "6 ÷ 1.875 ＝ 3.2 Ω"
+        ]
+      ],
+      "pinned_numbers": [
+        "電源24 V",
+        "接点6 V",
+        "上の枝12 Ω＋12 Ω",
+        "下の枝2 Ω＋14 Ω"
+      ],
+      "progressive": true
+    }
+  ]
+}

@@ -1,0 +1,317 @@
+{
+  "question_id": "ip-2023cbt-am-q54",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "システム開発のプロジェクトマネジメントに関する記述 a~d のうち、スコープのマネジメントの失敗事例だけを全て挙げたものはどれか。",
+    "conditions": [
+      "a 開発に必要な人件費を過少に見積もったので、予算を超過した。",
+      "b 開発の作業に必要な期間を短く設定したので、予定期間で開発を完了させることができなかった。",
+      "c 作成する機能の範囲をあらかじめ決めずにプロジェクトを開始したので、開発期間を超過した。",
+      "d プロジェクトで実施すべき作業が幾つか計画から欠落していたので、システムを完成できなかった。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "a, b"
+      },
+      {
+        "label_official": "イ",
+        "text": "b, c"
+      },
+      {
+        "label_official": "ウ",
+        "text": "b, d"
+      },
+      {
+        "label_official": "エ",
+        "text": "c, d"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "システム開発のプロジェクトマネジメントについて。該当するものだけを、全て挙げたものはどれか。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q54.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問54。システム開発のプロジェクトマネジメント。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q54.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "システム開発のプロジェクトマネジメントに関する記述エーからディーのうち、スコープのマネジメントの失敗事例だけを全て挙げたものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q54.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エー、開発に必要な人件費を過少に見積もったので、予算を超過した。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q54.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ビー、開発の作業に必要な期間を短く設定したので、予定期間で開発を完了させることができなかった。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q54.05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "シー、作成する機能の範囲をあらかじめ決めずにプロジェクトを開始したので、開発期間を超過した。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q54.06",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "ディー、プロジェクトで実施すべき作業が幾つか計画から欠落していたので、システムを完成できなかった。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q54.07",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、エー, ビー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q54.08",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、ビー, シー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q54.09",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、ビー, ディー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q54.10",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、シー, ディー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q54.11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "システム開発のプロジェクトマネジメントについて。該当するものだけを、全て挙げたものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q54.12",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。シー, ディー。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q54.13",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、シー, ディー、という内容でした。cは成果物が備える機能の範囲が曖昧で、dは実施範囲に必要な作業が含まれていません。どちらも何をどこまで行うかの管理に失敗しています。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q54.14",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、エー, ビー、という内容でした。aは人件費の見積り不足なのでコスト管理、bは必要な期間の見積り不足なのでスケジュール管理に関する失敗です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q54.15",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、ビー, シー、という内容でした。cは作る機能の範囲を決めていないため、スコープ管理の失敗です。bは作業に必要な期間の誤りで、スケジュール管理の問題です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q54.16",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、ビー, ディー、という内容でした。dでは必要な作業を対象範囲から漏らしているので該当します。bでは作業の有無でなく、それを行う時間が不足しています。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q54.17",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "人件費の見積もりはコスト、期間の設定はスケジュールのマネジメントに該当します。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "a, b",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q54.14"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "b, c",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q54.15"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "b, d",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q54.16"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "c, d",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q54.13"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a",
+      "meaning": "原文の表記「a」",
+      "reading": "エー"
+    },
+    {
+      "literal": "d",
+      "meaning": "原文の表記「d」",
+      "reading": "ディー"
+    },
+    {
+      "literal": "~",
+      "meaning": "原文の表記「~」",
+      "reading": "から"
+    },
+    {
+      "literal": "b",
+      "meaning": "原文の表記「b」",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "原文の表記「c」",
+      "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q54.15",
+        "q54.16"
+      ],
+      "kind": "compare",
+      "title": "システム開発のプロジェクトマネジメント",
+      "rows": [
+        [
+          "イ",
+          "cは作る機能の範囲を決めていないため、スコープ管理の失敗です"
+        ],
+        [
+          "ウ",
+          "dでは必要な作業を対象範囲から漏らしているので該当します"
+        ]
+      ],
+      "active": {
+        "q54.15": 0,
+        "q54.16": 1
+      }
+    }
+  ]
+}

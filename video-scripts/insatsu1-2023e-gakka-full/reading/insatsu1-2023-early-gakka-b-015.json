@@ -1,0 +1,247 @@
+{
+  "question_id": "insatsu1-2023-early-gakka-b-015",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B51-%E5%8D%B0%E5%88%B7%EF%BC%88%E3%82%AA%E3%83%95%E3%82%BB%E3%83%83%E3%83%88%E5%8D%B0%E5%88%B7%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=6",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B51-%E5%8D%B0%E5%88%B7%EF%BC%88%E3%82%AA%E3%83%95%E3%82%BB%E3%83%83%E3%83%88%E5%8D%B0%E5%88%B7%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "印刷機の制御部で用いられるPLC（プログラマブルロジックコントローラ）に関する記述として、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "一般に、シーケンサとも呼ばれる。"
+      },
+      {
+        "label_official": "ロ",
+        "text": "大きな電流を直接流せるので、モータを起動・停止できる。"
+      },
+      {
+        "label_official": "ハ",
+        "text": "リレーシーケンス回路の代替とすることで、制御部を小型化できる。"
+      },
+      {
+        "label_official": "ニ",
+        "text": "プログラムを書き換えることによって、回路の変更をしやすい。"
+      }
+    ],
+    "answer_official_label": "ロ"
+  },
+  "ask": {
+    "text": "電気・計測について。誤っているものはどれか。1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q15.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。電気、計測。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "印刷機の制御部で用いられるPLC、プログラマブルロジックコントローラ、に関する記述として、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.03",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、一般に、シーケンサとも呼ばれる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q15.04",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ、大きな電流を直接流せるので、モータを起動、停止できる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q15.05",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ、リレーシーケンス回路の代替とすることで、制御部を小型化できる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q15.06",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ、プログラムを書き換えることによって、回路の変更をしやすい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q15.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "電気、計測について。誤っているものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.08",
+      "role": "reveal",
+      "source_ref": "choices[ロ]",
+      "say": "正解はロ。大きな電流を直接流せるので、モータを起動、停止できる。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q15.09",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロは、大きな電流を直接流せるので、モータを起動、停止できる、という内容でした。PLCの出力は制御信号として扱い、モータの大電流は接触器などの駆動回路で開閉します。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q15.10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、一般に、シーケンサとも呼ばれる、という内容でした。PLCは一般にシーケンサとも呼ばれます。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q15.11",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハは、リレーシーケンス回路の代替とすることで、制御部を小型化できる、という内容でした。リレー回路の論理をプログラムで置き換え、機器や配線を減らせます。",
+      "transform_codes": [],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q15.12",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニは、プログラムを書き換えることによって、回路の変更をしやすい、という内容でした。制御の順序や条件をプログラムの変更で調整できます。",
+      "transform_codes": [],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q15.13",
+      "role": "summary",
+      "source_ref": "choices[ロ]",
+      "say": "制御の順序や条件をプログラムの変更で調整できます。",
+      "transform_codes": [],
+      "choice_label": "ロ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "一般に、シーケンサとも呼ばれる",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q15.10"
+      ]
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "correct",
+      "judgement_span": "大きな電流を直接流せるので、モータを起動・停止できる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q15.09"
+      ]
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "リレーシーケンス回路の代替とすることで、制御部を小型化できる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q15.11"
+      ]
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "プログラムを書き換えることによって、回路の変更をしやすい",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q15.12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "原文の表記「・」",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q15.10",
+        "q15.11",
+        "q15.12"
+      ],
+      "kind": "compare",
+      "title": "電気・計測",
+      "rows": [
+        [
+          "イ",
+          "PLCは一般にシーケンサとも呼ばれます"
+        ],
+        [
+          "ハ",
+          "リレー回路の論理をプログラムで置き換え、機器や配線を減らせます"
+        ],
+        [
+          "ニ",
+          "制御の順序や条件をプログラムの変更で調整できます"
+        ]
+      ],
+      "active": {
+        "q15.10": 0,
+        "q15.11": 1,
+        "q15.12": 2
+      }
+    }
+  ]
+}

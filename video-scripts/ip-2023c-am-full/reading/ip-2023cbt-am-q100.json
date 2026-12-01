@@ -1,0 +1,255 @@
+{
+  "question_id": "ip-2023cbt-am-q100",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "関係データベースにおける結合操作はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "表から、特定の条件を満たすレコードを抜き出した表を作る。"
+      },
+      {
+        "label_official": "イ",
+        "text": "表から、特定のフィールドを抜き出した表を作る。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "二つの表から、同じ値をもつレコードを抜き出した表を作る。"
+      },
+      {
+        "label_official": "エ",
+        "text": "二つの表から、フィールドの値によって関連付けした表を作る。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "関係データベースにおける結合操作はどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q100.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問100。関係データベース。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q100.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "関係データベースにおける結合操作はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q100.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、表から、特定の条件を満たすレコードを抜き出した表を作る。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q100.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、表から、特定のフィールドを抜き出した表を作る。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q100.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、二つの表から、同じ値をもつレコードを抜き出した表を作る。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q100.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、二つの表から、フィールドの値によって関連付けした表を作る。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q100.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "関係データベースにおける結合操作はどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q100.08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。二つの表から、フィールドの値によって関連付けした表を作る。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q100.09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "データベースは、後から探したり更新したりしやすく整理したデータの集まりです。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q100.10",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、二つの表から、フィールドの値によって関連付けした表を作る、という内容でした。例えば、受注表と商品表にある商品番号の値で行を対応付けると、受注ごとに商品名を併せて参照できます。このような操作が結合です。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q100.11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、表から、特定の条件を満たすレコードを抜き出した表を作る、という内容でした。条件を満たす行だけを一つの表から取り出すのは選択です。結合では、複数の表から関連のある行を対応付けて、列を組み合わせます。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q100.12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、表から、特定のフィールドを抜き出した表を作る、という内容でした。必要な列だけを取り出す操作は射影です。設問の結合は、指定した列の値によって二つの表のデータを対応付けます。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q100.13",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、二つの表から、同じ値をもつレコードを抜き出した表を作る、という内容でした。二つの表に共通する行を取り出すのは、集合でいう共通部分に当たります。結合では、条件に合う行を関連付けて両表の列を使えます。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q100.14",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "記述アは選択、エスイーエルイーシーティー、記述イは射影、ピーアールオージェイイーシーティー、に該当します。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "表から、特定の条件を満たすレコードを抜き出した表を作る",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q100.11"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "表から、特定のフィールドを抜き出した表を作る",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q100.12"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "二つの表から、同じ値をもつレコードを抜き出した表を作る",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q100.13"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "二つの表から、フィールドの値によって関連付けした表を作る",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q100.10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "SELECT",
+      "meaning": "原文の表記「SELECT」",
+      "reading": "エスイーエルイーシーティー"
+    },
+    {
+      "literal": "PROJECT",
+      "meaning": "原文の表記「PROJECT」",
+      "reading": "ピーアールオージェイイーシーティー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q100.11",
+        "q100.12",
+        "q100.13"
+      ],
+      "kind": "compare",
+      "title": "関係データベース",
+      "rows": [
+        [
+          "ア",
+          "条件を満たす行だけを1つの表から取り出すのは選択です"
+        ],
+        [
+          "イ",
+          "必要な列だけを取り出す操作は射影です"
+        ],
+        [
+          "ウ",
+          "2つの表に共通する行を取り出すのは、集合でいう共通部分に当たります"
+        ]
+      ],
+      "active": {
+        "q100.11": 0,
+        "q100.12": 1,
+        "q100.13": 2
+      }
+    }
+  ]
+}

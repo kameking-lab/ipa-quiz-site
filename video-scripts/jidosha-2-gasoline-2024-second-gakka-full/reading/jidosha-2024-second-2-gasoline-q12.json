@@ -1,0 +1,276 @@
+{
+  "question_id": "jidosha-2024-second-2-gasoline-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20250323_2g.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20250323_kai.pdf"
+  },
+  "original": {
+    "prompt": "自動車の排気ガスに関する記述として、不適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "NOxの発生は、理論空燃比付近で最大となり、それより空燃比が小さい（濃い）場合や大きい（薄い）場合は急激に低下する。"
+      },
+      {
+        "label_official": "2",
+        "text": "空気の供給不足などにより燃料が不完全燃焼したときのCOは、「2C＋O₂＝2CO」のように発生する。"
+      },
+      {
+        "label_official": "3",
+        "text": "クエンチング・ゾーン（消炎層）にある燃え残りの混合気は、排気行程中にピストンにより押し出されて未燃焼ガスとして排出される。"
+      },
+      {
+        "label_official": "4",
+        "text": "CO₂濃度は、理論空燃比付近で最小となり、それより空燃比が大きい（薄い）領域では増加する。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "自動車の排気ガスについて。不適切なものはどれか。1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q12.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。自動車の排気ガス。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "自動車の排気ガスに関する記述として、不適切なものは次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、NOxの発生は、理論空燃比付近で最大となり、それより空燃比が小さい、濃い、場合や大きい、薄い、場合は急激に低下する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q12.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、空気の供給不足などにより燃料が不完全燃焼したときのCOは、2クーロン+オーの2乗イコール2CO、のように発生する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q12.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、クエンチング、ゾーン、消炎層、にある燃え残りの混合気は、排気行程中にピストンにより押し出されて未燃焼ガスとして排出される。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q12.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、二酸化炭素濃度は、理論空燃比付近で最小となり、それより空燃比が大きい、薄い、領域では増加する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q12.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "自動車の排気ガスについて。不適切なものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q12.08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。二酸化炭素濃度は、理論空燃比付近で最小となり、それより空燃比が大きい、薄い、領域では増加する。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q12.09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、二酸化炭素濃度は、理論空燃比付近で最小となり、それより空燃比が大きい、薄い、領域では増加する、という内容でした。二酸化炭素は理論空燃比付近で最大となり、さらに薄い領域では濃度が下がる。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q12.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、それより空燃比が小さい、濃い、場合や大きい、薄い、場合は急激に低下する、という内容でした。NOxは高温燃焼で増え、理論空燃比付近で多くなる。濃すぎても薄すぎても燃焼温度が下がる。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "q12.11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、空気の供給不足などにより燃料が不完全燃焼したときのCOは、2クーロン+オーの2乗イコール2CO、のように発生する、という内容でした。酸素が不足すると炭素は二酸化炭素まで酸化されず、COを生じる。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q12.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、排気行程中にピストンにより押し出されて未燃焼ガスとして排出される、という内容でした。壁面近くの消炎層には燃え残りがあり、排気で未燃焼成分として出る。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "q12.13",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "二酸化炭素は理論空燃比付近で最大となり、さらに薄い領域では濃度が下がる。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "それより空燃比が小さい（濃い）場合や大きい（薄い）場合は急激に低下する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q12.10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "空気の供給不足などにより燃料が不完全燃焼したときのCOは、「2C＋O₂＝2CO」のように発生する",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q12.11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "排気行程中にピストンにより押し出されて未燃焼ガスとして排出される",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q12.12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "CO₂濃度は、理論空燃比付近で最小となり、それより空燃比が大きい（薄い）領域では増加する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q12.09"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "C",
+      "meaning": "単位",
+      "reading": "クーロン"
+    },
+    {
+      "literal": "O2",
+      "meaning": "累乗",
+      "reading": "オーの2乗"
+    },
+    {
+      "literal": "=",
+      "meaning": "原文の表記「=」",
+      "reading": "イコール"
+    },
+    {
+      "literal": "・",
+      "meaning": "原文の表記「・」",
+      "reading": "、"
+    },
+    {
+      "literal": "CO2",
+      "meaning": "原文の表記「CO2」",
+      "reading": "二酸化炭素"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q12.09",
+        "q12.10",
+        "q12.11",
+        "q12.12"
+      ],
+      "kind": "compare",
+      "title": "自動車の排気ガス",
+      "rows": [
+        [
+          "4",
+          "CO₂は理論空燃比付近で最大となり、さらに薄い領域では濃度が下がる"
+        ],
+        [
+          "1",
+          "NOxは高温燃焼で増え、理論空燃比付近で多くなる"
+        ],
+        [
+          "2",
+          "酸素が不足すると炭素はCO₂まで酸化されず、COを生じる"
+        ],
+        [
+          "3",
+          "壁面近くの消炎層には燃え残りがあり、排気で未燃焼成分として出る"
+        ]
+      ],
+      "active": {
+        "q12.09": 0,
+        "q12.10": 1,
+        "q12.11": 2,
+        "q12.12": 3
+      }
+    }
+  ]
+}

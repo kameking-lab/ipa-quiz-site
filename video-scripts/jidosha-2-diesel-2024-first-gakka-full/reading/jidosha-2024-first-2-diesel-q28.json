@@ -1,0 +1,266 @@
+{
+  "question_id": "jidosha-2024-first-2-diesel-q28",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20241006_2d.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20241006_kai.pdf"
+  },
+  "original": {
+    "prompt": "ツイスト・ペア線を用いたCAN通信について、不適切な記述はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "CAN-H、CAN-Lとも2.5 Vの状態をレセシブという。"
+      },
+      {
+        "label_official": "2",
+        "text": "受信側ECUはCAN-Hの電圧変化から情報を読み取る。"
+      },
+      {
+        "label_official": "3",
+        "text": "各ECUはセンサの情報などをデータ・フレームとして定期的にバスへ送る。"
+      },
+      {
+        "label_official": "4",
+        "text": "送信側はCAN-Hを2.5〜3.5 V、CAN-Lを2.5〜1.5 Vの電圧変化として出力する。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "ツイスト・ペア線を用いたCAN通信について、不適切な記述はどれか。1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q28.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問28。ツイスト、ペア線を用いたCAN通信。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q28.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ツイスト、ペア線を用いたCAN通信について、不適切な記述はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q28.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、CANとH、CANとLとも2.5Vの状態をレセシブという。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q28.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、受信側ECUはCANとHの電圧変化から情報を読み取る。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q28.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、各ECUはセンサの情報などをデータ、フレームとして定期的にバスへ送る。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q28.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、送信側はCANとHを2.5から3.5ボルト、CANとLを2.5から1.5Vの電圧変化として出力する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q28.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ツイスト、ペア線を用いたCAN通信について、不適切な記述はどれか。1つ選んでください。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q28.08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。受信側ECUはCANとHの電圧変化から情報を読み取る。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q28.09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、受信側ECUはCANとHの電圧変化から情報を読み取る、という内容でした。受信側は二本の線の電圧差から信号を読み取る。CANとH単独の電圧変化を使うとした点が不適切です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "q28.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、CANとH、CANとLとも2.5Vの状態をレセシブという、という内容でした。CANとHとCANとLがいずれも約2.5Vで電圧差が小さい状態はレセシブです。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "q28.11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、各ECUはセンサの情報などをデータ、フレームとして定期的にバスへ送る、という内容でした。各ECUはセンサ値などをデータ、フレームにしてバスへ送る。周期的に送信される情報もある。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q28.12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、送信側はCANとHを2.5から3.5ボルト、CANとLを2.5から1.5Vの電圧変化として出力する、という内容でした。ドミナント時にCANとHは上がり、CANとLは下がる。受信側がその電圧差を読み取る。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q28.13",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "CANとH単独の電圧変化を使うとした点が不適切です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "CAN-H、CAN-Lとも2.5 Vの状態をレセシブという",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q28.10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "受信側ECUはCAN-Hの電圧変化から情報を読み取る",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q28.09"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "各ECUはセンサの情報などをデータ・フレームとして定期的にバスへ送る",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q28.11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "送信側はCAN-Hを2.5〜3.5 V、CAN-Lを2.5〜1.5 Vの電圧変化として出力する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q28.12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "原文の表記「・」",
+      "reading": "、"
+    },
+    {
+      "literal": "V",
+      "meaning": "単位",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "〜",
+      "meaning": "原文の表記「〜」",
+      "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q28.09",
+        "q28.10",
+        "q28.11",
+        "q28.12"
+      ],
+      "kind": "compare",
+      "title": "ツイスト・ペア線を用いたCAN通信",
+      "rows": [
+        [
+          "2",
+          "受信側は2本の線の電圧差から信号を読み取る"
+        ],
+        [
+          "1",
+          "CAN-HとCAN-Lがいずれも約2.5 Vで電圧差が小さい状態はレセシブです"
+        ],
+        [
+          "3",
+          "各ECUはセンサ値などをデータ・フレームにしてバスへ送る"
+        ],
+        [
+          "4",
+          "ドミナント時にCAN-Hは上がり、CAN-Lは下がる"
+        ]
+      ],
+      "active": {
+        "q28.09": 0,
+        "q28.10": 1,
+        "q28.11": 2,
+        "q28.12": 3
+      }
+    }
+  ]
+}

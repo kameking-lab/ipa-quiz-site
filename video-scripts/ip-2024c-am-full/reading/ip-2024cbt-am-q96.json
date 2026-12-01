@@ -1,0 +1,327 @@
+{
+  "question_id": "ip-2024cbt-am-q96",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2024r06_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2024r06_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "A さんは次のように宛先を指定して電子メールを送信した。この電子メールの受信者に関する記述のうち、適切なものだけを全て挙げたものはどれか。",
+    "conditions": [
+      "〔宛先]",
+      "To: Bさんのメールアドレス",
+      "Cc: Cさんのメールアドレス",
+      "Bcc: Dさんのメールアドレス、Eさんのメールアドレス",
+      "(1) CさんはDさんのメールアドレスを知ることができる。",
+      "(2) DさんはCさんのメールアドレスを知ることができる。",
+      "(3) EさんはDさんのメールアドレスを知ることができる。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "(1)"
+      },
+      {
+        "label_official": "イ",
+        "text": "(1), (3)"
+      },
+      {
+        "label_official": "ウ",
+        "text": "(2)"
+      },
+      {
+        "label_official": "エ",
+        "text": "(2), (3)"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "ネットワークについて。該当するものだけを、全て挙げたものはどれか。",
+    "direction": "correct",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q96.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問96。ネットワーク。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q96.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エー、さんは次のように宛先を指定して電子メールを送信した。この電子メールの受信者に関する記述のうち、適切なものだけを全て挙げたものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q96.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "宛先。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q96.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "To、 Bさんのメールアドレス。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q96.05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "Cc、 Cさんのメールアドレス。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q96.06",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "Bcc、 Dさんのメールアドレス、Eさんのメールアドレス。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q96.07",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "1、 CさんはDさんのメールアドレスを知ることができる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q96.08",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "2、 DさんはCさんのメールアドレスを知ることができる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q96.09",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "3、 EさんはDさんのメールアドレスを知ることができる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q96.10",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q96.11",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、 、3。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q96.12",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q96.13",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、 、3。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q96.14",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ネットワークについて。該当するものだけを、全て挙げたものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q96.15",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q96.16",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、という内容でした。DさんはBccの受信者ですが、メールに記載されているToとCcのアドレスを見られます。CcのCさんのアドレスを知ることができる、2、が該当します。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q96.17",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、という内容でした。CcのCさんにはToとCcが見えますが、Bccで届けた相手のアドレスは表示されません。そのため、1、は該当しません。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q96.18",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、 、3、という内容でした。CさんにBccのDさんは表示されません。また、設問の通常の取扱いでは、BccのEさんにもほかのBcc受信者の情報は表示されません。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q96.19",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、 、3、という内容でした。DさんがCcのCさんを確認できる点は合っています。BccのEさんに、ほかのBcc受信者であるDさんのアドレスは通常表示されません。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q96.20",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "したがって、DさんはCさんのメールアドレスを知ることができます。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q96.17"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": ", (3)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q96.18"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q96.16"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": ", (3)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q96.19"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "原文の表記「A」",
+      "reading": "エー"
+    },
+    {
+      "literal": "〔",
+      "meaning": "原文の表記「〔」",
+      "reading": "、"
+    },
+    {
+      "literal": ":",
+      "meaning": "原文の表記「:」",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q96.18",
+        "q96.19"
+      ],
+      "kind": "compare",
+      "title": "ネットワーク",
+      "rows": [
+        [
+          "イ",
+          "CさんにBccのDさんは表示されません"
+        ],
+        [
+          "エ",
+          "DさんがCcのCさんを確認できる点は合っています"
+        ]
+      ],
+      "active": {
+        "q96.18": 0,
+        "q96.19": 1
+      }
+    }
+  ]
+}

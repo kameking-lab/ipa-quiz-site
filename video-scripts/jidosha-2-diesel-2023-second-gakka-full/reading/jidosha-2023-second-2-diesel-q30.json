@@ -1,0 +1,296 @@
+{
+  "question_id": "jidosha-2023-second-2-diesel-q30",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2023/20240324_2d.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2023/20240324_kai.pdf"
+  },
+  "original": {
+    "prompt": "図のセンサ回路で、ECUとセンサのコネクタを外すと、A–B、A–C、C–Dは0 Ω、BおよびDとアースの間は無限大だった。故障箇所として適切なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "各ワイヤ・ハーネスに不具合はない。"
+      },
+      {
+        "label_official": "2",
+        "text": "ワイヤ1とボデー・アースの間が短絡。"
+      },
+      {
+        "label_official": "3",
+        "text": "ワイヤ2とボデー・アースの間が短絡。"
+      },
+      {
+        "label_official": "4",
+        "text": "ワイヤ1とワイヤ2の間が短絡。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "故障箇所として適切なのはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q30.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問30。センサ配線の抵抗測定。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.02",
+      "role": "figure_notice",
+      "source_ref": "f1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のセンサ回路で、ECUとセンサのコネクタを外すと、AとB、AとC、CとDは0オーム、BおよびDとアースの間は無限大だった。故障箇所として適切なのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.04",
+      "role": "figure_overview",
+      "source_ref": "f1",
+      "say": "センサ側のAとC、制御装置側のBとDが測定点です。1本目の配線がAとB、2本目がCとDをつなぎます。BとDから車体のアースまでの抵抗も調べます。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、各ワイヤ、ハーネスに不具合はない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q30.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、ワイヤ1とボデー、アースの間が短絡。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q30.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、ワイヤ2とボデー、アースの間が短絡。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q30.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、ワイヤ1とワイヤ2の間が短絡。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q30.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "故障箇所として適切なのはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q30.10",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。ワイヤ1とワイヤ2の間が短絡。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q30.11",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、ワイヤ1とワイヤ2の間が短絡、という内容でした。本来独立した二本の配線であるAとCとの間で抵抗が0オームです。二本の配線が互いに短絡している。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q30.12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、各ワイヤ、ハーネスに不具合はない、という内容でした。AとB、CとDには導通があってよいが、別の配線であるAとC同士に導通がある。配線間が絶縁されていない。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q30.13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、ワイヤ1とボデー、アースの間が短絡、という内容でした。Bとアースの間の抵抗は無限大であり、ワイヤ1と車体の短絡は認められない。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q30.14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、ワイヤ2とボデー、アースの間が短絡、という内容でした。Dとアースとの間は導通していない。ワイヤ2が車体に短絡している場合の測定値ではない。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q30.15",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "二本の配線が互いに短絡している。",
+      "transform_codes": [],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "各ワイヤ・ハーネスに不具合はない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q30.12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ワイヤ1とボデー・アースの間が短絡",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q30.13"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ワイヤ2とボデー・アースの間が短絡",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q30.14"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "ワイヤ1とワイヤ2の間が短絡",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q30.11"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Ω",
+      "meaning": "原文の表記「Ω」",
+      "reading": "オーム"
+    },
+    {
+      "literal": "・",
+      "meaning": "原文の表記「・」",
+      "reading": "、"
+    }
+  ],
+  "figures": [
+    {
+      "id": "f1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "imageUrls": [
+        "/images/questions/jidosha/2023-second-2-diesel/q30.webp"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/jidosha/2023-second-2-diesel/q30.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q30.11",
+        "q30.12",
+        "q30.13",
+        "q30.14"
+      ],
+      "kind": "compare",
+      "title": "センサ配線の抵抗測定",
+      "rows": [
+        [
+          "4",
+          "本来独立した2本の配線であるAとCとの間で抵抗が0 Ωです"
+        ],
+        [
+          "1",
+          "A–B、C–Dには導通があってよいが、別の配線であるA–C同士に導通がある"
+        ],
+        [
+          "2",
+          "Bとアースの間の抵抗は無限大であり、ワイヤ1と車体の短絡は認められない"
+        ],
+        [
+          "3",
+          "Dとアースとの間は導通していない"
+        ]
+      ],
+      "active": {
+        "q30.11": 0,
+        "q30.12": 1,
+        "q30.13": 2,
+        "q30.14": 3
+      }
+    }
+  ]
+}

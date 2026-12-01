@@ -1,0 +1,159 @@
+{
+  "question_id": "insatsu1-2023-early-gakka-a-003",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B51-%E5%8D%B0%E5%88%B7%EF%BC%88%E3%82%AA%E3%83%95%E3%82%BB%E3%83%83%E3%83%88%E5%8D%B0%E5%88%B7%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B51-%E5%8D%B0%E5%88%B7%EF%BC%88%E3%82%AA%E3%83%95%E3%82%BB%E3%83%83%E3%83%88%E5%8D%B0%E5%88%B7%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "ネガタイプのCTPプレートは、レーザー露光されなかった部分が現像によって溶解して非画線部となる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "この記述は正しいですか。まるかばつを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q3.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。ネガ型CTPプレート。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ネガタイプのCTPプレートは、レーザー露光されなかった部分が現像によって溶解して非画線部となる。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる、正しい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q3.04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ、誤り。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q3.05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいですか。まるかばつを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q3.06",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。この記述は正しいです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q3.07",
+      "role": "reason",
+      "source_ref": "choices[○]",
+      "say": "画線部は、画像として紙に移る部分です。",
+      "transform_codes": [],
+      "choice_label": "○"
+    },
+    {
+      "id": "q3.08",
+      "role": "reason",
+      "source_ref": "choices[○]",
+      "say": "記述は、ネガタイプのCTPプレートは、レーザー露光されなかった部分が現像によって溶解して非画線部となる、という内容でした。ネガタイプでは露光した部分が画線部として残ります。露光しなかった部分が現像で除かれ、インキを付けない非画線部になります。",
+      "transform_codes": [],
+      "choice_label": "○"
+    },
+    {
+      "id": "q3.09",
+      "role": "summary",
+      "source_ref": "choices[○]",
+      "say": "露光しなかった部分が現像で除かれ、インキを付けない非画線部になります。",
+      "transform_codes": [],
+      "choice_label": "○"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "ネガタイプのCTPプレートは、レーザー露光されなかった部分が現像によって溶解して非画線部となる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q3.08"
+      ]
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "ネガタイプのCTPプレートは、レーザー露光されなかった部分が現像によって溶解して非画線部となる",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q3.08"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q3.08"
+      ],
+      "kind": "table",
+      "title": "ネガ型CTPプレート",
+      "rows": [
+        [
+          "画線部",
+          "画像として紙に移る部分"
+        ],
+        [
+          "判断の理由",
+          "ネガタイプでは露光した部分が画線部として残ります"
+        ]
+      ],
+      "active": {
+        "q3.08": 0
+      }
+    }
+  ]
+}

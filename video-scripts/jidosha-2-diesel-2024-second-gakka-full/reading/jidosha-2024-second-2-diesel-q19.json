@@ -1,0 +1,246 @@
+{
+  "question_id": "jidosha-2024-second-2-diesel-q19",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20250323_2d.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20250323_kai.pdf"
+  },
+  "original": {
+    "prompt": "電子制御式エア・サスペンション（エア・スプリング制御式）に関する記述として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "プレッシャ・センサは、エア・タンク内のエア圧を検出し、その信号をECUに入力している。"
+      },
+      {
+        "label_official": "2",
+        "text": "ハイト・センサは、フレームとアクスルの相対位置をレバーの角度として検出し、その信号をECUに入力している。"
+      },
+      {
+        "label_official": "3",
+        "text": "レベリング制御では、各ハイト・センサの信号から車高を検出しており、基準車高値から規定範囲以上外れた場合は、プロテクション・バルブを作動させて基準車高に調整する。"
+      },
+      {
+        "label_official": "4",
+        "text": "ベローズ型のエア・スプリングは、ストロークに応じてベローズ（ゴム層）が反転する構造のため、必要なばね定数やばね特性は得られるが、耐久性はダイヤフラム型より劣る。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "エアサスペンションについて。適切なものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q19.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。エアサスペンション。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "電子制御式エア、サスペンション、エア、スプリング制御式、に関する記述として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、プレッシャ、センサは、エア、タンク内のエア圧を検出し、その信号をECUに入力している。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q19.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、ハイト、センサは、フレームとアクスルの相対位置をレバーの角度として検出し、その信号をECUに入力している。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q19.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、レベリング制御では、各ハイト、センサの信号から車高を検出しており、基準車高値から規定範囲以上外れた場合は、プロテクション、バルブを作動させて基準車高に調整する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q19.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、ベローズ型のエア、スプリングは、ストロークに応じてベローズ、ゴム層、が反転する構造のため、必要なばね定数やばね特性は得られるが、耐久性はダイヤフラム型より劣る。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q19.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エアサスペンションについて。適切なものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q19.08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。ハイト、センサは、フレームとアクスルの相対位置をレバーの角度として検出し、その信号をECUに入力している。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q19.09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、その信号をECUに入力している、という内容でした。レバー角で車高の変化を検出する。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "q19.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、プレッシャ、センサは、エア、タンク内のエア圧を検出し、その信号をECUに入力している、という内容でした。プレッシャ、センサはエア、スプリング側の圧力などを検出するもので、タンク内圧のみとする説明は違う。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q19.11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、プロテクション、バルブを作動させて基準車高に調整する、という内容でした。レベリングには給排気用の電磁バルブを用い、プロテクション、バルブで車高調整しない。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q19.12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、耐久性はダイヤフラム型より劣る、という内容でした。反転する構造はダイヤフラム型で、ベローズ型の説明ではない。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "q19.13",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "ハイト、センサは車体側フレームと車軸側アクスルの相対変位をレバー角で読み、車高信号としてECUへ送る。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "プレッシャ・センサは、エア・タンク内のエア圧を検出し、その信号をECUに入力している",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "その信号をECUに入力している",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.09"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "プロテクション・バルブを作動させて基準車高に調整する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "耐久性はダイヤフラム型より劣る",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q19.12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "原文の表記「・」",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q19.09",
+        "q19.12"
+      ],
+      "kind": "compare",
+      "title": "エアサスペンション",
+      "rows": [
+        [
+          "2",
+          "レバー角で車高の変化を検出する"
+        ],
+        [
+          "4",
+          "反転する構造はダイヤフラム型で、ベローズ型の説明ではない"
+        ]
+      ],
+      "active": {
+        "q19.09": 0,
+        "q19.12": 1
+      }
+    }
+  ]
+}

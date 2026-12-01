@@ -1,0 +1,239 @@
+{
+  "question_id": "ip-2022cbt-am-q45",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2022r04_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2022r04_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "ブラックボックステストに関する記述として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "プログラムの全ての分岐についてテストする。"
+      },
+      {
+        "label_official": "イ",
+        "text": "プログラムの全ての命令についてテストする。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "プログラムの内部構造に基づいてテストする。"
+      },
+      {
+        "label_official": "エ",
+        "text": "プログラムの入力と出力に着目してテストする。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "ブラックボックステストに関する記述として、適切なものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q45.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問45。ブラックボックステスト。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q45.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ブラックボックステストに関する記述として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q45.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、プログラムの全ての分岐についてテストする。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q45.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、プログラムの全ての命令についてテストする。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q45.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、プログラムの内部構造に基づいてテストする。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q45.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、プログラムの入力と出力に着目してテストする。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q45.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ブラックボックステストに関する記述として、適切なものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q45.08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。プログラムの入力と出力に着目してテストする。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q45.09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、プログラムの入力と出力に着目してテストする、という内容でした。仕様が定める入力を与え、得られた出力が期待どおりかを確認します。テストを組み立てる際に、内部の命令や分岐を知る必要はありません。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q45.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、プログラムの全ての分岐についてテストする、という内容でした。各分岐を実行したかを確認するには、プログラムの分岐の構造を知る必要があります。内部構造を調べるホワイトボックステストの観点です。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q45.11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、プログラムの全ての命令についてテストする、という内容でした。どの命令を実行したかを確かめるのは、コードの内部を観察する方法です。外部からの入力と出力を比較するブラックボックステストとは異なります。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q45.12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、プログラムの内部構造に基づいてテストする、という内容でした。制御の流れや内部の構造を基にするのはホワイトボックステストです。ブラックボックステストで根拠となるのは、外部仕様です。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q45.13",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "具体的には、与えられた入力に対して期待通りの出力が得られるかどうかに着目して検証します。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "プログラムの全ての分岐についてテストする",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q45.10"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "プログラムの全ての命令についてテストする",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q45.11"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "プログラムの内部構造に基づいてテストする",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q45.12"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "プログラムの入力と出力に着目してテストする",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q45.09"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q45.09",
+        "q45.10",
+        "q45.11",
+        "q45.12"
+      ],
+      "kind": "compare",
+      "title": "ブラックボックステスト",
+      "rows": [
+        [
+          "エ",
+          "仕様が定める入力を与え、得られた出力が期待どおりかを確認します"
+        ],
+        [
+          "ア",
+          "各分岐を実行したかを確認するには、プログラムの分岐の構造を知る必要があります"
+        ],
+        [
+          "イ",
+          "どの命令を実行したかを確かめるのは、コードの内部を観察する方法です"
+        ],
+        [
+          "ウ",
+          "制御の流れや内部の構造を基にするのはホワイトボックステストです"
+        ]
+      ],
+      "active": {
+        "q45.09": 0,
+        "q45.10": 1,
+        "q45.11": 2,
+        "q45.12": 3
+      }
+    }
+  ]
+}

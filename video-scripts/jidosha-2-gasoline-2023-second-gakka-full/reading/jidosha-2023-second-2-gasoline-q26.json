@@ -1,0 +1,244 @@
+{
+  "question_id": "jidosha-2023-second-2-gasoline-q26",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2023/20240324_2g.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2023/20240324_kai.pdf"
+  },
+  "original": {
+    "prompt": "SRSエアバッグに関する記述として、適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "車両の変形量が規定値を超えた場合に作動する構造となっている。"
+      },
+      {
+        "label_official": "2",
+        "text": "エアバッグ・アセンブリの交換時は、必ず新品を使用し、他の車で使用したものは絶対に使用しない。"
+      },
+      {
+        "label_official": "3",
+        "text": "エアバッグ・アセンブリの点検をするときは、誤作動を防止するため、抵抗測定は短時間で行う。"
+      },
+      {
+        "label_official": "4",
+        "text": "インフレータは、電気点火装置（スクイブ）、着火剤、ガス発生剤、ケーブル・リール、フィルタなどを金属の容器に収納している。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "SRSエアバッグについて。適切なものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q26.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問26。SRSエアバッグ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q26.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "SRSエアバッグに関する記述として、適切なものは次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q26.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、車両の変形量が規定値を超えた場合に作動する構造となっている。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q26.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、エアバッグ、アセンブリの交換時は、必ず新品を使用し、他の車で使用したものは絶対に使用しない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q26.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、エアバッグ、アセンブリの点検をするときは、誤作動を防止するため、抵抗測定は短時間で行う。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q26.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、インフレータは、電気点火装置、スクイブ、着火剤、ガス発生剤、ケーブル、リール、フィルタなどを金属の容器に収納している。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q26.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "SRSエアバッグについて。適切なものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q26.08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。エアバッグ、アセンブリの交換時は、必ず新品を使用し、他の車で使用したものは絶対に使用しない。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q26.09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、エアバッグ、アセンブリの交換時は、必ず新品を使用し、他の車で使用したものは絶対に使用しない、という内容でした。未展開の中古品でも保管や衝撃の履歴が分からないため、交換には指定の新品を用いる。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q26.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、車両の変形量が規定値を超えた場合に作動する構造となっている、という内容でした。SRSは衝突センサなどで検出した衝撃や減速度を基に作動を判断する。車体変形量を直接測って作動させるものではない。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "q26.11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、エアバッグ、アセンブリの点検をするときは、誤作動を防止するため、抵抗測定は短時間で行う、という内容でした。スクイブ端子の抵抗を測ると計器の電流で誤作動するおそれがあるため、時間の長短にかかわらず直接測定しない。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q26.12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、フィルタなどを金属の容器に収納している、という内容でした。ケーブル、リールは回転するステアリングと車体配線の接続を保つ部品で、インフレータの容器には入っていない。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q26.13",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "未展開の中古品でも保管や衝撃の履歴が分からないため、交換には指定の新品を用いる。",
+      "transform_codes": [],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "車両の変形量が規定値を超えた場合に作動する構造となっている",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q26.10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "エアバッグ・アセンブリの交換時は、必ず新品を使用し、他の車で使用したものは絶対に使用しない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q26.09"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "エアバッグ・アセンブリの点検をするときは、誤作動を防止するため、抵抗測定は短時間で行う",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q26.11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "フィルタなどを金属の容器に収納している",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q26.12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "原文の表記「・」",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q26.09",
+        "q26.10"
+      ],
+      "kind": "compare",
+      "title": "SRSエアバッグ",
+      "rows": [
+        [
+          "2",
+          "未展開の中古品でも保管や衝撃の履歴が分からないため、交換には指定の新品を用いる"
+        ],
+        [
+          "1",
+          "SRSは衝突センサなどで検出した衝撃や減速度を基に作動を判断する"
+        ]
+      ],
+      "active": {
+        "q26.09": 0,
+        "q26.10": 1
+      }
+    }
+  ]
+}
