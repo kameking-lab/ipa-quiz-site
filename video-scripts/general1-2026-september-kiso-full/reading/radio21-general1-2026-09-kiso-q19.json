@@ -1,0 +1,250 @@
+{
+  "question_id": "radio21-general1-2026-09-kiso-q19",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kakomon-ai.jp/exam-library/nichimu/general1/2026-09/sogo-tu-1-kiso.pdf",
+    "answer_url": "https://www.kakomon-ai.jp/exam-library/nichimu/general1/2026-09/sogo-tu-1-kiso-kaito.pdf"
+  },
+  "original": {
+    "prompt": "スイッチ SW が a 側のとき、直流電圧計 V の指示値は100 V、b 側のときは40 Vだった。抵抗 R_X の正しい値を選べ。電圧計の内部抵抗は50 kΩ、電源の内部抵抗は零とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "180 kΩ"
+      },
+      {
+        "label_official": "2",
+        "text": "150 kΩ"
+      },
+      {
+        "label_official": "3",
+        "text": "120 kΩ"
+      },
+      {
+        "label_official": "4",
+        "text": "110 kΩ"
+      },
+      {
+        "label_official": "5",
+        "text": "90 kΩ"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "二つの指示値と電圧計の内部抵抗から、未知の抵抗の正しい値はどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問エーの十九。直流電圧計の内部抵抗。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-3",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "エー側では既知の三十キロオーム、ビー側では未知の抵抗が、それぞれ電源と電圧計に直列につながります。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-4",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "スイッチがエー側のとき、直流電圧計の指示値は百ボルト、ビー側のときは四十ボルトでした。未知の抵抗、アールの添字エックスの正しい値を選んでください。電圧計の内部抵抗は五十キロオーム、電源の内部抵抗はゼロとします。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番、百八十、キロオーム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番、百五十、キロオーム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番、百二十、キロオーム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番、百十、キロオーム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "五番、九十、キロオーム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "二つの指示値と電圧計の内部抵抗から、未知の抵抗の正しい値はどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-11",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は二番。百五十、キロオームです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "エー側では百ボルトを五十キロオームで割った二ミリアンペアが流れ、三十キロオームに六十ボルトかかります。電源は百六十ボルトです。ビー側では四十ボルトを五十キロオームで割ったゼロ点八ミリアンペアが流れます。未知抵抗には百二十ボルトかかるので、抵抗は百五十キロオームです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "電圧計の内部抵抗にも、直列に流れる電流に応じた電圧がかかります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "180 kΩ",
+      "error_span": "180 kΩ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "150 kΩ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "120 kΩ",
+      "error_span": "120 kΩ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "110 kΩ",
+      "error_span": "110 kΩ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "90 kΩ",
+      "error_span": "90 kΩ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "スイッチ SW が a 側のとき、直流電圧計 V の指示値は100 V、b 側のときは40 Vだった。抵抗 R_X の正しい値を選べ。電圧計の内部抵抗は50 kΩ、電源の内部抵抗は零とする。",
+      "meaning": "問題文に含まれる式・単位",
+      "reading": "スイッチがエー側のとき、直流電圧計の指示値は百ボルト、ビー側のときは四十ボルトでした。未知の抵抗、アールの添字エックスの正しい値を選んでください。電圧計の内部抵抗は五十キロオーム、電源の内部抵抗はゼロとします。"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "source_url": "/questions/general1/2026/radio21-general1-2026-09-kiso-q19-source-p05.png"
+    }
+  ]
+}
