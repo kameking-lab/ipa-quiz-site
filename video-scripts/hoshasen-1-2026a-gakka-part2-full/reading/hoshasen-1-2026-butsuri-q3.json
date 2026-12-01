@@ -1,0 +1,362 @@
+{
+  "question_id": "hoshasen-1-2026-butsuri-q3",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.nustec.or.jp/syunin/pdf/R08_1_butsuri.pdf#page=2",
+    "answer_url": "https://www.nustec.or.jp/syunin/pdf/R08_1seitou.pdf#page=3"
+  },
+  "original": {
+    "prompt": "次の粒子のうち、運動エネルギーの最も高いものはどれか。ただし、電子、中性子、ヘリウム原子核の質量を、それぞれ9.11×10⁻³¹ kg、1.67×10⁻²⁷ kg、6.64×10⁻²⁷ kgとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "50 keVのX線で生ずる光電子"
+      },
+      {
+        "label_official": "2",
+        "text": "速度2200 km・s⁻¹の中性子"
+      },
+      {
+        "label_official": "3",
+        "text": "速度1550 km・s⁻¹のα粒子"
+      },
+      {
+        "label_official": "4",
+        "text": "50 kVの電圧で加速された電子"
+      },
+      {
+        "label_official": "5",
+        "text": "30 kVの電圧で加速されたヘリウムの原子核"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "次の粒子のうち、運動エネルギーの最も高いものはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問3。運動エネルギー。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の粒子のうち、運動エネルギーの最も高いものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ただし、電子、中性子、ヘリウム原子核の質量を、それぞれ9.11かける10のマイナス31乗キログラム、1.67かける10のマイナス27乗キログラム、6.64かける10のマイナス27乗キログラムとする。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。50キロ電子ボルトのエックス線で生ずる光電子。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。速度2200キロメートル毎秒の中性子。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。速度1550キロメートル毎秒のアルファ粒子。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。50キロボルトの電圧で加速された電子。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。30キロボルトの電圧で加速されたヘリウムの原子核。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "次の粒子のうち、運動エネルギーの最も高いものはどれか。一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。30キロボルトの電圧で加速されたヘリウムの原子核です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "加速電圧によるエネルギーはキュー、ブイ、低速粒子の運動エネルギーはエム、ブイの2乗割る2。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。光電子の運動エネルギーは光子エネルギーから結合エネルギーを引くので50キロ電子ボルト以下。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。エム、ブイの2乗割る2約4.04かける10のマイナス15乗ジェー約25キロ電子ボルト。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。エム、ブイの2乗割る2約7.98かける10のマイナス15乗ジェー約50キロ電子ボルト。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。電荷の大きさがイーなので電子ボルトイコール50キロ電子ボルト。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s16",
+      "role": "summary",
+      "source_ref": "choices[5]",
+      "say": "順に50キロ電子ボルト以下、約25、約50、50、60キロ電子ボルトとなります。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "50 keVのX線で生ずる光電子",
+      "error_span": "50 keVのX線で生ずる光電子",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "速度2200 km・s⁻¹の中性子",
+      "error_span": "速度2200 km・s⁻¹の中性子",
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "速度1550 km・s⁻¹のα粒子",
+      "error_span": "速度1550 km・s⁻¹のα粒子",
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "50 kVの電圧で加速された電子",
+      "error_span": "50 kVの電圧で加速された電子",
+      "reason_mode": "brief",
+      "covered_by": "s15"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "30 kVの電圧で加速されたヘリウムの原子核",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "kg",
+      "meaning": "物理量の単位",
+      "reading": "キログラム"
+    },
+    {
+      "literal": "⁻³¹",
+      "meaning": "式・化学式の記号",
+      "reading": "のマイナス31乗"
+    },
+    {
+      "literal": "⁻²⁷",
+      "meaning": "式・化学式の記号",
+      "reading": "のマイナス27乗"
+    },
+    {
+      "literal": "×",
+      "meaning": "式・化学式の記号",
+      "reading": "かける"
+    },
+    {
+      "literal": "keV",
+      "meaning": "物理量の単位",
+      "reading": "キロ電子ボルト"
+    },
+    {
+      "literal": "X",
+      "meaning": "英字・変数",
+      "reading": "エックス"
+    },
+    {
+      "literal": "km・s⁻¹",
+      "meaning": "単位とその指数",
+      "reading": "キロメートル毎秒"
+    },
+    {
+      "literal": "α",
+      "meaning": "式・化学式の記号",
+      "reading": "アルファ"
+    },
+    {
+      "literal": "kV",
+      "meaning": "物理量の単位",
+      "reading": "キロボルト"
+    },
+    {
+      "literal": "²",
+      "meaning": "式・化学式の記号",
+      "reading": "の2乗"
+    },
+    {
+      "literal": "qV",
+      "meaning": "英字・変数",
+      "reading": "キュー、ブイ"
+    },
+    {
+      "literal": "mv",
+      "meaning": "英字・変数",
+      "reading": "エム、ブイ"
+    },
+    {
+      "literal": "/",
+      "meaning": "式・化学式の記号",
+      "reading": "割る"
+    },
+    {
+      "literal": "⁻¹⁵",
+      "meaning": "式・化学式の記号",
+      "reading": "のマイナス15乗"
+    },
+    {
+      "literal": "J",
+      "meaning": "英字・変数",
+      "reading": "ジェー"
+    },
+    {
+      "literal": "≈",
+      "meaning": "式・化学式の記号",
+      "reading": "約"
+    },
+    {
+      "literal": "eV",
+      "meaning": "物理量の単位",
+      "reading": "電子ボルト"
+    },
+    {
+      "literal": "e",
+      "meaning": "英字・変数",
+      "reading": "イー"
+    },
+    {
+      "literal": "=",
+      "meaning": "式・化学式の記号",
+      "reading": "イコール"
+    }
+  ]
+}

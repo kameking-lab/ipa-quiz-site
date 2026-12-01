@@ -1,0 +1,290 @@
+{
+  "question_id": "hoshasen-1-2026-butsuri-q21",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.nustec.or.jp/syunin/pdf/R08_1_butsuri.pdf#page=8",
+    "answer_url": "https://www.nustec.or.jp/syunin/pdf/R08_1seitou.pdf#page=3"
+  },
+  "original": {
+    "prompt": "次の放射線のうち、水中に入射すると0.50 MeV以上のエネルギーの光子が生じるものの正しい組合せはどれか。\nA 熱中性子\nB 0.20 MeVの陽電子\nC 0.70 MeVの電子\nD 1.0 MeVのX線",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ABCのみ"
+      },
+      {
+        "label_official": "2",
+        "text": "ABDのみ"
+      },
+      {
+        "label_official": "3",
+        "text": "ACDのみ"
+      },
+      {
+        "label_official": "4",
+        "text": "BCDのみ"
+      },
+      {
+        "label_official": "5",
+        "text": "ABCDすべて"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "水中で0.50メガ電子ボルト以上の光子を生じる放射線の組合せを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問21。放射線と水の相互作用。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の放射線のうち、水中に入射すると0.50メガ電子ボルト以上のエネルギーの光子が生じるものの正しい組合せはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "記述エー。熱中性子。記述ビー。0.20メガ電子ボルトの陽電子。記述シー。0.70メガ電子ボルトの電子。記述ディー。1.0メガ電子ボルトのエックス線。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エー、ビー、シーのみ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エー、ビー、ディーのみ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エー、シー、ディーのみ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ビー、シー、ディーのみ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エー、ビー、シー、ディーすべて。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "水中で0.50メガ電子ボルト以上の光子を生じる放射線の組合せを一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。エー、ビー、シー、ディーすべてです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "正しい記述はエー・ビー・シー・ディー。エー、水素による中性子捕獲で約2.22メガ電子ボルトのガンマ線を生じる。ビー、停止した陽電子も対消滅により約0.511メガ電子ボルトの光子を生じます。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s12",
+      "role": "summary",
+      "source_ref": "choices[5]",
+      "say": "シー、制動放射では入射運動エネルギー0.70メガ電子ボルトまでの光子を生じ得る。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ABCのみ",
+      "error_span": "ABCのみ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ABDのみ",
+      "error_span": "ABDのみ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ACDのみ",
+      "error_span": "ACDのみ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "BCDのみ",
+      "error_span": "BCDのみ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "ABCDすべて",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "MeV",
+      "meaning": "物理量の単位",
+      "reading": "メガ電子ボルト"
+    },
+    {
+      "literal": "A ",
+      "meaning": "識別記号",
+      "reading": "記述エー。"
+    },
+    {
+      "literal": "B ",
+      "meaning": "識別記号",
+      "reading": "記述ビー。"
+    },
+    {
+      "literal": "C ",
+      "meaning": "識別記号",
+      "reading": "記述シー。"
+    },
+    {
+      "literal": "D ",
+      "meaning": "識別記号",
+      "reading": "記述ディー。"
+    },
+    {
+      "literal": "X",
+      "meaning": "英字・変数",
+      "reading": "エックス"
+    },
+    {
+      "literal": "ABC",
+      "meaning": "識別記号",
+      "reading": "エー、ビー、シー"
+    },
+    {
+      "literal": "ABD",
+      "meaning": "識別記号",
+      "reading": "エー、ビー、ディー"
+    },
+    {
+      "literal": "ACD",
+      "meaning": "識別記号",
+      "reading": "エー、シー、ディー"
+    },
+    {
+      "literal": "BCD",
+      "meaning": "識別記号",
+      "reading": "ビー、シー、ディー"
+    },
+    {
+      "literal": "ABCD",
+      "meaning": "識別記号",
+      "reading": "エー、ビー、シー、ディー"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字・変数",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字・変数",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字・変数",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "英字・変数",
+      "reading": "ディー"
+    },
+    {
+      "literal": "γ",
+      "meaning": "式・化学式の記号",
+      "reading": "ガンマ"
+    }
+  ]
+}

@@ -1,0 +1,340 @@
+{
+  "question_id": "hoshasen-1-2026-kagaku-q3",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.nustec.or.jp/syunin/pdf/R08_1_kagaku.pdf#page=2",
+    "answer_url": "https://www.nustec.or.jp/syunin/pdf/R08_1seitou.pdf#page=4"
+  },
+  "original": {
+    "prompt": "³⁵Sのとりうる最大の比放射能 [Bq・g⁻¹] として最も近い値は、次のうちどれか。ただし、³⁵Sの半減期とモル質量はそれぞれ87日と35 g・mol⁻¹とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1.6×10¹³"
+      },
+      {
+        "label_official": "2",
+        "text": "1.4×10¹⁴"
+      },
+      {
+        "label_official": "3",
+        "text": "1.6×10¹⁵"
+      },
+      {
+        "label_official": "4",
+        "text": "1.4×10²⁰"
+      },
+      {
+        "label_official": "5",
+        "text": "1.7×10²⁵"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "比放射能について、最も近いものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問3。比放射能。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "硫黄35のとりうる最大の比放射能、ベクレル毎グラム、として最も近い値は、次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ただし、硫黄35の半減期とモル質量はそれぞれ87日と35グラム毎モルとする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1.6かける10の13乗。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。1.4かける10の14乗。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。1.6かける10の15乗。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。1.4かける10の20乗。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。1.7かける10の25乗。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "比放射能について、最も近いものを一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。1.6かける10の15乗です。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "最大比放射能は安定担体を含まず全原子が放射性核種のときのアンペア毎メートルイコールラムダエヌ添字エー割るエム。",
+      "transform_codes": [
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。半減期を秒に換算すると最大比放射能は約1.6かける10の15乗ベクレル毎グラムで、この値は約100分の1。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。半減期を日から秒へ換算しないと著しく過大となります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。1グラム中の原子数約1.7かける10の22乗に毎秒の壊変定数を掛ける必要があり、この値は過大。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "半減期87日を秒に直して求める。",
+      "transform_codes": [],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1.6×10¹³",
+      "error_span": "1.6×10¹³",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "1.4×10¹⁴",
+      "error_span": "1.4×10¹⁴",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "1.6×10¹⁵",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "1.4×10²⁰",
+      "error_span": "1.4×10²⁰",
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "1.7×10²⁵",
+      "error_span": "1.7×10²⁵",
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "³⁵S",
+      "meaning": "核種の元素と質量数",
+      "reading": "硫黄35"
+    },
+    {
+      "literal": "Bq・g⁻¹",
+      "meaning": "単位とその指数",
+      "reading": "ベクレル毎グラム"
+    },
+    {
+      "literal": "g・mol⁻¹",
+      "meaning": "単位とその指数",
+      "reading": "グラム毎モル"
+    },
+    {
+      "literal": "¹³",
+      "meaning": "式・化学式の記号",
+      "reading": "の13乗"
+    },
+    {
+      "literal": "×",
+      "meaning": "式・化学式の記号",
+      "reading": "かける"
+    },
+    {
+      "literal": "¹⁴",
+      "meaning": "式・化学式の記号",
+      "reading": "の14乗"
+    },
+    {
+      "literal": "¹⁵",
+      "meaning": "式・化学式の記号",
+      "reading": "の15乗"
+    },
+    {
+      "literal": "²⁰",
+      "meaning": "式・化学式の記号",
+      "reading": "の20乗"
+    },
+    {
+      "literal": "²⁵",
+      "meaning": "式・化学式の記号",
+      "reading": "の25乗"
+    },
+    {
+      "literal": "A/m",
+      "meaning": "単位とその指数",
+      "reading": "アンペア毎メートル"
+    },
+    {
+      "literal": "N",
+      "meaning": "英字・変数",
+      "reading": "エヌ"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字・変数",
+      "reading": "エー"
+    },
+    {
+      "literal": "M",
+      "meaning": "英字・変数",
+      "reading": "エム"
+    },
+    {
+      "literal": "λ",
+      "meaning": "式・化学式の記号",
+      "reading": "ラムダ"
+    },
+    {
+      "literal": "=",
+      "meaning": "式・化学式の記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "/",
+      "meaning": "式・化学式の記号",
+      "reading": "割る"
+    },
+    {
+      "literal": "Bq/g",
+      "meaning": "単位とその指数",
+      "reading": "ベクレル毎グラム"
+    },
+    {
+      "literal": "g",
+      "meaning": "物理量の単位",
+      "reading": "グラム"
+    },
+    {
+      "literal": "²²",
+      "meaning": "式・化学式の記号",
+      "reading": "の22乗"
+    }
+  ]
+}

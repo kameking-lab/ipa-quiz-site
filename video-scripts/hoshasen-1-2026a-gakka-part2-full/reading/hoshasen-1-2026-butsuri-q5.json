@@ -1,0 +1,279 @@
+{
+  "question_id": "hoshasen-1-2026-butsuri-q5",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.nustec.or.jp/syunin/pdf/R08_1_butsuri.pdf#page=3",
+    "answer_url": "https://www.nustec.or.jp/syunin/pdf/R08_1seitou.pdf#page=3"
+  },
+  "original": {
+    "prompt": "⁵⁹Co原子核の核子1個当たりの結合エネルギーは、水素原子における電子の結合エネルギーの何倍の大きさに当たるかについて、最も近い値は次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "10²"
+      },
+      {
+        "label_official": "2",
+        "text": "10⁴"
+      },
+      {
+        "label_official": "3",
+        "text": "10⁶"
+      },
+      {
+        "label_official": "4",
+        "text": "10⁸"
+      },
+      {
+        "label_official": "5",
+        "text": "10¹²"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "結合エネルギーについて、最も近いものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問5。結合エネルギー。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "コバルト59原子核の核子1個当たりの結合エネルギーは、水素原子における電子の結合エネルギーの何倍の大きさに当たるかについて、最も近い値は次のうちどれか。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。10の2乗。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。10の4乗。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。10の6乗。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。10の8乗。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。10の12乗。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "結合エネルギーについて、最も近いものを一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。10の6乗です。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "コバルト59付近の核子当たり結合エネルギーは約8から9メガ電子ボルト。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。核子の結合はメガ電子ボルト程度であり、電子の電子ボルト程度との差は100倍よりはるかに大きい。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。メガ電子ボルトと電子ボルトの換算は10の6乗倍であり、10の12乗倍ではありません。",
+      "transform_codes": [
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "水素基底状態の13.6電子ボルトで割ると約6.5かける10の5乗となります。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "10²",
+      "error_span": "10²",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "10⁴",
+      "error_span": "10⁴",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "10⁶",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "10⁸",
+      "error_span": "10⁸",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "10¹²",
+      "error_span": "10¹²",
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "⁵⁹Co",
+      "meaning": "核種の元素と質量数",
+      "reading": "コバルト59"
+    },
+    {
+      "literal": "²",
+      "meaning": "式・化学式の記号",
+      "reading": "の2乗"
+    },
+    {
+      "literal": "⁴",
+      "meaning": "式・化学式の記号",
+      "reading": "の4乗"
+    },
+    {
+      "literal": "⁶",
+      "meaning": "式・化学式の記号",
+      "reading": "の6乗"
+    },
+    {
+      "literal": "⁸",
+      "meaning": "式・化学式の記号",
+      "reading": "の8乗"
+    },
+    {
+      "literal": "¹²",
+      "meaning": "式・化学式の記号",
+      "reading": "の12乗"
+    },
+    {
+      "literal": "MeV",
+      "meaning": "物理量の単位",
+      "reading": "メガ電子ボルト"
+    },
+    {
+      "literal": "〜",
+      "meaning": "数値、単位又は核種",
+      "reading": "から"
+    },
+    {
+      "literal": "eV",
+      "meaning": "物理量の単位",
+      "reading": "電子ボルト"
+    },
+    {
+      "literal": "⁵",
+      "meaning": "式・化学式の記号",
+      "reading": "の5乗"
+    },
+    {
+      "literal": "×",
+      "meaning": "式・化学式の記号",
+      "reading": "かける"
+    }
+  ]
+}

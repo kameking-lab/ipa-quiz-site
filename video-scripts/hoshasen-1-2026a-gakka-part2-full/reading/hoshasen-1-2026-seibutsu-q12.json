@@ -1,0 +1,240 @@
+{
+  "question_id": "hoshasen-1-2026-seibutsu-q12",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.nustec.or.jp/syunin/pdf/R08_1_seibutsu.pdf#page=6",
+    "answer_url": "https://www.nustec.or.jp/syunin/pdf/R08_1seitou.pdf#page=5"
+  },
+  "original": {
+    "prompt": "物理的半減期が8日の放射性核種が体内に取り込まれたとする。8日後に体内の放射能が16分の1に減少していたとき、生物学的半減期［日］として最も近い値は次のうちどれか。\n",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "2.0"
+      },
+      {
+        "label_official": "2",
+        "text": "2.7"
+      },
+      {
+        "label_official": "3",
+        "text": "8.0"
+      },
+      {
+        "label_official": "4",
+        "text": "16.0"
+      },
+      {
+        "label_official": "5",
+        "text": "24.0"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "実効半減期について、最も近いものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問12。実効半減期。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "物理的半減期が8日の放射性核種が体内に取り込まれたとする。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "8日後に体内の放射能が16分の1に減少していたとき、生物学的半減期、日、として最も近い値は次のうちどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。2.0。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。2.7。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。8.0。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。16.0。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。24.0。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "実効半減期について、最も近いものを一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。2.7です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "16分の1は4半減期分なので実効半減期は8割る4イコール2日。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "1割るティー、添字イーエフエフイコール1割るティー、添字ピーエイチワイエスプラス1割るティー、添字ビーアイオーより1割るティー、添字ビーアイオーイコール1割る2マイナス1割る8イコール3割る8、ティー、添字ビーアイオーイコール8割る3約2.7日。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "2.0",
+      "error_span": "2.0",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "2.7",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "8.0",
+      "error_span": "8.0",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "16.0",
+      "error_span": "16.0",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "24.0",
+      "error_span": "24.0",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "=",
+      "meaning": "式・化学式の記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "/",
+      "meaning": "式・化学式の記号",
+      "reading": "割る"
+    },
+    {
+      "literal": "T_eff",
+      "meaning": "式・化学式の記号",
+      "reading": "ティー、添字イーエフエフ"
+    },
+    {
+      "literal": "T_phys",
+      "meaning": "式・化学式の記号",
+      "reading": "ティー、添字ピーエイチワイエス"
+    },
+    {
+      "literal": "T_bio",
+      "meaning": "式・化学式の記号",
+      "reading": "ティー、添字ビーアイオー"
+    },
+    {
+      "literal": "+",
+      "meaning": "式・化学式の記号",
+      "reading": "プラス"
+    },
+    {
+      "literal": "−",
+      "meaning": "式・化学式の記号",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "≈",
+      "meaning": "式・化学式の記号",
+      "reading": "約"
+    }
+  ]
+}

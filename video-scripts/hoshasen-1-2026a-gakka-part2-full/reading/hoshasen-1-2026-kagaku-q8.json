@@ -1,0 +1,337 @@
+{
+  "question_id": "hoshasen-1-2026-kagaku-q8",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.nustec.or.jp/syunin/pdf/R08_1_kagaku.pdf#page=4",
+    "answer_url": "https://www.nustec.or.jp/syunin/pdf/R08_1seitou.pdf#page=4"
+  },
+  "original": {
+    "prompt": "半減期20分の放射性核種を以下の照射時間で製造し、冷却時間後に使用する場合に、使用する時点の放射能が大きい順に並んでいるものは、次のうちどれか。ただし、照射時間以外の製造に関わる照射条件は全て同じとする。\nA 照射時間20分・冷却時間10分\nB 照射時間40分・冷却時間20分\nC 照射時間60分・冷却時間40分",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "A＞B＞C"
+      },
+      {
+        "label_official": "2",
+        "text": "A＞C＞B"
+      },
+      {
+        "label_official": "3",
+        "text": "B＞A＞C"
+      },
+      {
+        "label_official": "4",
+        "text": "B＞C＞A"
+      },
+      {
+        "label_official": "5",
+        "text": "C＞A＞B"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "使用時の放射能が大きい順に並んだものを一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問8。照射と冷却。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "半減期20分の放射性核種を以下の照射時間で製造し、冷却時間後に使用する場合に、使用する時点の放射能が大きい順に並んでいるものは、次のうちどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ただし、照射時間以外の製造に関わる照射条件は全て同じとする。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "記述エー。照射時間20分・冷却時間10分。記述ビー。照射時間40分・冷却時間20分。記述シー。照射時間60分・冷却時間40分。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーより大きいビーより大きいシー。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エーより大きいシーより大きいビー。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ビーより大きいエーより大きいシー。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ビーより大きいシーより大きいエー。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。シーより大きいエーより大きいビー。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "使用時の放射能が大きい順に並んだものを一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。ビーより大きいエーより大きいシーです。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "一定生成率の照射で飽和への成長は1マイナスイーの、括弧、マイナスラムダティー、括弧閉じ、乗、冷却でイーの、括弧、マイナスラムダエス、括弧閉じ、乗を掛ける。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。飽和放射能に対する割合はエー約0.354、ビー0.375、シー0.219で、ビーがエーを少し上回る。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。シーは長い冷却で0.219まで下がり、ビーより低い。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。シーは約0.219でエー約0.354より低い。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。照射時間だけでは決まらず、シーの40分冷却による減衰を含めると最小。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s17",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "共通の飽和放射能を除いて比較するとエーイコール0.5割る平方根2、ビーイコール0.75割る2、シーイコール0.875割る4となります。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "A＞B＞C",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "A＞C＞B",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "B＞A＞C",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "B＞C＞A",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s15"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "C＞A＞B",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s16"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A ",
+      "meaning": "識別記号",
+      "reading": "記述エー。"
+    },
+    {
+      "literal": "B ",
+      "meaning": "識別記号",
+      "reading": "記述ビー。"
+    },
+    {
+      "literal": "C ",
+      "meaning": "識別記号",
+      "reading": "記述シー。"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字・変数",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字・変数",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字・変数",
+      "reading": "シー"
+    },
+    {
+      "literal": ">",
+      "meaning": "式・化学式の記号",
+      "reading": "より大きい"
+    },
+    {
+      "literal": "e",
+      "meaning": "英字・変数",
+      "reading": "イー"
+    },
+    {
+      "literal": "t",
+      "meaning": "英字・変数",
+      "reading": "ティー"
+    },
+    {
+      "literal": "s",
+      "meaning": "英字・変数",
+      "reading": "エス"
+    },
+    {
+      "literal": "λ",
+      "meaning": "式・化学式の記号",
+      "reading": "ラムダ"
+    },
+    {
+      "literal": "−",
+      "meaning": "式・化学式の記号",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "=",
+      "meaning": "式・化学式の記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "/",
+      "meaning": "式・化学式の記号",
+      "reading": "割る"
+    },
+    {
+      "literal": "√",
+      "meaning": "式・化学式の記号",
+      "reading": "平方根"
+    }
+  ]
+}

@@ -1,0 +1,315 @@
+{
+  "question_id": "hoshasen-1-2026-seibutsu-q11",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.nustec.or.jp/syunin/pdf/R08_1_seibutsu.pdf#page=6",
+    "answer_url": "https://www.nustec.or.jp/syunin/pdf/R08_1seitou.pdf#page=5"
+  },
+  "original": {
+    "prompt": "次の記述のうち、過去のデータから放射線が発がんに関係した例として正しいものの組合せはどれか。\nA チョルノービリ（チェルノブイリ）原発事故により放出された¹³¹Iの内部被ばくによる小児甲状腺がんの発症\nB ウラン鉱山の鉱夫における肺がんの発症\nC 結核患者における胸部X線撮影による肺がんの発症\nD 頭部白癬症患者におけるX線照射による甲状腺がんの発症",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ABCのみ"
+      },
+      {
+        "label_official": "2",
+        "text": "ABDのみ"
+      },
+      {
+        "label_official": "3",
+        "text": "ACDのみ"
+      },
+      {
+        "label_official": "4",
+        "text": "BCDのみ"
+      },
+      {
+        "label_official": "5",
+        "text": "ABCDすべて"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "次の記述のうち、過去のデータから放射線が発がんに関係した例として正しいものの組合せはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問11。放射線発がんの事例。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述のうち、過去のデータから放射線が発がんに関係した例として正しいものの組合せはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "記述エー。チョルノービリ、チェルノブイリ、原発事故により放出されたヨウ素131の内部被ばくによる小児甲状腺がんの発症。記述ビー。ウラン鉱山の鉱夫における肺がんの発症。記述シー。結核患者における胸部エックス線撮影による肺がんの発症。記述ディー。頭部白癬症患者におけるエックス線照射による甲状腺がんの発症。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エー、ビー、シーのみ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エー、ビー、ディーのみ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エー、シー、ディーのみ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ビー、シー、ディーのみ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エー、ビー、シー、ディーすべて。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "次の記述のうち、過去のデータから放射線が発がんに関係した例として正しいものの組合せはどれか。一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。エー、ビー、ディーのみです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "エー、事故後の小児甲状腺がんと放射性ヨウ素の関連が確認されている。ビー、ラドンおよびその壊変生成物による肺へのアルファ線被ばくが関与する。シー、誤り。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。結核患者の反復透視では乳がんが代表例。正しいディーが不足します。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。ディー、頭部照射に伴う甲状腺被ばく後の甲状腺がん増加が知られる。正しいビーが不足します。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。誤った組合せ。正しいエーが不足します。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "この設問の胸部エックス線撮影による肺がんは確立した事例ではありません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ABCのみ",
+      "error_span": "ABCのみ",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "ABDのみ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ACDのみ",
+      "error_span": "ACDのみ",
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "BCDのみ",
+      "error_span": "BCDのみ",
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ABCDすべて",
+      "error_span": "ABCDすべて",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A ",
+      "meaning": "識別記号",
+      "reading": "記述エー。"
+    },
+    {
+      "literal": "B ",
+      "meaning": "識別記号",
+      "reading": "記述ビー。"
+    },
+    {
+      "literal": "C ",
+      "meaning": "識別記号",
+      "reading": "記述シー。"
+    },
+    {
+      "literal": "D ",
+      "meaning": "識別記号",
+      "reading": "記述ディー。"
+    },
+    {
+      "literal": "¹³¹I",
+      "meaning": "核種の元素と質量数",
+      "reading": "ヨウ素131"
+    },
+    {
+      "literal": "X",
+      "meaning": "英字・変数",
+      "reading": "エックス"
+    },
+    {
+      "literal": "ABC",
+      "meaning": "識別記号",
+      "reading": "エー、ビー、シー"
+    },
+    {
+      "literal": "ABD",
+      "meaning": "識別記号",
+      "reading": "エー、ビー、ディー"
+    },
+    {
+      "literal": "ACD",
+      "meaning": "識別記号",
+      "reading": "エー、シー、ディー"
+    },
+    {
+      "literal": "BCD",
+      "meaning": "識別記号",
+      "reading": "ビー、シー、ディー"
+    },
+    {
+      "literal": "ABCD",
+      "meaning": "識別記号",
+      "reading": "エー、ビー、シー、ディー"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字・変数",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字・変数",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字・変数",
+      "reading": "シー"
+    },
+    {
+      "literal": "α",
+      "meaning": "式・化学式の記号",
+      "reading": "アルファ"
+    },
+    {
+      "literal": "D",
+      "meaning": "英字・変数",
+      "reading": "ディー"
+    }
+  ]
+}
