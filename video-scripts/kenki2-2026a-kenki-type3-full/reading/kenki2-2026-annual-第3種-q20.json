@@ -176,7 +176,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は一番。千五百平方メートル毎時です。",
+      "say": "正解は一番。一時間で敷きならしが仕上がる面積は千五百平方メートルです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "まず時速五キロメートルを一時間当たり五千メートルに直します。作業幅三メートルと作業効率〇点六を掛けると九千平方メートルです。同じ箇所を六回ならすので、六で割ると千五百平方メートルです。",
+      "say": "一番の千五百平方メートル毎時を計算します。条件は、刃の幅が三メートル、速度は時速五キロメートル、作業効率は〇点六。同じ場所を六回ならします。五キロを五千メートルに直し、幅の三を掛けると、一万五千平方メートルです。実際に作業に使える割合が〇点六なので、九千平方メートルになります。この面積には六回分の通過が入ります。六で割ると、一時間で仕上がるのは千五百平方メートルです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -197,7 +197,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "幅と移動距離から求めた面積に効率を掛け、作業回数で割ります。",
+      "say": "作業幅と移動距離で面積を出し、実際に作業する割合を掛けて、同じ場所を通る回数で割ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -217,7 +217,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "2,500m²/h",
-      "error_span": "2,500m²/h",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -225,7 +225,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "5,400m²/h",
-      "error_span": "5,400m²/h",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -233,7 +233,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "6,000m²/h",
-      "error_span": "6,000m²/h",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -273,6 +273,39 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "四番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "1時間の敷きならし作業面積",
+      "caption": "同じ場所を6回通るので最後に6で割る",
+      "pinned_numbers": [
+        "作業幅 3 m",
+        "速度 5 km/h",
+        "作業効率 0.6",
+        "敷きならし 6回"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "1時間の移動距離",
+          "5 km ＝ 5,000 m"
+        ],
+        [
+          "幅を掛ける",
+          "3 × 5,000 ＝ 15,000 m²"
+        ],
+        [
+          "効率を掛ける",
+          "15,000 × 0.6 ＝ 9,000 m²"
+        ],
+        [
+          "重複を除く",
+          "9,000 ÷ 6 ＝ 1,500 m²/h"
+        ]
+      ]
     }
   ]
 }

@@ -114,7 +114,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は一番。「萱等の固い根の植物のはぎ取り作業は、ブレード全体で切削して行う」です。",
+      "say": "正解は一番。固い根をブレード全体で切ってはぎ取る、という説明が不適切です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "固い根をはぎ取る場合は、ブレードの端部などに力を集中させます。ブレード全体で同時に切ると、切削抵抗が大きくなります。",
+      "say": "一番は、固い根を刃全体で切るという文でした。刃が当たる幅が広いと、それだけ抵抗を受ける面も増えます。刃の端などを使うと、狭い所に力が集中して切り込みやすくなります。二番は、簡易舗装をはぐときに刃とスカリファイヤを併用するという内容です。地面をほぐす爪で表面を崩してから、刃で材料を動かせます。三番のショルダリーチは、刃を車体の外側へ出す姿勢です。車輪を溝の縁まで寄せずに土を戻せます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "抵抗の大きい切削では刃の一部に力を集めます。",
+      "say": "土や根の抵抗が大きい作業では、刃の端などの狭い部分に力を集中させます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -146,25 +146,25 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "萱等の固い根の植物のはぎ取り作業は、ブレード全体で切削して行う。",
-      "error_span": null,
+      "judgement_span": "ブレード全体で切削",
+      "error_span": "ブレード全体で切削",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "簡易舗装路面のはぎ取り作業は、ブレードとスカリファイヤを併用するとよい。",
+      "judgement_span": "ブレードとスカリファイヤを併用",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "掘削した溝の埋戻し作業は、溝の肩部の崩壊を避けるためショルダリーチ姿勢で行うとよい。",
+      "judgement_span": "ショルダリーチ姿勢",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -196,6 +196,28 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "四番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "はぎ取りと埋戻しの作業",
+      "caption": "固い根には刃の端部などを使う",
+      "rows": [
+        [
+          "固い根",
+          "刃の狭い部分に力を集める"
+        ],
+        [
+          "簡易舗装",
+          "爪でほぐし、刃で材料を動かす"
+        ],
+        [
+          "溝の埋戻し",
+          "刃を横に出して車輪を縁から離す"
+        ]
+      ]
     }
   ]
 }

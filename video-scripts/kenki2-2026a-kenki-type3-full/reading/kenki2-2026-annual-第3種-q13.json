@@ -114,7 +114,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。硬い地盤で爪が十分に食い込まない場合は、爪の本数を増やすです。",
+      "say": "正解は二番。硬い地面に爪が入らないとき、爪を増やすという説明が不適切です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "硬い地盤で爪が十分に食い込まないときは、爪の本数を減らします。一つの爪に掛かる力が大きくなり、地盤に食い込みやすくなります。",
+      "say": "二番は、硬い地面に爪が入らなければ本数を増やすという文でした。スカリファイヤは、並んだ爪で地面を浅くほぐす装置です。同じ力を多くの爪で分けると、一つの爪にかかる力は弱くなります。本数を減らすと、一つ当たりの力が増して硬い地面に入りやすくなります。一番のリッパは、硬い地面を強い力で掘り起こすための装置です。スカリファイヤより強い力を爪にかけられます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "爪の本数で、一つの爪に掛かる力を変えられます。",
+      "say": "地盤が硬いときは爪を減らし、残した爪に押す力を集中させます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -146,16 +146,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "リッパ装置に比べて掘り起こす力は小さい。",
+      "judgement_span": "リッパ装置に比べて掘り起こす力は小さい",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "硬い地盤で爪が十分に食い込まない場合は、爪の本数を増やす。",
-      "error_span": null,
+      "judgement_span": "爪の本数を増やす",
+      "error_span": "爪の本数を増やす",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -196,6 +196,24 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "四番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "硬い地面と爪の本数",
+      "caption": "同じ力を分ける本数を減らして食い込ませる",
+      "rows": [
+        [
+          "爪を増やす",
+          "爪1本当たりの力が小さくなる"
+        ],
+        [
+          "爪を減らす",
+          "爪1本当たりの力が大きくなる"
+        ]
+      ]
     }
   ]
 }

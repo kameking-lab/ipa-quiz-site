@@ -114,7 +114,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。「機体重量は、前車軸と後車軸、タンデムホイール間中心、に均等に作用する」です。",
+      "say": "正解は四番。機体の重さが前後の車軸に均等にかかる、という説明が不適切です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "一般的なモータグレーダでは、駆動を担う後輪側に機体の重量が多く掛かります。四番の前後均等という説明は適切でありません。",
+      "say": "四番は、前と後ろの車軸に同じ重さがかかるという文でした。道路を平らにならすモータグレーダでは、走らせる力を主に後輪が地面に伝えます。一般に、機体の重さも後輪側に多くかかります。一番は、土を動かす刃が前輪と後輪の間にあるという内容です。両方の車軸の間に刃があるため、路面の小さな凹凸の影響を受けにくくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "車体の前後で重量配分が異なる点を押さえます。",
+      "say": "モータグレーダは前後の車軸の間に刃を持ち、機体の重量は一般に後輪側に多くかかります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -146,9 +146,9 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ブレードは、ホイールベースの中央付近に配置されている。",
+      "judgement_span": "ホイールベースの中央付近",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -170,8 +170,8 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "機体重量は、前車軸と後車軸（タンデムホイール間中心）に均等に作用する。",
-      "error_span": null,
+      "judgement_span": "均等に作用する",
+      "error_span": "均等に作用する",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     }
@@ -196,6 +196,24 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "四番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "モータグレーダの機体配置",
+      "caption": "前後の重量配分は均等ではない",
+      "rows": [
+        [
+          "ブレード",
+          "前後の車輪の間"
+        ],
+        [
+          "荷重の配分",
+          "一般に後輪側のほうが大きい"
+        ]
+      ]
     }
   ]
 }

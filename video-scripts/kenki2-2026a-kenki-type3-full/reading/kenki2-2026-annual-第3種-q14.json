@@ -116,7 +116,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は一番。「敷ならしで生じるウインドローは、後進時に踏まないように走行する」です。",
+      "say": "正解は一番。敷きならしでできた土の列を、後進時に踏まないようにするという説明が不適切です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -127,7 +127,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ウインドローは、前進で作業するときに後輪で乗り上げないことが重要です。後輪が持ち上がるとブレードの高さも変わり、均一にならせなくなります。",
+      "say": "一番は、土の列を踏まないようにするのは後進時という文でした。ウインドローは、刃で横へ寄せられた細長い土の山です。前進してならしている最中に後輪がその山に乗ると、車体と刃が上がり、仕上がりの高さがずれます。三番は、置いた材料の山の高い所を前輪で踏まないという内容です。前輪が上下しても車体が傾くので、同じように刃が安定しません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -137,7 +137,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "車輪の上下動は、なだらかさに影響します。",
+      "say": "前進しながらならすときは、後輪が土の列に乗り上げて刃の高さを変えないようにします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -148,8 +148,8 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "敷ならしで生じるウインドローは、後進時に踏まないように走行する。",
-      "error_span": null,
+      "judgement_span": "後進時",
+      "error_span": "後進時",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -164,9 +164,9 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "山状の材料の高い部分は、できるだけ前輪で踏まないようにする。",
+      "judgement_span": "高い部分は、できるだけ前輪で踏まない",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -208,6 +208,24 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "四番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "敷きならし中の刃の高さ",
+      "caption": "車輪が山に乗ると刃も上下する",
+      "rows": [
+        [
+          "作業中の後輪",
+          "ウインドローに乗り上げない"
+        ],
+        [
+          "材料の山を通る前輪",
+          "山の高い所を踏まない"
+        ]
+      ]
     }
   ]
 }

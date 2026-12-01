@@ -114,7 +114,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。「バッテリ液の液量点検および補給は、エンジン始動後に行う」です。",
+      "say": "正解は四番。バッテリ液をエンジン始動後に点検・補給する、という説明が不適切です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "バッテリ液の量を点検し、必要に応じて補給するときはエンジンを止めます。始動した後に行うとした四番が適切でありません。",
+      "say": "四番は、エンジンを始動してからバッテリ液を調べるという文でした。液量の点検や補給をするなら、エンジンを停止した状態で行います。一番の冷却水は、始業前や終業後に量を調べます。熱くなった冷却装置は圧力がかかっていることもあるので、冷えた状態を確認します。二番は、始動してからハンドルの遊びを調べるという文です。遊びとは、ハンドルをわずかに回しても車輪が向きを変えない範囲のことです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "点検項目ごとにエンジンを止めるかを確認します。",
+      "say": "機械の動作を確かめる点検と、機械を止めて液量や漏れを調べる点検を分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -146,17 +146,17 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ラジエータの冷却水量の点検および補給は、始業前または終業後に行う。",
+      "judgement_span": "冷却水量の点検および補給",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ステアリングハンドルの遊びや位置の調整は、エンジン始動後に行う。",
+      "judgement_span": "ハンドルの遊び",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -170,8 +170,8 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "バッテリ液の液量点検および補給は、エンジン始動後に行う。",
-      "error_span": null,
+      "judgement_span": "エンジン始動後",
+      "error_span": "エンジン始動後",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     }
@@ -196,6 +196,28 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "四番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "点検項目とエンジンの状態",
+      "caption": "バッテリ液の点検・補給は停止時",
+      "rows": [
+        [
+          "バッテリ液",
+          "エンジンを停止して確認"
+        ],
+        [
+          "冷却水・油漏れ",
+          "始業前か終業後に確認"
+        ],
+        [
+          "ハンドルの遊び",
+          "始動後の操作で確認"
+        ]
+      ]
     }
   ]
 }

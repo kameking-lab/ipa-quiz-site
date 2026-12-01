@@ -116,7 +116,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。「作業中の法勾配の調整は、主に下側のブレード昇降シリンダの伸縮で行う」です。",
+      "say": "正解は二番。斜面の勾配を主に下側の昇降シリンダで調整する、という説明が不適切です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -127,7 +127,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "法面の勾配は主に上側のブレード昇降シリンダの伸縮で調整します。下側で主に調整するとした二番は適切でありません。",
+      "say": "二番は、斜面の傾きを下側のシリンダで主に調整するという文でした。昇降シリンダは、油の圧力で伸び縮みして刃を上下させます。法面の勾配、つまり斜面の傾きは、主に上側のシリンダを伸び縮みさせて合わせます。一番は、先に走る地面を平らにするという文です。車体が傾くと刃の角度もずれるため、足元をならすと斜面の形が安定します。三番の八割は、刃の長さに対する切削高さの目安です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -137,7 +137,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "整形する場所に応じて、調整に使うシリンダが変わります。",
+      "say": "斜面を削るときは、車体の足元を平らにしておき、刃の上側を主に動かして斜面の傾きを合わせます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -148,25 +148,25 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "法面の仕上げ精度を確保するため、あらかじめ走行地盤を平たんに均しておく。",
+      "judgement_span": "走行地盤を平たんに",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "作業中の法勾配の調整は、主に下側のブレード昇降シリンダの伸縮で行う。",
-      "error_span": null,
+      "judgement_span": "下側のブレード昇降シリンダ",
+      "error_span": "下側のブレード昇降シリンダ",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "切削高さは、ブレード長さの8割程度までを作業の限界の目安とする。",
+      "judgement_span": "ブレード長さの8割程度",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -208,6 +208,28 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "四番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "斜面の切削で使う基準",
+      "caption": "傾きは主に上側のシリンダで調整",
+      "rows": [
+        [
+          "走行地盤",
+          "事前に平らにする"
+        ],
+        [
+          "法面勾配",
+          "上側のシリンダを伸縮"
+        ],
+        [
+          "切削高さ",
+          "ブレードの長さの約8割までが目安"
+        ]
+      ]
     }
   ]
 }

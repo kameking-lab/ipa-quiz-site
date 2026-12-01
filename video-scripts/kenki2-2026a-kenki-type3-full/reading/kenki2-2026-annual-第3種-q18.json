@@ -114,7 +114,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。「走路の両側に排水溝を掘る場合は、片側を前進で、もう一方を後進で掘削する」です。",
+      "say": "正解は三番。道の片側を前進、反対側を後進で掘る、という説明が不適切です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "走路の両側に排水溝を掘るときは、片側を掘った後に方向転換し、反対側も前進して掘ります。",
+      "say": "三番は、一方を前進で、もう一方を後進で掘るという文でした。刃は前進しながら土を切って動かします。片側を掘り終えたら、機体の向きを変えて、もう一方も前進で掘ります。一番は、予定線に浅い筋をつけるという内容です。マーキングカットという浅い切込みが、次の作業で溝の位置を追う目印になります。四番のように、刃を使うこの機械は浅く幅の広い溝に向いています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "溝を掘る作業は進行方向をそろえて行います。",
+      "say": "道の両側に溝を掘るときは、片側を掘った端で向きを変えて、反対側も前進で掘ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -146,9 +146,9 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "溝の予定線上に、軽く筋状の切り込み（マーキングカット）を入れておく。",
+      "judgement_span": "軽く筋状の切り込み",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -162,17 +162,17 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "走路の両側に排水溝を掘る場合は、片側を前進で、もう一方を後進で掘削する。",
-      "error_span": null,
+      "judgement_span": "もう一方を後進で掘削",
+      "error_span": "もう一方を後進で掘削",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "比較的浅く幅の広い溝掘りに適している。",
+      "judgement_span": "比較的浅く幅の広い溝",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     }
   ],
@@ -196,6 +196,28 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "四番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "両側の排水溝を掘る",
+      "caption": "両側とも機体は前進して掘る",
+      "rows": [
+        [
+          "目印",
+          "予定線に浅い筋を入れる"
+        ],
+        [
+          "片側",
+          "前進して掘る"
+        ],
+        [
+          "反対側",
+          "方向転換して前進で掘る"
+        ]
+      ]
     }
   ]
 }
