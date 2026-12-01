@@ -85,6 +85,8 @@ export function NativeTools({ membershipOnly = false, membership = defaultMember
   const running=useRef(false);
   const storeKitRunning=useRef(false);
   const purchaseReturn = useRef<string | null>(null);
+  const signingInReset = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => { if (signingInReset.current) clearTimeout(signingInReset.current); }, []);
   const [purchaseHeading, setPurchaseHeading] = useState<string | null>(null);
   const setPurchaseReturn = useCallback((target: string | null) => {
     purchaseReturn.current = target;
@@ -268,7 +270,11 @@ export function NativeTools({ membershipOnly = false, membership = defaultMember
     if (action === "buy") sendConversion("signin_viewed");
     await Preferences.set({key:INTENT_KEY,value:JSON.stringify({action,owner,createdAt:Date.now(),returnTo:purchaseReturn.current})});
     setSigningIn("opening");
-    try { await signIn(returnHere()); } finally { setTimeout(()=>setSigningIn(s=>s==="opening"?"":s),1500); }
+    try { await signIn(returnHere()); } finally {
+      // 画面を閉じた後に状態を書き換えないよう、片付け時に止められるタイマーにする。
+      if (signingInReset.current) clearTimeout(signingInReset.current);
+      signingInReset.current = setTimeout(()=>{ signingInReset.current = null; setSigningIn(s=>s==="opening"?"":s); },1500);
+    }
     setNotice(action==="buy"?"ログインが終わると、そのまま購入画面に進みます。":"ログインが終わると、そのまま購入を復元します。");
   };
   const purchase = (expectedOwner?: string)=>void run(async()=>{
