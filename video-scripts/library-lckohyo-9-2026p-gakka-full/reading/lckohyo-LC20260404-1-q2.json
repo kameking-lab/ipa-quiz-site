@@ -126,7 +126,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。波形炉筒は、平形炉筒に比べ、熱による炉筒の伸縮を吸収できるが、外圧に対する強度は小さい。",
+      "say": "正解は4番。波形炉筒が外圧に弱いとする箇所が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "波形炉筒の波形は、軸方向の熱膨張を吸収しやすくします。波形炉筒は平形炉筒より外圧に対する強度も大きいため、強度が小さいとする記述が誤りです。",
+      "say": "4番は、波形炉筒は平形より外からの圧力に弱いとしています。炉筒は燃焼する場所を囲う筒です。波のような形にすると、熱で軸方向に伸び縮みした分を吸収しやすくなります。外から押されても、平らな筒より形を保ちやすくなります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -144,7 +144,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。薄肉円筒では、周方向の応力は長手方向の応力の二倍になります。",
+      "say": "1番の薄肉円筒では、内部の圧力で周方向に働く応力が、長手方向に働く応力の2倍です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -152,7 +152,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。皿形鏡板は曲がり部に曲げ応力が生じるため、同じ条件の半球形鏡板より不利になります。",
+      "say": "3番の鏡板は胴の端をふさぐ板です。皿形は丸い部分と縁をつなぐところで曲がる力も受けます。同じ材質、直径、厚さなら、半球形より強度が低くなります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -160,7 +160,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。平鏡板は曲げを受けるため、大径ではステーで補強します。",
+      "say": "5番の平らな鏡板は圧力で曲がるので、大きいものではステーと呼ぶ支えを使って補強します。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -168,7 +168,7 @@
       "id": "14-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "波形にすることで、熱膨張への対応と外圧に対する強度の両方が得られます。",
+      "say": "波形炉筒には、熱による伸び縮みを吸収する働きと、外圧に耐える働きがあります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -177,9 +177,9 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "一般に、内圧のかかる胴の胴板を薄肉円筒として取り扱う場合、胴板の長手方向の断面に生じる周方向の応力は、周方向の断面に生じる長手方向の応力の２倍となる。",
+      "judgement_span": "長手方向の応力の２倍",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
@@ -193,7 +193,7 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "皿形鏡板は、同材質、同径、同厚の場合、全半球形鏡板より強度が低い。",
+      "judgement_span": "全半球形鏡板より強度が低い",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "12-reason"
@@ -201,15 +201,15 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "波形炉筒は、平形炉筒に比べ、熱による炉筒の伸縮を吸収できるが、外圧に対する強度は小さい。",
-      "error_span": "波形炉筒は、平形炉筒に比べ、熱による炉筒の伸縮を吸収できるが、外圧に対する強度は小さい。",
+      "judgement_span": "外圧に対する強度は小さい",
+      "error_span": "外圧に対する強度は小さい",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "平鏡板は、内部の圧力によって生じる曲げ応力に対応するため、大径のものはステーにより補強する。",
+      "judgement_span": "大径のものはステーにより補強する",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "13-reason"
@@ -240,6 +240,24 @@
       "literal": "5",
       "meaning": "公式選択肢のラベル",
       "reading": "5番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "10-reason",
+      "kind": "table",
+      "title": "炉筒に波形を付ける効果",
+      "rows": [
+        [
+          "加熱時",
+          "軸方向の伸び縮みを吸収しやすい"
+        ],
+        [
+          "外圧",
+          "平形炉筒より強い"
+        ]
+      ],
+      "caption": "伸びやすさと外圧への強さを区別"
     }
   ]
 }

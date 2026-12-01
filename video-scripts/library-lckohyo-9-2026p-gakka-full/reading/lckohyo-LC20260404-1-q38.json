@@ -126,7 +126,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。貫流ボイラーの伝熱面積は、燃焼室入口から過熱器出口までの水管の外径側で算定する。",
+      "say": "正解は3番。貫流ボイラーで過熱器の出口まで含める、という記述が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "貫流ボイラーの伝熱面積は、燃焼室入口から過熱器入口までの水管の燃焼ガスに触れる面積で求める。過熱器出口まで含めると、算入しない過熱器部分を加えてしまう。煙管は内側を高温ガスが通るため内径側、水管は外側から加熱されるため原則外径側で算定する。エコノマイザは算入せず、電気ボイラーは最大電力設備容量60キロワットを1平方メートルに換算する。",
+      "say": "3番は伝熱面積に過熱器の出口まで入れています。伝熱面積は、燃焼の熱が水へ移る面をどれだけ持つかです。貫流ボイラーでは、過熱器の入口までの対象面を数えます。4番の煙管は熱いガスが管の内側を通るので内径側です。5番の水管では、管の外から熱を受けるため外径側を使います。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -144,7 +144,7 @@
       "id": "11-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "作業主任者の選任時に用いる別の調整と、本体の伝熱面積の算定を混同しないよう、計算の目的を確認する。",
+      "say": "伝熱面積は、高温のガスが触れる側と、数え始める位置から終わりまでを確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -169,25 +169,25 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "貫流ボイラーの伝熱面積は、燃焼室入口から過熱器出口までの水管の外径側で算定する。",
-      "error_span": "貫流ボイラーの伝熱面積は、燃焼室入口から過熱器出口までの水管の外径側で算定する。",
+      "judgement_span": "燃焼室入口から過熱器出口まで",
+      "error_span": "燃焼室入口から過熱器出口まで",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "炉筒煙管ボイラーの煙管の伝熱面積は、煙管の内径側で算定する。",
+      "judgement_span": "煙管の内径側で算定する",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "水管ボイラーの水管(ひれ、スタッド等がなく、耐火れんが等でおおわれた部分がないものに限る。)の伝熱面積は、水管の外径側で算定する。",
+      "judgement_span": "水管の外径側で算定する",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     }
   ],
@@ -242,6 +242,32 @@
     {
       "claim": "貫流ボイラーの伝熱面積は、燃焼室入口から過熱器入口までの水管の燃焼ガスに触れる面積で求める。過熱器出口まで含めると、算入しない過熱器部分を加えてしまう。煙管は内側を高温ガスが通るため内径側、水管は外側から加熱されるため原則外径側で算定する。エコノマイザは算入せず、電気ボイラーは最大電力設備容量60kWを1m²に換算する。",
       "source": "https://laws.e-gov.go.jp/law/347M50002000033"
+    },
+    {
+      "claim": "出題の法令基準時点におけるボイラー関係の規定",
+      "source": "https://laws.e-gov.go.jp/law/347M50002000033?occasion_date=20251231"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "10-reason",
+      "kind": "table",
+      "title": "伝熱面積の数え方",
+      "rows": [
+        [
+          "貫流ボイラー",
+          "燃焼室入口から過熱器入口までの対象面"
+        ],
+        [
+          "煙管",
+          "内側に熱いガス・内径側"
+        ],
+        [
+          "水管",
+          "外側から加熱・外径側"
+        ]
+      ],
+      "caption": "過熱器の出口まで含めない"
     }
   ]
 }

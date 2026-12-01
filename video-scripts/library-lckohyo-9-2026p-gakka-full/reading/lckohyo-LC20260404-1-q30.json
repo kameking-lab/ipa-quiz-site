@@ -126,7 +126,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。手溶接用の交流アーク溶接機には、定電圧特性の電源が用いられる。",
+      "say": "正解は2番。手溶接用の交流機に定電圧の電源を使う、とした点が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "手溶接用の交流アーク溶接機には、一般に垂下特性の電源を用いる。作業者の手の動きでアーク長が多少変わっても、電流が大きく変わらず安定した溶接条件を保ちやすいからである。定電圧特性は、ワイヤを連続送給するミグなどでアーク長の自己調整作用を得るために利用する。定格使用率は10分間を基準にした負荷時間の割合で、例えば60パーセントなら定格電流で6分負荷、4分休止に相当する。",
+      "say": "2番は、手で行う交流アーク溶接で出力の電圧を一定に保つ電源を使うとしています。手の動きで放電の長さは少し変わります。手溶接では、長さが変わっても電流が変わりにくい電源が使われます。これを垂下特性といいます。5番のミグはワイヤを連続して送る方式で、定電圧などを使います。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -144,7 +144,7 @@
       "id": "11-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "アーク自身の電圧電流特性と、電源の外部特性を区別して覚える。",
+      "say": "手溶接では、放電の長さが多少変わっても電流を保ちやすい特性が必要です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,8 +161,8 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "手溶接用の交流アーク溶接機には、定電圧特性の電源が用いられる。",
-      "error_span": "手溶接用の交流アーク溶接機には、定電圧特性の電源が用いられる。",
+      "judgement_span": "定電圧特性の電源が用いられる",
+      "error_span": "定電圧特性の電源が用いられる",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
@@ -185,9 +185,9 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ミグ溶接の溶接機には、定電圧特性又は上昇特性の電源が用いられる。",
+      "judgement_span": "定電圧特性又は上昇特性の電源",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     }
   ],
@@ -226,6 +226,24 @@
       "literal": "・",
       "meaning": "列挙",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "10-reason",
+      "kind": "compare",
+      "title": "溶接方式と電源の特性",
+      "rows": [
+        [
+          "手溶接の交流機",
+          "垂下特性で電流が変わりにくい"
+        ],
+        [
+          "MIG",
+          "定電圧など・ワイヤを連続供給"
+        ]
+      ],
+      "caption": "作業中の放電を安定させる仕組みが違う"
     }
   ]
 }
