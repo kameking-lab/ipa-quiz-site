@@ -1,0 +1,356 @@
+{
+  "question_id": "biz-career-logistics3-2024-late-gakka-18",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.javada.or.jp/jigyou/gino/business/r06l061b01x.pdf",
+    "answer_url": "https://www.javada.or.jp/jigyou/gino/business/r06l_seikaihyou3kyu.pdf",
+    "law_reference_date": "2024-11-01"
+  },
+  "original": {
+    "prompt": "配送拠点の設置候補地として、ａ、ｂ、ｃ及びｄの４地点がある。顧客Ｘには20ｔ、顧客Ｙには30ｔの荷物の配送が必要であり、各設置候補地から各顧客までの距離が下図のようになっているとする。この場合、重心法に基づいた最も配送コストが低くなる配送拠点候補は、次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "ａ地点"
+      },
+      {
+        "label_official": "イ",
+        "text": "ｂ地点"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ｃ地点"
+      },
+      {
+        "label_official": "エ",
+        "text": "ｄ地点"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "重心法で最も配送コストが低くなる拠点はどれですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。配送拠点の比較。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "prompt",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "配送拠点の設置候補地として、a、b、c及びdの4地点がある。顧客エックスには20トン、顧客ワイには30tの荷物の配送が必要であり、各設置候補地から各顧客までの距離が下図のようになっているとする。この場合、重心法に基づいた最も配送コストが低くなる配送拠点候補は、次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "4つの候補地と2人の顧客の位置関係を示す図です。顧客エックスまでと顧客ワイまでの距離は、エー地点が30キロメートルと120キロメートル、ビー地点が110キロメートルと40キロメートルです。シー地点は50キロメートルと90キロメートル、ディー地点はどちらも70キロメートルです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。エー地点。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ビー地点。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。シー地点。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ディー地点。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "重心法で最も配送コストが低くなる拠点はどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。ビー地点です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件を整理します。顧客エックスに20トン、顧客ワイに30トンを届けます。遠いほど、また重いほど、配送の負担は増えます。そこで、荷物の重さに距離を掛けます。この単位はトンキロです。2人分を足して、候補地どうしを比べます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、ビー地点という内容でした。ビー地点からは110キロメートルと40キロメートルです。20掛ける110は2200、30掛ける40は1200です。合わせて3400トンキロです。4地点で最小です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、エー地点という内容でした。エー地点からは30キロメートルと120キロメートルです。20掛ける30は600、30掛ける120は3600です。合わせて4200トンキロです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、シー地点という内容でした。シー地点からは50キロメートルと90キロメートルです。20掛ける50は1000、30掛ける90は2700です。合わせて3700トンキロです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、ディー地点という内容でした。ディー地点からはどちらも70キロメートルです。20掛ける70は1400、30掛ける70は2100です。合わせて3500トンキロです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "距離だけでなく、配送する重さを掛けてから合計します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "ａ地点",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "ｂ地点",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "ｃ地点",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "ｄ地点",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s15"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "X",
+      "meaning": "エックス",
+      "reading": "エックス"
+    },
+    {
+      "literal": "Y",
+      "meaning": "ワイ",
+      "reading": "ワイ"
+    },
+    {
+      "literal": "t",
+      "meaning": "トン",
+      "reading": "トン"
+    },
+    {
+      "literal": "a",
+      "meaning": "エー",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "ビー",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "シー",
+      "reading": "シー"
+    },
+    {
+      "literal": "d",
+      "meaning": "ディー",
+      "reading": "ディー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "4つの候補地と2人の顧客の位置関係を示す図です。顧客エックスまでと顧客ワイまでの距離は、エー地点が30キロメートルと120キロメートル、ビー地点が110キロメートルと40キロメートルです。シー地点は50キロメートルと90キロメートル、ディー地点はどちらも70キロメートルです。"
+    }
+  ],
+  "imageUrls": [
+    "/images/biz-career-logistics3/2024-late-q18.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "calc",
+      "title": "重さと距離から拠点を比較",
+      "rows": [
+        [
+          "b地点",
+          "20 × 110 ＋ 30 × 40 ＝ 3,400 t·km"
+        ],
+        [
+          "a地点",
+          "20 × 30 ＋ 30 × 120 ＝ 4,200 t·km"
+        ],
+        [
+          "c地点",
+          "20 × 50 ＋ 30 × 90 ＝ 3,700 t·km"
+        ],
+        [
+          "d地点",
+          "20 × 70 ＋ 30 × 70 ＝ 3,500 t·km"
+        ]
+      ],
+      "pinned_numbers": [
+        "顧客X 20 t",
+        "顧客Y 30 t",
+        "距離 km",
+        "輸送量 t·km"
+      ],
+      "progressive": true,
+      "caption": "顧客ごとに重さと距離を掛けて合計"
+    }
+  ]
+}
