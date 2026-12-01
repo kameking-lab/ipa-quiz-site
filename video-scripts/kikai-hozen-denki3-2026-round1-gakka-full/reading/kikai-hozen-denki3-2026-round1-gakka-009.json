@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。原因を枝分かれでまとめるのは、特性要因図です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "図は結果へ向かう主骨に、人・機械・方法・材料などの要因を枝分かれで整理した特性要因図です。原因と結果の関係を可視化します。",
+      "say": "設問は、結果へ向かう線に、人や機械、方法や材料の枝が付いた図です。特性は、たとえば不良が出たという結果です。要因は、その結果を起こしたかもしれない事柄です。原因の候補ごとに枝を付けると、確認すべきことを整理できます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "原因と結果の関係を可視化します。",
+      "say": "主な線の先に結果を置き、枝に原因の候補を分けて並べます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -147,7 +147,7 @@
       "choice_label": "×",
       "verdict": "incorrect",
       "judgement_span": "誤り（×）",
-      "error_span": "誤り（×）",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s09"
     }
@@ -175,6 +175,31 @@
     {
       "claim": "図記号または回路の説明",
       "source": "https://www.kikaihozenshi.jp/pdf/2026/2026_3kyu_denki_mondai1.pdf#page=2"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/kikai-hozen-denki3/2026-round1-q09.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "特性要因図の読み方",
+      "rows": [
+        [
+          "幹の先端",
+          "調べたい結果"
+        ],
+        [
+          "大きな枝",
+          "人・機械・方法・材料など"
+        ],
+        [
+          "小さな枝",
+          "各分類に属する原因の候補"
+        ]
+      ],
+      "caption": "原因の候補を整理する図"
     }
   ]
 }
