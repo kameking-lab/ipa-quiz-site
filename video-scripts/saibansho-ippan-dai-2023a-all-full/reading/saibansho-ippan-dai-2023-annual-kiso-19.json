@@ -1,0 +1,345 @@
+{
+  "question_id": "saibansho-ippan-dai-2023-annual-kiso-19",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.courts.go.jp/saiyo/vc-files/saiyo/2023/saisi/XYC-12mondai/01-XYC-12kiso.pdf",
+    "answer_url": "https://www.courts.go.jp/saiyo/vc-files/saiyo/2023/saisi/XYC-12seitou/XYC-12kisoseitou.pdf"
+  },
+  "original": {
+    "prompt": "正八面体Ａの各辺の３等分点をとり、それらを結んで正八面体のすべての頂点の部分を切り取ると、正六角形と正方形の面を持つ図のような立体Ｂ（切頂八面体）ができる。この立体Ｂについて正しくいえるのは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "平行な面は８組である。"
+      },
+      {
+        "label_official": "2",
+        "text": "頂点の数は 36 である。"
+      },
+      {
+        "label_official": "3",
+        "text": "辺の数は 48 である。"
+      },
+      {
+        "label_official": "4",
+        "text": "（面の数）＋ ( 頂点の数 ) － ( 辺の数 ) ＝１ が成り立つ。"
+      },
+      {
+        "label_official": "5",
+        "text": "ＡとＢの体積の比は９：８である。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "この立体Bについて正しくいえるのは次のうちどれですか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。数的推理。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure[0]",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "正八面体Aの各辺の3等分点をとり、それらを結んで正八面体のすべての頂点の部分を切り取ると、正六角形と正方形の面を持つ図のような立体B、切頂八面体、ができる。この立体Bについて正しくいえるのは次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure[0]",
+      "say": "正八面体Aの各辺に三等分点を付け、もとの頂点を切り落とした切頂八面体B。切断面は正方形、もとの面から残った部分は正六角形。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。平行な面は8組である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。頂点の数は36である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。辺の数は48である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。面の数、プラス、頂点の数、- 、辺の数、イコール1が成り立つ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。AとBの体積の比は9:8である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この立体Bについて正しくいえるのは次のうちどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。AとBの体積の比は9:8であるです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「AとBの体積の比は9:8である」という内容でした。正八面体を上下二つの四角すいに分けると、切り取る四角すい一つはその一方を辺の長さで3分の1に縮めたものです。六つの総体積は元の9分の1で、残るBは9分の8だからA、Bイコール9:8となります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「平行な面は8組である」という内容でした。六角形8面は4組、正方形6面は3組の平行な対を成す。合計は7組です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「頂点の数は36である」という内容でした。正八面体の12辺それぞれの3等分点二つが新しい頂点となります。頂点数は12かける2イコール24です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「辺の数は48である」という内容でした。8枚の六角形と6枚の正方形があり、各辺を二つの面が共有します。辺数は、8かける6プラス6かける4、割る2イコール36です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「面の数、プラス、頂点の数、- 、辺の数、イコール1が成り立つ」という内容でした。面は14、頂点は24、辺は36なので、オイラーの多面体公式に従って14プラス24から36イコール2となります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "正八面体を上下二つの四角すいに分けると、切り取る四角すい一つはその一方を辺の長さで3分の1に縮めたものです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "平行な面は８組である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "頂点の数は 36 である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "辺の数は 48 である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "（面の数）＋ ( 頂点の数 ) － ( 辺の数 ) ＝１ が成り立つ。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "ＡとＢの体積の比は９：８である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure[0]",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "imageUrls": [
+        "https://kakomon-ai.jp/questions/saibansho-ippan-dai/2023/kiso-19.webp"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "+",
+      "meaning": "加算または正の符号",
+      "reading": "プラス"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "1/3",
+      "meaning": "分数",
+      "reading": "3分の1"
+    },
+    {
+      "literal": "1/9",
+      "meaning": "分数",
+      "reading": "9分の1"
+    },
+    {
+      "literal": "8/9",
+      "meaning": "分数",
+      "reading": "9分の8"
+    },
+    {
+      "literal": ":",
+      "meaning": "区切り記号",
+      "reading": "、"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "かける"
+    },
+    {
+      "literal": "÷",
+      "meaning": "除算",
+      "reading": "割る"
+    },
+    {
+      "literal": "24−36",
+      "meaning": "数値の範囲",
+      "reading": "24から36"
+    }
+  ]
+}

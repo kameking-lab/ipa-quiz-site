@@ -1,0 +1,250 @@
+{
+  "question_id": "saibansho-ippan-dai-2023-annual-kiso-22",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.courts.go.jp/saiyo/vc-files/saiyo/2023/saisi/XYC-12mondai/01-XYC-12kiso.pdf",
+    "answer_url": "https://www.courts.go.jp/saiyo/vc-files/saiyo/2023/saisi/XYC-12seitou/XYC-12kisoseitou.pdf"
+  },
+  "original": {
+    "prompt": "16 人ですると 7 日間で終わる仕事がある。この仕事を 10 日間で終わらせることとした場合に、必要な最少人数として正しいものはどれか。ただし、各人の１日当たりの仕事量は一定とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "10 人"
+      },
+      {
+        "label_official": "2",
+        "text": "11 人"
+      },
+      {
+        "label_official": "3",
+        "text": "12 人"
+      },
+      {
+        "label_official": "4",
+        "text": "13 人"
+      },
+      {
+        "label_official": "5",
+        "text": "14 人"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "この仕事を10日間で終わらせることとした場合に、必要な最少人数として正しいものはどれですか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。数的推理。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "16人ですると7日間で終わる仕事がある。この仕事を10日間で終わらせることとした場合に、必要な最少人数として正しいものはどれか。ただし、各人の1日当たりの仕事量は一定とする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。10人。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。11人。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。12人。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。13人。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。14人。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この仕事を10日間で終わらせることとした場合に、必要な最少人数として正しいものはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。12人です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「12人」という内容でした。条件は、16人、7日、10日、1日です。仕事量は112人日なので、10日で終えるには112割る10イコール11.2人以上必要です。人数を整数に切り上げると12人となります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "仕事量は112人日なので、10日で終えるには112割る10イコール11.2人以上必要です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "10 人",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "11 人",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "12 人",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "13 人",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "14 人",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "÷",
+      "meaning": "除算",
+      "reading": "割る"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "calc",
+      "title": "計算の条件と答え",
+      "rows": [
+        [
+          "条件",
+          "16 人、7 日、10 日、1 日"
+        ],
+        [
+          "途中式",
+          "仕事量は112人日なので、10日で終えるには112÷10=11.2人以上必要です"
+        ],
+        [
+          "答え",
+          "12 人"
+        ]
+      ],
+      "pinned_numbers": [
+        "16 人",
+        "7 日",
+        "10 日",
+        "1 日"
+      ],
+      "progressive": true
+    }
+  ]
+}
