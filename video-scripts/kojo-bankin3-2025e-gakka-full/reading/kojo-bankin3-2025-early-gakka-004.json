@@ -76,7 +76,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまるです。クランクプレスのストロークは、偏心距離の2倍です。",
       "transform_codes": [
         "label"
       ],
@@ -86,7 +86,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "クランクの偏心距離をアールとすると、上死点から下死点までの移動量は2かけるアールです。したがってストロークは偏心距離の2倍です。",
+      "say": "偏心距離を2倍するという記述です。クランクは回転を上下の動きに変える仕組みです。偏心距離は、回転軸の中心と、中心からずれた連結点の距離です。条件として、その距離を1とします。連結点は軸の中心より上に1、下にも1動きます。上端から下端までのストロークは、1と1を足して2になります。",
       "transform_codes": [
         "formula"
       ],
@@ -96,7 +96,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "したがってストロークは偏心距離の2倍です。",
+      "say": "上端と下端は軸の中心を挟むので、全体の移動は偏心距離の2倍になります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -107,7 +107,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "クランクプレスのストローク長さは、クランク軸の偏心距離の2倍である",
+      "judgement_span": "クランク軸の偏心距離の2倍",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s07"
@@ -115,8 +115,8 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "クランクプレスのストローク長さは、クランク軸の偏心距離の2倍である",
-      "error_span": "クランクプレスのストローク長さは、クランク軸の偏心距離の2倍である",
+      "judgement_span": "クランク軸の偏心距離の2倍",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
     }
@@ -141,6 +141,32 @@
       "literal": "2r",
       "meaning": "半径または偏心距離",
       "reading": "2かけるアール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "calc",
+      "title": "回転の上下端と移動距離",
+      "rows": [
+        [
+          "最上点",
+          "軸の中心から上に偏心距離1つ分"
+        ],
+        [
+          "最下点",
+          "軸の中心から下に偏心距離1つ分"
+        ],
+        [
+          "ストローク",
+          "偏心距離 × 2"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "偏心距離 1つ分",
+        "ストローク 偏心距離の2倍"
+      ]
     }
   ]
 }

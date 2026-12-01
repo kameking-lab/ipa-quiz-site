@@ -76,7 +76,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつです。板を繰り返し変形させると、加工硬化で割れる場合があります。",
       "transform_codes": [
         "label"
       ],
@@ -86,7 +86,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "塑性加工を重ねると加工硬化で延性が低下し、割れが生じることがあります。必要に応じて中間焼なましを行います。",
+      "say": "打出しや絞りで割れは起きない、という記述です。加工硬化とは、金属を変形させると硬くなることです。硬くなった板は、それ以上形を変えようとすると伸びにくくなります。さらに加工すると、伸びが追いつかず割れる場合があります。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -94,7 +94,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "必要に応じて中間焼なましを行います。",
+      "say": "加工で硬くなった金属は、さらに変形させるときに伸びにくく、割れやすくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -104,17 +104,17 @@
   "explanations": [
     {
       "choice_label": "○",
-      "verdict": "correct",
-      "judgement_span": "打出し加工及び絞り加工では、加工硬化によって、割れが生じることはない",
-      "error_span": null,
+      "verdict": "incorrect",
+      "judgement_span": "割れが生じることはない",
+      "error_span": "割れが生じることはない",
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
     },
     {
       "choice_label": "×",
-      "verdict": "incorrect",
-      "judgement_span": "打出し加工及び絞り加工では、加工硬化によって、割れが生じることはない",
-      "error_span": "打出し加工及び絞り加工では、加工硬化によって、割れが生じることはない",
+      "verdict": "correct",
+      "judgement_span": "割れが生じることはない",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s07"
     }
@@ -129,6 +129,27 @@
       "literal": "×",
       "meaning": "真偽を示す印",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "steps",
+      "title": "加工硬化で割れが起きるまで",
+      "rows": [
+        [
+          "板を変形させる",
+          "加工前より硬くなる"
+        ],
+        [
+          "さらに変形させる",
+          "伸びにくくなる"
+        ],
+        [
+          "伸びが足りない",
+          "割れが起こる場合がある"
+        ]
+      ]
     }
   ]
 }

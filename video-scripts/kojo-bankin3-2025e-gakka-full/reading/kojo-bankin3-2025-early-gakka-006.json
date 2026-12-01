@@ -76,7 +76,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつです。打抜きのクリアランスは、パンチとダイの片側のすき間です。",
       "transform_codes": [
         "label"
       ],
@@ -86,7 +86,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "クリアランスは、パンチとダイの片側のすき間を指します。両側のすき間を加えた量とする説明が誤りです。",
+      "say": "両側を足した量をクリアランスと呼ぶという記述です。パンチは板を押し抜く型で、ダイは下で受ける型です。ぴったりの大きさではなく、刃の間にはわずかなすき間があります。打抜きのクリアランスは、左右を足さず片側だけの値で表します。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -94,7 +94,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "クリアランスは、パンチとダイの片側のすき間を指します。",
+      "say": "打抜きのすき間を読むときは、パンチとダイの片側で測った値かを確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -104,17 +104,17 @@
   "explanations": [
     {
       "choice_label": "○",
-      "verdict": "correct",
-      "judgement_span": "打抜き加工の上下金型のクリアランスは、パンチとダイの両側の隙間を加えた量のことをいう",
-      "error_span": null,
+      "verdict": "incorrect",
+      "judgement_span": "両側の隙間を加えた量",
+      "error_span": "両側の隙間を加えた量",
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
     },
     {
       "choice_label": "×",
-      "verdict": "incorrect",
-      "judgement_span": "打抜き加工の上下金型のクリアランスは、パンチとダイの両側の隙間を加えた量のことをいう",
-      "error_span": "打抜き加工の上下金型のクリアランスは、パンチとダイの両側の隙間を加えた量のことをいう",
+      "verdict": "correct",
+      "judgement_span": "両側の隙間を加えた量",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s07"
     }
@@ -129,6 +129,23 @@
       "literal": "×",
       "meaning": "真偽を示す印",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "compare",
+      "title": "打抜きで測るすき間",
+      "rows": [
+        [
+          "片側",
+          "1か所の刃の間隔がクリアランス"
+        ],
+        [
+          "両側",
+          "左右のすき間を足した量"
+        ]
+      ]
     }
   ]
 }

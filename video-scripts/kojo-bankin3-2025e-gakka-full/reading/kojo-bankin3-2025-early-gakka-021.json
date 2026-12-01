@@ -79,7 +79,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつです。酸素用の溶断ホースは、日本産業規格では青色です。",
       "transform_codes": [
         "label"
       ],
@@ -89,7 +89,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "酸素用ホースの識別色は青色です。赤色はアセチレン用で、酸素用とする記述が誤りです。",
+      "say": "酸素用を赤色とする記述は誤りです。溶断は、熱を使って金属を切る加工です。ガス用のホースは、どのガスを通すか見分けられるよう外側を色で分けています。ここで問う規格では、酸素用が青で、赤はアセチレン用です。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -97,7 +97,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "酸素用ホースの識別色は青色です。",
+      "say": "この規格では、酸素用の青色と、アセチレン用の赤色を区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -107,17 +107,17 @@
   "explanations": [
     {
       "choice_label": "○",
-      "verdict": "correct",
-      "judgement_span": "日本産業規格(JIS)によれば、溶断用ゴムホースは、ガスの種類によって外面ゴム層を色識別するが、酸素用は赤色である",
-      "error_span": null,
+      "verdict": "incorrect",
+      "judgement_span": "酸素用は赤色",
+      "error_span": "酸素用は赤色",
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
     },
     {
       "choice_label": "×",
-      "verdict": "incorrect",
-      "judgement_span": "日本産業規格(JIS)によれば、溶断用ゴムホースは、ガスの種類によって外面ゴム層を色識別するが、酸素用は赤色である",
-      "error_span": "日本産業規格(JIS)によれば、溶断用ゴムホースは、ガスの種類によって外面ゴム層を色識別するが、酸素用は赤色である",
+      "verdict": "correct",
+      "judgement_span": "酸素用は赤色",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s07"
     }
@@ -137,6 +137,23 @@
       "literal": "×",
       "meaning": "真偽を示す印",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "compare",
+      "title": "溶断用ホースの色",
+      "rows": [
+        [
+          "酸素用",
+          "青色"
+        ],
+        [
+          "アセチレン用",
+          "赤色"
+        ]
+      ]
     }
   ]
 }
