@@ -98,7 +98,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつ。最小読取り値が0.05ミリメートルのノギスで、読みは21.20ミリメートルです。",
       "transform_codes": [
         "label"
       ],
@@ -108,7 +108,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "測定値の整数部は、副尺のゼロが指す本尺の21ミリメートルです。目盛が一致する位置から0.20ミリメートルを加えると、21.20ミリメートルです。",
+      "say": "ノギスの値が29.2ミリメートル、という記述でした。最小で読める目盛りは0.05ミリメートルです。動く目盛りを副尺と呼びます。そのゼロの位置から、本尺の整数部分は21ミリメートルと読みます。目盛りが重なるのは副尺のゼロから4目盛りなので、0.05の4倍で0.20です。21と0.20を足し、合計は21.20ミリメートルです。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -116,7 +116,7 @@
       "id": "s10",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "一致位置の本尺の値を、そのまま整数部にしないようにします。",
+      "say": "ノギスの読取りは、副尺のゼロで整数部分を読み、目盛りが重なる位置で細かい分を足します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -127,16 +127,16 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "最小読取り値が0.05mmのノギスで製品の寸法を測定したところ、下図のように本尺と副尺が※印のところで一致した",
-      "error_span": null,
+      "judgement_span": "この製品の寸法は29.2mm",
+      "error_span": "この製品の寸法は29.2mm",
       "reason_mode": "omitted_trivial",
       "covered_by": "s09"
     },
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "最小読取り値が0.05mmのノギスで製品の寸法を測定したところ、下図のように本尺と副尺が※印のところで一致した",
-      "error_span": "最小読取り値が0.05mmのノギスで製品の寸法を測定したところ、下図のように本尺と副尺が※印のところで一致した",
+      "judgement_span": "この製品の寸法は29.2mm",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s09"
     }
@@ -160,5 +160,36 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09"
+      ],
+      "kind": "calc",
+      "title": "ノギスの値を読み取る",
+      "rows": [
+        [
+          "本尺",
+          "副尺のゼロの位置から21 mm"
+        ],
+        [
+          "副尺",
+          "4目盛 × 0.05 mm ＝ 0.20 mm"
+        ],
+        [
+          "合計",
+          "21 ＋ 0.20 ＝ 21.20 mm"
+        ]
+      ],
+      "pinned_numbers": [
+        "最小読取り値 0.05 mm",
+        "本尺 21 mm",
+        "一致位置 4目盛"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/kojo-bankin2/2025-early-a12.webp"
   ]
 }

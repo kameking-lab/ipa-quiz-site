@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はハ。パンチ直径をブランク直径で除した値です。",
+      "say": "正解はハ。絞り率はパンチの直径をブランクの直径で割ります。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "絞り率はパンチ直径をブランク直径で割った値です。ブランク直径をパンチ直径で割った、逆の比と混同しないようにします。",
+      "say": "ハはパンチ直径をブランク直径で割ります。パンチは板を押す工具で、ブランクは加工する前の板です。直径80ミリメートルのパンチと100ミリメートルの板なら、80割る100で0.8です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -124,7 +124,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。絞り率は深さを含む比ではなく、パンチ直径とブランク直径の比です。",
+      "say": "イは絞る深さを元の板の径で割っています。絞り率では、深さではなく直径どうしを比べます。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。分子と分母が逆で、これは本問の絞り率ではありません。",
+      "say": "ロはブランク直径をパンチ直径で割っています。絞り率とは分子と分母が逆で、この比は絞り比と呼びます。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。深さを分母にする比ではありません。",
+      "say": "ニはブランクの直径を絞り深さで割っています。分母に使うのは、加工前の板の直径です。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "ブランク直径をパンチ直径で割った、逆の比と混同しないようにします。",
+      "say": "絞り率は、加工前の板の径に対して、どのくらいの径へ絞るかを示す値です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,8 +165,8 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "絞り深さをブランク直径で除した値",
-      "error_span": "絞り深さをブランク直径で除した値",
+      "judgement_span": "絞り深さ",
+      "error_span": "絞り深さ",
       "reason_mode": "brief",
       "covered_by": "s10"
     },
@@ -189,10 +189,40 @@
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
-      "judgement_span": "ブランク直径を絞り深さで除した値",
-      "error_span": "ブランク直径を絞り深さで除した値",
+      "judgement_span": "絞り深さ",
+      "error_span": "絞り深さ",
       "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "calc",
+      "title": "絞り率と絞り比",
+      "rows": [
+        [
+          "絞り率",
+          "パンチ径 ÷ ブランク径"
+        ],
+        [
+          "例",
+          "80 mm ÷ 100 mm ＝ 0.8"
+        ],
+        [
+          "絞り比",
+          "ブランク径 ÷ パンチ径"
+        ]
+      ],
+      "pinned_numbers": [
+        "例のパンチ径 80 mm",
+        "例のブランク径 100 mm"
+      ]
     }
   ]
 }

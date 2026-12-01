@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はハ。けがき線が外側にくるように曲げる。",
+      "say": "不適切なのはハ。けがき線を外側にして曲げると、割れが起こりやすくなります。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "曲げの外側は引張りを受けます。けがき傷を外側にすると割れの起点になり、防止策として不適切です。",
+      "say": "ハはけがき線を外側にするという記述です。けがき線は工具で材料に付けた細い印です。曲げの外側は伸びるので、その傷が開いて割れやすくなります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -124,7 +124,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。同じ曲げ半径なら、薄い材料は外側表面の伸びを小さくでき、割れの防止につながります。",
+      "say": "イは薄い板を使うという記述です。同じ丸みに曲げるなら、薄い板は内側と外側の長さの差を小さくできます。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。焼なましで材料の変形しやすさを回復させ、割れを防ぎます。",
+      "say": "ロは材料を焼なましするという記述です。焼なましは熱で材料を軟らかくする処理です。曲げるときに伸びやすくします。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。大きい曲げ半径は外側の伸びを緩和し、割れを防ぎます。",
+      "say": "ニは曲げ半径の大きな金型を使うという記述です。緩やかに曲げると、外側が引っ張られる程度が小さくなります。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "けがき傷を外側にすると割れの起点になり、防止策として不適切です。",
+      "say": "曲げた板の外側は引き延ばされるため、傷や切り込みがあると割れのきっかけになります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -181,8 +181,8 @@
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
-      "judgement_span": "けがき線が外側にくるように曲げる",
-      "error_span": "けがき線が外側にくるように曲げる",
+      "judgement_span": "けがき線が外側にくる",
+      "error_span": "けがき線が外側にくる",
       "reason_mode": "detailed",
       "covered_by": "s09"
     },
@@ -193,6 +193,32 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "曲げ割れを抑える",
+      "rows": [
+        [
+          "材料",
+          "薄い板や焼なました材料"
+        ],
+        [
+          "型",
+          "曲げ半径を大きくする"
+        ],
+        [
+          "曲げの外側",
+          "傷が開く方向になる"
+        ]
+      ]
     }
   ]
 }

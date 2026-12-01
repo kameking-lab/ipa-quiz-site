@@ -78,7 +78,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はまる。記述は正しい。",
+      "say": "正解はまる。大きい板を幅で分けると、指定の板を2枚と5枚ずつ取れます。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "元の板の長さを2000ミリメートル、幅を1000ミリメートルとして考えます。幅300ミリメートルの帯を切り出すと、長さ980ミリメートルを2枚並べられます。残りは幅700ミリメートル。こちらには幅600ミリメートルになる向きで、長さ390ミリメートルを5枚並べられます。",
+      "say": "2メートルかける1メートルの板から、980かける300を2枚と、600かける390を5枚取るという記述です。寸法はミリメートルにそろえ、元の板を2000かける1000とします。幅300の帯に長さ980の板を2枚置くと、使う長さは1960です。残った幅は700です。方向を変えて幅600、長さ390の板を並べます。5枚で長さ1950なので、こちらも2000に収まります。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -96,7 +96,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "向きを変えて並べると、どちらの帯も長さ2000ミリメートル以内に収まります。",
+      "say": "板取りでは、板を回した向きも含めて、幅と長さそれぞれに収まるか確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -107,7 +107,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "シャーリングマシンでは、2m×1mの板材から、980mm×300mmの板2枚と600mm×390mmの板5枚を、板取りすることができる",
+      "judgement_span": "980mm×300mmの板2枚と600mm×390mmの板5枚",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s07"
@@ -115,8 +115,8 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "シャーリングマシンでは、2m×1mの板材から、980mm×300mmの板2枚と600mm×390mmの板5枚を、板取りすることができる",
-      "error_span": "シャーリングマシンでは、2m×1mの板材から、980mm×300mmの板2枚と600mm×390mmの板5枚を、板取りすることができる",
+      "judgement_span": "980mm×300mmの板2枚と600mm×390mmの板5枚",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
     }
@@ -131,6 +131,38 @@
       "literal": "×",
       "meaning": "真偽を示す印",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s07"
+      ],
+      "kind": "calc",
+      "title": "元の板から7枚を取る",
+      "rows": [
+        [
+          "元の板",
+          "2,000 mm × 1,000 mm"
+        ],
+        [
+          "幅300 mmの帯",
+          "980 mmを2枚 → 長さ1,960 mm"
+        ],
+        [
+          "残りの幅",
+          "1,000 − 300 ＝ 700 mm"
+        ],
+        [
+          "幅600 mmに向ける",
+          "390 mmを5枚 → 長さ1,950 mm"
+        ]
+      ],
+      "pinned_numbers": [
+        "元の板 2,000 × 1,000 mm",
+        "980 × 300 mmを2枚",
+        "600 × 390 mmを5枚"
+      ]
     }
   ]
 }

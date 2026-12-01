@@ -80,7 +80,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はまる。記述は正しい。",
+      "say": "正解はまる。寸法公差は、最大許容寸法から最小許容寸法を引いた値です。",
       "transform_codes": [
         "label"
       ],
@@ -90,7 +90,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "寸法公差は許される寸法範囲の幅です。最大許容寸法から最小許容寸法を引いて求めます。",
+      "say": "最大許容寸法と最小許容寸法との差、という記述でした。許容寸法は、部品が使えると認められる寸法です。例えば許される最大が10.2ミリメートル、最小が10.0ミリメートルなら、前者から後者を引いて0.2ミリメートルです。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -98,7 +98,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "最大許容寸法から最小許容寸法を引いて求めます。",
+      "say": "寸法公差は、個々の部品のずれではなく、規格が認める寸法の範囲の幅です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -109,7 +109,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "日本産業規格(JIS)において、寸法公差は、「最大許容寸法と最小許容寸法との差」と規定されている",
+      "judgement_span": "最大許容寸法と最小許容寸法との差",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s07"
@@ -117,8 +117,8 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "日本産業規格(JIS)において、寸法公差は、「最大許容寸法と最小許容寸法との差」と規定されている",
-      "error_span": "日本産業規格(JIS)において、寸法公差は、「最大許容寸法と最小許容寸法との差」と規定されている",
+      "judgement_span": "最大許容寸法と最小許容寸法との差",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
     }
@@ -138,6 +138,33 @@
       "literal": "×",
       "meaning": "真偽を示す印",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s07"
+      ],
+      "kind": "calc",
+      "title": "寸法公差を求める",
+      "rows": [
+        [
+          "使う値",
+          "最大許容寸法と最小許容寸法"
+        ],
+        [
+          "計算",
+          "最大 − 最小"
+        ],
+        [
+          "例",
+          "10.2 mm − 10.0 mm ＝ 0.2 mm"
+        ]
+      ],
+      "pinned_numbers": [
+        "例の最大 10.2 mm",
+        "例の最小 10.0 mm"
+      ]
     }
   ]
 }

@@ -107,7 +107,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はイ。非接触加工である。",
+      "say": "正解はイ。レーザ切断は、工具を材料に触れさせない加工です。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "レーザ光を照射して加工するので、刃を材料に接触させない非接触加工です。熱を使う加工ですが、工具や電極を材料に押し当てる必要はありません。",
+      "say": "イは非接触加工だという記述です。レーザは細い光にエネルギーを集めます。光が当たったところを熱して切るため、工具を金属に触れさせません。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。レーザ加工は電流を材料へ流す必要がなく、非導電性材料も加工対象になります。",
+      "say": "ロは電気を通さない材料が加工できないという記述です。光の熱を使うので、材料が電気を通すことは必須ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。レーザ切断は照射した光を熱に変えて加工するので、加熱を伴います。",
+      "say": "ハは切るときに材料が熱くならないという記述です。接触しなくても、光が当たった切断部分には熱が加わります。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。電極と材料のアーク熱を使う方式と、レーザ光を使う方式を取り違えています。",
+      "say": "ニは電極と材料の間でアークを発生させるという記述です。アークは気体を通して電気が流れる現象です。レーザでは光を使います。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "熱を使う加工ですが、工具や電極を材料に押し当てる必要はありません。",
+      "say": "レーザ切断は光を集中させて熱で切るため、刃を材料へ押し当てません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,18 +182,44 @@
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
-      "judgement_span": "切断時に材料を加熱せずに加工できる",
-      "error_span": "切断時に材料を加熱せずに加工できる",
+      "judgement_span": "材料を加熱せずに",
+      "error_span": "材料を加熱せずに",
       "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
-      "judgement_span": "電極と材料の間にアークを発生させ、その熱で加工する",
-      "error_span": "電極と材料の間にアークを発生させ、その熱で加工する",
+      "judgement_span": "アークを発生",
+      "error_span": "アークを発生",
       "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "レーザ切断の特徴",
+      "rows": [
+        [
+          "作用",
+          "集中した光で局所を加熱"
+        ],
+        [
+          "材料への接触",
+          "刃を押し当てない"
+        ],
+        [
+          "導電性",
+          "必須ではない"
+        ]
+      ]
     }
   ]
 }

@@ -78,7 +78,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつ。配線用遮断器は、作動するたびにヒューズを交換する機器ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "配線用遮断器は過電流時に回路を遮断する機器です。ヒューズの溶断によって保護する開閉器とは異なり、ヒューズ交換を必要としません。",
+      "say": "配線用遮断器はヒューズの交換が必要、という記述でした。配線用遮断器は電流が流れ過ぎると、自動で回路を開く機器です。ヒューズのように部品を溶かして電流を止める仕組みとは異なります。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -96,7 +96,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "ヒューズの溶断によって保護する開閉器とは異なり、ヒューズ交換を必要としません。",
+      "say": "電流を止める方法には、ヒューズが溶ける方式と、遮断器がスイッチを切る方式があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -107,16 +107,16 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "配線用遮断器は、ヒューズの交換を必要とする開閉器である",
-      "error_span": null,
+      "judgement_span": "ヒューズの交換を必要とする",
+      "error_span": "ヒューズの交換を必要とする",
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
     },
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "配線用遮断器は、ヒューズの交換を必要とする開閉器である",
-      "error_span": "配線用遮断器は、ヒューズの交換を必要とする開閉器である",
+      "judgement_span": "ヒューズの交換を必要とする",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s07"
     }
@@ -131,6 +131,25 @@
       "literal": "×",
       "meaning": "真偽を示す印",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s07"
+      ],
+      "kind": "compare",
+      "title": "流れ過ぎた電流から回路を守る",
+      "rows": [
+        [
+          "配線用遮断器",
+          "自動で回路を開く"
+        ],
+        [
+          "ヒューズ",
+          "内部の部品が溶けて電流を止める"
+        ]
+      ]
     }
   ]
 }

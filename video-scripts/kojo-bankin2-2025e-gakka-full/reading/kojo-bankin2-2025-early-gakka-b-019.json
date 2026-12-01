@@ -112,7 +112,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はロ。第1項フライホイール、第2項低下です。",
+      "say": "正解はロ。加工の負荷が能力を超えると、フライホイールの回転数が大きく下がります。",
       "transform_codes": [
         "label"
       ],
@@ -122,7 +122,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "能力を超える加工でフライホイールの回転数が大きく低下し、駆動する電動機に負担がかかります。",
+      "say": "ロはフライホイールと低下の組み合わせです。フライホイールは、回転してエネルギーを蓄える重い車です。曲げに必要な力が大き過ぎると、その蓄えを多く使い、回転が落ちます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。エネルギーを蓄えるフライホイールと、その回転数低下を問う問題です。クラッチ、増加ではありません。",
+      "say": "ハはクラッチの回転数が増えるとしています。クラッチは力を伝えたり切ったりする部品で、蓄えた力を使って回転が落ちるのはフライホイールです。",
       "transform_codes": [
         "label",
         "format"
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。加工で蓄積エネルギーを消費するため、フライホイールの回転数は増加ではなく低下します。",
+      "say": "イはフライホイールが加速するとしています。負荷が大き過ぎると、蓄えた回転の力を使うので速度は低下します。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。回転数の低下を起こす蓄積要素はフライホイールです。",
+      "say": "ニはクラッチの回転数が下がるという組み合わせです。低下は合いますが、本問で回転数を見るのはフライホイールです。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "能力を超える加工でフライホイールの回転数が大きく低下し、駆動する電動機に負担がかかります。",
+      "say": "機械式プレスでは、回る車が蓄えた力を使うので、過大な加工で回転が落ちます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -172,8 +172,8 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "①フライホイール　②増加",
-      "error_span": "①フライホイール　②増加",
+      "judgement_span": "②増加",
+      "error_span": "②増加",
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -196,8 +196,8 @@
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
-      "judgement_span": "①クラッチ　②低下",
-      "error_span": "①クラッチ　②低下",
+      "judgement_span": "①クラッチ",
+      "error_span": "①クラッチ",
       "reason_mode": "brief",
       "covered_by": "s12"
     }
@@ -212,6 +212,32 @@
       "literal": "②",
       "meaning": "丸付き番号",
       "reading": "2"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "steps",
+      "title": "機械式プレスに負荷がかかるとき",
+      "rows": [
+        [
+          "蓄える",
+          "フライホイールが回転"
+        ],
+        [
+          "加工",
+          "回転のエネルギーを使う"
+        ],
+        [
+          "過負荷",
+          "回転数が大きく低下する"
+        ]
+      ]
     }
   ]
 }

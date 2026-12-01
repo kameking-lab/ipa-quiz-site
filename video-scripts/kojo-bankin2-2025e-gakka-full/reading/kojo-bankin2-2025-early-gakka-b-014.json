@@ -112,7 +112,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はロ。10ミリメートルです。",
+      "say": "正解はロ。規定の速度は毎秒10ミリメートル以下です。",
       "transform_codes": [
         "label"
       ],
@@ -122,7 +122,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "規定の低閉じ速度の上限は毎秒10ミリメートルです。光線遮断の検出後などにスライドを引き続き作動させる場合の速度と、通常の閉じ行程の速度を区別します。",
+      "say": "ロは毎秒10ミリメートルです。スライドはプレスで上下に動く部分です。規格が求めるレーザー式安全装置の性能では、この速度以下にできることが定められています。",
       "transform_codes": [
         "number_unit"
       ],
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。本問の規定値は毎秒10ミリメートル以下です。5ミリメートルは問われた数値ではありません。",
+      "say": "イの毎秒5ミリメートルは上限より遅い値です。規定の上限を埋める数字は10です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -143,7 +143,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。本問の毎秒10ミリメートル以下という規定値を超えます。",
+      "say": "ハの毎秒15ミリメートルは、規定の上限より速いです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。本問の毎秒10ミリメートル以下という規定値を超えます。",
+      "say": "ニの毎秒20ミリメートルは、毎秒10ミリメートルの2倍で、上限を超えます。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -165,7 +165,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "光線遮断の検出後などにスライドを引き続き作動させる場合の速度と、通常の閉じ行程の速度を区別します。",
+      "say": "速度が10ミリメートル毎秒以下なので、10ちょうどを含みます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -177,7 +177,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "5mm",
-      "error_span": "5mm",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s10"
     },
@@ -193,7 +193,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "15mm",
-      "error_span": "15mm",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -201,7 +201,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "20mm",
-      "error_span": "20mm",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     }
@@ -211,6 +211,28 @@
       "literal": "mm",
       "meaning": "数値の単位",
       "reading": "ミリメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "レーザー式安全装置の速度条件",
+      "rows": [
+        [
+          "規定",
+          "スライドの速度を10 mm/s以下にできること"
+        ],
+        [
+          "境界",
+          "10 mm/sちょうども含む"
+        ]
+      ]
     }
   ]
 }
