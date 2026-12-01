@@ -1,0 +1,184 @@
+{
+  "question_id": "yamaguchi-chori-2026-annual-gakka-q24",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.yamaguchi.lg.jp/uploaded/attachment/247840.pdf#page=9",
+    "answer_url": "https://www.pref.yamaguchi.lg.jp/uploaded/attachment/247840.pdf#page=23",
+    "law_reference_date": "2026-08-08"
+  },
+  "original": {
+    "prompt": "身長160ｃｍ、体重64ｋｇの人のＢＭＩ（体格指数）として、正しいものを一つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "20"
+      },
+      {
+        "label_official": "2",
+        "text": "25"
+      },
+      {
+        "label_official": "3",
+        "text": "30"
+      },
+      {
+        "label_official": "4",
+        "text": "35"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "身長160センチメートル、体重64キログラムの人のビーエムアイ、体格指数、として、正しいものを一つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。体格指数。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "身長160センチメートル、体重64キログラムの人のビーエムアイ、体格指数、として、正しいものを一つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、20。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、25。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、30。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、35。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "身長160センチメートル、体重64キログラムの人のビーエムアイ、体格指数、として、正しいものを一つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番、25です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、身長160センチメートルを1.6メートルに直し、1.6の二乗を求めると2.56です。体重64キログラムを2.56で割ると25です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "体格指数を求めるときは、身長をメートルに換算してから二乗します。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "20",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "25",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "30",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "35",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "cm",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "センチメートル"
+    },
+    {
+      "literal": "kg",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "キログラム"
+    },
+    {
+      "literal": "BMI",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "ビーエムアイ"
+    }
+  ]
+}

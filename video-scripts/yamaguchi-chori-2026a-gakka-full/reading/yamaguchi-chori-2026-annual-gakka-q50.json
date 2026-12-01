@@ -1,0 +1,192 @@
+{
+  "question_id": "yamaguchi-chori-2026-annual-gakka-q50",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.yamaguchi.lg.jp/uploaded/attachment/247840.pdf#page=19",
+    "answer_url": "https://www.pref.yamaguchi.lg.jp/uploaded/attachment/247840.pdf#page=23",
+    "law_reference_date": "2026-08-08"
+  },
+  "original": {
+    "prompt": "接客サービス・食事環境に関する次の記述のうち、誤っているものを一つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "西洋料理のテーブルセッティングで使用するカトラリーは、テーブルの中央に置く飾りのことである。生花、果物の盛り合わせ、キャンドルなどが使われる。"
+      },
+      {
+        "label_official": "2",
+        "text": "ブッフェスタイルのサービスは、客が自ら料理を取りにいく形式である。"
+      },
+      {
+        "label_official": "3",
+        "text": "日本料理の宴席での会席料理の配膳方法には、一度に料理を並べる場合と、一品ずつ間隔をおいて料理を供する酒宴向きの配膳がある。給仕はすべて主客から行う。"
+      },
+      {
+        "label_official": "4",
+        "text": "心地よい空間づくりとして、料理の香りを楽しむために、香りの強い室内用芳香剤やコロンの使用はさける。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "接客サービス、食事環境に関する次の記述のうち、誤っているものを一つ選びなさい。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問50。接客サービスと食事環境。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "接客サービス、食事環境に関する次の記述のうち、誤っているものを一つ選びなさい。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、西洋料理のテーブルセッティングで使用するカトラリーは、テーブルの中央に置く飾りのことである。生花、果物の盛り合わせ、キャンドルなどが使われる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、ブッフェスタイルのサービスは、客が自ら料理を取りにいく形式である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、日本料理の宴席での会席料理の配膳方法には、一度に料理を並べる場合と、一品ずつ間隔をおいて料理を供する酒宴向きの配膳がある。給仕はすべて主客から行う。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、心地よい空間づくりとして、料理の香りを楽しむために、香りの強い室内用芳香剤やコロンの使用はさける。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "接客サービス、食事環境に関する次の記述のうち、誤っているものを一つ選びなさい。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番「西洋料理のテーブルセッティングで使用するカトラリーは、テーブルの中央に置く飾りのことである。生花、果物の盛り合わせ、キャンドルなどが使われる」という選択肢です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、カトラリーはナイフ、フォーク、スプーン類で、中央飾りはセンターピースです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、客が料理を選び自ら取りに行く形式です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、会席では主客を優先して給仕する。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、強い芳香は料理の香りを妨げる。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "食卓に置く道具の名称は、食べる道具と飾りに分けると整理できます。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "西洋料理のテーブルセッティングで使用するカトラリーは、テーブルの中央に置く飾りのことである。生花、果物の盛り合わせ、キャンドルなどが使われる。",
+      "error_span": "西洋料理のテーブルセッティングで使用するカトラリーは、テーブルの中央に置く飾りのことである。生花、果物の盛り合わせ、キャンドルなどが使われる。",
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ブッフェスタイルのサービスは、客が自ら料理を取りにいく形式である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "日本料理の宴席での会席料理の配膳方法には、一度に料理を並べる場合と、一品ずつ間隔をおいて料理を供する酒宴向きの配膳がある。給仕はすべて主客から行う。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "心地よい空間づくりとして、料理の香りを楽しむために、香りの強い室内用芳香剤やコロンの使用はさける。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ]
+}

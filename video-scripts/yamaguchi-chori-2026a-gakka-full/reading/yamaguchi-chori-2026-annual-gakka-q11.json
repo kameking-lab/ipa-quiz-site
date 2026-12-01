@@ -1,0 +1,202 @@
+{
+  "question_id": "yamaguchi-chori-2026-annual-gakka-q11",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.yamaguchi.lg.jp/uploaded/attachment/247840.pdf#page=5",
+    "answer_url": "https://www.pref.yamaguchi.lg.jp/uploaded/attachment/247840.pdf#page=23",
+    "law_reference_date": "2026-08-08"
+  },
+  "original": {
+    "prompt": "食品の加工に関する次の記述のうち、誤っているものを一つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "小麦粉は、たんぱく質の多い順に、強力粉、準強力粉、中力粉、薄力粉に分けられる。"
+      },
+      {
+        "label_official": "2",
+        "text": "じゃがいもをすりつぶし、水洗いしながらふるいでこしたものを精製し、乾燥させると片栗粉（じゃがいもでん粉）になる。"
+      },
+      {
+        "label_official": "3",
+        "text": "納豆は、大豆を煮た後に納豆菌を播種し、繁殖させてつくるが、納豆菌の作用で大豆の消化が非常によくなり、その過程でビタミンＤが増加する。"
+      },
+      {
+        "label_official": "4",
+        "text": "こんにゃくいもを粉にし、多量の水で膨潤させ、石灰乳（水酸化カルシウム）などを加えて固めるとこんにゃくになる。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "食品の加工に関する次の記述のうち、誤っているものを一つ選びなさい。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。食品の加工。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "食品の加工に関する次の記述のうち、誤っているものを一つ選びなさい。",
+      "transform_codes": []
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、小麦粉は、たんぱく質の多い順に、強力粉、準強力粉、中力粉、薄力粉に分けられる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、じゃがいもをすりつぶし、水洗いしながらふるいでこしたものを精製し、乾燥させると片栗粉、じゃがいもでん粉、になる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、納豆は、大豆を煮た後に納豆菌を播種し、繁殖させてつくるが、納豆菌の作用で大豆の消化が非常によくなり、その過程でビタミンディーが増加する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、こんにゃくいもを粉にし、多量の水で膨潤させ、石灰乳、水酸化カルシウム、などを加えて固めるとこんにゃくになる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "食品の加工に関する次の記述のうち、誤っているものを一つ選びなさい。",
+      "transform_codes": []
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番「納豆は、大豆を煮た後に納豆菌を播種し、繁殖させてつくるが、納豆菌の作用で大豆の消化が非常によくなり、その過程でビタミンディーが増加する」という選択肢です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、納豆菌によって増加する代表的なビタミンはケーでありディーではありません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、たんぱく質量により強力粉から薄力粉まで区分する。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、じゃがいもから精製したでん粉が片栗粉として用いられる。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、グルコマンナンをアルカリで凝固させる工程です。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "加工によって変わる成分と、凝固や分離を起こす工程を区別しましょう。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "小麦粉は、たんぱく質の多い順に、強力粉、準強力粉、中力粉、薄力粉に分けられる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "じゃがいもをすりつぶし、水洗いしながらふるいでこしたものを精製し、乾燥させると片栗粉（じゃがいもでん粉）になる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "納豆は、大豆を煮た後に納豆菌を播種し、繁殖させてつくるが、納豆菌の作用で大豆の消化が非常によくなり、その過程でビタミンＤが増加する。",
+      "error_span": "納豆は、大豆を煮た後に納豆菌を播種し、繁殖させてつくるが、納豆菌の作用で大豆の消化が非常によくなり、その過程でビタミンＤが増加する。",
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "こんにゃくいもを粉にし、多量の水で膨潤させ、石灰乳（水酸化カルシウム）などを加えて固めるとこんにゃくになる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "D",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "ディー"
+    },
+    {
+      "literal": "K",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "ケー"
+    }
+  ]
+}

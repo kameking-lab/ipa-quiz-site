@@ -1,0 +1,202 @@
+{
+  "question_id": "yamaguchi-chori-2026-annual-gakka-q52",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.yamaguchi.lg.jp/uploaded/attachment/247840.pdf#page=19",
+    "answer_url": "https://www.pref.yamaguchi.lg.jp/uploaded/attachment/247840.pdf#page=23",
+    "law_reference_date": "2026-08-08"
+  },
+  "original": {
+    "prompt": "洋式調理（西洋料理）の特徴に関する次の記述のうち、誤っているものを一つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ヨーロッパに発祥した調理の形式で、植物油を主体とした料理である。"
+      },
+      {
+        "label_official": "2",
+        "text": "スープにはじまり、数種の料理を1～2種ずつ順を追って食卓に出す。"
+      },
+      {
+        "label_official": "3",
+        "text": "牛、豚、鶏、羊など、種類が比較的限られた肉を主材料とする。"
+      },
+      {
+        "label_official": "4",
+        "text": "味つけは濃厚で、香りを重視し、ソースやスパイスを組み合わせる。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "洋式調理、西洋料理、の特徴に関する次の記述のうち、誤っているものを一つ選びなさい。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問52。西洋料理の特徴。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "洋式調理、西洋料理、の特徴に関する次の記述のうち、誤っているものを一つ選びなさい。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、ヨーロッパに発祥した調理の形式で、植物油を主体とした料理である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、スープにはじまり、数種の料理を1から2種ずつ順を追って食卓に出す。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、牛、豚、鶏、羊など、種類が比較的限られた肉を主材料とする。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、味つけは濃厚で、香りを重視し、ソースやスパイスを組み合わせる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "洋式調理、西洋料理、の特徴に関する次の記述のうち、誤っているものを一つ選びなさい。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番「ヨーロッパに発祥した調理の形式で、植物油を主体とした料理である」という選択肢です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、西洋料理にはバター等の動物性油脂も多く用いられ、植物油主体とはいえない。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、コースでは料理を順に供する。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、牛、豚、鶏、羊などの肉類を用います。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、ソースや香辛料による味、香りが特徴となる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "西洋料理の特徴は、油脂、肉、ソース、料理を出す順序などに表れます。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "ヨーロッパに発祥した調理の形式で、植物油を主体とした料理である。",
+      "error_span": "ヨーロッパに発祥した調理の形式で、植物油を主体とした料理である。",
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "スープにはじまり、数種の料理を1～2種ずつ順を追って食卓に出す。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "牛、豚、鶏、羊など、種類が比較的限られた肉を主材料とする。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "味つけは濃厚で、香りを重視し、ソースやスパイスを組み合わせる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    }
+  ]
+}
