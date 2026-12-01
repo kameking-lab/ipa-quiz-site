@@ -1,0 +1,392 @@
+{
+  "question_id": "tohan-2024-annual-gakka-q110",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.hokeniryo.metro.tokyo.lg.jp/documents/d/hokeniryo/2025-01-10-092954-123",
+    "answer_url": "https://www.hokeniryo.metro.tokyo.lg.jp/documents/d/hokeniryo/r-6kaitou"
+  },
+  "original": {
+    "prompt": "一般用医薬品の添付文書等の「相談すること」の項目中に「次の診断を受けた人」として「甲状腺機能障害又は甲状腺機能亢進症」と記載することとされている医薬品成分とその理由の組合せの正誤について、正しい組合せはどれか。\n\n医薬品成分理由\n",
+    "conditions": [
+      "a　トリメトキノール塩酸塩水和物 ― 交感神経系の興奮作用により、症状を悪化させるおそれがあるため。",
+      "b　沈降炭酸カルシウム ―――――― 甲状腺ホルモンの吸収を阻害するおそれがあるため。",
+      "c　フェニレフリン塩酸塩 ――――― 副交感神経系の興奮作用により、症状を悪化させるおそれがあるため。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "a：誤　b：誤　c：正"
+      },
+      {
+        "label_official": "2",
+        "text": "a：正　b：正　c：誤"
+      },
+      {
+        "label_official": "3",
+        "text": "a：正　b：誤　c：誤"
+      },
+      {
+        "label_official": "4",
+        "text": "a：正　b：正　c：正"
+      },
+      {
+        "label_official": "5",
+        "text": "a：誤　b：正　c：誤"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "医薬品の適正使用と安全対策について、正しい組合せはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q110.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問110。医薬品の適正使用と安全対策。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q110.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "一般用医薬品の添付文書等の「相談すること」の項目中に「次の診断を受けた人」として「甲状腺機能障害又は甲状腺機能亢進症」と記載することとされている医薬品成分とその理由の組合せの正誤について、正しい組合せはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q110.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "医薬品成分理由。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q110.04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エートリメトキノール塩酸塩水和物 ― 交感神経系の興奮作用により、症状を悪化させるおそれがあるため。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q110.05",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ビー沈降炭酸カルシウム ―――――― 甲状腺ホルモンの吸収を阻害するおそれがあるため。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q110.06",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "シーフェニレフリン塩酸塩 ――――― 副交感神経系の興奮作用により、症状を悪化させるおそれがあるため。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q110.07",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エー、誤ビー、誤シー、正。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q110.08",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エー、正ビー、正シー、誤。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q110.09",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エー、正ビー、誤シー、誤。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q110.10",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エー、正ビー、正シー、正。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q110.11",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エー、誤ビー、正シー、誤。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q110.12",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "医薬品の適正使用と安全対策について、正しい組合せはどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q110.13",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番、エー、正ビー、正シー、誤です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q110.14",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "交感神経は、体を活動しやすい状態に切り替える神経です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q110.15",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「エー、正ビー、正シー、誤」という内容でした。トリメトキノールとフェニレフリンはいずれも交感神経に関わる成分である。沈降炭酸カルシウムは甲状腺ホルモン製剤の吸収への影響がある。 エーは正・ビーは正・シーは誤。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q110.16",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「エー、誤ビー、誤シー、正」という内容でした。エーは正・ビーは正・シーは誤であり、この組合せの判定とずれる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q110.17",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「エー、正ビー、誤シー、誤」という内容でした。ビーは正であり、この組合せの判定とずれる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q110.18",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「エー、正ビー、正シー、正」という内容でした。シーは誤であり、この組合せの判定とずれる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q110.19",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「エー、誤ビー、正シー、誤」という内容でした。エーは正であり、この組合せの判定とずれる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q110.20",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "トリメトキノールとフェニレフリンはいずれも交感神経に関わる成分である。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "a：誤　b：誤　c：正",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q110.16"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "a：正　b：正　c：誤",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q110.15"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "a：正　b：誤　c：誤",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q110.17"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "a：正　b：正　c：正",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q110.18"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "a：誤　b：正　c：誤",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q110.19"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q110.15",
+        "q110.16",
+        "q110.17",
+        "q110.18",
+        "q110.19"
+      ],
+      "kind": "compare",
+      "title": "医薬品の適正使用と安全対策",
+      "rows": [
+        [
+          "2番",
+          "トリメトキノールとフェニレフリンはいずれも交感神経に関わる成分である"
+        ],
+        [
+          "1番",
+          "エーは正・ビーは正・シーは誤であり、この組合せの判定とずれる"
+        ],
+        [
+          "3番",
+          "ビーは正であり、この組合せの判定とずれる"
+        ],
+        [
+          "4番",
+          "シーは誤であり、この組合せの判定とずれる"
+        ],
+        [
+          "5番",
+          "エーは正であり、この組合せの判定とずれる"
+        ]
+      ],
+      "active": {
+        "q110.15": 0,
+        "q110.16": 1,
+        "q110.17": 2,
+        "q110.18": 3,
+        "q110.19": 4
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "医薬品の適正使用と安全対策の出題時点の制度・数値の参照資料",
+      "source": "https://www.mhlw.go.jp/content/001477985.pdf"
+    }
+  ]
+}
