@@ -1,14 +1,17 @@
 "use client";
 
 import { useEffect } from "react";
-import { nativeClient } from "@/mobile/shared/contracts";
 import { isActiveStudyTab, isPresenceBot, PRESENCE_EVENT, PRESENCE_VIEWER_ATTRIBUTE, PRESENCE_REFRESH_MS, PRESENCE_IDLE_MS } from "@/lib/study-presence";
 import { PRESENCE_STATE_EVENT, PRESENCE_REPLAY_EVENT, presenceFallback, presenceViewState, presenceRetryDelay, presenceRetryAfterMs, type MeasuredPresence, type PresenceViewState } from "@/lib/study-presence-contract";
 
-/** Only room viewers fetch a snapshot. Answer handlers publish separately. */
+/**
+ * Only room viewers fetch a snapshot. Answer handlers publish separately.
+ * The iPhone app also reads the anonymous room snapshot (GET, no identifier,
+ * no storage); it never publishes its own presence (see study-presence-client).
+ */
 export function StudyPresence() {
   useEffect(() => {
-    if (nativeClient() || navigator.webdriver || isPresenceBot(navigator.userAgent)) return;
+    if (navigator.webdriver || isPresenceBot(navigator.userAgent)) return;
     let disposed = false;
     let busy = false;
     let lastActivity = Date.now();
