@@ -53,9 +53,10 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "ATP産生に関わる細胞小器官はどれか。",
+      "say": "エーティーピー産生に関わる細胞小器官はどれか。",
       "transform_codes": [
-        "format"
+        "format",
+        "label"
       ],
       "choice_label": null
     },
@@ -118,9 +119,10 @@
       "id": "s08",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "ATP産生に関わる細胞小器官はどれですか。1つ選んでください。",
+      "say": "エーティーピー産生に関わる細胞小器官はどれですか。1つ選んでください。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -139,7 +141,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は「ミトコンドリア」という内容でした。ミトコンドリアが好気的なATP産生の主な場です。",
+      "say": "5番は「ミトコンドリア」という内容でした。ミトコンドリアが好気的なエーティーピー産生の主な場です。",
       "transform_codes": [
         "label",
         "format"
@@ -150,7 +152,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「中心小体」という内容でした。中心小体は細胞分裂時に紡錘体形成の起点、中心体、となる構造で、ATP産生には関わらない。",
+      "say": "1番は「中心小体」という内容でした。中心小体は細胞分裂時に紡錘体形成の起点、中心体、となる構造で、エーティーピー産生には関わらない。",
       "transform_codes": [
         "label",
         "format"
@@ -197,9 +199,10 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ミトコンドリアが好気的なATP産生の主な場です。",
+      "say": "ミトコンドリアが好気的なエーティーピー産生の主な場です。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     }
@@ -211,7 +214,7 @@
       "judgement_span": "中心小体",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "2",
@@ -219,7 +222,7 @@
       "judgement_span": "Golgi 装置",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "3",
@@ -227,7 +230,7 @@
       "judgement_span": "滑面小胞体",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "4",
@@ -235,7 +238,7 @@
       "judgement_span": "リボソーム",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s14"
     },
     {
       "choice_label": "5",
@@ -243,7 +246,7 @@
       "judgement_span": "ミトコンドリア",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     }
   ],
   "symbols": [
@@ -256,6 +259,11 @@
       "literal": "+",
       "meaning": "加算または正の符号",
       "reading": "プラス"
+    },
+    {
+      "literal": "ATP",
+      "meaning": "略語の読み",
+      "reading": "エーティーピー"
     }
   ],
   "visuals": [

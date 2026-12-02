@@ -53,10 +53,11 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "72歳の男性。脳血管障害による左片麻痺。Brunnstrom法ステージ上肢III、手指III、下肢V。回復期リハビリテーション病棟へ転棟した。病室ではベッドから起き上がり、端座位は可能である。車椅子からベッドへの移乗動作は自力でできるが、ベッドから車椅子への移乗動作は触れる程度の最小介助が必要である。この患者の移乗動作のFIMの採点で正しいのはどれか。",
+      "say": "72歳の男性。脳血管障害による左片麻痺。Brunnstrom法ステージ上肢III、手指III、下肢ブイ。回復期リハビリテーション病棟へ転棟した。病室ではベッドから起き上がり、端座位は可能である。車椅子からベッドへの移乗動作は自力でできるが、ベッドから車椅子への移乗動作は触れる程度の最小介助が必要である。この患者の移乗動作のフィムの採点で正しいのはどれか。",
       "transform_codes": [
         "format",
-        "number_unit"
+        "number_unit",
+        "label"
       ],
       "choice_label": null
     },
@@ -124,9 +125,10 @@
       "id": "s08",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "この患者の移乗動作のFIMの採点で正しいのはどれですか。1つ選んでください。",
+      "say": "この患者の移乗動作のフィムの採点で正しいのはどれですか。1つ選んでください。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -219,7 +221,7 @@
       "judgement_span": "7 点",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "2",
@@ -227,7 +229,7 @@
       "judgement_span": "6 点",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "3",
@@ -235,7 +237,7 @@
       "judgement_span": "5 点",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "4",
@@ -243,7 +245,7 @@
       "judgement_span": "4 点",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "5",
@@ -251,7 +253,7 @@
       "judgement_span": "3 点",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s14"
     }
   ],
   "visuals": [
@@ -265,6 +267,18 @@
           "体の左右どちらかの側が動かしにくくなる状態"
         ]
       ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "V",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ブイ"
+    },
+    {
+      "literal": "FIM",
+      "meaning": "略語の読み",
+      "reading": "フィム"
     }
   ]
 }

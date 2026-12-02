@@ -53,11 +53,12 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "56歳の男性。数年前から頸椎椎間板ヘルニアを指摘されていた。昨日、自宅で。転倒して突然に麻痺を呈した。頸髄損傷と診断され、主な損傷部位以下の機能は。ASIA機能障害尺度、ASIA Impairment Scale「AIS」、でBである。頸椎MRI、別冊。番号1、を別に示す。正しいのはどれか。",
+      "say": "56歳の男性。数年前から頸椎椎間板ヘルニアを指摘されていた。昨日、自宅で。転倒して突然に麻痺を呈した。頸髄損傷と診断され、主な損傷部位以下の機能は。ASIA機能障害尺度、ASIA Impairment Scale「AIS」、でビーである。頸椎エムアールアイ、別冊。番号1、を別に示す。正しいのはどれか。",
       "transform_codes": [
         "format",
         "oral_syntax",
-        "number_unit"
+        "number_unit",
+        "label"
       ],
       "choice_label": null
     },
@@ -130,7 +131,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。肩をすくめることができるです。",
+      "say": "正解は2番。肩をすくめることができるという記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -153,7 +154,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「横隔膜の麻痺がある」という内容でした。横隔膜は主にC3〜C5由来の横隔神経で支配される。提示MRIとAIS Bという記載だけから横隔膜麻痺を断定することはできず、本例の正答となる残存機能ではない。",
+      "say": "1番は「横隔膜の麻痺がある」という内容でした。横隔膜は主にC3からC5由来の横隔神経で支配される。提示エムアールアイとAIS ビーという記載だけから横隔膜麻痺を断定することはできず、本例の正答となる残存機能ではない。",
       "transform_codes": [
         "label",
         "format",
@@ -165,7 +166,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「頸部の感覚機能障害を認める」という内容でした。頸部の感覚は上位頸髄の皮膚分節と対応します。本例では損傷部位より上位の感覚まで障害されるとは示されていない。またAIS Bは感覚が全て失われる分類でもない。",
+      "say": "3番は「頸部の感覚機能障害を認める」という内容でした。頸部の感覚は上位頸髄の皮膚分節と対応します。本例では損傷部位より上位の感覚まで障害されるとは示されていない。またAIS ビーは感覚が全て失われる分類でもない。",
       "transform_codes": [
         "label",
         "format"
@@ -213,7 +214,7 @@
       "judgement_span": "横隔膜の麻痺がある。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "2",
@@ -221,7 +222,7 @@
       "judgement_span": "肩をすくめることができる。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "3",
@@ -229,7 +230,7 @@
       "judgement_span": "頸部の感覚機能障害を認める。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "4",
@@ -237,7 +238,7 @@
       "judgement_span": "スプーンを握り食事ができる。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "5",
@@ -245,7 +246,7 @@
       "judgement_span": "棚の上の物をとることができる。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s14"
     }
   ],
   "symbols": [
@@ -263,6 +264,21 @@
       "literal": "・",
       "meaning": "語句の区切り",
       "reading": "、"
+    },
+    {
+      "literal": "B",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "MRI",
+      "meaning": "略語の読み",
+      "reading": "エムアールアイ"
+    },
+    {
+      "literal": "〜",
+      "meaning": "範囲・数値・数式の記号",
+      "reading": "から"
     }
   ],
   "visuals": [

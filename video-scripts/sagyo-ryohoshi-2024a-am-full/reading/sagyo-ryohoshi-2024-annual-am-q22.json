@@ -37,7 +37,7 @@
     ]
   },
   "ask": {
-    "text": "作業療法士について、条件に当てはまるのはどれですか。2つ選んでください。",
+    "text": "国際生活機能分類、ICFの「活動と参加」に分類されるものを2つ選んでください。",
     "direction": "other",
     "selection": "count"
   },
@@ -57,10 +57,11 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "ICFの構成要素である「活動と参加」に分類されるのはどれか。2つ選べ。",
+      "say": "アイシーエフの構成要素である「活動と参加」に分類されるのはどれか。2つ選べ。",
       "transform_codes": [
         "format",
-        "number_unit"
+        "number_unit",
+        "label"
       ],
       "choice_label": null
     },
@@ -123,9 +124,10 @@
       "id": "s08",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "作業療法士について、条件に当てはまるのはどれですか。2つ選んでください。",
+      "say": "国際生活機能分類、アイシーエフの「活動と参加」に分類されるものを2つ選んでください。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -218,7 +220,7 @@
       "judgement_span": "意思決定",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "2",
@@ -226,7 +228,7 @@
       "judgement_span": "睡眠の質",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "3",
@@ -234,7 +236,7 @@
       "judgement_span": "社会的態度",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "4",
@@ -242,7 +244,7 @@
       "judgement_span": "複雑な計算",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s14"
     },
     {
       "choice_label": "5",
@@ -250,7 +252,7 @@
       "judgement_span": "基本的な対人関係",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s11"
     }
   ],
   "visuals": [
@@ -268,6 +270,13 @@
           "意思決定は活動と参加、学習と知識の応用、に含まれる"
         ]
       ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ICF",
+      "meaning": "略語の読み",
+      "reading": "アイシーエフ"
     }
   ]
 }
