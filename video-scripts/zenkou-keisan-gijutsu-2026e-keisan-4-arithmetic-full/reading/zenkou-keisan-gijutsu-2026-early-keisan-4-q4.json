@@ -1,0 +1,185 @@
+{
+  "question_id": "zenkou-keisan-gijutsu-2026-early-keisan-4-q4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/94kei_kekka.pdf#page=29",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/94kei_kekka.pdf#page=34"
+  },
+  "original": {
+    "prompt": "次の式の値を四捨五入により小数第2位まで求めよ。\n-5.28 × (6.04+9.35)/(-3.86/1.57)",
+    "conditions": [
+      "答は指定されたもの以外は、四捨五入により小数第2位まで求めること。"
+    ],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "33.05",
+    "question_official_label": "1－4"
+  },
+  "ask": {
+    "text": "負の分子と分母の式の値を、四捨五入で小数第2位まで求めてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q4.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。負の分子と分母。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "式の値を四捨五入により小数第二位まで求めてください。",
+      "transform_codes": [
+        "formula",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "マイナス五点にはちに、六点ゼロよんと九点さんごの和をかけます。その積を、マイナス三点はちろくを一点ごななでわった商でわる式です。",
+      "transform_codes": [
+        "formula",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "指定されたもの以外は、四捨五入により小数第二位まで求めます。",
+      "transform_codes": [
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "負の分子と分母の式の値を、四捨五入で小数第二位まで求めてください。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c06",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は、三十三点ゼロごです。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c07",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、四捨五入で小数第二位まで答えることです。括弧の和を出し、負の数をかけます。分母も負です。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c08",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "分子は、括弧、マイナス五点にはち、括弧閉じ、かける、括弧、六点ゼロよん、たす、九点さんご、括弧閉じ。計算するとマイナス八十一点にごきゅうにです。分母は、分子が、マイナス三点はちろく。分母が、一点ごなな。この分数の値。計算すると約マイナス二点よんごはちろくです。分子を分母でわります。丸める前の値は約三十三点ゼロごいち。四捨五入で小数第二位までそろえます。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c09",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "わり算は、分子と分母の符号が同じなら正です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "symbols": [
+    {
+      "literal": "-",
+      "meaning": "減法または負の符号",
+      "reading": "ひく、またはマイナス"
+    },
+    {
+      "literal": "+",
+      "meaning": "加法",
+      "reading": "たす"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗法",
+      "reading": "かける"
+    },
+    {
+      "literal": "/",
+      "meaning": "分数または除法",
+      "reading": "分子と分母に分けて読む"
+    },
+    {
+      "literal": "()",
+      "meaning": "囲んだ式をまとめる",
+      "reading": "括弧、括弧閉じ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q4.c07",
+        "q4.c08",
+        "q4.c09"
+      ],
+      "kind": "calc",
+      "title": "負の分子と分母",
+      "rows": [
+        [
+          "分子",
+          "−5.28 × (6.04+9.35) ＝ −81.2592"
+        ],
+        [
+          "分母",
+          "−3.86/1.57 ≈ −2.4586"
+        ],
+        [
+          "丸める前",
+          "約33.051"
+        ],
+        [
+          "小数第2位",
+          "33.05"
+        ]
+      ],
+      "progressive": true,
+      "caption": "途中の値を保ち、指定の桁で答える。",
+      "pinned_numbers": [
+        "計算式　-5.28 × (6.04+9.35)/(-3.86/1.57)",
+        "四捨五入　小数第2位"
+      ]
+    }
+  ]
+}
