@@ -16,3 +16,8 @@
 
 - original-text-unresolved が 5 問。
 - figure-reading-unresolved が 3 問。
+
+## A4 の追補点検
+
+全41問で、各肢の `covered_by` が発話のある解説セグメントを指すことを確認しました。
+問い直しを21箇所修正しました。
