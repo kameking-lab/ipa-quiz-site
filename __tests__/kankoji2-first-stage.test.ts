@@ -3,7 +3,8 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
-import { KANKOJI2_2025_QUESTIONS, KANKOJI2_2026_QUESTIONS, KANKOJI2_QUESTIONS } from "@/data/questions/kankoji2";
+import { KANKOJI2_2025_QUESTIONS, KANKOJI2_2026_LATE_QUESTIONS, KANKOJI2_2026_QUESTIONS, KANKOJI2_QUESTIONS } from "@/data/questions/kankoji2";
+import { isCompleteSelectionCorrect, requiredSelectionCount } from "@/lib/questions/answers";
 import { getRegisteredExamCodes } from "@/lib/questions/get-questions";
 import { isExamPublished } from "@/lib/qualifications/catalog";
 import { findQuestionByRoute, questionPagePath } from "@/lib/seo/question-url";
@@ -78,7 +79,7 @@ describe("2級管工事施工管理 第一次検定（令和8年度前期・令�
             expect(q.answer).toHaveLength(2);
             expect(q.category).toBe("施工管理法・基礎的な能力（必須）");
           } else {
-            expect(q.requiredSelections).toBeUndefined();
+            expect(requiredSelectionCount(q)).toBe(1);
           }
         }
       });
@@ -129,7 +130,16 @@ describe("2級管工事施工管理 第一次検定（令和8年度前期・令�
   it("令和7年度後期No.16は実施機関の訂正どおり、イ・エのどちらを選んでも正解", () => {
     const q16 = KANKOJI2_2025_QUESTIONS[15]!;
     expect(q16.answer).toEqual(["イ", "エ"]);
-    expect(q16.requiredSelections).toBeUndefined();
+    expect(q16.requiredSelections).toBe(1);
     expect(q16.explanation).toContain("訂正");
+  });
+
+  it("令和8年度後期No.5は実施機関の訂正どおり、ウまたはエの1肢を正解とする", () => {
+    const q5 = KANKOJI2_2026_LATE_QUESTIONS.find((q) => q.qNumber === 5)!;
+    expect(q5.officialAnswerNumber).toBe("3・4");
+    expect(q5.requiredSelections).toBe(1);
+    expect(isCompleteSelectionCorrect(q5.answer, ["ウ"], q5.requiredSelections)).toBe(true);
+    expect(isCompleteSelectionCorrect(q5.answer, ["エ"], q5.requiredSelections)).toBe(true);
+    expect(isCompleteSelectionCorrect(q5.answer, ["ウ", "エ"], q5.requiredSelections)).toBe(false);
   });
 });
