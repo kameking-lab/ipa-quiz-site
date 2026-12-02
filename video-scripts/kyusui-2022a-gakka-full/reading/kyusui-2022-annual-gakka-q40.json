@@ -1,0 +1,234 @@
+{
+  "question_id": "kyusui-2022-annual-gakka-q40",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kyuukou.or.jp/shiken/file-r04/file-r04_gakka-01.pdf",
+    "answer_url": "https://www.kyuukou.or.jp/shiken/file-r04/file-r04_seitou-num.pdf"
+  },
+  "original": {
+    "prompt": "建設業法に関する次の記述のうち、不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "建設業を営む場合には、建設業の許可が必要であり、許可要件として、建設業を営もうとするすべての営業所ごとに、一定の資格又は実務経験を持つ専任の技術者を置かなければならない。"
+      },
+      {
+        "label_official": "2",
+        "text": "建設業を営もうとする者のうち、2 以上の都道府県の区域内に営業所を設けて営業をしようとする者は、本店のある管轄の都道府県知事の許可を受けなければならない。"
+      },
+      {
+        "label_official": "3",
+        "text": "建設業法第26 条第1 項に規定する主任技術者及び同条第2 項に規定する監理技術者は、同法に基づき、工事を適正に実施するため、工事の施工計画の作成、工程管理、品質管理、その他の技術上の管理や工事の施工に従事する者の技術上の指導監督を行う者である。"
+      },
+      {
+        "label_official": "4",
+        "text": "工事1 件の請負代金の額が建築一式工事にあっては1,500万円に満たない工事又は延べ面積が150 m²に満たない木造住宅工事、建築一式工事以外の建設工事にあっては500万円未満の軽微な工事のみを請け負うことを営業とする者は、建設業の許可は必要がない。"
+      }
+    ],
+    "answer_official_label": "2",
+    "question_label": "40"
+  },
+  "ask": {
+    "text": "建設業法に照らし、建設業許可の区分について、不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q40.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問40。建設業許可の区分。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q40.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建設業法に関する次の記述のうち、不適当なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q40.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。建設業を営む場合には、建設業の許可が必要であり、許可要件として、建設業を営もうとするすべての営業所ごとに、一定の資格又は実務経験を持つ専任の技術者を置かなければならない。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q40.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。建設業を営もうとする者のうち、2 以上の都道府県の区域内に営業所を設けて営業をしようとする者は、本店のある管轄の都道府県知事の許可を受けなければならない。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q40.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。建設業法第26 条第1 項に規定する主任技術者及び同条第2 項に規定する監理技術者は、同法に基づき、工事を適正に実施するため、工事の施工計画の作成、工程管理、品質管理、その他の技術上の管理や工事の施工に従事する者の技術上の指導監督を行う者である。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q40.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。工事1 件の請負代金の額が建築一式工事にあっては1,500万円に満たない工事又は延べ面積が150 平方メートルに満たない木造住宅工事、建築一式工事以外の建設工事にあっては500万円未満の軽微な工事のみを請け負うことを営業とする者は、建設業の許可は必要がない。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q40.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建設業法に照らし、建設業許可の区分について、不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q40.08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。建設業を営もうとする者のうち、2 以上の都道府県の区域内に営業所を設けて営業をしようとする者は。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q40.09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「建設業を営もうとする者のうち、2 以上の都道府県の区域内に営業所を設けて営業をしようとする者は」という内容でした。事業所が二つ以上の都道府県にある場合は国土交通大臣の許可を受ける。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q40.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「建設業を営む場合には、建設業の許可が必要であり」という内容でした。許可の対象となる営業所には、出題時の許可要件に従って専任技術者を配置する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q40.11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「建設業法第26 条第1 項に規定する主任技術者及び同条第2 項に規定する監理技術者は」という内容でした。主任技術者、監理技術者は、施工計画や品質、工程の管理と従事者の技術指導を行う。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q40.12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「工事1 件の請負代金の額が建築一式工事にあっては1,500万円に満たない工事又は延べ面積が150 平方メートルに満たない木造住宅工事、建築一式工事以外の建設工事にあっては500万円未満の軽微な工事のみを請け負うことを営業とする者は、建設業の許可は必要がない」という内容でした。記載の金額、規模に該当する軽微な建設工事のみを請け負う場合、許可は不要。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q40.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "事業所が二つ以上の都道府県にある場合は国土交通大臣の許可を受ける。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "建設業を営む場合には、建設業の許可が必要であり、許可要件として、建設業を営もうとするすべての営業所ごとに、一定の資格又は実務経験を持つ専任の技術者を置かなければならない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q40.10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "建設業を営もうとする者のうち、2 以上の都道府県の区域内に営業所を設けて営業をしようとする者は、本店のある管轄の都道府県知事の許可を受けなければならない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q40.09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "建設業法第26 条第1 項に規定する主任技術者及び同条第2 項に規定する監理技術者は、同法に基づき、工事を適正に実施するため、工事の施工計画の作成、工程管理、品質管理、その他の技術上の管理や工事の施工に従事する者の技術上の指導監督を行う者である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q40.11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "工事1 件の請負代金の額が建築一式工事にあっては1,500万円に満たない工事又は延べ面積が150 m²に満たない木造住宅工事、建築一式工事以外の建設工事にあっては500万円未満の軽微な工事のみを請け負うことを営業とする者は、建設業の許可は必要がない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q40.12"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "設問と解説の照合資料",
+      "source": "https://www.mlit.go.jp/report/press/content/001521538.pdf"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m²",
+      "meaning": "平方メートル",
+      "reading": "平方メートル"
+    }
+  ]
+}

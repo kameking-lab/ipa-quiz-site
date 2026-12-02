@@ -1,0 +1,165 @@
+{
+  "question_id": "pan-seizo1-2024-late-gakka-a-021",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B37-%E3%83%91%E3%83%B3%E8%A3%BD%E9%80%A0%EF%BC%88%E3%83%91%E3%83%B3%E8%A3%BD%E9%80%A0%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B37-%E3%83%91%E3%83%B3%E8%A3%BD%E9%80%A0%EF%BC%88%E3%83%91%E3%83%B3%E8%A3%BD%E9%80%A0%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "砂糖は、果糖よりも低い温度でカラメル化する。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "糖のカラメル化温度について、記述は正しいですか。誤りですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q21.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。糖のカラメル化温度。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "砂糖は、果糖よりも低い温度でカラメル化する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "○",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q21.04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "×",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q21.05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "糖のカラメル化温度について、記述は正しいですか。誤りですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.06",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。記述は誤りです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q21.07",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "記述は「砂糖は、果糖よりも低い温度でカラメル化する」という内容でした。カラメル化とは、糖が熱で変化し色や香りを作る反応です。砂糖の方が果糖より低い温度でカラメル化するとする比較は逆です。糖の種類によって加熱時の変化が異なることを押さえます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q21.08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "糖の種類によって加熱時の変化が異なることを押さえます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "正しい（○）",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q21.07"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "誤り（×）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q21.07"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q21.07",
+        "q21.08"
+      ],
+      "kind": "term_list",
+      "title": "糖のカラメル化温度",
+      "rows": [
+        [
+          "カラメル化",
+          "糖が熱で変化し色や香りを作る反応"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "×",
+      "meaning": "かける",
+      "reading": "かける"
+    },
+    {
+      "literal": "○",
+      "meaning": "まる",
+      "reading": "まる"
+    }
+  ]
+}

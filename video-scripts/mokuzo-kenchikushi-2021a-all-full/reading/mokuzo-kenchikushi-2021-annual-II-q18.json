@@ -1,0 +1,362 @@
+{
+  "question_id": "mokuzo-kenchikushi-2021-annual-II-q18",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/mk/mk-mondai/mk-2021-1st-gakka1_2.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/mk/mk-mondai/mk-2021-1st-gokakukijun.pdf",
+    "law_reference_date": "2021-01-01"
+  },
+  "original": {
+    "prompt": "図のような敷地において、建築物を新築する場合、建築基準法上、Ａ点における地盤面からの建築物の高さの最高限度は、次のうちどれか。ただし、敷地は平坦で、敷地及び隣地の相互間に高低差はなく、道路の路面の中心の高さは敷地の地盤面より0.5 m低い位置にあるものとし、図に記載されているものを除き、地域、地区等及び特定行政庁の指定・許可等はないものとする。また、日影による中高層の建築物の高さの制限及び天空率は考慮しないものとする。\n\n計算式 ／ 高さの最高限度",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "(5＋1)×1.25−0.5 ／ 7.00 m"
+      },
+      {
+        "label_official": "2",
+        "text": "(1＋5＋1)×1.25−0.5 ／ 8.25 m"
+      },
+      {
+        "label_official": "3",
+        "text": "(1＋5＋1)×1.25 ／ 8.75 m"
+      },
+      {
+        "label_official": "4",
+        "text": "(2＋2)×1.25＋5−0.5 ／ 9.50 m"
+      },
+      {
+        "label_official": "5",
+        "text": "(2＋2)×1.25＋5 ／ 10.00 m"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "高さ制限について、当てはまるものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q18.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。高さ制限。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のような敷地において、建築物を新築する場合、建築基準法上、Ａ点における地盤面からの建築物の高さの最高限度は、次のうちどれか。ただし、敷地は平坦で、敷地及び隣地の相互間に高低差はなく、道路の路面の中心の高さは敷地の地盤面より0.5メートル低い位置にあるものとし、図に記載されているものを除き、地域、地区等及び特定行政庁の指定、許可等はないものとする。また、日影による中高層の建築物の高さの制限及び天空率は考慮しないものとする。計算式、次に、高さの最高限度。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "平面図の上が真北。第一種低層住居専用地域で、指定容積率は10分の10。敷地の西に幅5メートルの道路があり、建築物の西端は道路境界から1メートル離れる。建築物の北端は北側の隣地境界から2メートル離れ、A点は建築物の西端で北端から南に2メートルの位置。門と塀はなく、敷地地盤面は道路の路面中心より0.5メートル高い。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。5足す1、かける1.25引く0.5、次に、7.00メートル。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q18.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。1足す5足す1、かける1.25引く0.5、次に、8.25メートル。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q18.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。1足す5足す1、かける1.25、次に、8.75メートル。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q18.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。2足す2、かける1.25足す5引く0.5、次に、9.50メートル。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q18.09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。2足す2、かける1.25足す5、次に、10.00メートル。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q18.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "高さ制限について、当てはまるものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.11",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。1足す5足す1、かける1.25引く0.5、次に、8.25メートル。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q18.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「1足す5足す1、かける1.25引く0.5、次に、8.25メートル」という内容でした。道路幅は5メートル、建物が道路から下がる最小の距離は1メートルです。地面は道路の路面より0.5メートル高くなっています。道路斜線を考える距離には、道路の反対側にも1メートルを加えます。1足す5足す1で7メートルです。勾配1.25を掛けると路面から8.75メートルです。地盤面からは0.5メートルを引くので8.25メートルです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q18.13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「5足す1、かける1.25引く0.5、次に、7.00メートル」という内容でした。法56条2項による道路斜線では、建物が敷地側で後退した1メートルを道路の反対側にも加える。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q18.14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「1足す5足す1、かける1.25、次に、8.75メートル」という内容でした。8.75メートルは道路の路面中心からの高さ。地盤面が0.5メートル高いので、地盤面からの高さは8.25メートルとなります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q18.15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「2足す2、かける1.25足す5引く0.5、次に、9.50メートル」という内容でした。北側斜線に道路と地盤面の高低差を適用している。地盤面からの北側斜線の上限は10メートルとなります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q18.16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「2足す2、かける1.25足す5、次に、10.00メートル」という内容でした。10メートルは北側斜線で求めた高さ。道路斜線が8.25メートルでこれより低いため、道路斜線が制限する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q18.17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "地盤面からは0.5メートルを引くので8.25メートルです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "(5＋1)×1.25−0.5 ／ 7.00 m",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q18.13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "(1＋5＋1)×1.25−0.5 ／ 8.25 m",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q18.12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "(1＋5＋1)×1.25 ／ 8.75 m",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q18.14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "(2＋2)×1.25＋5−0.5 ／ 9.50 m",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q18.15"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "(2＋2)×1.25＋5 ／ 10.00 m",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q18.16"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "設問と解説の照合資料",
+      "source": "https://laws.e-gov.go.jp/api/2/law_data/325AC0000000201?asof=2021-01-01"
+    },
+    {
+      "claim": "設問と解説の照合資料",
+      "source": "https://laws.e-gov.go.jp/api/2/law_data/325CO0000000338?asof=2021-01-01"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/mokuzo-kenchikushi/2021-law-q18-figure.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q18.12",
+        "q18.17"
+      ],
+      "kind": "calc",
+      "title": "高さ制限",
+      "rows": [
+        [
+          "水平距離",
+          "1 ＋ 5 ＋ 1 ＝ 7 m"
+        ],
+        [
+          "路面から",
+          "7 × 1.25 ＝ 8.75 m"
+        ],
+        [
+          "地盤面から",
+          "8.75 − 0.5 ＝ 8.25 m"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "前面道路の幅",
+          "5 m"
+        ],
+        [
+          "最小後退",
+          "1 m"
+        ],
+        [
+          "地盤面と路面の差",
+          "0.5 m"
+        ],
+        [
+          "道路斜線の勾配",
+          "1.25"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "×",
+      "meaning": "かける",
+      "reading": "かける"
+    },
+    {
+      "literal": "＋",
+      "meaning": "足す",
+      "reading": "足す"
+    },
+    {
+      "literal": "−",
+      "meaning": "引く",
+      "reading": "引く"
+    },
+    {
+      "literal": "／",
+      "meaning": "、",
+      "reading": "、"
+    }
+  ]
+}

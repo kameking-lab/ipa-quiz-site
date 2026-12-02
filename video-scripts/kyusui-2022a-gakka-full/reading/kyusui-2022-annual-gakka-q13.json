@@ -1,0 +1,353 @@
+{
+  "question_id": "kyusui-2022-annual-gakka-q13",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kyuukou.or.jp/shiken/file-r04/file-r04_gakka-01.pdf",
+    "answer_url": "https://www.kyuukou.or.jp/shiken/file-r04/file-r04_seitou-num.pdf"
+  },
+  "original": {
+    "prompt": "給水管の明示に関する次の記述の正誤の組み合わせのうち、適当なものはどれか。",
+    "conditions": [
+      "ア　道路管理者と水道事業者等道路地下占用者の間で協議した結果に基づき、占用物埋設工事の際に埋設物頂部と路面の間に折り込み構造の明示シートを設置している場合がある。",
+      "イ　道路部分に布設する口径75 mm 以上の給水管には、明示テープ等により管を明示しなければならない。",
+      "ウ　道路部分に給水管を埋設する際に設置する明示シートは、水道事業者の指示により、指定された仕様のものを任意の位置に設置する。",
+      "エ　明示テープの色は、水道管は青色、ガス管は緑色、下水道管は茶色とされている。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ア：正 ／ イ：誤 ／ ウ：正 ／ エ：正"
+      },
+      {
+        "label_official": "2",
+        "text": "ア：誤 ／ イ：正 ／ ウ：誤 ／ エ：正"
+      },
+      {
+        "label_official": "3",
+        "text": "ア：正 ／ イ：正 ／ ウ：誤 ／ エ：正"
+      },
+      {
+        "label_official": "4",
+        "text": "ア：正 ／ イ：誤 ／ ウ：正 ／ エ：誤"
+      },
+      {
+        "label_official": "5",
+        "text": "ア：誤 ／ イ：正 ／ ウ：正 ／ エ：誤"
+      }
+    ],
+    "answer_official_label": "3",
+    "question_label": "13"
+  },
+  "ask": {
+    "text": "埋設管の明示の記述の正誤を組み合わせ、適当なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q13.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。埋設管の明示。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "給水管の明示に関する次の記述の正誤の組み合わせのうち、適当なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ア 道路管理者と水道事業者等道路地下占用者の間で協議した結果に基づき、占用物埋設工事の際に埋設物頂部と路面の間に折り込み構造の明示シートを設置している場合がある。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q13.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "イ 道路部分に布設する口径75 ミリメートル 以上の給水管には、明示テープ等により管を明示しなければならない。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q13.05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "ウ 道路部分に給水管を埋設する際に設置する明示シートは、水道事業者の指示により、指定された仕様のものを任意の位置に設置する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q13.06",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "エ 明示テープの色は、水道管は青色、ガス管は緑色、下水道管は茶色とされている。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q13.07",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ア、正、次に、イ、誤、次に、ウ、正、次に、エ、正。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q13.08",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ア、誤、次に、イ、正、次に、ウ、誤、次に、エ、正。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q13.09",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ア、正、次に、イ、正、次に、ウ、誤、次に、エ、正。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q13.10",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ア、正、次に、イ、誤、次に、ウ、正、次に、エ、誤。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q13.11",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ア、誤、次に、イ、正、次に、ウ、正、次に、エ、誤。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q13.12",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "埋設管の明示の記述の正誤を組み合わせ、適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.13",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。ア、正、次に、イ、正、次に、ウ、誤、次に、エ、正。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q13.14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「ア、正、次に、イ、正、次に、ウ、誤、次に、エ、正」という内容でした。アは正。埋設管に達する前にシートを発見できるよう、路面と埋設物の間に設ける。イは正。道路部分では、出題の口径条件に該当する給水管を明示テープ等で識別できるようにする。ウは誤。明示シートは種類だけでなく位置も指示に従う。任意の位置には設置しない。エは正。出題の識別色は、水道が青、ガスが緑、下水道が茶です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q13.15",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「ア、正、次に、イ、誤、次に、ウ、正、次に、エ、正」という内容でした。イは正。道路部分では、出題の口径条件に該当する給水管を明示テープ等で識別できるようにする。ウは誤。明示シートは種類だけでなく位置も指示に従う。任意の位置には設置しない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q13.16",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「ア、誤、次に、イ、正、次に、ウ、誤、次に、エ、正」という内容でした。アは正。埋設管に達する前にシートを発見できるよう、路面と埋設物の間に設ける。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q13.17",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「ア、正、次に、イ、誤、次に、ウ、正、次に、エ、誤」という内容でした。イは正。道路部分では、出題の口径条件に該当する給水管を明示テープ等で識別できるようにする。ウは誤。明示シートは種類だけでなく位置も指示に従う。任意の位置には設置しない。エは正。出題の識別色は、水道が青、ガスが緑、下水道が茶です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q13.18",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「ア、誤、次に、イ、正、次に、ウ、正、次に、エ、誤」という内容でした。アは正。埋設管に達する前にシートを発見できるよう、路面と埋設物の間に設ける。ウは誤。明示シートは種類だけでなく位置も指示に従う。任意の位置には設置しない。エは正。出題の識別色は、水道が青、ガスが緑、下水道が茶です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q13.19",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "出題の識別色は、水道が青、ガスが緑、下水道が茶です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ア：正 ／ イ：誤 ／ ウ：正 ／ エ：正",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q13.15"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ア：誤 ／ イ：正 ／ ウ：誤 ／ エ：正",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q13.16"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "ア：正 ／ イ：正 ／ ウ：誤 ／ エ：正",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q13.14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ア：正 ／ イ：誤 ／ ウ：正 ／ エ：誤",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q13.17"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ア：誤 ／ イ：正 ／ ウ：正 ／ エ：誤",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q13.18"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "設問と解説の照合資料",
+      "source": "https://www.mlit.go.jp/mizukokudo/watersupply/content/001856600.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q13.14",
+        "q13.19"
+      ],
+      "kind": "compare",
+      "title": "埋設管の明示",
+      "rows": [
+        [
+          "1番",
+          "ア、正、次に、イ、誤、次に、ウ、正、次に、エ、正"
+        ],
+        [
+          "2番",
+          "ア、誤、次に、イ、正、次に、ウ、誤、次に、エ、正"
+        ],
+        [
+          "3番",
+          "ア、正、次に、イ、正、次に、ウ、誤、次に、エ、正"
+        ],
+        [
+          "4番",
+          "ア、正、次に、イ、誤、次に、ウ、正、次に、エ、誤"
+        ]
+      ],
+      "caption": "正解は3番"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mm",
+      "meaning": "ミリメートル",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "／",
+      "meaning": "、",
+      "reading": "、"
+    }
+  ]
+}

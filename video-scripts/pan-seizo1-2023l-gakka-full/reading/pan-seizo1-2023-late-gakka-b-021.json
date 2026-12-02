@@ -1,0 +1,295 @@
+{
+  "question_id": "pan-seizo1-2023-late-gakka-b-021",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-2-B39-%E3%83%91%E3%83%B3%E8%A3%BD%E9%80%A0%EF%BC%88%E3%83%91%E3%83%B3%E8%A3%BD%E9%80%A0%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=7",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-2-B39-%E3%83%91%E3%83%B3%E8%A3%BD%E9%80%A0%EF%BC%88%E3%83%91%E3%83%B3%E8%A3%BD%E9%80%A0%E4%BD%9C%E6%A5%AD%EF%BC%89-%EF%BC%91%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "次の条件において、理論上とれる3斤の食パンの本数はどれか。",
+    "conditions": [
+      "条件 ①生地400kg",
+      "②食型3斤型、ただし、210gの生地を6個詰めるものとする。"
+    ],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "317本"
+      },
+      {
+        "label_official": "ロ",
+        "text": "318本"
+      },
+      {
+        "label_official": "ハ",
+        "text": "634本"
+      },
+      {
+        "label_official": "ニ",
+        "text": "635本"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "次の条件において、理論上とれる3斤の食パンの本数はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q46.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問46。生地重量と食パンの生産数。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q46.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の条件において、理論上とれる3斤の食パンの本数はどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q46.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "条件 1番、生地400キログラム。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q46.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "2番、食型3斤型、ただし、210グラムの生地を6個詰めるものとする。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q46.05",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。317本。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q46.06",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。318本。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ロ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q46.07",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。634本。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ハ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q46.08",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。635本。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ニ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q46.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "次の条件において、理論上とれる3斤の食パンの本数はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q46.10",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。317本。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q46.11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「317本」という内容でした。条件は全体で400キログラム。生地1個は210グラムで、1本に6個使います。1本分は210かける6で1260グラムです。400キログラムは40万グラムです。40万を1260で割ると317本と余り580グラムです。1本を作れる量に届かない余りは数えません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q46.12",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロは「318本」という内容でした。318本では400680グラムとなり、400キログラムを超えます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q46.13",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニは「635本」という内容でした。必要な生地量が400キログラムを大きく超えます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q46.14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "1本を作れる量に届かない余りは数えません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "317本",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q46.11"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "318本",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q46.12"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "634本",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q46.11"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "635本",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q46.13"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q46.11",
+        "q46.14"
+      ],
+      "kind": "calc",
+      "title": "生地重量と食パンの生産数",
+      "rows": [
+        [
+          "1本の生地",
+          "210 × 6 ＝ 1,260 g"
+        ],
+        [
+          "全生地",
+          "400 kg ＝ 400,000 g"
+        ],
+        [
+          "完成する本数",
+          "400,000 ÷ 1,260 ＝ 317本余り580 g"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "生地の総量",
+          "400 kg"
+        ],
+        [
+          "生地1個",
+          "210 g"
+        ],
+        [
+          "食型1本",
+          "6個"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "kg",
+      "meaning": "キログラム",
+      "reading": "キログラム"
+    },
+    {
+      "literal": "①",
+      "meaning": "1番、",
+      "reading": "1番、"
+    },
+    {
+      "literal": "②",
+      "meaning": "2番、",
+      "reading": "2番、"
+    },
+    {
+      "literal": "g",
+      "meaning": "グラム",
+      "reading": "グラム"
+    }
+  ]
+}
