@@ -1,5 +1,6 @@
+import { searchBreadcrumbs } from "@/lib/seo/search-breadcrumbs";
 import * as React from "react";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import type { Metadata } from "next";
 import { ALL_QUESTIONS } from "@/data/questions";
 import { SessionSummaryGate } from "@/components/motivation/SessionSummaryGate";
@@ -16,25 +17,16 @@ import { HomeAuxSection } from "@/components/home/HomeAuxSection";
 import { ContinueFromLast } from "@/components/ContinueFromLast";
 import { TotalAnswerCounter } from "@/components/home/TotalAnswerCounter";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { SITE_BASE_URL } from "@/lib/seo/config";
-import { buildOrgNode, buildWebsiteNode } from "@/lib/seo/structured-data";
-import { examLabel } from "@/lib/utils";
-import type { ExamCode } from "@/lib/questions/types";
+import { PLAN_OFFER } from "@/lib/billing/plan-offer";
 import { EXAM_QUESTION_COUNTS } from "@/lib/constants/exam-question-counts";
-import { ALL_EXAM_CODES } from "@/lib/exam-config";
 import { isPracticeReadyQuestion } from "@/lib/questions/filter";
 
-const HOME_TITLE = "IPA過去問×AI、無料枠と月額プラン";
+const HOME_TITLE = "IPA情報処理技術者試験・支援士の過去問｜全13区分の問題と解説";
 const HOME_SOCIAL_TITLE = `${HOME_TITLE} | 過去問AI`;
-// Snippet-optimised: front-load the value prop + count and drop the 13-code list
-// （IP/SG/FE/…）— that list ate ~40 low-value chars of the visible SERP window and
-// pushed Google toward synthesising a worse snippet from the page body. Kept
-// under the ~150 full-width-char budget. (empirical review 致命傷⑦)
-const HOME_DESCRIPTION = "情報処理技術者試験 全13区分の個別問題や学習用解説を無料公開し、連続演習には無料枠と月額プランを提供。ITパスポート・基本情報・応用情報から高度試験まで、年度別・分野別・模試・苦手復習と学習履歴を使って対策できます。AI機能の利用条件は料金ページで確認してください。";
-const IPA_EXAM_CODES = new Set<string>(ALL_EXAM_CODES);
+const HOME_DESCRIPTION = `IPAの情報処理技術者試験と情報処理安全確保支援士試験の過去問を、全13区分から選べます。基本情報・応用情報・セキスペなど、収録年度や分野から問題を選んで解答・解説を確認できます。演習は1日${PLAN_OFFER.freeDaily}問まで無料です。`;
 
 export const metadata: Metadata = {
-  title: HOME_TITLE,
+  title: { absolute: HOME_TITLE },
   description: HOME_DESCRIPTION,
   alternates: {
     canonical: "/ipa",
@@ -61,12 +53,6 @@ export const metadata: Metadata = {
 export default function IpaPage() {
   const questionCounts = EXAM_QUESTION_COUNTS;
 
-  const availableExamEntries = (
-    Object.entries(questionCounts) as Array<[ExamCode, number]>
-  )
-    .filter(([code, count]) => IPA_EXAM_CODES.has(code) && count > 0)
-    .sort(([, a], [, b]) => b - a);
-
   // Stable pool for the returning-user 'today's picks' carousel. The
   // client component picks 5 per calendar date from this server-prepared
   // list so we do not ship the full ALL_QUESTIONS payload to the bundle.
@@ -85,31 +71,7 @@ export default function IpaPage() {
 
   const jsonLd = {
     "@context": "https://schema.org",
-    "@graph": [
-      buildWebsiteNode(
-        HOME_DESCRIPTION,
-      ),
-      {
-        ...buildOrgNode(),
-        hasOfferCatalog: {
-          "@type": "OfferCatalog",
-          name: "IPA 試験対策コース一覧",
-          url: SITE_BASE_URL,
-        },
-      },
-      {
-        "@type": "ItemList",
-        "@id": `${SITE_BASE_URL}/#exam-list`,
-        name: "IPA 情報処理技術者試験 区分一覧",
-        numberOfItems: availableExamEntries.length,
-        itemListElement: availableExamEntries.map(([code, count], idx) => ({
-          "@type": "ListItem",
-          position: idx + 1,
-          url: `${SITE_BASE_URL}/${code}`,
-          name: `${examLabel(code)}（${count.toLocaleString("ja-JP")}問）`,
-        })),
-      },
-    ],
+    ...searchBreadcrumbs([{ name: "ホーム", href: "/" }, { name: "IPAの過去問", href: "/ipa" }]),
   };
 
   return (
@@ -121,8 +83,8 @@ export default function IpaPage() {
 
       <Link href="/" className="mb-4 inline-flex min-h-11 items-center text-sm text-muted-foreground hover:underline">← IPA・安全を選び直す</Link>
       <header className="mb-6">
-        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">IPAの過去問</h1>
-        <p className="mt-2 text-sm leading-7 text-muted-foreground">資格を選んで、今すぐ解く。年度別・分野別からも問題を選べます。</p>
+        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">IPA情報処理技術者試験・支援士の過去問</h1>
+        <p className="mt-2 text-sm leading-7 text-muted-foreground">全13区分の過去問と解説。受験する試験を選ぶと、年度別・分野別に解けます。</p>
       </header>
       <section aria-labelledby="ipa-exam-select" className="mb-8">
         <h2 id="ipa-exam-select" className="mb-3 text-lg font-semibold">資格を選ぶ</h2>

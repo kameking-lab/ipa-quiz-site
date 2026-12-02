@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { AI_ACCESS_DESCRIPTION, AI_COUNTING_DESCRIPTION, aiAccessClaimsEnabled } from "@/lib/ai/quota-copy";
 import { PRICE_PAGE_LINK } from "@/lib/billing/price-page-link";
 import { MONTHLY_PUBLIC_OFFER, monthlySellerDisclosure } from "@/lib/billing/subscription/public-offer";

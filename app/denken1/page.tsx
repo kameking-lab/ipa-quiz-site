@@ -4,18 +4,21 @@ import { withCanonicalSocialMetadata } from "@/lib/seo/page-metadata";
 import { TsuginoWelcome } from "@/components/analytics/TsuginoWelcome";
 import { referralPracticeHref } from "@/lib/questions/referral-practice";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { ArrowRight, BookOpenCheck } from "lucide-react";
 import { DENKEN1_PRIMARY_QUESTIONS } from "@/data/questions/denken1";
 import { ExamYearArchiveLinks } from "@/components/seo/ExamYearArchiveLinks";
 import type { Session } from "@/lib/questions/types";
-import { DENKEN1_NATIVE_FIELD_COUNT, DENKEN1_NATIVE_PARTS, DENKEN1_NATIVE_QUESTIONS, denken1NativeSubjectPath } from "@/lib/denken1/native";
+import { DENKEN1_PUBLISHED_ORIGINAL_COUNT, DENKEN1_NATIVE_FIELD_COUNT, DENKEN1_NATIVE_PARTS, DENKEN1_NATIVE_QUESTIONS, denken1NativeSubjectPath } from "@/lib/denken1/native";
 
-const searchMetadata = formatExamSearchMetadata("電験一種", DENKEN1_NATIVE_QUESTIONS.length, DENKEN1_PRIMARY_QUESTIONS.map(q => q.year));
-export const metadata: Metadata = withCanonicalSocialMetadata({
-  ...searchMetadata,
-  alternates: { canonical: "/denken1" },
-});
+const searchMetadata = formatExamSearchMetadata(
+  "電験一種", DENKEN1_PUBLISHED_ORIGINAL_COUNT,
+  [...DENKEN1_PRIMARY_QUESTIONS.map(q => q.year), ...DENKEN1_NATIVE_QUESTIONS.map(q => q.year)],
+);
+export const metadata: Metadata = {
+  ...withCanonicalSocialMetadata({ ...searchMetadata, alternates: { canonical: "/denken1" } }),
+  title: { absolute: searchMetadata.title },
+};
 
 const SUBJECTS: { session: Session; name: string; original: string; description: string }[] = [
   { session: "riron", name: "理論", original: "A問題 問2・問3", description: "半導体の輸送・発振回路" },

@@ -64,7 +64,7 @@ function toQuestions(source: Kankoji2Source): Question[] {
       question: item.question,
       choices: Object.fromEntries(keys.map((key, index) => [key, item.choices[index]])),
       answer,
-      ...(item.requiredSelections > 1 ? { requiredSelections: item.requiredSelections } : {}),
+      ...(answerKeys.length > 1 ? { requiredSelections: item.requiredSelections } : {}),
       officialAnswerNumber: item.officialAnswerNumbers.join("・"),
       explanation,
       choiceExplanations: Object.fromEntries(keys.map((key, index) => [key, item.choiceExplanations[index]])),

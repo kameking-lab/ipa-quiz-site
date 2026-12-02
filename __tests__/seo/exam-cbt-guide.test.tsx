@@ -5,28 +5,15 @@ import { describe, expect, it } from "vitest";
 import { CBT_SOURCE, ExamCbtFaq, ExamCbtSummary } from "@/components/exam/ExamCbtGuide";
 import { ExamPastQuestionGuide } from "@/components/exam/ExamPastQuestionGuide";
 import { getAvailableExams } from "@/lib/seo/exam-meta";
-import { SITE_BASE_URL } from "@/lib/seo/config";
 
 describe.each(["sc", "ap", "nw", "sa"] as const)("%s CBT source and FAQ", exam => {
   it("emits exactly the visible questions and complete answers with a source and update date", () => {
     const html = renderToStaticMarkup(<ExamPastQuestionGuide exam={exam} questions={[]} />);
     const document = new DOMParser().parseFromString(html, "text/html");
     const scripts = document.querySelectorAll('script[type="application/ld+json"]');
-    expect(scripts).toHaveLength(1);
-    const schema = JSON.parse(scripts[0].textContent!);
-    expect(schema["@context"]).toBe("https://schema.org");
-    expect(schema["@type"]).toBe("FAQPage");
-    expect(schema["@id"]).toBe(`${SITE_BASE_URL}/${exam}#cbt-faq`);
-    expect(schema.citation).toBe(CBT_SOURCE);
-    expect(schema.dateModified).toBe("2026-11-10");
+    expect(scripts).toHaveLength(0);
     const faqs = document.querySelector("h3")!.parentElement!.querySelectorAll("details");
-    expect(faqs).toHaveLength(2);
-    schema.mainEntity.forEach((question: { "@type": string; name: string; acceptedAnswer: { "@type": string; text: string } }, index: number) => {
-      expect(question["@type"]).toBe("Question");
-      expect(question.name).toBe(faqs[index].querySelector("summary")?.textContent);
-      expect(question.acceptedAnswer["@type"]).toBe("Answer");
-      expect(question.acceptedAnswer.text).toBe(faqs[index].querySelector("p")?.textContent);
-    });
+    expect([...faqs].filter(faq => faq.querySelector("summary") && faq.querySelector("p"))).toHaveLength(2);
     expect(document.querySelector(`a[href="${CBT_SOURCE}"]`)).not.toBeNull();
     expect(document.querySelector('time[datetime="2026-11-10"]')).not.toBeNull();
   });

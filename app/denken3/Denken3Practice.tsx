@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { useSearchParams } from "next/navigation";
 import { ArrowRight, BookOpenCheck } from "lucide-react";
 import { TsuginoWelcome } from "@/components/analytics/TsuginoWelcome";

@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from "@/components/navigation/IntentLink";
 import { notFound } from 'next/navigation';
 import { KishoStudyReader } from '@/components/kisho/KishoStudyReader';
 import { KISHO_STUDY_QUESTIONS } from '@/lib/kisho-study';

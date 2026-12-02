@@ -1,6 +1,8 @@
+import { questionSearchGraph } from "@/lib/seo/search-breadcrumbs";
 import { isReferenceOnlyQuestionId } from "@/lib/questions/assessment";
 import { isSelfReviewedDescriptiveQuestion } from "@/lib/questions/descriptive";
 import { strictContentGateEnabled } from "@/lib/billing/content-policy";
+import { BILLING_SAMPLE_ID } from "@/lib/billing/sample";
 import { practiceGateEnabled } from "@/lib/billing/practice-access";
 import { QuestionPracticeGate } from "@/components/quiz/QuestionPracticeGate";
 import { ContentPage } from "@/mobile/server/ContentPage";
@@ -26,9 +28,6 @@ import {
   getSameExamRelatedQuestions,
   getSessionNeighbors,
 } from "@/lib/questions/related";
-import {
-  getRecordedLastUpdatedISO,
-} from "@/lib/questions/last-updated";
 import type { ChoiceKey, Question } from "@/lib/questions/types";
 import { choiceDisplayLabel, questionDisplayNumber } from "@/lib/questions/display";
 import { SITE_BASE_URL, SITE_NAME } from "@/lib/seo/config";
@@ -38,12 +37,14 @@ import {
   questionPagePath,
   type QuestionRouteParams,
 } from "@/lib/seo/question-url";
+import { mergedTopic } from "@/lib/seo/topic-destinations";
 import { examTopicPageExists } from "@/lib/seo/exam-meta";
-import { buildQuestionJsonLd, questionBreadcrumbItems, sessionLabel, withQuotaPaywall } from "@/lib/seo/question-jsonld";
+import { questionBreadcrumbItems, sessionLabel } from "@/lib/seo/question-jsonld";
 import { questionHeadingContext, questionSnippet, questionTitle } from "@/lib/seo/question-meta";
+import { questionSearchText, searchExcerpt } from "@/lib/seo/question-search-text";
 import { practiceCategoryLabel } from "@/lib/questions/practice-session";
 import { CurrentLearningLinks } from "@/components/term-relations/CurrentLearningLinks";
-import { QuestionAnswerCard } from "@/components/quiz/QuestionAnswerCard";
+import { QuestionPageAnswerCard } from "@/components/quiz/QuestionAnswerCard";
 import { DescriptiveAnswerCard } from "@/components/quiz/DescriptiveAnswerCard";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { QuestionVideoExplanation } from "@/components/youtube/VideoExplanations";
@@ -52,6 +53,7 @@ import { Badge } from "@/components/ui/badge";
 import { ExplanationLayers } from "@/components/quiz/ExplanationLayers";
 import { QuestionBody, QuestionInlineText } from "@/components/quiz/QuestionBody";
 import { QuestionSourcePresentation } from "@/components/quiz/QuestionSourcePresentation";
+import { AppStorePromo } from "@/components/app-store/AppStorePromo";
 import { AiTransparencyDisclaimer } from "@/components/quiz/AiTransparencyDisclaimer";
 import { AfternoonEssayHint } from "@/components/quiz/AfternoonEssayHint";
 import { KamokuBStudyHint } from "@/components/quiz/KamokuBStudyHint";
@@ -78,6 +80,15 @@ export async function generateStaticParams(): Promise<QuestionRouteParams[]> {
   return [];
 }
 
+// Keep metadata conservative if the billing configuration cannot be read.
+function questionPracticeGate(): boolean | undefined {
+  try { return practiceGateEnabled(); } catch { return undefined; }
+}
+
+function hasPublicAnswer(q: Question, gate: boolean | undefined): boolean {
+  return gate === false || (gate === true && q.id === BILLING_SAMPLE_ID);
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -90,7 +101,7 @@ export async function generateMetadata({
     return { title: "問題が見つかりません", robots: { index: false, follow: false } };
   }
   const title = questionTitle(q);
-  const description = questionSnippet(q);
+  const description = questionSnippet(q, hasPublicAnswer(q, questionPracticeGate()));
   const canonical = questionPagePath(
     getQuestionCanonicalRepresentative(ALL_QUESTIONS, q),
   );
@@ -165,10 +176,6 @@ export default async function QuestionPage({
   const answerKeys = Array.isArray(q.answer) ? q.answer : [q.answer];
   const questionNumber = questionDisplayNumber(q);
   const questionContext = questionHeadingContext(q);
-  const answerText = q.type === "ordering" ? undefined :
-    q.choices
-      ? answerKeys.map(key => q.choices?.[key as ChoiceKey]).filter(Boolean).join(" ／ ")
-      : undefined;
   const showRealExplanation = !isPlaceholderExplanation(q);
 
   // Same-exam lists iterate the pre-grouped exam pool (~hundreds–few-thousand)
@@ -177,12 +184,8 @@ export default async function QuestionPage({
   const examPool = QUESTIONS_BY_EXAM[q.exam] ?? [];
 
   // 分野見出しリンクは /[exam]/topic/[category] へ張るが、そのページは
-  // dynamicParams=false かつ strict プール(=needsReview とプレースホルダ解説を
-  // 除外)が空なら notFound() する。本問が「その分野で唯一の問題」かつ
-  // プレースホルダ/needsReview の場合、リンク先は 404 になる（例:
-  // ap-2013a-am-q75 の「品質管理」）。strict プールに同分野の問題が一つも
-  // 無ければリンクを張らずプレーンテキスト表示にして死リンクを防ぐ。
-  const topicPageExists = examTopicPageExists(q.exam, q.category);
+  // サイトマップに載る分野だけにリンクする。統合済みの分野は文字で表示する。
+  const topicPageExists = !mergedTopic(q.exam, q.category) && examTopicPageExists(q.exam, q.category);
   const categoryLabel = practiceCategoryLabel(q.category, q.exam);
 
   // Sequential prev/next nav skips needsReview questions: their pages
@@ -234,23 +237,12 @@ export default async function QuestionPage({
   const canonicalQuestion = getQuestionCanonicalRepresentative(ALL_QUESTIONS, q);
   const canonicalPageUrlAbs = `${SITE_BASE_URL}${questionPagePath(canonicalQuestion)}`;
   const requestedPageUrlAbs = `${SITE_BASE_URL}${questionPagePath(q)}`;
-  const title = questionTitle(q);
-  const lastUpdatedISO = getRecordedLastUpdatedISO(q);
 
   const breadcrumbItems = questionBreadcrumbItems(q, requestedPageUrlAbs);
   const nextHref = next ? questionPagePath(next) : breadcrumbItems[2].href;
   const nextLabel = next ? "次の問題へ" : "年度の問題一覧へ戻る";
-  let gateEnabled = false;
-  try { gateEnabled = practiceGateEnabled(); } catch { /* Billing misconfigured: the page stays fully open. */ }
-  const jsonLd = buildQuestionJsonLd({
-    question: q,
-    pageUrlAbs: canonicalPageUrlAbs,
-    requestedPageUrlAbs,
-    breadcrumbItems,
-    title,
-    // Alias explanations retain requested context; do not date a canonical entity from an alias.
-    lastUpdatedISO: canonicalQuestion.id === q.id ? lastUpdatedISO : undefined,
-  });
+  const gateEnabled = questionPracticeGate();
+  const jsonLd = questionSearchGraph(breadcrumbItems, canonicalPageUrlAbs, gateEnabled === true && !hasPublicAnswer(q, gateEnabled));
 
   const explanation = (
     <section id="explanation" aria-label="解説" className="p3-listed mt-4 scroll-mt-20 p-3.5">
@@ -288,6 +280,7 @@ export default async function QuestionPage({
 
       <QuestionVideoExplanation question={{ id: q.id, qNumber: q.qNumber }} />
       <QuestionSourcePresentation question={q} phase="after" />
+      <AppStorePromo className="print:hidden mt-4" />
     </section>
   );
   const selfReviewed = isSelfReviewedDescriptiveQuestion(q);
@@ -303,7 +296,7 @@ export default async function QuestionPage({
         <link rel="next" href={`${SITE_BASE_URL}${questionPagePath(next)}`} />
       )}
     <main data-study-presence-exam={q.exam} className={`${styles.questionPage} p3-page p3-question study-column`}>
-      <JsonLd data={gateEnabled ? withQuotaPaywall(jsonLd) : jsonLd} />
+      <JsonLd data={jsonLd} />
 
       {/* Breadcrumb — no viewport prefetch: rarely clicked, and each prefetch
           downloads another page's RSC payload on every question view. */}
@@ -391,7 +384,7 @@ export default async function QuestionPage({
       {/* Question, answer and explanation: past the shared daily free 10 a person
           sees the limit screen here instead (crawlers keep the full text; the
           part is declared paywalled in JSON-LD — flexible sampling). */}
-      <QuestionPracticeGate id={q.id} enabled={gateEnabled}>
+      <QuestionPracticeGate id={q.id} enabled={gateEnabled ?? false}>
       <section
         aria-label="問題文"
         data-auto-ad-keep-clear="question-body"
@@ -417,24 +410,7 @@ export default async function QuestionPage({
       {hasAnswerCard && (
         <section aria-label={q.type === "native-b" ? "五つの空欄と解答" : q.type === "numeric" ? "数値記入と解答" : "選択肢と解答"} className="mt-4" data-auto-ad-keep-clear="question-choices">
           <h2 className="mb-1.5 text-sm font-bold">{q.type === "native-b" ? "五つの空欄" : q.type === "numeric" ? "数値記入" : "選択肢"}</h2>
-          <QuestionAnswerCard
-            key={q.id}
-            question={q}
-            questionId={q.id}
-            choices={q.choices}
-            choiceImageUrls={q.choiceImageUrls}
-            answerKey={q.answer}
-            answerText={answerText}
-            exam={q.exam}
-            year={q.year}
-            season={q.season}
-            session={q.session}
-            qNumber={q.qNumber}
-            part={q.part}
-            explanation={explanation}
-            source={source}
-            requiredSelections={q.requiredSelections}
-          />
+          <QuestionPageAnswerCard key={q.id} question={q} explanation={explanation} source={source} />
         </section>
       )}
 
@@ -475,7 +451,7 @@ export default async function QuestionPage({
                 {questions.map((r) => (
                   <li key={r.id}>
                     <Link href={questionPagePath(r)} prefetch={false} className="underline underline-offset-4">
-                      {questionSourceExam(r)} {questionSourceEdition(r)} {sessionLabel(r.session, r.exam)} {questionDisplayNumber(r)} {questionSnippet(r)}
+                      {questionSourceExam(r)} {questionSourceEdition(r)} {sessionLabel(r.session, r.exam)} {questionDisplayNumber(r)} {searchExcerpt(questionSearchText(r), 80)}
                     </Link>
                   </li>
                 ))}

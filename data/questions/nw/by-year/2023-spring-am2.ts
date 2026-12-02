@@ -48,7 +48,7 @@ export const NW_QUESTIONS_2023_SPRING_AM2: Question[] = [
       "エ": "TDM"
     },
     "answer": "ウ",
-    "explanation": "OFDM (直交周波数分割多重) は、データ信号を多数の直交するサブキャリアに分割して送信する多重化方式です。これにより、マルチパスによる干渉の影響を低減し、高速で信頼性の高い無線通信を実現します。",
+    "explanation": "多重化は、一つの通信路で複数の信号を運ぶことです。OFDMではデータを分け、少しずつ周波数の違う複数の波に載せます。これらの波をサブキャリアと呼びます。それぞれの周波数の間隔を調整すると、周波数の範囲が一部重なっても、受信側で一つずつ取り出せます。この関係が「直交」です。",
     "explanationCoverage": "full",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2023h05_1/2023h05h_nw_am2_qs.pdf",
@@ -229,7 +229,7 @@ export const NW_QUESTIONS_2023_SPRING_AM2: Question[] = [
       "エ": "新IP ヘッダーから ESP 認証データまで"
     },
     "answer": "ウ",
-    "explanation": "ESP トンネルモードでは、元の IP パケット全体をカプセル化し、その上に新しい IP ヘッダーを付加します。暗号化の対象は、この新しい IP ヘッダー以外の、元の IP パケット（オリジナル IP ヘッダー、IPペイロード）と、ESP ヘッダー、ESP トレーラ、ESP 認証データを含む部分です。ただし、ESP 認証データは認証のために使用されるもので、暗号化の対象外となります。したがって、オリジナル IP ヘッダーから ESP トレーラまでの範囲が暗号化されます。\n\nアはESPヘッダーからESPトレーラまでとしていますが、オリジナルIPヘッダーとIPペイロードが含まれないため不適切です。イはTCPヘッダーからESP認証データまでとしていますが、IPsecではIPペイロード全体が保護対象であり、TCPヘッダーのみを対象とするわけではないため誤りです。エは新IPヘッダーからESP認証データまでとしていますが、トンネルモードでは新しいIPヘッダーは暗号化されず、元のIPパケットを保護するために使用されるため誤りです。",
+    "explanation": "ESPトンネルモードでは、元のIPパケットを丸ごと別のパケットの中に入れます。元のIPヘッダからTCPヘッダとデータを経て、ESPトレーラまでが暗号化される範囲です。途中のルータが届け先を読めるように、新しいIPヘッダは外側に置きます。ESPヘッダと図の認証データも暗号化範囲の外です。",
     "explanationCoverage": "full",
     "hasImage": true,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2023h05_1/2023h05h_nw_am2_qs.pdf",

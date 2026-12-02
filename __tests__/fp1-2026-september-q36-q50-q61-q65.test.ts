@@ -3,7 +3,7 @@ import basic from "@/data/questions/fp1/2026-september-q36-q50.json";
 import applied from "@/data/questions/fp1/applied-2026-september-q61-q65.json";
 import mayLaunch from "@/data/questions/fp1/launch.json";
 import mayAddition from "@/data/questions/fp1/2026-may-addition.json";
-import { FP1_QUESTIONS } from "@/data/questions/fp1";
+import { FP1_QUESTIONS, FP1_SOURCE_QUESTIONS } from "@/data/questions/fp1";
 import { parseQuestionBlocks } from "@/components/quiz/QuestionBody";
 import { parseFp1AppliedExtension } from "@/lib/fp1/applied-extension";
 import { getFp1ExtensionQuestions } from "@/lib/fp1/published-extension";
@@ -15,7 +15,7 @@ const official = [3, 1, 4, 1, 4, 4, 4, 3, 4, 1, 4, 2, 1, 2, 4];
 describe("FP1 September 2026 finite sourced addition", () => {
   it("includes basic questions 36–50, preserving all 50 May objects", () => {
     expect(basic.map((q) => q.qNumber)).toEqual(Array.from({ length: 15 }, (_, i) => 36 + i));
-    expect(FP1_QUESTIONS.filter((q) => q.year === 2026 && q.season === "may")).toEqual([...mayLaunch, ...mayAddition].sort((a, b) => a.qNumber - b.qNumber));
+    expect(FP1_SOURCE_QUESTIONS.filter((q) => q.year === 2026 && q.season === "may")).toEqual([...mayLaunch, ...mayAddition].sort((a, b) => a.qNumber - b.qNumber));
     const septemberNumbers = new Set(FP1_QUESTIONS.filter((q) => q.year === 2026 && q.season === "september").map((q) => q.qNumber));
     expect(basic.every((q) => septemberNumbers.has(q.qNumber))).toBe(true);
     expect(new Set(FP1_QUESTIONS.map((q) => q.id)).size).toBe(FP1_QUESTIONS.length);

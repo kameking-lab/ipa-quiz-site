@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { Code2, ArrowRight } from "lucide-react";
 
 // 土台導線（基本情報 科目B＝アルゴリズム・擬似言語の完全対策）をホームの

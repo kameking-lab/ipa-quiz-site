@@ -6,6 +6,11 @@ import { SC_ST_TRANSCRIPTIONS } from "./corrections/sc-st-transcriptions-2026111
 import missingFigureIds from "./missing-figure-ids.json";
 import sharedFigureSources from "./shared-ipa-figure-sources.json";
 
+import archiveFigures from "./corrections/ipa-archive-figures.json";
+
+// Original booklet crops and their one-based PDF page. The answer and editorial text stay with the record.
+const archiveById: Readonly<Record<string, { file: string; page: number; context?: string[] }>> = archiveFigures;
+
 const missingFigures = new Set<string>(missingFigureIds);
 const figureSources: Readonly<Record<string, string>> = sharedFigureSources;
 
@@ -41,7 +46,13 @@ export function publishedQuestions(questions: Question[]): Question[] {
     }
   }
   const unique = byId.size === questions.length ? questions : [...byId.values()];
-  return unique.some(q => figureSources[q.id]) ? unique.map(withSharedIpaFigure) : unique;
+  const illustrated = unique.some(q => archiveById[q.id]) ? unique.map(q => {
+    const crop = archiveById[q.id];
+    return crop && !q.needsReview && q.publicAllowed !== false && hasUnrenderableContent(q)
+      ? { ...q, hasImage: true, imageUrls: [...(crop.context ?? []), crop.file].map(file => `/questions/ipa-archive/${file}`) }
+      : q;
+  }) : unique;
+  return illustrated.some(q => figureSources[q.id]) ? illustrated.map(withSharedIpaFigure) : illustrated;
 }
 
 /** Join parallel source editions while keeping established question URLs stable. */

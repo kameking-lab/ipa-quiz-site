@@ -1,6 +1,6 @@
 import { CurrentLearningLinks } from "@/components/term-relations/CurrentLearningLinks";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { notFound } from "next/navigation";
 import { ArrowRight, BookOpen } from "lucide-react";
 

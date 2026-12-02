@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { Hash, Tag } from "lucide-react";
 
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -21,7 +21,7 @@ const OG_IMAGE = (() => {
 export function generateMetadata(): Metadata {
   const all = getAllTopics();
   const description =
-    "IPA 情報処理技術者試験 13 区分の過去問をトピック（キーワード）軸で横断学習できるインデックス。試験区分をまたいで同じテーマの問題を一覧し、弱点分野を集中的に攻略できます。";
+    "収録資格の過去問をトピック（キーワード）軸で横断学習できるインデックス。試験区分をまたいで同じテーマの問題を一覧し、弱点分野を集中的に攻略できます。";
   const base: Metadata = {
     title: "トピック別過去問インデックス",
     description,
@@ -30,7 +30,7 @@ export function generateMetadata(): Metadata {
     openGraph: {
       title: `トピック別過去問インデックス | ${SITE_NAME}`,
       description:
-        "IPA 情報処理技術者試験をトピック軸で横断学習できるインデックスハブ。",
+        "収録資格の過去問をトピック軸で横断学習できるインデックスハブ。",
       url: `${SITE_BASE_URL}/topics`,
       type: "website",
       siteName: SITE_NAME,
@@ -41,7 +41,7 @@ export function generateMetadata(): Metadata {
       card: "summary_large_image",
       title: `トピック別過去問インデックス | ${SITE_NAME}`,
       description:
-        "IPA 情報処理技術者試験をトピック軸で横断学習できるインデックスハブ。",
+        "収録資格の過去問をトピック軸で横断学習できるインデックスハブ。",
       images: [OG_IMAGE],
     },
   };
@@ -107,12 +107,12 @@ export default function TopicsIndexPage() {
           トピック別 過去問インデックス
         </h1>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-          IPA 情報処理技術者試験の過去問を、キーワード（トピック）軸で横断検索。
+          収録資格の過去問を、キーワード（トピック）軸で横断検索。
           試験区分をまたいで同じテーマの問題を見つけられます。
         </p>
         <div className="mt-3 flex flex-wrap gap-2 text-xs">
           <Badge variant="outline">{all.length} トピック</Badge>
-          <Badge variant="outline">主要 {hubs.length} 件をハブ化</Badge>
+          <Badge variant="outline">主要 {hubs.length} 件</Badge>
         </div>
       </header>
 

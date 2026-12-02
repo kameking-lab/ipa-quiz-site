@@ -1,0 +1,87 @@
+import { existsSync } from "node:fs";
+import { NextRequest } from "next/server";
+import { describe, expect, it } from "vitest";
+import { QUESTIONS_BY_EXAM } from "@/data/questions";
+import duplicates from "@/docs/question-sources/ipa-archive-duplicates.json";
+import figures from "@/data/questions/corrections/ipa-archive-figures.json";
+import { isPracticeReadyQuestion } from "@/lib/questions/filter";
+import { IPA_TOP_CODES } from "@/lib/seo/ipa-top";
+import { ipaArchiveDestination } from "@/lib/seo/ipa-archive";
+import { questionPagePath } from "@/lib/seo/question-url";
+import { getQuestionCanonicalRepresentative } from "@/lib/seo/question-canonical";
+import { middleware } from "@/middleware";
+
+const pool = IPA_TOP_CODES.flatMap(exam => QUESTIONS_BY_EXAM[exam] ?? []);
+const byPath = new Map(pool.map(q => [questionPagePath(q), q]));
+const byId = new Map(pool.map(q => [q.id, q]));
+
+describe("IPA question archive", () => {
+  it("keeps every playable paper slot and resolves retired questions in one step", () => {
+    const failures = [];
+    for (const [path, q] of byPath) {
+      const destination = ipaArchiveDestination(path);
+      if (isPracticeReadyQuestion(q)) {
+        if (destination !== undefined) failures.push(path);
+      } else if (destination !== 410) {
+        const target = destination && byPath.get(destination);
+        const duplicateId = (duplicates as Record<string, string>)[q.id];
+        const duplicate = byId.get(duplicateId);
+        const same = target && (target.sourcePdfUrl === q.sourcePdfUrl && target.qNumber === q.qNumber ||
+          duplicate && getQuestionCanonicalRepresentative(pool, duplicate).id === target.id);
+        if (!target || !isPracticeReadyQuestion(target) || !same ||
+            questionPagePath(getQuestionCanonicalRepresentative(pool, target)) !== destination) failures.push(path);
+      }
+    }
+    expect(failures).toEqual([]);
+  });
+
+  it("checks reviewed cross-edition duplicates against their text, choices and answer", () => {
+    const normalize = (s: string) => s.normalize("NFKC").replace(/、/g, ",").replace(/\s+/g, "");
+    for (const [id, targetId] of Object.entries(duplicates)) {
+      const q = byId.get(id)!;
+      const target = byId.get(targetId)!;
+      expect(normalize(q.question), id).toEqual(normalize(target.question));
+      const choices = (values: typeof q.choices) =>
+        Object.fromEntries(Object.entries(values ?? {}).map(([k, v]) => [k, normalize(v)]));
+      expect(choices(q.choices), id).toEqual(choices(target.choices));
+      expect(q.answer, id).toEqual(target.answer);
+      expect(isPracticeReadyQuestion(target), targetId).toBe(true);
+    }
+  });
+
+  it("publishes each recovered question with its local original figure", () => {
+    for (const [id, crop] of Object.entries<{ file: string; page: number; context?: string[] }>(figures)) {
+      const q = byId.get(id)!;
+      const files = [...(crop.context ?? []), crop.file];
+      const urls = files.map(file => "/questions/ipa-archive/" + file);
+      expect(isPracticeReadyQuestion(q), id).toBe(true);
+      expect(q.imageUrls, id).toEqual(urls);
+      for (const url of urls) expect(existsSync("public" + url), id).toBe(true);
+      expect(crop.page, id).toBeGreaterThan(0);
+    }
+  });
+
+  it.each([
+    ["/q/au/2022-autumn/am1/q18", "/q/sc/2022-autumn/am1/q18"],
+    ["/Q/AU/2022/FALL/午前Ⅰ/問018/", "/q/sc/2022-autumn/am1/q18"],
+    ["/ap/q/2025-spring-am/q1", "/q/ap/2025-spring/am/q1"],
+    ["/ap/2025-spring/am/q1", "/q/ap/2025-spring/am/q1"],
+    ["/q/ap/2025-spring/am", "/ap/2025-spring"],
+    ["/q/ip/2014-autumn/am/q", "/ip/2014-autumn"],
+    ["/Q/IP/2014/FALL/午前/", "/ip/2014-autumn"],
+    ["/q/IP", "/ip"],
+    ["/q/ip/2014-autumn/am/q92/", "/q/ip/2014-autumn/am/q92"],
+    ["/ip/topic/" + encodeURIComponent(encodeURIComponent("テクノロジ")), "/ip/topic/" + encodeURIComponent("テクノロジ")],
+  ])("301s %s to its final destination and preserves the query", (from, to) => {
+    const response = middleware(new NextRequest(new URL(from + "?ref=archive", "https://example.org")));
+    expect(response.status).toBe(301);
+    expect(response.headers.get("location")).toBe("https://example.org" + to + "?ref=archive");
+  });
+
+  it("distinguishes an attested removal from malformed and invented URLs", () => {
+    expect(ipaArchiveDestination("/q/st/2009-autumn/am2/q23")).toBe(410);
+    for (const path of ["/q/ap/2025-spring/am/q9999", "/q/ip/%ZZ/am/q92"]) {
+      expect(ipaArchiveDestination(path)).toBeUndefined();
+    }
+  });
+});

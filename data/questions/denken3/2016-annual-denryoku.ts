@@ -23,7 +23,7 @@ export const DENKEN3_2016_DENRYOKU_QUESTIONS: Question[] = [
       "オ": "原本の選択肢 (5)"
     },
     "answer": "オ",
-    "explanation": "公式正答は (5)。落差と流量で得られる水の出力を基準にし、発電時と揚水時で効率を掛ける方向を区別する。",
+    "explanation": "発電時は通水の損失だけ落差が減って400×0.97＝388 mです。水の動力に効率を掛けると9.8×60×388×0.87≒198,500 kWになります。揚水時は損失を補うため412 m分を持ち上げ、電気入力は9.8×50×412÷0.85≒237,500 kWです。同じ量の水を戻す時間は8×60÷50＝9.6時間です。発電電力量を揚水電力量で割ると198,500×8÷(237,500×9.6)≒69.6 %です。すべて合う⑤です。",
     "explanationCoverage": "official-summary",
     "sourcePdfUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_q02.pdf#page=4",
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_a01.pdf",
@@ -66,7 +66,7 @@ export const DENKEN3_2016_DENRYOKU_QUESTIONS: Question[] = [
       "オ": "原本の選択肢 (5)"
     },
     "answer": "ア",
-    "explanation": "公式正答は (1)。駆動側の回転速度に応じた極数や回転子の構造を比較する。",
+    "explanation": "回転が遅い水車発電機は、同じ周波数を出すため多くの磁極が必要で、磁極が突き出した突極機を使います。高速のタービン発電機は遠心力に耐えるよう、細長い円筒機にします。水車発電機に多い鉄機械は、鉄心の量が多くて大きく重い一方、短絡比が大きく同期インピーダンスが小さいものです。電圧を保ちやすく、安定度や線路の充電容量を大きく取れるので、組合せは①です。",
     "explanationCoverage": "official-summary",
     "sourcePdfUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_q02.pdf#page=6",
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_a01.pdf",
@@ -109,7 +109,7 @@ export const DENKEN3_2016_DENRYOKU_QUESTIONS: Question[] = [
       "オ": "原本の選択肢 (5)"
     },
     "answer": "イ",
-    "explanation": "公式正答は (2)。節炭器、過熱器、再熱器などが予熱・加熱する対象を蒸気系統で区別する。",
+    "explanation": "節炭器は、燃焼後の排ガスの熱を使ってボイラに送る水を予熱する装置です。給水を飽和温度以上にするという②は誤りです。①の蒸気ドラムは循環ボイラで蒸気と水を分け、③の空気予熱器は燃焼用空気を温めます。④の通風装置は空気を供給して燃焼ガスを排出し、⑤の安全弁は蒸気圧力が所定値を超えると開いて設備を守ります。",
     "explanationCoverage": "official-summary",
     "sourcePdfUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_q02.pdf#page=8",
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_a01.pdf",
@@ -150,7 +150,7 @@ export const DENKEN3_2016_DENRYOKU_QUESTIONS: Question[] = [
       "オ": "原本の選択肢 (5)"
     },
     "answer": "ア",
-    "explanation": "公式正答は (1)。発電用燃料に関する記述を、原料、発電所での利用、使用済燃料の扱いに分けて確認する。",
+    "explanation": "軽水炉の燃料に使うウランは、天然で約0.7 %のウラン235の割合を、通常3〜5 %程度に高めたものです。使用済燃料からウランやプルトニウムを取り出す工程は再処理です。両者の酸化物を混ぜたものはMOX燃料で、イエローケーキはウラン鉱石を処理して得た別の中間原料です。核燃料の消費量より多く新たな核分裂性物質を生むようにした炉は高速増殖炉なので、組合せは①です。",
     "explanationCoverage": "official-summary",
     "sourcePdfUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_q02.pdf#page=9",
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_a01.pdf",
@@ -191,7 +191,7 @@ export const DENKEN3_2016_DENRYOKU_QUESTIONS: Question[] = [
       "オ": "太陽光発電は，太陽電池によって直流の電力を発生させる。需要地点で発電が可能，発生電力の変動が大きい，などの特徴がある。"
     },
     "answer": "エ",
-    "explanation": "風の単位質量当たりの運動エネルギーは風速の2乗に比例し、単位時間に風車を通過する空気の質量は風速に比例する。両者を掛けた風の動力は風速の3乗に比例するので、（4）が誤り。",
+    "explanation": "風の動力は、1 kgの空気が持つ運動エネルギーと、風車を1秒間に通り抜ける空気の質量を掛けて求めます。風が2倍速ければ前者は4倍、後者は2倍なので、風の動力は8倍になります。風速の3乗に比例するため、2乗とした④が誤りです。①は水素と酸素で直流を作り排熱も使う燃料電池、②は水を蓄えて流量を調整する貯水池式、③は有機物由来の燃料を使うバイオマス、⑤は日射に応じて出力が変わる太陽光の説明です。",
     "explanationCoverage": "official-summary",
     "sourcePdfUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_q02.pdf#page=10",
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_a01.pdf",
@@ -226,7 +226,7 @@ export const DENKEN3_2016_DENRYOKU_QUESTIONS: Question[] = [
       "オ": "過負荷となる変圧器 変圧器A　過負荷運転状態［%］ 173.5"
     },
     "answer": "イ",
-    "explanation": "自己容量基準の値なので、AとBの負荷分担比は (5000/9.0) : (1500/7.5)＝25 : 9。Bは 6000×9/34 ≈ 1588 kV·A を受け持ち、定格1500 kV·Aの約105.9 %となる。Aの分担は約4412 kV·Aで定格内。",
+    "explanation": "並列の二台では、交流の電流を流しにくくするインピーダンスが小さい方が、より多くの負荷を受け持ちます。百分率は各機の定格容量を基準にした値なので、同じ電圧で実際の負荷分担を比較すると、A：B＝(5000÷9.0)：(1500÷7.5)＝25：9です。Bは6000×9÷34≒1588 kV·Aを受け持ち、定格1500 kV·Aの約105.9％で②です。④の137.5％は計算値を超え、Aは約4412 kV·Aで定格5000 kV·Aの約88.2％なので、Aとした①・③・⑤も外れます。",
     "explanationCoverage": "official-summary",
     "sourcePdfUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_q02.pdf#page=11",
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_a01.pdf",
@@ -261,7 +261,7 @@ export const DENKEN3_2016_DENRYOKU_QUESTIONS: Question[] = [
       "オ": "原本の選択肢 (5)"
     },
     "answer": "オ",
-    "explanation": "公式正答は (5)。アークを消す原理や遮断媒体の違いから、各遮断器の記述を確認する。",
+    "explanation": "接点が開いても空気などを通じて電流が流れ続ける放電をアークと呼びます。交流は電流が周期的に0になり、アークを消す機会があります。直流にはその機会が自然にはないため、遮断が容易とする⑤が誤りです。①の遮断器は運転・停止や故障電流の遮断に使います。②のガスによる消弧、③のSF₆ガスの温室効果と回収、④の高電圧系統でのガス遮断器の使用は適切です。",
     "explanationCoverage": "official-summary",
     "sourcePdfUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_q02.pdf#page=12",
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_a01.pdf",
@@ -302,7 +302,7 @@ export const DENKEN3_2016_DENRYOKU_QUESTIONS: Question[] = [
       "オ": "原本の選択肢 (5)"
     },
     "answer": "ア",
-    "explanation": "公式正答は (1)。電力線から通信線への影響を、電圧による静電誘導と電流による電磁誘導に分ける。",
+    "explanation": "電圧の影響は、近い電線同士がコンデンサのように働く相互のキャパシタンスを介する静電誘導です。電流の影響は、電線を流れる電流の磁界が隣の線に電圧を生む相互インダクタンスを介する電磁誘導です。1線地絡時の誘導電圧は、角周波数2πfと、長さLでの相互インダクタンスML、地絡電流Iの積なので2πfMLIです。この対応を全部満たす①です。",
     "explanationCoverage": "official-summary",
     "sourcePdfUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_q02.pdf#page=13",
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_a01.pdf",
@@ -343,7 +343,7 @@ export const DENKEN3_2016_DENRYOKU_QUESTIONS: Question[] = [
       "オ": "5 675"
     },
     "answer": "ウ",
-    "explanation": "電線1本の抵抗 R＝0.91 Ω、リアクタンス X＝1.775 Ω。遅れ力率 cosφ＝0.85 なので、√3 I(R cosφ＋X sinφ) ≈ 200 V から I ≈ 67.6 A。受電端の有効電力 √3×22000×I×0.85 は約2189 kWとなる。",
+    "explanation": "送電端と受電端の線間電圧の差は22200−22000＝200 Vです。片道5 kmの1線当たりの抵抗は0.182×5＝0.91 Ω、交流で電流を流しにくくするリアクタンスは0.355×5＝1.775 Ωです。遅れ力率cosφ＝0.85よりsinφ≒0.527です。近似式は200≒√3 I(0.91×0.85＋1.775×0.527)なのでI≒67.6 A。負荷が実際に使う有効電力は√3×22000×67.6×0.85÷1000≒2189 kWで③です。線間電圧を使うため√3が入り、抵抗だけで電圧降下を計算すると値が過大になります。",
     "explanationCoverage": "official-summary",
     "sourcePdfUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_q02.pdf#page=14",
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_a01.pdf",
@@ -384,7 +384,7 @@ export const DENKEN3_2016_DENRYOKU_QUESTIONS: Question[] = [
       "オ": "各故障点位置標定法での測定回路で得た測定値に加えて，マーレーループ法では単位長さ当たりのケーブルの導体抵抗が，静電容量測定法ではケーブルのこう長が，パルスレーダ法ではケーブル中のパルス電圧の伝搬速度がそれぞれ与えられれば，故障点の位置標定ができる。"
     },
     "answer": "オ",
-    "explanation": "マーレーループ法ではブリッジを平衡させ、ループ全体に対する故障点までの抵抗比を求める。同じ導体を使う場合、この比に健全相と故障相を合わせたループ長を掛けると距離が出る。（5）は、この計算に使う長さを単位長さ当たりの導体抵抗に置き換えている。",
+    "explanation": "マーレーループ法では、健全相と故障相を遠端でつなぎ、地絡点までの抵抗が全体の何割かをブリッジ回路で測ります。抵抗が長さに比例する同じ導体なら、この割合とループ全体の長さから地絡点までの距離が分かります。1 m当たりの導体抵抗だけでは比を距離に直せないので⑤が誤りです。①はこのループの構成です。②のパルスレーダは反射が戻る時間を使い、③の静電容量測定は容量と長さの比例を使います。④のとおり、地絡にはループ法、断線には静電容量測定、両方にはパルスレーダを使えます。",
     "explanationCoverage": "official-summary",
     "sourcePdfUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_q02.pdf#page=15",
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_a01.pdf",
@@ -419,7 +419,7 @@ export const DENKEN3_2016_DENRYOKU_QUESTIONS: Question[] = [
       "オ": "b，c，e"
     },
     "answer": "エ",
-    "explanation": "地中配電線路の開閉器にもガス絶縁方式があるので d は誤り。高圧需要家に高圧のまま供給する配電箱では、開閉器などで分岐・開閉を行う。供給用変圧器も組み込むとする e が誤りなので、組合せは（4）。",
+    "explanation": "誤りはdとeなので④です。dではガス絶縁を使わないとしていますが、地中配電用の開閉器にもガス絶縁方式があります。eの供給用配電箱は、高圧のまま供給する回路を分岐・開閉するもので、供給用変圧器と一体にする必要はありません。aの架橋ポリエチレンケーブルとbの樹脂製などのがい管は使われ、cの地中変圧器を収める設備には設置費がかかります。",
     "explanationCoverage": "official-summary",
     "sourcePdfUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_q02.pdf#page=16",
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_a01.pdf",
@@ -454,7 +454,7 @@ export const DENKEN3_2016_DENRYOKU_QUESTIONS: Question[] = [
       "オ": "（ア） 配電用変圧器　（イ） フェランチ効果　（ウ） ブラックアウト　（エ） 短く"
     },
     "answer": "ウ",
-    "explanation": "放射状方式は配電用変圧器ごとに低圧幹線を引き出す。バンキング方式では並列給電で電圧降下と損失を抑えられる。事故時は連系箇所の区分ヒューズを先に動作させ、他の変圧器に過負荷が波及するカスケーディングを防ぐ。",
+    "explanation": "放射状方式は配電用変圧器ごとに低圧の幹線を出す方式です。バンキング方式は変圧器の二次側を並列にして電流を分担させ、電圧降下と電力損失を減らします。ただし変圧器が1台止まると別の変圧器へ負荷が移り、次々にヒューズが切れるカスケーディングが起き得ます。連系側の区分ヒューズの動作時間を一次側より短くし、事故区間を先に切り離します。これが③です。",
     "explanationCoverage": "official-summary",
     "sourcePdfUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_q02.pdf#page=17",
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_a01.pdf",
@@ -489,7 +489,7 @@ export const DENKEN3_2016_DENRYOKU_QUESTIONS: Question[] = [
       "オ": "121.3"
     },
     "answer": "ア",
-    "explanation": "A→Bの電流を x、C→Bの電流を y とする。往復抵抗を使うと F–A–B で 0.06×60＋0.30x＝11、F–C–B で 0.12×80＋0.30y＝11。Bに流入する電流は x＋y ≈ 29.3 A。",
+    "explanation": "FとBの電圧差107−96＝11 Vは、A経由でもC経由でも同じです。行き帰りの二本を合わせた抵抗は1 km当たり1.2 Ωです。AからBへ流れる電流をxとするとF–Aには負荷分も含む60＋xが流れ、0.06(60＋x)＋0.24x＝11からx≒24.67 A。CからBへ流れる電流をyとすると0.12(80＋y)＋0.18y＝11からy≒4.67 Aです。Bに集まるのは合計の29.3 Aで①です。AとCで先に分かれる60 Aと80 Aは、Bの電流には加えません。",
     "explanationCoverage": "official-summary",
     "sourcePdfUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_q02.pdf#page=18",
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_a01.pdf",
@@ -530,7 +530,7 @@ export const DENKEN3_2016_DENRYOKU_QUESTIONS: Question[] = [
       "オ": "純アルミニウムは，純銅と比較して導電率が2/3程度，比重が1/3程度であるため，電気抵抗と長さが同じ電線の場合，アルミニウム線の質量は銅線のおよそ半分である。"
     },
     "answer": "エ",
-    "explanation": "標準的な鋼心アルミより線（ACSR）は亜鉛めっき鋼線の周囲に硬アルミ線をより合わせる。（4）の「軟アルミ線」が誤り。（5）は同じ抵抗にするため断面積が約3/2倍になり、比重約1/3を掛けると質量が約1/2になる。",
+    "explanation": "長い距離を張る鋼心アルミより線では、中心の亜鉛めっき鋼より線が引っ張る力に耐え、外側の硬アルミ線が主に電流を運びます。外側を軟アルミ線とする④が誤りです。①の電気を通しやすく機械的にも強いという要求、②の標準軟銅を100％とする導電率の表し方は正しいです。③の軟銅は硬銅より曲げやすく地中ケーブルに向きます。⑤も正しく、純アルミは同じ抵抗に必要な断面積が銅の約3/2倍で、密度が約1/3なので、質量は3/2×1/3＝約1/2です。",
     "explanationCoverage": "official-summary",
     "sourcePdfUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_q02.pdf#page=19",
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_a01.pdf",
@@ -565,7 +565,7 @@ export const DENKEN3_2016_DENRYOKU_QUESTIONS: Question[] = [
       "オ": "原本の選択肢 (5)"
     },
     "answer": "ウ",
-    "explanation": "公式正答は (3)。状態点間の比エンタルピー差に蒸気流量を掛け、熱または仕事の割合を求める。",
+    "explanation": "タービン効率は、蒸気が失うはずのエネルギーに対して、軸から取り出せた仕事の割合です。図のタービンはCからDで、比エンタルピーの差は3,380−2,560＝820 kJ/kgです。蒸気100 t/hは100,000÷3,600≒27.8 kg/sなので、その差に対応する動力は820×27.8≒22.8 MWです。実際の軸出力18 MWをこれで割ると約79.0 %の③です。ボイラへ加える熱のBからCの差とは区別します。",
     "explanationCoverage": "official-summary",
     "sourcePdfUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_q02.pdf#page=20",
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_a01.pdf",
@@ -607,7 +607,7 @@ export const DENKEN3_2016_DENRYOKU_QUESTIONS: Question[] = [
       "オ": "原本の選択肢 (5)"
     },
     "answer": "オ",
-    "explanation": "公式正答は (5)。蒸気タービンの仕事と熱投入の比を、設問で指定された効率の定義に合わせる。",
+    "explanation": "送電端電力16 MWは、発電機で作った電力から発電所内で使う5 %を差し引いて、外へ送り出した電力です。発電機出力は16÷(1−0.05)≒16.84 MWです。タービンから発電機に入る軸出力は18 MWなので、発電機効率は16.84÷18×100≒93.6 %の⑤です。16÷18≒88.9 %では、所内で使った分も発電機の損失に含めてしまいます。",
     "explanationCoverage": "official-summary",
     "sourcePdfUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_q02.pdf#page=20",
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_a01.pdf",
@@ -649,7 +649,7 @@ export const DENKEN3_2016_DENRYOKU_QUESTIONS: Question[] = [
       "オ": "原本の選択肢 (5)"
     },
     "answer": "ア",
-    "explanation": "公式正答は (1)。発電機・変圧器・送電線を共通の基準に換算し、故障点から見た等価回路を作る。",
+    "explanation": "A点が1線地絡すると、変圧器の1相から事故点の100 Ωを通って大地に流れ、中性点の300 Ωを通って戻ります。直列の合計は400 Ωです。66 kVは線間電圧なので、この1相の電圧は66,000/√3 Vです。地絡電流は66,000÷(√3×400)≒95 Aの①です。100 Ωと300 Ωのどちらかだけで割ったり、線間電圧をそのまま使ったりしません。",
     "explanationCoverage": "official-summary",
     "sourcePdfUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_q02.pdf#page=21",
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_a01.pdf",
@@ -691,7 +691,7 @@ export const DENKEN3_2016_DENRYOKU_QUESTIONS: Question[] = [
       "オ": "原本の選択肢 (5)"
     },
     "answer": "イ",
-    "explanation": "公式正答は (2)。A点の三相短絡では、短絡点から見込むインピーダンスを合成して電流を求める。",
+    "explanation": "三相短絡では三相の電流が釣り合い、中性点の接地抵抗には電流が流れません。基準容量がすべて10,000 kV·Aなので、発電機25 %、変圧器10 %、送電線5 %を直列に足して40 %です。66 kV側の基準電流は10,000÷(√3×66)≒87.5 Aです。短絡電流はこれを0.40で割った約219 Aの②です。発電機側の6.6 kVを使うと、A点とは別の側の電流になります。",
     "explanationCoverage": "official-summary",
     "sourcePdfUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_q02.pdf#page=21",
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_a01.pdf",
@@ -733,7 +733,7 @@ export const DENKEN3_2016_DENRYOKU_QUESTIONS: Question[] = [
       "オ": "原本の選択肢 (5)"
     },
     "answer": "ア",
-    "explanation": "公式正答は (1)。外線の電流との差から中性線の電流を求め、線路の電圧降下を確認する。",
+    "explanation": "単相3線式の二つの負荷の差は30−20＝10 Aです。バランサをつなぐと、外線を流れる電流は両側で(30＋20)÷2＝25 Aずつとなり、電源側の中性線には電流が流れません。上側の負荷に必要な30 Aのうち外線で来ない分は、バランサのa′–b′間を流れます。30−25＝5 Aなので①です。10 Aは負荷二つの差で、巻線一つの電流ではありません。",
     "explanationCoverage": "official-summary",
     "sourcePdfUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_q02.pdf#page=22",
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_a01.pdf",
@@ -775,7 +775,7 @@ export const DENKEN3_2016_DENRYOKU_QUESTIONS: Question[] = [
       "オ": "原本の選択肢 (5)"
     },
     "answer": "ア",
-    "explanation": "公式正答は (1)。外線と中性線の電流を区別し、該当する線路抵抗に対応させる。",
+    "explanation": "バランサ接続前は上の外線に30 A、下の外線に20 A、中性線に差の10 Aが流れます。線路損失は30²×0.1＋20²×0.1＋10²×0.15＝145 Wです。接続後は外線が25 Aずつ、中性線が0 Aなので、損失は2×25²×0.1＝125 Wです。減った量は145−125＝20 Wの①です。145 Wや125 Wは、どちらも変化量ではありません。",
     "explanationCoverage": "official-summary",
     "sourcePdfUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_q02.pdf#page=22",
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_a01.pdf",

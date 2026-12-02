@@ -7,10 +7,11 @@ import type { NativeBData, NativeBGrade } from "@/lib/questions/types";
 import type { NativeBSelections } from "@/lib/questions/native-b";
 import { QuestionBody } from "./QuestionBody";
 
-export function NativeBAnswerInput({ data, disabled, onAnswer, displayedImageUrls = [] }: {
+export function NativeBAnswerInput({ data, disabled, onAnswer, displayedImageUrls = [], initialValue = {} }: {
   data: NativeBData; disabled: boolean; onAnswer: (selections: NativeBSelections) => void; displayedImageUrls?: readonly string[];
+  initialValue?: Record<string, string>;
 }) {
-  const [selections, setSelections] = React.useState<Record<string, string>>({});
+  const [selections, setSelections] = React.useState<Record<string, string>>(initialValue);
   const submitted = React.useRef(false);
   const id = React.useId();
   const visibleBankImages = [...new Set(data.bankImageUrls ?? [])].filter((url) => !displayedImageUrls.includes(url));

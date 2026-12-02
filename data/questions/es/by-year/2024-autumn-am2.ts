@@ -213,9 +213,9 @@ export const ES_QUESTIONS_2024_AUTUMN_AM2: Question[] = [
     "qNumber": 9,
     "type": "multiple-choice",
     "category": "ハードウェア設計",
-    "topicTags": [],
+    "topicTags": ["スリーステートバッファ", "真理値表"],
     "difficulty": 3,
-    "question": "次の回路の真理値表はどれか。回路は、AとBの入力を持つ論理回路で、AはNOTゲートに、BもNOTゲートにそれぞれ接続され、それぞれのNOTゲートの出力がANDゲートの入力に接続されている。ANDゲートの出力がCであり、Cにはプルダウン抵抗が接続されている。",
+    "question": "この回路の真理値表はどれか。",
     "choices": {
       "ア": "A=0, B=0, C=0; A=0, B=1, C=0; A=1, B=0, C=0; A=1, B=1, C=1",
       "イ": "A=0, B=0, C=0; A=0, B=1, C=1; A=1, B=0, C=0; A=1, B=1, C=0",
@@ -223,17 +223,25 @@ export const ES_QUESTIONS_2024_AUTUMN_AM2: Question[] = [
       "エ": "A=0, B=0, C=0; A=0, B=1, C=1; A=1, B=0, C=1; A=1, B=1, C=0"
     },
     "answer": "イ",
-    "explanation": "正解はイです。（出典: IPA エンベデッドシステムスペシャリスト試験 令和6年度秋期 午前II 問9）",
+    "explanation": "上の三角形は、入力の0と1を逆にするNOTゲートです。その出力で、下の三角形（スリーステートバッファ）を切り替えます。Aが0ならバッファが有効になり、CにはBがそのまま出ます。Aが1ならバッファの出力は回路から切り離されたような状態になり、プルダウン抵抗がCを0に保ちます。A、Bが00、01、10、11の順に、Cは0、1、0、0です。",
     "choiceExplanations": {
-      "ア": "誤りです。これはAとBの論理積の表ですが、実際の回路ではAが反転してからバッファを制御します。A＝1、B＝1でもCは0です。",
-      "イ": "正しいです。A＝0ならバッファが有効になってC＝Bです。A＝1なら出力が高インピーダンスとなり、抵抗がCを0に引き下げます。",
-      "ウ": "誤りです。この表ではAが1ならBに関係なくCが1になります。Aが1のときバッファは高インピーダンスで、Cは抵抗によって0になります。",
-      "エ": "誤りです。この表ではA＝1、B＝0でCが1になります。Bは反転せず、A＝1ではバッファが無効なので、この組合せのCは0です。"
+      "ア": "誤りです。A＝1、B＝1の行でCを1にしています。Aが1ならバッファが無効になり、抵抗がCを0に保ちます。",
+      "イ": "正しいです。A＝0の2行ではCがBと同じ0、1で、A＝1の2行ではCがどちらも0です。回路の動作と全て一致します。",
+      "ウ": "誤りです。A＝1の2行でCをどちらも1にしています。この2行ではバッファが無効になり、Cはどちらも0です。",
+      "エ": "誤りです。A＝1、B＝0の行でCを1にしています。Aが1ならBの値にかかわらず、抵抗がCを0に保ちます。"
     },
     "explanationCoverage": "full",
     "hasImage": true,
-    "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2024h06_2/2024h06a_es_am2_qs.pdf",
-    "license": "IPA-public"
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_es_am2_qs.pdf#page=8",
+    "license": "IPA-public",
+    "imageUrls": [
+      "/questions/es/2024-autumn-am2/q09.svg"
+    ],
+    "imageAltTexts": [
+      "Aを反転してスリーステートバッファの制御端子につなぐ。Bはバッファのデータ入力。出力Cと接地の間にプルダウン抵抗がある。"
+    ],
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_es_am2_ans.pdf",
+    "sourceAttribution": "出典：IPA「令和6年度秋期 エンベデッドシステムスペシャリスト試験 午前Ⅱ」問9。回路図を再描画し、真理値表の数値をテキスト化。"
   },
   {
     "id": "es-2024a-am2-q10",

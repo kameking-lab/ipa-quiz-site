@@ -2,7 +2,7 @@ import { expect, test } from "./helpers/fixtures";
 
 test("FP2 shows ten academic sessions and preserves the publication labels", async ({ page }) => {
   await page.goto("/fp2");
-  await expect(page.getByText("収録 720 問", { exact: true })).toBeVisible();
+  await expect(page.getByText(/収録\s*720\s*問/u)).toBeVisible();
   const years = page.getByRole("region", { name: "年度別の過去問" });
   await expect(years.getByRole("link")).toHaveCount(4);
   await years.locator("summary").filter({ hasText: "以前の年度・回も見る" }).click();
@@ -28,6 +28,6 @@ test("FP2 academic question keeps text choices, figure crop and per-choice expla
   await page.goto("/q/fp2/2024-may/gakka/q53");
   await expect(page.getByText(/親族関係図/).first()).toBeVisible();
   await expect(page.getByRole("img", { name: /問53|図表/ }).first()).toBeVisible();
-  await expect(page.getByText(/妻Cは配偶者なので常に相続人/)).toBeVisible();
+  await expect(page.getByText(/(?:配偶者|妻)C[^。]*相続人/).first()).toBeVisible();
   await expect(page.getByText(/代襲相続人/).first()).toBeVisible();
 });

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import {
   getAnnotatedNotes, annotatedNotePath, LEARNING_NOTICE, NOTES_PATH,
 } from "../../../../lib/st-annotated-notes/catalog";

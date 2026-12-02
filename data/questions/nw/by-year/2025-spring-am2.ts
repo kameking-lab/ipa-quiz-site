@@ -22,8 +22,8 @@ export const NW_QUESTIONS_2025_SPRING_AM2: Question[] = [
       "ウ": "45",
       "エ": "80"
     },
-    "answer": "ア",
-    "explanation": "呼量は、単位時間あたりの総呼数と平均回線保留時間の積で計算されます。電話機1台あたり1時間に20回（60分/3分）の呼が発生し、これが180台あるため、総呼数は1時間あたり20回/台 × 180台 = 3600回となります。平均回線保留時間は80秒（80/3600時間）なので、呼量は 3600回/時間 × (80/3600)時間/回 = 80アーランとなります。ただし、提示された正解が「ア:4」である場合、問題文の前提（例えば、180台の電話機全体で1時間あたり180回の呼が発生するという解釈など）に特殊な解釈がある可能性があります。",
+    "answer": "エ",
+    "explanation": "正解はエの80アーランです。呼量は単位時間当たりの呼の発生数と平均回線保留時間の積です。1台では180秒に1回、80秒保留するので80/180アーランです。180台全体では180×80/180=80となります。発着呼の合計が既に発生頻度として与えられているため、発信と着信を理由にさらに2倍しません。秒と分の単位を統一して計算することが重要です。",
     "explanationCoverage": "full",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2025h07_1/2025h07h_nw_am2_qs.pdf",
@@ -278,8 +278,8 @@ export const NW_QUESTIONS_2025_SPRING_AM2: Question[] = [
       "ウ": "SYN-SENT",
       "エ": "TIME-WAIT"
     },
-    "answer": "イ",
-    "explanation": "TCPの3ウェイハンドシェイクにおいて、サーバはクライアントからの接続要求（SYNフラグの付いたパケット）を受け付けるために「LISTEN」状態にあります。SYNパケットを受信すると、サーバはSYN/ACKパケットを返送し、「SYN-RECEIVED」状態に移行します。",
+    "answer": "ア",
+    "explanation": "正解はアのLISTENです。サーバは接続要求を待つLISTEN状態でクライアントの最初のSYNを受信し、SYNとACKを返してSYN-RECEIVEDに移ります。最後のACKを受け取るとESTABLISHEDになります。SYN-SENTは能動的に接続を開始してSYNを送った側の状態です。TIME-WAITは接続終了時に一定時間待機する状態です。問われているのは通常の受動オープンで最初の要求を受け付ける前の状態です。",
     "explanationCoverage": "full",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2025h07_1/2025h07h_nw_am2_qs.pdf",
@@ -554,7 +554,7 @@ export const NW_QUESTIONS_2025_SPRING_AM2: Question[] = [
       "エ": "ライトバック方式では、読出し時にキャッシュミスが発生してキャッシュメモリの内容が追い出されるときに、主記憶にデータを書き戻す必要が生じることはない。"
     },
     "answer": "イ",
-    "explanation": "ライトスルー方式は、データをキャッシュメモリと主記憶の両方に同時に書き込むため、常に両者の内容が一致します。これにより、キャッシュミス発生時に主記憶から読み出すデータが常に最新であることが保証されます。",
+    "explanation": "キャッシュは、主記憶のデータの一部をすぐに使えるよう手元に置く速い記憶装置です。ライトスルーは、キャッシュにある値を書き換えるたび、対応する主記憶の値にも書き込みます。両方にあるデータの値がそろうのはこのためです。ライトバックではまずキャッシュを更新し、その内容を追い出すときなど、後で主記憶へ反映します。",
     "explanationCoverage": "full",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2025h07_1/2025h07h_nw_am2_qs.pdf",
@@ -579,7 +579,7 @@ export const NW_QUESTIONS_2025_SPRING_AM2: Question[] = [
       "エ": "予防保全"
     },
     "answer": "ア",
-    "explanation": "MTTR (平均修復時間) は、システムが故障してから復旧するまでの時間を示します。エラーログ取得機能は、故障発生時に原因特定を迅速に行い、復旧作業にかかる時間を短縮するのに役立ちます。",
+    "explanation": "MTBFは故障せずに動く時間の平均、MTTRは故障後に直すまでの時間の平均です。エラーログは、いつどの部品で何が起きたかの記録です。故障しても記録から原因の候補を絞れるので、調べる時間や交換する部品を決める時間が短くなります。",
     "explanationCoverage": "full",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2025h07_1/2025h07h_nw_am2_qs.pdf",

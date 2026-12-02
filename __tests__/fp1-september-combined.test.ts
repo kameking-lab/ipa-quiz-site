@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { FP1_QUESTIONS } from "@/data/questions/fp1";
+import { FP1_QUESTIONS, FP1_SOURCE_QUESTIONS } from "@/data/questions/fp1";
 import mayLaunch from "@/data/questions/fp1/launch.json";
 import mayAddition from "@/data/questions/fp1/2026-may-addition.json";
 import q51q55 from "@/data/questions/fp1/applied-2026-september-q51-q55.json";
@@ -11,7 +11,7 @@ import { parseFp1SeptemberAppliedParts } from "@/lib/fp1/september-applied-parts
 
 describe("FP1 September combined publication boundary", () => {
   it("keeps May unchanged and publishes every September basic original including Q10", () => {
-    expect(FP1_QUESTIONS.filter(q => q.year === 2026 && q.season === "may")).toEqual([...mayLaunch, ...mayAddition].sort((a,b) => a.qNumber-b.qNumber));
+    expect(FP1_SOURCE_QUESTIONS.filter(q => q.year === 2026 && q.season === "may")).toEqual([...mayLaunch, ...mayAddition].sort((a,b) => a.qNumber-b.qNumber));
     const september = FP1_QUESTIONS.filter(q => q.year === 2026 && q.season === "september");
     expect(september.map(q => q.qNumber)).toEqual(Array.from({length:50},(_,i)=>i+1));
     expect(new Set(FP1_QUESTIONS.map(q => q.id)).size).toBe(FP1_QUESTIONS.length);

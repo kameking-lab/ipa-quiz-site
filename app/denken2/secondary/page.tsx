@@ -1,6 +1,6 @@
 import { withCanonicalSocialMetadata } from "@/lib/seo/page-metadata";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { SECONDARY_QUESTIONS, SECONDARY_SUBJECT_NAMES, secondaryQuestionPath } from "@/lib/denken2/secondary";
 
 export const metadata: Metadata = withCanonicalSocialMetadata({

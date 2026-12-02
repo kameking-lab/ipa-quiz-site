@@ -14,10 +14,15 @@ const sectionNames: Record<string, readonly string[]> = {
   a: ["kamoku-a"], b: ["kamoku-b"],
   "am-i": ["am1"], "am-ii": ["am2"], "pm-i": ["pm1"], "pm-ii": ["pm2"],
 };
-export function legacyExamPath(path: string) {
+export function legacyExamPath(path: string, includeCanonical = false) {
   let parts: string[];
-  try { parts = path.slice(1).split("/").map(part => decodeURIComponent(part)); } catch { return null; }
-  const questionPath = parts[0] === "q";
+  try {
+    parts = path.replace(/\/$/, "").slice(1).split("/").map(part => {
+      const decoded = decodeURIComponent(part);
+      return /%(?:e[0-9a-f])%[89ab][0-9a-f]/i.test(decoded) ? decodeURIComponent(decoded) : decoded;
+    });
+  } catch { return null; }
+  const questionPath = parts[0]?.toLowerCase() === "q";
   if (questionPath) parts.shift();
   if (parts.length < (questionPath ? 4 : 2) || parts.length > (questionPath ? 5 : 3)) return null;
   const [exam, ...rest] = parts;
@@ -43,7 +48,8 @@ export function legacyExamPath(path: string) {
   if (season && !roundSuffix && !canonicalSeasons.has(season) && !Object.hasOwn(seasonNames, season)) return null;
   const hasCanonicalEdition = /^\d{4}-[a-z0-9]+$/.test(editionRaw) &&
     !["fall", "zenki", "kouki"].includes(season ?? "");
-  if (parts.length === (questionPath ? 4 : 2) && hasCanonicalEdition &&
+  if (!includeCanonical && (!questionPath || path.startsWith("/q/")) &&
+      !path.includes("%") && parts.length === (questionPath ? 4 : 2) && hasCanonicalEdition &&
       exam === exam.toLowerCase() && (!questionPath || ((section === rest.at(-2) || /^gakka-I{1,3}$|^gakka-IV$/.test(rest.at(-2)!)) && !Object.hasOwn(sectionNames, section!) && qnum === rest.at(-1)))) return null;
   return { exam: exam.toLowerCase(), year, round: round ? Number(round[1]) : roundSuffix ? Number(roundSuffix[1]) : null,
     seasons: season && !roundSuffix ? (Object.hasOwn(seasonNames, season) ? seasonNames[season] : [season]) : null,

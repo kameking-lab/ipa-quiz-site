@@ -8,6 +8,7 @@ import {
   getQuestionsByExamStrict,
 } from "@/lib/seo/exam-meta";
 import { ALL_EXAM_CODES } from "@/lib/exam-config";
+import { isPracticeReadyQuestion } from "@/lib/questions/filter";
 import { QUESTIONS_BY_EXAM } from "@/data/questions";
 
 /**
@@ -70,13 +71,11 @@ describe("countByExam", () => {
     }
   });
 
-  it("is strictly below the raw module length (needsReview / placeholder excluded)", () => {
-    // 現コーパスでは全区分が needsReview / placeholder 説明の問題を含むため、
-    // 公開カウントは生の収録数より必ず小さい。strict フィルタが外れて生の長さを
-    // 返すと、この厳密不等号が崩れて検出できる(load-bearing なゲート)。
+  it("subtracts only questions that are ineligible for practice from the raw count", () => {
     for (const exam of ALL_EXAM_CODES) {
-      const raw = QUESTIONS_BY_EXAM[exam]?.length ?? 0;
-      expect(countByExam(exam)).toBeLessThan(raw);
+      const raw = QUESTIONS_BY_EXAM[exam] ?? [];
+      const excluded = raw.filter(question => !isPracticeReadyQuestion(question));
+      expect(raw.length - countByExam(exam), exam).toBe(excluded.length);
     }
   });
 

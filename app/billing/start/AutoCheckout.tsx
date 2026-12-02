@@ -1,6 +1,6 @@
 "use client";
 import { useRef, useState, type FormEvent } from "react";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { planStartHref, saveQuizReturn, studyCheckoutHeading } from "@/lib/billing/quiz-return";
 import { trackDailyFunnel } from "@/lib/analytics/daily-funnel-client";
 import { posthogCapture } from "@/lib/posthog";

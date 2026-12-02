@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { redirect } from "next/navigation";
 
 import { SITE_BASE_URL } from "@/lib/seo/config";

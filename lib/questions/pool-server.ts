@@ -4,7 +4,7 @@ import type { ExamCode, Question, QuizFilter } from "./types";
 import { canonicalExamCode } from "./exam-aliases";
 import { getAllQuestionsLazy, getQuestionsForExam } from "@/lib/questions/get-questions";
 import { isPlanScorableQuestion, isPracticeReadyQuestion } from "./filter";
-import { selectExplicitPoolIds } from "./explicit-pool";
+import { parseExplicitPoolIds, selectExplicitPoolIds } from "./explicit-pool";
 import { answerInputIssue } from "./answer-input";
 
 
@@ -64,7 +64,17 @@ export async function getPoolIds(filter: QuizFilter): Promise<string[]> {
  * payload fails closed to an empty pool rather than falling back to all exams.
  */
 export async function getExplicitPoolIds(raw: unknown, exam?: ExamCode): Promise<string[]> {
-  const all = exam ? await getQuestionsForExam(exam) : await getAllQuestionsLazy();
+  const requested = parseExplicitPoolIds(raw);
+  if (!requested?.length) return [];
+  // Search passes at most 60 exact IDs. Load only their exams, sharing each
+  // chunk within this request; unusual legacy IDs retain the corpus fallback.
+  const loads = new Map<ExamCode, Promise<Question[]>>();
+  const load = (code: ExamCode) => {
+    let pending = loads.get(code);
+    if (!pending) { pending = getQuestionsForExam(code); loads.set(code, pending); }
+    return pending;
+  };
+  const all = exam ? await load(exam) : (await Promise.all(requested.map(id => lookupQuestion(id, load)))).filter((q): q is Question => !!q);
   return selectExplicitPoolIds(
     raw,
     all.filter((question) => isPracticeReadyQuestion(question) && !answerInputIssue(question)).map((question) => question.id),
@@ -73,12 +83,22 @@ export async function getExplicitPoolIds(raw: unknown, exam?: ExamCode): Promise
 
 /** Look up a single question by ID (server-only). */
 export async function findQuestionById(id: string): Promise<Question | undefined> {
+  return lookupQuestion(id, getQuestionsForExam);
+}
+
+async function lookupQuestion(id: string, load: (exam: ExamCode) => Promise<Question[]>): Promise<Question | undefined> {
   // Original JASPA IDs put fiscal year/sitting before their qualification.
   const automotive = /^jidosha-(?:20\d{2}-(?:first|second))-(1-small-written|2-gasoline|2-diesel|2-chassis|2-motorcycle|3-chassis|3-gasoline|3-diesel|3-motorcycle|body|electrical)-q\d+$/.exec(id);
-  const examCode = (automotive ? `jidosha-${automotive[1]}` : id.split("-")[0]) as ExamCode;
-  const pool = await getQuestionsForExam(examCode);
-  const hit = pool.find((q) => q.id === id);
-  if (hit) return hit;
+  // A qualification can itself contain hyphens (e.g. khk-kagaku). Trying
+  // only the first segment needlessly loaded every qualification on a miss.
+  const parts = id.split("-");
+  const candidates = automotive ? [`jidosha-${automotive[1]}`]
+    : parts.slice(1).map((_, index) => parts.slice(0, parts.length - index - 1).join("-"));
+  for (const candidate of candidates) {
+    const pool = await load(candidate as ExamCode);
+    const hit = pool.find((q) => q.id === id);
+    if (hit) return hit;
+  }
   // Fall back to a cross-exam search (handles odd ID formats).
   const all = await getAllQuestionsLazy();
   return all.find((q) => q.id === id);

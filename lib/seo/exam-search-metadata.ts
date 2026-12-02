@@ -1,29 +1,61 @@
 import type { ExamCode } from "@/lib/questions/types";
-import { publicExamLabel as examLabel } from "@/lib/exam-naming/history";
-import { getQualificationByExamCode } from "@/lib/qualifications/catalog";
+import { entryExamName, entrySubjects, entryTitle } from "./exam-entry-copy";
+import { questionSourceEdition } from "@/lib/questions/source-label";
 import { PLAN_OFFER } from "@/lib/billing/plan-offer";
 import { examMetaDescription, getQuestionsByExamStrict } from "@/lib/seo/exam-meta";
 
 export function examSearchMetadata(exam: ExamCode, count: number, coverageDescription = examMetaDescription(exam, count)) {
-  const years = getQuestionsByExamStrict(exam).map(q => q.year);
+  const questions = getQuestionsByExamStrict(exam);
+  const years = questions.map(q => q.year);
   const facts = exam === "kanri" ? "各年度の法令基準日も確認できます。"
     : exam === "zoen2" ? "前期・後期の第一次検定を各回40問収録しています。"
     : exam === "denko1" && years.length > 0
       ? "収録は" + Math.min(...years) + "〜" + Math.max(...years) + "年度で、高圧受電設備の配線図も確認できます。"
       : null;
-  const name = exam.startsWith("shobo-setsubishi-") ? getQualificationByExamCode(exam)?.shortName : undefined;
-  return formatExamSearchMetadata(name ?? examLabel(exam), count, years, facts ?? coverageDescription, facts !== null);
+  const name = entryExamName(exam);
+  if (exam === "literas") return {
+    title: "リテラス論理言語力検定の公式例題｜2級・3級の社会理解力と解説",
+    description: coverageDescription + "演習は1日" + PLAN_OFFER.freeDaily + "問まで無料です。",
+  };
+  if ((exam.startsWith("kikenbutsu-") || exam.startsWith("shobo-setsubishi-")) &&
+      questions.length && questions.every(q => q.season === "published")) {
+    const edition = questionSourceEdition(questions[0]).split("（")[0];
+    return {
+      title: entryTitle(name, count, edition, 0),
+      description: `${name}の${edition}から${count}問を収録。個別の出題年・回は非公表です。問題を選んで正答と解説を確認でき、苦手な分野は繰り返し練習できます。演習は1日${PLAN_OFFER.freeDaily}問まで無料です。`,
+    };
+  }
+  return formatExamSearchMetadata(name, count, years, { coverage: facts ?? coverageDescription, useCoverage: facts !== null, exam });
 }
 
 /** Count distinct years represented in the corpus, including gaps between editions. */
-export function formatExamSearchMetadata(name: string, count: number, years: readonly number[], coverage = "", useCoverage = false) {
+export function formatExamSearchMetadata(name: string, count: number, years: readonly number[], options: {
+  coverage?: string;
+  useCoverage?: boolean;
+  exam?: ExamCode;
+} = {}) {
+  const { coverage = "", useCoverage = false, exam } = options;
+  const subject = exam ? entrySubjects[exam] : "";
   const yearCount = new Set(years).size;
   const size = (yearCount ? yearCount + "年分" : "") + count.toLocaleString("ja-JP") + "問";
-  const title = name + " 過去問 " + size + "｜解説つき・無料";
+  const first = Math.min(...years);
+  const last = Math.max(...years);
+  const period = yearCount > 1 ? first + "〜" + last + "年" : yearCount ? last + "年" : "年度別";
+  const title = entryTitle(name, count, period, yearCount, subject);
+  if (subject) {
+    const scope = exam === "sc" && first < 2017 ? "旧情報セキュリティスペシャリストを含みます。" : "";
+    const lead = `${name}の${subject}を${period}から${count.toLocaleString("ja-JP")}問収録。${scope}年度別・分野別に問題を選び、正答と解説を確認できます。`;
+    const free = `演習は1日${PLAN_OFFER.freeDaily}問まで無料です。`;
+    return { title, description: lead + (lead.length + free.length < 80 ? "苦手な分野は繰り返し練習できます。" : "") + free };
+  }
   const lead = name + "の過去問を" + size + "収録。答えと解説つきで、1日" + PLAN_OFFER.freeDaily + "問まで無料です。";
   const partial = /(?:部分|一部)収録|原問|公表版/.test(coverage);
-  const scope = partial || useCoverage ? coverage.split("。")[0] + "。" : "";
+  const scope = partial || useCoverage ? coverage.split("。")[0].replace("無料・回数制限なしで", "") + "。" : "";
   const browse = "年度別・分野別の一覧から過去問を選び、間違えた問題や苦手な分野の問題を繰り返し解いて復習できます。";
-  const description = lead + scope + browse;
-  return { title, description: description.length > 110 ? description.slice(0, 109) + "…" : description };
+  const detail = (lead.length + scope.length > 110
+    ? `${name}の過去問${size}を収録。解説つき。1日${PLAN_OFFER.freeDaily}問まで無料です。`
+    : lead) + scope;
+  const endings = [browse, "年度別・分野別に問題を選び、答えと解説を確認できます。", "年度別・分野別に演習できます。", ""];
+  const ending = endings.find(text => detail.length + text.length <= 110) ?? "";
+  return { title, description: detail + ending };
 }

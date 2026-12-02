@@ -25,7 +25,7 @@ export const FE_QUESTIONS_2023_CBT_KAMOKU_B: Question[] = [
     },
     "answer": "ア",
     "officialAnswerNumber": "ア",
-    "explanation": "調べる整数は2以上maxNum以下なので、外側の繰返しの上限aはmaxNumとなる。maxNum＋1にすると、引数で指定した上限を超える数まで調べてしまう。\n\n整数iが2以上の整数jで割り切れるときは素数ではない。その判定は商の値ではなく、余りが0かどうかで行う。割り切れた時点でdivideFlagをfalseにして内側の繰返しを終了し、約数が見つからなかったiだけをpnListへ追加する。したがって組合せはアである。\n\niが合成数なら、平方根以下に少なくとも一つの約数がある。この性質により、内側の繰返しをiの正の平方根の整数部分までに制限できる。\n\n出典：IPA公式問題 https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_fe_kamoku_b_qs.pdf\n公式解答例 https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_fe_kamoku_b_ans.pdf",
+    "explanation": "aはmaxNumです。iに約数があれば、その対になる約数と両方が√iを超えることはないので、2から√iの整数部分までで調べられます。bで余り0を検出したときだけ候補から外すアが正解です。例えばi＝9はj＝3で余り0となり、pnListに入りません。\n\nイはi＝5、j＝2で商が2なので、割り切れないのに素数を除外します。ウは余りを正しく調べますが、例えばmaxNum＝4の場合に5まで追加します。エは上限を1超え、商で判定する点も誤りです。\n\n出典：IPA公式問題 https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_fe_kamoku_b_qs.pdf 公式解答例 https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_fe_kamoku_b_ans.pdf",
     "hasImage": true,
     "imageUrls": [
       "/questions/ipa-plan5-qb8/2023r05_fe_kamoku_b-p2.webp",
@@ -69,7 +69,7 @@ export const FE_QUESTIONS_2023_CBT_KAMOKU_B: Question[] = [
     },
     "answer": "ク",
     "officialAnswerNumber": "ク",
-    "explanation": "proc2の先頭ではproc3を呼び出すので、最初の出力はCになる。proc3が終了するとproc2へ戻り、次の命令でBを出力する。\n\n続いてproc1を呼び出す。proc1はAを出力した後、さらにproc3を呼び出すため、最後にもう一度Cを出力する。全体の出力順はC、B、A、Cとなり、正解はクである。\n\n手続の定義が並んでいる順番ではなく、呼出しが実行された順番で追うことが大切である。キは最後のproc3の呼出しを見落とした並びであり、カはproc1の実行を含んでいない。\n\n出典：IPA公式問題 https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_fe_kamoku_b_qs.pdf\n公式解答例 https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_fe_kamoku_b_ans.pdf",
+    "explanation": "proc2の先頭でproc3がCを出力し、proc2に戻るとBを出力します。次に呼ばれたproc1がAを出力し、その中のproc3がもう一度Cを出力するので、クの C→B→A→C です。\n\nア・イ・ウはAから始めていますが、proc1が呼ばれるのはBの出力後です。エ・オは先頭のproc3が出力するCより先にBを置いています。カはproc1のAと、その中のproc3のCが抜けています。キは最後のCだけが抜けています。\n\n出典：IPA公式問題 https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_fe_kamoku_b_qs.pdf 公式解答例 https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_fe_kamoku_b_ans.pdf",
     "hasImage": true,
     "imageUrls": [
       "/questions/ipa-plan5-qb8/2023r05_fe_kamoku_b-p2.webp",
@@ -110,7 +110,7 @@ export const FE_QUESTIONS_2023_CBT_KAMOKU_B: Question[] = [
     },
     "answer": "エ",
     "officialAnswerNumber": "エ",
-    "explanation": "最初の呼出しではpivotはdata[3]の3である。左側の走査は2、1を通過してi＝3で止まり、右側の走査は4、5を通過してj＝3で止まる。ここでi≧jが成立するので、値の交換を行わずに繰返しを終了する。\n\nαの出力は、この分割処理の直後、再帰呼出しの前に実行される。その時点では配列は初期状態の2、1、3、5、4のままなので、正解はエとなる。\n\nアは整列がすべて完了した後の並びである。イやウのように片側だけを整列した状態も、この最初の出力より後に現れる。問われている観測時点を、再帰の前後で取り違えないようにする。\n\n出典：IPA公式問題 https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_fe_kamoku_b_qs.pdf\n公式解答例 https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_fe_kamoku_b_ans.pdf",
+    "explanation": "最初の呼出しでは中央のdata[3]＝3が基準値です。左から2、1を通過してi＝3、右から4、5を通過してj＝3で止まります。i≧jなので交換せずに繰返しを終了します。αで最初に出力するのは再帰呼出し前の配列なので、エの「2 1 3 5 4」です。\n\nアは左右両方、イは左側の「2 1」、ウは右側の「5 4」を整列した並びです。αの最初の実行時点では、どちらの部分列もまだ再帰で処理されていません。\n\n出典：IPA公式問題 https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_fe_kamoku_b_qs.pdf 公式解答例 https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_fe_kamoku_b_ans.pdf",
     "hasImage": true,
     "imageUrls": [
       "/questions/ipa-plan5-qb8/2023r05_fe_kamoku_b-p2.webp",
@@ -154,7 +154,7 @@ export const FE_QUESTIONS_2023_CBT_KAMOKU_B: Question[] = [
     },
     "answer": "エ",
     "officialAnswerNumber": "エ",
-    "explanation": "配列の要素数は5なので、3の第1候補は(3 mod 5)＋1＝4となり、hashArray[4]へ3を格納する。18の第1候補も4だが既に使用されているため、第2候補の((18＋3) mod 5)＋1＝2へ18を格納する。\n\n11の第1候補は(11 mod 5)＋1＝2で、ここも既に使用されている。そこで第2候補の((11＋3) mod 5)＋1＝5へ11を格納する。最終状態は{－1, 18, －1, 3, 11}となり、正解はエである。\n\n衝突時には次の空き要素を順に探すのではなく、calcHash2が返す位置だけを調べる。この手続固有の衝突処理を、一般的な線形探索と混同しないことがポイントになる。\n\n出典：IPA公式問題 https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_fe_kamoku_b_qs.pdf\n公式解答例 https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_fe_kamoku_b_ans.pdf",
+    "explanation": "配列は5要素で、空きは－1です。3の第1候補は3 mod 5＋1＝4で、ここに3を格納します。18も第1候補が4なので、第2候補の(18＋3) mod 5＋1＝2に格納します。11の第1候補は11 mod 5＋1＝2で、既に18があるため、第2候補の(11＋3) mod 5＋1＝5に格納します。最終状態はエの {－1, 18, －1, 3, 11} です。\n\nアは先に格納した3の位置を2に変え、ウは4の3を18で置き換えています。イは2の18を11で上書きしています。オは衝突した11を隣の3番に置いていますが、使うのはcalcHash2が返す5番です。\n\n出典：IPA公式問題 https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_fe_kamoku_b_qs.pdf 公式解答例 https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_fe_kamoku_b_ans.pdf",
     "hasImage": true,
     "imageUrls": [
       "/questions/ipa-plan5-qb8/2023r05_fe_kamoku_b-p2.webp",
@@ -202,7 +202,7 @@ export const FE_QUESTIONS_2023_CBT_KAMOKU_B: Question[] = [
     },
     "answer": "エ",
     "officialAnswerNumber": "エ",
-    "explanation": "分子numeratorには、同じ位置にある二つのベクトルの成分の積を合計する。したがってaはvector1[i] × vector2[i]である。各積の平方根を取ったり、片方の成分の2乗だけを足したりすると内積にはならない。\n\n最初の平方根の計算後、denominatorにはvector1の長さが入っている。続く繰返しでtempにvector2の各成分の2乗和を求めるので、bは既存のdenominatorとtempの正の平方根との積になる。分母で二つの長さを足したり、片方だけで上書きしたりしてはいけない。\n\nこの二つを満たす選択肢はエである。変数に途中で何が格納されているかを、内積、各ベクトルの長さ、長さの積の順に対応させると判断できる。\n\n出典：IPA公式問題 https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_fe_kamoku_b_qs.pdf\n公式解答例 https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_fe_kamoku_b_ans.pdf",
+    "explanation": "分子は二つのベクトルの内積なので、aは同じ位置の成分の積 vector1[i]×vector2[i] です。bの直前ではdenominatorが第1ベクトルの長さ、√tempが第2ベクトルの長さです。この二つを掛けるエが正解です。例えば{3, 4}と{0, 2}なら、分子は3×0＋4×2＝8、分母は√(9＋16)×√(0＋4)＝10で、類似度は0.8です。\n\nア・イ・ウは各成分の積の平方根を足すので内積を求められません。キ・ク・ケは第1ベクトルの成分だけを2乗し、第2ベクトルを分子に使いません。また、イ・オ・クは長さを足しており、ウ・カ・ケは第2ベクトルの長さだけを分母にしています。\n\n出典：IPA公式問題 https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_fe_kamoku_b_qs.pdf 公式解答例 https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_fe_kamoku_b_ans.pdf",
     "hasImage": true,
     "imageUrls": [
       "/questions/ipa-plan5-qb8/2023r05_fe_kamoku_b-p2.webp",
@@ -245,7 +245,7 @@ export const FE_QUESTIONS_2023_CBT_KAMOKU_B: Question[] = [
     },
     "answer": "ア",
     "officialAnswerNumber": "ア",
-    "explanation": "複合機が送るメールの差出人、件名、本文、添付ファイル名が共通の初期設定で、その内容が公開されている。このため、攻撃者は通常の通知に似せたメールを作りやすく、従業員が偽のURLからフィッシングサイトへ誘導されるリスクがある。該当するのはアである。\n\nイの削除による業務遅延は、初期設定情報を攻撃者が利用して生じる個人情報漏えいのリスクを説明していない。ウの身代金要求は、公開されたメールの初期設定から導かれる攻撃ではない。\n\nエは、URLを知るだけでBサーバへアクセスできることを前提にしているが、原本では従業員ごとの利用者IDとパスワードが必要とされている。本文に示された認証条件を落とさず、攻撃者がどの情報を悪用できるかを考える。\n\n出典：IPA公式問題 https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_fe_kamoku_b_qs.pdf\n公式解答例 https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_fe_kamoku_b_ans.pdf",
+    "explanation": "複合機の通知に使う差出人や件名などの初期設定が公開されているため、受信者は同じ見た目のメールを本物の通知と誤認するおそれがあります。偽サイトへの誘導から個人情報が漏えいするリスクを説明しているのはアです。\n\nイは本物のメールの誤削除による業務の遅れで、公開設定を悪用した漏えいではありません。ウの身代金要求は通知の初期設定を知ることからは導けません。エは通知に記載されたURLを知るだけでBサーバに入れる想定ですが、原本では利用者IDとパスワードによる認証が必要です。\n\n出典：IPA公式問題 https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_fe_kamoku_b_qs.pdf 公式解答例 https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_fe_kamoku_b_ans.pdf",
     "hasImage": true,
     "imageUrls": [
       "/questions/ipa-plan5-qb8/2023r05_fe_kamoku_b-p2.webp",

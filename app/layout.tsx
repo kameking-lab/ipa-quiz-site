@@ -37,6 +37,7 @@ import { EmergencyBanner } from "@/components/EmergencyBanner";
 import { SITE_BASE_URL } from "@/lib/seo/config";
 import { FeedbackAccountClaim } from "@/components/quiz/FeedbackAccountClaim";
 import { appStoreItunesMetadata } from "@/lib/app-store";
+import { AppStorePromo } from "@/components/app-store/AppStorePromo";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -230,7 +231,6 @@ export default function RootLayout({
                       <li><Link href="/account/dashboard#mock-scores" prefetch={false} className="block py-2.5 hover:text-foreground">模試記録</Link></li>
                       <li><Link prefetch={false} href="/faq" className="block py-2.5 hover:text-foreground">FAQ</Link></li>
                       <li><Link prefetch={false} href="/why-kakomon-ai" className="block py-2.5 hover:text-foreground">過去問AIを選ぶ理由</Link></li>
-                      <li><Link prefetch={false} href="/essays" className="block py-2.5 hover:text-foreground">論述例</Link></li>
                       <li><Link prefetch={false} href="/features" className="block py-2.5 hover:text-foreground">機能特集</Link></li>
                       <li><Link prefetch={false} href="/glossary" className="block py-2.5 hover:text-foreground">用語集</Link></li>
                       <li><Link prefetch={false} href="/keywords" className="block py-2.5 hover:text-foreground">学習トピック</Link></li>
@@ -279,6 +279,7 @@ export default function RootLayout({
 
                 </HomeFooterNavigation>
 
+                <AppStorePromo className="print:hidden mt-4 flex justify-center" hideOnHome />
                 <SourceRelationshipFooter />
               </div>
             </footer>

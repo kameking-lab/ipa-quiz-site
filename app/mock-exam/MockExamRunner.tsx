@@ -3,7 +3,7 @@ import { useNativeQuestionGrant, NativeAccessState } from "@/mobile/shared/Nativ
 import { isAcceptedAnswer, formatAcceptedAnswers, getChoiceKeys } from "@/lib/questions/answers";
 
 import * as React from "react";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import type { ChoiceKey } from "@/lib/questions/types";
 import { createHistoryStore } from "@/lib/storage/history";
 import {
@@ -70,7 +70,7 @@ export function MockExamRunner({ questions, config, onFinish, resumeFrom }: Prop
   React.useEffect(() => { questionRef.current?.focus({ preventScroll: true }); questionRef.current?.scrollIntoView?.({ block: "start", behavior: "instant" }); }, [index]);
   const answersRef = React.useRef(answers);
   const [phase, setPhase] = React.useState<Phase>("running");
-  const nativePermission = useNativeQuestionGrant(phase === "running" ? questions[index]?.id : undefined);
+  const nativePermission = useNativeQuestionGrant(phase === "running" ? questions[index]?.id : undefined, undefined, true);
   const [result, setResult] = React.useState<MockExamResult | null>(null);
   const submittedRef = React.useRef(false);
 
@@ -320,7 +320,7 @@ export function MockExamRunner({ questions, config, onFinish, resumeFrom }: Prop
           onClick={() => setIndex((i) => Math.max(0, i - 1))}
           disabled={index === 0}
         >
-          前へ
+          前の問題
         </Button>
         <div className="flex items-center gap-2">
           <Button className="min-h-11 min-w-11 h-auto whitespace-normal py-2.5"
@@ -351,7 +351,7 @@ export function MockExamRunner({ questions, config, onFinish, resumeFrom }: Prop
               variant="primary"
               onClick={() => setIndex((i) => Math.min(questions.length - 1, i + 1))}
             >
-              次へ
+              次の問題
             </Button>
           )}
         </div>

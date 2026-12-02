@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { ArrowLeft, BookOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -53,16 +53,6 @@ export default function RecommendedBooksIndexPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "ItemList",
-        name: "IPA試験別 おすすめ問題集",
-        itemListElement: EXAM_ORDER.map((exam, index) => ({
-          "@type": "ListItem",
-          position: index + 1,
-          name: `${EXAM_LABELS[exam]} おすすめ問題集`,
-          url: `${SITE_BASE_URL}/recommended-books/${exam}`,
-        })),
-      },
       {
         "@type": "BreadcrumbList",
         itemListElement: [

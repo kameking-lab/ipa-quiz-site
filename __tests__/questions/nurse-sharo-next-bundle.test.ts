@@ -3,7 +3,8 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { KANGOSHI_BEFORE_COMPLETION as KANGOSHI_QUESTIONS } from "../fixtures/kangoshi-before-completion";
-import { SHAROUSHI_QUESTIONS } from "@/data/questions/sharoushi";
+import { SHAROUSHI_QUESTIONS, SHAROUSHI_SOURCE_QUESTIONS } from "@/data/questions/sharoushi";
+import fp1Corrections from "@/data/questions/corrections/fp1-explanations-20261201.json";
 import { FP1_QUESTIONS } from "@/data/questions/fp1";
 import { getFp1AppliedEdition } from "@/lib/fp1/applied";
 import { getFp1ExtensionQuestions } from "@/lib/fp1/published-extension";
@@ -25,7 +26,7 @@ describe("frozen next nurse and labor consultant bundle",()=>{
   it("retains every root281 nurse and16 labor consultant original with identical contents",()=>{
     expect(proof.previousNurse281ObjectHashes).toHaveLength(281);expect(proof.previousSharoushi16ObjectHashes).toHaveLength(16);
     for(const item of proof.previousNurse281ObjectHashes)expect(hash(beforeNurseSourceLineBreak(KANGOSHI_QUESTIONS.find(q=>q.id===item.id))),item.id).toBe(item.sha256);
-    for(const item of proof.previousSharoushi16ObjectHashes)expect(hash(SHAROUSHI_QUESTIONS.find(q=>q.id===item.id)),item.id).toBe(item.sha256);
+    for(const item of proof.previousSharoushi16ObjectHashes)expect(hash(SHAROUSHI_SOURCE_QUESTIONS.find(q=>q.id===item.id)),item.id).toBe(item.sha256);
     expect(KANGOSHI_QUESTIONS).toHaveLength(expectedNurseTotal + am7.addedOriginals + pm4.addedOriginals + 3);expect(SHAROUSHI_QUESTIONS.length).toBeGreaterThanOrEqual(101);
     expect(KANGOSHI_QUESTIONS.reduce((n,q)=>n+Object.keys(q.choices??{}).length,0)).toBe(expectedChoiceTotal + 12);
     expect(SHAROUSHI_QUESTIONS.reduce((n,q)=>n+Object.keys(q.choices??{}).length,0)).toBeGreaterThanOrEqual(505);
@@ -41,10 +42,16 @@ describe("frozen next nurse and labor consultant bundle",()=>{
     for(const item of proof.fp1UnchangedSourceFiles){
       if (item.path === "data/questions/fp1/index.ts") continue;
       const source=readFileSync(item.path,"utf8").replace(/\r\n/g,"\n");
+      if (item.path === "data/questions/fp1/applied-2026-may-extension.json") {
+        const originalFields = JSON.parse(source, (key, value) => key === "explanation" ? undefined : value);
+        expect(createHash("sha256").update(JSON.stringify(originalFields)).digest("hex"), item.path)
+          .toBe(proof.fp1MayAppliedExtensionSourceSha256);
+        continue;
+      }
       expect(createHash("sha256").update(source).digest("hex"),item.path).toBe(item.sha256);
       if (item.path.startsWith("data/questions/fp1/") && source.trimStart().startsWith("[")) {
         for (const original of JSON.parse(source) as typeof FP1_QUESTIONS) {
-          expect(current.get(original.id), original.id).toEqual(original);
+          expect(current.get(original.id), original.id).toEqual({ ...original, ...fp1Corrections[original.id as keyof typeof fp1Corrections] });
         }
       }
     }

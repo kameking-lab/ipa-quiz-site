@@ -6,13 +6,14 @@ import { getChoiceKeys } from "@/lib/questions/answers";
 import { choiceDisplayLabel } from "@/lib/questions/display";
 import { isOrderingAnswerComplete } from "@/lib/questions/ordering";
 
-export function OrderingAnswerInput({ question, disabled, onAnswer }: {
+export function OrderingAnswerInput({ question, disabled, onAnswer, initialValue }: {
   question: Question;
   disabled: boolean;
+  initialValue?: ChoiceKey[];
   onAnswer: (selected: ChoiceKey[]) => void;
 }) {
   const keys = getChoiceKeys(question.choices);
-  const [selected, setSelected] = React.useState<(ChoiceKey | "")[]>(() => keys.map(() => ""));
+  const [selected, setSelected] = React.useState<(ChoiceKey | "")[]>(() => initialValue ?? keys.map(() => ""));
   const complete = isOrderingAnswerComplete(selected, question.choices);
 
   return <form aria-label="順序を並べる" className="space-y-3 rounded-xl border border-border bg-card p-4" onSubmit={(event) => {

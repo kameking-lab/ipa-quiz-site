@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { PRICE_PAGE_LINK } from "@/lib/billing/price-page-link";
 import { AMAZON_ASSOCIATE_DISCLOSURE } from "@/data/recommended-books";
 import {

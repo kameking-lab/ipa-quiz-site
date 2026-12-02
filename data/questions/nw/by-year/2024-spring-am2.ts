@@ -248,7 +248,7 @@ export const NW_QUESTIONS_2024_SPRING_AM2: Question[] = [
       "エ": "送信元ポート番号"
     },
     "answer": "エ",
-    "explanation": "TCPとUDPはどちらもトランスポート層のプロトコルであり、複数のアプリケーション間で通信を多重化するためにポート番号を使用します。したがって、送信元ポート番号は両方のヘッダーに共通して存在する要素です。",
+    "explanation": "ヘッダーは、データの先頭に付ける宛先などの情報です。1台の機器で複数のアプリが通信できるよう、TCPとUDPのどちらもアプリなどの通信の窓口をポート番号で区別します。例えば、受け手は要求の送信元ポート番号を見て、どの窓口へ返信するかを決められます。IPアドレスやTTLはIPのヘッダーにあり、MACアドレスはイーサネットなどで使います。",
     "explanationCoverage": "full",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2024h06_1/2024h06h_nw_am2_qs.pdf",
@@ -273,7 +273,7 @@ export const NW_QUESTIONS_2024_SPRING_AM2: Question[] = [
       "エ": "a | ~m"
     },
     "answer": "ウ",
-    "explanation": "IPアドレスaからネットワークアドレス部分を除いたものがホストアドレスです。サブネットマスクmのビットを反転させたもの（~m）は、ホストアドレス部分が1、ネットワークアドレス部分が0のマスクとなります。このマスクとIPアドレスaを論理積（a & ~m）で計算すると、ホストアドレスが得られます。",
+    "explanation": "IPv4アドレスは、ネットワークを示す部分と、その中の機器を示すホスト部に分かれます。マスクmの1はネットワーク側です。例えば最後の8ビットでaが10110101、mが11110000なら、mを反転した~mは00001111です。同じ場所が両方1のときだけ1にする論理積を取ると、10110101 & 00001111＝00000101。元のホスト部0101だけが残ります。",
     "explanationCoverage": "full",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2024h06_1/2024h06h_nw_am2_qs.pdf",
@@ -448,7 +448,7 @@ export const NW_QUESTIONS_2024_SPRING_AM2: Question[] = [
       "エ": "中間者攻撃"
     },
     "answer": "イ",
-    "explanation": "サイドチャネル攻撃は、暗号化装置が秘密情報を処理する際に発生する、消費電力、電磁波、熱、音などの副次的な物理現象を測定・分析することで、内部の秘密情報（暗号鍵など）を推定する攻撃手法です。",
+    "explanation": "サイドチャネルとは、本来の通信とは別に、機器の動きに伴って情報が外から分かる経路です。暗号化装置なら、暗号文とは別に、使う電力や処理に掛かる時間があります。この設問はそのような付随情報による漏えいを指します。対策では、秘密の値によって外から観察できる違いが出ない設計を目指します。",
     "explanationCoverage": "full",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2024h06_1/2024h06h_nw_am2_qs.pdf",
@@ -498,7 +498,7 @@ export const NW_QUESTIONS_2024_SPRING_AM2: Question[] = [
       "エ": "マルウェアへの感染によって生じるデータの読込みの動作,書込みの動作,通信などを監視して、マルウェアを検出する。"
     },
     "answer": "エ",
-    "explanation": "ビヘイビア法（振る舞い検知）は、プログラムの実行を監視し、ファイル操作、レジストリ変更、ネットワーク通信など、通常では行われない不審な動作や特定のパターンを検知することでマルウェアを特定する手法です。",
+    "explanation": "ビヘイビアは「振る舞い」という意味です。ビヘイビア法は、プログラムを動かしたときに実際に何を読んだか、何を書き換えたか、どこへ通信したかを見ます。例えば文書を読むだけのはずの処理が、無関係なファイルを書き換え続ければ調べる手掛かりになります。既知のコードと照合する方法とは、観察する対象が違います。",
     "explanationCoverage": "full",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2024h06_1/2024h06h_nw_am2_qs.pdf",

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { TsuginoWelcome } from "@/components/analytics/TsuginoWelcome";
 import { chushoQuestionPath } from "@/lib/chusho-secondary/data";
 import { CHUSHO_SECONDARY_CASES, CHUSHO_SECONDARY_ORIGINAL_COUNT, CHUSHO_SECONDARY_SOLUTION_COUNT, INDEPENDENT_EXAMPLE_NOTICE, chushoCasePath } from "@/lib/chusho-secondary/data";

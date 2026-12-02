@@ -64,13 +64,15 @@ describe("individual question pages count toward the shared daily free 10", () =
     expect(screen.getByText("全文2")).toBeVisible();
   });
   it("declares the replaceable part as paywalled content (flexible sampling, not cloaking)", () => {
-    const q = ALL_QUESTIONS.find(item => item.exam === "ap")!;
+    const q = ALL_QUESTIONS.find(item => item.id === "fp2-202405-gakka-q53")!;
     const plain = buildQuestionJsonLd({ question: q, pageUrlAbs: "https://www.kakomon-ai.jp/q/x", title: "t" });
     const marked = withQuotaPaywall(plain) as unknown as { "@graph": { "@type": string; isAccessibleForFree?: boolean; hasPart?: unknown }[] };
     const resource = marked["@graph"].find(node => node["@type"] === "LearningResource")!;
     expect(resource.isAccessibleForFree).toBe(false);
     const original = plain["@graph"][0] as unknown as { isAccessibleForFree: boolean; hasPart: unknown };
-    expect(resource.hasPart).toEqual([original.hasPart, { "@type": "WebPageElement", isAccessibleForFree: false, cssSelector: ".paywalled-question" }]);
+    expect(resource.hasPart).toEqual([expect.objectContaining({ "@type": "Question", text: q.question }), { "@type": "WebPageElement", isAccessibleForFree: false, cssSelector: ".paywalled-question" }]);
+    expect(JSON.stringify(marked)).not.toMatch(/acceptedAnswer|suggestedAnswer/);
+    expect(original.hasPart).toHaveProperty("acceptedAnswer");
     expect(original.isAccessibleForFree).toBe(true);
   });
 });

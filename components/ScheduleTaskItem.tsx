@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { BookOpen, CheckCircle2, Circle, FileText, GraduationCap, ListChecks, Repeat } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { TaskItem } from "@/lib/study-plan/types";

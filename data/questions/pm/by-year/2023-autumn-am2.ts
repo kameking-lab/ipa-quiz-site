@@ -397,7 +397,7 @@ export const PM_QUESTIONS_2023_AUTUMN_AM2: Question[] = [
       "エ": "ペアプログラミング"
     },
     "answer": "ア",
-    "explanation": "スクラムでは、開発を「スプリント」と呼ばれる短い期間の反復で行い、このスプリントの期間は通常1〜4週間、最大でも1か月以内と定められています。これにより、迅速なフィードバックと変化への対応を可能にします。",
+    "explanation": "スクラムでは、スプリントという長さを決めた短い期間を繰り返します。期間内に目標に向けて作業し、終わるたびに成果や進め方を見直します。スクラムのルールでは、1回のスプリントは1か月以内です。コードの書き換え方や誰とプログラムを書くかは、この期間のルールとは別です。",
     "explanationCoverage": "full",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2023h05_2/2023h05a_pm_am2_qs.pdf",

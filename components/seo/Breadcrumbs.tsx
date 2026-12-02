@@ -11,6 +11,19 @@ export interface BreadcrumbItem {
   href: string;
 }
 
+export function BreadcrumbJsonLd({ items }: { items: BreadcrumbItem[] }) {
+  return <JsonLd data={{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: item.href.startsWith("http") ? item.href : `${SITE_BASE_URL}${item.href}`,
+    })),
+  }} />;
+}
+
 /**
  * Shared breadcrumb trail. Emits the visual nav (matching the inline pattern
  * already used on /q/*, /blog/[slug], etc.) plus a BreadcrumbList JSON-LD so
@@ -27,20 +40,9 @@ export function Breadcrumbs({
 }) {
   if (items.length === 0) return null;
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: items.map((it, i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      name: it.name,
-      item: it.href.startsWith("http") ? it.href : `${SITE_BASE_URL}${it.href}`,
-    })),
-  };
-
   return (
     <>
-      <JsonLd data={jsonLd} />
+      <BreadcrumbJsonLd items={items} />
       <nav
         aria-label="パンくずリスト"
         className={cn("mb-4 text-xs text-zinc-500 dark:text-zinc-400", className)}

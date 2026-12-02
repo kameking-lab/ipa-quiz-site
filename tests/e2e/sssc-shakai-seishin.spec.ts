@@ -5,7 +5,7 @@ test.describe("社会福祉士 第38回・精神保健福祉士 第28回", () =>
     await page.goto("/shakai");
     await expect(page.getByRole("heading", { level: 1 })).toContainText("社会福祉士");
     // Rounds 36–38 contribute 150, 126, and 129 published originals.
-    await expect(page.getByText("収録 405 問", { exact: true })).toBeVisible();
+    await expect(page.getByText(/収録\s*405\s*問/u)).toBeVisible();
     await expect(page.getByText(/^第36回〜第38回（令和5〜7年度）の社会福祉士国家試験を収録しています。/)).toBeVisible();
     const years = page.getByRole("region", { name: "年度別の過去問" });
     const oldest = years.getByRole("link", { name: /^令和5年度 .*150問$/ });

@@ -11,6 +11,14 @@ const EXAM_INTRODUCTION_PATHS = [...new Set([
   ...QUALIFICATION_CATALOG.filter(entry => entry.status === "live" && entry.examCode).map(entry => entry.examCode!),
 ])].map(exam => `/${exam}$`);
 
+const TRANSIENT_URLS = [
+  "/*?_rsc=", "/*&_rsc=",
+  "/*?returnTo=", "/*&returnTo=",
+  "/quiz?",
+  // REP supports * and $, but no digit classes or fixed-width match.
+  "/*/view$", "/*/view?",
+];
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
@@ -25,6 +33,7 @@ export default function robots(): MetadataRoute.Robots {
         allow: ["/", "/api/og"],
         disallow: [
           "/api/",
+          ...TRANSIENT_URLS,
           "/admin/",
           "/auth/",
           // /account/* is intentionally crawlable but noindex (see
@@ -54,7 +63,7 @@ export default function robots(): MetadataRoute.Robots {
           "/blog/",
           "/about$",
         ],
-        disallow: ["/", "/q/", "/api/", "/admin/", "/auth/"],
+        disallow: ["/", "/q/", "/api/", "/admin/", "/auth/", ...TRANSIENT_URLS],
       },
       {
         userAgent: ["Amazonbot", "Bytespider", "CCBot"],

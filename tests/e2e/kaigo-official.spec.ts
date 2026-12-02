@@ -4,7 +4,7 @@ test.describe("介護福祉士 第36回〜第38回", () => {
   test("exam hub shows 375 questions and each year shows 125 with the independence notice", async ({ page }) => {
     await page.goto("/kaigo");
     await expect(page.getByRole("heading", { level: 1 })).toContainText("介護福祉士");
-    await expect(page.getByText("収録 375 問")).toBeVisible();
+    await expect(page.getByText(/収録\s*375\s*問/u)).toBeVisible();
     await expect(page.getByText(/同センターとは関係ありません/).filter({ visible: true }).first()).toBeVisible();
     await page.goto("/kaigo/2024-annual");
     await expect(page.getByText("125 問", { exact: true })).toBeVisible();

@@ -9,19 +9,15 @@ const original = new Map(applyIpaCorrections("sc", BY_YEAR_QUESTIONS).map(q => [
 const published = new Map(SC_QUESTIONS.map(q => [q.id, q]));
 
 describe("SC cx-k2 choice explanations", () => {
-  it("covers 196 older questions except four missing diagrams or tables", () => {
+  it("covers 196 older questions", () => {
     const targets = [...original.values()].filter(q =>
       q.year >= 2009 && q.year <= 2013 && q.session === "am2"
       && q.type === "multiple-choice" && Object.keys(q.choices ?? {}).length === 4
       && !q.choiceExplanations && !(q.id in existingOverlay),
     );
-    expect(targets).toHaveLength(200);
+    expect(targets).toHaveLength(196);
     expect(targets.filter(q => q.id in overlay)).toHaveLength(196);
     expect(targets.filter(q => !(q.id in overlay)).map(q => q.id).sort()).toEqual([
-      "sc-2010h-am2-q18", // Missing topology locating the router and terminals.
-      "sc-2011a-am2-q10", // Missing access requirements for tables X and Y.
-      "sc-2013a-am2-q23", // Missing development policies for a–c, despite hasImage=false.
-      "sc-2013h-am2-q4", // Missing WAF installation positions a–d.
     ]);
   });
 
@@ -97,20 +93,17 @@ describe("SC cx-k2 choice explanations", () => {
     expect(question.explanation).not.toContain("SYNを2回送信");
   });
 
-  it("covers 2014–2018 except three absent figures and two inconsistent transcriptions", () => {
+  it("covers 2014–2018 except two inconsistent transcriptions", () => {
     const targets = [...original.values()].filter(q =>
       q.year >= 2014 && q.year <= 2018 && q.session === "am2"
       && q.type === "multiple-choice" && Object.keys(q.choices ?? {}).length === 4
       && !q.choiceExplanations && !(q.id in existingOverlay),
     );
-    expect(targets).toHaveLength(250);
+    expect(targets).toHaveLength(247);
     expect(targets.filter(q => q.id in overlay)).toHaveLength(245);
     expect(targets.filter(q => !(q.id in overlay)).map(q => q.id).sort()).toEqual([
       "sc-2014a-am2-q21", // Transcribed cycle is option ア, but the answer is イ.
       "sc-2016h-am2-q21", // SQL and input parameter quotations are incomplete.
-      "sc-2018a-am2-q10", // Missing responsibility allocation table.
-      "sc-2018a-am2-q18", // All four choices are figure placeholders.
-      "sc-2018a-am2-q25", // Missing table of the three assurance parties.
     ]);
   });
 
@@ -127,23 +120,15 @@ describe("SC cx-k2 choice explanations", () => {
     }
   });
 
-  it("covers all 225 previously unexplained questions except seven missing figures or tables", () => {
+  it("covers the remaining unexplained questions from 2019 through 2025", () => {
     const targets = [...original.values()].filter(q =>
       q.year >= 2019 && q.year <= 2025 && q.session === "am2"
       && q.type === "multiple-choice" && Object.keys(q.choices ?? {}).length === 4
       && !q.choiceExplanations && !(q.id in existingOverlay),
     );
-    expect(targets).toHaveLength(225);
+    expect(targets).toHaveLength(218);
     expect(Object.keys(overlay).filter(id => original.get(id)!.year >= 2019)).toHaveLength(218);
-    expect(targets.filter(q => !(q.id in overlay)).map(q => q.id).sort()).toEqual([
-      "sc-2019a-am2-q22", // State diagram and device specification.
-      "sc-2020a-am2-q11", // Responsibility allocation table.
-      "sc-2020a-am2-q24", // TCO cost table.
-      "sc-2021a-am2-q12", // Evidence items a–d.
-      "sc-2021a-am2-q21", // Referenced database schema.
-      "sc-2022a-am2-q21", // Source rows of tables R and S (despite hasImage=false).
-      "sc-2022a-am2-q22", // Program flowchart.
-    ]);
+    expect(targets.filter(q => !(q.id in overlay)).map(q => q.id)).toEqual([]);
   });
 
   it("adds four substantive reasons without replacing existing explanations or answers", () => {

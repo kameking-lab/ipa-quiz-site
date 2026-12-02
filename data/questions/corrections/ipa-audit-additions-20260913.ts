@@ -99,7 +99,7 @@ export const IPA_AUDIT_ADDITIONS: Question[] = [
       "コ": "(四)、(五)"
     },
     "answer": "オ",
-    "explanation": "対象リスクは、バックアップ対象フォルダの設定ミスにより、復旧すべきファイルがバックアップされないことです。\n\n（二）は、磁気テープに保存されたファイルの一覧とバックアップ対象ファイルの一覧を比較し、漏れを検出する対策です。（三）は、対象フォルダの設定を2名で行い、設定ミスを防ぐ対策です。したがって（二）、（三）のオです。\n\n（一）の頻度・世代数増加は保存時点や履歴に関する対策です。（四）の媒体変更、（五）の遠隔地保管も、誤ったフォルダ設定のままでは必要なファイルを保存できず、今回の設定ミスへの直接の対策にはなりません。",
+    "explanation": "オの（二）は、保存した一覧を本来保存すべきファイルの一覧と突き合わせ、対象フォルダの設定漏れを検出します。（三）は2人で設定を行い、設定ミスを事前に防ぐ対策です。（一）は保存頻度と世代数、（四）は媒体、（五）は保管場所を変えますが、設定漏れを防いだり見つけたりする対策ではありません。ア・イ・ウ・エは（一）、ウ・カ・ク・コは（四）、エ・キ・ケ・コは（五）を含むため外れます。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_sg_qs.pdf",
     "license": "IPA-public",
@@ -190,7 +190,7 @@ export const IPA_AUDIT_ADDITIONS: Question[] = [
       "カ": "a＝arrayM[i]、b＝arrayK[i]、c＝otherItemsの要素数"
     },
     "answer": "オ",
-    "explanation": "aの行は、現在の注文にitemとotherItems[i]の両方が含まれる場合に実行されます。両商品が同一注文で購入された回数Mxyを数えるので、aはarrayM[i]です。\n\nbの行は、現在の注文にotherItems[i]が含まれる場合に実行されます。相手商品が購入された注文数Kyを数えるので、bはarrayK[i]です。itemCountはKxに対応します。\n\n式の分子はMxy×全注文数です。ordersは注文の配列なので、全注文数はordersの要素数です。allItemsやotherItemsは商品の種類の数であり、注文数ではありません。したがってa＝arrayM[i]、b＝arrayK[i]、c＝ordersの要素数のオです。",
+    "explanation": "aは二つの商品が同じ注文にあるときだけ実行されるのでarrayM[i]、bは相手商品が注文にあるたびに実行されるのでarrayK[i]です。itemCountは指定商品の注文数です。cは全注文数なのでordersの要素数です。例えば指定商品Aと相手Dでは、共に含む注文が1と2の2件、Aが4件、Dが2件なので、(2×6)÷(4×2)＝1.5です。\n\nア・イ・ウは同時購入数と相手商品の注文数を逆に数えます。ア・エは全商品の種類数5を、ウ・カは指定商品を除く種類数4をcに使うため、注文数6で計算できません。全て合うのはオです。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/eid2eo0000007g1d-att/2024r06_fe_kamoku_b_qs.pdf",
     "license": "IPA-public",

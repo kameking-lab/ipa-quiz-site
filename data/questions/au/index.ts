@@ -30,6 +30,7 @@ import { BY_YEAR_QUESTIONS } from "./by-year";
 import { AU_2023_AUTUMN_PM2_QUESTIONS } from "./2023-autumn-pm2";
 
 import cxK6auChoiceExplanations from "./choice-explanations-cx-k6au.json";
+import am1ChoiceExplanations from "./choice-explanations-am1-20261202.json";
 
 import official2025Autumn from "./2025-autumn-pm2-official-qb1.json";
 
@@ -66,7 +67,7 @@ import official2017SpringAm2 from "./official-2017-spring-am2.json";
 const RAW_AU_QUESTIONS: Question[] = [...BY_YEAR_QUESTIONS, ...(officialWrittenQuestions as Question[])];
 
 
-const CHOICE_EXPLANATION_OVERLAYS: unknown[] = [cxK6auChoiceExplanations];
+const CHOICE_EXPLANATION_OVERLAYS: unknown[] = [cxK6auChoiceExplanations, am1ChoiceExplanations];
 
 
 export const AU_QUESTIONS: Question[] = appendReplenishedQuestions([...CHOICE_EXPLANATION_OVERLAYS.reduce<Question[]>(

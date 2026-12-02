@@ -1,10 +1,9 @@
 import { NextExamSchedule } from "@/components/exam/NextExamSchedule";
-import { formatExamSearchMetadata } from "@/lib/seo/exam-search-metadata";
 import { withCanonicalSocialMetadata } from "@/lib/seo/page-metadata";
 import { TsuginoWelcome } from "@/components/analytics/TsuginoWelcome";
 import { referralPracticeHref } from "@/lib/questions/referral-practice";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { ArrowRight, BookOpenCheck } from "lucide-react";
 import { SECONDARY_QUESTIONS } from "@/lib/denken2/secondary";
 import { DENKEN2_QUESTIONS } from "@/data/questions/denken2";
@@ -12,11 +11,16 @@ import { ExamYearArchiveLinks } from "@/components/seo/ExamYearArchiveLinks";
 import type { Session } from "@/lib/questions/types";
 import { NATIVE_QUESTIONS, getNativeEdition, getNativeSubjectQuestions, nativeSubjectPath } from "@/lib/denken2/native";
 
-const searchMetadata = formatExamSearchMetadata("電験二種", NATIVE_QUESTIONS.length + SECONDARY_QUESTIONS.length, [...NATIVE_QUESTIONS, ...SECONDARY_QUESTIONS].map(q => q.year));
-export const metadata: Metadata = withCanonicalSocialMetadata({
+const searchMetadata = {
+  title: "電験二種（第二種電気主任技術者）過去問｜一次・二次の問題と解説",
+  description: `電験二種の令和8年度一次試験は理論・電力・機械・法規の30原問。科目ごとに問題と図を開き、空欄の正答と解説を確認できます。二次試験は${SECONDARY_QUESTIONS.length}原問の公式標準解答と記述の解説を掲載しています。`,
+};
+const socialMetadata = withCanonicalSocialMetadata({
   ...searchMetadata,
   alternates: { canonical: "/denken2" },
 });
+
+export const metadata: Metadata = { ...socialMetadata, title: { absolute: searchMetadata.title } };
 
 const YEAR = 2026;
 const SEASON = "primary";
@@ -42,7 +46,6 @@ export default function Denken2Page() {
   const originalCount2026 = total / 5 + (native2026?.questions.length ?? 0);
   return (
     <main className="mx-auto max-w-5xl px-4 pb-20 pt-8 sm:pt-12">
-      <NextExamSchedule exam="denken2" />
       <TsuginoWelcome href={referralPracticeHref(launchQuestions, "/denken2")} qualification="電験二種" />
       <div className="mb-6">
         <Link href="/qualifications" className="text-sm font-medium text-primary hover:underline">← 資格一覧へ戻る</Link>
@@ -52,15 +55,6 @@ export default function Denken2Page() {
         令和8年度（{examDate ? examDate.replaceAll("-", "/") : "2026/08/30"}実施）の一次試験から、電力・法規の14原問・70空欄と、理論・機械の16原問・85回答欄を収録しています。計{originalCount2026}原問です。
         電力・法規は空欄ごとの演習、理論・機械は原問単位の演習で、公式問題の図・数式・正答を確認できます。
       </p>
-      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-        2025年度は理論・機械の{native2025TheoryAndMachine}原問、電力・法規の{native2025PowerAndLaw}原問を収録しています。問7と問8が選択問題の科目は、両原問を掲載していますが、本試験では一方だけ解答します。
-      </p>
-
-      <section aria-labelledby="denken2-secondary" className="mt-8 rounded-2xl border border-primary/30 bg-card p-5 sm:p-6">
-        <h2 id="denken2-secondary" className="text-xl font-bold">二次試験 2025・2024年度</h2>
-        <p className="mt-3 leading-7 text-muted-foreground">電力・管理各6問、機械・制御各4問、計{SECONDARY_QUESTIONS.length}原問。図・波形を含む公式標準解答と全小問の解説を読み、記述式の解答を練習できます。</p>
-        <Link href="/denken2/secondary" className="mt-4 inline-flex min-h-12 items-center gap-2 rounded-xl bg-primary px-5 py-3 font-bold text-primary-foreground focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/40">二次試験の全20問を見る<ArrowRight className="h-5 w-5" aria-hidden="true" /></Link>
-      </section>
 
       <section aria-labelledby="denken2-subjects" className="mt-8">
         <h2 id="denken2-subjects" className="text-xl font-bold">令和8年度 一次試験の科目を選ぶ</h2>
@@ -98,6 +92,16 @@ export default function Denken2Page() {
           })}
         </div>
       </section>
+      <section aria-labelledby="denken2-secondary" className="mt-8 rounded-2xl border border-primary/30 bg-card p-5 sm:p-6">
+        <h2 id="denken2-secondary" className="text-xl font-bold">二次試験 2025・2024年度</h2>
+        <p className="mt-3 leading-7 text-muted-foreground">電力・管理各6問、機械・制御各4問、計{SECONDARY_QUESTIONS.length}原問。図・波形を含む公式標準解答と全小問の解説を読み、記述式の解答を練習できます。</p>
+        <Link href="/denken2/secondary" className="mt-4 inline-flex min-h-12 items-center gap-2 rounded-xl bg-primary px-5 py-3 font-bold text-primary-foreground focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/40">二次試験の全{SECONDARY_QUESTIONS.length}問を見る<ArrowRight className="h-5 w-5" aria-hidden="true" /></Link>
+      </section>
+
+      <NextExamSchedule exam="denken2" />
+      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+        2025年度は理論・機械の{native2025TheoryAndMachine}原問、電力・法規の{native2025PowerAndLaw}原問を収録しています。問7と問8が選択問題の科目は、両原問を掲載していますが、本試験では一方だけ解答します。
+      </p>
       <section aria-labelledby="denken2-native-2025" className="mt-9">
         <h2 id="denken2-native-2025" className="text-xl font-bold">2025年度 理論・機械の原問を解く</h2>
         <p className="mt-2 text-sm leading-7 text-muted-foreground">各科目8原問・40回答欄。機械問8は空欄ごとに別の5肢解答群を使います。</p>

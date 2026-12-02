@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
+import { questionSitemapChunks } from "@/lib/seo/question-sitemap-chunks";
 import { describe, expect, it } from "vitest";
 import { ALL_QUESTIONS } from "@/data/questions";
 import { RINSHO_KENSAGISHI_QUESTIONS } from "@/data/questions/rinsho-kensagishi";
@@ -18,7 +19,7 @@ import { EXAM_CONFIGS } from "@/lib/exam-config";
 import { getExamQuestionCount } from "@/lib/constants/exam-question-counts";
 import { countByExam, examMetaDescription } from "@/lib/seo/exam-meta";
 import { findQuestionByRoute, questionPagePath } from "@/lib/seo/question-url";
-import { getIndexableQuestions, getSitemapQuestions, getSitemapChunkCount } from "@/lib/seo/sitemap-pagination";
+import { getIndexableQuestions, getSitemapQuestions } from "@/lib/seo/sitemap-pagination";
 import { renderQuestionsSitemapChunkXml } from "@/lib/seo/sitemap-xml";
 import QuestionPage, { dynamicParams, generateMetadata, generateStaticParams } from "@/app/q/[exam]/[yearSeason]/[section]/[qnum]/page";
 import { generateMetadata as generateExamMetadata } from "@/app/[exam]/page";
@@ -104,7 +105,7 @@ describe("clinical laboratory first75 local release payload", () => {
     expect(dynamicParams).toBe(true);
     // Detail pages are not prerendered at build; every accepted URL resolves on demand.
     expect(await generateStaticParams()).toEqual([]);
-    const xml = Array.from({ length: getSitemapChunkCount() }, (_, i) => renderQuestionsSitemapChunkXml(i)).join("");
+    const xml = questionSitemapChunks().map(({ id }) => renderQuestionsSitemapChunkXml(id)).join("");
     for (const q of selected) {
       const metadata = await generateMetadata({ params: Promise.resolve(route(q)) });
       expect(metadata.robots, q.id).toEqual({ index: true, follow: true });

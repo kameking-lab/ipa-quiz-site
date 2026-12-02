@@ -1,6 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { ChevronRight } from "lucide-react";
 import { P3Mascot } from "@/components/ui/P3Mascot";
 import { StudySearchField } from "@/components/ui/StudySearchField";

@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from "vitest";
 vi.mock("@/app/quiz/QuizClient", () => ({ QuizClient: () => null }));
 import QuizPage from "@/app/quiz/page";
 import { ALL_QUESTIONS } from "@/data/questions";
-import { SHAROUSHI_QUESTIONS } from "@/data/questions/sharoushi";
+import { SHAROUSHI_QUESTIONS, SHAROUSHI_SOURCE_QUESTIONS } from "@/data/questions/sharoushi";
 import { isPracticeReadyQuestion } from "@/lib/questions/filter";
 import { PUBLISHED_SENTAKU } from "@/lib/sharoushi/sentaku";
 import { findQuestionByRoute, questionPagePath } from "@/lib/seo/question-url";
@@ -28,13 +28,13 @@ describe("immutable late six national-pension originals", () => {
     expect(baseline.previousMcObjectHashes).toHaveLength(101);
     for (const prior of baseline.previousMcObjectHashes) {
       expect(byId.has(prior.id), prior.id).toBe(true);
-      expect(sha(JSON.stringify(canonical(byId.get(prior.id)))), prior.id).toBe(prior.sha256);
+      expect(sha(JSON.stringify(canonical(SHAROUSHI_SOURCE_QUESTIONS.find(q => q.id === prior.id)))), prior.id).toBe(prior.sha256);
     }
     const priorIds = new Set(baseline.previousMcObjectHashes.map(question => question.id));
     expect(SHAROUSHI_QUESTIONS.filter(question => question.session === "kokunen" && !priorIds.has(question.id)).map(question => question.id).toSorted()).toEqual(expectedIds.toSorted());
-    expect(recent).toHaveLength(130);
+    expect(recent).toHaveLength(134);
     expect(byId.size).toBe(SHAROUSHI_QUESTIONS.length);
-    expect(recent.reduce((count, question) => count + Object.keys(question.choices ?? {}).length, 0)).toBe(650);
+    expect(recent.reduce((count, question) => count + Object.keys(question.choices ?? {}).length, 0)).toBe(670);
     expect(sha(readFileSync("data/questions/sharoushi/sentaku/originals.json", "utf8").replace(/\r\n/g, "\n"))).toBe(baseline.native16FileSha256);
     expect(PUBLISHED_SENTAKU).toHaveLength(16);
   });
@@ -49,8 +49,9 @@ describe("immutable late six national-pension originals", () => {
       expect(question.choices).toEqual(Object.fromEntries(Object.entries(row.sourceChoices).map(([key, value]) => [labels[key as keyof typeof labels], value])));
       expect(question.officialAnswerNumber).toBe(row.officialKey);
       expect(question.answer).toBe(labels[row.officialKey as keyof typeof labels]);
-      expect(sha(question.explanation)).toBe(row.savedExplanationSha256);
-      expect(question.choiceExplanations).toEqual(Object.fromEntries(Object.entries(row.savedChoiceExplanations).map(([key, value]) => [labels[key as keyof typeof labels], value])));
+      const source = SHAROUSHI_SOURCE_QUESTIONS.find(q => q.id === row.registryId)!;
+      expect(sha(source.explanation)).toBe(row.savedExplanationSha256);
+      expect(source.choiceExplanations).toEqual(Object.fromEntries(Object.entries(row.savedChoiceExplanations).map(([key, value]) => [labels[key as keyof typeof labels], value])));
       expect(question.lawReferenceDate).toBe(row.lawAsOf);
       expect(question.sourcePdfUrl).toBe(`${row.sourceUrl}#page=${row.sourcePdfPhysicalPage}`);
       expect(question.sourceAnswerUrl).toBe(row.officialAnswerUrl);

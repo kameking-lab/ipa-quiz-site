@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import type { HomeDirectoryDomain } from "@/lib/home/home-directory";
 import { ArrowRight } from "lucide-react";
 import { HomeQualificationFinder } from "./HomeQualificationFinder";

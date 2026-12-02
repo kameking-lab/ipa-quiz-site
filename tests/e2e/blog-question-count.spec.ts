@@ -1,4 +1,4 @@
-import { test, expect, type APIRequestContext } from "./helpers/fixtures";
+import { test, expect } from "./helpers/fixtures";
 
 /**
  * 致命傷③: a blog article rendered the RAW per-exam count (IP = 2,398) and the
@@ -12,37 +12,13 @@ import { test, expect, type APIRequestContext } from "./helpers/fixtures";
  * and it would have failed pre-fix (2,398 ≠ 2,381).
  */
 
-/** Pull the IP exam's advertised count out of the IPA page ItemList JSON-LD. */
-async function ipaIpCount(request: APIRequestContext): Promise<number | null> {
-  const html = await (await request.get("/ipa")).text();
-  const blocks = [
-    ...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs),
-  ].map((m) => m[1]);
-  for (const raw of blocks) {
-    let parsed: unknown;
-    try {
-      parsed = JSON.parse(raw);
-    } catch {
-      continue;
-    }
-    const graph = (parsed as { "@graph"?: unknown[] })["@graph"] ?? [parsed];
-    for (const node of graph as Array<Record<string, unknown>>) {
-      if (node["@type"] !== "ItemList") continue;
-      for (const item of (node.itemListElement as Array<Record<string, unknown>>) ?? []) {
-        if (typeof item.url === "string" && /\/ip$/.test(item.url)) {
-          const m = String(item.name).replace(/,/g, "").match(/(\d+)\s*問/);
-          if (m) return Number(m[1]);
-        }
-      }
-    }
-  }
-  return null;
-}
-
 test.describe("blog ↔ exam-list question-count consistency (SSOT)", () => {
-  test("IP blog CTA count equals the IPA exam-list IP count", async ({ request }) => {
-    const home = await ipaIpCount(request);
-    expect(home, "IPA JSON-LD must advertise the IP exam count").not.toBeNull();
+  test("IP blog CTA count equals the IPA exam-list IP count", async ({ page, request }) => {
+    await page.goto("/ipa");
+    const card = page.getByRole("link", { name: /^ITパスポートの過去問を選ぶ/ });
+    const count = (await card.innerText()).match(/([\d,]+)\s*問/);
+    expect(count, "the IP exam card shows its question count").not.toBeNull();
+    const home = Number(count![1].replace(/,/g, ""));
 
     const blogHtml = await (await request.get("/blog/ip-nani-kara-benkyou")).text();
     // React inserts comment markers at interpolation boundaries.

@@ -1,3 +1,4 @@
+import { mergedTopic } from "@/lib/seo/topic-destinations";
 import { NextExamSchedule } from "@/components/exam/NextExamSchedule";
 import { PLAN_OFFER } from "@/lib/billing/plan-offer";
 import { ReferralPracticeLink } from "@/components/analytics/ReferralPracticeLink";
@@ -6,23 +7,20 @@ import { referralPracticeHref } from "@/lib/questions/referral-practice";
 import { PUBLISHED_SENTAKU } from "@/lib/sharoushi/sentaku";
 import { practiceSessionLabel } from "@/lib/questions/practice-session";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { notFound } from "next/navigation";
 import { ArrowRight, ChevronRight, Clock, Code2, PenLine, TrendingUp } from "lucide-react";
 
 import type { ExamCode } from "@/lib/questions/types";
+import { entryEditionLabel } from "@/lib/seo/entry-edition";
 import { publicExamLabel as examLabel } from "@/lib/exam-naming/history";
+import { entryExamName } from "@/lib/seo/exam-entry-copy";
 import { SITE_BASE_URL, SITE_NAME } from "@/lib/seo/config";
-import { ORG_ID, buildOrgNode } from "@/lib/seo/structured-data";
 import { EXAM_STATS } from "@/lib/seo/exam-stats";
 import { FP2_PRACTICAL_EDITIONS, getPracticalEdition } from "@/lib/fp2/practical";
 import { FP3_PRACTICAL_EDITIONS, getPracticalEdition as getFp3PracticalEdition } from "@/lib/fp3/practical";
 import {
-  EXAM_DESCRIPTIONS,
-  examFullName,
   examMetaDescription,
-  examTopDescription,
-  examTopTitle,
   getAvailableExams,
   getQuestionsByExamStrict,
   groupByCategory,
@@ -42,7 +40,6 @@ import { ExamTopGuide } from "@/components/exam/ExamTopGuide";
 import { ExamPastQuestionGuide } from "@/components/exam/ExamPastQuestionGuide";
 import { ExamCbtSummary } from "@/components/exam/ExamCbtGuide";
 import { isExamEntryCode } from "@/lib/seo/exam-entry";
-import { isIpaTop } from "@/lib/seo/ipa-top";
 import { examSearchMetadata } from "@/lib/seo/exam-search-metadata";
 import { KanriCoverageNote } from "@/components/exam/KanriCoverageNote";
 import { Tsushin1CoverageNote } from "@/components/exam/Tsushin1CoverageNote";
@@ -100,14 +97,14 @@ export async function generateMetadata({
   const { title, description } = examSearchMetadata(code, count + (code === "sharoushi" ? PUBLISHED_SENTAKU.length : 0), coverageDescription);
   const ogParams = new URLSearchParams({
     type: "exam",
-    title: examLabel(code),
-    subtitle: `${examLabel(code)} 過去問一覧`,
+    title: entryExamName(code),
+    subtitle: `${entryExamName(code)} 問題一覧`,
     body: description,
     count: String(count + (code === "sharoushi" ? PUBLISHED_SENTAKU.length : 0)),
   });
   const ogImageUrl = `${SITE_BASE_URL}/api/og?${ogParams.toString()}`;
   return {
-    title: { absolute: title + "｜" + SITE_NAME },
+    title: { absolute: title },
     description,
     alternates: { canonical: `/${exam}` },
     openGraph: {
@@ -132,6 +129,7 @@ export default async function ExamTopPage({
   if (!getAvailableExams().includes(exam as ExamCode)) notFound();
   const code = exam as ExamCode;
   const questions = getQuestionsByExamStrict(code);
+  const name = entryExamName(code);
   const rigakuCoverage = code === "rigaku-ryohoshi" ? {
     sixtyFirstAm: questions.filter((question) => question.year === 2026 && question.session === "am").length,
     sixtyFirstPm: questions.filter((question) => question.year === 2026 && question.session === "pm").length,
@@ -147,6 +145,7 @@ export default async function ExamTopPage({
     const coverageLabels = sessions.map((session) => practiceSessionLabel(session, code));
     return {
       ...group,
+      label: entryEditionLabel(items),
       // The card's badge owns the total question count. Keep this line for the
       // covered range only so assistive technology and visual readers do not
       // encounter a duplicated value such as "67問 67問".
@@ -159,75 +158,13 @@ export default async function ExamTopPage({
     };
   });
   const categories = groupByCategory(questions);
+  const topicPages = categories.filter(c => !mergedTopic(exam, c.category));
   const absUrl = `${SITE_BASE_URL}/${exam}`;
   const externalQualification = getQualificationByExamCode(code);
 
-  const credentialId = `${absUrl}#credential`;
-  const courseNode = {
-    "@type": "Course",
-    "@id": `${absUrl}#course`,
-    name: `${examFullName(code)} 過去問学習コース`,
-    description: examTopDescription(code, publishedOriginalCount),
-    url: absUrl,
-    inLanguage: "ja",
-    courseCode: code.toUpperCase(),
-    isAccessibleForFree: true,
-    educationalLevel: "Professional",
-    teaches: categories.map((c) => c.category).slice(0, 12),
-    offers: [
-      {
-        "@type": "Offer",
-        price: 0,
-        priceCurrency: "JPY",
-        availability: "https://schema.org/InStock",
-        url: absUrl,
-      },
-    ],
-    provider: {
-      "@type": "EducationalOrganization",
-      "@id": ORG_ID,
-    },
-    hasCourseInstance: {
-      "@type": "CourseInstance",
-      courseMode: "online",
-      inLanguage: "ja",
-    },
-  };
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-      // Define the full Organization node so the Course.provider `@id` reference
-      // resolves to a node with name/logo/sameAs within this document. Google
-      // evaluates each page independently and does not follow `@id` to the home
-      // page, so without this the provider has no resolvable name on all 13
-      // exam hubs (sitemap priority 0.9).
-      buildOrgNode(),
-      {
-        "@type": "CollectionPage",
-        "@id": `${absUrl}#collection`,
-        name: examTopTitle(code),
-        description: examTopDescription(code, publishedOriginalCount),
-        url: absUrl,
-        inLanguage: "ja",
-        about: { "@id": credentialId },
-      },
-      {
-        "@type": "EducationalOccupationalCredential",
-        "@id": credentialId,
-        name: examFullName(code),
-        credentialCategory: "Certification",
-        url: absUrl,
-        inLanguage: "ja",
-        description: EXAM_DESCRIPTIONS[code] ?? `${examLabel(code)}の国家試験。`,
-        recognizedBy: {
-          "@type": "Organization",
-          name: externalQualification?.administrator ?? "情報処理推進機構（IPA）",
-          url: externalQualification?.officialQuestionsUrl ?? "https://www.ipa.go.jp/",
-        },
-        educationalLevel: "Professional",
-        competencyRequired: categories.map((c) => c.category).slice(0, 12),
-      },
-      courseNode,
       {
         "@type": "BreadcrumbList",
         itemListElement: [
@@ -235,7 +172,7 @@ export default async function ExamTopPage({
           {
             "@type": "ListItem",
             position: 2,
-            name: examLabel(code),
+            name,
             item: absUrl,
           },
         ],
@@ -272,7 +209,7 @@ export default async function ExamTopPage({
             </li>
             <li aria-hidden="true">/</li>
             <li aria-current="page" className="text-foreground">
-              {examLabel(code)}
+              {name}
             </li>
           </ol>
         </nav>
@@ -281,10 +218,10 @@ export default async function ExamTopPage({
           <div className="p3-landscape p3-hero p3-exam-hero" data-auto-ad-keep-clear="exam-hero">
             <div className="min-w-0 self-center">
               <h1 className="text-[clamp(1.35rem,5.65vw,1.625rem)] font-bold leading-tight tracking-tight wrap-anywhere sm:text-3xl">
-                <span className="block text-balance">{examLabel(code)}</span>{" "}
-                <span className="block text-xl">{isIpaTop(code) ? "過去問・解説" : "過去問"}</span>
+                <span className="block text-balance">{name}</span>{" "}
+                <span className="block text-xl">{code === "literas" ? "公式例題・解説" : "過去問・解説"}</span>
               </h1>
-              <p className="mt-2 text-sm leading-relaxed">無料・登録なしで1日{PLAN_OFFER.freeDaily}問</p>
+              <p className="mt-2 text-sm leading-relaxed">{years[0]?.label} ／ 収録{publishedOriginalCount.toLocaleString("ja-JP")}問。登録なしで1日{PLAN_OFFER.freeDaily}問まで無料。</p>
             </div>
             <P3Mascot exam={code} />
           </div>
@@ -348,7 +285,6 @@ export default async function ExamTopPage({
           <NextExamSchedule exam={code} />
           {isExamEntryCode(code) && <ExamCbtSummary exam={code} />}
           <div className="mt-3 flex flex-wrap gap-2 text-xs">
-            <Badge variant="outline">収録 {publishedOriginalCount} 問</Badge>
             <Badge variant="outline">{years.length} 期分</Badge>
             <Badge variant="outline">{categories.length} 分野</Badge>
           </div>
@@ -367,7 +303,7 @@ export default async function ExamTopPage({
           {code === "tohan" && <p className="mt-3 text-sm text-muted-foreground">令和6年度（2024年8月31日）・令和7年度（2025年8月23日）の試験を各120問、計240問収録しています。出典は関西広域連合の公式問題・正答です。解説は厚生労働省「試験問題の作成に関する手引き（令和7年4月）」に沿って作成しています。</p>}
           {code === "kanri" && <KanriCoverageNote questions={questions} />}
           {code === "civil2" && <p className="mt-3 text-sm text-muted-foreground">令和8年度前期と令和7年度10月実施分の第一次検定（土木）各全66問を収録。実試験ではNo.1〜5とNo.48〜66が必須、No.6〜16から9問、No.17〜36から6問、No.37〜47から6問を選びます。演習では全問を自由に解けます。</p>}
-          {code === "kankoji2" && <p className="mt-3 text-sm text-muted-foreground">令和8年度前期と令和7年度後期の第一次検定を各全52問収録。実試験ではNo.1〜6・No.24〜28・No.49〜52が必須、No.7〜23から9問、No.29〜38から8問、No.39〜48から8問を選びます。No.49〜52は正解が二つあり、両方を選ぶと正解です。演習では全問を自由に解けます。</p>}
+          {code === "kankoji2" && <p className="mt-3 text-sm text-muted-foreground">掲載している第一次検定は各回52問。実試験ではNo.1〜6・No.24〜28・No.49〜52が必須、No.7〜23から9問、No.29〜38から8問、No.39〜48から8問を選びます。No.49〜52は正解が二つあり、両方を選ぶと正解です。演習では全問を自由に解けます。</p>}
           {code === "zoen2" && <p className="mt-3 text-sm text-muted-foreground">令和8年度前期と令和7年度後期の第一次検定を各全40問、計80問収録しています。各回とも実試験は40問全て必須です。公式問題・正答、図表、全選択肢の解説を確認できます。No.37〜40は複数の正答を全て選ぶ形式です。</p>}
           {code === "zoen1" && <p className="mt-3 text-sm text-muted-foreground">令和8年度の第一次検定の設問を収録しています。実試験は問題Aの36問と問題Bの29問が全て必須です。問題BのNo.24〜29は正解番号を全て選びます。</p>}
           {code === "tsushin2" && <p className="mt-3 text-sm text-muted-foreground">令和8年度前期の第一次検定の設問を収録しています。実試験は全65問のうち、設問群ごとの選択・必須条件に従って40問を解答します。</p>}
@@ -441,8 +377,8 @@ export default async function ExamTopPage({
         )}
 
         {/* Browse tabs */}
-        {isExamEntryCode(code) ? <ExamTopBrowse exam={code} years={years} categories={categories} /> : <section aria-label="問題を探す" className="mb-8">
-          <ExamBrowseTabs exam={code} years={years} categories={categories} />
+        {isExamEntryCode(code) ? <ExamTopBrowse exam={code} years={years} categories={topicPages} /> : <section aria-label="問題を探す" className="mb-8">
+          <ExamBrowseTabs exam={code} years={years} categories={topicPages} />
         </section>}
 
         <VideoExplanations videos={listLatestExamVideos(code)} />
@@ -552,10 +488,6 @@ export default async function ExamTopPage({
                   論述の練習問題を見る
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
-              </Button>
-              <Button className="min-h-11 min-w-11 h-auto whitespace-normal py-2.5" asChild variant="outline" size="sm">
-                {/* 業種別サンプルは複数形 /essays/[exam] (200・noindex)。 */}
-                <Link href={`/essays/${code}`}>業種別 練習答案サンプル</Link>
               </Button>
             </div>
           </section>

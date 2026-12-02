@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { DailyLimitActions, MonthlyPrice, monthlyActionClass } from "@/components/billing/MonthlyOffer";
 import { SignedOutOnly, useAccountStatus } from "@/components/account/AccountNavigation";
 import { useCallback, useEffect, useState, lazy, Suspense, type ReactNode } from "react";

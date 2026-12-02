@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { SafetyLearningProgress } from "@/components/exam-library/SafetyLearningProgress";
 import { DashboardOverview } from "./tabs/DashboardOverview";
 import { DashboardProgress } from "./tabs/DashboardProgress";
