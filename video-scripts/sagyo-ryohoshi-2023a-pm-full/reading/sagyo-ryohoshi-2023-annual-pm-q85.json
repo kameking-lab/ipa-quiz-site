@@ -63,7 +63,7 @@
       "id": "s03",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。CT。",
+      "say": "1番。シーティー。",
       "transform_codes": [
         "label",
         "format"
@@ -74,7 +74,7 @@
       "id": "s04",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。MRI。",
+      "say": "2番。エムアールアイ。",
       "transform_codes": [
         "label",
         "format"
@@ -150,7 +150,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「CT」という内容でした。画像で別の病変を調べることはあるが、特有の髄液所見は得られない。",
+      "say": "1番は「シーティー」という内容でした。画像で別の病変を調べることはあるが、特有の髄液所見は得られない。",
       "transform_codes": [
         "label",
         "format"
@@ -161,7 +161,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「MRI」という内容でした。他疾患の除外などに役立つ場合があるが、本問では髄液検査が該当します。",
+      "say": "2番は「エムアールアイ」という内容でした。他疾患の除外などに役立つ場合があるが、本問では髄液検査が該当します。",
       "transform_codes": [
         "label",
         "format"
@@ -208,7 +208,7 @@
       "judgement_span": "CT",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "2",
@@ -216,7 +216,7 @@
       "judgement_span": "MRI",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "3",
@@ -224,7 +224,7 @@
       "judgement_span": "髄液検査",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "4",
@@ -232,7 +232,7 @@
       "judgement_span": "脳波検査",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "5",
@@ -240,7 +240,7 @@
       "judgement_span": "血液培養検査",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s14"
     }
   ],
   "visuals": [
@@ -258,6 +258,18 @@
           "髄液の蛋白と細胞数の関係を評価できます"
         ]
       ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "CT",
+      "meaning": "略語の読み",
+      "reading": "シーティー"
+    },
+    {
+      "literal": "MRI",
+      "meaning": "略語の読み",
+      "reading": "エムアールアイ"
     }
   ]
 }

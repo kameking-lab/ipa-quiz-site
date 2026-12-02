@@ -37,7 +37,7 @@
     ]
   },
   "ask": {
-    "text": "作業療法士について、条件に当てはまるのはどれですか。2つ選んでください。",
+    "text": "日常生活の自立度をみるFIMで、食事が6点になる場合を2つ選んでください。",
     "direction": "other",
     "selection": "count"
   },
@@ -57,10 +57,11 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "FIMの食事で6点はどれか。2つ選べ。",
+      "say": "フィムの食事で6点はどれか。2つ選べ。",
       "transform_codes": [
         "format",
-        "number_unit"
+        "number_unit",
+        "label"
       ],
       "choice_label": null
     },
@@ -123,9 +124,10 @@
       "id": "s08",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "作業療法士について、条件に当てはまるのはどれですか。2つ選んでください。",
+      "say": "日常生活の自立度をみるフィムで、食事が6点になる場合を2つ選んでください。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -217,7 +219,7 @@
       "judgement_span": "介助皿を使用する。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "2",
@@ -225,7 +227,7 @@
       "judgement_span": "食事動作は自立しているが減塩食である。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "3",
@@ -233,7 +235,7 @@
       "judgement_span": "醤油をかけてもらう。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "4",
@@ -241,7 +243,7 @@
       "judgement_span": "スプーンで動作自立している。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s14"
     },
     {
       "choice_label": "5",
@@ -249,7 +251,7 @@
       "judgement_span": "配膳前の調理の段階で刻んでもらう。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s11"
     }
   ],
   "visuals": [
@@ -267,6 +269,13 @@
           "介助皿という補助具を使って自分で食べる"
         ]
       ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "FIM",
+      "meaning": "略語の読み",
+      "reading": "フィム"
     }
   ]
 }

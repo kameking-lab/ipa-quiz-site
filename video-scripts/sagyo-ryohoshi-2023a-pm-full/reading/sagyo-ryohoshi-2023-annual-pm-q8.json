@@ -53,10 +53,11 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "80歳の男性。糖尿病で治療中。意識混濁と呂律緩慢のため救急車で搬入された。初診時の心電図、別冊No. 2アンペア、と頭部MRI拡散強調像、別冊No. 2B、を別に示す。この疾患の再発予防に使用される最も適した薬剤はどれか。",
+      "say": "80歳の男性。糖尿病で治療中。意識混濁と呂律緩慢のため救急車で搬入された。初診時の心電図、別冊No. 2アンペア、と頭部エムアールアイ拡散強調像、別冊No. 2ビー、を別に示す。この疾患の再発予防に使用される最も適した薬剤はどれか。",
       "transform_codes": [
         "format",
-        "number_unit"
+        "number_unit",
+        "label"
       ],
       "choice_label": null
     },
@@ -212,7 +213,7 @@
       "judgement_span": "硝酸薬",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "2",
@@ -220,7 +221,7 @@
       "judgement_span": "β 遮断薬",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "3",
@@ -228,7 +229,7 @@
       "judgement_span": "抗凝固薬",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "4",
@@ -236,7 +237,7 @@
       "judgement_span": "ステロイド薬",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "5",
@@ -244,7 +245,7 @@
       "judgement_span": "抗てんかん薬",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s14"
     }
   ],
   "symbols": [
@@ -262,6 +263,16 @@
       "literal": "・",
       "meaning": "語句の区切り",
       "reading": "、"
+    },
+    {
+      "literal": "MRI",
+      "meaning": "略語の読み",
+      "reading": "エムアールアイ"
+    },
+    {
+      "literal": "B",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ビー"
     }
   ],
   "visuals": [
