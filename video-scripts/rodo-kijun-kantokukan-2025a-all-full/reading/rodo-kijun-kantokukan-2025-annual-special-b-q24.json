@@ -63,10 +63,11 @@
       "id": "s03",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "図のように、三つの部分A、B、Cから成るロケットが宇宙空間で静止しており、A、B、Cの質量はそれぞれm、9メートル、30メートルである。はじめ、Cを下向きに打ち出したところ、放出後のA、Bから見たCの速さはuであった。続けて、Bを下向きに打ち出したところ、放出後のAから見たBの速さはやはりuであった。このとき、Aの速さとして最も妥当なのはどれか。",
+      "say": "図のように、三つの部分エー、ビー、シーから成るロケットが宇宙空間で静止しており、エー、ビー、シーの質量はそれぞれm、9メートル、30メートルである。はじめ、シーを下向きに打ち出したところ、放出後のエー、ビーから見たシーの速さはuであった。続けて、ビーを下向きに打ち出したところ、放出後のエーから見たビーの速さはやはりuであった。このとき、エーの速さとして最も妥当なのはどれか。",
       "transform_codes": [
         "format",
-        "number_unit"
+        "number_unit",
+        "label"
       ],
       "choice_label": null
     },
@@ -74,10 +75,11 @@
       "id": "s04",
       "role": "figure_overview",
       "source_ref": "figure[0]",
-      "say": "三つの部分A、B、Cから成るロケット。各部分の質量は上からm、9メートル、30メートル。",
+      "say": "三つの部分エー、ビー、シーから成るロケット。各部分の質量は上からm、9メートル、30メートル。",
       "transform_codes": [
         "figure",
-        "oral_reference"
+        "oral_reference",
+        "label"
       ],
       "choice_label": null
     },
@@ -150,9 +152,10 @@
       "id": "s10",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "このとき、Aの速さとして最も妥当なのはどれですか。1つ選んでください。",
+      "say": "このとき、エーの速さとして最も妥当なのはどれですか。1つ選んでください。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -171,7 +174,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「20分の33、u」という内容でした。Cを放すと、質量10メートルの残部は、40分の30、uの上向き速度を得る。Bを放すとAはそこから、10分の9、uだけ加速するため、最終速度は、20分の33、uとなります。",
+      "say": "4番は「20分の33、u」という内容でした。シーを放すと、質量10メートルの残部は、40分の30、uの上向き速度を得る。ビーを放すとエーはそこから、10分の9、uだけ加速するため、最終速度は、20分の33、uとなります。",
       "transform_codes": [
         "label",
         "format",
@@ -184,7 +187,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「10分の9、u」という内容でした。10分の9、uはBを分離したときにAの速さに加わる分です。先にCを分離したときにも速さを得ている。",
+      "say": "1番は「10分の9、u」という内容でした。10分の9、uはビーを分離したときにエーの速さに加わる分です。先にシーを分離したときにも速さを得ている。",
       "transform_codes": [
         "label",
         "format",
@@ -197,7 +200,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「20分の21、u」という内容でした。Cの分離による上向きの速さは、4分の3、uで、Bの分離による増分は、10分の9、uです。相対速度の条件と運動量保存から、これらを足す。",
+      "say": "2番は「20分の21、u」という内容でした。シーの分離による上向きの速さは、4分の3、uで、ビーの分離による増分は、10分の9、uです。相対速度の条件と運動量保存から、これらを足す。",
       "transform_codes": [
         "label",
         "format",
@@ -210,7 +213,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「10分の11、u」という内容でした。最初の分離後のA、Bは上向きに進んでいる。二段目の前の速度を0とみなすと、Aの最終速度を正しく求められない。",
+      "say": "3番は「10分の11、u」という内容でした。最初の分離後のエー、ビーは上向きに進んでいる。二段目の前の速度を0とみなすと、エーの最終速度を正しく求められない。",
       "transform_codes": [
         "label",
         "format",
@@ -236,9 +239,10 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "要点は、Cを放すと、質量10メートルの残部は、40分の30、uの上向き速度を得る。",
+      "say": "要点は、シーを放すと、質量10メートルの残部は、40分の30、uの上向き速度を得る。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     }
@@ -250,7 +254,7 @@
       "judgement_span": "(9/10)u",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "2",
@@ -258,7 +262,7 @@
       "judgement_span": "(21/20)u",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s14"
     },
     {
       "choice_label": "3",
@@ -266,7 +270,7 @@
       "judgement_span": "(11/10)u",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s15"
     },
     {
       "choice_label": "4",
@@ -274,7 +278,7 @@
       "judgement_span": "(33/20)u",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "5",
@@ -282,7 +286,7 @@
       "judgement_span": "(12/5)u",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s16"
     }
   ],
   "figures": [
@@ -350,6 +354,21 @@
       "literal": "/",
       "meaning": "分子を分母で割る",
       "reading": "割る"
+    },
+    {
+      "literal": "A",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "シー"
     }
   ],
   "visuals": [

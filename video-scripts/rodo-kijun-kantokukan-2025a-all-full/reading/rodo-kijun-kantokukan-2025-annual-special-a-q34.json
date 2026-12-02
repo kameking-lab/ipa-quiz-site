@@ -53,10 +53,11 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "次は、デフレ、ギャップ又はインフレ、ギャップと求められる財政、金融政策に関する記述であるが、A~Dに当てはまるものの組合せとして最も妥当なのはどれか。A、は、完全雇用国民所得水準のときに発生する超過供給の大きさのことであり、これを埋めるための政策としては、例えば、B、が求められる。一方、完全雇用国民所得水準のときに超過需要が発生している場合の政策としては、例えば、C、や、D、が求められる。",
+      "say": "次は、デフレ、ギャップ又はインフレ、ギャップと求められる財政、金融政策に関する記述であるが、エーからディーに当てはまるものの組合せとして最も妥当なのはどれか。エー、は、完全雇用国民所得水準のときに発生する超過供給の大きさのことであり、これを埋めるための政策としては、例えば、ビー、が求められる。一方、完全雇用国民所得水準のときに超過需要が発生している場合の政策としては、例えば、シー、や、ディー、が求められる。",
       "transform_codes": [
         "format",
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -180,7 +181,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「インフレ、ギャップ、政府支出の削減、増税、金融引締め策」という内容でした。増税と金融引締めは超過需要への対応です。空欄Aで問う超過供給の大きさはデフレ、ギャップです。",
+      "say": "4番は「インフレ、ギャップ、政府支出の削減、増税、金融引締め策」という内容でした。増税と金融引締めは超過需要への対応です。空欄エーで問う超過供給の大きさはデフレ、ギャップです。",
       "transform_codes": [
         "label",
         "format",
@@ -218,7 +219,7 @@
       "judgement_span": "デフレ・ギャップ、政府支出の削減、減税、金融引締め策",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "2",
@@ -226,7 +227,7 @@
       "judgement_span": "デフレ・ギャップ、政府支出の拡大、減税、金融緩和策",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "3",
@@ -234,7 +235,7 @@
       "judgement_span": "デフレ・ギャップ、政府支出の拡大、増税、金融引締め策",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "4",
@@ -242,7 +243,7 @@
       "judgement_span": "インフレ・ギャップ、政府支出の削減、増税、金融引締め策",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "5",
@@ -250,7 +251,7 @@
       "judgement_span": "インフレ・ギャップ、政府支出の削減、減税、金融緩和策",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s14"
     }
   ],
   "symbols": [
@@ -278,6 +279,31 @@
       "literal": "・",
       "meaning": "語句の区切り",
       "reading": "、"
+    },
+    {
+      "literal": "~",
+      "meaning": "範囲・数値・数式の記号",
+      "reading": "から"
+    },
+    {
+      "literal": "A",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "D",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ディー"
+    },
+    {
+      "literal": "B",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "シー"
     }
   ],
   "visuals": [

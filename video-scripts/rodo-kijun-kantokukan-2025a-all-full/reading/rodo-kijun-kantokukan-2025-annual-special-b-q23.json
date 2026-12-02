@@ -63,11 +63,12 @@
       "id": "s03",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "図のように、水平面からの傾き45度の斜面AB、円弧BCD及び十分に長い水平面DEからなる面がある。点Aは円弧の中心Oと同じ高さにあり、OB及びODは鉛直線OCとそれぞれ左右に45度の角度をなす。水平面DEを基準とする点O及び点Aの高さはhであり、したがって円弧BCDの半径はルート2時間となる。いま、質量mの小物体を点Aから静かに放したところ、小物体は斜面と円弧に沿って運動し、点Dで飛び出した後、水平面DE上の点Fに落下した。このとき、DF間の距離として最も妥当なのはどれか。ただし、重力加速度の大きさをgとし、小物体と面の間の摩擦は無視できるものとする。",
+      "say": "図のように、水平面からの傾き45度の斜面AB、円弧BCD及び十分に長い水平面DEからなる面がある。点エーは円弧の中心オーと同じ高さにあり、OB及びODは鉛直線OCとそれぞれ左右に45度の角度をなす。水平面DEを基準とする点オー及び点エーの高さはhであり、したがって円弧BCDの半径はルート2時間となる。いま、質量mの小物体を点エーから静かに放したところ、小物体は斜面と円弧に沿って運動し、点ディーで飛び出した後、水平面DE上の点エフに落下した。このとき、DF間の距離として最も妥当なのはどれか。ただし、重力加速度の大きさをgとし、小物体と面の間の摩擦は無視できるものとする。",
       "transform_codes": [
         "format",
         "formula",
-        "number_unit"
+        "number_unit",
+        "label"
       ],
       "choice_label": null
     },
@@ -75,10 +76,11 @@
       "id": "s04",
       "role": "figure_overview",
       "source_ref": "figure[0]",
-      "say": "傾き45度の斜面AB、円弧BCD、水平面DEと中心Oの位置関係。",
+      "say": "傾き45度の斜面AB、円弧BCD、水平面DEと中心オーの位置関係。",
       "transform_codes": [
         "figure",
-        "oral_reference"
+        "oral_reference",
+        "label"
       ],
       "choice_label": null
     },
@@ -169,7 +171,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「2時間」という内容でした。条件は、45度、斜面、円弧の角度、h、点A、点Oの高さ、ルート2時間、円弧の半径です。AからDまで高さがhだけ下がります。高さで持っていたエネルギーが、Dでは運動エネルギーになります。速さの二乗は2かけるgかけるhです。Dでは水平から45度の向きに飛び出します。同じ高さの面に落ちるまでの水平距離は、その速さの二乗をgで割った値です。答えはhの2倍です。",
+      "say": "4番は「2時間」という内容でした。条件は、45度、斜面、円弧の角度、h、点エー、点オーの高さ、ルート2時間、円弧の半径です。エーからディーまで高さがhだけ下がります。高さで持っていたエネルギーが、ディーでは運動エネルギーになります。速さの二乗は2かけるgかけるhです。ディーでは水平から45度の向きに飛び出します。同じ高さの面に落ちるまでの水平距離は、その速さの二乗をgで割った値です。答えはhの2倍です。",
       "transform_codes": [
         "label",
         "format",
@@ -181,7 +183,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「h割る2」という内容でした。落下した高さhから、点Dでの速さの二乗は2ghとなります。45度で同じ高さに戻るときの水平距離は、その二乗をgで割った2時間です。",
+      "say": "1番は「h割る2」という内容でした。落下した高さhから、点ディーでの速さの二乗は2ghとなります。45度で同じ高さに戻るときの水平距離は、その二乗をgで割った2時間です。",
       "transform_codes": [
         "label",
         "format",
@@ -193,7 +195,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「h」という内容でした。点Dでの水平、鉛直速度はともに括弧の中のgh、全体の平方根です。飛行時間は最高点までの時間だけでなく、その2倍を使う。",
+      "say": "2番は「h」という内容でした。点ディーでの水平、鉛直速度はともに括弧の中のgh、全体の平方根です。飛行時間は最高点までの時間だけでなく、その2倍を使う。",
       "transform_codes": [
         "label",
         "format",
@@ -232,9 +234,10 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "AからDまで高さがhだけ下がります。",
+      "say": "エーからディーまで高さがhだけ下がります。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     }
@@ -246,7 +249,7 @@
       "judgement_span": "h/2",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "2",
@@ -254,7 +257,7 @@
       "judgement_span": "h",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s14"
     },
     {
       "choice_label": "3",
@@ -262,7 +265,7 @@
       "judgement_span": "√2 h",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s15"
     },
     {
       "choice_label": "4",
@@ -270,7 +273,7 @@
       "judgement_span": "2h",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "5",
@@ -278,7 +281,7 @@
       "judgement_span": "2√2 h",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s16"
     }
   ],
   "figures": [
@@ -341,6 +344,26 @@
       "literal": "θ",
       "meaning": "ギリシャ文字",
       "reading": "シータ"
+    },
+    {
+      "literal": "A",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "O",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "オー"
+    },
+    {
+      "literal": "D",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ディー"
+    },
+    {
+      "literal": "F",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エフ"
     }
   ],
   "visuals": [

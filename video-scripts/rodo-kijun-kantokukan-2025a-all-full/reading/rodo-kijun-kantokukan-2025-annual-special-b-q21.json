@@ -53,10 +53,11 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "図Iのように、密度が一様な立方体を粗い水平な面の上に置き、立方体の右上の辺に真横から一様に水平な力を加え、力を徐々に大きくする。面の材質を変えながらこの操作を繰り返したところ、立方体と面の間の静止摩擦係数がある値ミューを境目として、それより小さい場合には、あるとき立方体は滑り始めるが、それより大きい場合には、あるとき図IIのように、立方体は滑らずに、左下の辺を軸として傾くことが分かった。ミューとして最も妥当なのはどれか。ただし、立方体と面の間の静止摩擦係数は接し方によらず一定とする。",
+      "say": "図アイのように、密度が一様な立方体を粗い水平な面の上に置き、立方体の右上の辺に真横から一様に水平な力を加え、力を徐々に大きくする。面の材質を変えながらこの操作を繰り返したところ、立方体と面の間の静止摩擦係数がある値ミューを境目として、それより小さい場合には、あるとき立方体は滑り始めるが、それより大きい場合には、あるとき図IIのように、立方体は滑らずに、左下の辺を軸として傾くことが分かった。ミューとして最も妥当なのはどれか。ただし、立方体と面の間の静止摩擦係数は接し方によらず一定とする。",
       "transform_codes": [
         "format",
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -145,7 +146,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「0.5」という内容でした。一辺をaとすると転倒の境目でFaイコールmg、a割る2、であり、滑りの限界はFイコールμmgです。両者が同時に起きる境目のミューは0.5となります。",
+      "say": "2番は「0.5」という内容でした。一辺をエーとすると転倒の境目でFaイコールmg、a割る2、であり、滑りの限界はエフイコールμmgです。両者が同時に起きる境目のミューは0.5となります。",
       "transform_codes": [
         "label",
         "format",
@@ -207,9 +208,10 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "一辺をaとすると転倒の境目でFaイコールmg、a割る2、であり、滑りの限界はFイコールμmgです。",
+      "say": "一辺をエーとすると転倒の境目でFaイコールmg、a割る2、であり、滑りの限界はエフイコールμmgです。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     }
@@ -221,7 +223,7 @@
       "judgement_span": "0.25",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "2",
@@ -229,7 +231,7 @@
       "judgement_span": "0.5",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "3",
@@ -237,7 +239,7 @@
       "judgement_span": "0.75",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "4",
@@ -245,7 +247,7 @@
       "judgement_span": "1.0",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "5",
@@ -253,7 +255,7 @@
       "judgement_span": "2.0",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s14"
     }
   ],
   "symbols": [
@@ -276,6 +278,21 @@
       "literal": "mg",
       "meaning": "単位",
       "reading": "ミリグラム"
+    },
+    {
+      "literal": "I",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "アイ"
+    },
+    {
+      "literal": "a",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "F",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エフ"
     }
   ]
 }

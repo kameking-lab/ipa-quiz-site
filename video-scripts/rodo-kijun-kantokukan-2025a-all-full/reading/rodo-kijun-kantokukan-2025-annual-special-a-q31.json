@@ -53,12 +53,13 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "生産量、労働、資本をそれぞれy、L、Kとする。企業の生産量yは、Aと、Lの平方根と、Kのa乗を掛けた値である。Aとaは正の定数である。資本量Kが固定されている短期の利潤最大化問題で、生産物価格pと賃金wはともに0より大きいとする。生産量として最も妥当なのはどれか。ただし、生産関数は規模に関する収穫一定を満たす。また、資本は企業が所有している。",
+      "say": "生産量、労働、資本をそれぞれy、エル、ケーとする。企業の生産量yは、エーと、エルの平方根と、ケーのa乗を掛けた値である。エーとエーは正の定数である。資本量ケーが固定されている短期の利潤最大化問題で、生産物価格pと賃金wはともに0より大きいとする。生産量として最も妥当なのはどれか。ただし、生産関数は規模に関する収穫一定を満たす。また、資本は企業が所有している。",
       "transform_codes": [
         "format",
         "formula",
         "number_unit",
-        "oral_reference"
+        "oral_reference",
+        "label"
       ],
       "choice_label": null
     },
@@ -66,7 +67,7 @@
       "id": "s03",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。AとKに、4pをwで割った値を掛ける。",
+      "say": "1番。エーとケーに、4pをwで割った値を掛ける。",
       "transform_codes": [
         "label",
         "formula",
@@ -79,7 +80,7 @@
       "id": "s04",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。Aの二乗とKに、pをwで割った値の二乗を掛ける。",
+      "say": "2番。エーの二乗とケーに、pをwで割った値の二乗を掛ける。",
       "transform_codes": [
         "label",
         "formula",
@@ -92,7 +93,7 @@
       "id": "s05",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。Aの平方根とKと、2pをwで割った値の平方根を掛ける。",
+      "say": "3番。エーの平方根とケーと、2pをwで割った値の平方根を掛ける。",
       "transform_codes": [
         "label",
         "formula",
@@ -105,7 +106,7 @@
       "id": "s06",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。Aの平方根とKと、4pをwで割った値の二乗を掛ける。",
+      "say": "4番。エーの平方根とケーと、4pをwで割った値の二乗を掛ける。",
       "transform_codes": [
         "label",
         "formula",
@@ -118,7 +119,7 @@
       "id": "s07",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。Aの二乗とKに、pを2wで割った値を掛ける。",
+      "say": "5番。エーの二乗とケーに、pを2wで割った値を掛ける。",
       "transform_codes": [
         "label",
         "formula",
@@ -141,7 +142,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。Aの二乗とKに、pを2wで割った値を掛けるです。",
+      "say": "正解は5番。エーの二乗とケーに、pを2wで割った値を掛けるです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -152,7 +153,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は「Aの二乗とKに、pを2wで割った値を掛ける」という内容でした。労働と資本をともに2倍にすると生産も2倍という条件です。2つの指数の和は1なので、aも2分の1です。労働を少し増やしたときに得る売上が賃金と等しくなる点を求めます。その労働量を生産式に入れると、Aの二乗とKに、pを2wで割った値をかけた量になります。",
+      "say": "5番は「エーの二乗とケーに、pを2wで割った値を掛ける」という内容でした。労働と資本をともに2倍にすると生産も2倍という条件です。2つの指数の和は1なので、aも2分の1です。労働を少し増やしたときに得る売上が賃金と等しくなる点を求めます。その労働量を生産式に入れると、エーの二乗とケーに、pを2wで割った値をかけた量になります。",
       "transform_codes": [
         "label",
         "format",
@@ -164,7 +165,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「AとKに、4pをwで割った値を掛ける」という内容でした。資本量Kには比例します。生産式と利潤最大化の条件の両方からAが掛かるので、Aが一つの式にはなりません。",
+      "say": "1番は「エーとケーに、4pをwで割った値を掛ける」という内容でした。資本量ケーには比例します。生産式と利潤最大化の条件の両方からエーが掛かるので、エーが一つの式にはなりません。",
       "transform_codes": [
         "label",
         "format"
@@ -175,7 +176,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「Aの二乗とKに、pをwで割った値の二乗を掛ける」という内容でした。労働量を求める段階では、平方根を外すために価格と賃金の比が二乗で出ます。生産量を求める段階では労働量の平方根を取るので、価格と賃金の比を二乗したままではありません。",
+      "say": "2番は「エーの二乗とケーに、pをwで割った値の二乗を掛ける」という内容でした。労働量を求める段階では、平方根を外すために価格と賃金の比が二乗で出ます。生産量を求める段階では労働量の平方根を取るので、価格と賃金の比を二乗したままではありません。",
       "transform_codes": [
         "label",
         "format"
@@ -186,7 +187,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「Aの平方根とKと、2pをwで割った値の平方根を掛ける」という内容でした。労働の平方根を通じて生産に結び付きます。労働量を生産式に戻すと、価格と賃金の比は平方根ではなく一次になります。",
+      "say": "3番は「エーの平方根とケーと、2pをwで割った値の平方根を掛ける」という内容でした。労働の平方根を通じて生産に結び付きます。労働量を生産式に戻すと、価格と賃金の比は平方根ではなく一次になります。",
       "transform_codes": [
         "label",
         "format"
@@ -197,7 +198,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「Aの平方根とKと、4pをwで割った値の二乗を掛ける」という内容でした。利潤最大化の条件で求めた労働量を、そのまま生産量にはできません。生産式に代入して平方根を取ります。",
+      "say": "4番は「エーの平方根とケーと、4pをwで割った値の二乗を掛ける」という内容でした。利潤最大化の条件で求めた労働量を、そのまま生産量にはできません。生産式に代入して平方根を取ります。",
       "transform_codes": [
         "label",
         "format"
@@ -222,7 +223,7 @@
       "judgement_span": "A(4p／w)K",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "2",
@@ -230,7 +231,7 @@
       "judgement_span": "A²(p／w)²K",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "3",
@@ -238,7 +239,7 @@
       "judgement_span": "A^(1/2)(2p／w)^(1/2)K",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "4",
@@ -246,7 +247,7 @@
       "judgement_span": "A^(1/2)(4p／w)²K",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s14"
     },
     {
       "choice_label": "5",
@@ -254,7 +255,7 @@
       "judgement_span": "A²{p／(2w)}K",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     }
   ],
   "symbols": [
@@ -292,6 +293,26 @@
       "literal": "{p割る(2w)}",
       "meaning": "括弧で括った範囲",
       "reading": "括弧の始まり、p割る(2w)、括弧の終わり"
+    },
+    {
+      "literal": "L",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エル"
+    },
+    {
+      "literal": "K",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ケー"
+    },
+    {
+      "literal": "A",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "a",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エー"
     }
   ],
   "visuals": [

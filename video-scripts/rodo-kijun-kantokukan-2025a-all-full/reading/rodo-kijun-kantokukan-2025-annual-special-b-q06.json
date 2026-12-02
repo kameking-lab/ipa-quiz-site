@@ -53,10 +53,11 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "我が国の労働安全衛生管理に関する記述A~Dのうち、妥当なもののみを挙げているのはどれか。Aの記述、一定の業種及び規模の事業場において、事業者は、安全管理者を選任し、その者に、労働者の危険を防止するための措置等の安全に係る技術的事項を管理させなければならない。Bの記述、一定の規模の事業場において、事業者は、作業主任者を選任し、その者に、労働者の健康障害を防止するための措置等の衛生に係る技術的事項を管理させなければならない。Cの記述、産業医は、労働者の健康を確保するため必要があると認めるときは、事業者に対し、労働者の健康管理等について必要な勧告をすることができる。Dの記述、衛生管理者は、健康診断の実施等の衛生に係る技術的事項の管理のほか、少なくとも毎日一回作業場等の巡視を行う必要がある。",
+      "say": "我が国の労働安全衛生管理に関する記述エーからディーのうち、妥当なもののみを挙げているのはどれか。エーの記述、一定の業種及び規模の事業場において、事業者は、安全管理者を選任し、その者に、労働者の危険を防止するための措置等の安全に係る技術的事項を管理させなければならない。ビーの記述、一定の規模の事業場において、事業者は、作業主任者を選任し、その者に、労働者の健康障害を防止するための措置等の衛生に係る技術的事項を管理させなければならない。シーの記述、産業医は、労働者の健康を確保するため必要があると認めるときは、事業者に対し、労働者の健康管理等について必要な勧告をすることができる。ディーの記述、衛生管理者は、健康診断の実施等の衛生に係る技術的事項の管理のほか、少なくとも毎日一回作業場等の巡視を行う必要がある。",
       "transform_codes": [
         "format",
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -64,7 +65,7 @@
       "id": "s03",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。A、B。",
+      "say": "1番。エー、ビー。",
       "transform_codes": [
         "label",
         "format"
@@ -75,7 +76,7 @@
       "id": "s04",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。A、C。",
+      "say": "2番。エー、シー。",
       "transform_codes": [
         "label",
         "format"
@@ -86,7 +87,7 @@
       "id": "s05",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。B、C。",
+      "say": "3番。ビー、シー。",
       "transform_codes": [
         "label",
         "format"
@@ -97,7 +98,7 @@
       "id": "s06",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。B、D。",
+      "say": "4番。ビー、ディー。",
       "transform_codes": [
         "label",
         "format"
@@ -108,7 +109,7 @@
       "id": "s07",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。C、D。",
+      "say": "5番。シー、ディー。",
       "transform_codes": [
         "label",
         "format"
@@ -119,9 +120,10 @@
       "id": "s08",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "我が国の労働安全衛生管理に関する記述A~Dのうち、妥当なもののみを挙げているのはどれですか。1つ選んでください。",
+      "say": "我が国の労働安全衛生管理に関する記述エーからディーのうち、妥当なもののみを挙げているのはどれですか。1つ選んでください。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -129,7 +131,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。A、Cです。",
+      "say": "正解は2番。エー、シーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +142,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「A、C」という内容でした。安全管理者は一定の業種、規模において安全に係る技術事項を管理するため、Aは妥当です。産業医には健康確保に必要な勧告を行う権限があり、Cも妥当です。",
+      "say": "2番は「エー、シー」という内容でした。安全管理者は一定の業種、規模において安全に係る技術事項を管理するため、エーは妥当です。産業医には健康確保に必要な勧告を行う権限があり、シーも妥当です。",
       "transform_codes": [
         "label",
         "format",
@@ -152,7 +154,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「A、B」という内容でした。Aは妥当です。Bの作業主任者は、事業場の規模で一律に選ぶのではなく、法令で指定された危険、有害な作業について選任します。",
+      "say": "1番は「エー、ビー」という内容でした。エーは妥当です。ビーの作業主任者は、事業場の規模で一律に選ぶのではなく、法令で指定された危険、有害な作業について選任します。",
       "transform_codes": [
         "label",
         "format",
@@ -164,7 +166,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「B、C」という内容でした。Cは妥当だが、事業場の衛生に係る技術事項の管理を担う者は衛生管理者であり、Bは作業主任者と取り違えている。",
+      "say": "3番は「ビー、シー」という内容でした。シーは妥当だが、事業場の衛生に係る技術事項の管理を担う者は衛生管理者であり、ビーは作業主任者と取り違えている。",
       "transform_codes": [
         "label",
         "format"
@@ -175,7 +177,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「B、D」という内容でした。Bは作業主任者の選任要件と役割が誤っている。Dの衛生管理者の巡視頻度も少なくとも毎週1回であり、毎日ではない。",
+      "say": "4番は「ビー、ディー」という内容でした。ビーは作業主任者の選任要件と役割が誤っている。ディーの衛生管理者の巡視頻度も少なくとも毎週1回であり、毎日ではない。",
       "transform_codes": [
         "label",
         "format",
@@ -187,7 +189,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は「C、D」という内容でした。産業医の勧告権を述べたCは妥当です。Dにある衛生管理者の巡視は、法令上少なくとも毎週1回です。",
+      "say": "5番は「シー、ディー」という内容でした。産業医の勧告権を述べたシーは妥当です。ディーにある衛生管理者の巡視は、法令上少なくとも毎週1回です。",
       "transform_codes": [
         "label",
         "format",
@@ -199,9 +201,10 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "安全管理者は一定の業種、規模において安全に係る技術事項を管理するため、Aは妥当です。",
+      "say": "安全管理者は一定の業種、規模において安全に係る技術事項を管理するため、エーは妥当です。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     }
@@ -213,7 +216,7 @@
       "judgement_span": "A、B",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "2",
@@ -221,7 +224,7 @@
       "judgement_span": "A、C",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "3",
@@ -229,7 +232,7 @@
       "judgement_span": "B、C",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "4",
@@ -237,7 +240,7 @@
       "judgement_span": "B、D",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "5",
@@ -245,7 +248,7 @@
       "judgement_span": "C、D",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s14"
     }
   ],
   "symbols": [
@@ -273,6 +276,31 @@
       "literal": "・",
       "meaning": "語句の区切り",
       "reading": "、"
+    },
+    {
+      "literal": "~",
+      "meaning": "範囲・数値・数式の記号",
+      "reading": "から"
+    },
+    {
+      "literal": "A",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "D",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ディー"
+    },
+    {
+      "literal": "B",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "シー"
     }
   ],
   "visuals": [
