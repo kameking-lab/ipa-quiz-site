@@ -198,7 +198,7 @@
       "id": "q112.15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、エーは正しい、ビーは誤り、シーは正しい、ディーは誤りの組合せでした。記述ごとに確認します。",
+      "say": "2番は、エーは正しい、ビーは誤り、シーは正しい、ディーは誤りの組合せでした。同じ記述の判定を、ほかの組合せにも使います。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -250,10 +250,54 @@
       "choice_label": null
     },
     {
+      "id": "q112.a419",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、ビーを正しいとする組合せです。ビーの記述は誤りなので、この組合せは外れます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q112.a420",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、シーを誤りとする組合せです。シーの記述は正しいので、この組合せは外れます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q112.a421",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、エーを誤りとする組合せです。エーの記述は正しいので、この組合せは外れます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q112.a422",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、エーを誤りとする組合せです。エーの記述は正しいので、この組合せは外れます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
       "id": "q112.20",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "リゾチーム塩酸塩は卵白由来で、使用を避けるのは鶏卵アレルギーの既往がある人です。",
+      "say": "組合せは、記述ごとに正誤を決めてから、判定の一致する行を選びます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -269,10 +313,8 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "q112.16",
         "q112.17",
-        "q112.18",
-        "q112.19"
+        "q112.a419"
       ]
     },
     {
@@ -281,7 +323,13 @@
       "judgement_span": "ａ正　ｂ誤　ｃ正　ｄ誤",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "q112.15"
+      "covered_by": [
+        "q112.15",
+        "q112.16",
+        "q112.17",
+        "q112.18",
+        "q112.19"
+      ]
     },
     {
       "choice_label": "3",
@@ -290,10 +338,8 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "q112.16",
-        "q112.17",
         "q112.18",
-        "q112.19"
+        "q112.a420"
       ]
     },
     {
@@ -304,9 +350,7 @@
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "q112.16",
-        "q112.17",
-        "q112.18",
-        "q112.19"
+        "q112.a421"
       ]
     },
     {
@@ -317,9 +361,7 @@
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "q112.16",
-        "q112.17",
-        "q112.18",
-        "q112.19"
+        "q112.a422"
       ]
     }
   ],
@@ -340,9 +382,9 @@
       "reading": "、"
     },
     {
-      "literal": "a ",
+      "literal": "a",
       "meaning": "記述のラベル",
-      "reading": "エー。"
+      "reading": "エー"
     },
     {
       "literal": "―",
@@ -350,19 +392,19 @@
       "reading": "、"
     },
     {
-      "literal": "b ",
+      "literal": "b",
       "meaning": "記述のラベル",
-      "reading": "ビー。"
+      "reading": "ビー"
     },
     {
-      "literal": "c ",
+      "literal": "c",
       "meaning": "記述のラベル",
-      "reading": "シー。"
+      "reading": "シー"
     },
     {
-      "literal": "d ",
+      "literal": "d",
       "meaning": "記述のラベル",
-      "reading": "ディー。"
+      "reading": "ディー"
     },
     {
       "literal": "a正",
@@ -418,19 +460,19 @@
       "title": "アレルギーの既往と使用制限",
       "rows": [
         [
-          "エー",
+          "a",
           "インドメタシンを含む外用鎮痛消炎薬でも喘息発作が起こり得るため"
         ],
         [
-          "ビー",
+          "b",
           "リゾチーム塩酸塩は卵白由来で、使用を避けるのは鶏卵アレルギーの既往がある人である"
         ],
         [
-          "シー",
+          "c",
           "チアプロフェン酸でアレルギーを起こした人は、ケトプロフェンを含む外用鎮痛消炎薬を使用しない"
         ],
         [
-          "ディー",
+          "d",
           "オクトクリレン含有製品でアレルギーを起こした人に関する記載はケトプロフェン含有外用薬の注意に該当"
         ]
       ],
