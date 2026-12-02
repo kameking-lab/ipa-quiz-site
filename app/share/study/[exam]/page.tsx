@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { notFound } from "next/navigation";
 import { CARD_LABELS, cardImagePath } from "@/lib/sharing/card";
 import { studyCardDetails, studyCardMetadata, type ShareSearchParams } from "@/lib/sharing/card-metadata";

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { usePathname, useSearchParams } from "next/navigation";
 import type { ExamCode, Session } from "@/lib/questions/types";
 import { practiceSessionLabel } from "@/lib/questions/practice-session";

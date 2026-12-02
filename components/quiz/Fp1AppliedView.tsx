@@ -1,5 +1,5 @@
 import {NativeQuestionGate} from "@/mobile/shared/NativeQuestionGate";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import type {Fp1AppliedEdition,Fp1AppliedQuestion} from "@/lib/fp1/applied";
 function Fp1AppliedViewBody({edition,data,question}:{edition:string;data:Omit<Fp1AppliedEdition,"questions">;question:Fp1AppliedQuestion}) {
   return <main data-study-presence-exam="fp1" className="mx-auto w-full min-w-0 max-w-3xl break-words px-4 py-8 sm:py-12">

@@ -1,6 +1,6 @@
 import { AI_ACCESS_DESCRIPTION, AI_COUNTING_DESCRIPTION, BROWSER_AUDIO_DESCRIPTION, LEGACY_AI_COPY, aiAccessClaimsEnabled } from "@/lib/ai/quota-copy";
 import { AI_QUOTA_COPY } from "@/lib/constants/ai-quota";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import type { Metadata } from "next";
 import { HISTORY_PRIVACY_COPY, AI_RATE_LIMIT_PRIVACY_COPY } from "@/lib/privacy/disclosure";
 import { ShareButtons } from "@/components/ShareButtons";

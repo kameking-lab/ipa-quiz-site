@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { Settings } from "lucide-react";
 import { MeClient } from "@/components/me/MeClient";
 import { ALL_QUIZ_EXAM_CODES } from "@/lib/exam-config";

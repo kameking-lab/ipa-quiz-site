@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { BookOpen, ExternalLink } from "lucide-react";
 
 import { TrackedBookLink } from "@/components/analytics/TrackedBookLink";

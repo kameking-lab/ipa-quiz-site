@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import type { ReactNode } from "react";
 import { PLAN_OFFER } from "@/lib/billing/plan-offer";
 import { planStartHref } from "@/lib/billing/quiz-return";

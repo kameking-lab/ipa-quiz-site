@@ -1,7 +1,7 @@
 import { test, expect, type APIRequestContext } from "./helpers/fixtures";
 
 async function pickQuestionUrl(request: APIRequestContext): Promise<string> {
-  const xml = await (await request.get("/sitemap/questions/0.xml")).text();
+  const xml = await (await request.get("/sitemap/questions/ip-1.xml")).text();
   const locs = [...xml.matchAll(/<loc>([^<]+\/q\/[^<]+)<\/loc>/g)].map((m) => m[1]);
   expect(locs.length).toBeGreaterThan(0);
   const recent = locs.find((url) => /\/q\/[^/]+\/(202[4-9]|20[3-9]\d)-/.test(url));

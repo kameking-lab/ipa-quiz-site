@@ -5,7 +5,7 @@ import { referralPracticeHref } from "@/lib/questions/referral-practice";
 import { Suspense } from "react";
 import { Denken3Practice, Denken3PracticeSelection, type PracticePeriod } from "./Denken3Practice";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { DENKEN3_QUESTIONS } from "@/data/questions/denken3";
 import { ExamYearArchiveLinks } from "@/components/seo/ExamYearArchiveLinks";
 import type { Session } from "@/lib/questions/types";

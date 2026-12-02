@@ -1,6 +1,6 @@
 import {CachedImage} from "@/mobile/shared/CachedImage";
 import {NativeQuestionGate} from "@/mobile/shared/NativeQuestionGate";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { electricalSubjectNames, type ElectricalNativeQuestion, type ElectricalNativeReaderConfig } from "@/lib/electrical/native-types";
 import { NativeAnswer } from "./NativeAnswer";
 

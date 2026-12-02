@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ActivitySummary } from "@/components/admin/ActivitySummary";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { Gauge, Lock, Shield, Trophy, Users } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import {

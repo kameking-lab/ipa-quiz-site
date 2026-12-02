@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from "@/components/navigation/IntentLink";
 import { KISHO_STUDY_QUESTIONS } from '@/lib/kisho-study';
 
 export const metadata = {

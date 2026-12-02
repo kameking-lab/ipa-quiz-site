@@ -1,4 +1,5 @@
 /// <reference types="vite/client" />
+import { questionSitemapChunks } from "@/lib/seo/question-sitemap-chunks";
 import { describe, expect, it } from "vitest";
 
 import { qualificationGroupPath } from "@/lib/qualifications/groups";
@@ -8,7 +9,6 @@ import { FP2_PRACTICAL_EDITIONS, getPracticalEdition as getFp2PracticalEdition }
 import { FP3_PRACTICAL_EDITIONS, getPracticalEdition as getFp3PracticalEdition } from "@/lib/fp3/practical";
 import {
   getSitemapQuestions,
-  getSitemapChunkCount,
   SITEMAP_CHUNK_SIZE,
 } from "@/lib/seo/sitemap-pagination";
 import {
@@ -36,7 +36,7 @@ const ALL_RENDERERS: ReadonlyArray<[string, () => string]> = [
   ["topics", renderTopicsSitemapXml],
   ["blog", renderBlogSitemapXml],
   ["books", renderBooksSitemapXml],
-  ["questions[0]", () => renderQuestionsSitemapChunkXml(0)],
+  ["questions[0]", () => renderQuestionsSitemapChunkXml(questionSitemapChunks()[0].id)],
 ];
 
 describe("sitemap XML well-formedness", () => {
@@ -112,15 +112,10 @@ describe("renderSitemapIndexXml", () => {
     }
   });
 
-  it("lists exactly one question chunk per getSitemapChunkCount()", () => {
-    const chunkLocs = indexLocs.filter((p) =>
-      /^\/sitemap\/questions\/\d+\.xml$/.test(p),
+  it("lists every qualification chunk once, in discovery order", () => {
+    expect(indexLocs.filter(path => path.startsWith("/sitemap/questions/"))).toEqual(
+      questionSitemapChunks().map(({ id }) => `/sitemap/questions/${id}`),
     );
-    const count = getSitemapChunkCount();
-    expect(chunkLocs.length).toBe(count);
-    for (let i = 0; i < count; i += 1) {
-      expect(chunkLocs).toContain(`/sitemap/questions/${i}.xml`);
-    }
   });
 
   it("excludes noindex category sitemaps (essays / success-stories)", () => {
@@ -169,7 +164,7 @@ describe("sitemap index ↔ 配信ルートの存在対応", () => {
     .map((r) => r.loc);
 
   function isQuestionChunk(loc: string): boolean {
-    return /^\/sitemap\/questions\/\d+\.xml$/.test(loc);
+    return /^\/sitemap\/questions\/[a-z0-9-]+-\d+\.xml$/.test(loc);
   }
 
   it("配信ルートを十分数検出している（空振り防止）", () => {
@@ -236,13 +231,13 @@ describe("renderMainSitemapXml route contract", () => {
     }
   });
 
-  it("stamps existing routes and omits lastmod for qualification groups without dates", () => {
-    const entries = [...renderMainSitemapXml().matchAll(/<url>[\s\S]*?<\/url>/g)];
-    expect(entries).toHaveLength(mainLocs.length);
-    const unstamped = entries.filter(([entry]) => !entry.includes("<lastmod>")).flatMap(([entry]) => locs(entry));
-    const groupPaths = getPublishedQualificationGroups().map(({ group }) => qualificationGroupPath(group.slug));
-    expect(groupPaths.length).toBeGreaterThan(0);
-    expect(unstamped.sort()).toEqual(groupPaths.sort());
+  it("omits dates without a content source, including the home and group pages", () => {
+    const xml = renderMainSitemapXml();
+    for (const url of [SITE_BASE_URL, ...getPublishedQualificationGroups().map(({group}) => SITE_BASE_URL + qualificationGroupPath(group.slug))]) {
+      const entry = xml.split("<url>").find(item => item.startsWith(`<loc>${url}</loc>`));
+      expect(entry).toBeDefined();
+      expect(entry).not.toContain("<lastmod>");
+    }
   });
 });
 
@@ -259,20 +254,18 @@ describe("renderBooksSitemapXml", () => {
     }
   });
 
-  it("stamps every entry with a lastmod", () => {
-    const urlCount = (xml.match(/<url>/g) ?? []).length;
-    const lastmodCount = (xml.match(/<lastmod>/g) ?? []).length;
-    expect(lastmodCount).toBe(urlCount);
+  it("does not date book reviews from unrelated question edits", () => {
+    expect(xml).not.toContain("<lastmod>");
   });
 });
 
 describe("renderQuestionsSitemapChunkXml pagination", () => {
   it("partitions all indexable questions across chunks without loss or overlap", () => {
-    const count = getSitemapChunkCount();
     const seen: string[] = [];
-    for (let i = 0; i < count; i += 1) {
-      const chunkLocs = locs(renderQuestionsSitemapChunkXml(i));
+    for (const { id, exam } of questionSitemapChunks()) {
+      const chunkLocs = locs(renderQuestionsSitemapChunkXml(id));
       expect(chunkLocs.length).toBeLessThanOrEqual(SITEMAP_CHUNK_SIZE);
+      expect(chunkLocs.every(path => path.startsWith(`/q/${exam}/`))).toBe(true);
       seen.push(...chunkLocs);
     }
     expect(seen.length).toBe(getSitemapQuestions().length);
@@ -281,7 +274,7 @@ describe("renderQuestionsSitemapChunkXml pagination", () => {
   });
 
   it("returns a well-formed but empty urlset for an out-of-range chunk", () => {
-    const xml = renderQuestionsSitemapChunkXml(getSitemapChunkCount());
+    const xml = renderQuestionsSitemapChunkXml("missing-1.xml");
     expect(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>')).toBe(true);
     expect(xml).toContain("<urlset");
     expect((xml.match(/<url>/g) ?? []).length).toBe(0);

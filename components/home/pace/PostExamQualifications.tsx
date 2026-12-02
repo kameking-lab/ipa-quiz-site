@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { ArrowRight } from "lucide-react";
 import type { HomeDirectoryItem } from "@/lib/home/home-directory";
 import type { PacePlan } from "@/lib/study-plan/pace";

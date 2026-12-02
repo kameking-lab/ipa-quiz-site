@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { ChevronRight } from "lucide-react";
 import { createHistoryStore } from "@/lib/storage/history";
 import type { ExamCode } from "@/lib/questions/types";

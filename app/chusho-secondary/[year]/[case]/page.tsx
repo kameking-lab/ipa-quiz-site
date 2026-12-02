@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { notFound } from "next/navigation";
 import { CaseSource } from "@/components/chusho-secondary/CaseSource";
 import { CHUSHO_SECONDARY_CASES, getChushoCase, chushoCasePath, chushoQuestionPath, INDEPENDENT_EXAMPLE_NOTICE } from "@/lib/chusho-secondary/data";

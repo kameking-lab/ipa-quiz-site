@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { FileEdit, ArrowRight } from "lucide-react";
 
 // 旗艦導線（IPA 論文対策）をホームの高オーソリティ面から一目で出すための

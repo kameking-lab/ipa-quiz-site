@@ -6,6 +6,7 @@ import { getHomeDirectory, type HomeDirectoryItem } from "@/lib/home/home-direct
 import { groupHomeDirectory } from "@/lib/home/grouped-directory";
 import { isIndexableCategoryCollection } from "@/lib/seo/collection-policy";
 import { getAvailableExams, getQuestionsByExamStrict, groupByCategory, groupByYearSeason } from "@/lib/seo/exam-meta";
+import { canonicalPresenceExam } from "@/lib/study-presence";
 import { SITE_BASE_URL } from "@/lib/seo/config";
 import type { ExamCode } from "@/lib/questions/types";
 
@@ -48,15 +49,30 @@ function examLinks(key: string, available: ReadonlySet<string>): SitemapExam | n
 }
 
 function QualificationRow({ item, available }: { item: HomeDirectoryItem; available: ReadonlySet<string> }) {
-  // A group parent links to its own page, which lists the members. Year and
-  // topic links only for a card whose page is the exam hub itself.
-  const isGroup = Boolean(item.children && item.children.length > 0);
-  const links = !isGroup && item.href === `/${item.key}` ? examLinks(item.key, available) : null;
+  const links = item.href === `/${item.key}` ? examLinks(item.key, available) : null;
+  const heading = <Link href={item.href} prefetch={false} className="inline-flex min-h-11 items-center font-semibold text-foreground hover:underline">
+    {item.name}
+  </Link>;
+  // Group and library hubs add a hop. Reuse the existing sitemap row to
+  // expose their year archives in HTML while keeping the directory collapsed.
+  const members = item.children ?? (links ? [] : [item]);
+  const extraYears = members.flatMap(member => {
+    const code = canonicalPresenceExam(member.key) ?? member.key;
+    if (!available.has(code)) return [];
+    return groupByYearSeason(getQuestionsByExamStrict(code as ExamCode)).map(year => ({
+      href: `/${code}/${year.key}`, label: `${member.name} ${year.label}`,
+    }));
+  });
   return (
     <li className="border-b border-border py-3 last:border-b-0">
-      <Link href={item.href} prefetch={false} className="inline-flex min-h-11 items-center font-semibold text-foreground hover:underline">
-        {item.name}
-      </Link>
+      {extraYears.length ? <details>
+        <summary className="cursor-pointer">{heading}</summary>
+        <ul aria-label={`${item.name}の年度`} className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-sm">
+          {extraYears.map(year => <li key={year.href}>
+            <Link href={year.href} prefetch={false} className="inline-flex min-h-11 items-center text-sky-700 hover:underline dark:text-sky-400">{year.label}</Link>
+          </li>)}
+        </ul>
+      </details> : heading}
       {links && links.years.length > 0 && (
         <ul aria-label={`${item.name}の年度`} className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-sm">
           {links.years.map((year) => (

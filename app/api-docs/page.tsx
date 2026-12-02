@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { ExternalLink, Key, Terminal } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";

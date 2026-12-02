@@ -1,6 +1,6 @@
 import { publicBlogDates, isBlogAdEligible } from "@/lib/blog/editorial";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { notFound } from "next/navigation";
 
 import { BlogMarkdown } from "@/components/blog/BlogMarkdown";

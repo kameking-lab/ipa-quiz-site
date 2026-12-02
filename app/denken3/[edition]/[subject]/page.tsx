@@ -1,7 +1,7 @@
 import { electricalSubjectMetadata, electricalSubjectNames } from "@/lib/electrical/paper-metadata";
 import { ElectricalPaperTrail } from "@/components/denken2/ElectricalPaperTrail";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { notFound } from "next/navigation";
 import { DENKEN3_NATIVE_SUBJECTS, denken3NativeQuestionPath, denken3NativeSittingLabel, denken3NativeSubjectPath, getDenken3NativePart } from "@/lib/denken3/native";
 

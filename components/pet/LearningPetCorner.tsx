@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
+import { QuizAction } from "@/components/navigation/QuizAction";
 import { examLabel } from "@/lib/utils";
 import { LS_KEYS } from "@/lib/storage/keys";
 import { petArtFor, petPortraitFor, petPathArtFor, type PetPose } from "@/lib/pet/v1/art";
@@ -159,7 +160,9 @@ export function LearningPetCorner({ qualificationId, questionId, suppliedView, i
         </> : null}
       </div>
     </div>
-    <div className={styles.actions}>{!profile && view.status === "ready" ? <><Link prefetch={false} className={`${styles.button} ${styles.primary}`} href={studyHref}>この子と始める</Link><Link prefetch={false} className={styles.button} href="/#choose-qualification">資格を選ぶ</Link></> : <>
+    <div className={styles.actions}>{!profile && view.status === "ready" ? <>{questionId
+      ? <QuizAction className={`${styles.button} ${styles.primary}`} href={studyHref}>この子と始める</QuizAction>
+      : <Link prefetch={false} className={`${styles.button} ${styles.primary}`} href={studyHref}>この子と始める</Link>}<Link prefetch={false} className={styles.button} href="/#choose-qualification">資格を選ぶ</Link></> : <>
       {roomSeat ? <Link prefetch={false} className={`${styles.button} ${styles.primary}`} href={nextAction?.href ?? studyHref}>{nextAction?.action ?? "学習の続きを解く"}</Link> : <button type="button" className={styles.button} disabled={view.status !== "ready"} onClick={() => { stop(); setManual(true); setPose("rest"); setCaption("のんびり、ひと休み。"); timer.current = setTimeout(stop, 6000); }}>ひと休み</button>}
       <button type="button" ref={detailsButton} className={`${styles.button} ${styles.primary}`} disabled={view.status !== "ready"} onClick={openCare}>{newStage ? `${PET_STAGE_LABELS[newStage]}の姿を見る` : <>育成を見る{profile && profile.unlockedStages.length > 1 ? <span className={styles.looks}>姿{profile.unlockedStages.length}種類</span> : null}</>}</button>
       {!roomSeat ? <button type="button" className={styles.button} aria-pressed={paused} onClick={() => preferences(false, !paused)}>{paused ? "動きを許可" : "動きを止める"}</button> : null}</>}</div>
@@ -171,6 +174,6 @@ export function LearningPetCorner({ qualificationId, questionId, suppliedView, i
       <img src={petArtFor(selectedQualification ?? null, stage, pop.pose)} alt="" width={40} height={40} decoding="async" />
       <span>{pop.unlock ?? popText}</span>
     </div> : null}
-    {detailsOwner !== null ? <PetCareSheet key={`${detailsOwner}:${selectedQualification}`} document={view.document?.ownerScope === detailsOwner ? view.document : null} qualificationId={selectedQualification} initialAppearanceOpen={openAppearance} allowMotion={!paused && !reduced && pageVisible} returnFocus={() => detailsButton.current?.focus()} onClose={() => { setDetailsOwner(null); stop(); }} onPose={(nextPose, text, careQualification) => { stop(); if (careQualification !== selectedQualification || !text) { setCaption(null); return; } setManual(true); setPose(nextPose); setCaption(text); timer.current = setTimeout(stop, 6000); }} /> : null}
+    {detailsOwner !== null ? <PetCareSheet fromQuestion={Boolean(questionId)} key={`${detailsOwner}:${selectedQualification}`} document={view.document?.ownerScope === detailsOwner ? view.document : null} qualificationId={selectedQualification} initialAppearanceOpen={openAppearance} allowMotion={!paused && !reduced && pageVisible} returnFocus={() => detailsButton.current?.focus()} onClose={() => { setDetailsOwner(null); stop(); }} onPose={(nextPose, text, careQualification) => { stop(); if (careQualification !== selectedQualification || !text) { setCaption(null); return; } setManual(true); setPose(nextPose); setCaption(text); timer.current = setTimeout(stop, 6000); }} /> : null}
   </section>;
 }

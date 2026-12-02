@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 
 export function QualificationGroupOptions({ name, selectLabel, options, backHref, backLabel }: {
   name: string;

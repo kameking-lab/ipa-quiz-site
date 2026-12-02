@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState, type ReactNode } from "react";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import type { ChoiceKey, Question } from "@/lib/questions/types";
 import { QuestionCard } from "@/components/quiz/QuestionCard";
 import { ChoiceButton } from "@/components/quiz/ChoiceButton";

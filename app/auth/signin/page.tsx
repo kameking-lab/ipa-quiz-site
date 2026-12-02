@@ -1,6 +1,6 @@
 import {NativeSignInBoundary} from "@/mobile/src/NativeSignInBoundary";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { auth } from "@/lib/auth";
 import { authConfig } from "@/lib/auth/config";
 import { redirect } from "next/navigation";

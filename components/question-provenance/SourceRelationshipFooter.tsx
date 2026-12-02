@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 
 /** Shared footer has no question/exam context: keep the source line generic and short. */
 export function SourceRelationshipFooter() {

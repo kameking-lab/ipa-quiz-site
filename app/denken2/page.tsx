@@ -4,7 +4,7 @@ import { withCanonicalSocialMetadata } from "@/lib/seo/page-metadata";
 import { TsuginoWelcome } from "@/components/analytics/TsuginoWelcome";
 import { referralPracticeHref } from "@/lib/questions/referral-practice";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { ArrowRight, BookOpenCheck } from "lucide-react";
 import { SECONDARY_QUESTIONS } from "@/lib/denken2/secondary";
 import { DENKEN2_QUESTIONS } from "@/data/questions/denken2";

@@ -3,7 +3,7 @@ import { useNativeQuestionGrant, NativeAccessState } from "@/mobile/shared/Nativ
 import { isAcceptedAnswer, formatAcceptedAnswers, getChoiceKeys } from "@/lib/questions/answers";
 
 import * as React from "react";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import type { ChoiceKey } from "@/lib/questions/types";
 import { createHistoryStore } from "@/lib/storage/history";
 import {

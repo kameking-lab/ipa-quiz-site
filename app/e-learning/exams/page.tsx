@@ -1,5 +1,5 @@
 import { withCanonicalSocialMetadata } from "@/lib/seo/page-metadata";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { referralRedirectHref } from "@/lib/analytics/referral-query";
 import type { Metadata } from "next";
 import { getPublishedQualificationGroups } from "@/lib/qualifications/published-groups";

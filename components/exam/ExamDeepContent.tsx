@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { ArrowRight, BookOpenCheck, Layers } from "lucide-react";
 
 import type { ExamCode } from "@/lib/questions/types";

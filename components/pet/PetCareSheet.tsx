@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { QuizAction } from "@/components/navigation/QuizAction";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import type { PetProfileDocument } from "@/lib/pet/v1/profile";
 import { PET_BACKUP_MAX_BYTES } from "@/lib/pet/v1/profile";
@@ -21,8 +22,9 @@ import { PetStageProgress } from "./PetStageProgress";
 
 const STAGE_NAMES = { puppy: "こいぬ", partner: "学習の相棒", expert: "専門家" } as const;
 
-export default function PetCareSheet({ document: doc, qualificationId, initialAppearanceOpen = false, initialSettingsOpen = false, motionPaused, onMotionChange, allowMotion = true, onClose, returnFocus, onPose, appearanceAction }: {
+export default function PetCareSheet({ document: doc, qualificationId, fromQuestion = false, initialAppearanceOpen = false, initialSettingsOpen = false, motionPaused, onMotionChange, allowMotion = true, onClose, returnFocus, onPose, appearanceAction }: {
   document: PetProfileDocument | null; qualificationId?: string; onClose(): void;
+  fromQuestion?: boolean;
   initialAppearanceOpen?: boolean;
   initialSettingsOpen?: boolean;
   motionPaused?: boolean;
@@ -122,7 +124,9 @@ export default function PetCareSheet({ document: doc, qualificationId, initialAp
             {meal ? <button type="button" className={styles.treat} disabled={busy} onClick={() => care({ type: "feed", rewardId: meal.rewardId })}><span aria-hidden="true" className={styles.emoji}>🍖</span>ごほうびごはんを食べる</button> : null}
           </div></section>
           <button type="button" className={styles.done} disabled={busy} onClick={onClose}>学習へ戻る</button>
-          {nextAction ? <Link prefetch={false} className={styles.nextAction} href={nextAction.href}>{nextAction.action} ›</Link> : null}
+          {nextAction && (fromQuestion
+            ? <QuizAction className={styles.nextAction} href={nextAction.href}>{nextAction.action} ›</QuizAction>
+            : <Link prefetch={false} className={styles.nextAction} href={nextAction.href}>{nextAction.action} ›</Link>)}
           <details open={sections.appearance} onToggle={event => toggleSection("appearance", event.currentTarget.open)}><summary>姿</summary>
             <div className={styles.tiles}>{(["puppy", "partner", "expert"] as const).map(stage => { const open = profile.unlockedStages.includes(stage); return <button type="button" key={stage} className={styles.tile} disabled={busy || !open} aria-pressed={profile.selectedStage === stage} onClick={() => care({ type: "stage", stage })}>
               {open ? <>

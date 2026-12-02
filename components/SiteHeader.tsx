@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { usePathname } from "next/navigation";
 import { Menu } from "lucide-react";
 import { SiteLogo } from "./SiteLogo";

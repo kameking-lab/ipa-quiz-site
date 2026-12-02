@@ -2,7 +2,7 @@
 
 import { AnswerStudyShare, useAnswerStudyMoment } from "@/components/StudyAchievements";
 import { libraryQuestionSharePath, questionShareTitle } from "@/lib/sharing/links";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { useQuestionActivity } from "@/lib/study-plan/use-question-activity";
 import { createHistoryStore } from "@/lib/storage/history";
 import { WeakMark } from "@/components/quiz/WeakMark";
