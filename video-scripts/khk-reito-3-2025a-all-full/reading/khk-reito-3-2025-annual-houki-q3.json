@@ -39,7 +39,7 @@
     "answer_official_label": "2"
   },
   "ask": {
-    "text": "都道府県知事等の高圧ガス製造の許可を受けなければならない者を一つ選んでください。",
+    "text": "高圧ガスの製造で都道府県知事等の許可を受けなければならない者の組を、1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -166,7 +166,7 @@
       "id": "ask",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "都道府県知事等の高圧ガス製造の許可を受けなければならない者を一つ選んでください。",
+      "say": "高圧ガスの製造で都道府県知事等の許可を受けなければならない者の組を、1つ選んでください。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -187,7 +187,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "選択肢2番は「記述ロ」でした。認定指定設備は、指定設備のうち所定の認定を受けたものです。記述イは「1日の冷凍能力が300トンである認定指定設備のみを使用して、冷凍のため高圧ガスの製造をしようとする者」という内容でした。該当しません。認定指定設備のみの製造には許可対象からの除外がある。記述ロは「アンモニアを冷媒ガスとする1日の冷凍能力が50トンである製造設備のみを使用して、冷凍のため高圧ガスの製造をしようとする者」という内容でした。該当します。アンモニア50トンは許可を要する。記述ハは「のみを使用して、冷凍のため高圧ガスの製造をしようとする者」という内容でした。該当しません。フルオロカーボン40トンという条件だけで一律に許可対象とはならず、不活性ガスでは50トンの基準がある。",
+      "say": "認定指定設備は、指定設備のうち所定の認定を受けたものです。イは、1日の冷凍能力が300トンである認定指定設備のみを使用して、冷凍のため高圧ガスの製造をしようとする者という記述でした。該当しません。認定指定設備のみの製造には許可対象からの除外がある。ロは、アンモニアを冷媒ガスとする1日の冷凍能力が50トンである製造設備のみを使用して、冷凍のため高圧ガスの製造をしようとする者という記述でした。該当します。アンモニア50トンは許可を要する。ハは、のみを使用して、冷凍のため高圧ガスの製造をしようとする者という記述でした。該当しません。フルオロカーボン40トンという条件だけで一律に許可対象とはならず、不活性ガスでは50トンの基準がある。2番の記述ロが、正しい記述の組合せです。1番の記述イと、4番の記述イ、記述ロはいずれも、記述イを含むので外れます。3番の記述ハは、記述ハを含むので外れます。5番の記述イ、記述ロ、記述ハは、記述イ、記述ハを含むので外れます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -212,7 +212,7 @@
       "verdict": "incorrect",
       "judgement_span": "イ",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -228,7 +228,7 @@
       "verdict": "incorrect",
       "judgement_span": "ハ",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -236,7 +236,7 @@
       "verdict": "incorrect",
       "judgement_span": "イ、ロ",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -244,7 +244,7 @@
       "verdict": "incorrect",
       "judgement_span": "イ、ロ、ハ",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     }
   ],

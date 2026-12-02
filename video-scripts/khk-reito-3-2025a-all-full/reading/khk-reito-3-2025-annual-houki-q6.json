@@ -41,7 +41,7 @@
     "answer_official_label": "1"
   },
   "ask": {
-    "text": "容器保安規則について、正しいものを一つ選んでください。",
+    "text": "容器保安規則で、再充塡禁止容器を除く冷媒補充用容器について、正しい記述の組合せを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -192,7 +192,7 @@
       "id": "ask",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "容器保安規則について、正しいものを一つ選んでください。",
+      "say": "容器保安規則で、再充塡禁止容器を除く冷媒補充用容器について、正しい記述の組合せを1つ選んでください。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -213,7 +213,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "選択肢1番は「記述イ」でした。充塡は、容器の中にガスを詰めることです。記述イは「容器に充塡することができる液化フルオロカーボン32の質量は、次の算式で表される」という内容でした。正しいです。容器に充塡できる液化ガスの質量は、容器の内容積をガスごとの所定の定数で割って求めます。記述ロは「容器の外面の塗色は高圧ガスの種類に応じて定められており、液化アンモニアの容器の場合は、ねずみ色である」という内容でした。誤りです。液化アンモニアの容器の外面は白色です。記述ハは「容器検査に合格した容器に刻印をすべき事項の一つに、その容器が受けるべき次回の容器再検査の年月がある」という内容でした。誤りです。一般の容器検査合格時に、次回の再検査年月まで刻印するという説明は当たりません。",
+      "say": "充塡は、容器の中にガスを詰めることです。イは、容器に充塡することができる液化フルオロカーボン32の質量は、容器の内容積を所定の定数で割って求めるという記述でした。正しいです。容器に充塡できる液化ガスの質量は、容器の内容積をガスごとの所定の定数で割って求めます。ロは、容器の外面の塗色は高圧ガスの種類に応じて定められており、液化アンモニアの容器の場合は、ねずみ色であるという記述でした。誤りです。液化アンモニアの容器の外面は白色です。ハは、容器検査に合格した容器に刻印をすべき事項の一つに、その容器が受けるべき次回の容器再検査の年月があるという記述でした。誤りです。一般の容器検査合格時に、次回の再検査年月まで刻印するという説明は当たりません。1番の記述イが、正しい記述の組合せです。2番の記述ハは、記述ハを含むので外れます。3番の記述イ、記述ロは、記述ロを含むので外れます。4番の記述ロ、記述ハと、5番の記述イ、記述ロ、記述ハはいずれも、記述ロ、記述ハを含むので外れます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -246,7 +246,7 @@
       "verdict": "incorrect",
       "judgement_span": "ハ",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -254,7 +254,7 @@
       "verdict": "incorrect",
       "judgement_span": "イ、ロ",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -262,7 +262,7 @@
       "verdict": "incorrect",
       "judgement_span": "ロ、ハ",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -270,7 +270,7 @@
       "verdict": "incorrect",
       "judgement_span": "イ、ロ、ハ",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     }
   ],
@@ -284,6 +284,21 @@
       "literal": "/",
       "meaning": "除算・比・組合せ",
       "reading": "と"
+    },
+    {
+      "literal": "Ｇ",
+      "meaning": "液化フルオロカーボン32の質量",
+      "reading": "ジー"
+    },
+    {
+      "literal": "Ｖ",
+      "meaning": "容器の内容積",
+      "reading": "ブイ"
+    },
+    {
+      "literal": "Ｃ",
+      "meaning": "容器保安規則で定める定数または数値",
+      "reading": "シー"
     }
   ],
   "visuals": [
