@@ -1,0 +1,270 @@
+{
+  "question_id": "plant-haikan1-2023-late-gakka-b-022",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-2-B47-%E9%85%8D%E7%AE%A1%EF%BC%88%E3%83%97%E3%83%A9%E3%83%B3%E3%83%88%E9%85%8D%E7%AE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=7",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-2-B47-%E9%85%8D%E7%AE%A1%EF%BC%88%E3%83%97%E3%83%A9%E3%83%B3%E3%83%88%E9%85%8D%E7%AE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-%EF%BC%91%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "title": "問47。プレハブ工事の人員計画。",
+  "original": {
+    "prompt": "配管のプレハブ工事の計画において、配管工の人数を算出するのに必要のないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "サイズ別の配管長さ"
+      },
+      {
+        "label_official": "ロ",
+        "text": "アイソメ図面の合計枚数"
+      },
+      {
+        "label_official": "ハ",
+        "text": "配管溶接継手の箇所数"
+      },
+      {
+        "label_official": "ニ",
+        "text": "配管の合計トン数"
+      }
+    ],
+    "answer_official_label": "ロ",
+    "question_official_label": "B群 22"
+  },
+  "ask": {
+    "text": "配管プレハブ工事で必要な配管工の人数を算出するのに不要な情報を1つ選ぶ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q47.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問47。プレハブ工事の人員計画。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q47.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "配管のプレハブ工事の計画において、配管工の人数を算出するのに必要のないものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q47.choice1",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。サイズ別の配管長さ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q47.choice2",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。アイソメ図面の合計枚数。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q47.choice3",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。配管溶接継手の箇所数。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q47.choice4",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。配管の合計トン数。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q47.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "配管プレハブ工事で必要な配管工の人数を算出するのに不要な情報を1つ選ぶ。",
+      "transform_codes": [
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q47.reveal",
+      "role": "reveal",
+      "source_ref": "choices[ロ]",
+      "say": "正解は、ロ。図面を数えた枚数。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q47.axis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "必要人数は管材の長さ、重量や接合箇所などの施工量から見積もる。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q47.reason2",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。要点は、図面を数えた枚数。図面の枚数だけでは実際の配管量や継手数が分からず、人数算出に必要な施工量の指標とはなりません。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q47.reason1",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。要点は、管径別の施工延長。管径別の施工量が分かり、必要な作業量を見積もる情報になります。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q47.reason3",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。要点は、溶接する箇所の数。溶接を行う箇所数は作業量の算定に関わります。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q47.reason4",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。要点は、扱う管材の重量。取り扱う配管の重量は施工量を把握する情報になります。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q47.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "資料の量と現場作業の量を区別する。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "サイズ別の配管長さ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q47.reason1"
+      ]
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "correct",
+      "judgement_span": "アイソメ図面の合計枚数",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q47.reason2"
+      ]
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "配管溶接継手の箇所数",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q47.reason3"
+      ]
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "配管の合計トン数",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q47.reason4"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "プレハブ工事の人員計画",
+      "rows": [
+        [
+          "サイズ別の配管長さ",
+          "管径別の施工延長"
+        ],
+        [
+          "アイソメ図面の合計枚数",
+          "図面を数えた枚数"
+        ],
+        [
+          "配管溶接継手の箇所数",
+          "溶接する箇所の数"
+        ],
+        [
+          "配管の合計トン数",
+          "扱う管材の重量"
+        ]
+      ],
+      "caption": "必要人数は管材の長さ・重量や接合箇所などの施工量から見積もる。",
+      "after_segment": [
+        "q47.axis",
+        "q47.reason2",
+        "q47.reason1",
+        "q47.reason3",
+        "q47.reason4",
+        "q47.summary"
+      ],
+      "progressive": false
+    }
+  ]
+}

@@ -1,0 +1,317 @@
+{
+  "question_id": "plant-haikan1-2023-late-gakka-b-006",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-2-B47-%E9%85%8D%E7%AE%A1%EF%BC%88%E3%83%97%E3%83%A9%E3%83%B3%E3%83%88%E9%85%8D%E7%AE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=4",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-2-B47-%E9%85%8D%E7%AE%A1%EF%BC%88%E3%83%97%E3%83%A9%E3%83%B3%E3%83%88%E9%85%8D%E7%AE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-%EF%BC%91%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "title": "問31。管内流量と流速。",
+  "original": {
+    "prompt": "給水管の流速をVm/s、流量をQm³/s、管の断面積をAm²で表すとき、それらの関係を示す式として、正しいものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "Q＝A/V"
+      },
+      {
+        "label_official": "ロ",
+        "text": "V＝Q/A"
+      },
+      {
+        "label_official": "ハ",
+        "text": "Q＝AV²"
+      },
+      {
+        "label_official": "ニ",
+        "text": "V＝QA"
+      }
+    ],
+    "answer_official_label": "ロ",
+    "question_official_label": "B群 6"
+  },
+  "ask": {
+    "text": "流速をV、体積流量をQ、管断面積をAとするとき、正しい式を1つ選ぶ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q31.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問31。管内流量と流速。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q31.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "給水管の流速をブイ、単位はメートル毎秒、流量をキュー、単位は立方メートル毎秒、管の断面積をエー、単位は平方メートルで表します。正しい関係式を一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q31.choice1",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。キューはエー割るブイ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q31.choice2",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。ブイはキュー割るエー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q31.choice3",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。キューはエー掛けるブイの二乗。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q31.choice4",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。ブイはキュー掛けるエー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q31.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "流速をブイ、体積流量をキュー、管断面積をエーとするとき、正しい式を1つ選ぶ。",
+      "transform_codes": [
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q31.reveal",
+      "role": "reveal",
+      "source_ref": "choices[ロ]",
+      "say": "正解は、ロ。流量を断面積で割る。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q31.axis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "一秒間に進む距離に管断面積を掛けると、一秒間に通る体積になる。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q31.reason2",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。要点は、流量を断面積で割る。キューは、エー掛けるブイです。両辺をエーで割ると、ブイはキュー割るエーになります。立方メートル毎秒を平方メートルで割るので、単位はメートル毎秒です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q31.reason1",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。要点は、断面積を流速で割る。体積流量は断面積と流速の積なので、断面積を流速で割る式は違います。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q31.reason3",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。要点は、流速を二乗する。流量は流速に比例するので、流速を二乗する必要はありません。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q31.reason4",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。要点は、流量と断面積を掛ける。流量を断面積で割ると流速が出ます。掛け算ではありません。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q31.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "流量を断面積で割った単位は毎秒メートルになる。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "Q＝A/V",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q31.reason1"
+      ]
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "correct",
+      "judgement_span": "V＝Q/A",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q31.reason2"
+      ]
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "Q＝AV²",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q31.reason3"
+      ]
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "V＝QA",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q31.reason4"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Q",
+      "meaning": "体積流量",
+      "reading": "キュー"
+    },
+    {
+      "literal": "A",
+      "meaning": "管断面積",
+      "reading": "エー"
+    },
+    {
+      "literal": "V",
+      "meaning": "断面平均流速",
+      "reading": "ブイ"
+    },
+    {
+      "literal": "Vm",
+      "meaning": "本文または選択肢に記載された用語の表記",
+      "reading": "ブイエム"
+    },
+    {
+      "literal": "s",
+      "meaning": "本文の英字ラベルまたは変数",
+      "reading": "エス"
+    },
+    {
+      "literal": "Qm",
+      "meaning": "本文または選択肢に記載された用語の表記",
+      "reading": "キューエム"
+    },
+    {
+      "literal": "Am",
+      "meaning": "本文または選択肢に記載された用語の表記",
+      "reading": "エーエム"
+    },
+    {
+      "literal": "AV",
+      "meaning": "本文または選択肢に記載された用語の表記",
+      "reading": "エーブイ"
+    },
+    {
+      "literal": "QA",
+      "meaning": "本文または選択肢に記載された用語の表記",
+      "reading": "キューエー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "流量式の組み立て",
+      "rows": [
+        [
+          "断面積",
+          "A 平方メートル"
+        ],
+        [
+          "1秒で進む距離",
+          "V メートル"
+        ],
+        [
+          "1秒で通る体積",
+          "A × V 立方メートル"
+        ],
+        [
+          "流速の式",
+          "V = Q ÷ A"
+        ]
+      ],
+      "caption": "断面積と流速を掛けて流量を求め、両辺を断面積で割る。",
+      "after_segment": [
+        "q31.axis",
+        "q31.reason2",
+        "q31.reason1",
+        "q31.reason3",
+        "q31.reason4",
+        "q31.summary"
+      ],
+      "progressive": false
+    }
+  ]
+}
