@@ -128,17 +128,50 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは「ダブリューエフエー、Work Flow Architecture」でした。業務の流れを表すという目的に合うのはダブリューエフエー。シーアールユーディー図はデータへの作成、参照、更新、削除という操作の対応、イーひく、アール図はエンティティとその関連を表すもので、業務の流れそのものとは区別します。",
+      "say": "エのダブリューエフエーは、仕事がどんな順序で進み、担当がどう移るかを図にする方法です。申請のあとに承認が来る、といった流れを表せます。",
       "transform_codes": [
         "format"
       ],
       "choice_label": "エ"
     },
     {
+      "id": "pol07-ア",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アのシーアールユーディー図は、データを作る、読む、更新する、削除する操作の対応を示します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "pol07-イ",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イのディーエムエムは、中央のテーマに結びつく考えをマスに展開する方法です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "pol07-ウ",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウのイーアール図は、顧客と注文のように、データが表す対象と対象の関係を示します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
       "id": "s10",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "シーアールユーディー図はデータと操作の対応を、イーアール図はデータの対象と関連を表します。",
+      "say": "図の名前が似ていても、表したいものが仕事の順序なのか、データの関係なのかで見分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -149,24 +182,24 @@
       "verdict": "incorrect",
       "judgement_span": "CRUD図",
       "error_span": "CRUD図",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s09"
+      "reason_mode": "brief",
+      "covered_by": "pol07-ア"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "DMM（Diamond Mandala Matrix）",
       "error_span": "DMM（Diamond Mandala Matrix）",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s09"
+      "reason_mode": "brief",
+      "covered_by": "pol07-イ"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "E-R図",
       "error_span": "E-R図",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s09"
+      "reason_mode": "brief",
+      "covered_by": "pol07-ウ"
     },
     {
       "choice_label": "エ",
@@ -212,6 +245,11 @@
       "literal": "WFA",
       "meaning": "英字の略語・変数・ラベル",
       "reading": "ダブリューエフエー"
+    },
+    {
+      "literal": "E-R図",
+      "meaning": "データが表す対象と対象の関係を示す図",
+      "reading": "イーアール図"
     }
   ]
 }

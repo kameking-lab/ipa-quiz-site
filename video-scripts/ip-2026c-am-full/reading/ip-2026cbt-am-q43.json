@@ -29,7 +29,7 @@
     "answer_official_label": "イ"
   },
   "ask": {
-    "text": "このアプリケーションの開発モデルとして、最も適切なのはどれですか。",
+    "text": "短い期間で開発と公開を繰り返すアプリケーションに最も適切な開発モデルはどれですか。",
     "direction": "correct",
     "selection": "one"
   },
@@ -96,7 +96,7 @@
       "id": "s07",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "このアプリケーションの開発モデルとして、最も適切なのはどれですか。",
+      "say": "短い期間で開発と公開を繰り返すアプリケーションに最も適切な開発モデルはどれですか。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "短い期間で開発とリリースを繰り返し、要求の一覧に優先順位を付けて取り込む進め方はアジャイル。",
+      "say": "イのアジャイルは、短い期間に小さな機能を作り、公開して反応を確かめる進め方です。次に作る機能は、要求の優先順位を見直して決めます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -124,7 +124,7 @@
       "id": "s10",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "DevOpsは開発と運用の連携を重視する考え方で、問題文が問う開発モデルとは区別します。",
+      "say": "アのデブオプスは、開発と運用の担当が協力し、変更を届けやすくする考え方です。ウのウォーターフォールは、設計、製作、試験のように工程を順に進めます。エのリバースエンジニアリングは、すでにある製品を調べて仕組みを読み解くことです。改善を短いサイクルで繰り返すかが、開発モデルを見分ける手掛かりです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -135,8 +135,8 @@
       "verdict": "incorrect",
       "judgement_span": "DevOps",
       "error_span": "DevOps",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s09"
+      "reason_mode": "brief",
+      "covered_by": "s10"
     },
     {
       "choice_label": "イ",
@@ -151,16 +151,23 @@
       "verdict": "incorrect",
       "judgement_span": "ウォーターフォール",
       "error_span": "ウォーターフォール",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s09"
+      "reason_mode": "brief",
+      "covered_by": "s10"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "リバースエンジニアリング",
       "error_span": "リバースエンジニアリング",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s09"
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "DevOps",
+      "meaning": "開発と運用が協力して変更を届ける考え方",
+      "reading": "デブオプス"
     }
   ]
 }

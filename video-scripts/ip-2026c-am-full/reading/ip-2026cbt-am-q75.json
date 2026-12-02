@@ -29,7 +29,7 @@
     "answer_official_label": "エ"
   },
   "ask": {
-    "text": "電子メールの宛先入力におけるビーシーシー欄に関する記述のうち、適切なものはどれですか。",
+    "text": "電子メールの宛先にBccを使うとき、適切な説明はどれですか。",
     "direction": "correct",
     "selection": "one"
   },
@@ -103,7 +103,7 @@
       "id": "s07",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "電子メールの宛先入力におけるビーシーシー欄に関する記述のうち、適切なものはどれですか。",
+      "say": "電子メールの宛先にビーシーシーを使うとき、適切な説明はどれですか。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -125,7 +125,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "ビーシーシーは、その宛先をほかの受信者に知らせず送るための欄。ToやCcの受信者からビーシーシーのアドレスは見えないが、ビーシーシーの受信者には通常To、Ccが見える。",
+      "say": "エは、トゥーやシーシーで受け取る人に、ビーシーシーの宛先は通知されないという説明です。ビーシーシーは、他の受信者に宛先を知らせずに同じメールを送る欄です。",
       "transform_codes": [
         "format"
       ],
@@ -135,7 +135,7 @@
       "id": "s10",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "暗号化や添付ファイル削除の機能ではありません。",
+      "say": "アは、ビーシーシーで受け取る人に、トゥーやシーシーの宛先が見えないという説明です。隠れるのはビーシーシーに入れた宛先です。イとウはまとめて確認します。イは自動暗号化、ウは添付ファイルを削除するとしています。どちらも宛先の表示とは別の機能です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -146,24 +146,24 @@
       "verdict": "incorrect",
       "judgement_span": "Bcc欄に入力したメールアドレスには，To欄やCc欄に入力したメールアドレスは通知されない。",
       "error_span": "Bcc欄に入力したメールアドレスには，To欄やCc欄に入力したメールアドレスは通知されない。",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s09"
+      "reason_mode": "brief",
+      "covered_by": "s10"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "Bcc欄に入力したメールアドレスには，自動的に暗号化された電子メールが送信される。",
       "error_span": "Bcc欄に入力したメールアドレスには，自動的に暗号化された電子メールが送信される。",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s09"
+      "reason_mode": "brief",
+      "covered_by": "s10"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "Bcc欄に入力したメールアドレスには，添付ファイルが削除された電子メールが送信される。",
       "error_span": "Bcc欄に入力したメールアドレスには，添付ファイルが削除された電子メールが送信される。",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s09"
+      "reason_mode": "brief",
+      "covered_by": "s10"
     },
     {
       "choice_label": "エ",
@@ -179,6 +179,16 @@
       "literal": "Bcc",
       "meaning": "略語・単位の読み",
       "reading": "ビーシーシー"
+    },
+    {
+      "literal": "To",
+      "meaning": "主な宛先欄",
+      "reading": "トゥー"
+    },
+    {
+      "literal": "Cc",
+      "meaning": "控えを送る宛先欄",
+      "reading": "シーシー"
     }
   ]
 }

@@ -121,17 +121,50 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "エーエスピーはApplication Service Providerで、サーバ上のアプリケーションをネットワーク経由で利用者に提供します。",
+      "say": "アのエーエスピーは、提供者のサーバーにある業務用アプリを、利用者がネットワーク経由で使えるようにするサービスです。",
       "transform_codes": [
         "format"
       ],
       "choice_label": "ア"
     },
     {
+      "id": "pol07-イ",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イのアイエスピーは、利用者をインターネットにつなぐ事業者です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "pol07-ウ",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウのアウトソーシングは、自社の仕事の一部を外部に任せることです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "pol07-エ",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エのデータウェアハウスは、分析のためにデータを集めて保存する仕組みです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
       "id": "s10",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "アイエスピーはインターネット接続サービスの提供者であり、アプリケーションの提供という問題文の中心とは異なります。",
+      "say": "提供するものが、インターネットへの接続なのか、接続先で使うアプリなのかを確認します。",
       "transform_codes": [
         "format"
       ],
@@ -152,24 +185,24 @@
       "verdict": "incorrect",
       "judgement_span": "ISP",
       "error_span": "ISP",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s09"
+      "reason_mode": "brief",
+      "covered_by": "pol07-イ"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "アウトソーシング",
       "error_span": "アウトソーシング",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s09"
+      "reason_mode": "brief",
+      "covered_by": "pol07-ウ"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "データウェアハウス",
       "error_span": "データウェアハウス",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s09"
+      "reason_mode": "brief",
+      "covered_by": "pol07-エ"
     }
   ],
   "symbols": [

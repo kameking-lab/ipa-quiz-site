@@ -120,17 +120,50 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは「全ての成果物を作成するための作業を階層的に分解して記載したものである」でした。ダブリュービーエスはWork Breakdown Structureで、成果物を作るために必要な作業を階層的に分解します。",
+      "say": "ウは、すべての成果物を作るために必要な作業を、階層に分けて書くという説明です。ダブリュービーエスでは、作業を大きなまとまりから小さな単位へ分け、仕事の抜けを防ぎます。",
       "transform_codes": [
         "format"
       ],
       "choice_label": "ウ"
     },
     {
+      "id": "pol07-ア",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、遅れると全体の納期も遅れる作業だけを並べる説明です。作業を洗い出す段階では、それ以外の仕事も含めます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "pol07-イ",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、主要な成果物の開始日と終了日を記す予定表の説明です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "pol07-エ",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、使用するツールの一覧です。必要な作業を分解した構成表ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
       "id": "s10",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "作業の抜けを防ぎ、担当、工数、日程を検討する土台となるもので、日程表やツール一覧そのものではありません。",
+      "say": "仕事を洗い出す表か、仕事の順序や予定日を管理する表かを区別します。",
       "transform_codes": [
         "format"
       ],
@@ -143,16 +176,16 @@
       "verdict": "incorrect",
       "judgement_span": "クリティカルパス上の作業を記載したものである。",
       "error_span": "クリティカルパス上の作業を記載したものである。",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s09"
+      "reason_mode": "brief",
+      "covered_by": "pol07-ア"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "主要な成果物に関する予定開始日と予定終了日を記載したものである。",
       "error_span": "主要な成果物に関する予定開始日と予定終了日を記載したものである。",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s09"
+      "reason_mode": "brief",
+      "covered_by": "pol07-イ"
     },
     {
       "choice_label": "ウ",
@@ -167,8 +200,8 @@
       "verdict": "incorrect",
       "judgement_span": "プロジェクトで使用するツールを記載したものである。",
       "error_span": "プロジェクトで使用するツールを記載したものである。",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s09"
+      "reason_mode": "brief",
+      "covered_by": "pol07-エ"
     }
   ],
   "symbols": [

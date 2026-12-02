@@ -124,17 +124,50 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは「企業の業務に、従業員が私物の携帯情報端末を許可を得た上で利用すること」でした。ビーワイオーディーはBring Your Own Deviceの略で、私物の端末を業務に利用すること。",
+      "say": "アは、従業員が許可を得て私物の端末を業務に使うという説明です。ビーワイオーディーでは、会社が利用ルールを決め、従業員は自分のスマートフォンなどを仕事に使います。",
       "transform_codes": [
         "format"
       ],
       "choice_label": "ア"
     },
     {
+      "id": "pol07-イ",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、ソフトウェアのロボットで定型作業を効率化する説明です。これはアールピーエーで、端末の持ち主を表す言葉ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "pol07-ウ",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、業務の流れを調べ、改善を続けるという説明です。注目しているのは仕事の手順です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "pol07-エ",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、仕事の流れそのものを根本から組み直す説明です。これはビーピーアールです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
       "id": "s10",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "ソフトウェアロボットによる定型作業の自動化はアールピーエー、業務の抜本的な再設計はビーピーアールに当たります。",
+      "say": "見分けるときは、誰の端末を何のために使う仕組みかに注目します。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -156,24 +189,24 @@
       "verdict": "incorrect",
       "judgement_span": "企業の業務の定型的な作業をソフトウェアのロボットで効率化すること",
       "error_span": "企業の業務の定型的な作業をソフトウェアのロボットで効率化すること",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s09"
+      "reason_mode": "brief",
+      "covered_by": "pol07-イ"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "企業の業務の流れを分析し，継続的に改善，最適化していくこと",
       "error_span": "企業の業務の流れを分析し，継続的に改善，最適化していくこと",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s09"
+      "reason_mode": "brief",
+      "covered_by": "pol07-ウ"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "企業の業務の流れを見直し，抜本的にデザインし直すこと",
       "error_span": "企業の業務の流れを見直し，抜本的にデザインし直すこと",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s09"
+      "reason_mode": "brief",
+      "covered_by": "pol07-エ"
     }
   ],
   "symbols": [

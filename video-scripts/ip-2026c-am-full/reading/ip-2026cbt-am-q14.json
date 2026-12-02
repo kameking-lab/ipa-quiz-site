@@ -123,17 +123,50 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "シーエスアールはCorporate Social Responsibilityで、企業の社会的責任を指す。",
+      "say": "アのシーエスアールは、企業が自分の活動による社会や環境への影響に責任を持つ、という考え方です。アイエスオー26000は、組織が社会的責任を果たすための指針です。",
       "transform_codes": [
         "format"
       ],
       "choice_label": "ア"
     },
     {
+      "id": "pol07-イ",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イのエスディージーズは、貧困や環境などの課題に取り組む国際目標です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "pol07-ウ",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウのコーポレートガバナンスは、会社の経営を監督する仕組みです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "pol07-エ",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エのソーシャルメディアポリシーは、企業などが交流サイトを利用する際の方針です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
       "id": "s10",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "コーポレートガバナンスは企業を監視、統治する枠組みであり、シーエスアールと関連はあるが同じ用語ではありません。",
+      "say": "企業の活動が社会に与える影響への責任が問われたら、シーエスアールを考えます。",
       "transform_codes": [
         "format"
       ],
@@ -154,24 +187,24 @@
       "verdict": "incorrect",
       "judgement_span": "SDGs",
       "error_span": "SDGs",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s09"
+      "reason_mode": "brief",
+      "covered_by": "pol07-イ"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "コーポレートガバナンス",
       "error_span": "コーポレートガバナンス",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s09"
+      "reason_mode": "brief",
+      "covered_by": "pol07-ウ"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "ソーシャルメディアポリシー",
       "error_span": "ソーシャルメディアポリシー",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s09"
+      "reason_mode": "brief",
+      "covered_by": "pol07-エ"
     }
   ],
   "symbols": [
@@ -184,6 +217,11 @@
       "literal": "CSR",
       "meaning": "英字の略語・変数・ラベル",
       "reading": "シーエスアール"
+    },
+    {
+      "literal": "SDGs",
+      "meaning": "持続可能な開発目標",
+      "reading": "エスディージーズ"
     }
   ]
 }
