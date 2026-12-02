@@ -1,0 +1,190 @@
+{
+  "question_id": "zenkou-keisan-gijutsu-2026-early-keisan-3-q7",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/94kei_kekka.pdf#page=26",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/94kei_kekka.pdf#page=35"
+  },
+  "original": {
+    "prompt": "次の式の値を四捨五入により小数第2位まで求めよ。\n(2.07 × 3.81+(-8.24+1.73) × (9.72 − 5.09)) × (8.65/9.53 − 6.14/4.36)",
+    "conditions": [
+      "答は指定されたもの以外は、四捨五入により小数第2位まで求めること。"
+    ],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "11.14",
+    "question_official_label": "1－7"
+  },
+  "ask": {
+    "text": "2つの括弧の積の式の値を、四捨五入で小数第2位まで求めてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q7.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。2つの括弧の積。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "式の値を四捨五入により小数第二位まで求めてください。",
+      "transform_codes": [
+        "formula",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "括弧、二点ゼロなな、かける、三点はちいち、たす、括弧、マイナス八点によん、たす、一点ななさん、括弧閉じ、かける、括弧、九点ななに、ひく、五点ゼロきゅう、括弧閉じ、括弧閉じ、かける、括弧、分子が、八点ろくご。分母が、九点ごさん。この分数の値、ひく、括弧、分子が、六点いちよん。分母が、四点さんろく。この分数の値、括弧閉じ、括弧閉じ。",
+      "transform_codes": [
+        "formula",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.c04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "指定されたもの以外は、四捨五入により小数第二位まで求めます。",
+      "transform_codes": [
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.c05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "二つの括弧の積の式の値を、四捨五入で小数第二位まで求めてください。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.c06",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は、十一点いちよんです。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.c07",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、四捨五入で小数第二位まで答えることです。左の括弧は積を二つ作って足します。右の括弧では商を二つ作って引きます。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.c08",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "左の因数は、二点ゼロなな、かける、三点はちいち、たす、括弧、マイナス八点によん、たす、一点ななさん、括弧閉じ、かける、括弧、九点ななに、ひく、五点ゼロきゅう、括弧閉じ。計算するとマイナス二十二点にごよんろくです。右の因数は、分子が、八点ろくご。分母が、九点ごさん。この分数の値、ひく、括弧、分子が、六点いちよん。分母が、四点さんろく。この分数の値、括弧閉じ。計算すると約マイナスゼロ点ごゼロゼロごきゅうななです。左右の因数をかけます。丸める前の値は約十一点いちよんゼロろく。四捨五入で小数第二位までそろえます。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.c09",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "大きい括弧が二つある積では、それぞれの符号を見ます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "symbols": [
+    {
+      "literal": "−",
+      "meaning": "減法または負の符号",
+      "reading": "ひく、またはマイナス"
+    },
+    {
+      "literal": "-",
+      "meaning": "減法または負の符号",
+      "reading": "ひく、またはマイナス"
+    },
+    {
+      "literal": "+",
+      "meaning": "加法",
+      "reading": "たす"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗法",
+      "reading": "かける"
+    },
+    {
+      "literal": "/",
+      "meaning": "分数または除法",
+      "reading": "分子と分母に分けて読む"
+    },
+    {
+      "literal": "()",
+      "meaning": "囲んだ式をまとめる",
+      "reading": "括弧、括弧閉じ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q7.c07",
+        "q7.c08",
+        "q7.c09"
+      ],
+      "kind": "calc",
+      "title": "2つの括弧の積",
+      "rows": [
+        [
+          "左の因数",
+          "2.07 × 3.81+(−8.24+1.73) × (9.72 − 5.09) ＝ −22.2546"
+        ],
+        [
+          "右の因数",
+          "8.65/9.53 − 6.14/4.36 ≈ −0.500597"
+        ],
+        [
+          "丸める前",
+          "約11.1406"
+        ],
+        [
+          "小数第2位",
+          "11.14"
+        ]
+      ],
+      "progressive": true,
+      "caption": "途中の値を保ち、指定の桁で答える。",
+      "pinned_numbers": [
+        "計算式　(2.07 × 3.81+(-8.24+1.73) × (9.72 − 5.09)) × (8.65/9.53 − 6.14/4.36)",
+        "四捨五入　小数第2位"
+      ]
+    }
+  ]
+}

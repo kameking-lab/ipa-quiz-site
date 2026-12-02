@@ -1,0 +1,190 @@
+{
+  "question_id": "zenkou-keisan-gijutsu-2026-early-keisan-3-q6",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/94kei_kekka.pdf#page=26",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/94kei_kekka.pdf#page=35"
+  },
+  "original": {
+    "prompt": "次の式の値を四捨五入により小数第2位まで求めよ。\n(7.29 × 6.28-9.41/(-6.03+5.87))/(-1.48 × (3.95 − 7.04))",
+    "conditions": [
+      "答は指定されたもの以外は、四捨五入により小数第2位まで求めること。"
+    ],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "22.87",
+    "question_official_label": "1－6"
+  },
+  "ask": {
+    "text": "負の分数を引く式の値を、四捨五入で小数第2位まで求めてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q6.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。負の分数を引く式。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "式の値を四捨五入により小数第二位まで求めてください。",
+      "transform_codes": [
+        "formula",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "分子が、七点にきゅう、かける、六点にはち、ひく、括弧、分子が、九点よんいち。分母が、マイナス六点ゼロさん、たす、五点はちなな。この分数の値、括弧閉じ。分母が、括弧、マイナス一点よんはち、括弧閉じ、かける、括弧、三点きゅうご、ひく、七点ゼロよん、括弧閉じ。この分数の値。",
+      "transform_codes": [
+        "formula",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.c04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "指定されたもの以外は、四捨五入により小数第二位まで求めます。",
+      "transform_codes": [
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.c05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "負の分数を引く式の値を、四捨五入で小数第二位まで求めてください。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.c06",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は、二十二点はちななです。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.c07",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、四捨五入で小数第二位まで答えることです。分子のわり算は、わる値が負なので負になります。その値を分子の積から引きます。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.c08",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "分子は、七点にきゅう、かける、六点にはち、ひく、括弧、分子が、九点よんいち。分母が、マイナス六点ゼロさん、たす、五点はちなな。この分数の値、括弧閉じ。計算すると約百四点ごきゅうよんです。分母は、括弧、マイナス一点よんはち、括弧閉じ、かける、括弧、三点きゅうご、ひく、七点ゼロよん、括弧閉じ。計算すると四点ごななさんにです。分子を分母でわります。丸める前の値は約二十二点はちなないち。四捨五入で小数第二位までそろえます。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.c09",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "商を引くときは、商の符号までセットで見ます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "symbols": [
+    {
+      "literal": "−",
+      "meaning": "減法または負の符号",
+      "reading": "ひく、またはマイナス"
+    },
+    {
+      "literal": "-",
+      "meaning": "減法または負の符号",
+      "reading": "ひく、またはマイナス"
+    },
+    {
+      "literal": "+",
+      "meaning": "加法",
+      "reading": "たす"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗法",
+      "reading": "かける"
+    },
+    {
+      "literal": "/",
+      "meaning": "分数または除法",
+      "reading": "分子と分母に分けて読む"
+    },
+    {
+      "literal": "()",
+      "meaning": "囲んだ式をまとめる",
+      "reading": "括弧、括弧閉じ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q6.c07",
+        "q6.c08",
+        "q6.c09"
+      ],
+      "kind": "calc",
+      "title": "負の分数を引く式",
+      "rows": [
+        [
+          "分子",
+          "7.29 × 6.28−9.41/(−6.03+5.87) ≈ 104.594"
+        ],
+        [
+          "分母",
+          "−1.48 × (3.95 − 7.04) ＝ 4.5732"
+        ],
+        [
+          "丸める前",
+          "約22.871"
+        ],
+        [
+          "小数第2位",
+          "22.87"
+        ]
+      ],
+      "progressive": true,
+      "caption": "途中の値を保ち、指定の桁で答える。",
+      "pinned_numbers": [
+        "計算式　(7.29 × 6.28-9.41/(-6.03+5.87))/(-1.48 × (3.95 − 7.04))",
+        "四捨五入　小数第2位"
+      ]
+    }
+  ]
+}

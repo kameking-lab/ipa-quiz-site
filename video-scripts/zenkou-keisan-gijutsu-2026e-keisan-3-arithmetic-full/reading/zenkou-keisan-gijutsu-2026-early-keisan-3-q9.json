@@ -1,0 +1,190 @@
+{
+  "question_id": "zenkou-keisan-gijutsu-2026-early-keisan-3-q9",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/94kei_kekka.pdf#page=26",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/94kei_kekka.pdf#page=35"
+  },
+  "original": {
+    "prompt": "次の式の値を四捨五入により有効数字3けたまで求めよ。\n(1.37 × 10^8) × (-9.86 × 10^8)/(2.85 × 10^9 − 5.47 × 10^9)",
+    "conditions": [
+      "答は指定されたもの以外は、四捨五入により小数第2位まで求めること。"
+    ],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "5.16 × 10^7",
+    "question_official_label": "1－9"
+  },
+  "ask": {
+    "text": "10の累乗を含む分数の式の値を、四捨五入で有効数字3けたまで求めてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q9.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。10の累乗を含む分数。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "式の値を四捨五入により有効数字三けたまで求めてください。",
+      "transform_codes": [
+        "formula",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "分子が、括弧、一点さんなな、かける、括弧、十の、八乗、括弧閉じ、括弧閉じ、かける、括弧、括弧、マイナス九点はちろく、括弧閉じ、かける、括弧、十の、八乗、括弧閉じ、括弧閉じ。分母が、二点はちご、かける、括弧、十の、九乗、括弧閉じ、ひく、括弧、五点よんなな、かける、括弧、十の、九乗、括弧閉じ、括弧閉じ。この分数の値。",
+      "transform_codes": [
+        "formula",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.c04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "指定されたもの以外は、四捨五入により小数第二位まで求めます。",
+      "transform_codes": [
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.c05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "十の累乗を含む分数の式の値を、四捨五入で有効数字三けたまで求めてください。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.c06",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は、五点いちろく、かける、括弧、十の、七乗、括弧閉じです。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.c07",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、四捨五入で有効数字三けたまで答えることです。分子は指数を足す積です。分母は十の累乗がそろうので、前の係数を引きます。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.c08",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "分子は、括弧、一点さんなな、かける、括弧、十の、八乗、括弧閉じ、括弧閉じ、かける、括弧、括弧、マイナス九点はちろく、括弧閉じ、かける、括弧、十の、八乗、括弧閉じ、括弧閉じ。計算すると括弧、マイナス一点さんごゼロはちに、括弧閉じ、かける、括弧、十の、十七乗、括弧閉じです。分母は、二点はちご、かける、括弧、十の、九乗、括弧閉じ、ひく、括弧、五点よんなな、かける、括弧、十の、九乗、括弧閉じ、括弧閉じ。計算すると括弧、マイナス二点ろくに、括弧閉じ、かける、括弧、十の、九乗、括弧閉じです。分子を分母でわります。丸める前の値は約五点いちごごはち、かける、括弧、十の、七乗、括弧閉じ。四捨五入で有効数字三けたまでそろえます。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.c09",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "指数と係数を分けると、符号と桁を確かめやすくなります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "symbols": [
+    {
+      "literal": "−",
+      "meaning": "減法または負の符号",
+      "reading": "ひく、またはマイナス"
+    },
+    {
+      "literal": "-",
+      "meaning": "減法または負の符号",
+      "reading": "ひく、またはマイナス"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗法",
+      "reading": "かける"
+    },
+    {
+      "literal": "/",
+      "meaning": "分数または除法",
+      "reading": "分子と分母に分けて読む"
+    },
+    {
+      "literal": "^",
+      "meaning": "累乗の指数",
+      "reading": "何乗"
+    },
+    {
+      "literal": "()",
+      "meaning": "囲んだ式をまとめる",
+      "reading": "括弧、括弧閉じ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q9.c07",
+        "q9.c08",
+        "q9.c09"
+      ],
+      "kind": "calc",
+      "title": "10の累乗を含む分数",
+      "rows": [
+        [
+          "分子",
+          "(1.37 × 10^8) × (−9.86 × 10^8) ＝ −1.35082 × 10^17"
+        ],
+        [
+          "分母",
+          "2.85 × 10^9 − 5.47 × 10^9 ＝ −2.62 × 10^9"
+        ],
+        [
+          "丸める前",
+          "約5.1558 × 10^7"
+        ],
+        [
+          "有効数字3けた",
+          "5.16 × 10^7"
+        ]
+      ],
+      "progressive": true,
+      "caption": "途中の値を保ち、指定の桁で答える。",
+      "pinned_numbers": [
+        "計算式　(1.37 × 10^8) × (-9.86 × 10^8)/(2.85 × 10^9 − 5.47 × 10^9)",
+        "四捨五入　有効数字3けた"
+      ]
+    }
+  ]
+}

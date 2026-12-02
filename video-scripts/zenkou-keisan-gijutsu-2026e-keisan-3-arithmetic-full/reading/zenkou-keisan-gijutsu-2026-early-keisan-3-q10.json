@@ -1,0 +1,185 @@
+{
+  "question_id": "zenkou-keisan-gijutsu-2026-early-keisan-3-q10",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/94kei_kekka.pdf#page=26",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/94kei_kekka.pdf#page=35"
+  },
+  "original": {
+    "prompt": "次の式の値を四捨五入により有効数字3けたまで求めよ。\n1.84 × 10^8-(8.54 × 10^8-(4.92 × 10^6)/(7.51 × 10^(-5)))",
+    "conditions": [
+      "答は指定されたもの以外は、四捨五入により小数第2位まで求めること。"
+    ],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "6.48 × 10^10",
+    "question_official_label": "1－10"
+  },
+  "ask": {
+    "text": "異なる指数どうしの商の式の値を、四捨五入で有効数字3けたまで求めてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q10.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。異なる指数どうしの商。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "式の値を四捨五入により有効数字三けたまで求めてください。",
+      "transform_codes": [
+        "formula",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "一点はちよん、かける、括弧、十の、八乗、括弧閉じ、ひく、括弧、八点ごよん、かける、括弧、十の、八乗、括弧閉じ、ひく、括弧、分子が、四点きゅうに、かける、括弧、十の、六乗、括弧閉じ。分母が、七点ごいち、かける、括弧、十の、括弧、マイナス五、括弧閉じ乗、括弧閉じ。この分数の値、括弧閉じ、括弧閉じ。",
+      "transform_codes": [
+        "formula",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.c04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "指定されたもの以外は、四捨五入により小数第二位まで求めます。",
+      "transform_codes": [
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.c05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "異なる指数どうしの商の式の値を、四捨五入で有効数字三けたまで求めてください。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.c06",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は、六点よんはち、かける、括弧、十の、十乗、括弧閉じです。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.c07",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、四捨五入で有効数字三けたまで答えることです。括弧内のわり算では、指数は六からマイナス五を引きます。商を先に出します。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.c08",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "左の項は、一点はちよん、かける、括弧、十の、八乗、括弧閉じ。計算すると一点はちよん、かける、括弧、十の、八乗、括弧閉じです。右の項は、八点ごよん、かける、括弧、十の、八乗、括弧閉じ、ひく、括弧、分子が、四点きゅうに、かける、括弧、十の、六乗、括弧閉じ。分母が、七点ごいち、かける、括弧、十の、括弧、マイナス五、括弧閉じ乗、括弧閉じ。この分数の値、括弧閉じ。計算すると約括弧、マイナス六点よんろくごはちろく、括弧閉じ、かける、括弧、十の、十乗、括弧閉じです。左の項から右の項を引きます。丸める前の値は約六点よんはちよんにろく、かける、括弧、十の、十乗、括弧閉じ。四捨五入で有効数字三けたまでそろえます。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.c09",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "負の指数を引くとき、指数の差は大きくなります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "symbols": [
+    {
+      "literal": "-",
+      "meaning": "減法または負の符号",
+      "reading": "ひく、またはマイナス"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗法",
+      "reading": "かける"
+    },
+    {
+      "literal": "/",
+      "meaning": "分数または除法",
+      "reading": "分子と分母に分けて読む"
+    },
+    {
+      "literal": "^",
+      "meaning": "累乗の指数",
+      "reading": "何乗"
+    },
+    {
+      "literal": "()",
+      "meaning": "囲んだ式をまとめる",
+      "reading": "括弧、括弧閉じ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q10.c07",
+        "q10.c08",
+        "q10.c09"
+      ],
+      "kind": "calc",
+      "title": "異なる指数どうしの商",
+      "rows": [
+        [
+          "左の項",
+          "1.84 × 10^8 ＝ 1.84 × 10^8"
+        ],
+        [
+          "右の項",
+          "8.54 × 10^8−(4.92 × 10^6)/(7.51 × 10^(−5)) ≈ −6.46586 × 10^10"
+        ],
+        [
+          "丸める前",
+          "約6.48426 × 10^10"
+        ],
+        [
+          "有効数字3けた",
+          "6.48 × 10^10"
+        ]
+      ],
+      "progressive": true,
+      "caption": "途中の値を保ち、指定の桁で答える。",
+      "pinned_numbers": [
+        "計算式　1.84 × 10^8-(8.54 × 10^8-(4.92 × 10^6)/(7.51 × 10^(-5)))",
+        "四捨五入　有効数字3けた"
+      ]
+    }
+  ]
+}

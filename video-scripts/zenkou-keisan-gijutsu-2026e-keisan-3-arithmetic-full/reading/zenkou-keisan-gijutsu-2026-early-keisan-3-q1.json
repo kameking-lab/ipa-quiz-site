@@ -1,0 +1,185 @@
+{
+  "question_id": "zenkou-keisan-gijutsu-2026-early-keisan-3-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/94kei_kekka.pdf#page=26",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/94kei_kekka.pdf#page=35"
+  },
+  "original": {
+    "prompt": "次の式の値を四捨五入により小数第2位まで求めよ。\n3.27 × 4.82 × ((5.91 − 8.16)+7.43/1.59)",
+    "conditions": [
+      "答は指定されたもの以外は、四捨五入により小数第2位まで求めること。"
+    ],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "38.19",
+    "question_official_label": "1－1"
+  },
+  "ask": {
+    "text": "差と商を含む積の式の値を、四捨五入で小数第2位まで求めてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。差と商を含む積。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "式の値を四捨五入により小数第二位まで求めてください。",
+      "transform_codes": [
+        "formula",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "括弧、三点になな、かける、四点はちに、括弧閉じ、かける、括弧、五点きゅういち、ひく、八点いちろく、たす、分子が、七点よんさん。分母が、一点ごきゅう。この分数の値、括弧閉じ。",
+      "transform_codes": [
+        "formula",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "指定されたもの以外は、四捨五入により小数第二位まで求めます。",
+      "transform_codes": [
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "差と商を含む積の式の値を、四捨五入で小数第二位まで求めてください。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c06",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は、三十八点いちきゅうです。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c07",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、四捨五入で小数第二位まで答えることです。括弧は差の項と商の項に分かれます。差と商をそれぞれ計算して足します。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c08",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "左の因数は、三点になな、かける、四点はちに。計算すると十五点ななろくいちよんです。右の因数は、五点きゅういち、ひく、八点いちろく、たす、分子が、七点よんさん。分母が、一点ごきゅう。この分数の値。計算すると約二点よんににきゅうろくです。左右の因数をかけます。丸める前の値は約三十八点いちはちきゅうに。四捨五入で小数第二位までそろえます。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c09",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "括弧内にわり算があれば、その項を先にまとめます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "symbols": [
+    {
+      "literal": "−",
+      "meaning": "減法または負の符号",
+      "reading": "ひく、またはマイナス"
+    },
+    {
+      "literal": "+",
+      "meaning": "加法",
+      "reading": "たす"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗法",
+      "reading": "かける"
+    },
+    {
+      "literal": "/",
+      "meaning": "分数または除法",
+      "reading": "分子と分母に分けて読む"
+    },
+    {
+      "literal": "()",
+      "meaning": "囲んだ式をまとめる",
+      "reading": "括弧、括弧閉じ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q1.c07",
+        "q1.c08",
+        "q1.c09"
+      ],
+      "kind": "calc",
+      "title": "差と商を含む積",
+      "rows": [
+        [
+          "左の因数",
+          "3.27 × 4.82 ＝ 15.7614"
+        ],
+        [
+          "右の因数",
+          "(5.91 − 8.16)+7.43/1.59 ≈ 2.42296"
+        ],
+        [
+          "丸める前",
+          "約38.1892"
+        ],
+        [
+          "小数第2位",
+          "38.19"
+        ]
+      ],
+      "progressive": true,
+      "caption": "途中の値を保ち、指定の桁で答える。",
+      "pinned_numbers": [
+        "計算式　3.27 × 4.82 × ((5.91 − 8.16)+7.43/1.59)",
+        "四捨五入　小数第2位"
+      ]
+    }
+  ]
+}
