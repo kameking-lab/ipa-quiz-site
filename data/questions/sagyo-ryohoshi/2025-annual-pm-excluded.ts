@@ -10,7 +10,7 @@ export interface Ot61PmScoringExclusion extends Omit<Question, "type" | "answer"
   officialScoringTreatment: { url: string; sha256: string; text: string; treatmentLiteral: string; reasonLiteral: string };
 }
 
-/** 原問・参考説明を保存し、クイズ採点集合から除外。 */
+/** 第61回の採点対象外原問を保存する参考資料。 */
 export const OT61_PM34_SCORING_EXCLUSIONS: Ot61PmScoringExclusion[] = [
   {
     "id": "sagyo-ryohoshi-2025-annual-pm-q34",
@@ -38,24 +38,25 @@ export const OT61_PM34_SCORING_EXCLUSIONS: Ot61PmScoringExclusion[] = [
     },
     "answer": [],
     "officialAnswerNumber": null,
-    "explanation": "この問題は厚生労働省の通知により採点対象から除外され、公式正答表のB034も空欄である。理由は設問および選択肢が不十分とされたためで、正答を推定して補ってはならない。以下は選択肢に挙げられた合併症に関する参考説明であり、本問の正誤判定ではない。疾患で起こり得ることと、どの頻度で特徴的にみられるかという表現は区別する。通常の採点対象・クイズ出題集合には登録しない。",
+    "explanation": "厚生労働省は、設問と選択肢が不十分として、午後34問を採点対象から外しました。公式正答表のB034は空欄です。合併症とは、もとの病気や体の特徴に伴って起こる別の病気や症状のことです。Down症候群に伴うことがある症状を、各選択肢の参考説明で確認できます。",
     "choiceExplanations": {
-      "ア": "参考説明。Down症候群では屈折異常などの眼科的問題がみられ、近視も起こり得る。公式が問題を採点対象から除外しているため、近視を本問の正答や誤答と決めつけない。",
-      "イ": "参考説明。Down症候群ではてんかんが合併することがあり、年齢に応じて発作型や背景も異なる。起こり得る合併症であることから本問の正誤を補作することはしない。",
-      "ウ": "参考説明。関節の弛緩や筋緊張の低下に関連して外反扁平足などの足部の問題を呈することがある。採点除外となった本問では、この肢の正誤を公式正答として扱わない。",
-      "エ": "参考説明。環軸椎の不安定性はDown症候群で留意すべき整形外科的問題である。首の症状や神経症状の評価が重要となるが、本問の唯一の正答を推定する根拠にはしない。",
-      "オ": "参考説明。Down症候群には房室中隔欠損などの先天性心疾患が合併し得る。医学的な参考情報と採点上の判定を分け、採点除外の公式決定を優先する。"
+      "ア": "参考説明。近視では、遠くの物に目のピントが合いにくくなります。Down症候群では、近視などの視力の問題が起こることがあります。",
+      "イ": "参考説明。てんかんは、脳の神経細胞の活動が一時的に乱れ、発作を繰り返す病気です。Down症候群の人に見られることがあります。",
+      "ウ": "参考説明。外反扁平足では、足の内側にある土踏まずが低くなり、かかとが外側に傾きます。Down症候群では、関節がゆるく筋肉の張りが弱いことが、足の形に影響します。",
+      "エ": "参考説明。環軸椎は、首の一番上と二番目の骨です。Down症候群ではこの関節が不安定になり、骨が部分的にずれる亜脱臼が起こることがあります。",
+      "オ": "参考説明。先天性心疾患は、生まれつき心臓の構造に異常がある病気です。Down症候群では、心臓の左右を分ける壁の一部が十分にできていない房室中隔欠損などが見られます。"
     },
     "explanationCoverage": "full",
     "hasImage": false,
-    "sourcePdfUrl": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-09b_01.pdf",
+    "sourcePdfUrl": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-09b_01.pdf#page=23",
     "sourceAnswerUrl": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-09seitou.pdf",
     "sourceAttribution": "出典：厚生労働省 第61回作業療法士国家試験（2026年実施・午後）。正答・採点上の取扱いは公式発表に照合。",
     "license": "MHLW-attributed",
-    "lastUpdated": "2026-10-11",
+    "lastUpdated": "2026-12-02",
     "officialReferenceUrls": [
       "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken08_09/dl/OT_PM34.pdf",
-      "https://www.nichd.nih.gov/health/topics/down/conditioninfo/associated"
+      "https://www.nichd.nih.gov/health/topics/down/conditioninfo/associated",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC6005220/"
     ],
     "gradable": false,
     "officialAnswer": null,
