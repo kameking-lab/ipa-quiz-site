@@ -53,10 +53,11 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "カテーテルアブレーション治療の適応となる不整脈はどれか。aの記述、心室頻拍。bの記述、洞不全症候群。cの記述、Wenckebach型房室ブロック。dの記述、WPW症候群。eの記述、心房粗動。",
+      "say": "カテーテルアブレーション治療の適応となる不整脈はどれか。エーの記述、心室頻拍。ビーの記述、洞不全症候群。シーの記述、Wenckebach型房室ブロック。ディーの記述、WPW症候群。イーの記述、心房粗動。",
       "transform_codes": [
         "format",
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -64,7 +65,7 @@
       "id": "s03",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。a、b、c。",
+      "say": "1番。エー、ビー、シー。",
       "transform_codes": [
         "label",
         "format"
@@ -75,7 +76,7 @@
       "id": "s04",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。a、b、e。",
+      "say": "2番。エー、ビー、イー。",
       "transform_codes": [
         "label",
         "format"
@@ -86,7 +87,7 @@
       "id": "s05",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。a、d、e。",
+      "say": "3番。エー、ディー、イー。",
       "transform_codes": [
         "label",
         "format"
@@ -97,7 +98,7 @@
       "id": "s06",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。b、c、d。",
+      "say": "4番。ビー、シー、ディー。",
       "transform_codes": [
         "label",
         "format"
@@ -108,7 +109,7 @@
       "id": "s07",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。c、d、e。",
+      "say": "5番。シー、ディー、イー。",
       "transform_codes": [
         "label",
         "format"
@@ -129,7 +130,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。a、d、eです。",
+      "say": "正解は3番。エー、ディー、イーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +141,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「a、d、e」という内容でした。aは頻拍の起源、dは副伝導路、eは旋回路を標的にできます。",
+      "say": "3番は「エー、ディー、e」という内容でした。エーは頻拍の起源、ディーは副伝導路、イーは旋回路を標的にできます。",
       "transform_codes": [
         "label",
         "format"
@@ -151,7 +152,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「a、b、c」という内容でした。aは対象になりうるが、bとcは徐脈性の病態で、頻拍回路を標的とするこの選択に合わない。",
+      "say": "1番は「エー、ビー、c」という内容でした。エーは対象になりうるが、ビーとシーは徐脈性の病態で、頻拍回路を標的とするこの選択に合わない。",
       "transform_codes": [
         "label",
         "format"
@@ -162,7 +163,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「a、b、e」という内容でした。aとeは対象になりうるが、bの洞不全そのものはアブレーションの適応ではない。",
+      "say": "2番は「エー、ビー、e」という内容でした。エーとイーは対象になりうるが、ビーの洞不全そのものはアブレーションの適応ではない。",
       "transform_codes": [
         "label",
         "format"
@@ -173,7 +174,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「b、c、d」という内容でした。dは対象になりうるが、bとcは徐脈性の病態です。",
+      "say": "4番は「ビー、シー、d」という内容でした。ディーは対象になりうるが、ビーとシーは徐脈性の病態です。",
       "transform_codes": [
         "label",
         "format"
@@ -184,7 +185,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は「c、d、e」という内容でした。dとeは対象になりうるが、cの房室ブロックに対する処置とは異なります。",
+      "say": "5番は「シー、ディー、e」という内容でした。ディーとイーは対象になりうるが、シーの房室ブロックに対する処置とは異なります。",
       "transform_codes": [
         "label",
         "format"
@@ -195,9 +196,10 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "aは頻拍の起源、dは副伝導路、eは旋回路を標的にできます。",
+      "say": "エーは頻拍の起源、ディーは副伝導路、イーは旋回路を標的にできます。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     }
@@ -209,7 +211,7 @@
       "judgement_span": "ａ、ｂ、ｃ",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "2",
@@ -217,7 +219,7 @@
       "judgement_span": "ａ、ｂ、ｅ",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "3",
@@ -225,7 +227,7 @@
       "judgement_span": "ａ、ｄ、ｅ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "4",
@@ -233,7 +235,7 @@
       "judgement_span": "ｂ、ｃ、ｄ",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "5",
@@ -241,7 +243,7 @@
       "judgement_span": "ｃ、ｄ、ｅ",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s14"
     }
   ],
   "symbols": [
@@ -269,6 +271,31 @@
       "literal": "e.",
       "meaning": "記述ラベル",
       "reading": "eの記述、"
+    },
+    {
+      "literal": "a",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "シー"
+    },
+    {
+      "literal": "d",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ディー"
+    },
+    {
+      "literal": "e",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "イー"
     }
   ],
   "visuals": [

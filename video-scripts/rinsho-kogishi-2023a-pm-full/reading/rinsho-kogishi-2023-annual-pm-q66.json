@@ -63,7 +63,7 @@
       "id": "s03",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。COPDの予後を改善する。",
+      "say": "1番。シーオーピーディーの予後を改善する。",
       "transform_codes": [
         "label",
         "format"
@@ -128,7 +128,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。肺高血圧症に禁忌であるです。",
+      "say": "正解は5番。肺高血圧症に禁忌であるという記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -150,7 +150,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「COPDの予後を改善する」という内容でした。長期酸素療法は、重度の安静時低酸素血症を伴うCOPDで予後改善が期待される。",
+      "say": "1番は「シーオーピーディーの予後を改善する」という内容でした。長期酸素療法は、重度の安静時低酸素血症を伴うシーオーピーディーで予後改善が期待される。",
       "transform_codes": [
         "label",
         "format"
@@ -208,7 +208,7 @@
       "judgement_span": "COPDの予後を改善する。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "2",
@@ -216,7 +216,7 @@
       "judgement_span": "液化酸素を用いる場合がある。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "3",
@@ -224,7 +224,7 @@
       "judgement_span": "慢性心不全に有効である。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "4",
@@ -232,7 +232,7 @@
       "judgement_span": "CO₂ ナルコーシスの発症に注意する。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s14"
     },
     {
       "choice_label": "5",
@@ -240,7 +240,7 @@
       "judgement_span": "肺高血圧症に禁忌である。",
       "error_span": "肺高血圧症に禁忌である。",
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     }
   ],
   "visuals": [
@@ -258,6 +258,13 @@
           "肺高血圧症は一律に禁忌ではなく、低酸素血症があれば酸素投与が検討される"
         ]
       ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "COPD",
+      "meaning": "略語の読み",
+      "reading": "シーオーピーディー"
     }
   ]
 }

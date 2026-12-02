@@ -63,9 +63,10 @@
       "id": "s03",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "図の回路について正しいのはどれか。ただし、Aは理想演算増幅器とする。",
+      "say": "図の回路について正しいのはどれか。ただし、エーは理想演算増幅器とする。",
       "transform_codes": [
-        "format"
+        "format",
+        "label"
       ],
       "choice_label": null
     },
@@ -183,7 +184,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「入力インピーダンスは無限大である」という内容でした。入力から見たインピーダンスはCとRiの直列で、周波数によって変わる。",
+      "say": "3番は「入力インピーダンスは無限大である」という内容でした。入力から見たインピーダンスはシーとRiの直列で、周波数によって変わる。",
       "transform_codes": [
         "label",
         "format"
@@ -231,7 +232,7 @@
       "judgement_span": "遮断周波数より十分低い帯域では微分特性を有する。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "2",
@@ -239,7 +240,7 @@
       "judgement_span": "遮断周波数より十分高い帯域では積分特性を有する。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "3",
@@ -247,7 +248,7 @@
       "judgement_span": "入力インピーダンスは無限大である。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s14"
     },
     {
       "choice_label": "4",
@@ -255,7 +256,7 @@
       "judgement_span": "出力インピーダンスは無限大である。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s15"
     },
     {
       "choice_label": "5",
@@ -263,7 +264,7 @@
       "judgement_span": "直流の入力信号を増幅できる。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s16"
     }
   ],
   "figures": [
@@ -291,6 +292,16 @@
       "literal": "−",
       "meaning": "負の符号",
       "reading": "マイナス"
+    },
+    {
+      "literal": "A",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "C",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "シー"
     }
   ],
   "visuals": [

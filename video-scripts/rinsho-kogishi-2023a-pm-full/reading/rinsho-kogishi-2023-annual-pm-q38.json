@@ -53,10 +53,11 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "JIS T 1022の規定で誤っているのはどれか。",
+      "say": "ジス ティー 1022の規定で誤っているのはどれか。",
       "transform_codes": [
         "format",
-        "number_unit"
+        "number_unit",
+        "label"
       ],
       "choice_label": null
     },
@@ -121,9 +122,10 @@
       "id": "s08",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "JIS T 1022の規定で誤っているのはどれですか。1つ選んでください。",
+      "say": "ジス ティー 1022の規定で誤っているのはどれですか。1つ選んでください。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -131,7 +133,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。壁面接地端子と医用接地センタ間の電気抵抗値は1オーム以下であるです。",
+      "say": "正解は4番。壁面接地端子と医用接地センタ間の電気抵抗値は1オーム以下であるという記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -212,7 +214,7 @@
       "judgement_span": "ME 機器を使用するすべての医用室には保護接地を設けなければならない。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "2",
@@ -220,7 +222,7 @@
       "judgement_span": "ME 機器に電源供給する場合には医用コンセントが使用される。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "3",
@@ -228,7 +230,7 @@
       "judgement_span": "接地幹線には病院建物の鉄骨が利用できる。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "4",
@@ -236,7 +238,7 @@
       "judgement_span": "壁面接地端子と医用接地センタ間の電気抵抗値は1 Ω 以下である。",
       "error_span": "壁面接地端子と医用接地センタ間の電気抵抗値は1 Ω 以下である。",
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "5",
@@ -244,7 +246,7 @@
       "judgement_span": "医用接地方式に用いる接地極の接地抵抗値は10 Ω 以下である。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s14"
     }
   ],
   "symbols": [
@@ -252,6 +254,16 @@
       "literal": "Ω",
       "meaning": "単位",
       "reading": "オーム"
+    },
+    {
+      "literal": "JIS",
+      "meaning": "略語の読み",
+      "reading": "ジス"
+    },
+    {
+      "literal": "T",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ティー"
     }
   ]
 }
