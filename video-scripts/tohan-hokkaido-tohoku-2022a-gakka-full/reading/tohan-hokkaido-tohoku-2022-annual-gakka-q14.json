@@ -33,7 +33,7 @@
     "answer_official_label": "4"
   },
   "ask": {
-    "text": "一般用医薬品の定義について、以下の医薬品医療機器等法第4条に照らし、正しいものはどれか。",
+    "text": "一般用医薬品の定義について、以下の医薬品医療機器等法第4条に照らし、正しいものはどれか、1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -156,7 +156,7 @@
       "id": "q14.09",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "一般用医薬品の定義について、以下の医薬品医療機器等法第4条に照らし、正しいものはどれか。",
+      "say": "一般用医薬品の定義について、以下の医薬品医療機器等法第4条に照らし、正しいものはどれか、1つ選んでください。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -229,6 +229,17 @@
       "choice_label": "5"
     },
     {
+      "id": "q14.a401",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「エー、緩やかなビー、薬剤師その他の医薬関係者から提供された」でした。ａには「著しくない」が入ります。一般用医薬品は、その効能・効果において人体への作用が著しくないものとされる。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
       "id": "q14.16",
       "role": "summary",
       "source_ref": "prompt",
@@ -261,8 +272,8 @@
       "verdict": "incorrect",
       "judgement_span": "ａ：緩やかな　ｂ：薬剤師その他の医薬関係者から提供された",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q14.12"
+      "reason_mode": "brief",
+      "covered_by": "q14.a401"
     },
     {
       "choice_label": "4",
