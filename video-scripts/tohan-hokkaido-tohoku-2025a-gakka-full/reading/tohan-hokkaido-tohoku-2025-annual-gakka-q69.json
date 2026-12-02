@@ -194,7 +194,7 @@
       "id": "q69.15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ビー、シーの組合せでした。記述ごとに確認します。",
+      "say": "4番は、ビー、シーの組合せでした。同じ記述の判定を、ほかの組合せにも使います。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -246,10 +246,54 @@
       "choice_label": null
     },
     {
+      "id": "q69.a419",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、エーを含む組合せです。エーの記述は誤りなので、この組合せは外れます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q69.a420",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、エーを含む組合せです。エーの記述は誤りなので、この組合せは外れます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q69.a421",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、エーを含む組合せです。エーの記述は誤りなので、この組合せは外れます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q69.a422",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、シーを含まない組合せです。シーの記述は正しいので、必要な記述が抜けています。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
       "id": "q69.20",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "小腸などで吸収された成分は、通常は門脈を通って肝臓に入る。",
+      "say": "組合せは、条件に合う記述を先に拾い、余計な記述や抜けがないかを確かめます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -266,9 +310,7 @@
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "q69.16",
-        "q69.17",
-        "q69.18",
-        "q69.19"
+        "q69.a419"
       ]
     },
     {
@@ -279,9 +321,7 @@
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "q69.16",
-        "q69.17",
-        "q69.18",
-        "q69.19"
+        "q69.a420"
       ]
     },
     {
@@ -292,9 +332,7 @@
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "q69.16",
-        "q69.17",
-        "q69.18",
-        "q69.19"
+        "q69.a421"
       ]
     },
     {
@@ -303,7 +341,13 @@
       "judgement_span": "ｂ、ｃ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "q69.15"
+      "covered_by": [
+        "q69.15",
+        "q69.16",
+        "q69.17",
+        "q69.18",
+        "q69.19"
+      ]
     },
     {
       "choice_label": "5",
@@ -312,33 +356,31 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "q69.16",
-        "q69.17",
         "q69.18",
-        "q69.19"
+        "q69.a422"
       ]
     }
   ],
   "symbols": [
     {
-      "literal": "a ",
+      "literal": "a",
       "meaning": "記述のラベル",
-      "reading": "エー。"
+      "reading": "エー"
     },
     {
-      "literal": "b ",
+      "literal": "b",
       "meaning": "記述のラベル",
-      "reading": "ビー。"
+      "reading": "ビー"
     },
     {
-      "literal": "c ",
+      "literal": "c",
       "meaning": "記述のラベル",
-      "reading": "シー。"
+      "reading": "シー"
     },
     {
-      "literal": "d ",
+      "literal": "d",
       "meaning": "記述のラベル",
-      "reading": "ディー。"
+      "reading": "ディー"
     },
     {
       "literal": "a",
@@ -374,19 +416,19 @@
       "title": "医薬品の有効成分の代謝及び排泄",
       "rows": [
         [
-          "エー",
+          "a",
           "小腸などで吸収された成分は、通常は門脈を通って肝臓に入る"
         ],
         [
-          "ビー",
+          "b",
           "初回の肝通過で代謝されると、全身循環に入る未変化の成分量が減る"
         ],
         [
-          "シー",
+          "c",
           "腎機能が低下すると尿への排泄が遅れ、作用が強まったり長引いたりすることがある"
         ],
         [
-          "ディー",
+          "d",
           "未変化体や代謝物の一部が、呼気中へ排出される場合がある"
         ]
       ],
