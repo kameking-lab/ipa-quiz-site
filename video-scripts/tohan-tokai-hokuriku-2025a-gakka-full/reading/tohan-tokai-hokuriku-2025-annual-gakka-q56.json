@@ -171,7 +171,7 @@
       "id": "q56.13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ビー、シーの組合せでした。記述ごとに確認します。",
+      "say": "2番は、ビー、シーの組合せでした。同じ記述の判定を、ほかの組合せにも使います。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -223,10 +223,43 @@
       "choice_label": null
     },
     {
+      "id": "q56.a417",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、エーを含む組合せです。エーの記述は誤りなので、この組合せは外れます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q56.a418",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、ビーを含まない組合せです。ビーの記述は正しいので、必要な記述が抜けています。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q56.a419",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、エーを含む組合せです。エーの記述は誤りなので、この組合せは外れます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
       "id": "q56.18",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "尿は通常弱酸性で、中性や弱アルカリ性に傾くと尿糖、尿タンパク検査に影響する場合があります。",
+      "say": "組合せは、条件に合う記述を先に拾い、余計な記述や抜けがないかを確かめます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -243,9 +276,7 @@
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "q56.14",
-        "q56.15",
-        "q56.16",
-        "q56.17"
+        "q56.a417"
       ]
     },
     {
@@ -254,7 +285,13 @@
       "judgement_span": "ｂ、ｃ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "q56.13"
+      "covered_by": [
+        "q56.13",
+        "q56.14",
+        "q56.15",
+        "q56.16",
+        "q56.17"
+      ]
     },
     {
       "choice_label": "3",
@@ -263,10 +300,8 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "q56.14",
         "q56.15",
-        "q56.16",
-        "q56.17"
+        "q56.a418"
       ]
     },
     {
@@ -277,9 +312,7 @@
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "q56.14",
-        "q56.15",
-        "q56.16",
-        "q56.17"
+        "q56.a419"
       ]
     }
   ],
@@ -290,9 +323,9 @@
       "reading": "、"
     },
     {
-      "literal": "a ",
+      "literal": "a",
       "meaning": "記述のラベル",
-      "reading": "エー。"
+      "reading": "エー"
     },
     {
       "literal": "~",
@@ -300,19 +333,19 @@
       "reading": "から"
     },
     {
-      "literal": "b ",
+      "literal": "b",
       "meaning": "記述のラベル",
-      "reading": "ビー。"
+      "reading": "ビー"
     },
     {
-      "literal": "c ",
+      "literal": "c",
       "meaning": "記述のラベル",
-      "reading": "シー。"
+      "reading": "シー"
     },
     {
-      "literal": "d ",
+      "literal": "d",
       "meaning": "記述のラベル",
-      "reading": "ディー。"
+      "reading": "ディー"
     },
     {
       "literal": "~",
@@ -358,19 +391,19 @@
       "title": "尿糖・尿タンパク検査",
       "rows": [
         [
-          "エー",
+          "a",
           "尿は通常弱酸性で、中性や弱アルカリ性に傾くと尿糖・尿タンパク検査に影響する場合がある"
         ],
         [
-          "ビー",
+          "b",
           "試験紙を長く浸すと検出成分が溶け出し、正確な結果が得られない場合がある"
         ],
         [
-          "シー",
+          "c",
           "排尿の最初の部分には分泌物や細菌が混じり得るため、中間尿を用いる"
         ],
         [
-          "ディー",
+          "d",
           "尿タンパクの検査には原則として起床直後の尿を用い"
         ]
       ],
