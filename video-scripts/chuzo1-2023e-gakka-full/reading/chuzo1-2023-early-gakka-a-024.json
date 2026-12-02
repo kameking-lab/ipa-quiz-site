@@ -21,7 +21,7 @@
     "answer_official_label": "×"
   },
   "ask": {
-    "text": "この記述は正しいですか。まるかばつを1つ選んでください。",
+    "text": "CEメータの熱分析で、炭素とけい素に加え、マンガン、りん、硫黄も推定できますか。○か×か。",
     "direction": "other",
     "selection": "one"
   },
@@ -68,7 +68,7 @@
       "id": "ask-5",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "この記述は正しいですか。まるかばつを1つ選んでください。",
+      "say": "シーイーメータの熱分析で、炭素とけい素に加え、マンガン、りん、硫黄も推定できますか。まるかばつか。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -86,7 +86,7 @@
       "id": "reason-7",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "問題の記述は、炉前試験の一つである熱分析法、CEメータ、は、CやSiの含有量のみでなく、Mn、P及びSの含有量も推定できるという内容でした。",
+      "say": "問題の記述は、炉前試験の一つである熱分析法、シーイーメータ、は、シーやけい素の含有量のみでなく、マンガン、ピー及びエスの含有量も推定できるという内容でした。",
       "transform_codes": [
         "format"
       ],
@@ -96,7 +96,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "CEメータは冷却曲線を利用する熱分析です。CやSiに関する推定と、Mn、P、Sを含めた各元素の成分分析を同じ機能として扱った点が誤りです。",
+      "say": "シーイーメータは冷却曲線を利用する熱分析です。シーやけい素に関する推定と、マンガン、ピー、エスを含めた各元素の成分分析を同じ機能として扱った点が誤りです。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -104,7 +104,7 @@
       "id": "summary-9",
       "role": "summary",
       "source_ref": "choices[×]",
-      "say": "CやSiに関する推定と、Mn、P、Sを含めた各元素の成分分析を同じ機能として扱った点が誤りです。",
+      "say": "シーやけい素に関する推定と、マンガン、ピー、エスを含めた各元素の成分分析を同じ機能として扱った点が誤りです。",
       "transform_codes": [
         "format"
       ],
@@ -154,6 +154,38 @@
         ]
       ],
       "caption": "真偽を分けるポイント"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "CE",
+      "meaning": "炭素当量",
+      "reading": "シーイー"
+    },
+    {
+      "literal": "C",
+      "meaning": "設問中の記号",
+      "reading": "シー"
+    },
+    {
+      "literal": "Si",
+      "meaning": "元素記号",
+      "reading": "けい素"
+    },
+    {
+      "literal": "Mn",
+      "meaning": "元素記号",
+      "reading": "マンガン"
+    },
+    {
+      "literal": "P",
+      "meaning": "設問中の記号",
+      "reading": "ピー"
+    },
+    {
+      "literal": "S",
+      "meaning": "設問中の記号",
+      "reading": "エス"
     }
   ]
 }
