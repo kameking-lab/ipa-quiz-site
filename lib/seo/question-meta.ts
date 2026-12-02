@@ -60,22 +60,7 @@ function supplementaryCategory(q: Question): string {
   return canRepeatSession && category === sessionLabel(q.session, q.exam) ? "" : category;
 }
 
-/** Lead with the searchable stem and retain the paper identity for repeated stems. */
-export function questionTitle(q: Question): string {
-  if (isImageOnlyQuestion(q)) {
-    const name = searchSourceExam(q);
-    const context = [questionSourceEdition(q), questionSessionContext(q)].filter(Boolean).join(" ");
-    const number = questionDisplayNumber(q);
-    const suffix = "（図表問題）";
-    const title = `${name} ${context} ${number}${suffix}`;
-    if (title.length <= TITLE_MAX) return title;
-    const shortName = truncate(name, 12);
-    const shortContext = truncate(context, 19);
-    const numberBudget = TITLE_MAX - shortName.length - shortContext.length - suffix.length - 2;
-    const shortNumber = number.length <= numberBudget ? number
-      : `${number.slice(0, numberBudget - 10)}…${number.slice(-9)}`;
-    return `${shortName} ${shortContext} ${shortNumber}${suffix}`;
-  }
+function questionSearchIdentity(q: Question): string {
   const edition = questionSourceEdition(q).replace(/（[^）]*）$/, "").replace(/年度/g, "").replaceAll(" ", "");
   const exam = searchSourceExam(q);
   const field = q.exam === "energy-kanri" ? q.topicTags.find(tag => tag === "電気分野" || tag === "熱分野")
@@ -100,6 +85,26 @@ export function questionTitle(q: Question): string {
     const paperBudget = maxSource - examName.length - numberLabel.length - 2;
     source = examName + " " + truncate(paper, paperBudget) + " " + numberLabel;
   }
+  return source;
+}
+
+/** Lead with the searchable stem and retain the paper identity for repeated stems. */
+export function questionTitle(q: Question): string {
+  if (isImageOnlyQuestion(q)) {
+    const name = searchSourceExam(q);
+    const context = [questionSourceEdition(q), questionSessionContext(q)].filter(Boolean).join(" ");
+    const number = questionDisplayNumber(q);
+    const suffix = "（図表問題）";
+    const title = `${name} ${context} ${number}${suffix}`;
+    if (title.length <= TITLE_MAX) return title;
+    const shortName = truncate(name, 12);
+    const shortContext = truncate(context, 19);
+    const numberBudget = TITLE_MAX - shortName.length - shortContext.length - suffix.length - 2;
+    const shortNumber = number.length <= numberBudget ? number
+      : `${number.slice(0, numberBudget - 10)}…${number.slice(-9)}`;
+    return `${shortName} ${shortContext} ${shortNumber}${suffix}`;
+  }
+  const source = questionSearchIdentity(q);
   const stem = truncate(searchableStem(q), Math.max(MIN_STEM, TITLE_TARGET - source.length - TITLE_SEPARATOR.length));
   return stem + TITLE_SEPARATOR + source;
 }
@@ -114,7 +119,8 @@ export function questionSnippet(q: Question): string {
   const cta = q.exam === "khk-reito-1" && isSelfReviewedDescriptiveQuestion(q)
     ? "公式解答例と独自解説で、記述・作図を無料で自己確認できます。"
     : q.explanationCoverage === "official-summary" ? "公式正答と一般解説を確認し、無料で演習できます。" : CTA;
-  const source = "【" + truncate(context, 43) + "】";
+  const identity = context.length > 43 || q.session === "am1" ? questionSearchIdentity(q) : context;
+  const source = "【" + identity + "】";
   const lead = truncate(searchableStem(q), DESCRIPTION_MAX - source.length - cta.length - 1);
   const description = lead + " " + cta + source;
   return description.length < 80 ? truncate(description + REVIEW, DESCRIPTION_MAX) : description;

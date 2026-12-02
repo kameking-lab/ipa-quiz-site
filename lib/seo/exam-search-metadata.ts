@@ -22,8 +22,12 @@ export function formatExamSearchMetadata(name: string, count: number, years: rea
   const title = name + " 過去問 " + size + "｜解説つき・無料";
   const lead = name + "の過去問を" + size + "収録。答えと解説つきで、1日" + PLAN_OFFER.freeDaily + "問まで無料です。";
   const partial = /(?:部分|一部)収録|原問|公表版/.test(coverage);
-  const scope = partial || useCoverage ? coverage.split("。")[0] + "。" : "";
+  const scope = partial || useCoverage ? coverage.split("。")[0].replace("無料・回数制限なしで", "") + "。" : "";
   const browse = "年度別・分野別の一覧から過去問を選び、間違えた問題や苦手な分野の問題を繰り返し解いて復習できます。";
-  const description = lead + scope + browse;
-  return { title, description: description.length > 110 ? description.slice(0, 109) + "…" : description };
+  const detail = (lead.length + scope.length > 110
+    ? `${name}の過去問${size}を収録。解説つき。1日${PLAN_OFFER.freeDaily}問まで無料です。`
+    : lead) + scope;
+  const endings = [browse, "年度別・分野別に問題を選び、答えと解説を確認できます。", "年度別・分野別に演習できます。", ""];
+  const ending = endings.find(text => detail.length + text.length <= 110) ?? "";
+  return { title, description: detail + ending };
 }
