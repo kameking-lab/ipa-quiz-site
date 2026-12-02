@@ -4037,7 +4037,7 @@
     ]
   },
   "pol10": {
-    "checked_at": "2026-12-02T16:12:49+09:00",
+    "checked_at": "2026-12-02T16:17:41+09:00",
     "baseline": "4cc0bb98f0ddd3907d0405919a360535a2b98365",
     "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
     "brief_revision": "3753a63d66e8482d3261a6119d2c5125d49aecb4",
@@ -4047,11 +4047,12 @@
     "mechanical_status": "PASS",
     "checks": [
       "manifestの問IDと台本の対応、本文と選択肢の発話参照、発話IDと必須ロール",
-      "公式本文・公式正答、正解発表、スライド、変更対象外の発話をaud10と照合",
-      "説明対象の肢とcovered_byの発話参照、問い直しの字数と文頭の断片"
+      "公式本文・公式正答、表示用の問い、正解発表、スライドと全セグメントのID・参照・変更対象外の発話をaud10と照合",
+      "説明対象の肢とcovered_byの発話参照、読み上げの問いの字数と文頭の断片、変更した発話に残る英字と演算記号"
     ],
     "limitations": [
-      "正答の出典はaud10の記録を参照。",
+      "正答の根拠はaud10の照合記録を参照した。",
+      "問いと解説の読み合わせは、修正箇所と機械検査で抽出した候補を対象とした。",
       "音声合成・ASR・描画検査は未実施。"
     ],
     "results": [
@@ -4083,15 +4084,16 @@
       {
         "question_id": "tsushin2-2026-late-gakka-q6",
         "status": "PASS",
-        "sha256": "24c2e28c706b9d4bcb3b75eff641536c9e9619e7fd661e8a6a3cbf4015b473bc",
+        "sha256": "702df9d8cdce61cf327f71ae58181bc9e6b99a26040814d5df46bac026a30519",
         "changes": [
-          "ask"
+          "ask",
+          "choice_recap"
         ]
       },
       {
         "question_id": "tsushin2-2026-late-gakka-q7",
         "status": "PASS",
-        "sha256": "b1be75e5c1faec765ce5f66a1cdb9d7e7ea2cf6da9704b6fda97bf0ab647d0b7",
+        "sha256": "cb29ecd7e18e5f575e33c260def9053ec7e625a65be7c994a022af5ae9e552ff",
         "changes": [
           "ask"
         ]
@@ -4119,7 +4121,7 @@
       {
         "question_id": "tsushin2-2026-late-gakka-q12",
         "status": "PASS",
-        "sha256": "4d62ea3492843dc7b8a7baa716a39b06322053dedb65533af01027a8441131fb",
+        "sha256": "ea1a394747c380c63a7340b431482fbdcbc4494a192514ba92eeabd55a3dd86f",
         "changes": [
           "ask"
         ]
@@ -4389,6 +4391,13 @@
         "status": "PASS",
         "sha256": "5d32fab8dc332ff2df8551747b9608ce2496230ae574c8862f9e53328da83b9a"
       }
-    ]
+    ],
+    "brief_revision_rechecked": "569d9bf9da99777de062a086f2dcea8f5417c4d6",
+    "legacy_unit_checker": {
+      "available": true,
+      "as_written": "PRE_EDIT_TEXT_OR_SYMBOLS_REQUIRED",
+      "comparison_copy": "PASS",
+      "comparison_copy_matches": "askのsayとsymbolsだけをaud10の値に戻した一時コピー"
+    }
   }
 }
