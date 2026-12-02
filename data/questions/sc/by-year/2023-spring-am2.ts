@@ -47,7 +47,7 @@ export const SC_QUESTIONS_2023_SPRING_AM2: Question[] = [
       "エ": "ハッシュ化されずに保存されている平文パスワードを使ってログインする。"
     },
     "answer": "イ",
-    "explanation": "Pass the Hash攻撃は、窃取したパスワードのハッシュ値そのものを用いて、パスワードの平文を知らなくてもシステム認証を突破する攻撃です。多くのシステムがハッシュ値を直接認証に利用する仕組みを悪用します。",
+    "explanation": "ハッシュ値は、パスワードなどを一定の長さの値に変換したものです。認証の仕組みによっては、元のパスワードを知らなくても、漏れたハッシュ値が本人確認の情報として使われるおそれがあります。その悪用をPass the Hashと呼びます。対策では、認証情報を漏らさない保護と、同じ認証情報を使える端末を増やさない運用が重要です。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2023h05_1/2023h05h_sc_am2_qs.pdf",
     "license": "IPA-public"
@@ -95,7 +95,7 @@ export const SC_QUESTIONS_2023_SPRING_AM2: Question[] = [
       "エ": "衝突発見困難性とは、ハッシュ値が一致する二つの元のメッセージの発見に要する計算量が大きいことによる、発見の困難性のことである。"
     },
     "answer": "エ",
-    "explanation": "衝突発見困難性とは、ハッシュ値が同一となるような異なる二つの元のメッセージを、計算量的に発見することが困難であるという性質を指します。これは「強衝突耐性」とも呼ばれ、誕生日攻撃が発見の困難性の目安となります。",
+    "explanation": "ハッシュ関数は、長さの異なるデータを、一定の長さの値に変えます。どこかには、同じ値になる異なる二つの入力があります。そのどちらも自由に選んでよい場合に、一致する組を見つけるのが極めて難しい性質を衝突発見困難性といいます。先に指定された値から、その元の入力を探す難しさとは別です。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2023h05_1/2023h05h_sc_am2_qs.pdf",
     "license": "IPA-public"
@@ -143,7 +143,7 @@ export const SC_QUESTIONS_2023_SPRING_AM2: Question[] = [
       "エ": "ルート認証局は、下位の認証局の公開鍵にルート認証局の公開鍵でデジタル署名したデジタル証明書を発行する。"
     },
     "answer": "イ",
-    "explanation": "TLS（Transport Layer Security）では、デジタル証明書がサーバの身元認証に利用され、証明書に含まれる公開鍵は共通鍵暗号方式で利用するセッション鍵の交換（鍵交換）にも用いられます。",
+    "explanation": "証明書は、公開鍵と持ち主の情報を認証局の署名で結び付けたものです。TLSではこの対応を確かめて、相手が本物かを確認し、安全に暗号化用の鍵を決めるために使います。例えば現在広く使う方式では、公開鍵で相手の署名を確かめ、鍵を決めるやり取りの相手が正しいと分かります。証明書自体が通信内容を暗号化するわけではありません。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2023h05_1/2023h05h_sc_am2_qs.pdf",
     "license": "IPA-public"
@@ -263,7 +263,7 @@ export const SC_QUESTIONS_2023_SPRING_AM2: Question[] = [
       "エ": "保護層を備えて、内部のデータが不正に書き換えられないようにする。"
     },
     "answer": "ア",
-    "explanation": "タイミング攻撃は、処理時間から秘密情報を推測する攻撃です。対策として最も適切なのは、秘密情報の値にかかわらず、演算アルゴリズムの処理時間を一定にする「定時間処理」を導入することです。",
+    "explanation": "タイミング攻撃で問題になるのは、秘密の情報によって処理に掛かる時間が変わることです。処理の結果を隠しても、掛かる時間に差があれば手掛かりが残ります。アは、秘密の値が違っても同じように時間がかかるよう処理をそろえるので、この手掛かりを減らす対策です。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2023h05_1/2023h05h_sc_am2_qs.pdf",
     "license": "IPA-public"

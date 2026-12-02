@@ -79,4 +79,4 @@ export const RIGAKU_RYOHOUSHI_QUESTIONS: Question[] = [
   ...(plan5Pm2025Imported as Question[]),
   ...(plan5Pm2025New as Question[]),
   ...(official2023am as Question[]),
-].filter(question => question.needsReview === false);
+].filter(question => question.needsReview === false && !question.officialScoring);

@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import draft from "@/data/questions/fp1/2026-may-addition.json";
-import { FP1_QUESTIONS } from "@/data/questions/fp1";
+import { FP1_QUESTIONS, FP1_SOURCE_QUESTIONS } from "@/data/questions/fp1";
 import legacy from "@/data/questions/fp1/launch.json";
+import explanationCorrections from "@/data/questions/corrections/fp1-explanations-20261201.json";
 import { parseQuestionBlocks } from "@/components/quiz/QuestionBody";
 
 import { findTopicByAnySlug, topicLinkHref, topicTagToSlug } from "@/lib/seo/topics";
@@ -18,7 +19,13 @@ describe("FP1 2026 May missing questions after independent primary review", () =
     expect(draft.every(q => currentIds.has(q.id))).toBe(true);
     expect(FP1_QUESTIONS.filter((q) => q.year === 2026 && q.season === "may")).toHaveLength(50);
     expect(draft.every(q => !legacy.some(old => old.id === q.id))).toBe(true);
-    expect(FP1_QUESTIONS.filter(q => legacy.some(old => old.id === q.id))).toEqual(legacy);
+    const legacyIds = new Set(legacy.map(q => q.id));
+    expect(FP1_SOURCE_QUESTIONS.filter(q => legacyIds.has(q.id))).toEqual(legacy);
+    const corrections: Partial<Record<string, Pick<(typeof FP1_QUESTIONS)[number], "explanation" | "choiceExplanations">>> =
+      explanationCorrections;
+    expect(FP1_QUESTIONS.filter(q => legacyIds.has(q.id))).toEqual(
+      legacy.map(q => ({ ...q, ...corrections[q.id] })),
+    );
   });
 
   it("binds every official answer and all four independent explanation fields", () => {

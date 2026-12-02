@@ -554,7 +554,7 @@ export const NW_QUESTIONS_2025_SPRING_AM2: Question[] = [
       "エ": "ライトバック方式では、読出し時にキャッシュミスが発生してキャッシュメモリの内容が追い出されるときに、主記憶にデータを書き戻す必要が生じることはない。"
     },
     "answer": "イ",
-    "explanation": "ライトスルー方式は、データをキャッシュメモリと主記憶の両方に同時に書き込むため、常に両者の内容が一致します。これにより、キャッシュミス発生時に主記憶から読み出すデータが常に最新であることが保証されます。",
+    "explanation": "キャッシュは、主記憶のデータの一部をすぐに使えるよう手元に置く速い記憶装置です。ライトスルーは、キャッシュにある値を書き換えるたび、対応する主記憶の値にも書き込みます。両方にあるデータの値がそろうのはこのためです。ライトバックではまずキャッシュを更新し、その内容を追い出すときなど、後で主記憶へ反映します。",
     "explanationCoverage": "full",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2025h07_1/2025h07h_nw_am2_qs.pdf",
@@ -579,7 +579,7 @@ export const NW_QUESTIONS_2025_SPRING_AM2: Question[] = [
       "エ": "予防保全"
     },
     "answer": "ア",
-    "explanation": "MTTR (平均修復時間) は、システムが故障してから復旧するまでの時間を示します。エラーログ取得機能は、故障発生時に原因特定を迅速に行い、復旧作業にかかる時間を短縮するのに役立ちます。",
+    "explanation": "MTBFは故障せずに動く時間の平均、MTTRは故障後に直すまでの時間の平均です。エラーログは、いつどの部品で何が起きたかの記録です。故障しても記録から原因の候補を絞れるので、調べる時間や交換する部品を決める時間が短くなります。",
     "explanationCoverage": "full",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2025h07_1/2025h07h_nw_am2_qs.pdf",

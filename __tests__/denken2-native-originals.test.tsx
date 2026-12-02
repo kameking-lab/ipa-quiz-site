@@ -5,17 +5,20 @@ import { renderToStaticMarkup } from "react-dom/server";
 import sharp from "sharp";
 import { describe, expect, it } from "vitest";
 import { NativeReader } from "@/components/denken2/NativeReader";
-import { DENKEN2_QUESTIONS } from "@/data/questions/denken2";
+import { DENKEN2_PRACTICE_QUESTIONS, DENKEN2_QUESTIONS } from "@/data/questions/denken2";
 import {
   NATIVE_EDITIONS, NATIVE_QUESTIONS, getNativeQuestion, nativeQuestionPaths,
 } from "@/lib/denken2/native";
 import { renderExamsSitemapXml } from "@/lib/seo/sitemap-xml";
 
 describe("Denken2 native original boundary", () => {
-  it("keeps the 2026 power/law 14 originals and 70 blank quizzes alongside the expanded native corpus", () => {
-    const primary = DENKEN2_QUESTIONS.filter(q => q.year === 2026 && q.season === "primary");
-    expect(primary).toHaveLength(70);
-    expect(new Set(primary.map(q => `${q.session}:${q.qNumber}`)).size).toBe(14);
+  it("keeps the 2026 four-subject 30 originals and 150 blank quizzes alongside the expanded native corpus", () => {
+    const primary = DENKEN2_PRACTICE_QUESTIONS.filter(q => q.year === 2026 && q.season === "primary");
+    expect(primary).toHaveLength(150);
+    expect(new Set(primary.map(q => `${q.session}:${q.qNumber}`)).size).toBe(30);
+    const hub = DENKEN2_QUESTIONS.filter(q => q.year === 2026 && q.season === "primary");
+    expect(hub).toHaveLength(70);
+    expect(new Set(hub.map(q => q.session))).toEqual(new Set(["denryoku", "houki"]));
     expect(NATIVE_EDITIONS.map(item => item.year)).toEqual([2026, 2025]);
     expect(NATIVE_QUESTIONS).toHaveLength(156);
     expect(NATIVE_EDITIONS.map(item => item.questions.reduce(

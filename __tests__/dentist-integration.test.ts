@@ -19,7 +19,7 @@ const historyIds = readdirSync(historyDirectory).filter((f) => /^202[234]-annual
   .flatMap((f) => (JSON.parse(readFileSync(path.join(historyDirectory, f), "utf8")) as { receipts: AuditRow[] }).receipts.map((r) => r.id));
 const expectedIds = [...latestTwoIds, ...historyIds].sort();
 const excludedIds = audit.records.filter((r) => r.status === "OFFICIAL_EXCLUDED").map((r) => r.id);
-const referenceIds = ["shika-ishi-2024-annual-mondai-d-q54", "shika-ishi-2024-annual-mondai-d-q79"];
+const referenceIds = ["shika-ishi-2024-annual-mondai-c-q29", "shika-ishi-2024-annual-mondai-d-q54", "shika-ishi-2024-annual-mondai-d-q79"];
 
 describe("dentist integration against the published registry", () => {
   it("connects every scored ID through eager and lazy loaders without duplicates", async () => {

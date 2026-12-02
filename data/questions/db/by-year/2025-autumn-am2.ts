@@ -23,7 +23,7 @@ export const DB_QUESTIONS_2025_AUTUMN_AM2: Question[] = [
       "エ": "リレーションシップは開始ノード、終了ノードともに複数のノードに接続することができる。"
     },
     "answer": "ア",
-    "explanation": "プロパティグラフの主要な構成要素は、ノード（頂点）、リレーションシップ（辺）、そしてそれら両方が持つプロパティです。これら全てがデータモデルを表現するために使用されます。",
+    "explanation": "プロパティグラフは、対象同士のつながりを点と線で表します。例えば「生徒」と「部活」はノードという点で、入部しているという関係は2点を結ぶリレーションシップです。生徒の氏名を点に、入部した日を線に書けます。このように、点と線の両方に付けられる情報をプロパティといいます。",
     "explanationCoverage": "full",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2025h07_2/2025h07a_db_am2_qs.pdf",
@@ -191,7 +191,7 @@ export const DB_QUESTIONS_2025_AUTUMN_AM2: Question[] = [
       "エ": "a: 不定, b: 不定"
     },
     "answer": "ウ",
-    "explanation": "SQLの3値論理において、AND演算は片方の条件が偽であれば全体が偽となり、片方の条件が真で他方が不定の場合は全体が不定となります。したがって、「真AND 不定」は不定、「偽AND 不定」は偽となります。",
+    "explanation": "SQLでは、値が分からず条件を真とも偽とも決められない「不定」があります。ANDは両方の条件が真なら真です。「真AND不定」では後ろの条件が分からないので、全体も不定です。「偽AND不定」なら、後ろがどうであっても、前の条件が偽なので両方が真にはならず、全体は偽です。",
     "explanationCoverage": "full",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2025h07_2/2025h07a_db_am2_qs.pdf",
@@ -266,7 +266,7 @@ export const DB_QUESTIONS_2025_AUTUMN_AM2: Question[] = [
       "エ": "直積演算と選択演算と和演算"
     },
     "answer": "イ",
-    "explanation": "関係演算における商演算は、特定の条件を「全て満たす」タプルを抽出する複雑な演算です。これは、直積演算（×）、射影演算（π）、および差演算（-）を組み合わせて表現することができます。",
+    "explanation": "関係の商演算は、指定された条件を全部満たすものを選びます。例えば受講表Rから指定科目表Sの全科目を受けた学生を探します。まず射影でRの学生名だけを取り出します。これとSの直積で、各学生に必要な科目の組を全部作ります。その表からRを引くと未受講の組が残ります。未受講の組から学生名を射影し、最初の名簿から差し引けば、全科目を受けた学生だけ残ります。",
     "explanationCoverage": "full",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2025h07_2/2025h07a_db_am2_qs.pdf",
@@ -347,7 +347,7 @@ export const DB_QUESTIONS_2025_AUTUMN_AM2: Question[] = [
       "エ": "レコードは、クラスタ化インデックスの対象列の値の順に並べられ、可能な限り物理的に連続してブロックに格納される。"
     },
     "answer": "エ",
-    "explanation": "クラスタ化インデックスは、テーブルの物理的なデータ格納順序を決定するインデックスです。データはインデックスキーの順に物理的に整列されるため、1つのテーブルに1つしか作成できません。",
+    "explanation": "インデックスは、表の行を探すための索引です。クラスタ化インデックスでは、索引の列の値に合わせてデータ行自体を並べます。例えば日付順に並べると、同じ月の行を近いブロックからまとめて読めます。行の格納順は一通りですが、行を並べ替えずに探す非クラスタ化インデックスは別に持てます。",
     "explanationCoverage": "full",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2025h07_2/2025h07a_db_am2_qs.pdf",
@@ -422,7 +422,7 @@ export const DB_QUESTIONS_2025_AUTUMN_AM2: Question[] = [
       "エ": "直列化可能"
     },
     "answer": "エ",
-    "explanation": "複数のトランザクションを並行して実行した結果が、それらのトランザクションを何らかの直列的な順序で実行した場合と同じになる性質を直列化可能性と呼びます。これはDBMSの同時実行制御の主要な目標の一つです。",
+    "explanation": "トランザクションは、残高を変更する作業のように、一まとまりとして実行する処理です。T1とT2を途中で交互に動かしても、最初からT1→T2またはT2→T1の順に1件ずつ完了させたときと同じ結果になる場合があります。このように、並行した実行がどちらかの順番に並べた実行と等しい性質を直列化可能といいます。",
     "explanationCoverage": "full",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2025h07_2/2025h07a_db_am2_qs.pdf",
@@ -472,7 +472,7 @@ export const DB_QUESTIONS_2025_AUTUMN_AM2: Question[] = [
       "エ": "直前のトランザクションデータの正当性を検証するためのハッシュ値をもつ。"
     },
     "answer": "エ",
-    "explanation": "ブロックチェーンは、各ブロックがその直前のブロックのデータから計算されたハッシュ値を含んでいます。この連鎖構造により、過去のブロックの改ざんが困難になり、データの整合性と真正性が保証されます。",
+    "explanation": "ブロックチェーンでは、取引をまとめたブロックを順につなぎます。各ブロックには、直前のブロックから計算した短い値であるハッシュ値が入ります。過去の取引が書き換わると、直後のブロックに記録された値との照合が合わなくなります。このつながりで書換えを見つけやすくします。個々の取引の内容が事実かどうかまで、この値だけで分かるわけではありません。",
     "explanationCoverage": "full",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2025h07_2/2025h07a_db_am2_qs.pdf",
@@ -497,7 +497,7 @@ export const DB_QUESTIONS_2025_AUTUMN_AM2: Question[] = [
       "エ": "中間者攻撃"
     },
     "answer": "イ",
-    "explanation": "サイドチャネル攻撃は、暗号化装置の消費電力、電磁波放出、処理時間などの物理的な副作用を測定・分析することで、暗号鍵などの秘密情報を推測する攻撃です。問題文の記述はまさにこの攻撃手法に該当します。",
+    "explanation": "機器は、出力データ以外にも、動いている間に電力の使い方などの特徴を外に示します。内部の処理によってその特徴が変わると、秘密情報を推測する手掛かりになり得ます。このように本来の入出力以外の情報を利用するのがサイドチャネル攻撃です。設問の、暗号装置の消費電力から秘密を推測する説明が当てはまります。",
     "explanationCoverage": "full",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2025h07_2/2025h07a_db_am2_qs.pdf",
@@ -518,20 +518,21 @@ export const DB_QUESTIONS_2025_AUTUMN_AM2: Question[] = [
     "choices": {
       "ア": "受信者の公開鍵であり、送信者がメッセージダイジェストからデジタル署名を作成する際に使用する。",
       "イ": "受信者の秘密鍵であり、受信者がデジタル署名からメッセージダイジェストを取り出す際に使用する。",
-      "ウ": "送信者の公開鍵であり、受信者がメッセージダイジェストからデジタル署名を取り出す際に使用する。",
+      "ウ": "送信者の公開鍵であり、受信者がデジタル署名からメッセージダイジェストを取り出す際に使用する。",
       "エ": "送信者の秘密鍵であり、送信者がメッセージダイジェストからデジタル署名を作成する際に使用する。"
     },
     "answer": "ウ",
-    "explanation": "RSA署名は送信者の秘密鍵で作成し、受信者は送信者の公開鍵で検証します。IPAの原本のウは「デジタル署名からメッセージダイジェストを取り出す」と記載されており、掲載文ではこの順が逆になっています。",
+    "explanation": "正解はウです。メッセージダイジェストは、文書の内容から計算した短い値です。送信者は自分の秘密鍵で署名を作ります。受信者は送信者の公開鍵で署名を検証し、文書から求め直したダイジェストと署名側の値が一致するかを確かめます。",
     "choiceExplanations": {
-      "ア": "署名は、送信者だけが保持する秘密鍵を使って作成します。受信者の公開鍵は、送信者のRSA署名を作成するときの鍵にはなりません。",
-      "イ": "検証に必要なのは署名を作った送信者に対応する公開鍵です。受信者自身の秘密鍵を使っても、送信者が作成した署名は検証できません。",
-      "ウ": "IPAの原本では、受信者が送信者の公開鍵を使い、デジタル署名からメッセージダイジェストを取り出すと記載されています。検証鍵は送信者の公開鍵です。",
-      "エ": "送信者が自分の秘密鍵を使うのは署名を作成するときです。署名を受け取った側が検証する際には、対応する送信者の公開鍵を使用します。"
+      "ア": "受信者の公開鍵は使いません。署名を作るのに使うのは、送信者自身の秘密鍵です。",
+      "イ": "署名を検証するときは、署名を作った人に対応する送信者の公開鍵が必要です。",
+      "ウ": "送信者の公開鍵が検証鍵です。受信者が署名からダイジェストを取り出す際に使います。",
+      "エ": "送信者の秘密鍵を使うのは署名を作る段階です。受信者は対応する公開鍵で検証します。"
     },
     "explanationCoverage": "full",
     "hasImage": false,
-    "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2025h07_2/2025h07a_db_am2_qs.pdf",
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_db_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_db_am2_ans.pdf",
     "license": "IPA-public"
   },
   {
@@ -578,7 +579,7 @@ export const DB_QUESTIONS_2025_AUTUMN_AM2: Question[] = [
       "エ": "r・x+(1 - r)・y"
     },
     "answer": "イ",
-    "explanation": "システムの平均アクセス時間は、キャッシュヒット率とそのアクセス時間、およびキャッシュミス率と主記憶アクセス時間を考慮して計算されます。ミス率がrであるため、ヒット率は(1-r)となり、平均アクセス時間は(1-r)・x + r・yで表されます。",
+    "explanation": "キャッシュは、命令などをすぐに読み出すために使う速い記憶装置です。設問ではキャッシュに命令がある場合の読み出し時間をx、ない場合の主記憶での読み出し時間をyとします。ない確率はrなので、ある確率は1−rです。それぞれの時間に起きる割合を掛けて足すと、平均は(1−r)×x＋r×yです。容量aとbの比は、既に与えられた確率には掛けません。",
     "explanationCoverage": "full",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2025h07_2/2025h07a_db_am2_qs.pdf",
@@ -659,7 +660,7 @@ export const DB_QUESTIONS_2025_AUTUMN_AM2: Question[] = [
       "エ": "プログラミングは1人で行う。"
     },
     "answer": "ウ",
-    "explanation": "エクストリームプログラミング（XP）のプラクティスの一つに「継続的インテグレーション」があります。これは、開発者がコードを頻繁に統合し、自動テストを行うことで、結合に関する問題を早期に発見し解決するものです。",
+    "explanation": "XPは、小さな変更をこまめに試して進める開発の考え方です。単体テストでは一つの部品の動きを確かめます。そこで問題がなければ、他の部品を含む全体へ早めに組み込み、やり取りも試します。長期間ためてから結合するより、どの変更で問題が起きたかを見つけやすくなります。この習慣を継続的インテグレーションと呼びます。",
     "explanationCoverage": "full",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2025h07_2/2025h07a_db_am2_qs.pdf",

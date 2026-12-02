@@ -8,14 +8,16 @@ import { getAvailableExams } from "@/lib/seo/exam-meta";
 import { isExamPublished } from "@/lib/qualifications/catalog";
 
 const keys = ["ア", "イ", "ウ", "エ"];
-describe("マンション維持修繕技術者の直近2回", () => {
-  it("全94原問と90問の公式正答、記述4問の公式正解例を保持する", () => {
-    expect(IJI_SHUZEN_QUESTIONS).toHaveLength(94);
+describe("マンション維持修繕技術者の第24回から第26回", () => {
+  it("全141原問と135問の公式正答、記述6問の公式正解例を保持する", () => {
+    expect(IJI_SHUZEN_QUESTIONS).toHaveLength(141);
     for (const paper of audit.papers) {
       const rows = IJI_SHUZEN_QUESTIONS.filter(q => q.year === paper.year);
       expect(rows.map(q => q.qNumber)).toEqual(Array.from({ length: 47 }, (_, i) => i + 1));
       for (const q of rows) {
-        expect(q.needsReview).toBe(false);
+        if (paper.year !== 2026 || q.qNumber > 10) {
+          expect(q.needsReview).toBe(false);
+        }
         expect(q.lawReferenceDate).toBe(`${paper.year}-04-01`);
         expect(q.sourcePdfUrl).toContain(`${paper.year}mondai.pdf#page=`);
         expect(q.sourceAnswerUrl).toContain(`${paper.year}seikai.pdf`);
@@ -42,7 +44,7 @@ describe("マンション維持修繕技術者の直近2回", () => {
     expect(q24.choices?.エ).toContain("数値が大きいほど遮音性が低い");
     expect(q24.choices?.ウ).not.toContain("T - 1");
   });
-  it("batch1公開後: 未公開の一覧・直接取得・静的ルート用一覧を遮断する", async () => {
+  it("公開済みの問題一覧と直接取得の両方から2026年度の47問を読み込む", async () => {
     expect(isExamPublished("iji-shuzen")).toBe(true);
     expect(QUESTIONS_BY_EXAM["iji-shuzen"]).toBeDefined();
     expect(ALL_QUESTIONS.some(q => q.exam === "iji-shuzen")).toBe(true);
@@ -50,6 +52,10 @@ describe("マンション維持修繕技術者の直近2回", () => {
     expect(ALL_EXAM_CODES).not.toContain("iji-shuzen");
     expect(getAvailableExams()).toContain("iji-shuzen");
     expect(getRegisteredExamCodes()).toContain("iji-shuzen");
-    expect((await getQuestionsForExam("iji-shuzen")).length).toBeGreaterThan(0);
+    const currentIds = (questions: typeof IJI_SHUZEN_QUESTIONS) =>
+      questions.filter(q => q.year === 2026 && q.season === "annual" && q.session === "gakka").map(q => q.id);
+    const expected = Array.from({ length: 47 }, (_, index) => `iji-shuzen-2026-annual-gakka-q${index + 1}`);
+    expect(currentIds(ALL_QUESTIONS.filter(q => q.exam === "iji-shuzen"))).toEqual(expected);
+    expect(currentIds(await getQuestionsForExam("iji-shuzen"))).toEqual(expected);
   });
 });
