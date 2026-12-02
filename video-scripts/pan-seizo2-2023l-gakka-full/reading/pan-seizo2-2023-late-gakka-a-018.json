@@ -1,0 +1,172 @@
+{
+  "question_id": "pan-seizo2-2023-late-gakka-a-018",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-2-B39-%E3%83%91%E3%83%B3%E8%A3%BD%E9%80%A0%EF%BC%88%E3%83%91%E3%83%B3%E8%A3%BD%E9%80%A0%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-2-B39-%E3%83%91%E3%83%B3%E8%A3%BD%E9%80%A0%EF%BC%88%E3%83%91%E3%83%B3%E8%A3%BD%E9%80%A0%E4%BD%9C%E6%A5%AD%EF%BC%89-%EF%BC%92%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf",
+    "official_question_label": "A群 18"
+  },
+  "original": {
+    "prompt": "焼成した食パンをスライスするときは、パンの中心温度が35℃程度まで下がってから行うのがよい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "焼いた食パンの中心が35度程度に下がってからスライスする、という記述は正しいですか、誤っていますか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。食パンの冷却とスライス。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "焼成した食パンをスライスするときは、パンの中心温度が三十五度程度まで下がってから行うのがよい。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "焼いた食パンの中心が三十五度程度に下がってからスライスする、という記述は正しいですか、誤っていますか。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。記述は正しいです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "reason-axis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "焼いた直後の食パンは、中身がまだ熱く、やわらかい状態です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-choices",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "まる。中心が三十五度程度まで下がってから切る、という記述は正しいです。中まで冷ましてから切ると、やわらかい中身を押しつぶしにくくなります。ばつ。表面が冷めたことだけで切れると考えると、まだ熱が残る中心を確かめられません。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "厚みがある食パンは、表面と中心の温度を区別しましょう。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "焼成した食パンをスライスするときは、パンの中心温度が35℃程度まで下がってから行うのがよい",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-choices"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "焼成した食パンをスライスするときは、パンの中心温度が35℃程度まで下がってから行うのがよい",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-choices"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "記述を正しいとする公式の解答記号",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "記述を誤りとする公式の解答記号",
+      "reading": "ばつ"
+    },
+    {
+      "literal": "℃",
+      "meaning": "摂氏温度の単位",
+      "reading": "度"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-choices",
+      "kind": "table",
+      "title": "スライス前の確認",
+      "rows": [
+        [
+          "測る場所",
+          "パンの中心"
+        ],
+        [
+          "温度の目安",
+          "約35℃"
+        ],
+        [
+          "冷ます目的",
+          "切るときの変形を抑える"
+        ]
+      ]
+    }
+  ]
+}

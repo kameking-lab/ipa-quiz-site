@@ -1,0 +1,170 @@
+{
+  "question_id": "pan-seizo2-2023-late-gakka-a-024",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-2-B39-%E3%83%91%E3%83%B3%E8%A3%BD%E9%80%A0%EF%BC%88%E3%83%91%E3%83%B3%E8%A3%BD%E9%80%A0%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-2-B39-%E3%83%91%E3%83%B3%E8%A3%BD%E9%80%A0%EF%BC%88%E3%83%91%E3%83%B3%E8%A3%BD%E9%80%A0%E4%BD%9C%E6%A5%AD%EF%BC%89-%EF%BC%92%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf",
+    "official_question_label": "A群 24"
+  },
+  "original": {
+    "prompt": "食品衛生法関係法令によれば、表示が義務付けられているアレルゲン物質（特定原材料）は、小麦・乳・卵・そば・アーモンド・えび・かにの7つである。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "食品衛生法関係法令で、アーモンドを含む7つが義務表示の特定原材料という記述は正しいですか、誤っていますか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。アレルゲンの義務表示。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "食品衛生法関係法令によれば、表示が義務付けられている特定原材料と呼ばれるアレルゲン物質は、小麦、乳、卵、そば、アーモンド、えび、かにの七つである。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "食品衛生法関係法令で、アーモンドを含む七つが義務表示の特定原材料という記述は正しいですか、誤っていますか。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。記述は誤っています。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "reason-axis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "アレルゲンはアレルギーの原因になるものです。特定原材料には、表示する義務があります。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-choices",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "ばつ。アーモンドを含む七つが義務表示の対象という記述は誤りです。この試験の時期には、アーモンドは表示を勧める区分でした。くるみは令和五年三月に特定原材料に追加されました。まる。アーモンドとくるみはどちらも木の実ですが、同じ表示区分ではありません。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "表示を勧める区分と、法律で表示が義務付けられた区分を分けて確認しましょう。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "アーモンド",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-choices"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "アーモンド",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-choices"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "記述を正しいとする公式の解答記号",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "記述を誤りとする公式の解答記号",
+      "reading": "ばつ"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "くるみは2023年3月9日に特定原材料に追加。アーモンドは同時期に表示推奨の区分。",
+      "source": "https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/index.html#d230309"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-choices",
+      "kind": "table",
+      "title": "2023年度の表示区分",
+      "rows": [
+        [
+          "義務",
+          "特定原材料。くるみは2023年3月に追加"
+        ],
+        [
+          "推奨",
+          "特定原材料に準ずるもの。アーモンド"
+        ]
+      ]
+    }
+  ]
+}

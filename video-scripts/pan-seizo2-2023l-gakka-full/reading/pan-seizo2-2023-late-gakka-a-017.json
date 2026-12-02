@@ -1,0 +1,164 @@
+{
+  "question_id": "pan-seizo2-2023-late-gakka-a-017",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-2-B39-%E3%83%91%E3%83%B3%E8%A3%BD%E9%80%A0%EF%BC%88%E3%83%91%E3%83%B3%E8%A3%BD%E9%80%A0%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-2-B39-%E3%83%91%E3%83%B3%E8%A3%BD%E9%80%A0%EF%BC%88%E3%83%91%E3%83%B3%E8%A3%BD%E9%80%A0%E4%BD%9C%E6%A5%AD%EF%BC%89-%EF%BC%92%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf",
+    "official_question_label": "A群 17"
+  },
+  "original": {
+    "prompt": "マジパンは、砂糖とピーナッツをある一定の割合で、ロールで潰しながら混ぜて作った固いペースト状のものである。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "マジパンを砂糖とピーナッツで作る固いペーストとする記述は正しいですか、誤っていますか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。マジパンの材料。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "マジパンは、砂糖とピーナッツをある一定の割合で、ロールで潰しながら混ぜて作った固いペースト状のものである。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "マジパンを砂糖とピーナッツで作る固いペーストとする記述は正しいですか、誤っていますか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。記述は誤っています。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "reason-axis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "ペーストは、材料をつぶし、練ってまとめたものです。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-choices",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "ばつ。マジパンの材料が砂糖とピーナッツだという記述は誤りです。砂糖と合わせるのはアーモンドです。まる。ロールでつぶして練る説明に見覚えがあっても、ピーナッツという材料の部分が合いません。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "加工の方法が似ていても、菓子の名称を決める材料を確かめましょう。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "ピーナッツ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-choices"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "ピーナッツ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-choices"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "記述を正しいとする公式の解答記号",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "記述を誤りとする公式の解答記号",
+      "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-choices",
+      "kind": "compare",
+      "title": "マジパンの材料",
+      "rows": [
+        [
+          "甘味を付ける",
+          "砂糖"
+        ],
+        [
+          "練り合わせる",
+          "アーモンド"
+        ],
+        [
+          "設問のピーナッツ",
+          "材料の取り違え"
+        ]
+      ]
+    }
+  ]
+}

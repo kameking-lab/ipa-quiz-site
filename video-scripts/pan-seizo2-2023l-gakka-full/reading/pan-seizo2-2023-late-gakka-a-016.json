@@ -1,0 +1,156 @@
+{
+  "question_id": "pan-seizo2-2023-late-gakka-a-016",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-2-B39-%E3%83%91%E3%83%B3%E8%A3%BD%E9%80%A0%EF%BC%88%E3%83%91%E3%83%B3%E8%A3%BD%E9%80%A0%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-2-B39-%E3%83%91%E3%83%B3%E8%A3%BD%E9%80%A0%EF%BC%88%E3%83%91%E3%83%B3%E8%A3%BD%E9%80%A0%E4%BD%9C%E6%A5%AD%EF%BC%89-%EF%BC%92%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf",
+    "official_question_label": "A群 16"
+  },
+  "original": {
+    "prompt": "イーストドーナツをフライする場合の油の温度は、180℃～185℃がよい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "イーストドーナツを揚げる油は180度から185度がよいという記述は正しいですか、誤っていますか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。ドーナツの揚げ油温度。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "イーストドーナツをフライする場合の油の温度は、百八十度から百八十五度がよい。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "イーストドーナツを揚げる油は百八十度から百八十五度がよいという記述は正しいですか、誤っていますか。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。記述は正しいです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "reason-axis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "イーストドーナツは酵母で膨らませてから揚げます。この温度は、発酵ではなく油の温度です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-choices",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "まる。油を百八十度から百八十五度にするという目安は正しいです。生地の表面と中に熱を通すため、揚げる油の温度を管理します。ばつ。百八十度から百八十五度を誤りとする前に、対象が揚げ油の温度であることを確かめます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "温度の数字が出たら、何をいつ測る温度なのかを先に押さえましょう。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "イーストドーナツをフライする場合の油の温度は、180℃～185℃がよい",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-choices"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "イーストドーナツをフライする場合の油の温度は、180℃～185℃がよい",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-choices"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "記述を正しいとする公式の解答記号",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "記述を誤りとする公式の解答記号",
+      "reading": "ばつ"
+    },
+    {
+      "literal": "℃",
+      "meaning": "摂氏温度の単位",
+      "reading": "度"
+    },
+    {
+      "literal": "～",
+      "meaning": "範囲の両端を結ぶ記号",
+      "reading": "から"
+    }
+  ]
+}
