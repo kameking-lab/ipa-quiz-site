@@ -101,3 +101,14 @@ describe("reviewed article corrections", () => {
     expect(post("nw-dns-cache-timeline").body).toContain("期限は10:07");
   });
 });
+
+describe("search landing article introductions", () => {
+  it.each([
+    ["it-shikaku-rirekisho-kakikata", "基本情報技術者試験 合格"],
+    ["ipa-shiken-fukusuu-kubun-juken", "同一期に複数区分を申し込むことはできません"],
+    ["koudo-gozen1-taisaku", "30問・50分"],
+    ["nw-gogo-jikan-haibun", "各40分"],
+  ])("%s answers the search in the first paragraph", (slug, answer) => {
+    expect(post(slug).body.split("\n\n")[1]).toContain(answer);
+  });
+});

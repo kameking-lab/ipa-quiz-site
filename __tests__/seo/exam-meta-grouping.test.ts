@@ -46,14 +46,17 @@ describe("groupByYearSeason", () => {
     expect(autumn24.label).toBe(formatYearSeason(2024, "autumn"));
   });
 
-  it("sorts newest year first, then season by localeCompare within a year", () => {
+  it("sorts later sittings first across years and within the same year", () => {
     const groups = groupByYearSeason([
       q(2023, "spring", "x"),
+      q(2025, "early", "x"),
+      q(2025, "late", "x"),
       q(2024, "spring", "x"),
       q(2024, "autumn", "x"),
     ]);
-    // 2024 before 2023 (year desc); within 2024, autumn < spring (localeCompare).
     expect(groups.map((g) => g.key)).toEqual([
+      "2025-late",
+      "2025-early",
       "2024-autumn",
       "2024-spring",
       "2023-spring",
