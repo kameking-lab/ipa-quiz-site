@@ -2741,21 +2741,22 @@
     ]
   },
   "pol10": {
-    "checked_at": "2026-12-02T16:12:47+09:00",
+    "checked_at": "2026-12-02T16:15:45+09:00",
     "baseline": "4cc0bb98f0ddd3907d0405919a360535a2b98365",
     "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
     "brief_revision": "3753a63d66e8482d3261a6119d2c5125d49aecb4",
     "checked_questions": 109,
     "changed_questions": 21,
     "held_questions": 0,
-    "mechanical_status": "PASS",
+    "mechanical_status": "PASS_WITH_EXISTING_WARNINGS",
     "checks": [
       "manifestの問IDと台本の対応、本文と選択肢の発話参照、発話IDと必須ロール",
-      "公式本文・公式正答、正解発表、スライド、変更対象外の発話をaud10と照合",
-      "説明対象の肢とcovered_byの発話参照、問い直しの字数と文頭の断片"
+      "公式本文・公式正答、表示用の問い、正解発表、スライドと全セグメントのID・参照・変更対象外の発話をaud10と照合",
+      "説明対象の肢とcovered_byの発話参照、読み上げの問いの字数と文頭の断片、変更した発話に残る英字と演算記号"
     ],
     "limitations": [
-      "正答の出典はaud10の記録を参照。",
+      "正答の根拠はaud10の照合記録を参照した。",
+      "問いと解説の読み合わせは、修正箇所と機械検査で抽出した候補を対象とした。",
       "音声合成・ASR・描画検査は未実施。"
     ],
     "results": [
@@ -2766,10 +2767,13 @@
       },
       {
         "question_id": "hokenshi-2025-annual-am-q2",
-        "status": "PASS",
-        "sha256": "b4c58bec8904688d1286cc33e75fa0e5ed9de89d761ce010dda51474f217532c",
+        "status": "WARN",
+        "sha256": "23b1b15aa3448aeb9a1a351d499407fcecf9a7522e0996c30fd282a854ffffce",
         "changes": [
           "ask"
+        ],
+        "existing_warnings": [
+          "original_ask_excerpt_over_60"
         ]
       },
       {
@@ -2780,7 +2784,7 @@
       {
         "question_id": "hokenshi-2025-annual-am-q4",
         "status": "PASS",
-        "sha256": "2af51a460448924ef1b08f9698b2ec4815a91b24dd3bcb1147f9da3f25e5c422",
+        "sha256": "736ddb3f49ff519ca38de37c74a8878a3ed089c780f493db07a0cfdf95cbbb24",
         "changes": [
           "ask"
         ]
@@ -2793,7 +2797,7 @@
       {
         "question_id": "hokenshi-2025-annual-am-q6",
         "status": "PASS",
-        "sha256": "603fef3f7c53bddc2f04587dc679f347e7e471bcd4d2300500fda0bf9e9a8ca6",
+        "sha256": "fdfdbd759b0d5b3d4fe86932f558d3af321dcbfc3e995fedf209fc07038297e4",
         "changes": [
           "ask"
         ]
@@ -2801,17 +2805,20 @@
       {
         "question_id": "hokenshi-2025-annual-am-q7",
         "status": "PASS",
-        "sha256": "0244c891163873b5d35c046cd0988aeb10bd2c850722b99e1fdc61bd51dd4c2d",
+        "sha256": "fac9532dce73b7d8f4a30f59af2890f5d64cb59ac952009b1286595323f8fd32",
         "changes": [
           "ask"
         ]
       },
       {
         "question_id": "hokenshi-2025-annual-am-q8",
-        "status": "PASS",
-        "sha256": "9f3cf7355899757397efda81c5463ea2f6d3ea2f6ba349c7098b53e884b2b4ef",
+        "status": "WARN",
+        "sha256": "f7a51a298c69431f6eb174eab3a06c8de82d418e85d26d51665a951bfa91d34f",
         "changes": [
           "ask"
+        ],
+        "existing_warnings": [
+          "original_ask_excerpt_over_60"
         ]
       },
       {
@@ -2857,7 +2864,7 @@
       {
         "question_id": "hokenshi-2025-annual-am-q17",
         "status": "PASS",
-        "sha256": "3216dac079c74cb5cc42b30f88e414806261ab638834e51dab6dcff58a287026",
+        "sha256": "4195baf6b750b6be287b5364ecb201c512c0d082c568604b5460f5fc8db96f80",
         "changes": [
           "ask"
         ]
@@ -2874,10 +2881,13 @@
       },
       {
         "question_id": "hokenshi-2025-annual-am-q20",
-        "status": "PASS",
-        "sha256": "d4282744c3404f4175cf64afb012a657951a35db662fbf67a48c0c10c894b2f3",
+        "status": "WARN",
+        "sha256": "95162bf4a8fa6b47e60f36b1bac9f03ce115645fa525fc57f56b02ff8e01d0f8",
         "changes": [
           "ask"
+        ],
+        "existing_warnings": [
+          "original_ask_excerpt_over_60"
         ]
       },
       {
@@ -2918,7 +2928,7 @@
       {
         "question_id": "hokenshi-2025-annual-am-q28",
         "status": "PASS",
-        "sha256": "d038d4eed74a582ca3183090ac380b3b3480f69e03048d1b9bec5c81ce7fa207",
+        "sha256": "2669ad7be9ad627efe7e4c9e54915defad9b241bd1a35f342381a555a3af21d5",
         "changes": [
           "ask"
         ]
@@ -2935,10 +2945,13 @@
       },
       {
         "question_id": "hokenshi-2025-annual-am-q31",
-        "status": "PASS",
-        "sha256": "594d615cc8418475d6effb5be987652bf4c0d3233dcc889236cc9b768cf610cf",
+        "status": "WARN",
+        "sha256": "f71f7b187d4b760d5196c794c7967beb3c2a9fb328f6b5d554c5a47966e20938",
         "changes": [
           "ask"
+        ],
+        "existing_warnings": [
+          "original_ask_excerpt_over_60"
         ]
       },
       {
@@ -2994,7 +3007,7 @@
       {
         "question_id": "hokenshi-2025-annual-am-q42",
         "status": "PASS",
-        "sha256": "1a7ac0d5b2e258f3f5e96f859b7bf37e7a05ff531cd2ba6d89b36cf815aeb456",
+        "sha256": "d9466d9d56b93fe2f3868e95367aa56ea00933fb41b3f938d8e0ed39dfba897e",
         "changes": [
           "ask"
         ]
@@ -3027,7 +3040,7 @@
       {
         "question_id": "hokenshi-2025-annual-am-q48",
         "status": "PASS",
-        "sha256": "b4edd70d4c0a4c2318598ba3fe1f80cb99b16ed173601c01d418ec74e787c0e0",
+        "sha256": "735694661c4ade079c2128c6bb9e423b30726cef9efe019a19403afbc3c25700",
         "changes": [
           "ask"
         ]
@@ -3035,7 +3048,7 @@
       {
         "question_id": "hokenshi-2025-annual-am-q49",
         "status": "PASS",
-        "sha256": "353e1e931583fd8f28c90b8ba8297ebdbadec64fe657a610faf73f59f263536b",
+        "sha256": "ee54ec2a1e1aceb4180eadba44d04ab11fa0ee430a263212bf332854ff0a7a7c",
         "changes": [
           "ask"
         ]
@@ -3053,7 +3066,7 @@
       {
         "question_id": "hokenshi-2025-annual-am-q52",
         "status": "PASS",
-        "sha256": "0f245154c51ff8a12839794e1aab642320e249d59681d9971673cc82459310ec",
+        "sha256": "fc41e7a165d1c9b8e0fbd75bb1338498cb42f8d7b6df2de5540cf65cc3fc9e57",
         "changes": [
           "ask"
         ]
@@ -3105,10 +3118,13 @@
       },
       {
         "question_id": "hokenshi-2025-annual-pm-q7",
-        "status": "PASS",
-        "sha256": "1ea5aafc92071b27422bd2e1bb3e019a9d23462a2d24d06005a448551c25613e",
+        "status": "WARN",
+        "sha256": "08047704fe406ba07558bed83efb31dc1c7c9744f1a0d5205c73e153c6fd2f3a",
         "changes": [
           "ask"
+        ],
+        "existing_warnings": [
+          "original_ask_excerpt_over_60"
         ]
       },
       {
@@ -3143,18 +3159,24 @@
       },
       {
         "question_id": "hokenshi-2025-annual-pm-q14",
-        "status": "PASS",
-        "sha256": "b0a3cc987ba4314861dff555a1f353fea5e8c82aa2227a15979b94b034a82bcd",
+        "status": "WARN",
+        "sha256": "910fb5fabb3adb197b77ead802720d8b471887454d14d9cdffeb1eea8f6e2b65",
         "changes": [
           "ask"
+        ],
+        "existing_warnings": [
+          "original_ask_excerpt_over_60"
         ]
       },
       {
         "question_id": "hokenshi-2025-annual-pm-q15",
-        "status": "PASS",
-        "sha256": "f022c3a5e43987d5e605f0b5ccf365e45a19d640c6681be20442d9fe2eb957cc",
+        "status": "WARN",
+        "sha256": "0f8201a66314c75860bb58a6373eab854ffdb8ca07b189976ea81cecc6f3352e",
         "changes": [
           "ask"
+        ],
+        "existing_warnings": [
+          "original_ask_excerpt_over_60"
         ]
       },
       {
@@ -3165,7 +3187,7 @@
       {
         "question_id": "hokenshi-2025-annual-pm-q17",
         "status": "PASS",
-        "sha256": "80a70a9a99635b9ee5710a75546e6dfd95de7ed711ec3ac291e921e6a1cf5dff",
+        "sha256": "f988767d6c0441e5593fcf9d83602dcf8139286c1f64f29f27e8eddfb9fe19cb",
         "changes": [
           "ask"
         ]
@@ -3173,7 +3195,7 @@
       {
         "question_id": "hokenshi-2025-annual-pm-q18",
         "status": "PASS",
-        "sha256": "f1ecc44eaf9a6a1a7e1eafca08bd5b152e1ff6f0c9f6a4b746bb04f03ef2ec1c",
+        "sha256": "5bc8af63b51716a7a345d3a0ae4990e888097590d7d44ef6f15c7e13a6c0bfb9",
         "changes": [
           "ask"
         ]
@@ -3260,10 +3282,13 @@
       },
       {
         "question_id": "hokenshi-2025-annual-pm-q35",
-        "status": "PASS",
-        "sha256": "6494222f4c544612eeda28d7db9c4aad35689bce90de5f917400e822fc5dc0c4",
+        "status": "WARN",
+        "sha256": "2cc233c5557576f099c32485e14e0833fc28c6ab3c0a9a639c2c9d98908062a4",
         "changes": [
           "ask"
+        ],
+        "existing_warnings": [
+          "original_ask_excerpt_over_60"
         ]
       },
       {
@@ -3309,7 +3334,7 @@
       {
         "question_id": "hokenshi-2025-annual-pm-q45",
         "status": "PASS",
-        "sha256": "a08da4b7d210bd84b30c331251fdcd2acc1c9a606cbdc531ae071be834d92efc",
+        "sha256": "811d2333f2f9dfdc59b94b24229a7bb3ab0476bcf76e181ceac706ad4fc8bcb8",
         "changes": [
           "ask"
         ]
@@ -3342,7 +3367,7 @@
       {
         "question_id": "hokenshi-2025-annual-pm-q51",
         "status": "PASS",
-        "sha256": "df9ed6812348d1eb1ae41d1c846afac0310631f58853d563f3e9e187689bdaf1",
+        "sha256": "9817713e4c292ca3e11ec0d605500b024b67f8c1f115c2c27a43429734cb5ea5",
         "changes": [
           "ask"
         ]
@@ -3367,6 +3392,13 @@
         "status": "PASS",
         "sha256": "2a66b792b77cbca639aa85df58c4c0b74e539307551240feec6649fede5ef497"
       }
-    ]
+    ],
+    "brief_revision_rechecked": "569d9bf9da99777de062a086f2dcea8f5417c4d6",
+    "legacy_unit_checker": {
+      "available": true,
+      "as_written": "PASS",
+      "comparison_copy": "PASS",
+      "comparison_copy_matches": "askのsayとsymbolsだけをaud10の値に戻した一時コピー"
+    }
   }
 }
