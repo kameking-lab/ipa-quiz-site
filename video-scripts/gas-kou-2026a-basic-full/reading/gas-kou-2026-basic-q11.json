@@ -1,0 +1,311 @@
+{
+  "question_id": "gas-kou-2026-basic-q11",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jia-page.or.jp/files/user/doc/exam/q_kou_R8.pdf",
+    "answer_url": "https://www.jia-page.or.jp/files/user/doc/exam/a_kou_R8.pdf",
+    "question_path": "data/questions/gas/kou/ready.json"
+  },
+  "original": {
+    "prompt": "内径150mm、長さ10mの直円管の中を平均流速2m/sでガスが流れているときの圧力損失(Pa)として、最も近い値はどれか。ただし、管摩擦係数は0.03、重力加速度は10m/s²、ガス密度は1kg/m³とし、直円管内の流れは完全に発達した状態とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "2"
+      },
+      {
+        "label_official": "2",
+        "text": "4"
+      },
+      {
+        "label_official": "3",
+        "text": "8"
+      },
+      {
+        "label_official": "4",
+        "text": "32"
+      },
+      {
+        "label_official": "5",
+        "text": "130"
+      }
+    ],
+    "answer_official_label": "2",
+    "question_label_official": "11"
+  },
+  "ask": {
+    "text": "完全に発達した直円管内の流れの圧力損失として、最も近い値はどれか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。直円管の圧力損失。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "内径150ミリメートル、長さ10メートルの直円管の中を平均流速2メートル毎秒でガスが流れているときの圧力損失、単位はパスカル、として、最も近い値はどれか。ただし、管摩擦係数は0.03、重力加速度は10メートル毎秒毎秒、ガス密度は1キログラム毎立方メートルとし、直円管内の流れは完全に発達した状態とする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、2。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、4。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、8。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、32。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、130。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "完全に発達した直円管内の流れの圧力損失として、最も近い値はどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。4です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "cov-reason-basis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "圧力損失は、流れる途中で圧力が下がることです。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "cov-reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番、4。内径150ミリメートル、長さ10メートルです。流速は毎秒2メートル、密度は1立方メートルあたり1キログラムです。管摩擦係数は0.03です。管摩擦による圧力損失は、管摩擦係数、管長さを内径で割った値、動圧の積です。10メートルを0.15メートルで割ると約66.67です。動圧は、密度1に流速2の二乗を掛けて2で割った2パスカルです。0.03と66.67と2を掛けると、圧力損失は4パスカルです。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "cov-reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の2は、計算で出した値と合いません。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "cov-reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の8は、計算で出した値と合いません。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "cov-reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の32は、計算で出した値と合いません。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "cov-reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の130は、計算で出した値と合いません。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "cov-summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "内径と長さの単位をそろえて比を求めましょう。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "2",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "cov-reason-1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "4",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "cov-reason-2"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "8",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "cov-reason-3"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "32",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "cov-reason-4"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "130",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "cov-reason-5"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mm",
+      "meaning": "測定単位",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "m",
+      "meaning": "測定単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "m/s",
+      "meaning": "測定単位",
+      "reading": "メートル毎秒"
+    },
+    {
+      "literal": "m/s²",
+      "meaning": "測定単位",
+      "reading": "メートル毎秒毎秒"
+    },
+    {
+      "literal": "kg/m³",
+      "meaning": "測定単位",
+      "reading": "キログラム毎立方メートル"
+    },
+    {
+      "literal": "Pa",
+      "meaning": "測定単位",
+      "reading": "パスカル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "cov-reason-2",
+      "kind": "calc",
+      "title": "直円管の圧力損失",
+      "rows": [
+        [
+          "内径",
+          "150 mm ＝ 0.15 m"
+        ],
+        [
+          "動圧",
+          "1 × 2² ÷ 2 ＝ 2 Pa"
+        ],
+        [
+          "圧力損失",
+          "0.03 × (10 ÷ 0.15) × 2 ≈ 4 Pa"
+        ]
+      ],
+      "progressive": true,
+      "caption": "条件の単位をそろえて代入",
+      "pinned_numbers": [
+        "150 mm",
+        "10 m",
+        "2 m/s",
+        "管摩擦係数 0.03",
+        "10 m/s²",
+        "1 kg/m³"
+      ]
+    }
+  ]
+}

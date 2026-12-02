@@ -1,0 +1,320 @@
+{
+  "question_id": "gas-kou-2026-basic-q10",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jia-page.or.jp/files/user/doc/exam/q_kou_R8.pdf",
+    "answer_url": "https://www.jia-page.or.jp/files/user/doc/exam/a_kou_R8.pdf",
+    "question_path": "data/questions/gas/kou/ready.json"
+  },
+  "original": {
+    "prompt": "流体に関する次の記述のうち、誤っているものはいくつあるか。\nイ ディフューザには、下流での圧力を増加させる機能がある。\nロ 直円管内の完全に発達した層流における損失ヘッドは、平均流速に比例する。\nハ 直円管内の完全に発達した層流における管摩擦係数は、管壁面の粗さに依存しない。\nニ オリフィスメーターでは、流量が圧力差に比例する原理を利用して計測する。\nホ ピトー管で測定される流速は、測定される差圧が2倍になると、2倍になる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1"
+      },
+      {
+        "label_official": "2",
+        "text": "2"
+      },
+      {
+        "label_official": "3",
+        "text": "3"
+      },
+      {
+        "label_official": "4",
+        "text": "4"
+      },
+      {
+        "label_official": "5",
+        "text": "5"
+      }
+    ],
+    "answer_official_label": "2",
+    "question_label_official": "10"
+  },
+  "ask": {
+    "text": "流体について、誤っているものはいくつあるか。",
+    "direction": "incorrect",
+    "selection": "count"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。流量と流速。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "流体に関する次の記述のうち、誤っているものはいくつあるか。イ、ディフューザには、下流での圧力を増加させる機能がある。ロ、直円管内の完全に発達した層流における損失ヘッドは、平均流速に比例する。ハ、直円管内の完全に発達した層流における管摩擦係数は、管壁面の粗さに依存しない。ニ、オリフィスメーターでは、流量が圧力差に比例する原理を利用して計測する。ホ、ピトー管で測定される流速は、測定される差圧が2倍になると、2倍になる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、1。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、2。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、3。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、4。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、5。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "流体について、誤っているものはいくつあるか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。2です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "cov-reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番、2。誤りはニ、ホの2つ。オリフィスメーターの流量は差圧の平方根に比例し、ピトー管の流速も動圧の平方根に比例するので差圧2倍なら流速はルート2倍である。イはディフューザで速度エネルギーを静圧へ変える説明、ロは層流のハーゲン、ポアズイユ則、ハは層流摩擦係数エフイコール64割るアールイーに対応する。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "cov-reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の1は、いま数えた個数と合いません。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "cov-reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の3は、いま数えた個数と合いません。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "cov-reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の4は、いま数えた個数と合いません。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "cov-reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の5は、いま数えた個数と合いません。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "cov-summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "記述ごとに当てはまるかを決めてから、個数を数えましょう。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "cov-reason-1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "cov-reason-2"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "3",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "cov-reason-3"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "4",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "cov-reason-4"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "5",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "cov-reason-5"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "イ",
+      "meaning": "記述のラベル",
+      "reading": "イ、"
+    },
+    {
+      "literal": "ロ",
+      "meaning": "記述のラベル",
+      "reading": "ロ、"
+    },
+    {
+      "literal": "ハ",
+      "meaning": "記述のラベル",
+      "reading": "ハ、"
+    },
+    {
+      "literal": "ニ",
+      "meaning": "記述のラベル",
+      "reading": "ニ、"
+    },
+    {
+      "literal": "ホ",
+      "meaning": "記述のラベル",
+      "reading": "ホ、"
+    },
+    {
+      "literal": "√2",
+      "meaning": "平方根",
+      "reading": "ルート2"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "f",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エフ"
+    },
+    {
+      "literal": "Re",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "アールイー"
+    },
+    {
+      "literal": "/",
+      "meaning": "商または項目の区切り",
+      "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "cov-reason-1",
+        "cov-reason-2",
+        "cov-reason-3",
+        "cov-reason-4",
+        "cov-reason-5"
+      ],
+      "kind": "compare",
+      "title": "流量と流速",
+      "rows": [
+        [
+          "判断する対象",
+          "記述イからホ"
+        ],
+        [
+          "集計方法",
+          "該当数を数える"
+        ],
+        [
+          "公式正答",
+          "2番 2"
+        ]
+      ],
+      "caption": "記述の判定を先に行う"
+    }
+  ]
+}
