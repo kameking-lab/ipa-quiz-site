@@ -29,7 +29,7 @@
     "answer_official_label": "4"
   },
   "ask": {
-    "text": "日本産業規格、JIS、のドアセットに規定されている性能項目に関する記述として、不適当なものはどれか。1つ選んでください。",
+    "text": "日本産業規格、JIS、のドアセットに規定されている性能項目に関する記述として、不適当なものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -48,9 +48,10 @@
       "id": "q15.02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "日本産業規格、JIS、のドアセットに規定されている性能項目に関する記述として、不適当なものはどれか。",
+      "say": "日本産業規格、ジス、のドアセットに規定されている性能項目に関する記述として、不適当なものはどれか。",
       "transform_codes": [
-        "format"
+        "format",
+        "oral_syntax"
       ],
       "choice_label": null
     },
@@ -106,7 +107,7 @@
       "id": "q15.07",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "日本産業規格、JIS、のドアセットに規定されている性能項目に関する記述として、不適当なものはどれか。1つ選んでください。",
+      "say": "日本産業規格、ジス、のドアセットに規定されている性能項目に関する記述として、不適当なものを1つ選んでください。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -116,10 +117,11 @@
       "id": "q15.08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番、スライディングドアセットでは、ねじり強さが規定されているです。",
+      "say": "正解は4番。選ぶのは不適当な記述です。スライディングドアセットでは、ねじり強さが規定されているです。",
       "transform_codes": [
         "format",
-        "label"
+        "label",
+        "oral_syntax"
       ],
       "choice_label": "4"
     },
@@ -241,6 +243,13 @@
         "q15.11": 1,
         "q15.12": 2
       }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "JIS",
+      "meaning": "日本産業規格",
+      "reading": "ジス"
     }
   ]
 }
