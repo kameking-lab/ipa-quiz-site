@@ -31,7 +31,7 @@
     "question_official_label": "7"
   },
   "ask": {
-    "text": "電波法について、適合しないものを1つ選んでください。",
+    "text": "電波法施行規則に照らし、電波の周波数などの定義について適合しない記述を1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -50,7 +50,7 @@
       "id": "houki.q7.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "電波の周波数等の定義に関する次の記述のうち、電波法施行規則、第2条、の規定に照らし、この規定に定めるところに適合しないものはどれか。下の1から4までのうちから一つ選べ。",
+      "say": "電波の周波数等の定義に関する次の記述のうち、電波法施行規則、第2条の規定に照らし、この規定に定めるところに適合しないものはどれか。下の1から4までのうちから一つ選べ。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -106,7 +106,7 @@
       "id": "houki.q7.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "電波法について、適合しないものを1つ選んでください。",
+      "say": "電波法施行規則に照らし、電波の周波数などの定義について適合しない記述を1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -116,7 +116,7 @@
       "id": "houki.q7.reveal1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は、2番、基準周波数とは、特性周波数に対して、固定し、かつ、特定した位置にある周波数をいう。",
+      "say": "選ぶ答えは2番。規定に適合しない記述は「基準周波数とは、特性周波数に対して、固定し、かつ、特定した位置にある周波数をいう」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -254,7 +254,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "houki.q7.reason1": 0,
+        "houki.q7.reason2": 1,
+        "houki.q7.reason3": 2,
+        "houki.q7.reason4": 3
+      }
     }
   ],
   "symbols": [

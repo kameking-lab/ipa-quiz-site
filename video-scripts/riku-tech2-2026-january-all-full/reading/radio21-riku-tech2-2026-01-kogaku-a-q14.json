@@ -35,7 +35,7 @@
     "question_official_label": "14"
   },
   "ask": {
-    "text": "雑音の性質について、誤っている記述を1つ選んでください。",
+    "text": "雑音の一般的な特徴について、誤っている記述を1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -44,7 +44,7 @@
       "id": "kogaku-a.q14.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問14。フリッカ雑音の電力密度。",
+      "say": "問14。雑音の一般的な特徴。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "kogaku-a.q14.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "雑音の性質について、誤っている記述を1つ選んでください。",
+      "say": "雑音の一般的な特徴について、誤っている記述を1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "kogaku-a.q14.reveal1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は、2番、トランジスタから発生するフリッカ雑音は、周波数が1オクターブ上がるごとに電力密度が3、デシベル、増加する。",
+      "say": "選ぶ答えは2番。誤っている記述は「トランジスタから発生するフリッカ雑音は、周波数が1オクターブ上がるごとに電力密度が3、デシベル、増加する」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "kogaku-a.q14.reason1": 0,
+        "kogaku-a.q14.reason2": 1,
+        "kogaku-a.q14.reason3": 2,
+        "kogaku-a.q14.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "適合"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [

@@ -35,7 +35,7 @@
     "question_official_label": "5"
   },
   "ask": {
-    "text": "デジタル信号の復調、検波、方式について、当てはまるものを1つ選んでください。",
+    "text": "デジタル信号の同期検波と遅延検波の空欄に入る語句の正しい組み合わせを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -44,7 +44,7 @@
       "id": "kogaku-a.q5.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問5。デジタル信号の復調、検波、方式。",
+      "say": "問5。デジタル信号の検波。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "kogaku-a.q5.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "デジタル信号の復調、検波、方式について、当てはまるものを1つ選んでください。",
+      "say": "デジタル信号の同期検波と遅延検波の空欄に入る語句の正しい組み合わせを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "kogaku-a.q5.reason1": 0,
+        "kogaku-a.q5.reason2": 1,
+        "kogaku-a.q5.reason3": 2,
+        "kogaku-a.q5.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "A・Bは適合するが、位相の基準には包絡線でなく再生した搬送波を用いる"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [

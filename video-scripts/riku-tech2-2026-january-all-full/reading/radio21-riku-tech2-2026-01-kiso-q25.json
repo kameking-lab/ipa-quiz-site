@@ -96,7 +96,7 @@
     ]
   },
   "ask": {
-    "text": "一般的に用いられる測定器と測定項目について、項目ごとに答えを1つ選んでください。",
+    "text": "電気の測定器と測定項目について、各空欄に最も適している語句を1つずつ選んでください。",
     "direction": "other",
     "selection": "all"
   },
@@ -105,7 +105,7 @@
       "id": "kiso.q25.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問25。一般的に用いられる測定器と測定項目。",
+      "say": "問25。測定器と測定項目。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "kiso.q25.condition2",
       "role": "condition",
       "source_ref": "conditions[1]",
-      "say": "空欄イ。項目2、 商用周波数、50ヘルツスラッシュ60ヘルツ、の電流の測定に用いられるのは、イである。",
+      "say": "空欄イ。項目2、 商用周波数、50ヘルツスラッシュ60ヘルツの電流の測定に用いられるのは、イである。",
       "transform_codes": [
         "label",
         "format",
@@ -297,7 +297,7 @@
       "id": "kiso.q25.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "一般的に用いられる測定器と測定項目について、項目ごとに答えを1つ選んでください。",
+      "say": "電気の測定器と測定項目について、各空欄に最も適している語句を1つずつ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -376,6 +376,17 @@
       "choice_label": "5"
     },
     {
+      "id": "kiso.q25.other_candidates",
+      "role": "reason",
+      "source_ref": "choices[2], choices[4], choices[6], choices[8], choices[10]",
+      "say": "2番の「接地抵抗計」、4番の「ファンクションジェネレータ」、6番の「静電形電圧計」と、8番の「ケルビンダブルブリッジ」、10番の「フラックスメータ」は、どの空欄にも入りません。空欄ごとに、今確認した定義や条件に当てはまる語句を選びます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
       "id": "kiso.q25.summary1",
       "role": "summary",
       "source_ref": "prompt",
@@ -404,11 +415,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kiso.q25.reason1",
-        "kiso.q25.reason2",
-        "kiso.q25.reason3",
-        "kiso.q25.reason4",
-        "kiso.q25.reason5"
+        "kiso.q25.other_candidates"
       ]
     },
     {
@@ -428,11 +435,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kiso.q25.reason1",
-        "kiso.q25.reason2",
-        "kiso.q25.reason3",
-        "kiso.q25.reason4",
-        "kiso.q25.reason5"
+        "kiso.q25.other_candidates"
       ]
     },
     {
@@ -452,11 +455,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kiso.q25.reason1",
-        "kiso.q25.reason2",
-        "kiso.q25.reason3",
-        "kiso.q25.reason4",
-        "kiso.q25.reason5"
+        "kiso.q25.other_candidates"
       ]
     },
     {
@@ -476,11 +475,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kiso.q25.reason1",
-        "kiso.q25.reason2",
-        "kiso.q25.reason3",
-        "kiso.q25.reason4",
-        "kiso.q25.reason5"
+        "kiso.q25.other_candidates"
       ]
     },
     {
@@ -500,11 +495,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kiso.q25.reason1",
-        "kiso.q25.reason2",
-        "kiso.q25.reason3",
-        "kiso.q25.reason4",
-        "kiso.q25.reason5"
+        "kiso.q25.other_candidates"
       ]
     }
   ],
@@ -536,8 +527,7 @@
           "オシロスコープ"
         ]
       ],
-      "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "progressive": true
     },
     {
       "after_segment": [
@@ -552,8 +542,7 @@
           "ボロメータブリッジ"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [

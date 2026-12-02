@@ -96,7 +96,7 @@
     ]
   },
   "ask": {
-    "text": "エス、エス、ビー、かっこ、\\1、かっこ閉じ、受信機の特徴について、項目ごとに答えを1つ選んでください。",
+    "text": "SSB受信機の帯域幅と復調の各空欄に入る語句を1つずつ選んでください。",
     "direction": "other",
     "selection": "all"
   },
@@ -105,7 +105,7 @@
       "id": "kogaku-a.q22.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問22。SSB受信機の特徴。",
+      "say": "問22。エスエスビー受信機の特徴。",
       "transform_codes": [
         "label"
       ],
@@ -163,7 +163,7 @@
       "id": "kogaku-a.q22.condition4",
       "role": "condition",
       "source_ref": "conditions[3]",
-      "say": "空欄エ。項目3、 局部発振器の発振周波数と送信側で抑圧されたジェー3イー波の搬送波の周波数との関係が正しく保たれないと、ウ、が悪くなるため、エ、が用いられる。 、4、 、エ、の調整を容易にするため、オ、を用いる方法がある。",
+      "say": "空欄エ。項目3、 局部発振器の発振周波数と送信側で抑圧されたジェー3イー波の搬送波の周波数との関係が正しく保たれないと、ウ、が悪くなるため、エ、が用いられる。4、 、エの調整を容易にするため、オを用いる方法がある。",
       "transform_codes": [
         "label",
         "format",
@@ -175,7 +175,7 @@
       "id": "kogaku-a.q22.condition5",
       "role": "condition",
       "source_ref": "conditions[4]",
-      "say": "空欄オ。4、 、エ、の調整を容易にするため、オ、を用いる方法がある。",
+      "say": "空欄オ。4、 、エの調整を容易にするため、オを用いる方法がある。",
       "transform_codes": [
         "label",
         "format",
@@ -297,7 +297,7 @@
       "id": "kogaku-a.q22.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "エスエスビー、方式ジェー3イー、受信機の特徴について、項目ごとに答えを1つ選んでください。",
+      "say": "エスエスビー受信機の帯域幅と復調の各空欄に入る語句を1つずつ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -324,7 +324,7 @@
       "id": "kogaku-a.q22.reason1",
       "role": "reason",
       "source_ref": "choices[6]",
-      "say": "空欄アの候補6は、2分の1という内容でした。適合。エス、エス、ビーは一方の側波帯だけを伝送するので、同一音声帯域ならエー、エムの約2ビーに対し約ビー、すなわち2分の1のアイ、エフ帯域でよい。",
+      "say": "空欄アの候補6は、2分の1という内容でした。適合。エスエスビーは一方の側波帯だけを伝送するので、同一音声帯域ならエーエムの約2ビーに対し約ビー、すなわち2分の1のアイ、エフ帯域でよい。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -335,7 +335,7 @@
       "id": "kogaku-a.q22.reason2",
       "role": "reason",
       "source_ref": "choices[7]",
-      "say": "空欄イの候補7は、検波器という内容でした。周波数は、波が1秒間に振動する回数です。適合。抑圧された搬送波を局部発振器で補い、検波器でエス、エス、ビーの成分と混合して差周波数の音声を復調します。",
+      "say": "空欄イの候補7は、検波器という内容でした。周波数は、波が1秒間に振動する回数です。適合。抑圧された搬送波を局部発振器で補い、検波器でエスエスビーの成分と混合して差周波数の音声を復調します。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -376,6 +376,17 @@
       "choice_label": "10"
     },
     {
+      "id": "kogaku-a.q22.other_candidates",
+      "role": "reason",
+      "source_ref": "choices[1], choices[2], choices[5], choices[8], choices[9]",
+      "say": "1番の「4分の1」、2番の「低周波増幅器」、5番の「中間周波増幅器」と、8番の「スプリアス、レスポンス」、9番の「自動利得調整回路」は、どの空欄にも入りません。空欄ごとに、各空欄で求める量と、その値や式が一致する値や式を選びます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
       "id": "kogaku-a.q22.summary1",
       "role": "summary",
       "source_ref": "prompt",
@@ -394,11 +405,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-a.q22.reason1",
-        "kogaku-a.q22.reason2",
-        "kogaku-a.q22.reason3",
-        "kogaku-a.q22.reason4",
-        "kogaku-a.q22.reason5"
+        "kogaku-a.q22.other_candidates"
       ]
     },
     {
@@ -408,11 +415,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-a.q22.reason1",
-        "kogaku-a.q22.reason2",
-        "kogaku-a.q22.reason3",
-        "kogaku-a.q22.reason4",
-        "kogaku-a.q22.reason5"
+        "kogaku-a.q22.other_candidates"
       ]
     },
     {
@@ -442,11 +445,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-a.q22.reason1",
-        "kogaku-a.q22.reason2",
-        "kogaku-a.q22.reason3",
-        "kogaku-a.q22.reason4",
-        "kogaku-a.q22.reason5"
+        "kogaku-a.q22.other_candidates"
       ]
     },
     {
@@ -476,11 +475,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-a.q22.reason1",
-        "kogaku-a.q22.reason2",
-        "kogaku-a.q22.reason3",
-        "kogaku-a.q22.reason4",
-        "kogaku-a.q22.reason5"
+        "kogaku-a.q22.other_candidates"
       ]
     },
     {
@@ -490,11 +485,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-a.q22.reason1",
-        "kogaku-a.q22.reason2",
-        "kogaku-a.q22.reason3",
-        "kogaku-a.q22.reason4",
-        "kogaku-a.q22.reason5"
+        "kogaku-a.q22.other_candidates"
       ]
     },
     {
@@ -536,8 +527,7 @@
           "クラリファイア"
         ]
       ],
-      "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "progressive": true
     },
     {
       "after_segment": [
@@ -552,8 +542,7 @@
           "トーン発振器"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -569,13 +558,13 @@
     },
     {
       "literal": "SSB",
-      "meaning": "英字・識別記号",
-      "reading": "エス、エス、ビー"
+      "meaning": "片側の側波帯を使う通信方式",
+      "reading": "エスエスビー"
     },
     {
       "literal": "AM",
-      "meaning": "英字・識別記号",
-      "reading": "エー、エム"
+      "meaning": "波の振れ幅で情報を伝える振幅変調",
+      "reading": "エーエム"
     },
     {
       "literal": "J",
@@ -615,7 +604,7 @@
     {
       "literal": "IF",
       "meaning": "英字・識別記号",
-      "reading": "アイ、エフ"
+      "reading": "アイエフ"
     }
   ]
 }

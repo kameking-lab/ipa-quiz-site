@@ -31,7 +31,7 @@
     "question_official_label": "2"
   },
   "ask": {
-    "text": "設備規則について、適合しないものを1つ選んでください。",
+    "text": "無線設備規則に照らし、周波数の安定の条件について適合しない記述を1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -40,7 +40,7 @@
       "id": "houki.q2.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問2。周波数の安定のための条件。",
+      "say": "問2。周波数の安定条件。",
       "transform_codes": [
         "label"
       ],
@@ -50,7 +50,7 @@
       "id": "houki.q2.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "周波数の安定のための条件に関する次の記述のうち、無線設備規則、第15条及び第16条、の規定に照らし、これらの規定に定めるところに適合しないものはどれか。下の1から4までのうちから一つ選べ。",
+      "say": "周波数の安定のための条件に関する次の記述のうち、無線設備規則、第15条及び第16条の規定に照らし、これらの規定に定めるところに適合しないものはどれか。下の1から4までのうちから一つ選べ。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -106,7 +106,7 @@
       "id": "houki.q2.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "設備規則について、適合しないものを1つ選んでください。",
+      "say": "無線設備規則に照らし、周波数の安定の条件について適合しない記述を1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -116,7 +116,7 @@
       "id": "houki.q2.reveal1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は、3番、周波数をその許容偏差内に維持するため、発振回路の方式は、できる限り外囲の温度又は気圧の変化によって影響を受けないものでなければならない。",
+      "say": "選ぶ答えは3番。規定に適合しない記述は「周波数をその許容偏差内に維持するため、発振回路の方式は、できる限り外囲の温度又は気圧の変化によって影響を受けないものでなければならない」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -254,7 +254,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "houki.q2.reason1": 0,
+        "houki.q2.reason2": 1,
+        "houki.q2.reason3": 2,
+        "houki.q2.reason4": 3
+      }
     }
   ]
 }

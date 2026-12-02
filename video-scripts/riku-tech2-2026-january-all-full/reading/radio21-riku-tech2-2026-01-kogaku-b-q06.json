@@ -35,7 +35,7 @@
     "question_official_label": "6"
   },
   "ask": {
-    "text": "平行二線と同軸ケーブルの特性インピーダンスで、誤っているものを1つ選んでください。",
+    "text": "平行二線式給電線と小電力用同軸ケーブルについて、誤っている記述を1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -44,7 +44,7 @@
       "id": "kogaku-b.q6.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問6。給電線の特性インピーダンス。",
+      "say": "問6。給電線と同軸ケーブル。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "kogaku-b.q6.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "平行二線と同軸ケーブルの特性インピーダンスで、誤っているものを1つ選んでください。",
+      "say": "平行二線式給電線と小電力用同軸ケーブルについて、誤っている記述を1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "kogaku-b.q6.reveal1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は、3番、小電力用同軸ケーブルの特性インピーダンスは、内部導体の外径ディーに対する外部導体の内径ディーの比、ディースラッシュディー、が大きいほど小さくなる。",
+      "say": "選ぶ答えは3番。誤っている記述は「小電力用同軸ケーブルの特性インピーダンスは、内部導体の外径ディーに対する外部導体の内径ディーの比、ディースラッシュディー、が大きいほど小さくなる」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "kogaku-b.q6.reason1": 0,
+        "kogaku-b.q6.reason2": 1,
+        "kogaku-b.q6.reason3": 2,
+        "kogaku-b.q6.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "外導体の遮蔽により外来電磁界が内部伝送へ結合しにくい"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -333,7 +337,7 @@
     {
       "literal": "TEM",
       "meaning": "英字・識別記号",
-      "reading": "ティー、イー、エム"
+      "reading": "ティーイーエム"
     },
     {
       "literal": "Z",

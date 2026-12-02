@@ -96,7 +96,7 @@
     ]
   },
   "ask": {
-    "text": "電波法について、項目ごとに答えを1つ選んでください。",
+    "text": "電波法施行規則に照らし、電波の型式を示す表の空欄に入る最も適切な語句を1つずつ選んでください。",
     "direction": "other",
     "selection": "all"
   },
@@ -105,7 +105,7 @@
       "id": "houki.q17.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問17。表の各欄。",
+      "say": "問17。電波の型式の記号表示。",
       "transform_codes": [
         "label"
       ],
@@ -125,7 +125,7 @@
       "id": "houki.q17.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "問題の表の各欄の事項は、それぞれ電波の型式の記号表示と主搬送波の変調の型式、主搬送波を変調する信号の性質及び伝送情報の型式に分類して表す電波の型式を示すものである。電波法施行規則、第4条の2、の規定に照らし、空欄に入れるべき最も適切な字句を下の1から10までのうちからそれぞれ一つ選べ。",
+      "say": "問題の表の各欄の事項は、それぞれ電波の型式の記号表示と主搬送波の変調の型式、主搬送波を変調する信号の性質及び伝送情報の型式に分類して表す電波の型式を示すものである。電波法施行規則、第4条の2の規定に照らし、空欄に入れるべき最も適切な字句を下の1から10までのうちからそれぞれ一つ選べ。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -317,7 +317,7 @@
       "id": "houki.q17.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "電波法について、項目ごとに答えを1つ選んでください。",
+      "say": "電波法施行規則に照らし、電波の型式を示す表の空欄に入る最も適切な語句を1つずつ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -396,6 +396,17 @@
       "choice_label": "9"
     },
     {
+      "id": "houki.q17.other_candidates",
+      "role": "reason",
+      "source_ref": "choices[1], choices[4], choices[6], choices[8], choices[10]",
+      "say": "1番の「デジタル信号である単一チャネルのものであって、変調のための副搬送波を使用するもの」、4番の「電信、自動受信を目的とするもの」、6番の「電信、聴覚受信を目的とするもの」と、8番の「デジタル信号の1又は2以上のチャネルとアナログ信号の1又は2以上のチャネルを複合したもの」、10番の「振幅変調であって、抑圧搬送波による単側波帯」は、どの空欄にも入りません。空欄ごとに、各空欄の前後をつないだ文が、法令で定める条件と一致する語句を選びます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
       "id": "houki.q17.summary1",
       "role": "summary",
       "source_ref": "prompt",
@@ -414,11 +425,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "houki.q17.reason1",
-        "houki.q17.reason2",
-        "houki.q17.reason3",
-        "houki.q17.reason4",
-        "houki.q17.reason5"
+        "houki.q17.other_candidates"
       ]
     },
     {
@@ -448,11 +455,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "houki.q17.reason1",
-        "houki.q17.reason2",
-        "houki.q17.reason3",
-        "houki.q17.reason4",
-        "houki.q17.reason5"
+        "houki.q17.other_candidates"
       ]
     },
     {
@@ -472,11 +475,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "houki.q17.reason1",
-        "houki.q17.reason2",
-        "houki.q17.reason3",
-        "houki.q17.reason4",
-        "houki.q17.reason5"
+        "houki.q17.other_candidates"
       ]
     },
     {
@@ -496,11 +495,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "houki.q17.reason1",
-        "houki.q17.reason2",
-        "houki.q17.reason3",
-        "houki.q17.reason4",
-        "houki.q17.reason5"
+        "houki.q17.other_candidates"
       ]
     },
     {
@@ -520,11 +515,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "houki.q17.reason1",
-        "houki.q17.reason2",
-        "houki.q17.reason3",
-        "houki.q17.reason4",
-        "houki.q17.reason5"
+        "houki.q17.other_candidates"
       ]
     }
   ],
@@ -556,8 +547,7 @@
           "デジタル信号である2以上のチャネルのもの"
         ]
       ],
-      "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "progressive": true
     },
     {
       "after_segment": [
@@ -572,8 +562,35 @@
           "振幅変調であって、低減搬送波による単側波帯"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
+    },
+    {
+      "after_segment": "houki.q17.other_candidates",
+      "kind": "compare",
+      "title": "残りの候補",
+      "rows": [
+        [
+          "1番",
+          "デジタル信号である単一チャネルのものであって、変調のための副搬送波を使用するもの"
+        ],
+        [
+          "4番",
+          "電信（自動受信を目的とするもの）"
+        ],
+        [
+          "6番",
+          "電信（聴覚受信を目的とするもの）"
+        ],
+        [
+          "8番",
+          "デジタル信号の1又は2以上のチャネルとアナログ信号の1又は2以上のチャネルを複合したもの"
+        ],
+        [
+          "10番",
+          "振幅変調であって、抑圧搬送波による単側波帯"
+        ]
+      ],
+      "caption": "空欄で問われる量や条件と照合"
     }
   ],
   "symbols": [

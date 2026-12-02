@@ -35,7 +35,7 @@
     "question_official_label": "9"
   },
   "ask": {
-    "text": "半導体とその一般的な性質について、誤っているものを1つ選んでください。",
+    "text": "半導体の一般的な性質について、誤っている記述を1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -44,7 +44,7 @@
       "id": "kiso.q9.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問9。半導体とその一般的な性質。",
+      "say": "問9。半導体の一般的な性質。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "kiso.q9.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "半導体とその一般的な性質について、誤っているものを1つ選んでください。",
+      "say": "半導体の一般的な性質について、誤っている記述を1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "kiso.q9.reveal1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は、3番、不純物の濃度を濃くすると、抵抗率が高くなる。",
+      "say": "選ぶ答えは3番。誤っている記述は「不純物の濃度を濃くすると、抵抗率が高くなる」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "kiso.q9.reason1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、不純物の濃度を濃くすると、抵抗率が高くなるという内容でした。抵抗率は、材料そのものの電流の流れにくさです。誤っている。不純物濃度を高めると一般にキャリア濃度が増加して導電率が上がり、抵抗率は低くなる。設問は誤っているものを選ぶため、これが正答。",
+      "say": "3番は、不純物の濃度を濃くすると、抵抗率が高くなるという内容でした。この記述は誤りです。抵抗率は、材料そのものの電流の流れにくさです。誤っている。不純物濃度を高めると一般にキャリア濃度が増加して導電率が上がり、抵抗率は低くなる。設問は誤っているものを選ぶため、これが正答。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "kiso.q9.reason1": 0,
+        "kiso.q9.reason2": 1,
+        "kiso.q9.reason3": 2,
+        "kiso.q9.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "正しい記述"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [

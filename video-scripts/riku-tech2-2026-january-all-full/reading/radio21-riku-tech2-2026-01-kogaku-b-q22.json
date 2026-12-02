@@ -96,7 +96,7 @@
     ]
   },
   "ask": {
-    "text": "給電線の入力インピーダンスについて、各空欄に入る答えを1つずつ選んでください。",
+    "text": "無損失給電線の終端から離れた入力端でのインピーダンスの各空欄に入る語句を1つずつ選んでください。",
     "direction": "other",
     "selection": "all"
   },
@@ -105,7 +105,7 @@
       "id": "kogaku-b.q22.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問22。開放給電線の入力インピーダンス。",
+      "say": "問22。給電線の入力インピーダンス。",
       "transform_codes": [
         "label"
       ],
@@ -317,7 +317,7 @@
       "id": "kogaku-b.q22.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "給電線の入力インピーダンスについて、各空欄に入る答えを1つずつ選んでください。",
+      "say": "無損失給電線の終端から離れた入力端でのインピーダンスの各空欄に入る語句を1つずつ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -396,6 +396,17 @@
       "choice_label": "10"
     },
     {
+      "id": "kogaku-b.q22.other_candidates",
+      "role": "reason",
+      "source_ref": "choices[2], choices[5], choices[6], choices[8], choices[9]",
+      "say": "2番の「ゼットゼロに、次の分数を掛けます。分子は、ゼットゼロ足す、ジェー、ゼットアール、タンジェント・ベータエルの積。分母は、ゼットアール足す、ジェー、ゼットゼロ、タンジェント・ベータエルの積です」、5番の「2かけるエヌ足す1を括り、それにラムダを掛け、4で割った値」、6番の「する」と、8番の「ジェーとゼットゼロとタンジェント・ベータエルの積」、9番の「ゼロ」は、どの空欄にも入りません。空欄ごとに、各空欄で求める量と、その値や式が一致する値や式を選びます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
       "id": "kogaku-b.q22.summary1",
       "role": "summary",
       "source_ref": "prompt",
@@ -424,11 +435,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-b.q22.reason1",
-        "kogaku-b.q22.reason2",
-        "kogaku-b.q22.reason3",
-        "kogaku-b.q22.reason4",
-        "kogaku-b.q22.reason5"
+        "kogaku-b.q22.other_candidates"
       ]
     },
     {
@@ -458,11 +465,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-b.q22.reason1",
-        "kogaku-b.q22.reason2",
-        "kogaku-b.q22.reason3",
-        "kogaku-b.q22.reason4",
-        "kogaku-b.q22.reason5"
+        "kogaku-b.q22.other_candidates"
       ]
     },
     {
@@ -472,11 +475,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-b.q22.reason1",
-        "kogaku-b.q22.reason2",
-        "kogaku-b.q22.reason3",
-        "kogaku-b.q22.reason4",
-        "kogaku-b.q22.reason5"
+        "kogaku-b.q22.other_candidates"
       ]
     },
     {
@@ -496,11 +495,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-b.q22.reason1",
-        "kogaku-b.q22.reason2",
-        "kogaku-b.q22.reason3",
-        "kogaku-b.q22.reason4",
-        "kogaku-b.q22.reason5"
+        "kogaku-b.q22.other_candidates"
       ]
     },
     {
@@ -510,11 +505,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-b.q22.reason1",
-        "kogaku-b.q22.reason2",
-        "kogaku-b.q22.reason3",
-        "kogaku-b.q22.reason4",
-        "kogaku-b.q22.reason5"
+        "kogaku-b.q22.other_candidates"
       ]
     },
     {
@@ -556,8 +547,7 @@
           "−jZ0 cotβl"
         ]
       ],
-      "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "progressive": true
     },
     {
       "after_segment": [
@@ -572,8 +562,35 @@
           "nλ/2"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
+    },
+    {
+      "after_segment": "kogaku-b.q22.other_candidates",
+      "kind": "compare",
+      "title": "残りの候補",
+      "rows": [
+        [
+          "2番",
+          "Z0(Z0+jZr tanβl)/(Zr+jZ0 tanβl)"
+        ],
+        [
+          "5番",
+          "(2n+1)λ/4"
+        ],
+        [
+          "6番",
+          "する"
+        ],
+        [
+          "8番",
+          "jZ0 tanβl"
+        ],
+        [
+          "9番",
+          "0"
+        ]
+      ],
+      "caption": "空欄で問われる量や条件と照合"
     }
   ],
   "symbols": [

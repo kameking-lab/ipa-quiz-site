@@ -96,7 +96,7 @@
     ]
   },
   "ask": {
-    "text": "微小ダイポールの実効面積について、項目ごとに答えを1つ選んでください。",
+    "text": "微小ダイポールの放射抵抗と実効面積から求める式の各空欄に入る語句を1つずつ選んでください。",
     "direction": "other",
     "selection": "all"
   },
@@ -115,7 +115,7 @@
       "id": "kogaku-b.q21.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "次の記述は、微小ダイポールの実効面積について述べたものである。 空欄に入れるべき字句を下の番号から選べ。ただし、波長をラムダ、エム、とし、長さエル、エム、の微小ダイポールの放射抵抗アールアールは、次式で表されるものとする。アールアールイコール80 、パイエル。ラムダ 。2。オーム。項目1、 微小ダイポールの実効面積エーイー は、受信有能電力をパスカル、ダブリュー、到来電波の電力束密度をピー、ワット毎平方メートル、とすれば、次式で与えられる。エーイー イコール空欄ア 、エム2、 、1。項目2、 パスカルは、アンテナの誘起電圧ブイエー、ブイ、及びアールアールを用いて、次式で与えられる。パスカルイコール空欄イ 、ダブリュー、 、2。項目3、 ブイエー は、到来電波の電界強度イー、ボルト毎メートル、とエル、エム、から、次式で与えられる。ブイエー イコール空欄ウ 、ブイ、 、3。項目4、 ピー は、イー と自由空間の固有インピーダンスから、次式で与えられる。ピー イコール空欄エ 、ワット毎平方メートル、 、4。項目5、 式1、2、3、4より、エーイー は次式で表される。エーイー イコール空欄オかけるラムダ2。パイ 、エム2。",
+      "say": "次の記述は、微小ダイポールの実効面積について述べたものである。 空欄に入れるべき字句を下の番号から選べ。ただし、波長をラムダ、エム、とし、長さエル、エムの微小ダイポールの放射抵抗アールアールは、次式で表されるものとする。アールアールイコール80 、パイエル。ラムダ 。2。オーム。項目1、 微小ダイポールの実効面積エーイー は、受信有能電力をパスカル、ダブリュー、到来電波の電力束密度をピー、ワット毎平方メートル、とすれば、次式で与えられる。エーイー イコール空欄ア 、エム2、 、1。項目2、 パスカルは、アンテナの誘起電圧ブイエー、ブイ、及びアールアールを用いて、次式で与えられる。パスカルイコール空欄イ 、ダブリュー、 、2。項目3、 ブイエー は、到来電波の電界強度イー、ボルト毎メートル、とエル、エム、から、次式で与えられる。ブイエー イコール空欄ウ 、ブイ、 、3。項目4、 ピー は、イー と自由空間の固有インピーダンスから、次式で与えられる。ピー イコール空欄エ 、ワット毎平方メートル、 、4。項目5、 式1、2、3、4より、エーイー は次式で表される。エーイー イコール空欄オかけるラムダ2。パイ 、エム2。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -297,7 +297,7 @@
       "id": "kogaku-b.q21.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "微小ダイポールの実効面積について、項目ごとに答えを1つ選んでください。",
+      "say": "微小ダイポールの放射抵抗と実効面積から求める式の各空欄に入る語句を1つずつ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -376,6 +376,17 @@
       "choice_label": "10"
     },
     {
+      "id": "kogaku-b.q21.other_candidates",
+      "role": "reason",
+      "source_ref": "choices[2], choices[3], choices[5], choices[6], choices[9]",
+      "say": "2番の「ブイエーの2乗スラッシュ、2アールアール」、3番の「2イーエル」、5番の「3分の8」と、6番の「ピースラッシュパスカル」、9番の「120パイイーの2乗」は、どの空欄にも入りません。空欄ごとに、各空欄で求める量と、その値や式が一致する値や式を選びます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
       "id": "kogaku-b.q21.summary1",
       "role": "summary",
       "source_ref": "prompt",
@@ -404,11 +415,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-b.q21.reason1",
-        "kogaku-b.q21.reason2",
-        "kogaku-b.q21.reason3",
-        "kogaku-b.q21.reason4",
-        "kogaku-b.q21.reason5"
+        "kogaku-b.q21.other_candidates"
       ]
     },
     {
@@ -418,11 +425,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-b.q21.reason1",
-        "kogaku-b.q21.reason2",
-        "kogaku-b.q21.reason3",
-        "kogaku-b.q21.reason4",
-        "kogaku-b.q21.reason5"
+        "kogaku-b.q21.other_candidates"
       ]
     },
     {
@@ -442,11 +445,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-b.q21.reason1",
-        "kogaku-b.q21.reason2",
-        "kogaku-b.q21.reason3",
-        "kogaku-b.q21.reason4",
-        "kogaku-b.q21.reason5"
+        "kogaku-b.q21.other_candidates"
       ]
     },
     {
@@ -456,11 +455,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-b.q21.reason1",
-        "kogaku-b.q21.reason2",
-        "kogaku-b.q21.reason3",
-        "kogaku-b.q21.reason4",
-        "kogaku-b.q21.reason5"
+        "kogaku-b.q21.other_candidates"
       ]
     },
     {
@@ -490,11 +485,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-b.q21.reason1",
-        "kogaku-b.q21.reason2",
-        "kogaku-b.q21.reason3",
-        "kogaku-b.q21.reason4",
-        "kogaku-b.q21.reason5"
+        "kogaku-b.q21.other_candidates"
       ]
     },
     {

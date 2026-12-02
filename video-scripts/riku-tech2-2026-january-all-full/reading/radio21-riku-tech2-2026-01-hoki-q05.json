@@ -31,7 +31,7 @@
     "question_official_label": "5"
   },
   "ask": {
-    "text": "電波法について、適合しないものを1つ選んでください。",
+    "text": "電波法と電波法施行規則に照らし、周波数測定装置の備付けについて適合しない記述を1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -40,7 +40,7 @@
       "id": "houki.q5.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問5。周波数測定装置の備付け等。",
+      "say": "問5。周波数測定装置の備付け。",
       "transform_codes": [
         "label"
       ],
@@ -50,7 +50,7 @@
       "id": "houki.q5.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "周波数測定装置の備付け等に関する次の記述のうち、電波法、第31条及び第37条、及び電波法施行規則、第11条の3、の規定に照らし、これらの規定に定めるところに適合しないものはどれか。下の1から4までのうちから一つ選べ。",
+      "say": "周波数測定装置の備付け等に関する次の記述のうち、電波法、第31条及び第37条、及び電波法施行規則、第11条の3の規定に照らし、これらの規定に定めるところに適合しないものはどれか。下の1から4までのうちから一つ選べ。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -106,7 +106,7 @@
       "id": "houki.q5.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "電波法について、適合しないものを1つ選んでください。",
+      "say": "電波法と電波法施行規則に照らし、周波数測定装置の備付けについて適合しない記述を1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -116,7 +116,7 @@
       "id": "houki.q5.reveal1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は、3番、基幹放送局の送信設備であって、空中線電力100ワット以下の送信設備には、電波法第31条に規定する周波数測定装置の備付けを要しない。",
+      "say": "選ぶ答えは3番。規定に適合しない記述は「基幹放送局の送信設備であって、空中線電力100ワット以下の送信設備には、電波法第31条に規定する周波数測定装置の備付けを要しない」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -254,7 +254,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "houki.q5.reason1": 0,
+        "houki.q5.reason2": 1,
+        "houki.q5.reason3": 2,
+        "houki.q5.reason4": 3
+      }
     }
   ],
   "symbols": [

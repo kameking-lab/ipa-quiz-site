@@ -96,7 +96,7 @@
     ]
   },
   "ask": {
-    "text": "基本的な八木、宇田アンテナについて、項目ごとに答えを1つ選んでください。",
+    "text": "八木・宇田アンテナの素子の長さと働きの各空欄に入る語句を1つずつ選んでください。",
     "direction": "other",
     "selection": "all"
   },
@@ -105,7 +105,7 @@
       "id": "kogaku-b.q23.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問23。基本的な八木、宇田アンテナ。",
+      "say": "問23。八木・宇田アンテナ。",
       "transform_codes": [
         "label"
       ],
@@ -297,7 +297,7 @@
       "id": "kogaku-b.q23.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "基本的な八木、宇田アンテナについて、項目ごとに答えを1つ選んでください。",
+      "say": "八木・宇田アンテナの素子の長さと働きの各空欄に入る語句を1つずつ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -376,6 +376,17 @@
       "choice_label": "5"
     },
     {
+      "id": "kogaku-b.q23.other_candidates",
+      "role": "reason",
+      "source_ref": "choices[1], choices[2], choices[4], choices[8], choices[10]",
+      "say": "1番の「水平ビームアンテナ」、2番の「放射器」、4番の「狭く」と、8番の「ラムダスラッシュ2」、10番の「全方向性」は、どの空欄にも入りません。空欄ごとに、各空欄で求める量と、その値や式が一致する値や式を選びます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
       "id": "kogaku-b.q23.summary1",
       "role": "summary",
       "source_ref": "prompt",
@@ -394,11 +405,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-b.q23.reason1",
-        "kogaku-b.q23.reason2",
-        "kogaku-b.q23.reason3",
-        "kogaku-b.q23.reason4",
-        "kogaku-b.q23.reason5"
+        "kogaku-b.q23.other_candidates"
       ]
     },
     {
@@ -408,11 +415,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-b.q23.reason1",
-        "kogaku-b.q23.reason2",
-        "kogaku-b.q23.reason3",
-        "kogaku-b.q23.reason4",
-        "kogaku-b.q23.reason5"
+        "kogaku-b.q23.other_candidates"
       ]
     },
     {
@@ -432,11 +435,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-b.q23.reason1",
-        "kogaku-b.q23.reason2",
-        "kogaku-b.q23.reason3",
-        "kogaku-b.q23.reason4",
-        "kogaku-b.q23.reason5"
+        "kogaku-b.q23.other_candidates"
       ]
     },
     {
@@ -476,11 +475,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-b.q23.reason1",
-        "kogaku-b.q23.reason2",
-        "kogaku-b.q23.reason3",
-        "kogaku-b.q23.reason4",
-        "kogaku-b.q23.reason5"
+        "kogaku-b.q23.other_candidates"
       ]
     },
     {
@@ -500,11 +495,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-b.q23.reason1",
-        "kogaku-b.q23.reason2",
-        "kogaku-b.q23.reason3",
-        "kogaku-b.q23.reason4",
-        "kogaku-b.q23.reason5"
+        "kogaku-b.q23.other_candidates"
       ]
     }
   ],
@@ -536,8 +527,7 @@
           "広く"
         ]
       ],
-      "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "progressive": true
     },
     {
       "after_segment": [
@@ -552,8 +542,7 @@
           "単一指向性"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
