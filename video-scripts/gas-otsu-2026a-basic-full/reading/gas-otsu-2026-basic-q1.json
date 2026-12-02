@@ -1,0 +1,335 @@
+{
+  "question_id": "gas-otsu-2026-basic-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jia-page.or.jp/files/user/doc/exam/q_otsu_R8.pdf",
+    "answer_url": "https://www.jia-page.or.jp/files/user/doc/exam/a_otsu_R8.pdf",
+    "question_path": "data/questions/gas/otsu/ready.json"
+  },
+  "original": {
+    "prompt": "質量基準でメタン80 %と水素20 %の混合ガスの全圧が100 kPaであるときのメタンの分圧(kPa)として、最も近い値はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "20"
+      },
+      {
+        "label_official": "2",
+        "text": "33"
+      },
+      {
+        "label_official": "3",
+        "text": "50"
+      },
+      {
+        "label_official": "4",
+        "text": "67"
+      },
+      {
+        "label_official": "5",
+        "text": "80"
+      }
+    ],
+    "answer_official_label": "2",
+    "question_label_official": "1"
+  },
+  "ask": {
+    "text": "混合ガスの分圧について、最も近いものはどれか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。混合ガスの分圧。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "質量基準でメタン80パーセントと水素20パーセントの混合ガスの全圧が100キロパスカルであるときのメタンの分圧、ケーピーエー、として、最も近い値はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。20キロパスカル。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。33キロパスカル。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。50キロパスカル。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。67キロパスカル。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。80キロパスカル。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "混合ガスの分圧について、最も近いものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。33キロパスカルです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "cov-reason-basis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "分圧は、混合した気体のうち一種類が受け持つ圧力です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "cov-reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番、33キロパスカル。メタンが質量で80パーセント、水素は20パーセントです。全圧は100キロパスカルです。質量を100グラムと置くと、メタンは80割る16イコール5モル、水素は20割る2イコール10モル。メタンのモル分率は5割る、かっこ開く、5プラス10、かっこ閉じる、イコール1割る3なので、分圧は100かける1割る3イコール33点3キロパスカル。質量百分率をそのまま分圧比に使わない。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "cov-reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の20キロパスカルは、計算で出した値と合いません。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "cov-reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の50キロパスカルは、計算で出した値と合いません。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "cov-reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の67キロパスカルは、計算で出した値と合いません。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "cov-reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の80キロパスカルは、計算で出した値と合いません。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "cov-summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "分圧を求めるときは質量の割合を物質量の割合に直しましょう。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "20",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "cov-reason-1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "33",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "cov-reason-2"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "50",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "cov-reason-3"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "67",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "cov-reason-4"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "80",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "cov-reason-5"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "数値の単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "kPa",
+      "meaning": "英字の記号または略号",
+      "reading": "ケーピーエー"
+    },
+    {
+      "literal": "(",
+      "meaning": "書式または区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "書式または区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "g",
+      "meaning": "数値の単位",
+      "reading": "グラム"
+    },
+    {
+      "literal": "mol",
+      "meaning": "数値の単位",
+      "reading": "モル"
+    },
+    {
+      "literal": ".",
+      "meaning": "小数点",
+      "reading": "点"
+    },
+    {
+      "literal": "/",
+      "meaning": "除算",
+      "reading": "割る"
+    },
+    {
+      "literal": "(5+10)",
+      "meaning": "式の括弧の範囲",
+      "reading": "、かっこ開く、5+10、かっこ閉じる、"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算・比較または範囲",
+      "reading": "イコール"
+    },
+    {
+      "literal": "+",
+      "meaning": "演算・比較または範囲",
+      "reading": "プラス"
+    },
+    {
+      "literal": "×",
+      "meaning": "演算・比較または範囲",
+      "reading": "かける"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "cov-reason-2",
+      "kind": "calc",
+      "title": "混合ガスの分圧",
+      "rows": [
+        [
+          "100 gあたり",
+          "メタン 80 ÷ 16 ＝ 5 mol ／ 水素 20 ÷ 2 ＝ 10 mol"
+        ],
+        [
+          "メタンの分圧",
+          "100 × 5 ÷ 15 ≈ 33.3 kPa"
+        ]
+      ],
+      "progressive": true,
+      "caption": "条件の単位をそろえて代入",
+      "pinned_numbers": [
+        "質量比 80%：20%",
+        "全圧 100 kPa"
+      ]
+    }
+  ]
+}
