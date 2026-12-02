@@ -32,7 +32,7 @@
     "question_official_label": "6"
   },
   "ask": {
-    "text": "マンションについて、最も不適当なものを1つ選んでください。",
+    "text": "マンションの給湯配管に用いられる配管材料として、最も不適当なものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -107,7 +107,7 @@
       "id": "q6.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "マンションについて、最も不適当なものを1つ選んでください。",
+      "say": "マンションの給湯配管に用いられる配管材料として、最も不適当なものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -117,7 +117,7 @@
       "id": "q6.reveal1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は、4番、水配管用亜鉛めっき鋼管。",
+      "say": "選ぶ答えは、4番。不適当なものを選ぶ問題です。該当する記述は、「水配管用亜鉛めっき鋼管」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -128,7 +128,7 @@
       "id": "q6.reason1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、水配管用亜鉛めっき鋼管という内容でした。水配管用の亜鉛めっき鋼管は高温水での腐食に配慮が必要で、給湯用の適切な材料として選ばない。",
+      "say": "4番は、水配管用亜鉛めっき鋼管という内容でした。この記述は誤りです。水配管用の亜鉛めっき鋼管は高温水での腐食に配慮が必要で、給湯用の適切な材料として選ばない。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -255,7 +255,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q6.reason1": 0,
+        "q6.reason2": 1,
+        "q6.reason3": 2,
+        "q6.reason4": 3
+      }
     }
   ]
 }

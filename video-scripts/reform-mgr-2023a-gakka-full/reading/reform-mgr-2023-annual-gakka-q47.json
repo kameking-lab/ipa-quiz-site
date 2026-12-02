@@ -32,7 +32,7 @@
     "question_official_label": "47"
   },
   "ask": {
-    "text": "換気設備について、最も不適当なものを1つ選んでください。",
+    "text": "換気設備に関する次の記述のうち、最も不適当なものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -107,7 +107,7 @@
       "id": "q47.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "換気設備について、最も不適当なものを1つ選んでください。",
+      "say": "換気設備に関する次の記述のうち、最も不適当なものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -117,7 +117,7 @@
       "id": "q47.reveal1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は、4番、第三種換気をする部屋の圧力は周囲に対して正、プラス、となる。",
+      "say": "選ぶ答えは、4番。不適当なものを選ぶ問題です。該当する記述は、「第三種換気をする部屋の圧力は周囲に対して正、プラス、となる」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -128,7 +128,7 @@
       "id": "q47.reason1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、第三種換気をする部屋の圧力は周囲に対して正、プラス、となるという内容でした。第三種換気は自然給気と機械排気を組み合わせるため、室内は周囲に対して負圧となります。",
+      "say": "4番は、第三種換気をする部屋の圧力は周囲に対して正、プラス、となるという内容でした。この記述は誤りです。第三種換気は自然給気と機械排気を組み合わせるため、室内は周囲に対して負圧となります。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -255,7 +255,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q47.reason1": 0,
+        "q47.reason2": 1,
+        "q47.reason3": 2,
+        "q47.reason4": 3
+      }
     }
   ],
   "symbols": [
