@@ -1781,7 +1781,7 @@
     ]
   },
   "pol10": {
-    "checked_at": "2026-12-02T16:12:48+09:00",
+    "checked_at": "2026-12-02T16:15:49+09:00",
     "baseline": "4cc0bb98f0ddd3907d0405919a360535a2b98365",
     "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
     "brief_revision": "3753a63d66e8482d3261a6119d2c5125d49aecb4",
@@ -1791,11 +1791,12 @@
     "mechanical_status": "PASS",
     "checks": [
       "manifestの問IDと台本の対応、本文と選択肢の発話参照、発話IDと必須ロール",
-      "公式本文・公式正答、正解発表、スライド、変更対象外の発話をaud10と照合",
-      "説明対象の肢とcovered_byの発話参照、問い直しの字数と文頭の断片"
+      "公式本文・公式正答、表示用の問い、正解発表、スライドと全セグメントのID・参照・変更対象外の発話をaud10と照合",
+      "説明対象の肢とcovered_byの発話参照、読み上げの問いの字数と文頭の断片、変更した発話に残る英字と演算記号"
     ],
     "limitations": [
-      "正答の出典はaud10の記録を参照。",
+      "正答の根拠はaud10の照合記録を参照した。",
+      "問いと解説の読み合わせは、修正箇所と機械検査で抽出した候補を対象とした。",
       "音声合成・ASR・描画検査は未実施。"
     ],
     "results": [
@@ -1882,7 +1883,7 @@
       {
         "question_id": "rinsho-kensagishi-2026-annual-pm-q17",
         "status": "PASS",
-        "sha256": "58e897525ecdf621eeadac3eb15ef8c3368bea1685ad1e840e9ae36a3d05be0e",
+        "sha256": "e216631bbf99296958b926fe6d6fdc237ebb8f869e8ad94a8f4ed08e43267e63",
         "changes": [
           "ask",
           "letter_reading"
@@ -2246,7 +2247,7 @@
       {
         "question_id": "rinsho-kensagishi-2026-annual-pm-q90",
         "status": "PASS",
-        "sha256": "3c941ef3b7a62fa0751ef5e3dc7b9a9e3dc98c4ed59be7998fec8b12d181859e",
+        "sha256": "10631ed5258dd40d630edb64e58a4d9f23954f836ae91a27c5e37eec7e2da30e",
         "changes": [
           "ask"
         ]
@@ -2301,6 +2302,13 @@
         "status": "PASS",
         "sha256": "bd82bcaa3be6b15935c20c1bb6e9e74d665dfca26e551271cc4ffd945ea16407"
       }
-    ]
+    ],
+    "brief_revision_rechecked": "569d9bf9da99777de062a086f2dcea8f5417c4d6",
+    "legacy_unit_checker": {
+      "available": true,
+      "as_written": "PRE_EDIT_TEXT_OR_SYMBOLS_REQUIRED",
+      "comparison_copy": "PASS",
+      "comparison_copy_matches": "askのsayとsymbolsだけをaud10の値に戻した一時コピー"
+    }
   }
 }
