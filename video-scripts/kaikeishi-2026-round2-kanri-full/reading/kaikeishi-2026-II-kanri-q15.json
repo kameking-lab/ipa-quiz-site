@@ -71,7 +71,7 @@
       "id": "q15.c03",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "1番目。当期の実績見込みに関するデータ。1つ目。製品の販売価格は1000円毎個、製造販売数量は2500千個である。2つ目。固定費は500000千円である。3つ目。安全余裕率は20パーセントである。2番目。次期の利益計画に関する情報。1つ目。設備投資を実施するため、固定費と製造販売数量が増加するが、販売価格は変化しない。2つ目。貢献利益率と経営レバレッジ係数は当期と同じとする。3つ目。損益分岐点売上高は当期より500000千円増加する。3番目。当期、次期ともに、期首と期末の棚卸資産は存在しない。",
+      "say": "資料1。当期の実績見込みに関するデータ。1つ目。製品の販売価格は1000円毎個、製造販売数量は2500千個である。2つ目。固定費は500000千円である。3つ目。安全余裕率は20パーセントである。",
       "transform_codes": [
         "number_unit",
         "format",
@@ -82,6 +82,32 @@
     },
     {
       "id": "q15.c04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "資料2。次期の利益計画に関する情報。1つ目。設備投資を実施するため、固定費と製造販売数量が増加するが、販売価格は変化しない。2つ目。貢献利益率と経営レバレッジ係数は当期と同じとする。3つ目。損益分岐点売上高は当期より500000千円増加する。",
+      "transform_codes": [
+        "number_unit",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_seconds": 0.6
+    },
+    {
+      "id": "q15.c05",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "資料3。当期、次期ともに、期首と期末の棚卸資産は存在しない。",
+      "transform_codes": [
+        "number_unit",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_seconds": 0.6
+    },
+    {
+      "id": "q15.c06",
       "role": "choice",
       "source_ref": "choices[1]",
       "say": "1番。125000千円。",
@@ -95,7 +121,7 @@
       "pause_after_seconds": 0.8
     },
     {
-      "id": "q15.c05",
+      "id": "q15.c07",
       "role": "choice",
       "source_ref": "choices[2]",
       "say": "2番。156250千円。",
@@ -109,7 +135,7 @@
       "pause_after_seconds": 0.8
     },
     {
-      "id": "q15.c06",
+      "id": "q15.c08",
       "role": "choice",
       "source_ref": "choices[3]",
       "say": "3番。200560千円。",
@@ -123,7 +149,7 @@
       "pause_after_seconds": 0.8
     },
     {
-      "id": "q15.c07",
+      "id": "q15.c09",
       "role": "choice",
       "source_ref": "choices[4]",
       "say": "4番。226350千円。",
@@ -137,7 +163,7 @@
       "pause_after_seconds": 0.8
     },
     {
-      "id": "q15.c08",
+      "id": "q15.c10",
       "role": "choice",
       "source_ref": "choices[5]",
       "say": "5番。250860千円。",
@@ -151,7 +177,7 @@
       "pause_after_seconds": 0.8
     },
     {
-      "id": "q15.c09",
+      "id": "q15.c11",
       "role": "choice",
       "source_ref": "choices[6]",
       "say": "6番。275200千円。",
@@ -165,7 +191,7 @@
       "pause_after_seconds": 0.8
     },
     {
-      "id": "q15.c10",
+      "id": "q15.c12",
       "role": "ask",
       "source_ref": "prompt",
       "say": "貢献利益率と経営レバレッジ係数が当期と同じとき、次期の営業利益として正しい額を1つ選んでください。",
@@ -175,7 +201,7 @@
       "choice_label": null
     },
     {
-      "id": "q15.c11",
+      "id": "q15.c13",
       "role": "reveal",
       "source_ref": "choices[2]",
       "say": "正解は2番。156250千円。",
@@ -185,7 +211,7 @@
       "choice_label": "2"
     },
     {
-      "id": "q15.c12",
+      "id": "q15.c14",
       "role": "reason",
       "source_ref": "prompt",
       "say": "貢献利益は売上から数量で変わる費用を引いた額です。そこから固定費を引けば営業利益になります。",
@@ -196,7 +222,7 @@
       "choice_label": null
     },
     {
-      "id": "q15.c13",
+      "id": "q15.c15",
       "role": "reason",
       "source_ref": "prompt",
       "say": "千円で計算します。当期の価格1000円と販売2500千個から、売上は2500000千円です。安全余裕率が20パーセントなので、赤字にも黒字にもならない売上は、その80パーセントの2000000千円です。",
@@ -207,7 +233,7 @@
       "choice_label": null
     },
     {
-      "id": "q15.c14",
+      "id": "q15.c16",
       "role": "reason",
       "source_ref": "prompt",
       "say": "分岐点では貢献利益が固定費500000千円と同じです。分岐点売上で割って貢献利益率は25パーセントです。当期の貢献利益は625000千円、営業利益は125000千円です。",
@@ -218,7 +244,7 @@
       "choice_label": null
     },
     {
-      "id": "q15.c15",
+      "id": "q15.c17",
       "role": "reason",
       "source_ref": "prompt",
       "say": "経営レバレッジ係数は、貢献利益を営業利益で割った値です。当期は625000を125000で割り5です。",
@@ -229,7 +255,7 @@
       "choice_label": null
     },
     {
-      "id": "q15.c16",
+      "id": "q15.c18",
       "role": "reason",
       "source_ref": "prompt",
       "say": "次期の分岐点売上は2500000千円です。その25パーセントの625000千円が次期固定費です。貢献利益は営業利益の5倍なので、固定費は利益の4倍です。625000を4で割り、営業利益は156250千円です。",
@@ -240,7 +266,7 @@
       "choice_label": null
     },
     {
-      "id": "q15.c17",
+      "id": "q15.c19",
       "role": "reason",
       "source_ref": "choices[2]",
       "say": "2番。156250千円。今求めた結果と一致するので、この番号を選びます。",
@@ -251,10 +277,10 @@
       "choice_label": "2"
     },
     {
-      "id": "q15.c18",
+      "id": "q15.c20",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。125000千円。求めた156250千円という結果と一致しません。",
+      "say": "1番。125000千円。計算で求めた値と一致しません。",
       "transform_codes": [
         "oral_syntax",
         "formula"
@@ -262,10 +288,10 @@
       "choice_label": "1"
     },
     {
-      "id": "q15.c19",
+      "id": "q15.c21",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。200560千円。求めた156250千円という結果と一致しません。",
+      "say": "3番。200560千円。計算で求めた値と一致しません。",
       "transform_codes": [
         "oral_syntax",
         "formula"
@@ -273,10 +299,10 @@
       "choice_label": "3"
     },
     {
-      "id": "q15.c20",
+      "id": "q15.c22",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。226350千円。求めた156250千円という結果と一致しません。",
+      "say": "4番。226350千円。計算で求めた値と一致しません。",
       "transform_codes": [
         "oral_syntax",
         "formula"
@@ -284,10 +310,10 @@
       "choice_label": "4"
     },
     {
-      "id": "q15.c21",
+      "id": "q15.c23",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。250860千円。求めた156250千円という結果と一致しません。",
+      "say": "5番。250860千円。計算で求めた値と一致しません。",
       "transform_codes": [
         "oral_syntax",
         "formula"
@@ -295,10 +321,10 @@
       "choice_label": "5"
     },
     {
-      "id": "q15.c22",
+      "id": "q15.c24",
       "role": "reason",
       "source_ref": "choices[6]",
-      "say": "6番。275200千円。求めた156250千円という結果と一致しません。",
+      "say": "6番。275200千円。計算で求めた値と一致しません。",
       "transform_codes": [
         "oral_syntax",
         "formula"
@@ -306,7 +332,7 @@
       "choice_label": "6"
     },
     {
-      "id": "q15.c23",
+      "id": "q15.c25",
       "role": "summary",
       "source_ref": "prompt",
       "say": "固定費は、赤字にも黒字にもならない売上に貢献利益率をかけて求められます。",
@@ -323,9 +349,7 @@
       "judgement_span": "125,000 千円",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": [
-        "q15.c18"
-      ]
+      "covered_by": "q15.c20"
     },
     {
       "choice_label": "2",
@@ -333,13 +357,7 @@
       "judgement_span": "156,250 千円",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": [
-        "q15.c13",
-        "q15.c14",
-        "q15.c15",
-        "q15.c16",
-        "q15.c17"
-      ]
+      "covered_by": "q15.c19"
     },
     {
       "choice_label": "3",
@@ -347,9 +365,7 @@
       "judgement_span": "200,560 千円",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": [
-        "q15.c19"
-      ]
+      "covered_by": "q15.c21"
     },
     {
       "choice_label": "4",
@@ -357,9 +373,7 @@
       "judgement_span": "226,350 千円",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": [
-        "q15.c20"
-      ]
+      "covered_by": "q15.c22"
     },
     {
       "choice_label": "5",
@@ -367,9 +381,7 @@
       "judgement_span": "250,860 千円",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": [
-        "q15.c21"
-      ]
+      "covered_by": "q15.c23"
     },
     {
       "choice_label": "6",
@@ -377,9 +389,7 @@
       "judgement_span": "275,200 千円",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": [
-        "q15.c22"
-      ]
+      "covered_by": "q15.c24"
     }
   ],
   "symbols": [
@@ -392,10 +402,10 @@
   "visuals": [
     {
       "after_segment": [
-        "q15.c13",
-        "q15.c14",
         "q15.c15",
-        "q15.c16"
+        "q15.c16",
+        "q15.c17",
+        "q15.c18"
       ],
       "kind": "calc",
       "title": "経営レバレッジと営業利益",
@@ -418,29 +428,17 @@
         ]
       ],
       "pinned_numbers": [
-        [
-          "販売価格・数量",
-          "1,000円/個・2,500千個"
-        ],
-        [
-          "当期固定費",
-          "500,000千円"
-        ],
-        [
-          "安全余裕率",
-          "20%"
-        ],
-        [
-          "次期の分岐点売上高の増加",
-          "500,000千円"
-        ]
+        "販売価格・数量 1,000円/個・2,500千個",
+        "当期固定費 500,000千円",
+        "安全余裕率 20%",
+        "次期の分岐点売上高の増加 500,000千円"
       ],
       "progressive": false,
       "active": {
-        "q15.c13": 0,
-        "q15.c14": 1,
-        "q15.c15": 2,
-        "q15.c16": 3
+        "q15.c15": 0,
+        "q15.c16": 1,
+        "q15.c17": 2,
+        "q15.c18": 3
       },
       "caption": "次期営業利益"
     }
