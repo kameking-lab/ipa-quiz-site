@@ -29,7 +29,7 @@
     "answer_official_label": "エ"
   },
   "ask": {
-    "text": "組織のセキュリティインシデント管理について、条件に合うものを1つ選んでください。",
+    "text": "Open CSIRT Foundationが開発した、組織の事故対応の成熟度を測るモデルを1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -48,8 +48,10 @@
       "id": "q8.02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "組織のセキュリティインシデント管理の成熟度を評価するために Open CSIRT Foundation が開発したモデルはどれか。",
-      "transform_codes": [],
+      "say": "組織のセキュリティインシデント管理の成熟度を評価するために Open シーサート Foundation が開発したモデルはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
       "choice_label": null
     },
     {
@@ -101,7 +103,7 @@
       "id": "q8.07",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "組織のセキュリティインシデント管理について、条件に合うものを1つ選んでください。",
+      "say": "Open シーサート Foundationが開発した、組織の事故対応の成熟度を測るモデルを1つ選んでください。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -122,7 +124,7 @@
       "id": "q8.09",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "選択肢エは、SIM 3という内容でした。SIM 3、Security Incident Management Maturity Model、はOpen CSIRT Foundationが開発・管理しているモデルです。組織・人・ツール・プロセスの4つの分野にある各パラメータを段階的に評価し、CSIRTのインシデント管理の成熟度を測ります。",
+      "say": "選択肢エは、SIM 3という内容でした。SIM 3、Security Incident Management Maturity Model、はOpen シーサート Foundationが開発・管理しているモデルです。組織・人・ツール・プロセスの4つの分野にある各パラメータを段階的に評価し、シーサートのインシデント管理の成熟度を測ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -133,7 +135,7 @@
       "id": "q8.10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "選択肢アは、CMMCという内容でした。認証。相手が本当に本人かを確かめることです。CMMC、Cybersecurity Maturity Model Certification、は米国国防総省が作った認証制度です。防衛産業の供給網に属する企業が、CUI、管理された非機密情報、を守るセキュリティ対策を実施しているかを評価します。Open CSIRT Foundationのモデルではありません。",
+      "say": "選択肢アは、CMMCという内容でした。認証。相手が本当に本人かを確かめることです。CMMC、Cybersecurity Maturity Model Certification、は米国国防総省が作った認証制度です。防衛産業の供給網に属する企業が、CUI、管理された非機密情報、を守るセキュリティ対策を実施しているかを評価します。Open シーサート Foundationのモデルではありません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -155,7 +157,7 @@
       "id": "q8.12",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "選択肢ウは、SAMMという内容でした。SAMM、Software Assurance Maturity Model、はOWASPが公開しているモデルです。ソフトウェア開発組織が、ガバナンスや設計、実装、検証などのセキュリティ活動をどこまで成熟させているかを評価します。CSIRTのインシデント管理能力を評価するモデルではありません。",
+      "say": "選択肢ウは、SAMMという内容でした。SAMM、Software Assurance Maturity Model、はOWASPが公開しているモデルです。ソフトウェア開発組織が、ガバナンスや設計、実装、検証などのセキュリティ活動をどこまで成熟させているかを評価します。シーサートのインシデント管理能力を評価するモデルではありません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -166,7 +168,7 @@
       "id": "q8.13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "SIM 3、Security Incident Management Maturity Model、は、Open CSIRT Foundationによって開発されたモデルで、組織のセキュリティインシデント管理能力の成熟度を評価するために用いられます。",
+      "say": "SIM 3、Security Incident Management Maturity Model、は、Open シーサート Foundationによって開発されたモデルで、組織のセキュリティインシデント管理能力の成熟度を評価するために用いられます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -206,6 +208,13 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "q8.09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "CSIRT",
+      "meaning": "セキュリティ事故に対応する組織",
+      "reading": "シーサート"
     }
   ]
 }

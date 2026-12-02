@@ -29,7 +29,7 @@
     "answer_official_label": "ア"
   },
   "ask": {
-    "text": "FIPS PUB 140 ハイフン 3はどれか。",
+    "text": "FIPS PUB 140 ハイフン 3はどれか。1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -93,9 +93,10 @@
       "id": "q10.06",
       "role": "choice",
       "source_ref": "choices[エ]",
-      "say": "選択肢エ。無線LANセキュリティの技術仕様。",
+      "say": "選択肢エ。無線ランセキュリティの技術仕様。",
       "transform_codes": [
-        "label"
+        "label",
+        "oral_syntax"
       ],
       "choice_label": "エ",
       "pause_after_sec": 0.8
@@ -104,7 +105,7 @@
       "id": "q10.07",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "FIPS PUB 140 ハイフン 3はどれか。",
+      "say": "FIPS PUB 140 ハイフン 3はどれか。1つ選んでください。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -136,7 +137,7 @@
       "id": "q10.10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "選択肢イは、情報セキュリティマネジメントシステムの要求事項という内容でした。情報セキュリティマネジメントシステム、ISMS、の要求事項を規定しているのは、ISO スラッシュ IEC 27001、JIS Q 27001、です。FIPS PUB 140 ハイフン 3は、組織の管理体制ではなく暗号モジュールそのものを対象にしています。",
+      "say": "選択肢イは、情報セキュリティマネジメントシステムの要求事項という内容でした。情報セキュリティマネジメントシステム、ISMS、の要求事項を規定しているのは、アイエスオー スラッシュ IEC 27001、ジス Q 27001、です。FIPS PUB 140 ハイフン 3は、組織の管理体制ではなく暗号モジュールそのものを対象にしています。",
       "transform_codes": [
         "label",
         "format",
@@ -148,7 +149,7 @@
       "id": "q10.11",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "選択肢ウは、デジタル証明書や証明書失効リストの技術仕様という内容でした。デジタル証明書と証明書失効リスト、CRL、の技術仕様は、ITU ハイフン T X.509や、そのインターネット向けプロファイルであるRFC 5280で規定されています。FIPS PUB 140 ハイフン 3は、証明書の形式を定めた規格ではありません。",
+      "say": "選択肢ウは、デジタル証明書や証明書失効リストの技術仕様という内容でした。デジタル証明書と証明書失効リスト、シーアールエル、の技術仕様は、ITU ハイフン T X.509や、そのインターネット向けプロファイルであるRFC 5280で規定されています。FIPS PUB 140 ハイフン 3は、証明書の形式を定めた規格ではありません。",
       "transform_codes": [
         "label",
         "format",
@@ -160,7 +161,7 @@
       "id": "q10.12",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "選択肢エは、無線LANセキュリティの技術仕様という内容でした。無線LANセキュリティの技術仕様は、IEEE 802.11 iや、Wi ハイフン Fi AllianceのWPA 2、WPA 3などで規定されています。FIPS PUB 140 ハイフン 3は、無線LANではなく暗号モジュールを対象にした要求事項です。",
+      "say": "選択肢エは、無線ランセキュリティの技術仕様という内容でした。無線ランセキュリティの技術仕様は、アイ・トリプルイー 802.11 iや、Wi ハイフン Fi AllianceのWPA 2、WPA 3などで規定されています。FIPS PUB 140 ハイフン 3は、無線ランではなく暗号モジュールを対象にした要求事項です。",
       "transform_codes": [
         "label",
         "format",
@@ -235,6 +236,31 @@
       "literal": "・",
       "meaning": "数式の積または記号の区切り",
       "reading": "、"
+    },
+    {
+      "literal": "LAN",
+      "meaning": "建物などの限られた範囲をつなぐネットワーク",
+      "reading": "ラン"
+    },
+    {
+      "literal": "JIS",
+      "meaning": "日本産業規格",
+      "reading": "ジス"
+    },
+    {
+      "literal": "ISO",
+      "meaning": "国際標準化機構",
+      "reading": "アイエスオー"
+    },
+    {
+      "literal": "CRL",
+      "meaning": "失効した電子証明書の一覧",
+      "reading": "シーアールエル"
+    },
+    {
+      "literal": "IEEE",
+      "meaning": "米国電気電子学会",
+      "reading": "アイ・トリプルイー"
     }
   ],
   "visuals": [

@@ -29,7 +29,7 @@
     "answer_official_label": "エ"
   },
   "ask": {
-    "text": "不特定多数の利用者に無料について、条件に合うものを1つ選んでください。",
+    "text": "無料の公衆無線LANで、Wi-Fi AllianceのEnhanced Openが新たに定めた仕様を1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -48,10 +48,11 @@
       "id": "q12.02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "不特定多数の利用者に無料で開放されている公衆無線LANサービスのアクセスポイントと端末で利用される仕様として、Wi ハイフン Fi Alliance の Enhanced Open によって新規に規定されたものはどれか。",
+      "say": "不特定多数の利用者に無料で開放されている公衆無線ランサービスのアクセスポイントと端末で利用される仕様として、Wi ハイフン Fi Alliance の Enhanced Open によって新規に規定されたものはどれか。",
       "transform_codes": [
         "label",
-        "format"
+        "format",
+        "oral_syntax"
       ],
       "choice_label": null
     },
@@ -103,7 +104,7 @@
       "id": "q12.07",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "不特定多数の利用者に無料について、条件に合うものを1つ選んでください。",
+      "say": "無料の公衆無線ランで、ワイファイ AllianceのEnhanced Openが新たに定めた仕様を1つ選んでください。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -147,7 +148,7 @@
       "id": "q12.11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "選択肢イは、端末でのパスワードの入力で、端末とアクセスポイントとの通信の暗号化が可能となる仕様という内容でした。パスワードを入力して、それを基に通信を暗号化する方式は、WPA 2 ハイフン PersonalのPSKやWPA 3 ハイフン PersonalのSAEとして既に規定されています。Enhanced Openは、不特定多数に開放する公衆無線LANでパスワードを不要にすることが目的です。パスワードの入力で、を、パスワードの入力なしに、に直すと、Enhanced Openの仕様になります。",
+      "say": "選択肢イは、端末でのパスワードの入力で、端末とアクセスポイントとの通信の暗号化が可能となる仕様という内容でした。パスワードを入力して、それを基に通信を暗号化する方式は、WPA 2 ハイフン PersonalのPSKやWPA 3 ハイフン PersonalのSAEとして既に規定されています。Enhanced Openは、不特定多数に開放する公衆無線ランでパスワードを不要にすることが目的です。パスワードの入力で、を、パスワードの入力なしに、に直すと、Enhanced Openの仕様になります。",
       "transform_codes": [
         "label",
         "format",
@@ -170,7 +171,7 @@
       "id": "q12.13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "Wi ハイフン Fi AllianceのEnhanced Openは、WPA 3™の技術を基盤とした仕様で、公衆無線LANなどのオープンなWi ハイフン Fiネットワークにおいて、パスワード入力なしに通信を自動的に暗号化することを可能にします。",
+      "say": "Wi ハイフン Fi AllianceのEnhanced Openは、WPA 3™の技術を基盤とした仕様で、公衆無線ランなどのオープンなWi ハイフン Fiネットワークにおいて、パスワード入力なしに通信を自動的に暗号化することを可能にします。",
       "transform_codes": [
         "label",
         "format",
@@ -218,6 +219,16 @@
       "literal": "-",
       "meaning": "減算または型番の区切り",
       "reading": "ハイフン"
+    },
+    {
+      "literal": "LAN",
+      "meaning": "建物などの限られた範囲をつなぐネットワーク",
+      "reading": "ラン"
+    },
+    {
+      "literal": "Wi-Fi",
+      "meaning": "無線LANで機器をつなぐための仕組み",
+      "reading": "ワイファイ"
     }
   ]
 }

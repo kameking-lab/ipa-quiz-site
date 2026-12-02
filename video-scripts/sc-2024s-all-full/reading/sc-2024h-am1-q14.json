@@ -29,7 +29,7 @@
     "answer_official_label": "イ"
   },
   "ask": {
-    "text": "自社製品の脆弱性に起因するリスクに対応するための社内機能として、最も適切なものはどれか。1つ選んでください。",
+    "text": "自社製品の脆弱性に起因するリスクに対応するための社内機能として、最も適切なものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -56,9 +56,10 @@
       "id": "q14.03",
       "role": "choice",
       "source_ref": "choices[ア]",
-      "say": "選択肢ア。CSIRT。",
+      "say": "選択肢ア。シーサート。",
       "transform_codes": [
-        "label"
+        "label",
+        "oral_syntax"
       ],
       "choice_label": "ア",
       "pause_after_sec": 0.8
@@ -100,7 +101,7 @@
       "id": "q14.07",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "自社製品の脆弱性に起因するリスクに対応するための社内機能として、最も適切なものはどれか。1つ選んでください。",
+      "say": "自社製品の脆弱性に起因するリスクに対応するための社内機能として、最も適切なものを1つ選んでください。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -131,7 +132,7 @@
       "id": "q14.10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "選択肢アは、CSIRTという内容でした。マルウェア。被害を与える目的で作られたソフトウェアです。CSIRT、Computer Security Incident Response Team、は、自組織の情報システムやネットワークで起きた不正アクセスやマルウェア感染などのインシデントに対応する組織です。自社が顧客に提供する製品の脆弱性の受付、修正、公表を専門に扱う機能ではなく、それを担うのはPSIRTです。",
+      "say": "選択肢アは、シーサートという内容でした。マルウェア。被害を与える目的で作られたソフトウェアです。シーサート、Computer Security Incident Response Team、は、自組織の情報システムやネットワークで起きた不正アクセスやマルウェア感染などのインシデントに対応する組織です。自社が顧客に提供する製品の脆弱性の受付、修正、公表を専門に扱う機能ではなく、それを担うのはPSIRTです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -142,7 +143,7 @@
       "id": "q14.11",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "選択肢ウは、SOCという内容でした。SOC、Security Operation Center、は、ファイアウォールやIDSなどのログやネットワークの通信を常時監視し、攻撃の兆候を検知・分析して通報する組織です。運用中のシステムを監視する機能であり、自社製品の脆弱性の修正や情報公開を担うのはPSIRTです。",
+      "say": "選択肢ウは、SOCという内容でした。SOC、Security Operation Center、は、ファイアウォールやアイディーエスなどのログやネットワークの通信を常時監視し、攻撃の兆候を検知・分析して通報する組織です。運用中のシステムを監視する機能であり、自社製品の脆弱性の修正や情報公開を担うのはPSIRTです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -153,7 +154,7 @@
       "id": "q14.12",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "選択肢エは、WHOISデータベースの技術連絡担当という内容でした。WHOISデータベースの技術連絡担当は、ドメイン名やIPアドレスの登録情報に記載される、ネットワーク運用上の技術的な問合せ窓口です。登録資源の管理に関する連絡先であり、自社製品の脆弱性の分析、修正、利用者への対応を担う社内機能はPSIRTです。",
+      "say": "選択肢エは、WHOISデータベースの技術連絡担当という内容でした。WHOISデータベースの技術連絡担当は、ドメイン名やアイピーアドレスの登録情報に記載される、ネットワーク運用上の技術的な問合せ窓口です。登録資源の管理に関する連絡先であり、自社製品の脆弱性の分析、修正、利用者への対応を担う社内機能はPSIRTです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -203,6 +204,23 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "q14.12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "CSIRT",
+      "meaning": "セキュリティ事故に対応する組織",
+      "reading": "シーサート"
+    },
+    {
+      "literal": "IDS",
+      "meaning": "不正な通信を検知する仕組み",
+      "reading": "アイディーエス"
+    },
+    {
+      "literal": "IP",
+      "meaning": "ネットワークでデータを届けるための通信規約",
+      "reading": "アイピー"
     }
   ]
 }

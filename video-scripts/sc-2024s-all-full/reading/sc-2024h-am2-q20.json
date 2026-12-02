@@ -29,7 +29,7 @@
     "answer_official_label": "イ"
   },
   "ask": {
-    "text": "ネットワークセキュリティについて、条件に合うものを1つ選んでください。",
+    "text": "Webサーバの応答をブラウザやプロキシのキャッシュに残さないようにするHTTPヘッダーを1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -48,9 +48,10 @@
       "id": "q20.02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "Web サーバから送信される HTTP ヘッダーのうち、Web サーバからの応答の内容を、Web ブラウザやプロキシサーバなどのキャッシュに保持させないようにするものはどれか。",
+      "say": "Web サーバから送信される エイチティーティーピー ヘッダーのうち、Web サーバからの応答の内容を、Web ブラウザやプロキシサーバなどのキャッシュに保持させないようにするものはどれか。",
       "transform_codes": [
-        "format"
+        "format",
+        "oral_syntax"
       ],
       "choice_label": null
     },
@@ -106,7 +107,7 @@
       "id": "q20.07",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "ネットワークセキュリティについて、条件に合うものを1つ選んでください。",
+      "say": "ウェブサーバの応答をキャッシュに残さないようにするエイチティーティーピーヘッダーを1つ選んでください。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -175,7 +176,7 @@
       "id": "q20.13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "HTTPヘッダーの`Cache ハイフン Control、no ハイフン store`は、Webサーバからの応答を、Webブラウザやプロキシサーバなどのいかなるキャッシュにも保持させないように指示するディレクティブです。",
+      "say": "エイチティーティーピーヘッダーの`Cache ハイフン Control、no ハイフン store`は、Webサーバからの応答を、Webブラウザやプロキシサーバなどのいかなるキャッシュにも保持させないように指示するディレクティブです。",
       "transform_codes": [
         "label",
         "format",
@@ -223,6 +224,11 @@
       "literal": "-",
       "meaning": "減算または型番の区切り",
       "reading": "ハイフン"
+    },
+    {
+      "literal": "HTTP",
+      "meaning": "ウェブで情報をやり取りする規約",
+      "reading": "エイチティーティーピー"
     }
   ],
   "visuals": [
