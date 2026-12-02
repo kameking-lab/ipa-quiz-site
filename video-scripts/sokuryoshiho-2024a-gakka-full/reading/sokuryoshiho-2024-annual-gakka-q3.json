@@ -1,0 +1,413 @@
+{
+  "question_id": "sokuryoshiho-2024-annual-gakka-q3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.gsi.go.jp/common/000257605.pdf#page=5",
+    "answer_url": "https://www.gsi.go.jp/common/000258686.pdf"
+  },
+  "original": {
+    "prompt": "次の a 及び b の各問の答えとして最も近いものの組合せはどれか。次の 1 ～ 5 の中から選べ。",
+    "conditions": [
+      "ただし，円周率π ＝ 3.14とする。",
+      "なお，関数の値が必要な場合は，巻末の関数表を使用すること。",
+      "a. 84° 15′ 36″をラジアンに換算すると幾らか。",
+      "b. 三角形ABCで辺AC ＝ 8.0 m，∠BCA ＝ 70°，∠ABC ＝ 30°としたとき，辺BCの長さは幾らか。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0.73 ラジアン　4.1 m"
+      },
+      {
+        "label_official": "2",
+        "text": "0.73 ラジアン　15.8 m"
+      },
+      {
+        "label_official": "3",
+        "text": "1.47 ラジアン　15.0 m"
+      },
+      {
+        "label_official": "4",
+        "text": "1.47 ラジアン　15.8 m"
+      },
+      {
+        "label_official": "5",
+        "text": "4.83 ラジアン　15.0 m"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "84度15分36秒をラジアンに直した値と、条件を満たす三角形の辺BCの長さに最も近い組合せはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q3.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。角度の単位と三角形。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のエー及びビーの各問の答えとして最も近いものの組合せはどれか。次の1から5の中から選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ただし、円周率パイは3.14とする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "なお、関数の値が必要な場合は、問題冊子の巻末の関数表を使用すること。",
+      "transform_codes": [
+        "format",
+        "label",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "小問エー。84度15分36秒をラジアンに換算するといくらか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.06",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "小問ビー。三角形エービーシーで、辺エーシーが8.0メートル、角ビーシーエーが70度、角エービーシーが30度としたとき、辺ビーシーの長さはいくらか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.07",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーは0.73ラジアン、ビーは4.1メートル。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q3.08",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エーは0.73ラジアン、ビーは15.8メートル。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q3.09",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エーは1.47ラジアン、ビーは15.0メートル。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q3.10",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エーは1.47ラジアン、ビーは15.8メートル。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q3.11",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エーは4.83ラジアン、ビーは15.0メートル。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q3.12",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "84度15分36秒をラジアンに直した値と、三角形の辺ビーシーの長さに最も近い組合せはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.13",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。エーは1.47ラジアン、ビーは15.8メートルです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q3.14",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "ラジアンは角度の単位で、180度が円周率パイに当たります。円周率は3.14です。角度の1分は1度の60分の1。1秒は1度の3600分の1です。三角形では、辺エーシーが8.0メートル。頂点シーの角は70度、頂点ビーの角は30度です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q3.15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は1.47ラジアン、15.8メートルでした。まず15分と36秒を度に直します。84度に足すと84.26度です。180度を3.14ラジアンとするので、84.26を180で割って3.14を掛けます。約1.47ラジアンです。次に三角形です。内角の合計180度から70度と30度を引くと、頂点エーは80度です。正弦定理を使います。サインとは、辺の長さの比に結び付く値です。辺の長さを向かいの角のサインで割ると、どの辺でも同じ値になります。8.0メートルの向かいは30度です。求める辺の向かいは80度です。8.0に80度のサインを掛け、30度のサインで割ると、約15.8メートルです。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "q3.16",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は0.73ラジアンと4.1メートルでした。換算した角度も、正弦定理で求めた長さも一致しません。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "q3.17",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は0.73ラジアンと15.8メートルでした。辺の長さは合っていますが、角度は約1.47ラジアンです。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "q3.18",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は1.47ラジアンと15.0メートルでした。ラジアンは合っていますが、辺の長さは約15.8メートルです。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "q3.19",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は4.83ラジアンと15.0メートルでした。84度台は90度より小さいので、1.57ラジアンより小さくなるはずです。辺の長さも約15.8メートルです。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "q3.20",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "角度の単位をそろえ、三角形の辺は向かい合う角と組にして比べます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "0.73 ラジアン　4.1 m",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q3.16"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "0.73 ラジアン　15.8 m",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q3.17"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "1.47 ラジアン　15.0 m",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q3.18"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "1.47 ラジアン　15.8 m",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q3.15"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "4.83 ラジアン　15.0 m",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q3.19"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a",
+      "meaning": "前半の小問",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "後半の小問",
+      "reading": "ビー"
+    },
+    {
+      "literal": "ABC",
+      "meaning": "三角形の3つの頂点",
+      "reading": "エービーシー"
+    },
+    {
+      "literal": "AC",
+      "meaning": "8.0 mと指定された辺",
+      "reading": "エーシー"
+    },
+    {
+      "literal": "BC",
+      "meaning": "長さを求める辺",
+      "reading": "ビーシー"
+    },
+    {
+      "literal": "∠BCA",
+      "meaning": "頂点Cで測る角",
+      "reading": "角ビーシーエー"
+    },
+    {
+      "literal": "∠ABC",
+      "meaning": "頂点Bで測る角",
+      "reading": "角エービーシー"
+    },
+    {
+      "literal": "°",
+      "meaning": "角度の度",
+      "reading": "度"
+    },
+    {
+      "literal": "′",
+      "meaning": "1度の1/60",
+      "reading": "分"
+    },
+    {
+      "literal": "″",
+      "meaning": "1分の1/60",
+      "reading": "秒"
+    },
+    {
+      "literal": "π",
+      "meaning": "円周率",
+      "reading": "パイ"
+    },
+    {
+      "literal": "m",
+      "meaning": "長さの単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "sin",
+      "meaning": "角度の正弦",
+      "reading": "サイン"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "問3の選択肢表と巻末関数表による換算結果",
+      "source": "https://www.gsi.go.jp/common/000257605.pdf#page=5"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "角度換算と正弦定理",
+      "pinned_numbers": [
+        "角度 84°15′36″",
+        "円周率 3.14",
+        "辺AC 8.0 m",
+        "頂点C 70°",
+        "頂点B 30°"
+      ],
+      "rows": [
+        [
+          "単位を度にそろえる",
+          "84 ＋ 15/60 ＋ 36/3,600 ＝ 84.26°"
+        ],
+        [
+          "円周率で換算",
+          "84.26 ÷ 180 × 3.14 ≒ 1.47ラジアン"
+        ],
+        [
+          "頂点Aの角度",
+          "180° − 70° − 30° ＝ 80°"
+        ],
+        [
+          "辺と向かいの角の比",
+          "8.0 × sin 80° ÷ sin 30° ≒ 15.8 m"
+        ]
+      ],
+      "progressive": true,
+      "caption": "辺と、その向かいの角を組にする",
+      "after_segment": [
+        "q3.14",
+        "q3.15"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "table1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "第1列は小問aの角度、第2列は小問bの辺長。各選択肢で両列を同じ順に読む。"
+    }
+  ]
+}

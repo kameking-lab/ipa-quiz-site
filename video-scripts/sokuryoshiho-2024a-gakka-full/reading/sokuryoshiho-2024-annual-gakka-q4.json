@@ -1,0 +1,367 @@
+{
+  "question_id": "sokuryoshiho-2024-annual-gakka-q4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.gsi.go.jp/common/000257605.pdf#page=5",
+    "answer_url": "https://www.gsi.go.jp/common/000258686.pdf"
+  },
+  "original": {
+    "prompt": "次の a ～ e の文は，位置の基準について述べたものである。明らかに間違っているものだけの組合せはどれか。次の 1 ～ 5 の中から選べ。",
+    "conditions": [
+      "a. 地心直交座標系（平成14年国土交通省告示第185号）における任意の地点の座標値から，ジオイド高を用いなくても，緯度，経度及び標高に変換できる。",
+      "b. 基本測量及び公共測量では，標高は平均海面からの高さで表す。",
+      "c. ジオイドは重力の方向と直交であり，地球の表面に対して一様に平行である。",
+      "d. 基本測量及び公共測量において位置を緯度及び経度で表す場合は，地球を扁平な回転楕円体と想定する。",
+      "e. 標高，楕円体高，ジオイド高には，「標高 ＝ 楕円体高 − ジオイド高」の関係が成立している。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "a, c"
+      },
+      {
+        "label_official": "2",
+        "text": "a, d"
+      },
+      {
+        "label_official": "3",
+        "text": "b, d"
+      },
+      {
+        "label_official": "4",
+        "text": "b, e"
+      },
+      {
+        "label_official": "5",
+        "text": "c, e"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "測量で使う位置と高さの基準について、明らかに間違っている記述だけの組合せはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q4.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。位置と高さの基準。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のエーからイーの文は、位置の基準について述べたものである。明らかに間違っているものだけの組合せはどれか。次の1から5の中から選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "記述エー。地心直交座標系、平成14年国土交通省告示第185号、における任意の地点の座標値から、ジオイド高を用いなくても、緯度、経度及び標高に変換できる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "記述ビー。基本測量及び公共測量では、標高は平均海面からの高さで表す。",
+      "transform_codes": [
+        "format",
+        "label",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "記述シー。ジオイドは重力の方向と直交であり、地球の表面に対して一様に平行である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.06",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "記述ディー。基本測量及び公共測量において位置を緯度及び経度で表す場合は、地球を扁平な回転楕円体と想定する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.07",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "記述イー。標高、楕円体高、ジオイド高には、標高は楕円体高からジオイド高を引いた値に等しい、という関係が成立している。",
+      "transform_codes": [
+        "format",
+        "label",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.08",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。記述エーと記述シー。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q4.09",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。記述エーと記述ディー。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q4.10",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。記述ビーと記述ディー。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q4.11",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。記述ビーと記述イー。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q4.12",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。記述シーと記述イー。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q4.13",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "測量で使う位置と高さの基準について、明らかに間違っている記述だけの組合せはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.14",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。記述エーと記述シーです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q4.15",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "地心直交座標とは、地球の中心を原点にした位置の表し方です。そこから、地球を滑らかな形で近似した楕円体を基準に高さを求められます。ジオイドは、流れのない平均的な海面を陸の下にも延ばした面です。標高の基準に使います。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q4.16",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は記述エーとシーの組合せでした。エーはジオイド高なしで標高を出せるとしています。標高には、楕円体からジオイドまでの差を使うので誤りです。シーはジオイドが地球の表面と一様に平行だとしています。ジオイドは重力の向きに直角ですが、山や谷のある地表と一様に平行ではありません。この2つが明らかに間違っているので、選ぶ答えは1番です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "q4.17",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は記述エーとディーでした。エーは誤りです。ただし、ディーのように緯度と経度の基準に平たい回転楕円体を使うのは正しいので、2番は選びません。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "q4.18",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は記述ビーとディーでした。ビーの平均海面を標高の基準とする説明も、ディーの回転楕円体を使う説明も正しいので、3番は選びません。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "q4.19",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は記述ビーとイーでした。ビーの平均海面の説明は正しいです。イーも、楕円体高からジオイド高を引けば標高になるので正しいです。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "q4.20",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は記述シーとイーでした。地表とジオイドが平行だとするシーは誤りです。ただし、イーの高さの差の式は正しいので、5番は選びません。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "q4.21",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "高さを比べるときは、楕円体から測った値か、平均海面を基準にした値かを確かめます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "a, c",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4.16"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "a, d",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q4.17"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "b, d",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q4.18"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "b, e",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q4.19"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "c, e",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q4.20"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a",
+      "meaning": "座標から標高への変換に関する記述",
+      "reading": "記述エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "平均海面に関する記述",
+      "reading": "記述ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "ジオイドの形に関する記述",
+      "reading": "記述シー"
+    },
+    {
+      "literal": "d",
+      "meaning": "地球のモデルに関する記述",
+      "reading": "記述ディー"
+    },
+    {
+      "literal": "e",
+      "meaning": "高さの関係式に関する記述",
+      "reading": "記述イー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "標高・楕円体高・ジオイド高の関係",
+      "source": "https://www.gsi.go.jp/buturisokuchi/grageo_geoid.html"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "測量で使う2つの高さ",
+      "rows": [
+        [
+          "楕円体高",
+          "滑らかな地球のモデルからの高さ"
+        ],
+        [
+          "標高",
+          "ジオイドからの高さ"
+        ],
+        [
+          "2つの高さの関係",
+          "標高 ＝ 楕円体高 − ジオイド高"
+        ]
+      ],
+      "caption": "高さはどの面から測ったかで変わる",
+      "after_segment": [
+        "q4.15",
+        "q4.16"
+      ]
+    }
+  ]
+}
