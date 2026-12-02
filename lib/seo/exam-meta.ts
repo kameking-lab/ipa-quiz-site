@@ -1,3 +1,4 @@
+import { editionOrder } from "./entry-edition";
 import {DENKEN1_NATIVE_FIELD_COUNT, DENKEN1_NATIVE_QUESTIONS, DENKEN1_NATIVE_YEARS_LABEL, DENKEN1_PUBLISHED_ORIGINAL_COUNT} from "@/lib/denken1/native";
 import { DENKO2_SKILL_PROBLEMS } from "@/lib/denko2/skills";
 
@@ -481,11 +482,13 @@ export interface YearSeasonGroup {
 export function groupByYearSeason(questions: Question[]): YearSeasonGroup[] {
 
     const map = new Map<string, YearSeasonGroup>();
+    const latest = new Map<string, number>();
 
     for (const q of questions) {
 
         const key = `${q.year}-${q.season}`;
 
+        latest.set(key, Math.max(latest.get(key) ?? 0, editionOrder(q)));
         const existing = map.get(key);
 
         if (existing) {
@@ -514,7 +517,7 @@ export function groupByYearSeason(questions: Question[]): YearSeasonGroup[] {
 
     }
 
-    return [...map.values()].sort((a, b) => b.year !== a.year ? b.year - a.year : a.season.localeCompare(b.season));
+    return [...map.values()].sort((a, b) => b.year - a.year || latest.get(b.key)! - latest.get(a.key)! || a.season.localeCompare(b.season));
 
 }
 

@@ -17,19 +17,16 @@ import { HomeAuxSection } from "@/components/home/HomeAuxSection";
 import { ContinueFromLast } from "@/components/ContinueFromLast";
 import { TotalAnswerCounter } from "@/components/home/TotalAnswerCounter";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { PLAN_OFFER } from "@/lib/billing/plan-offer";
 import { EXAM_QUESTION_COUNTS } from "@/lib/constants/exam-question-counts";
 import { isPracticeReadyQuestion } from "@/lib/questions/filter";
 
-const HOME_TITLE = "IPA過去問×AI、無料枠と月額プラン";
+const HOME_TITLE = "IPA情報処理技術者試験・支援士の過去問｜全13区分の問題と解説";
 const HOME_SOCIAL_TITLE = `${HOME_TITLE} | 過去問AI`;
-// Snippet-optimised: front-load the value prop + count and drop the 13-code list
-// （IP/SG/FE/…）— that list ate ~40 low-value chars of the visible SERP window and
-// pushed Google toward synthesising a worse snippet from the page body. Kept
-// under the ~150 full-width-char budget. (empirical review 致命傷⑦)
-const HOME_DESCRIPTION = "情報処理技術者試験 全13区分の個別問題や学習用解説を無料公開し、連続演習には無料枠と月額プランを提供。ITパスポート・基本情報・応用情報から高度試験まで、年度別・分野別・模試・苦手復習と学習履歴を使って対策できます。AI機能の利用条件は料金ページで確認してください。";
+const HOME_DESCRIPTION = `IPAの情報処理技術者試験と情報処理安全確保支援士試験の過去問を、全13区分から選べます。基本情報・応用情報・セキスペなど、収録年度や分野から問題を選んで解答・解説を確認できます。演習は1日${PLAN_OFFER.freeDaily}問まで無料です。`;
 
 export const metadata: Metadata = {
-  title: HOME_TITLE,
+  title: { absolute: HOME_TITLE },
   description: HOME_DESCRIPTION,
   alternates: {
     canonical: "/ipa",
@@ -86,8 +83,8 @@ export default function IpaPage() {
 
       <Link href="/" className="mb-4 inline-flex min-h-11 items-center text-sm text-muted-foreground hover:underline">← IPA・安全を選び直す</Link>
       <header className="mb-6">
-        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">IPAの過去問</h1>
-        <p className="mt-2 text-sm leading-7 text-muted-foreground">資格を選んで、今すぐ解く。年度別・分野別からも問題を選べます。</p>
+        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">IPA情報処理技術者試験・支援士の過去問</h1>
+        <p className="mt-2 text-sm leading-7 text-muted-foreground">全13区分の過去問と解説。受験する試験を選ぶと、年度別・分野別に解けます。</p>
       </header>
       <section aria-labelledby="ipa-exam-select" className="mb-8">
         <h2 id="ipa-exam-select" className="mb-3 text-lg font-semibold">資格を選ぶ</h2>
