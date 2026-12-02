@@ -1,0 +1,363 @@
+{
+  "question_id": "pm-2023a-am2-q18",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_pm_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_pm_am2_ans.pdf"
+  },
+  "title": "問18。3年間の総所有費用。",
+  "original": {
+    "prompt": "新システムの開発を計画している。提案された4案の中で、TCO (総所有費用)が最小のものはどれか。ここで、このシステムは開発後、3年間使用するものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "A案"
+      },
+      {
+        "label_official": "イ",
+        "text": "B案"
+      },
+      {
+        "label_official": "ウ",
+        "text": "C案"
+      },
+      {
+        "label_official": "エ",
+        "text": "D案"
+      }
+    ],
+    "answer_official_label": "ウ",
+    "question_official_label": "18"
+  },
+  "ask": {
+    "text": "開発後3年間使うシステムで、初期費用と年間費用を合算したTCOが最小の案はどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q18.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。3年間の総所有費用。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.fig-notice",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q18.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "新システムの開発を計画している。提案された4案の中で、ティーシーオー、総所有費用、が最小のものはどれか。ここで、このシステムは開発後、3年間使用するものとする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.fig-overview",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "単位は百万円。エー、ビー、シー、ディーの順に、ハードウェア導入費は30、30、40、40。システム開発費は30、50、30、40。導入教育費は全案5。年間通信費は20、20、15、15。年間保守費は6、5、5、5。年間運用費は6、4、6、4です。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.choice1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。エー案。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q18.choice2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ビー案。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q18.choice3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。シー案。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q18.choice4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ディー案。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q18.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "開発後3年間使うシステムで、初期費用と年間費用を合算したティーシーオーが最小の案はどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解は、ウ。シー案153百万円。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q18.axis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "導入時に一回だけ発生する費用と、毎年発生する費用を分ける。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q18.reason3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。要点は、シー案153百万円。シーは初期75足す年26掛ける3は153百万円で四案中最小になる。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q18.reason1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。要点は、エー案161百万円。エーは初期65足す年32掛ける3は161百万円である。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q18.reason2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。要点は、ビー案172百万円。ビーは初期85足す年29掛ける3は172百万円である。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q18.reason4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ。要点は、ディー案157百万円。ディーは年額が最小でも初期85足す年24掛ける3は157百万円でシーを上回る。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q18.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "全案で同じ利用年数を掛け、導入費と年額の安さを総額で比べる。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "A案",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q18.reason1"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "B案",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q18.reason2"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "C案",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q18.reason3"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "D案",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q18.reason4"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "TCO",
+      "meaning": "本文または選択肢に記載された用語の表記",
+      "reading": "ティーシーオー"
+    },
+    {
+      "literal": "A",
+      "meaning": "設問に登場するラベルまたは変数",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "設問に登場するラベルまたは変数",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "設問に登場するラベルまたは変数",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "設問に登場するラベルまたは変数",
+      "reading": "ディー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ],
+  "imageUrls": [
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/cx/old32-20261201/video-scripts/pm-2023a-all-full/figures/pm-2023a-am2-q18.png"
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/pm-2023a-am2-q18.png",
+      "imageUrls": [
+        "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/cx/old32-20261201/video-scripts/pm-2023a-all-full/figures/pm-2023a-am2-q18.png"
+      ],
+      "source_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_pm_am2_qs.pdf#page=12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "A・B・C・D案の費用（百万円）",
+      "rows": [
+        [
+          "ハードウェア導入",
+          "30、30、40、40"
+        ],
+        [
+          "システム開発",
+          "30、50、30、40"
+        ],
+        [
+          "導入教育",
+          "5、5、5、5"
+        ],
+        [
+          "年間通信",
+          "20、20、15、15"
+        ],
+        [
+          "年間保守",
+          "6、5、5、5"
+        ],
+        [
+          "年間運用",
+          "6、4、6、4"
+        ],
+        [
+          "3年総額",
+          "161、172、153、157"
+        ]
+      ],
+      "caption": "上3行は1度、下の年間費用3行は3回計上する。",
+      "pinned_numbers": [
+        [
+          "使用期間",
+          "3年"
+        ],
+        [
+          "C案の初期費",
+          "75百万円"
+        ],
+        [
+          "C案の合計",
+          "153百万円"
+        ]
+      ],
+      "after_segment": [
+        "q18.axis",
+        "q18.reason3",
+        "q18.reason1",
+        "q18.reason2",
+        "q18.reason4",
+        "q18.summary"
+      ],
+      "progressive": true
+    }
+  ]
+}

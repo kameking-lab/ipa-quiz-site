@@ -1,0 +1,277 @@
+{
+  "question_id": "pm-2023a-am1-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_koudo_am1_ans.pdf"
+  },
+  "title": "問12。パスワード保護と攻撃分類。",
+  "original": {
+    "prompt": "パスワードクラック手法の一種である、レインボーテーブル攻撃に該当するものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "何らかの方法で事前に利用者 ID と平文のパスワードのリストを入手しておき、複数のシステム間で使い回されている利用者 ID とパスワードの組みを狙って,ログインを試行する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "パスワードに成り得る文字列の全てを用いて、総当たりでログインを試行する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "平文のパスワードとハッシュ値をチェーンによって管理するテーブルを準備しておき、それを用いて、不正に入手したハッシュ値からパスワードを解読する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "利用者の誕生日,電話番号などの個人情報を言葉巧みに聞き出して、パスワードを類推する。"
+      }
+    ],
+    "answer_official_label": "ウ",
+    "question_official_label": "12"
+  },
+  "ask": {
+    "text": "レインボーテーブル攻撃を表す説明はどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q12.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。パスワード保護と攻撃分類。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "パスワードクラック手法の一種である、レインボーテーブル攻撃に該当するものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.choice1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。何らかの方法で事前に利用者アイディーと平文のパスワードのリストを入手しておき、複数のシステム間で使い回されている利用者アイディーとパスワードの組みを狙って、ログインを試行する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q12.choice2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。パスワードに成り得る文字列の全てを用いて、総当たりでログインを試行する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q12.choice3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。平文のパスワードとハッシュ値をチェーンによって管理するテーブルを準備しておき、それを用いて、不正に入手したハッシュ値からパスワードを解読する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q12.choice4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。利用者の誕生日、電話番号などの個人情報を言葉巧みに聞き出して、パスワードを類推する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q12.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "レインボーテーブル攻撃を表す説明はどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解は、ウ。事前計算した連鎖を照合。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q12.axis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "ハッシュ値を照合に使う方式では、事前計算の使い回しが問題になる。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q12.reason3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。要点は、事前計算した連鎖を照合。ハッシュ値と候補の対応を連鎖として事前計算した表を用いる。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q12.reason1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。要点は、流出した組を再使用。流出したアイディーとパスワードの組を使うリスト型攻撃である。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q12.reason2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。要点は、全候補でログイン。候補を網羅する総当たりの説明である。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q12.reason4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ。要点は、個人情報を聞き出す。人から情報を得るソーシャルエンジニアリングである。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q12.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "流出した認証情報の使い回しと、ハッシュ値に対する事前計算を区別する。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "何らかの方法で事前に利用者 ID と平文のパスワードのリストを入手しておき、複数のシステム間で使い回されている利用者 ID とパスワードの組みを狙って,ログインを試行する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q12.reason1"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "パスワードに成り得る文字列の全てを用いて、総当たりでログインを試行する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q12.reason2"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "平文のパスワードとハッシュ値をチェーンによって管理するテーブルを準備しておき、それを用いて、不正に入手したハッシュ値からパスワードを解読する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q12.reason3"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "利用者の誕生日,電話番号などの個人情報を言葉巧みに聞き出して、パスワードを類推する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q12.reason4"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ID",
+      "meaning": "本文または選択肢に記載された用語の表記",
+      "reading": "アイディー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "パスワード保護と攻撃分類の比較",
+      "rows": [
+        [
+          "流出した組を再使用",
+          "流出したIDとパスワードの組を使うリスト型攻撃である。"
+        ],
+        [
+          "全候補でログイン",
+          "候補を網羅する総当たりの説明である。"
+        ],
+        [
+          "事前計算した連鎖を照合",
+          "ハッシュ値と候補の対応を連鎖として事前計算した表を用いる。"
+        ],
+        [
+          "個人情報を聞き出す",
+          "人から情報を得るソーシャルエンジニアリングである。"
+        ]
+      ],
+      "caption": "流出した認証情報の使い回しと、ハッシュ値に対する事前計算を区別する。",
+      "after_segment": [
+        "q12.axis",
+        "q12.reason3",
+        "q12.reason1",
+        "q12.reason2",
+        "q12.reason4",
+        "q12.summary"
+      ],
+      "progressive": false
+    }
+  ]
+}

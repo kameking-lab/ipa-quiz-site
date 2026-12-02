@@ -1,0 +1,287 @@
+{
+  "question_id": "pm-2023a-am1-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_koudo_am1_ans.pdf"
+  },
+  "title": "問1。後置記法の式評価。",
+  "original": {
+    "prompt": "逆ポーランド表記法(後置記法)で表現されている式 ABCD-×+において、A=16, B=8, C=4, D=2 のときの演算結果はどれか。逆ポーランド表記法による式AB+は,中置記法による式A+Bと同一である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "32"
+      },
+      {
+        "label_official": "イ",
+        "text": "46"
+      },
+      {
+        "label_official": "ウ",
+        "text": "48"
+      },
+      {
+        "label_official": "エ",
+        "text": "94"
+      }
+    ],
+    "answer_official_label": "ア",
+    "question_official_label": "1"
+  },
+  "ask": {
+    "text": "後置記法の式ABCD−×＋に16、8、4、2を順に代入した結果はどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。後置記法の式評価。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "後置記法の式は、エー、ビー、シー、ディー、引く、掛ける、足す、の順です。エーは16、ビーは8、シーは4、ディーは2のとき、結果はどれですか。後置記法のエー、ビー、足すは、通常のエー足すビーと同じです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.choice1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。32。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q1.choice2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。46。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q1.choice3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。48。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q1.choice4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。94。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q1.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "後置記法の式エービーシーディー引く掛ける足すに16、8、4、2を順に代入した結果はどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.reveal",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解は、ア。16足す8掛ける2。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q1.axis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "演算子が現れたら直前に残っている二つの値を使う。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q1.reason1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。要点は、16足す8掛ける2。4引く2は2、8掛ける2は16、16足す16は32となる。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q1.reason2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。要点は、46。最後に足す二数は16と16で、合計46にはならない。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q1.reason3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。要点は、48。48にするには16に32を足す必要があり、8掛ける2と合わない。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q1.reason4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ。要点は、94。最初の差は2で、その後の積も16にとどまる。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q1.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "引き算は先に積んだ値から後の値を引く。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "32",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q1.reason1"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "46",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q1.reason2"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "48",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q1.reason3"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "94",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q1.reason4"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ABCD",
+      "meaning": "本文または選択肢に記載された用語の表記",
+      "reading": "エービーシーディー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "演算子を読む順",
+      "rows": [
+        [
+          "差",
+          "4−2＝2"
+        ],
+        [
+          "積",
+          "8×2＝16"
+        ],
+        [
+          "和",
+          "16＋16＝32"
+        ]
+      ],
+      "caption": "式の右端まで演算子を1つずつ処理する。",
+      "pinned_numbers": [
+        [
+          "A・B",
+          "16・8"
+        ],
+        [
+          "C・D",
+          "4・2"
+        ],
+        [
+          "演算結果",
+          "32"
+        ]
+      ],
+      "after_segment": [
+        "q1.axis",
+        "q1.reason1",
+        "q1.reason2",
+        "q1.reason3",
+        "q1.reason4",
+        "q1.summary"
+      ],
+      "progressive": false
+    }
+  ]
+}

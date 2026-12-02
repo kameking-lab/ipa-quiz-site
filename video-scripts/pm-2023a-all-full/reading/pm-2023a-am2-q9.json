@@ -1,0 +1,288 @@
+{
+  "question_id": "pm-2023a-am2-q9",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_pm_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_pm_am2_ans.pdf"
+  },
+  "title": "問9。チーム開発の連絡工数。",
+  "original": {
+    "prompt": "従業員が週に 40 時間働くソフトウェア会社がある。この会社が、1人で開発すると440人時のプログラム開発を引き受けた。開発コストを次の条件で見積もるとき,10人のチームで開発する場合のコストは、1人で開発する場合のコストの何倍になるか。ここで、倍率は小数第2位を切り捨てて小数第1位まで求めるものとする。\n[条件]\n(1) 10人のチームでは、コミュニケーションをとるための工数が余分に発生する。\n(2) コミュニケーションはチームのメンバーが総当たりでとり、その工数は2人1組の組合せごとに週当たり4人時(1人につき2時間)である。\n(3) 従業員の週当たりのコストは従業員間で差がない。\n(4)(1)~(3)以外の条件は無視できる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "1.2"
+      },
+      {
+        "label_official": "イ",
+        "text": "1.5"
+      },
+      {
+        "label_official": "ウ",
+        "text": "1.8"
+      },
+      {
+        "label_official": "エ",
+        "text": "2.1"
+      }
+    ],
+    "answer_official_label": "ウ",
+    "question_official_label": "9"
+  },
+  "ask": {
+    "text": "週40時間、開発440人時、10人の全ペアが週4人時連絡すると、開発費は単独の何倍か。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q9.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。チーム開発の連絡工数。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "従業員が週に40時間働くソフトウェア会社がある。この会社が、1人で開発すると440人時のプログラム開発を引き受けた。開発コストを次の条件で見積もるとき、10人のチームで開発する場合のコストは、1人で開発する場合のコストの何倍になるか。ここで、倍率は小数第2位を切り捨てて小数第1位まで求めるものとする、条件、1、10人のチームでは、コミュニケーションをとるための工数が余分に発生する、2、コミュニケーションはチームのメンバーが総当たりでとり、その工数は2人1組の組合せごとに週当たり4人時、1人につき2時間、である、3、従業員の週当たりのコストは従業員間で差がない、4、1、から、3、以外の条件は無視できる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.choice1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。1.2。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q9.choice2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。1.5。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q9.choice3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。1.8。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q9.choice4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。2.1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q9.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "週40時間、開発440人時、10人の全ペアが週4人時連絡すると、開発費は単独の何倍か。1つ選んでください。",
+      "transform_codes": [
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解は、ウ。1.8倍。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q9.axis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "費用を比べるには、連絡も含む全員の勤務時間を合計する。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q9.reason3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。要点は、1.8倍。440割る、400引く180、は2週、費用比は800割る440は1.818...を切り捨て1.8倍となる。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q9.reason1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。要点は、1.2倍。費用を1.2倍とみると、週180人時の連絡を賄えない。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q9.reason2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。要点は、1.5倍。45組掛ける4人時の連絡を差し引くと週220人時しか開発できず、1.5倍を超える。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q9.reason4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ。要点は、2.1倍。10人で2週の総工数は800人時で、単独の440人時の2.1倍にはならない。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q9.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "一組を一度だけ数え、連絡を引いた実開発量で週数を求める。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "1.2",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q9.reason1"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "1.5",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q9.reason2"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "1.8",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q9.reason3"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "2.1",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q9.reason4"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "一週間の勤務と開発量",
+      "rows": [
+        [
+          "連絡する組",
+          "10×9÷2＝45組"
+        ],
+        [
+          "連絡の工数",
+          "45×4＝180人時"
+        ],
+        [
+          "開発の工数",
+          "10×40−180＝220人時"
+        ],
+        [
+          "2週の勤務",
+          "2×400＝800人時"
+        ],
+        [
+          "単独との比較",
+          "800÷440＝1.818…"
+        ]
+      ],
+      "caption": "指定の桁で切り捨てる。",
+      "pinned_numbers": [
+        [
+          "単独の場合",
+          "440人時"
+        ],
+        [
+          "10人の場合",
+          "800人時"
+        ],
+        [
+          "費用倍率",
+          "1.8倍"
+        ]
+      ],
+      "after_segment": [
+        "q9.axis",
+        "q9.reason3",
+        "q9.reason1",
+        "q9.reason2",
+        "q9.reason4",
+        "q9.summary"
+      ],
+      "progressive": true
+    }
+  ]
+}

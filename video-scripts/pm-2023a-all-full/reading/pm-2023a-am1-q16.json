@@ -1,0 +1,277 @@
+{
+  "question_id": "pm-2023a-am1-q16",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_koudo_am1_ans.pdf"
+  },
+  "title": "問16。画面操作を使う開発手法。",
+  "original": {
+    "prompt": "アプリケーションソフトウェアの開発環境上で、用意された部品やテンプレートをGUI による操作で組み合わせたり、必要に応じて一部の処理のソースコードを記述したりして、ソフトウェアを開発する手法はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "継続的インテグレーション"
+      },
+      {
+        "label_official": "イ",
+        "text": "ノーコード開発"
+      },
+      {
+        "label_official": "ウ",
+        "text": "プロトタイピング"
+      },
+      {
+        "label_official": "エ",
+        "text": "ローコード開発"
+      }
+    ],
+    "answer_official_label": "エ",
+    "question_official_label": "16"
+  },
+  "ask": {
+    "text": "GUIで部品を組み合わせ、必要な部分だけコードを書く開発手法はどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q16.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。画面操作を使う開発手法。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アプリケーションソフトウェアの開発環境上で、用意された部品やテンプレートをジーユーアイによる操作で組み合わせたり、必要に応じて一部の処理のソースコードを記述したりして、ソフトウェアを開発する手法はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.choice1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。継続的インテグレーション。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q16.choice2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ノーコード開発。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q16.choice3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。プロトタイピング。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q16.choice4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ローコード開発。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q16.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ジーユーアイで部品を組み合わせ、必要な部分だけコードを書く開発手法はどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.reveal",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解は、エ。一部をコードで補う。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q16.axis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "手作業のコーディング量を減らしつつ、コードによる拡張を認める。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q16.reason4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ。要点は、一部をコードで補う。ローコード開発は部品の組合せを必要に応じた記述で補う。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q16.reason1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。要点は、変更を頻繁に統合。継続的インテグレーションは変更の統合と自動検証を扱う。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q16.reason2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。要点は、コード記述不要。ノーコード開発は原則としてコードの記述を求めない。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q16.reason3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。要点は、試作品で検証。プロトタイピングは試作品を作って要件などを確かめる手法である。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q16.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "少量のコードを自分で書くかに注目する。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "継続的インテグレーション",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q16.reason1"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "ノーコード開発",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q16.reason2"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "プロトタイピング",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q16.reason3"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "ローコード開発",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q16.reason4"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "GUI",
+      "meaning": "本文または選択肢に記載された用語の表記",
+      "reading": "ジーユーアイ"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "画面操作を使う開発手法の比較",
+      "rows": [
+        [
+          "変更を頻繁に統合",
+          "継続的インテグレーションは変更の統合と自動検証を扱う。"
+        ],
+        [
+          "コード記述不要",
+          "ノーコード開発は原則としてコードの記述を求めない。"
+        ],
+        [
+          "試作品で検証",
+          "プロトタイピングは試作品を作って要件などを確かめる手法である。"
+        ],
+        [
+          "一部をコードで補う",
+          "ローコード開発は部品の組合せを必要に応じた記述で補う。"
+        ]
+      ],
+      "caption": "少量のコードを自分で書くかに注目する。",
+      "after_segment": [
+        "q16.axis",
+        "q16.reason4",
+        "q16.reason1",
+        "q16.reason2",
+        "q16.reason3",
+        "q16.summary"
+      ],
+      "progressive": false
+    }
+  ]
+}
