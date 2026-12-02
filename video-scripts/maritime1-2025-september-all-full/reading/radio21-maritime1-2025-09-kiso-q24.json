@@ -56,7 +56,7 @@
     ]
   },
   "ask": {
-    "text": "演算増幅器について、各記述を1番と2番のどちらかで答えてください。",
+    "text": "2つの演算増幅器の回路について、各記述が正しければ1番、誤っていれば2番を選んでください。",
     "direction": "other",
     "selection": "all"
   },
@@ -98,7 +98,7 @@
       "id": "q24.04",
       "role": "condition",
       "source_ref": "conditions[0]",
-      "say": "ア。図1の入力電流は アイ1はブイアイをアール1で割った値 である。",
+      "say": "ア。図1の入力電流アイ1は、ブイアイをアール1で割った値である。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -110,10 +110,11 @@
       "id": "q24.05",
       "role": "condition",
       "source_ref": "conditions[1]",
-      "say": "イ。図1の増幅度は 1足すR2割るR1 である。",
+      "say": "イ。図1の増幅度は 1に、アール2をアール1で割った値を足したもの である。",
       "transform_codes": [
         "oral_syntax",
-        "label"
+        "label",
+        "formula"
       ],
       "choice_label": null,
       "pause_after_sec": 0.6
@@ -122,10 +123,11 @@
       "id": "q24.06",
       "role": "condition",
       "source_ref": "conditions[2]",
-      "say": "ウ。図1の出力と入力の位相差は パイと2 radである。",
+      "say": "ウ。図1の出力と入力の位相差は 2分のパイラジアンである。",
       "transform_codes": [
         "oral_syntax",
-        "label"
+        "label",
+        "formula"
       ],
       "choice_label": null,
       "pause_after_sec": 0.6
@@ -146,7 +148,7 @@
       "id": "q24.08",
       "role": "condition",
       "source_ref": "conditions[4]",
-      "say": "オ。図2の増幅度 ブイオー割る、ブイアイ1マイナスブイアイ2、 は無限大である。",
+      "say": "オ。図2の増幅度は、入力電圧2つの差で出力電圧を割った値であり、無限大である。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -158,10 +160,11 @@
       "id": "q24.09",
       "role": "figure_overview",
       "source_ref": "figure-1",
-      "say": "2つの図とも入力は抵抗を通って反転端子へ向かいます。出力から反転端子へ戻る抵抗のつなぎ方と、反転・非反転端子の電位を確かめます。",
+      "say": "1つ目の回路では、出力を抵抗で反転入力につなぎ戻します。2つ目の回路は、出力から入力へのつなぎ戻しがありません。2つの回路で、入力電流と増幅度を比べます。",
       "transform_codes": [
         "oral_syntax",
-        "label"
+        "label",
+        "formula"
       ],
       "choice_label": null
     },
@@ -193,7 +196,7 @@
       "id": "q24.12",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "演算増幅器について、各記述を1番と2番のどちらかで答えてください。",
+      "say": "2つの演算増幅器の回路について、各記述が正しければ1番、誤っていれば2番を選んでください。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -204,7 +207,7 @@
       "id": "q24.13",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "記述アの正解は、1番。正しいです。",
+      "say": "アは1番。記述は正しいです。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -216,7 +219,7 @@
       "id": "q24.14",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "記述イの正解は、2番。誤っているです。",
+      "say": "イは2番。記述は誤っています。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -228,7 +231,7 @@
       "id": "q24.15",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "記述ウの正解は、2番。誤っているです。",
+      "say": "ウは2番。記述は誤っています。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -240,7 +243,7 @@
       "id": "q24.16",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "記述エの正解は、1番。正しいです。",
+      "say": "エは1番。記述は正しいです。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -252,7 +255,7 @@
       "id": "q24.17",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "記述オの正解は、1番。正しいです。",
+      "say": "オは1番。記述は正しいです。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -264,10 +267,11 @@
       "id": "q24.18",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "アは、「図1の入力電流は アイ1はブイアイをアール1で割った値 である」という内容でした。記述アの判定は1番です。負帰還で反転入力は仮想接地となり、抵抗R1に ブイアイ がかかる。",
+      "say": "アは、図1の入力電流を、入力電圧をアール1で割った値とする記述でした。出力を戻すことで反転入力はほぼ0ボルトです。入力電圧がアール1にかかるので、記述は正しいです。",
       "transform_codes": [
         "oral_syntax",
-        "label"
+        "label",
+        "formula"
       ],
       "choice_label": "1",
       "slot_label": "ア"
@@ -276,10 +280,11 @@
       "id": "q24.19",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "イは、「図1の増幅度は 1足すR2割るR1 である」という内容でした。記述イの判定は2番です。図1は反転増幅回路であり、増幅度は マイナスR2割るR1 である。",
+      "say": "イは、図1の増幅度を、1にアール2割るアール1を足した値とする記述でした。図1では出力が反転し、増幅度はマイナスのアール2割るアール1です。記述は誤っています。",
       "transform_codes": [
         "oral_syntax",
-        "label"
+        "label",
+        "formula"
       ],
       "choice_label": "2",
       "slot_label": "イ"
@@ -288,10 +293,11 @@
       "id": "q24.20",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ウは、「図1の出力と入力の位相差は パイと2 radである」という内容でした。記述ウの判定は2番です。増幅度が負なので入力と出力は反転しており、位相差はパイ radである。",
+      "say": "ウは、図1の出力と入力の位相差が2分のパイラジアンという記述でした。出力は上下が逆になるため、半周期ずれます。位相差はパイラジアンなので、記述は誤っています。",
       "transform_codes": [
         "oral_syntax",
-        "label"
+        "label",
+        "formula"
       ],
       "choice_label": "2",
       "slot_label": "ウ"
@@ -300,7 +306,7 @@
       "id": "q24.21",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エは、「図2の入力電流アイ1は0アンペアである」という内容でした。記述エの判定は1番です。理想演算増幅器は入力抵抗が無限大であるため、入力端子には電流が流れない。",
+      "say": "エは、図2の入力電流が0アンペアという記述でした。理想の演算増幅器では、入力端子に電流は流れません。記述は正しいです。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -312,7 +318,7 @@
       "id": "q24.22",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "オは、「図2の増幅度 ブイオー割る、ブイアイ1マイナスブイアイ2、 は無限大である」という内容でした。記述オの判定は1番です。図2は負帰還をかけていないため、理想演算増幅器の開ループ差動利得は無限大である。",
+      "say": "オは、図2の増幅度が無限大という記述でした。図2は出力を入力に戻していません。理想の演算増幅器では、その場合の増幅度は無限大です。記述は正しいです。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -324,7 +330,7 @@
       "id": "q24.23",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "演算増幅器では、各記述に書かれた対象と条件を対応させます。",
+      "say": "演算増幅器の増幅度を判断するときは、出力が入力につながり戻っているかを確かめます。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -429,7 +435,7 @@
       "id": "figure-1",
       "kind": "diagram",
       "audio_mode": "overview",
-      "gist_note": "2つの図とも入力は抵抗を通って反転端子へ向かいます。出力から反転端子へ戻る抵抗のつなぎ方と、反転・非反転端子の電位を確かめます。"
+      "gist_note": "1つ目の回路では、出力を抵抗で反転入力につなぎ戻します。2つ目の回路は、出力から入力へのつなぎ戻しがありません。2つの回路で、入力電流と増幅度を比べます。"
     }
   ],
   "imageUrls": [
@@ -505,6 +511,11 @@
       "literal": "−",
       "meaning": "減算または負号",
       "reading": "マイナス"
+    },
+    {
+      "literal": "π/2 rad",
+      "meaning": "角度の単位付き表記",
+      "reading": "2分のパイラジアン"
     }
   ]
 }

@@ -87,7 +87,7 @@
     ]
   },
   "ask": {
-    "text": "電磁誘導について、空欄アからオに入る語句をそれぞれ1つ選んでください。",
+    "text": "動かす導体棒に生じる起電力について、空欄アからオに入る語句をそれぞれ1つ選んでください。",
     "direction": "other",
     "selection": "all"
   },
@@ -118,10 +118,11 @@
       "id": "q21.03",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "長さ1メートルの導体棒ピーを、磁束密度ビーの一様な磁界に対して角度シータ、0以下シータ以下パイと2、をなす向きに、速さブイで移動させる。磁界は紙面と平行で、棒は紙面と垂直である。図を参照して空欄に入る語を選べ。",
+      "say": "長さ1メートルの導体棒ピーを、磁束密度ビーの一様な磁界に対して角度シータをなす向きに、速さブイで移動させる。磁界は紙面と平行で、棒は紙面と垂直である。シータは0以上、2分のパイ以下とする。空欄に入る語を選べ。",
       "transform_codes": [
         "oral_syntax",
-        "label"
+        "label",
+        "formula"
       ],
       "choice_label": null
     },
@@ -165,10 +166,11 @@
       "id": "q21.07",
       "role": "condition",
       "source_ref": "conditions[3]",
-      "say": "4番、シータイコールパイと2のとき、イーは紙面の空欄オの方向に生じる。",
+      "say": "4番、シータが2分のパイのとき、イーは紙面の空欄オの方向に生じる。",
       "transform_codes": [
         "oral_syntax",
-        "label"
+        "label",
+        "formula"
       ],
       "choice_label": null,
       "pause_after_sec": 0.6
@@ -200,10 +202,11 @@
       "id": "q21.10",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。ビーブイ シーオーエス シータ。",
+      "say": "2番。ビーかけるブイかけるコサインシータ。",
       "transform_codes": [
         "oral_syntax",
-        "label"
+        "label",
+        "formula"
       ],
       "choice_label": "2",
       "pause_after_sec": 0.8
@@ -260,10 +263,11 @@
       "id": "q21.15",
       "role": "choice",
       "source_ref": "choices[7]",
-      "say": "7番。ビーブイ エスアイエヌ シータ。",
+      "say": "7番。ビーかけるブイかけるサインシータ。",
       "transform_codes": [
         "oral_syntax",
-        "label"
+        "label",
+        "formula"
       ],
       "choice_label": "7",
       "pause_after_sec": 0.8
@@ -308,7 +312,7 @@
       "id": "q21.19",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "電磁誘導について、空欄アからオに入る語句をそれぞれ1つ選んでください。",
+      "say": "動かす導体棒に生じる起電力について、空欄アからオに入る語句をそれぞれ1つ選んでください。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -331,10 +335,11 @@
       "id": "q21.21",
       "role": "reveal",
       "source_ref": "choices[7]",
-      "say": "空欄イの正解は、7番。ビーブイ エスアイエヌ シータです。",
+      "say": "空欄イの正解は、7番。ビーかけるブイかけるサインシータです。",
       "transform_codes": [
         "oral_syntax",
-        "label"
+        "label",
+        "formula"
       ],
       "choice_label": "7",
       "slot_label": "イ"
@@ -379,7 +384,7 @@
       "id": "q21.25",
       "role": "reason",
       "source_ref": "choices[6]",
-      "say": "アは、「運動で起電力が生じる誘導」という内容でした。アには電磁が入ります。導体が磁束を横切って起電力を生じるのは電磁誘導である。",
+      "say": "アは、導体を動かすと電圧が生じる現象の名前でした。磁界を横切る動きで電圧が生まれるので、電磁誘導です。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -391,10 +396,11 @@
       "id": "q21.26",
       "role": "reason",
       "source_ref": "choices[7]",
-      "say": "イは、「起電力の大きさ」という内容でした。イにはビーブイ エスアイエヌ シータが入ります。磁界と垂直な速さが ブイ エスアイエヌ シータ であり、棒の長さが1メートルなので イーイコールビーブイ エスアイエヌ シータ となる。",
+      "say": "イは、「起電力の大きさ」という内容でした。イにはビーかけるブイかけるサインシータが入ります。磁界を横切る速さは、ブイかけるサインシータです。これに磁束密度ビーと、棒の長さ1メートルをかけます。",
       "transform_codes": [
         "oral_syntax",
-        "label"
+        "label",
+        "formula"
       ],
       "choice_label": "7",
       "slot_label": "イ"
@@ -403,7 +409,7 @@
       "id": "q21.27",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ウは、「起電力方向を示す法則」という内容でした。ウにはフレミングの右手が入ります。導体を動かして起電力を生じさせる発電の向きは、フレミングの右手の法則で求める。",
+      "say": "ウは、起電力の向きを決める法則でした。動く導体で電圧を生む発電に使うので、フレミングの右手の法則です。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -415,7 +421,7 @@
       "id": "q21.28",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エは、「起電力方向を示す指」という内容でした。エには中指が入ります。右手の法則で人差し指を磁界、親指を運動の向きとすると、中指が起電力の方向を示す。",
+      "say": "エは、起電力の向きを示す指でした。右手の人差し指を磁界に、親指を棒の運動に合わせます。中指が起電力の向きです。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -427,10 +433,11 @@
       "id": "q21.29",
       "role": "reason",
       "source_ref": "choices[10]",
-      "say": "オは、「シータイコールパイと2での紙面に対する向き」という内容でした。オには表から裏が入ります。磁界と運動を図の向きに合わせて右手を当てると、中指は紙面の表から裏を指す。",
+      "say": "オは、棒を磁界に対して直角に動かすときの向きでした。右手の中指が、紙面の表から裏を指します。",
       "transform_codes": [
         "oral_syntax",
-        "label"
+        "label",
+        "formula"
       ],
       "choice_label": "10",
       "slot_label": "オ"
@@ -985,6 +992,26 @@
       "literal": "=",
       "meaning": "等値",
       "reading": "イコール"
+    },
+    {
+      "literal": "0≦θ≦π/2",
+      "meaning": "角度の範囲",
+      "reading": "シータは0以上、2分のパイ以下"
+    },
+    {
+      "literal": "π/2",
+      "meaning": "直角",
+      "reading": "2分のパイ"
+    },
+    {
+      "literal": "Bv cos θ",
+      "meaning": "磁束密度と速度と余弦の積",
+      "reading": "ビーかけるブイかけるコサインシータ"
+    },
+    {
+      "literal": "Bv sin θ",
+      "meaning": "磁束密度と速度と正弦の積",
+      "reading": "ビーかけるブイかけるサインシータ"
     }
   ]
 }
