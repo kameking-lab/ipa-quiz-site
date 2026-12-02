@@ -3,7 +3,7 @@
   "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
   "source": {
     "paper_url": "https://www.fcip-shiken.jp/pdf/r07_2kgz_mondai.pdf",
-    "answer_url": "https://www.fcip-shiken.jp/pdf/r07_2kgz_mondai.pdf"
+    "answer_url": "https://www.fcip-shiken.jp/pdf/r07_2kgz_mondai.pdf#page=30"
   },
   "original": {
     "prompt": "木造建築物の解体工事に係る施工方法に関する記述として，最も不適当なものはどれか。",
@@ -29,7 +29,7 @@
     "answer_official_label": "3"
   },
   "ask": {
-    "text": "木造建築物の解体工事に係る施工方法に関する記述として、最も不適当なものはどれか。1つ選んでください。",
+    "text": "木造建築物の解体工事に係る施工方法に関する記述として、最も不適当なものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -70,10 +70,11 @@
       "id": "q22.04",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。木質下地に留め付けられている外壁の薄型ALCパネルは、バールやハンマーを使用して取り外した。",
+      "say": "2番。木質下地に留め付けられている外壁の薄型エーエルシーパネルは、バールやハンマーを使用して取り外した。",
       "transform_codes": [
         "format",
-        "label"
+        "label",
+        "oral_syntax"
       ],
       "choice_label": "2",
       "pause_after_sec": 0.8
@@ -106,7 +107,7 @@
       "id": "q22.07",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "木造建築物の解体工事に係る施工方法に関する記述として、最も不適当なものはどれか。1つ選んでください。",
+      "say": "木造建築物の解体工事に係る施工方法に関する記述として、最も不適当なものを1つ選んでください。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -116,10 +117,11 @@
       "id": "q22.08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、外壁の断熱材として使用されているグラスウールは、細断しながら取り外したです。",
+      "say": "正解は3番。選ぶのは最も不適当な記述です。外壁の断熱材として使用されているグラスウールは、細断しながら取り外したです。",
       "transform_codes": [
         "format",
-        "label"
+        "label",
+        "oral_syntax"
       ],
       "choice_label": "3"
     },
@@ -149,7 +151,7 @@
       "id": "q22.11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、木質下地に留め付けられている外壁の薄型ALCパネルは、バールやハンマーを使用して取り外したという内容でした。木下地に留め付けたパネルは、留付け部をバールなどで外しながら木質材と分けて回収できます。",
+      "say": "2番は、木質下地に留め付けられている外壁の薄型エーエルシーパネルは、バールやハンマーを使用して取り外したという内容でした。木下地に留め付けたパネルは、留付け部をバールなどで外しながら木質材と分けて回収できます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -241,6 +243,13 @@
         "q22.11": 1,
         "q22.09": 2
       }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ALC",
+      "meaning": "内部に小さな気泡を含む軽量コンクリート",
+      "reading": "エーエルシー"
     }
   ]
 }
