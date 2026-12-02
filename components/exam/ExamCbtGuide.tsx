@@ -1,5 +1,3 @@
-import { JsonLd } from "@/components/seo/JsonLd";
-import { SITE_BASE_URL } from "@/lib/seo/config";
 import type { ExamEntryCode } from "@/lib/seo/exam-entry";
 
 export const CBT_SOURCE = "https://www.ipa.go.jp/shiken/2026/ap_koudo_sc-cbt.html";
@@ -58,20 +56,6 @@ export function ExamCbtFaq({ exam }: { exam: ExamEntryCode }) {
   if (!content) return null;
   return (
     <div className="mt-4">
-      <JsonLd data={{
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "@id": `${SITE_BASE_URL}/${exam}#cbt-faq`,
-        url: `${SITE_BASE_URL}/${exam}`,
-        inLanguage: "ja-JP",
-        dateModified: REVIEWED_DATE,
-        citation: CBT_SOURCE,
-        mainEntity: content.faqs.map(faq => ({
-          "@type": "Question",
-          name: faq.question,
-          acceptedAnswer: { "@type": "Answer", text: faq.answer },
-        })),
-      }} />
       <h3 className="text-sm font-bold">CBT移行についてよくある質問</h3>
       {content.faqs.map(faq => (
         <details key={faq.question} className="mt-2 rounded-xl border border-border">

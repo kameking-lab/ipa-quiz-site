@@ -1,3 +1,4 @@
+import { questionSearchGraph } from "@/lib/seo/search-breadcrumbs";
 import { isReferenceOnlyQuestionId } from "@/lib/questions/assessment";
 import { isSelfReviewedDescriptiveQuestion } from "@/lib/questions/descriptive";
 import { strictContentGateEnabled } from "@/lib/billing/content-policy";
@@ -26,9 +27,6 @@ import {
   getSameExamRelatedQuestions,
   getSessionNeighbors,
 } from "@/lib/questions/related";
-import {
-  getRecordedLastUpdatedISO,
-} from "@/lib/questions/last-updated";
 import type { ChoiceKey, Question } from "@/lib/questions/types";
 import { choiceDisplayLabel, questionDisplayNumber } from "@/lib/questions/display";
 import { SITE_BASE_URL, SITE_NAME } from "@/lib/seo/config";
@@ -39,7 +37,7 @@ import {
   type QuestionRouteParams,
 } from "@/lib/seo/question-url";
 import { examTopicPageExists } from "@/lib/seo/exam-meta";
-import { buildQuestionJsonLd, questionBreadcrumbItems, sessionLabel, withQuotaPaywall } from "@/lib/seo/question-jsonld";
+import { questionBreadcrumbItems, sessionLabel } from "@/lib/seo/question-jsonld";
 import { questionHeadingContext, questionSnippet, questionTitle } from "@/lib/seo/question-meta";
 import { practiceCategoryLabel } from "@/lib/questions/practice-session";
 import { CurrentLearningLinks } from "@/components/term-relations/CurrentLearningLinks";
@@ -174,11 +172,7 @@ export default async function QuestionPage({
   const examPool = QUESTIONS_BY_EXAM[q.exam] ?? [];
 
   // 分野見出しリンクは /[exam]/topic/[category] へ張るが、そのページは
-  // dynamicParams=false かつ strict プール(=needsReview とプレースホルダ解説を
-  // 除外)が空なら notFound() する。本問が「その分野で唯一の問題」かつ
-  // プレースホルダ/needsReview の場合、リンク先は 404 になる（例:
-  // ap-2013a-am-q75 の「品質管理」）。strict プールに同分野の問題が一つも
-  // 無ければリンクを張らずプレーンテキスト表示にして死リンクを防ぐ。
+  // サイトマップにも掲載する分野だけにリンクし、それ以外は分野名をテキストで表示する。
   const topicPageExists = examTopicPageExists(q.exam, q.category);
   const categoryLabel = practiceCategoryLabel(q.category, q.exam);
 
@@ -231,23 +225,13 @@ export default async function QuestionPage({
   const canonicalQuestion = getQuestionCanonicalRepresentative(ALL_QUESTIONS, q);
   const canonicalPageUrlAbs = `${SITE_BASE_URL}${questionPagePath(canonicalQuestion)}`;
   const requestedPageUrlAbs = `${SITE_BASE_URL}${questionPagePath(q)}`;
-  const title = questionTitle(q);
-  const lastUpdatedISO = getRecordedLastUpdatedISO(q);
 
   const breadcrumbItems = questionBreadcrumbItems(q, requestedPageUrlAbs);
   const nextHref = next ? questionPagePath(next) : breadcrumbItems[2].href;
   const nextLabel = next ? "次の問題へ" : "年度の問題一覧へ戻る";
   let gateEnabled = false;
   try { gateEnabled = practiceGateEnabled(); } catch { /* Billing misconfigured: the page stays fully open. */ }
-  const jsonLd = buildQuestionJsonLd({
-    question: q,
-    pageUrlAbs: canonicalPageUrlAbs,
-    requestedPageUrlAbs,
-    breadcrumbItems,
-    title,
-    // Alias explanations retain requested context; do not date a canonical entity from an alias.
-    lastUpdatedISO: canonicalQuestion.id === q.id ? lastUpdatedISO : undefined,
-  });
+  const jsonLd = questionSearchGraph(breadcrumbItems, canonicalPageUrlAbs, gateEnabled);
 
   const explanation = (
     <section id="explanation" aria-label="解説" className="p3-listed mt-4 scroll-mt-20 p-3.5">
@@ -301,7 +285,7 @@ export default async function QuestionPage({
         <link rel="next" href={`${SITE_BASE_URL}${questionPagePath(next)}`} />
       )}
     <main data-study-presence-exam={q.exam} className={`${styles.questionPage} p3-page p3-question study-column`}>
-      <JsonLd data={gateEnabled ? withQuotaPaywall(jsonLd) : jsonLd} />
+      <JsonLd data={jsonLd} />
 
       {/* Breadcrumb — no viewport prefetch: rarely clicked, and each prefetch
           downloads another page's RSC payload on every question view. */}
