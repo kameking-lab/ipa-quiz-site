@@ -100,7 +100,9 @@ export async function generateMetadata({
   const commonOnly = pool.every(q => q.session === "am1");
   const label = questionSourceEdition(pool[0]!);
   const histLabel = commonOnly ? `${examLabel(exam as ExamCode)}向け 高度試験共通 午前I` : examLabelAt(exam as ExamCode, parsed.year, parsed.season);
-  const title = `${label} ${histLabel} 過去問一覧`;
+  const title = parsed.season === "published"
+    ? `${histLabel} 過去問${pool.length.toLocaleString("ja-JP")}問｜${label}`
+    : `${label} ${histLabel} 過去問一覧`;
   const description = `${histLabel}の過去問から、${label}の${pool.length.toLocaleString("ja-JP")}問を収録。問題番号から演習や解説を選べます。`;
   const ogImageUrl = `${SITE_BASE_URL}/api/og?${new URLSearchParams({
     type: "exam",
