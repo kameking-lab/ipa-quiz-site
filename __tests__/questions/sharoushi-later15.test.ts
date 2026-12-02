@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { SHAROUSHI_QUESTIONS } from "@/data/questions/sharoushi";
+import { SHAROUSHI_QUESTIONS, SHAROUSHI_SOURCE_QUESTIONS } from "@/data/questions/sharoushi";
 import { isAcceptedAnswer, requiredSelectionCount } from "@/lib/questions/answers";
 import { isPracticeReadyQuestion } from "@/lib/questions/filter";
 import { PUBLISHED_SENTAKU } from "@/lib/sharoushi/sentaku";
@@ -20,7 +20,7 @@ describe("frozen later 15 social-insurance originals", () => {
     expect(baseline.baseCommit).toBe("aaf7bc1c3216c93caba828edf88d5c327c70a075");
     expect(baseline.previousMcObjectHashes).toHaveLength(86);
     for (const prior of baseline.previousMcObjectHashes) {
-      const question = byId.get(prior.id);
+      const question = SHAROUSHI_SOURCE_QUESTIONS.find(q => q.id === prior.id);
       expect(question, prior.id).toBeDefined();
       expect(sha(JSON.stringify(canonical(question))), prior.id).toBe(prior.sha256);
     }

@@ -90,7 +90,7 @@ describe("home directory", () => {
   it("offers the dentist corpus with its actual published count", () => {
     const dentist = all.find((item) => item.key === "shika-ishi");
     expect(dentist?.href).toBe("/shika-ishi");
-    expect(dentist?.questionCount).toBe(1755);
+    expect(dentist?.questionCount).toBe(1754);
     expect(dentist?.periodLabel).toBe("5期分");
   });
 

@@ -52,15 +52,16 @@ describe("社労士 労災保険法・徴収法の公式根拠ゲート", () => 
     }
   });
 
-  it("雇用保険3問と健康保険1問を科目固有の公式番号で分離する", () => {
+  it("雇用保険4問と健康保険1問を科目固有の公式番号で分離する", () => {
     const expected = [
       { year: 2025, session: "koyou", qNumber: 4, officialAnswerNumber: "B" },
       { year: 2026, session: "koyou", qNumber: 7, officialAnswerNumber: "C" },
+      { year: 2026, session: "koyou", qNumber: 8, officialAnswerNumber: "E" },
       { year: 2026, session: "koyou", qNumber: 9, officialAnswerNumber: "E" },
       { year: 2025, session: "kenpo", qNumber: 9, officialAnswerNumber: "B" },
     ];
     const published = SHAROUSHI_QUESTIONS.filter((q) => q.session === "koyou" || q.session === "kenpo");
-    expect(published).toHaveLength(35);
+    expect(published).toHaveLength(36);
     expect(published.map(({ year, session, qNumber, officialAnswerNumber }) => ({ year, session, qNumber, officialAnswerNumber }))).toEqual(expect.arrayContaining(expected));
     for (const q of published) {
       expect(Object.keys(q.choices ?? {})).toEqual(["ア", "イ", "ウ", "エ", "オ"]);

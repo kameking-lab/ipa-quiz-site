@@ -8,80 +8,16 @@ import { applyIpaCorrections } from "@/data/questions/corrections";
 import { applyChoiceExplanationOverlay } from "@/lib/questions/apply-choice-explanations";
 
 const skipped = [
-  "sc-2009a-am1-q3",
-  "sc-2009a-am1-q8",
-  "sc-2009a-am1-q13",
-  "sc-2009h-am1-q1",
-  "sc-2010a-am1-q8",
-  "sc-2010a-am1-q12",
-  "sc-2010a-am1-q19",
-  "sc-2011a-am1-q8",
-  "sc-2011a-am1-q10",
-  "sc-2011a-am1-q25",
-  "sc-2011a-am1-q29",
-  "sc-2012a-am1-q1",
-  "sc-2012a-am1-q17",
-  "sc-2012h-am1-q7",
-  "sc-2013a-am1-q3",
-  "sc-2013a-am1-q6",
-  "sc-2013a-am1-q16",
-  "sc-2013a-am1-q17",
-  "sc-2013a-am1-q18",
-  "sc-2013h-am1-q3",
-  "sc-2013h-am1-q7",
-  "sc-2013h-am1-q23",
-  "sc-2013h-am1-q29",
 
   "sc-2014a-am1-q3",
-  "sc-2014a-am1-q7",
-  "sc-2014h-am1-q2",
-  "sc-2014h-am1-q4",
-  "sc-2014h-am1-q7",
-  "sc-2014h-am1-q8",
-  "sc-2014h-am1-q9",
-  "sc-2015a-am1-q3",
-  "sc-2015a-am1-q7",
-  "sc-2015a-am1-q10",
-  "sc-2015a-am1-q11",
-  "sc-2015a-am1-q19",
-  "sc-2015a-am1-q29",
-  "sc-2015h-am1-q7",
-  "sc-2015h-am1-q14",
-  "sc-2015h-am1-q18",
-  "sc-2016a-am1-q1",
-  "sc-2016a-am1-q2",
-  "sc-2016a-am1-q10",
-  "sc-2016a-am1-q19",
-  "sc-2016a-am1-q20",
-  "sc-2016a-am1-q28",
-  "sc-2016a-am1-q29",
-  "sc-2016h-am1-q3",
-  "sc-2017h-am1-q1",
-  "sc-2017h-am1-q3",
-  "sc-2017h-am1-q6",
-  "sc-2017h-am1-q7",
-  "sc-2017h-am1-q8",
-  "sc-2017h-am1-q18",
-  "sc-2018a-am1-q3",
-  "sc-2018a-am1-q20",
-  "sc-2018a-am1-q28",
-  "sc-2018h-am1-q5",
-  "sc-2018h-am1-q7",
-  "sc-2018h-am1-q8",
-  "sc-2018h-am1-q28",
-
-  "sc-2019h-am1-q7", "sc-2019h-am1-q11", "sc-2019h-am1-q19",
-  "sc-2019a-am1-q1", "sc-2019a-am1-q19",
-  "sc-2021h-am1-q19", "sc-2021h-am1-q26",
-  "sc-2022h-am1-q16", "sc-2023h-am1-q2", "sc-2023h-am1-q6",
 ];
 const target = SC_QUESTIONS.filter(q => q.year >= 2009 && q.year <= 2025 && q.session === "am1");
 
 describe("SC cx-k7 morning I choice explanations", () => {
-  it("covers all 960 target questions with 120 existing, 770 additions and 70 documented skips", () => {
+  it("accounts for all 960 target questions and the remaining documented skips", () => {
     expect(target).toHaveLength(960);
     expect(Object.keys(overlay)).toHaveLength(770);
-    expect(target.filter(q => q.choiceExplanations)).toHaveLength(890);
+    expect(target.filter(q => q.choiceExplanations)).toHaveLength(target.length - skipped.length);
     expect(target.filter(q => !q.choiceExplanations).map(q => q.id).sort()).toEqual(skipped.sort());
     expect(Object.keys(overlay).filter(id => id in existingOverlay)).toEqual([]);
   });
