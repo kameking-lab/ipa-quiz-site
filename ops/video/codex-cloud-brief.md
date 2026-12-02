@@ -141,3 +141,10 @@ R5 reading JSON のトップレベルに任意の `visuals` 配列を置く。`s
 3. 各 reading/*.json の ask・reason・summary の say と explanations・symbols を A4 に照らして1問ずつ直す。問題文・選択肢の読み上げ（title / prompt / condition / choice）と公式正答は変えない。直す必要のない問は触らない（型の流し込み・言い回しだけの置き換えはしない）。
 4. check.json を更新し、unit ごとにコミットして push。最後に「点検した問数・直した問数・直した型（問い直し／選択肢の振り返り／英字の読み／分断）」を review-g.md に書く。止まらず最後まで。
 
+## H. まだ動画の台本が1本も無い資格の最新年度（タスク名 cov01〜）
+オーナー方針（12/2）：まず過去問AIにあるすべての資格を動画で1本ずつカバーする。過去年度の掘り下げはその後。
+1. `git fetch origin ops/video-script-brief main` し、この文書の A・A2・A3・A4 を読む。ops/video/codex-cloud-tasks.json の自分のタスク名の exams（origin/main の data/questions/<examCode>）を見る。
+2. 各試験について：資格として独立した過去問か（親フォルダ・まとめ用フォルダなら中の個別試験を対象にする）、最新の年度・回で公式の全問がそろっているか（問番号が1から公式問数まで連続）を確かめる。そろっていれば、その最新の1回分を1 unit（科目が分かれる試験は科目ごとに unit）として A・A2・A3・A4 のとおり台本を作る。unitId は既存の命名にそろえ、channel は内容で選ぶ（IT＝@kakomon-ai、安全・建設・技能＝@kakomon-ai-anzen、法律・お金・公務員＝@kakomon-ai-money、それ以外＝@kakomon-ai-biz）。manifest に channel・questionIds・公式URL。
+3. そろっていない・年度が無い・問題データとして使えない試験は台本を作らず、units-<タスク名>.json の skipped に理由つきで記録（欠けている問番号・公式問数）。
+4. unit ごとにコミットして `cx/<タスク名>-20261202` に push。最後に units-<タスク名>.json（作った unit と skipped）を push。止まらず最後まで。
+
