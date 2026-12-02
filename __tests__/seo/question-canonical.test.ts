@@ -59,9 +59,9 @@ describe("morning-I canonical representative", () => {
     }
     const lazy = await getQuestionsForExam("nw");
     expect(lazy.find(q => q.id === "nw-2009a-am1-q8")?.sharedFigureSourceId).toBe("sc-2009a-am1-q8");
-    const missing = findQuestionByRoute(ALL_QUESTIONS, { exam: "ip", yearSeason: "2014-autumn", section: "am", qnum: "q92" })!;
-    expect(isPracticeReadyQuestion(missing)).toBe(false);
-    expect(missing.imageUrls).toBeUndefined();
+    const restored = findQuestionByRoute(ALL_QUESTIONS, { exam: "ip", yearSeason: "2014-autumn", section: "am", qnum: "q92" })!;
+    expect(isPracticeReadyQuestion(restored)).toBe(true);
+    expect(restored.imageUrls).toEqual(["/questions/ipa-archive/2014h26a_ip-q92.webp"]);
   });
 
   it("treats absent and empty image lists as equivalent but preserves real image differences", () => {

@@ -1,3 +1,4 @@
+import { canonicalTopicEncoding, ipaArchiveDestination } from "@/lib/seo/ipa-archive";
 import { NextRequest, NextResponse } from "next/server";
 import { legacyExamPath } from "@/lib/seo/legacy-exam-path";
 import { referralRedirectHref } from "@/lib/analytics/referral-query";
@@ -138,6 +139,15 @@ function decodeBasicCredentials(header: string): { user: string; pass: string } 
 }
 
 export function middleware(req: NextRequest) {
+  const pathname = req.nextUrl.pathname;
+  const archive = ipaArchiveDestination(pathname) ?? canonicalTopicEncoding(pathname);
+  if (archive === 410) return gone();
+  if (archive) {
+    const url = new URL(req.url);
+    url.pathname = archive;
+    return NextResponse.redirect(url, 301);
+  }
+
   // 削除済みルートは admin 認証より前に 410 を返す（admin パスとは重複しない）。
   if (GONE_SET.has(req.nextUrl.pathname)) return gone();
 
@@ -147,7 +157,14 @@ export function middleware(req: NextRequest) {
 
   const path = req.nextUrl.pathname;
   if (!/^\/(?:api\/)?admin(?:\/|$)/.test(path)) {
-    if (!legacyExamPath(path)) return NextResponse.next();
+    if (!legacyExamPath(path)) {
+      if (path.endsWith("/") && path !== "/") {
+        const url = new URL(req.url);
+        url.pathname = path.slice(0, -1);
+        return NextResponse.redirect(url, 308);
+      }
+      return NextResponse.next();
+    }
     const target = req.nextUrl.clone();
     target.pathname = "/api/legacy-exam" + path;
     return NextResponse.rewrite(target);
@@ -195,8 +212,11 @@ export const config = {
     "/e-learning/exams",
     "/:exam/:edition",
     "/:exam/:year/:season",
-    "/q/:exam/:edition/:section/:question",
-    "/q/:exam/:year/:season/:section/:question",
+    "/:root([qQ])/:exam/:edition/:section",
+    "/:ap([aA][pP])/:root([qQ])/:edition/:question",
+    "/:ap([aA][pP])/:edition/:section/:question",
+    "/:root([qQ])/:exam/:edition/:section/:question",
+    "/:root([qQ])/:exam/:year/:season/:section/:question",
     "/sitemap/essays.xml",
     "/sitemap/success-stories.xml",
     // --- GONE_PATHS（410 Gone・後継なし削除ページ）---

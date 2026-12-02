@@ -92,23 +92,6 @@ export default async function QualificationHubPage({ params, searchParams }: Qua
   const schemas = [
     {
       "@context": "https://schema.org",
-      "@type": "CollectionPage",
-      name: `${hub.name}の過去問`,
-      description,
-      url,
-      mainEntity: {
-        "@type": "ItemList",
-        numberOfItems: papers.length,
-        itemListElement: papers.map(({ entry }, index) => ({
-          "@type": "ListItem",
-          position: index + 1,
-          name: `${entry.subject} ${describeExamDate(entry)}`,
-          url: `${SITE_BASE_URL}${examPath(entry.id)}`,
-        })),
-      },
-    },
-    {
-      "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "ホーム", item: SITE_BASE_URL },

@@ -10,7 +10,7 @@ import { questionSourceEdition } from "@/lib/questions/source-label";
 
 export function GET(request: NextRequest, { params }: { params: Promise<{ path: string[] }> }) {
   return params.then(({ path }) => {
-    const parsed = legacyExamPath("/" + path.map(encodeURIComponent).join("/"));
+    const parsed = legacyExamPath("/" + path.filter((segment, i) => segment || i < path.length - 1).map(encodeURIComponent).join("/"));
     if (!parsed) return new NextResponse(null, { status: 404 });
     const exam = canonicalExamCode(parsed.exam as ExamCode);
     const pool = getQuestionsByExamStrict(exam);

@@ -1,3 +1,4 @@
+import { searchBreadcrumbs } from "./search-breadcrumbs";
 import { isImageOnlyQuestion, isOriginalChoicePlaceholder } from "@/lib/questions/content-quality";
 import { isTokyoRegistrationSource } from "@/lib/questions/source-link";
 import { isSelfReviewedDescriptiveQuestion } from "@/lib/questions/descriptive";
@@ -459,15 +460,7 @@ export function buildQuestionJsonLd({
 
   const resource: typeof learningResource | (typeof learningResource & { hasPart: NonNullable<typeof questionEntity> }) =
     questionEntity ? { ...learningResource, hasPart: questionEntity } : learningResource;
-  const breadcrumbs = {
-    "@type": "BreadcrumbList" as const,
-    itemListElement: breadcrumbItems.map((item, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: item.name,
-      item: item.href.startsWith("/") ? `${SITE_BASE_URL}${item.href}` : item.href,
-    })),
-  };
+  const breadcrumbs = searchBreadcrumbs(breadcrumbItems);
   return {
     "@context": "https://schema.org",
     "@graph": [resource, breadcrumbs] satisfies [typeof resource, typeof breadcrumbs],
