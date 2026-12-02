@@ -180,6 +180,39 @@
       "choice_label": "ハ"
     },
     {
+      "id": "q31.a413",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、20という値でした。この値は、今の条件で求めた値と一致しません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q31.a414",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロは、25という値でした。この値は、今の条件で求めた値と一致しません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q31.a415",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニは、40という値でした。この値は、今の条件で求めた値と一致しません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
       "id": "q31.14",
       "role": "summary",
       "source_ref": "prompt",
@@ -197,9 +230,10 @@
       "verdict": "incorrect",
       "judgement_span": "20",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "q31.13"
+        "q31.13",
+        "q31.a413"
       ]
     },
     {
@@ -207,9 +241,10 @@
       "verdict": "incorrect",
       "judgement_span": "25",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "q31.13"
+        "q31.13",
+        "q31.a414"
       ]
     },
     {
@@ -225,9 +260,10 @@
       "verdict": "incorrect",
       "judgement_span": "40",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "q31.13"
+        "q31.13",
+        "q31.a415"
       ]
     }
   ],
@@ -283,6 +319,9 @@
       "after_segment": [
         "q31.12",
         "q31.13",
+        "q31.a413",
+        "q31.a414",
+        "q31.a415",
         "q31.14"
       ],
       "kind": "calc",
