@@ -1,0 +1,121 @@
+{
+  "question_id": "zensho-calc-2026-round2-gakka-IV-q13",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_3_cou_d.pdf#page=3",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=6"
+  },
+  "original": {
+    "prompt": "ある駅の先月の利用者数は670,000人で，今月の利用者数は先月より14％減少した。今月の利用者数は何人か。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "576,200人",
+    "answer_data_text": "576200"
+  },
+  "ask": {
+    "text": "先月の利用者670000人から14パーセント減った今月は、何人ですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q13.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。利用者数の減少。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q13.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある駅の先月の利用者数は670000人で、今月の利用者数は先月より14パーセント減少した。今月の利用者数は何人か。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "先月の利用者670000人から14パーセント減った今月は、何人ですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.04",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は576200人です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.05",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、先月が670000人、今月は先月から14パーセント減りました。先月を100パーセントとすると、残る割合は86パーセントです。670000人に0.86を掛けると、今月は576200人です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q13.06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "減った後の量には、元の量に残った割合を掛けます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": [
+    {
+      "after_segment": "q13.05",
+      "kind": "calc",
+      "title": "利用者数の減少",
+      "rows": [
+        [
+          "減った後の割合",
+          "1 − 0.14 = 0.86"
+        ],
+        [
+          "今月の人数",
+          "670,000 × 0.86 = 576,200人"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "先月の利用者数 670,000人",
+        "減少率 14%"
+      ],
+      "caption": "利用者数の減少"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題条件、付表、および公式正答。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_3_cou_d.pdf#page=3"
+    },
+    {
+      "claim": "公式正答表。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=6"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "％",
+      "meaning": "百分率",
+      "reading": "パーセント"
+    }
+  ]
+}

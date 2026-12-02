@@ -1,0 +1,121 @@
+{
+  "question_id": "zensho-calc-2026-round2-gakka-IV-q16",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_3_cou_d.pdf#page=3",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=6"
+  },
+  "original": {
+    "prompt": "¥186,300は¥230,000の何割何分か。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "8割1分",
+    "answer_data_text": "8割1分"
+  },
+  "ask": {
+    "text": "186300円は230000円の何割何分ですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q16.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。割と分による割合。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q16.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "186300円は230000円の何割何分か。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "186300円は230000円の何割何分ですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.04",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は8割1分です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.05",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、比べる金額が186300円、基準の金額が230000円です。186300を230000で割ると0.81です。1割は0.1、1分は0.01です。0.81は0.8と0.01の和なので、8割1分です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q16.06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "小数で求めた割合は、小数第1位を割、小数第2位を分に読み替えます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": [
+    {
+      "after_segment": "q16.05",
+      "kind": "calc",
+      "title": "割と分による割合",
+      "rows": [
+        [
+          "基準に対する割合",
+          "186,300 ÷ 230,000 = 0.81"
+        ],
+        [
+          "割と分で表す",
+          "8割1分"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "比べる金額 186,300円",
+        "基準の金額 230,000円"
+      ],
+      "caption": "割と分による割合"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題条件、付表、および公式正答。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_3_cou_d.pdf#page=3"
+    },
+    {
+      "claim": "公式正答表。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=6"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "¥",
+      "meaning": "円の通貨記号",
+      "reading": "数字の後ろに円"
+    }
+  ]
+}

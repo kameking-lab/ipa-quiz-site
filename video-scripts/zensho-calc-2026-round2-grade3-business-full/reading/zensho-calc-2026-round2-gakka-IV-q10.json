@@ -1,0 +1,122 @@
+{
+  "question_id": "zensho-calc-2026-round2-gakka-IV-q10",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_3_cou_d.pdf#page=2",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=6"
+  },
+  "original": {
+    "prompt": "1箱につき¥1,200の商品を240箱仕入れ，仕入諸掛¥16,500を支払った。諸掛込原価はいくらか。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "304,500円",
+    "answer_data_text": "304500"
+  },
+  "ask": {
+    "text": "1箱1200円を240箱仕入れ、諸掛16500円を払ったとき、諸掛込原価はいくらですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q10.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。仕入代金と諸掛。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q10.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "1箱につき1200円の商品を240箱仕入れ、仕入諸掛16500円を支払った。諸掛込原価はいくらか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "1箱1200円を240箱仕入れ、諸掛16500円を払ったとき、諸掛込原価はいくらですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.04",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は304500円です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.05",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、1箱1200円を240箱、仕入諸掛が16500円です。仕入諸掛は、運賃など仕入れに伴う費用です。1200円を240箱分にすると、288000円です。諸掛まで含めた費用なので、16500円を足して304500円です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q10.06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "諸掛込原価は、商品代に仕入れに伴う費用を加えます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": [
+    {
+      "after_segment": "q10.05",
+      "kind": "calc",
+      "title": "仕入代金と諸掛",
+      "rows": [
+        [
+          "仕入代金",
+          "1,200 × 240 = 288,000円"
+        ],
+        [
+          "諸掛込原価",
+          "288,000 + 16,500 = 304,500円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "箱当たりの代金 1,200円",
+        "数量 240箱",
+        "仕入諸掛 16,500円"
+      ],
+      "caption": "仕入代金と諸掛"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題条件、付表、および公式正答。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_3_cou_d.pdf#page=2"
+    },
+    {
+      "claim": "公式正答表。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=6"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "¥",
+      "meaning": "円の通貨記号",
+      "reading": "数字の後ろに円"
+    }
+  ]
+}

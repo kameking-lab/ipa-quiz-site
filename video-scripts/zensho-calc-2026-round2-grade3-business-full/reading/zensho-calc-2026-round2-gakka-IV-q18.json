@@ -1,0 +1,132 @@
+{
+  "question_id": "zensho-calc-2026-round2-gakka-IV-q18",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_3_cou_d.pdf#page=3",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=6"
+  },
+  "original": {
+    "prompt": "元金¥960,000を年利率2.6％で9月17日から11月2日まで貸すと，期日に受け取る利息はいくらか。（片落とし，円未満切り捨て）",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "3,145円",
+    "answer_data_text": "3145"
+  },
+  "ask": {
+    "text": "年利2.6パーセントで960000円を9月17日から11月2日まで貸すと、片落としと円未満切り捨てで利息は何円ですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q18.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。貸付日から期日までの利息。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q18.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "元金960000円を年利率2.6パーセントで9月17日から11月2日まで貸すと、期日に受け取る利息はいくらか。片落とし、円未満切り捨て。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "年利2.6パーセントで960000円を9月17日から11月2日まで貸すと、片落としと円未満切り捨てで利息は何円ですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.04",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は3145円です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.05",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、貸した金額960000円、年利率2.6パーセント。期間は9月17日から11月2日までです。片落としは、初日と最終日の片方を数えないことです。初日を除くと、9月が13日、10月が31日、11月が2日です。合計46日なので、960000に0.026と365分の46を掛けます。円未満を切り捨てて3145円です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q18.06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "日付が出る単利の問題では、日数の数え方を先に確かめます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": [
+    {
+      "after_segment": "q18.05",
+      "kind": "calc",
+      "title": "貸付日から期日までの利息",
+      "rows": [
+        [
+          "片落としの日数",
+          "13 + 31 + 2 = 46日"
+        ],
+        [
+          "46日分の利息",
+          "960,000 × 0.026 × 46 ÷ 365 ≒ 3,145.64円"
+        ],
+        [
+          "円未満を切り捨て",
+          "3,145円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "元金 960,000円",
+        "年利率 2.6%",
+        "期間 9月17日〜11月2日",
+        "数え方と丸め 片落とし、円未満を切り捨て"
+      ],
+      "caption": "貸付日から期日までの利息"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題条件、付表、および公式正答。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_3_cou_d.pdf#page=3"
+    },
+    {
+      "claim": "公式正答表。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=6"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "¥",
+      "meaning": "円の通貨記号",
+      "reading": "数字の後ろに円"
+    },
+    {
+      "literal": "％",
+      "meaning": "百分率",
+      "reading": "パーセント"
+    }
+  ]
+}

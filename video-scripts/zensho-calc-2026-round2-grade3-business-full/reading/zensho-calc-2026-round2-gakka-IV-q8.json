@@ -1,0 +1,127 @@
+{
+  "question_id": "zensho-calc-2026-round2-gakka-IV-q8",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_3_cou_d.pdf#page=2",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=6"
+  },
+  "original": {
+    "prompt": "¥480,000を年利率3.2％で9か月間貸し付けると，期日に受け取る元利合計はいくらか。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "491,520円",
+    "answer_data_text": "491520"
+  },
+  "ask": {
+    "text": "480000円を年利率3.2パーセントで9か月貸したとき、元利合計はいくらですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q8.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。貸付期間と元利合計。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q8.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "480000円を年利率3.2パーセントで9か月間貸し付けると、期日に受け取る元利合計はいくらか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "480000円を年利率3.2パーセントで9か月貸したとき、元利合計はいくらですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.04",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は491520円です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.05",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、貸した金額が480000円、年利率3.2パーセント、期間は9か月です。年利率を使うので、利息は1年分の12分の9です。480000に0.032を掛け、さらに12分の9を掛けます。利息11520円に元金480000円を足すと、491520円です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q8.06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "元利合計は、貸した期間の長さに応じて利息を求め、その利息を元金に足します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": [
+    {
+      "after_segment": "q8.05",
+      "kind": "calc",
+      "title": "貸付期間と元利合計",
+      "rows": [
+        [
+          "9か月分の利息",
+          "480,000 × 0.032 × 9 ÷ 12 = 11,520円"
+        ],
+        [
+          "元金と利息の合計",
+          "480,000 + 11,520 = 491,520円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "元金 480,000円",
+        "年利率 3.2%",
+        "期間 9か月"
+      ],
+      "caption": "貸付期間と元利合計"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題条件、付表、および公式正答。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_3_cou_d.pdf#page=2"
+    },
+    {
+      "claim": "公式正答表。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=6"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "¥",
+      "meaning": "円の通貨記号",
+      "reading": "数字の後ろに円"
+    },
+    {
+      "literal": "％",
+      "meaning": "百分率",
+      "reading": "パーセント"
+    }
+  ]
+}

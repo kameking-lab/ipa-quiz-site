@@ -1,0 +1,132 @@
+{
+  "question_id": "zensho-calc-2026-round2-gakka-IV-q19",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_3_cou_d.pdf#page=3",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=6"
+  },
+  "original": {
+    "prompt": "59米ガロンは何リットルか。ただし，1米ガロン＝3.785Ｌとする。（リットル未満4捨5入）",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "223L",
+    "answer_data_text": "223"
+  },
+  "ask": {
+    "text": "1米ガロン3.785リットルのとき、59米ガロンは何リットルですか。リットル未満は四捨五入します。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q19.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。米ガロンとリットル。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q19.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "59米ガロンは何リットルか。ただし、1米ガロンは3.785リットルとする。リットル未満四捨五入。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "1米ガロン3.785リットルのとき、59米ガロンは何リットルですか。リットル未満は四捨五入します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.04",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は223リットルです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.05",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、59米ガロンで、1米ガロンは3.785リットルです。3.785リットルを59組数えるので、59に3.785を掛けます。223.315リットルになり、リットル未満を四捨五入すると223リットルです。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q19.06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "1単位分の量と単位の個数が分かれば、掛け算で全体の量を求めます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": [
+    {
+      "after_segment": "q19.05",
+      "kind": "calc",
+      "title": "米ガロンとリットル",
+      "rows": [
+        [
+          "リットルに換算",
+          "59 × 3.785 = 223.315L"
+        ],
+        [
+          "丸めた結果",
+          "223L"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "容量 59米ガロン",
+        "換算率 3.785L/米ガロン",
+        "丸め リットル未満を四捨五入"
+      ],
+      "caption": "米ガロンとリットル"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題条件、付表、および公式正答。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_3_cou_d.pdf#page=3"
+    },
+    {
+      "claim": "公式正答表。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=6"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "＝",
+      "meaning": "両辺が等しい",
+      "reading": "は"
+    },
+    {
+      "literal": "Ｌ",
+      "meaning": "リットル",
+      "reading": "リットル"
+    },
+    {
+      "literal": "4捨5入",
+      "meaning": "指定単位未満を丸める",
+      "reading": "四捨五入"
+    }
+  ]
+}

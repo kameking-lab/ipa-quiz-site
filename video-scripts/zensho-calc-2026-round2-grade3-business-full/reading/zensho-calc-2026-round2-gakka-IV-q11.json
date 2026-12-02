@@ -1,0 +1,132 @@
+{
+  "question_id": "zensho-calc-2026-round2-gakka-IV-q11",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_3_cou_d.pdf#page=3",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=6"
+  },
+  "original": {
+    "prompt": "¥740,000を年利率0.5％で57日間借り入れると，期日に支払う元利合計はいくらか。（円未満切り捨て）",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "740,577円",
+    "answer_data_text": "740577"
+  },
+  "ask": {
+    "text": "740000円を年利率0.5パーセントで57日借りたとき、元利合計はいくらですか。円未満は切り捨てます。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q11.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。日割り利息と返済額。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q11.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "740000円を年利率0.5パーセントで57日間借り入れると、期日に支払う元利合計はいくらか。円未満切り捨て。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "740000円を年利率0.5パーセントで57日借りたとき、元利合計はいくらですか。円未満は切り捨てます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.04",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は740577円です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.05",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、元金740000円、年利率0.5パーセント、借りる期間は57日です。1年分の利息は、740000円に0.005を掛けた3700円です。1年を365日として57日分にすると、約577.81円です。元金を戻す分も払うので、元金を足し、円未満を切り捨てます。740577円です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q11.06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "年利率から求めた日割り利息に、借りた元の金額を足せば、元利合計です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": [
+    {
+      "after_segment": "q11.05",
+      "kind": "calc",
+      "title": "日割り利息と返済額",
+      "rows": [
+        [
+          "57日分の利息",
+          "740,000 × 0.005 × 57 ÷ 365 ≒ 577.81円"
+        ],
+        [
+          "元金と利息",
+          "740,000 + 577.81 ≒ 740,577.81円"
+        ],
+        [
+          "円未満を切り捨て",
+          "740,577円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "元金 740,000円",
+        "年利率 0.5%",
+        "期間 57日",
+        "丸め 円未満を切り捨て"
+      ],
+      "caption": "日割り利息と返済額"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題条件、付表、および公式正答。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_3_cou_d.pdf#page=3"
+    },
+    {
+      "claim": "公式正答表。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=6"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "¥",
+      "meaning": "円の通貨記号",
+      "reading": "数字の後ろに円"
+    },
+    {
+      "literal": "％",
+      "meaning": "百分率",
+      "reading": "パーセント"
+    }
+  ]
+}

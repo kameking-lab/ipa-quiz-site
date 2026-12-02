@@ -1,0 +1,126 @@
+{
+  "question_id": "zensho-calc-2026-round2-gakka-IV-q17",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_3_cou_d.pdf#page=3",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=6"
+  },
+  "original": {
+    "prompt": "予定売価の21％引きで販売したところ，実売価が¥537,200になった。この商品の予定売価はいくらか。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "680,000円",
+    "answer_data_text": "680000"
+  },
+  "ask": {
+    "text": "予定売価から21パーセント引いた実売価が537200円のとき、予定売価はいくらですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q17.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。値引き前の予定売価。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q17.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "予定売価の21パーセント引きで販売したところ、実売価が537200円になった。この商品の予定売価はいくらか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "予定売価から21パーセント引いた実売価が537200円のとき、予定売価はいくらですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.04",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は680000円です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.05",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、予定売価から21パーセント引いて537200円で実際に売れたことです。予定売価を1とすると、実売価は0.79です。537200円は予定売価の0.79倍なので、537200を0.79で割ります。予定売価は680000円です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q17.06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "値引き後から元の値段を求めるときは、値引き後に残る割合で割ります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": [
+    {
+      "after_segment": "q17.05",
+      "kind": "calc",
+      "title": "値引き前の予定売価",
+      "rows": [
+        [
+          "値引き後の割合",
+          "1 − 0.21 = 0.79"
+        ],
+        [
+          "予定売価",
+          "537,200 ÷ 0.79 = 680,000円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "値引率 21%",
+        "実売価 537,200円"
+      ],
+      "caption": "値引き前の予定売価"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題条件、付表、および公式正答。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_3_cou_d.pdf#page=3"
+    },
+    {
+      "claim": "公式正答表。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=6"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "¥",
+      "meaning": "円の通貨記号",
+      "reading": "数字の後ろに円"
+    },
+    {
+      "literal": "％",
+      "meaning": "百分率",
+      "reading": "パーセント"
+    }
+  ]
+}

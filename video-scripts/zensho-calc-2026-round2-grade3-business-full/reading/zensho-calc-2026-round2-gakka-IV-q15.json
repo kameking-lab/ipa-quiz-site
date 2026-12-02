@@ -1,0 +1,137 @@
+{
+  "question_id": "zensho-calc-2026-round2-gakka-IV-q15",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_3_cou_d.pdf#page=3",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=6"
+  },
+  "original": {
+    "prompt": "￡21.83は円でいくらか。ただし，￡1＝¥209とする。（円未満4捨5入）",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "4,562円",
+    "answer_data_text": "4562"
+  },
+  "ask": {
+    "text": "1ポンド209円のとき、21.83ポンドは何円ですか。円未満は四捨五入します。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q15.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。ポンドと円の換算。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q15.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "21.83ポンドは円でいくらか。ただし、1ポンドは209円とする。円未満四捨五入。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "1ポンド209円のとき、21.83ポンドは何円ですか。円未満は四捨五入します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.04",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は4562円です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.05",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、21.83ポンド、1ポンドは209円です。1ポンド当たり209円なので、21.83に209を掛けます。4562.47円を、円未満で四捨五入します。小数第1位が4なので、4562円です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q15.06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "通貨換算では、指定された端数処理を換算後に行います。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": [
+    {
+      "after_segment": "q15.05",
+      "kind": "calc",
+      "title": "ポンドと円の換算",
+      "rows": [
+        [
+          "円に換算",
+          "21.83 × 209 = 4,562.47円"
+        ],
+        [
+          "丸めた結果",
+          "4,562円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "ポンドの金額 21.83ポンド",
+        "換算率 209円/ポンド",
+        "丸め 円未満を四捨五入"
+      ],
+      "caption": "ポンドと円の換算"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題条件、付表、および公式正答。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_3_cou_d.pdf#page=3"
+    },
+    {
+      "claim": "公式正答表。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=6"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "¥",
+      "meaning": "円の通貨記号",
+      "reading": "数字の後ろに円"
+    },
+    {
+      "literal": "￡",
+      "meaning": "英ポンドの通貨記号",
+      "reading": "数字の後ろにポンド"
+    },
+    {
+      "literal": "＝",
+      "meaning": "両辺が等しい",
+      "reading": "は"
+    },
+    {
+      "literal": "4捨5入",
+      "meaning": "指定単位未満を丸める",
+      "reading": "四捨五入"
+    }
+  ]
+}

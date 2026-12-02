@@ -1,0 +1,137 @@
+{
+  "question_id": "zensho-calc-2026-round2-gakka-IV-q4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_3_cou_d.pdf#page=2",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=6"
+  },
+  "original": {
+    "prompt": "856ｍは何ヤードか。ただし，1yd＝0.9144ｍとする。（ヤード未満4捨5入）",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "936ヤード",
+    "answer_data_text": "936"
+  },
+  "ask": {
+    "text": "1ヤード0.9144メートルのとき、856メートルは何ヤードですか。ヤード未満は四捨五入します。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q4.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。メートルとヤード。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q4.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "856メートルは何ヤードか。ただし、1ヤードは0.9144メートルとする。ヤード未満四捨五入。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "1ヤード0.9144メートルのとき、856メートルは何ヤードですか。ヤード未満は四捨五入します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.04",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は936ヤードです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.05",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、長さが856メートル、1ヤードが0.9144メートルです。1ヤード分の長さが何個入るかを数えるため、856を0.9144で割ります。約936.13ヤードです。ヤード未満を四捨五入すると、936ヤードです。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q4.06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "何ヤード分かを求めるには、全体の長さを1ヤードの長さで割ります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": [
+    {
+      "after_segment": "q4.05",
+      "kind": "calc",
+      "title": "メートルとヤード",
+      "rows": [
+        [
+          "ヤードへ換算",
+          "856 ÷ 0.9144 ≒ 936.13yd"
+        ],
+        [
+          "丸めた結果",
+          "936yd"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "長さ 856m",
+        "換算率 0.9144m/yd",
+        "丸め ヤード未満を四捨五入"
+      ],
+      "caption": "メートルとヤード"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題条件、付表、および公式正答。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_3_cou_d.pdf#page=2"
+    },
+    {
+      "claim": "公式正答表。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=6"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "＝",
+      "meaning": "両辺が等しい",
+      "reading": "は"
+    },
+    {
+      "literal": "yd",
+      "meaning": "ヤード",
+      "reading": "ヤード"
+    },
+    {
+      "literal": "ｍ",
+      "meaning": "メートル",
+      "reading": "メートル"
+    },
+    {
+      "literal": "4捨5入",
+      "meaning": "指定単位未満を丸める",
+      "reading": "四捨五入"
+    }
+  ]
+}

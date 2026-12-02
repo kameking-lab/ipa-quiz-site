@@ -1,0 +1,126 @@
+{
+  "question_id": "zensho-calc-2026-round2-gakka-IV-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_3_cou_d.pdf#page=2",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=6"
+  },
+  "original": {
+    "prompt": "¥380,000の47％はいくらか。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "178,600円",
+    "answer_data_text": "178600"
+  },
+  "ask": {
+    "text": "380,000円の47パーセントに当たる金額はいくらですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。割合と金額。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q1.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "380000円の47パーセントはいくらか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "380,000円の47パーセントに当たる金額はいくらですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.04",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は178600円です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.05",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、元の金額が380000円、求める割合が47パーセントです。百分率は、全体を100とした割合です。47を100で割り、割合を0.47に直します。380000円に掛けると、178600円です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q1.06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "全体の何パーセントかが分かれば、百分率を小数に直して全体に掛けます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": [
+    {
+      "after_segment": "q1.05",
+      "kind": "calc",
+      "title": "割合と金額",
+      "rows": [
+        [
+          "割合を小数に",
+          "47 ÷ 100 = 0.47"
+        ],
+        [
+          "元の金額に掛ける",
+          "380,000 × 0.47 = 178,600円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "元の金額 380,000円",
+        "割合 47%"
+      ],
+      "caption": "割合と金額"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題条件、付表、および公式正答。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_3_cou_d.pdf#page=2"
+    },
+    {
+      "claim": "公式正答表。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=6"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "¥",
+      "meaning": "円の通貨記号",
+      "reading": "数字の後ろに円"
+    },
+    {
+      "literal": "％",
+      "meaning": "百分率",
+      "reading": "パーセント"
+    }
+  ]
+}

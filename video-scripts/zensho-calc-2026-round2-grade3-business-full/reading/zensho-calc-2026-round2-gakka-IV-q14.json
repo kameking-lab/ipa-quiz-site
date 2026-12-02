@@ -1,0 +1,132 @@
+{
+  "question_id": "zensho-calc-2026-round2-gakka-IV-q14",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_3_cou_d.pdf#page=3",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=6"
+  },
+  "original": {
+    "prompt": "35,100kgは何米トンか。ただし，1米トン＝907.2kgとする。（米トン未満4捨5入）",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "39米トン",
+    "answer_data_text": "39"
+  },
+  "ask": {
+    "text": "1米トン907.2キログラムのとき、35100キログラムは何米トンですか。米トン未満は四捨五入します。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q14.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。キログラムと米トン。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q14.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "35100キログラムは何米トンか。ただし、1米トンは907.2キログラムとする。米トン未満四捨五入。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "1米トン907.2キログラムのとき、35100キログラムは何米トンですか。米トン未満は四捨五入します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.04",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は39米トンです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.05",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、35100キログラムで、1米トンは907.2キログラムです。907.2キログラムが何組あるかを調べるため、35100を907.2で割ります。約38.69米トンなので、米トン未満を四捨五入して39米トンです。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q14.06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "米トンを求めるときは、全体の重さを問題で示された1米トンの重さで割ります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": [
+    {
+      "after_segment": "q14.05",
+      "kind": "calc",
+      "title": "キログラムと米トン",
+      "rows": [
+        [
+          "米トンへ換算",
+          "35,100 ÷ 907.2 ≒ 38.69米トン"
+        ],
+        [
+          "丸めた結果",
+          "39米トン"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "重さ 35,100kg",
+        "換算率 907.2kg/米トン",
+        "丸め 米トン未満を四捨五入"
+      ],
+      "caption": "キログラムと米トン"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題条件、付表、および公式正答。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_3_cou_d.pdf#page=3"
+    },
+    {
+      "claim": "公式正答表。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=6"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "＝",
+      "meaning": "両辺が等しい",
+      "reading": "は"
+    },
+    {
+      "literal": "kg",
+      "meaning": "キログラム",
+      "reading": "キログラム"
+    },
+    {
+      "literal": "4捨5入",
+      "meaning": "指定単位未満を丸める",
+      "reading": "四捨五入"
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "question_id": "zensho-calc-2026-round2-gakka-IV-q6",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_3_cou_d.pdf#page=2",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=6"
+  },
+  "original": {
+    "prompt": "€34.50は円でいくらか。ただし，€1＝¥182とする。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "6,279円",
+    "answer_data_text": "6279"
+  },
+  "ask": {
+    "text": "1ユーロ182円のとき、34ユーロ50セントは日本円でいくらですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q6.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。ユーロと円の換算。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q6.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "34.50ユーロは円でいくらか。ただし、1ユーロは182円とする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "1ユーロ182円のとき、34ユーロ50セントは日本円でいくらですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.04",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は6279円です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.05",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、34ユーロ50セントで、1ユーロは182円です。50セントは半ユーロです。34.5ユーロそれぞれに182円が当たるので、34.5に182を掛けます。6279円です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q6.06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "外国通貨を円に換えるなら、外国通貨の数量に1単位当たりの円の金額を掛けます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": [
+    {
+      "after_segment": "q6.05",
+      "kind": "calc",
+      "title": "ユーロと円の換算",
+      "rows": [
+        [
+          "円に換算",
+          "34.50 × 182 = 6,279円"
+        ]
+      ],
+      "progressive": false,
+      "pinned_numbers": [
+        "ユーロの金額 34.50ユーロ",
+        "換算率 182円/ユーロ"
+      ],
+      "caption": "ユーロと円の換算"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題条件、付表、および公式正答。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_3_cou_d.pdf#page=2"
+    },
+    {
+      "claim": "公式正答表。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=6"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "¥",
+      "meaning": "円の通貨記号",
+      "reading": "数字の後ろに円"
+    },
+    {
+      "literal": "€",
+      "meaning": "ユーロの通貨記号",
+      "reading": "数字の後ろにユーロ"
+    },
+    {
+      "literal": "＝",
+      "meaning": "両辺が等しい",
+      "reading": "は"
+    }
+  ]
+}

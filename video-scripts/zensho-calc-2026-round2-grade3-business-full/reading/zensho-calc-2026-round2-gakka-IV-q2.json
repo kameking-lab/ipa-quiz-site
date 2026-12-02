@@ -1,0 +1,137 @@
+{
+  "question_id": "zensho-calc-2026-round2-gakka-IV-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_3_cou_d.pdf#page=2",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=6"
+  },
+  "original": {
+    "prompt": "¥7,963は何ドル何セントか。ただし，＄1＝¥158とする。（セント未満4捨5入）",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "50.40ドル",
+    "answer_data_text": "50.40"
+  },
+  "ask": {
+    "text": "1ドル158円のとき、7963円は何ドル何セントですか。セント未満は四捨五入します。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q2.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。円とドルの換算。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q2.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "7963円は何ドル何セントか。ただし、1ドルは158円とする。セント未満四捨五入。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "1ドル158円のとき、7963円は何ドル何セントですか。セント未満は四捨五入します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.04",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は50ドル40セントです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.05",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、7963円で、1ドルは158円です。1ドル分の値段で割ると、何ドル分あるかが分かります。7963を158で割ると約50.3987ドルです。セントは1ドルの100分の1です。セント未満を四捨五入すると、50ドル40セントです。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q2.06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "円をドルに換えるときは、円の金額を1ドル当たりの円の金額で割ります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": [
+    {
+      "after_segment": "q2.05",
+      "kind": "calc",
+      "title": "円とドルの換算",
+      "rows": [
+        [
+          "ドルに換算",
+          "7,963 ÷ 158 ≒ 50.3987ドル"
+        ],
+        [
+          "セントまで",
+          "50.40ドル"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "円の金額 7,963円",
+        "換算率 158円/ドル",
+        "丸め セント未満を四捨五入"
+      ],
+      "caption": "円とドルの換算"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題条件、付表、および公式正答。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_3_cou_d.pdf#page=2"
+    },
+    {
+      "claim": "公式正答表。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=6"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "¥",
+      "meaning": "円の通貨記号",
+      "reading": "数字の後ろに円"
+    },
+    {
+      "literal": "＄",
+      "meaning": "米ドルの通貨記号",
+      "reading": "数字の後ろにドル"
+    },
+    {
+      "literal": "＝",
+      "meaning": "両辺が等しい",
+      "reading": "は"
+    },
+    {
+      "literal": "4捨5入",
+      "meaning": "指定単位未満を丸める",
+      "reading": "四捨五入"
+    }
+  ]
+}

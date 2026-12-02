@@ -1,0 +1,127 @@
+{
+  "question_id": "zensho-calc-2026-round2-gakka-IV-q20",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_3_cou_d.pdf#page=3",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=6"
+  },
+  "original": {
+    "prompt": "10枚につき¥8,200の商品を150枚仕入れ，仕入原価の37％の利益をみて全部販売した。実売価の総額はいくらか。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "168,510円",
+    "answer_data_text": "168510"
+  },
+  "ask": {
+    "text": "10枚8200円で150枚仕入れ、原価の37パーセントの利益を見込んだ実売価の総額はいくらですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q20.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。仕入原価と販売総額。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q20.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "10枚につき8200円の商品を150枚仕入れ、仕入原価の37パーセントの利益をみて全部販売した。実売価の総額はいくらか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "10枚8200円で150枚仕入れ、原価の37パーセントの利益を見込んだ実売価の総額はいくらですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.04",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は168510円です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.05",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、10枚で8200円、仕入れは150枚、利益は仕入原価の37パーセントです。150枚は10枚の組が15個です。8200円を15倍にすると、仕入原価は123000円です。利益を含めた売価は原価の137パーセントです。123000円に1.37を掛けて、168510円です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q20.06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "複数枚の値段から販売総額を求めるには、仕入原価の総額を先に出します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": [
+    {
+      "after_segment": "q20.05",
+      "kind": "calc",
+      "title": "仕入原価と販売総額",
+      "rows": [
+        [
+          "150枚の仕入原価",
+          "8,200 × (150 ÷ 10) = 123,000円"
+        ],
+        [
+          "販売総額",
+          "123,000 × 1.37 = 168,510円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "10枚の仕入代金 8,200円",
+        "仕入枚数 150枚",
+        "利益率 37%"
+      ],
+      "caption": "仕入原価と販売総額"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題条件、付表、および公式正答。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_3_cou_d.pdf#page=3"
+    },
+    {
+      "claim": "公式正答表。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=6"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "¥",
+      "meaning": "円の通貨記号",
+      "reading": "数字の後ろに円"
+    },
+    {
+      "literal": "％",
+      "meaning": "百分率",
+      "reading": "パーセント"
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "question_id": "zensho-calc-2026-round2-gakka-IV-q3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_3_cou_d.pdf#page=2",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=6"
+  },
+  "original": {
+    "prompt": "予定売価¥640,000の商品を予定売価の13％引きで販売した。値引額はいくらか。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "83,200円",
+    "answer_data_text": "83200"
+  },
+  "ask": {
+    "text": "予定売価640000円から13パーセント引いたとき、値引額はいくらですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q3.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。予定売価と割引。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q3.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "予定売価640000円の商品を予定売価の13パーセント引きで販売した。値引額はいくらか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "予定売価640000円から13パーセント引いたとき、値引額はいくらですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.04",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は83200円です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.05",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、売る予定の値段が640000円、値引率が13パーセントです。値引額は、予定の値段から引く金額です。640000円に、13パーセントを小数にした0.13を掛けます。引く金額は83200円です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q3.06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "値引額を求めるときは、値引き前の値段に値引率を掛けます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": [
+    {
+      "after_segment": "q3.05",
+      "kind": "calc",
+      "title": "予定売価と割引",
+      "rows": [
+        [
+          "値引率を小数に",
+          "13 ÷ 100 = 0.13"
+        ],
+        [
+          "値引額",
+          "640,000 × 0.13 = 83,200円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "予定売価 640,000円",
+        "値引率 13%"
+      ],
+      "caption": "予定売価と割引"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題条件、付表、および公式正答。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_3_cou_d.pdf#page=2"
+    },
+    {
+      "claim": "公式正答表。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=6"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "¥",
+      "meaning": "円の通貨記号",
+      "reading": "数字の後ろに円"
+    },
+    {
+      "literal": "％",
+      "meaning": "百分率",
+      "reading": "パーセント"
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "question_id": "zensho-calc-2026-round2-gakka-IV-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_3_cou_d.pdf#page=3",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=6"
+  },
+  "original": {
+    "prompt": "1本につき¥460の商品を仕入れ，代価¥427,800を支払った。仕入数量は何本か。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "930本",
+    "answer_data_text": "930"
+  },
+  "ask": {
+    "text": "1本460円の商品に427800円を払ったとき、仕入数量は何本ですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q12.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。本数と代価。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q12.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "1本につき460円の商品を仕入れ、代価427800円を支払った。仕入数量は何本か。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "1本460円の商品に427800円を払ったとき、仕入数量は何本ですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.04",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は930本です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.05",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、商品が1本460円、支払額が427800円です。1本分の代価で割れば、何本分の代価か分かります。427800を460で割ると、930本です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q12.06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "個数は、代金全体を1個当たりの値段で割って求めます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": [
+    {
+      "after_segment": "q12.05",
+      "kind": "calc",
+      "title": "本数と代価",
+      "rows": [
+        [
+          "仕入数量",
+          "427,800 ÷ 460 = 930本"
+        ]
+      ],
+      "progressive": false,
+      "pinned_numbers": [
+        "1本の代価 460円",
+        "支払額 427,800円"
+      ],
+      "caption": "本数と代価"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題条件、付表、および公式正答。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_3_cou_d.pdf#page=3"
+    },
+    {
+      "claim": "公式正答表。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=6"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "¥",
+      "meaning": "円の通貨記号",
+      "reading": "数字の後ろに円"
+    }
+  ]
+}
