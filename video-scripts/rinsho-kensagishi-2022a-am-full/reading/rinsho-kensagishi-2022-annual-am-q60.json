@@ -35,7 +35,7 @@
     "question_official_label": "60"
   },
   "ask": {
-    "text": "疾患と診断に用いる細胞表面マーカーとについて、誤っているものを1つ選んでください。",
+    "text": "疾患と診断に用いる細胞表面マーカーとの組合せで誤っているものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -121,7 +121,7 @@
       "id": "q60.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "疾患と診断に用いる細胞表面マーカーとについて、誤っているものを1つ選んでください。",
+      "say": "疾患と診断に用いる細胞表面マーカーとの組合せで誤っているものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q60.reveal1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は、4番、慢性リンパ性白血病シー、ディー3。",
+      "say": "選ぶ答えは、4番。この記述が、設問で問われている誤りです。誤っているものを選ぶ問題です。該当する記述は、「慢性リンパ性白血病シー、ディー3」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "q60.reason1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、慢性リンパ性白血病シー、ディー3という内容でした。シー、ディー3は典型的な慢性リンパ性白血病のビー細胞を示すマーカーではありません。",
+      "say": "4番は、慢性リンパ性白血病シー、ディー3という内容でした。この記述は誤りです。シー、ディー3は典型的な慢性リンパ性白血病のビー細胞を示すマーカーではありません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q60.reason1": 0,
+        "q60.reason2": 1,
+        "q60.reason3": 2,
+        "q60.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,15 +310,14 @@
           "成人T細胞白血病リンパ腫ではCD25陽性をよく認めます"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "CD",
       "meaning": "英字・識別記号",
-      "reading": "シー、ディー"
+      "reading": "シーディー"
     },
     {
       "literal": "T",

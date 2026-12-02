@@ -35,7 +35,7 @@
     "question_official_label": "5"
   },
   "ask": {
-    "text": "エムiller & ジェーones、喀痰について、当てはまるものを1つ選んでください。",
+    "text": "エムiller & Jones、喀痰について、当てはまるものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -44,7 +44,7 @@
       "id": "q5.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問5。エムiller & ジェーones、喀痰。",
+      "say": "問5。ミラー & ジョーンズ、喀痰。",
       "transform_codes": [
         "label"
       ],
@@ -54,7 +54,7 @@
       "id": "q5.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "エムiller & ジェーones、喀痰の肉眼的品質評価、分類で、膿性部分が2分の1の痰の分類はどれか。",
+      "say": "ミラー & ジョーンズ、喀痰の肉眼的品質評価、分類で、膿性部分が2分の1の痰の分類はどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -121,7 +121,7 @@
       "id": "q5.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "エムiller & ジェーones、喀痰について、当てはまるものを1つ選んでください。",
+      "say": "ミラー & ジョーンズ、喀痰について、当てはまるものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q5.reason1": 0,
+        "q5.reason2": 1,
+        "q5.reason3": 2,
+        "q5.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "P3は膿性部分が全体の大部分を占める区分です"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -329,6 +333,16 @@
       "literal": "P",
       "meaning": "英字・識別記号",
       "reading": "ピー"
+    },
+    {
+      "literal": "Jones",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ジョーンズ"
+    },
+    {
+      "literal": "Miller",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "ミラー"
     }
   ],
   "evidence": [

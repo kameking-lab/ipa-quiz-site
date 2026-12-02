@@ -35,7 +35,7 @@
     "question_official_label": "25"
   },
   "ask": {
-    "text": "心臓超音波像、別冊エヌオー。7について、当てはまるものを1つ選んでください。",
+    "text": "心臓超音波像。矢印で示すアーチファクトの原因を1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -64,7 +64,7 @@
       "id": "q25.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "心臓超音波像、別冊エヌオー。7、を別に示す。矢印で示すアーチファクトの原因はどれか。",
+      "say": "心臓超音波像、別冊7番を別に示す。矢印で示すアーチファクトの原因はどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -141,7 +141,7 @@
       "id": "q25.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "心臓超音波像、別冊エヌオー。7について、当てはまるものを1つ選んでください。",
+      "say": "心臓超音波像。矢印で示すアーチファクトの原因を1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -310,7 +310,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q25.reason1": 0,
+        "q25.reason2": 1,
+        "q25.reason3": 2,
+        "q25.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -325,8 +330,7 @@
           "レンズ効果では屈折によって音束の集まり方や構造の描出が変わります"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [

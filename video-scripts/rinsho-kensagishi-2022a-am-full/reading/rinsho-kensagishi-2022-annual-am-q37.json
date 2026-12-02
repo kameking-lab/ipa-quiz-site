@@ -35,7 +35,7 @@
     "question_official_label": "37"
   },
   "ask": {
-    "text": "尿素回路について、当てはまるものを1つ選んでください。",
+    "text": "尿素回路について正しいものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -77,7 +77,7 @@
       "id": "q37.choice2",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。エー、ティー、ピーを産生する。",
+      "say": "2番。エーティーピーを産生する。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q37.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "尿素回路について、当てはまるものを1つ選んでください。",
+      "say": "尿素回路について正しいものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -166,7 +166,7 @@
       "id": "q37.reason3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、エー、ティー、ピーを産生するという内容でした。尿素合成にはエー、ティー、ピーを消費します。",
+      "say": "2番は、エーティーピーを産生するという内容でした。エーティーピーは、細胞がエネルギーを受け渡す物質です。尿素合成にはエーティーピーを消費します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q37.reason1": 0,
+        "q37.reason2": 1,
+        "q37.reason3": 2,
+        "q37.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,15 +310,14 @@
           "アルギナーゼは最終段階を触媒します"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "ATP",
-      "meaning": "英字・識別記号",
-      "reading": "エー、ティー、ピー"
+      "meaning": "細胞がエネルギーを受け渡す物質",
+      "reading": "エーティーピー"
     },
     {
       "literal": "I",

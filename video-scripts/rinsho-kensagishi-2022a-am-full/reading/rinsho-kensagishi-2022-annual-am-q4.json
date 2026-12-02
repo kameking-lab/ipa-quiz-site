@@ -35,7 +35,7 @@
     "question_official_label": "4"
   },
   "ask": {
-    "text": "尿沈渣について、当てはまるものを1つ選んでください。",
+    "text": "尿沈渣の無染色標本。この構造物の成分はどれですか。1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -64,7 +64,7 @@
       "id": "q4.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "尿沈渣の無染色標本、別冊エヌオー。1、を別に示す。この構造物の成分はどれか。",
+      "say": "尿沈渣の無染色標本、別冊1番を別に示す。この構造物の成分はどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -141,7 +141,7 @@
       "id": "q4.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "尿沈渣について、当てはまるものを1つ選んでください。",
+      "say": "尿沈渣の無染色標本。この構造物の成分はどれですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -310,7 +310,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q4.reason1": 0,
+        "q4.reason2": 1,
+        "q4.reason3": 2,
+        "q4.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -325,8 +330,7 @@
           "リン酸カルシウムの結晶は針状やくさび状を示すことがあります"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [

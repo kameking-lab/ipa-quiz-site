@@ -35,7 +35,7 @@
     "question_official_label": "3"
   },
   "ask": {
-    "text": "採血した全血検体について、当てはまるものを1つ選んでください。",
+    "text": "採血した全血検体をそのまま室温で一晩放置した。値の低下が予想されるものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -121,7 +121,7 @@
       "id": "q3.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "採血した全血検体について、当てはまるものを1つ選んでください。",
+      "say": "採血した全血検体をそのまま室温で一晩放置した。値の低下が予想されるものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q3.reason1": 0,
+        "q3.reason2": 1,
+        "q3.reason3": 2,
+        "q3.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "グルコースのように血球の解糖で消費される成分ではありません"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [

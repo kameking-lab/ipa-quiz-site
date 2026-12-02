@@ -35,7 +35,7 @@
     "question_official_label": "16"
   },
   "ask": {
-    "text": "心電図、別冊エヌオー。3について、当てはまるものを1つ選んでください。",
+    "text": "心電図、別冊3番について、当てはまるものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -64,7 +64,7 @@
       "id": "q16.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "心電図、別冊エヌオー。3、を別に示す。正しいのはどれか。",
+      "say": "心電図、別冊3番を別に示す。正しいのはどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -119,7 +119,7 @@
       "id": "q16.choice4",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。ビーrugada症候群。",
+      "say": "4番。ブルガダ症候群。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -141,7 +141,7 @@
       "id": "q16.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "心電図、別冊エヌオー。3について、当てはまるものを1つ選んでください。",
+      "say": "心電図、別冊3番について、当てはまるものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -198,7 +198,7 @@
       "id": "q16.reason4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ビーrugada症候群という内容でした。ビーrugada型心電図では右側胸部誘導ブイ1、ブイ2が主な観察部位です。",
+      "say": "4番は、ブルガダ症候群という内容でした。ブルガダ型心電図では右側胸部誘導ブイ1、ブイ2が主な観察部位です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -310,7 +310,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q16.reason1": 0,
+        "q16.reason2": 1,
+        "q16.reason3": 2,
+        "q16.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -325,8 +330,7 @@
           "四肢電極の取り違えは誘導の極性や組合せに一貫した変化をもたらします"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -343,12 +347,12 @@
     {
       "literal": "II",
       "meaning": "英字・識別記号",
-      "reading": "アイ、アイ"
+      "reading": "アイアイ"
     },
     {
       "literal": "III",
       "meaning": "英字・識別記号",
-      "reading": "アイ、アイ、アイ"
+      "reading": "アイアイアイ"
     },
     {
       "literal": "V",
@@ -363,12 +367,12 @@
     {
       "literal": "VF",
       "meaning": "英字・識別記号",
-      "reading": "ブイ、エフ"
+      "reading": "ブイエフ"
     },
     {
       "literal": "VL",
       "meaning": "英字・識別記号",
-      "reading": "ブイ、エル"
+      "reading": "ブイエル"
     },
     {
       "literal": "~",
@@ -379,6 +383,11 @@
       "literal": "・",
       "meaning": "式・約物・記号の読み",
       "reading": "、"
+    },
+    {
+      "literal": "Brugada",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "ブルガダ"
     }
   ],
   "figures": [

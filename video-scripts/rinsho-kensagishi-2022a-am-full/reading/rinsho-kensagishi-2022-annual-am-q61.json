@@ -64,7 +64,7 @@
       "id": "q61.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "クロスミキシング試験の結果、別冊エヌオー。11、を別に示す。考えられるのはどれか。",
+      "say": "クロスミキシング試験の結果、別冊11番を別に示す。考えられるのはどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -119,7 +119,7 @@
       "id": "q61.choice4",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。von ダブリューillebrand病。",
+      "say": "4番。フォン ヴィレブランド病。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -130,7 +130,7 @@
       "id": "q61.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。播種性血管内凝固、ディー、アイ、シー。",
+      "say": "5番。播種性血管内凝固、ディーアイシー。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -198,7 +198,7 @@
       "id": "q61.reason4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、von ダブリューillebrand病という内容でした。通常のvon ダブリューillebrand病では、時間依存性の第ブイ、アイ、アイ、アイ因子阻害が主因ではありません。",
+      "say": "4番は、フォン ヴィレブランド病という内容でした。通常のフォン ヴィレブランド病では、時間依存性の第ブイ、アイ、アイ、アイ因子阻害が主因ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -210,7 +210,7 @@
       "id": "q61.reason5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、播種性血管内凝固、ディー、アイ、シーという内容でした。凝固因子の消費だけでは、図にみられる処理後の阻害パターンを説明しにくいです。",
+      "say": "5番は、播種性血管内凝固、ディーアイシーという内容でした。凝固因子の消費だけでは、図にみられる処理後の阻害パターンを説明しにくいです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -310,7 +310,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q61.reason1": 0,
+        "q61.reason2": 1,
+        "q61.reason3": 2,
+        "q61.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -325,8 +330,7 @@
           "凝固因子の消費だけでは、図にみられる処理後の阻害パターンを説明しにくいです"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -338,7 +342,7 @@
     {
       "literal": "APTT",
       "meaning": "英字・識別記号",
-      "reading": "エー、ピー、ティー、ティー"
+      "reading": "エーピーティーティー"
     },
     {
       "literal": "A",
@@ -352,18 +356,28 @@
     },
     {
       "literal": "DIC",
-      "meaning": "英字・識別記号",
-      "reading": "ディー、アイ、シー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ディーアイシー"
     },
     {
       "literal": "VIII",
       "meaning": "英字・識別記号",
-      "reading": "ブイ、アイ、アイ、アイ"
+      "reading": "ブイアイアイアイ"
     },
     {
       "literal": "K",
       "meaning": "英字・識別記号",
       "reading": "ケー"
+    },
+    {
+      "literal": "Willebrand",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ウィルブランド"
+    },
+    {
+      "literal": "von",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "フォン"
     }
   ],
   "figures": [

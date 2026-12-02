@@ -35,7 +35,7 @@
     "question_official_label": "12"
   },
   "ask": {
-    "text": "ビー型急性肝炎について、当てはまるものを1つ選んでください。",
+    "text": "エイチ、ビーシー抗体を1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -64,7 +64,7 @@
       "id": "q12.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "ビー型急性肝炎におけるエイチ、ビーエス抗原、エイチ、ビーエス抗体、エイチ、ビーイー抗原、エイチ、ビーイー抗体、エイチ、ビーシー抗体の推移、別冊エヌオー。2、を別に示す。エイチ、ビーシー抗体はどれか。",
+      "say": "ビー型急性肝炎におけるエイチ、ビーエス抗原、エイチ、ビーエス抗体、エイチ、ビーイー抗原、エイチ、ビーイー抗体、エイチ、ビーシー抗体の推移、別冊2番を別に示す。エイチ、ビーシー抗体はどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -141,7 +141,7 @@
       "id": "q12.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "ビー型急性肝炎について、当てはまるものを1つ選んでください。",
+      "say": "エイチ、ビーシー抗体を1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -310,7 +310,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q12.reason1": 0,
+        "q12.reason2": 1,
+        "q12.reason3": 2,
+        "q12.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -325,8 +330,7 @@
           "Eは抗原が消失した後に遅れて上がるHBs抗体の曲線です"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -338,7 +342,7 @@
     {
       "literal": "HB",
       "meaning": "英字・識別記号",
-      "reading": "エイチ、ビー"
+      "reading": "エイチビー"
     },
     {
       "literal": "N",

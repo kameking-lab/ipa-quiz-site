@@ -35,7 +35,7 @@
     "question_official_label": "11"
   },
   "ask": {
-    "text": "一次救命措置について、誤っているものを1つ選んでください。",
+    "text": "一次救命措置において、胸骨圧迫前に行うべきこととして誤っているものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -121,7 +121,7 @@
       "id": "q11.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "一次救命措置について、誤っているものを1つ選んでください。",
+      "say": "一次救命措置において、胸骨圧迫前に行うべきこととして誤っているものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q11.reveal1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は、5番、対光反射の確認。",
+      "say": "選ぶ答えは、5番。この記述が、設問で問われている誤りです。誤っているものを選ぶ問題です。該当する記述は、「対光反射の確認」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "q11.reason1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、対光反射の確認という内容でした。対光反射を調べるために胸骨圧迫の開始を遅らせません。",
+      "say": "5番は、対光反射の確認という内容でした。この記述は誤りです。対光反射を調べるために胸骨圧迫の開始を遅らせません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q11.reason1": 0,
+        "q11.reason2": 1,
+        "q11.reason3": 2,
+        "q11.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,15 +310,14 @@
           "普段どおりの呼吸があるかを確認し、判断に迷う場合も胸骨圧迫を開始します"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "AED",
       "meaning": "英字・識別記号",
-      "reading": "エー、イー、ディー"
+      "reading": "エーイーディー"
     }
   ],
   "evidence": [

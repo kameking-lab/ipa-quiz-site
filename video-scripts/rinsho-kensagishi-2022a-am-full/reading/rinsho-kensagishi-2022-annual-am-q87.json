@@ -35,7 +35,7 @@
     "question_official_label": "87"
   },
   "ask": {
-    "text": "シー、エイチ50について、当てはまるものを1つ選んでください。",
+    "text": "シー、エイチ、添え字50、が高値を示す疾患を1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -99,7 +99,7 @@
       "id": "q87.choice4",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。全身性エリテマトーデス、エス、エル、イー。",
+      "say": "4番。全身性エリテマトーデス、エスエルイー。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -110,7 +110,7 @@
       "id": "q87.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。膜性増殖性糸球体腎炎、エム、ピー、ジー、エヌ。",
+      "say": "5番。膜性増殖性糸球体腎炎、エムピージーエヌ。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q87.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "シー、エイチ50について、当てはまるものを1つ選んでください。",
+      "say": "シー、エイチ、添え字50、が高値を示す疾患を1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -178,7 +178,7 @@
       "id": "q87.reason4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、全身性エリテマトーデス、エス、エル、イーという内容でした。活動性のエス、エル、イーでは免疫複合体に伴う補体消費で低値を示すことがあります。",
+      "say": "4番は、全身性エリテマトーデス、エスエルイーという内容でした。活動性のエスエルイーでは免疫複合体に伴う補体消費で低値を示すことがあります。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -190,7 +190,7 @@
       "id": "q87.reason5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、膜性増殖性糸球体腎炎、エム、ピー、ジー、エヌという内容でした。補体が消費され低補体血症を示すことがあります。",
+      "say": "5番は、膜性増殖性糸球体腎炎、エムピージーエヌという内容でした。補体が消費され低補体血症を示すことがあります。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q87.reason1": 0,
+        "q87.reason2": 1,
+        "q87.reason3": 2,
+        "q87.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "補体が消費され低補体血症を示すことがあります"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -318,17 +322,17 @@
     {
       "literal": "CH",
       "meaning": "英字・識別記号",
-      "reading": "シー、エイチ"
+      "reading": "シーエイチ"
     },
     {
       "literal": "SLE",
-      "meaning": "英字・識別記号",
-      "reading": "エス、エル、イー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エスエルイー"
     },
     {
       "literal": "MPGN",
-      "meaning": "英字・識別記号",
-      "reading": "エム、ピー、ジー、エヌ"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エムピージーエヌ"
     },
     {
       "literal": "C",

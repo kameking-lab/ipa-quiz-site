@@ -35,7 +35,7 @@
     "question_official_label": "41"
   },
   "ask": {
-    "text": "ディー、エヌ、エーについて、当てはまるものを1つ選んでください。",
+    "text": "DNAを含む細胞内小器官はどれですか。1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -44,7 +44,7 @@
       "id": "q41.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問41。ディー、エヌ、エー。",
+      "say": "問41。ディーエヌエー。",
       "transform_codes": [
         "label"
       ],
@@ -54,7 +54,7 @@
       "id": "q41.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "ディー、エヌ、エーを含む細胞内小器官はどれか。",
+      "say": "ディーエヌエーを含む細胞内小器官はどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -121,7 +121,7 @@
       "id": "q41.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "ディー、エヌ、エーについて、当てはまるものを1つ選んでください。",
+      "say": "ディーエヌエーを含む細胞内小器官はどれですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -154,7 +154,7 @@
       "id": "q41.reason2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、小胞体という内容でした。小胞体には独自のディー、エヌ、エーはありません。",
+      "say": "1番は、小胞体という内容でした。小胞体には独自のディーエヌエーはありません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q41.reason1": 0,
+        "q41.reason2": 1,
+        "q41.reason3": 2,
+        "q41.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,15 +310,14 @@
           "ペルオキシソームのタンパク質は核ゲノムにコードされています"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "DNA",
-      "meaning": "英字・識別記号",
-      "reading": "ディー、エヌ、エー"
+      "meaning": "遺伝情報を記録する物質",
+      "reading": "ディーエヌエー"
     },
     {
       "literal": "・",
@@ -323,7 +327,7 @@
     {
       "literal": "RNA",
       "meaning": "英字・識別記号",
-      "reading": "アール、エヌ、エー"
+      "reading": "アールエヌエー"
     }
   ],
   "evidence": [

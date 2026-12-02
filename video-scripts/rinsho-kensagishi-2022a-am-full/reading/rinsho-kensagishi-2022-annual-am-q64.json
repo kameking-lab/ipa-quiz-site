@@ -35,7 +35,7 @@
     "question_official_label": "64"
   },
   "ask": {
-    "text": "末梢血について、当てはまるものを1つ選んでください。",
+    "text": "末梢血のMay-Giemsa染色標本アンペア、及びペルオキシダーゼ染色標本ビー。考えられるものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -64,7 +64,7 @@
       "id": "q64.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "末梢血のエムay、ジーiemsa染色標本、別冊エヌオー。12アンペア、及びペルオキシダーゼ染色標本、別冊エヌオー。12ビー、を別に示す。考えられるのはどれか。",
+      "say": "末梢血のメイギムザ染色標本、別冊12番のエー、及びペルオキシダーゼ染色標本、別冊12番のビーを別に示す。考えられるのはどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -76,7 +76,7 @@
       "id": "q64.figure_overview1",
       "role": "figure_overview",
       "source_ref": "figure-1",
-      "say": "エヌオー。12アンペアは赤血球に囲まれた大きい紫色の幼若細胞。エヌオー。12 ビーはペルオキシダーゼ染色で同様の細胞の細胞質に褐色の顆粒が見える。",
+      "say": "別冊12番のエーは赤血球に囲まれた大きい紫色の幼若細胞。別冊12番のビーはペルオキシダーゼ染色で同様の細胞の細胞質に褐色の顆粒が見える。",
       "transform_codes": [
         "figure"
       ],
@@ -141,7 +141,7 @@
       "id": "q64.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "末梢血について、当てはまるものを1つ選んでください。",
+      "say": "末梢血のメイギムザ染色標本アンペア、及びペルオキシダーゼ染色標本ビー。考えられるものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -310,7 +310,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q64.reason1": 0,
+        "q64.reason2": 1,
+        "q64.reason3": 2,
+        "q64.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -325,8 +330,7 @@
           "IgMを産生するリンパ形質細胞性の腫瘍です"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -364,6 +368,21 @@
       "literal": "I",
       "meaning": "英字・識別記号",
       "reading": "アイ"
+    },
+    {
+      "literal": "May-Giemsa",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "メイ、ギムザ"
+    },
+    {
+      "literal": "Giemsa",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "ギムザ"
+    },
+    {
+      "literal": "May",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "メイ"
     }
   ],
   "figures": [

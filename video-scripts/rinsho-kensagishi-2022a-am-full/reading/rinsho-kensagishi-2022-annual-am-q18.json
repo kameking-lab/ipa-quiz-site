@@ -35,7 +35,7 @@
     "question_official_label": "18"
   },
   "ask": {
-    "text": "クロージングボリューム測定について、当てはまるものを1つ選んでください。",
+    "text": "クロージングボリュームはどれですか。1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -64,7 +64,7 @@
       "id": "q18.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "クロージングボリューム測定における単一窒素呼出曲線、別冊エヌオー。4、を別に示す。クロージングボリュームはどれか。",
+      "say": "クロージングボリューム測定における単一窒素呼出曲線、別冊4番を別に示す。クロージングボリュームはどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -141,7 +141,7 @@
       "id": "q18.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "クロージングボリューム測定について、当てはまるものを1つ選んでください。",
+      "say": "クロージングボリュームはどれですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -310,7 +310,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q18.reason1": 0,
+        "q18.reason2": 1,
+        "q18.reason3": 2,
+        "q18.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -325,8 +330,7 @@
           "5は閉鎖が始まる手前の区間も含んでいます"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [

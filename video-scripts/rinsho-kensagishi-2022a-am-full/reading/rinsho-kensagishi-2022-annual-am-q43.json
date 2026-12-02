@@ -35,7 +35,7 @@
     "question_official_label": "43"
   },
   "ask": {
-    "text": "消化管から分泌されないについて、分泌されないものを1つ選んでください。",
+    "text": "消化管から分泌されないものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -121,7 +121,7 @@
       "id": "q43.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "消化管から分泌されないについて、分泌されないものを1つ選んでください。",
+      "say": "消化管から分泌されないものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q43.reveal1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は、4番、カルシトニン。",
+      "say": "選ぶ答えは、4番。条件に当てはまらないものを選ぶ問題です。該当する記述は、「カルシトニン」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q43.reason1": 0,
+        "q43.reason2": 1,
+        "q43.reason3": 2,
+        "q43.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "コレシストキニンは主に小腸上部のI細胞から分泌されます"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -323,12 +327,12 @@
     {
       "literal": "GLP",
       "meaning": "英字・識別記号",
-      "reading": "ジー、エル、ピー"
+      "reading": "ジーエルピー"
     },
     {
       "literal": "GIP",
       "meaning": "英字・識別記号",
-      "reading": "ジー、アイ、ピー"
+      "reading": "ジーアイピー"
     },
     {
       "literal": "I",

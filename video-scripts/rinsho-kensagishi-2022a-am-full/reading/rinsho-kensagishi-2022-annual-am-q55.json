@@ -35,7 +35,7 @@
     "question_official_label": "55"
   },
   "ask": {
-    "text": "ティー細胞性リンパ腫について、当てはまるものを1つ選んでください。",
+    "text": "ティー細胞性リンパ腫はどれですか。1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -88,7 +88,7 @@
       "id": "q55.choice3",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。ビーurkittリンパ腫。",
+      "say": "3番。バーキットリンパ腫。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -99,7 +99,7 @@
       "id": "q55.choice4",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。エイチodgkinリンパ腫。",
+      "say": "4番。ホジキンリンパ腫。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q55.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "ティー細胞性リンパ腫について、当てはまるものを1つ選んでください。",
+      "say": "ティー細胞性リンパ腫はどれですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -166,7 +166,7 @@
       "id": "q55.reason3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ビーurkittリンパ腫という内容でした。成熟ビー細胞系のリンパ腫です。",
+      "say": "3番は、バーキットリンパ腫という内容でした。成熟ビー細胞系のリンパ腫です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -178,7 +178,7 @@
       "id": "q55.reason4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、エイチodgkinリンパ腫という内容でした。古典的エイチodgkinリンパ腫の腫瘍細胞は主にビー細胞由来です。",
+      "say": "4番は、ホジキンリンパ腫という内容でした。古典的ホジキンリンパ腫の腫瘍細胞は主にビー細胞由来です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q55.reason1": 0,
+        "q55.reason2": 1,
+        "q55.reason3": 2,
+        "q55.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "成熟B細胞系のリンパ腫です"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -324,6 +328,16 @@
       "literal": "H",
       "meaning": "英字・識別記号",
       "reading": "エイチ"
+    },
+    {
+      "literal": "Burkitt",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "バーキット"
+    },
+    {
+      "literal": "Hodgkin",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "ホジキン"
     }
   ],
   "evidence": [

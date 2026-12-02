@@ -35,7 +35,7 @@
     "question_official_label": "24"
   },
   "ask": {
-    "text": "生理学的検査について、当てはまるものを1つ選んでください。",
+    "text": "睡眠ステージ1から睡眠ステージ2に移行したと判断できる脳波の波形はどれですか。1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -121,7 +121,7 @@
       "id": "q24.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "生理学的検査について、当てはまるものを1つ選んでください。",
+      "say": "睡眠ステージ1から睡眠ステージ2に移行したと判断できる脳波の波形はどれですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q24.reason1": 0,
+        "q24.reason2": 1,
+        "q24.reason3": 2,
+        "q24.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "頂点鋭波はステージ1でも現れます"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [

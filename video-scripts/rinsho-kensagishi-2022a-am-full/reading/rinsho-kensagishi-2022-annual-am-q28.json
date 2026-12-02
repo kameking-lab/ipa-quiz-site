@@ -35,7 +35,7 @@
     "question_official_label": "28"
   },
   "ask": {
-    "text": "サーモグラフィ検査の注意点について、誤っているものを1つ選んでください。",
+    "text": "サーモグラフィ検査の注意点について誤っているものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -121,7 +121,7 @@
       "id": "q28.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "サーモグラフィ検査の注意点について、誤っているものを1つ選んでください。",
+      "say": "サーモグラフィ検査の注意点について誤っているものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q28.reveal1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は、4番、検査室の温度は20度程度に保つ。",
+      "say": "選ぶ答えは、4番。この記述が、設問で問われている誤りです。誤っているものを選ぶ問題です。該当する記述は、「検査室の温度は20度程度に保つ」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "q28.reason1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、検査室の温度は20度程度に保つという内容でした。20度程度では皮膚冷却の影響を受けます。この用途ではより温暖で安定した環境を設定します。",
+      "say": "4番は、検査室の温度は20度程度に保つという内容でした。この記述は誤りです。20度程度では皮膚冷却の影響を受けます。この用途ではより温暖で安定した環境を設定します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q28.reason1": 0,
+        "q28.reason2": 1,
+        "q28.reason3": 2,
+        "q28.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "室内環境に馴化して体表温が安定してから撮影します"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [

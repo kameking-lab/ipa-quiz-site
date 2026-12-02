@@ -35,7 +35,7 @@
     "question_official_label": "10"
   },
   "ask": {
-    "text": "遺伝性乳について、当てはまるものを1つ選んでください。",
+    "text": "遺伝性乳がん卵巣がん症候群、HBOCの原因遺伝子はどれですか。1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -54,7 +54,7 @@
       "id": "q10.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "遺伝性乳がん卵巣がん症候群、エイチ、ビー、オー、シー、の原因遺伝子はどれか。",
+      "say": "遺伝性乳がん卵巣がん症候群、エイチビーオーシーの原因遺伝子はどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -66,7 +66,7 @@
       "id": "q10.choice1",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。エー、ピー、シー。",
+      "say": "1番。エーピーシー。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q10.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "遺伝性乳について、当てはまるものを1つ選んでください。",
+      "say": "遺伝性乳がん卵巣がん症候群、エイチビーオーシーの原因遺伝子はどれですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -154,7 +154,7 @@
       "id": "q10.reason2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、エー、ピー、シーという内容でした。エー、ピー、シーは家族性大腸腺腫症に関連する遺伝子です。",
+      "say": "1番は、エーピーシーという内容でした。エーピーシーは家族性大腸腺腫症に関連する遺伝子です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q10.reason1": 0,
+        "q10.reason2": 1,
+        "q10.reason3": 2,
+        "q10.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,35 +310,34 @@
           "MSH2はDNAミスマッチ修復に関わり、リンチ症候群の原因遺伝子の1つです"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "HBOC",
-      "meaning": "英字・識別記号",
-      "reading": "エイチ、ビー、オー、シー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エイチビーオーシー"
     },
     {
       "literal": "APC",
-      "meaning": "英字・識別記号",
-      "reading": "エー、ピー、シー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エーピーシー"
     },
     {
       "literal": "RB",
       "meaning": "英字・識別記号",
-      "reading": "アール、ビー"
+      "reading": "アールビー"
     },
     {
       "literal": "MEN",
       "meaning": "英字・識別記号",
-      "reading": "エム、イー、エヌ"
+      "reading": "エムイーエヌ"
     },
     {
       "literal": "MSH",
       "meaning": "英字・識別記号",
-      "reading": "エム、エス、エイチ"
+      "reading": "エムエスエイチ"
     },
     {
       "literal": "1/2",
@@ -343,12 +347,12 @@
     {
       "literal": "BRCA",
       "meaning": "英字・識別記号",
-      "reading": "ビー、アール、シー、エー"
+      "reading": "ビーアールシーエー"
     },
     {
       "literal": "DNA",
       "meaning": "英字・識別記号",
-      "reading": "ディー、エヌ、エー"
+      "reading": "ディーエヌエー"
     }
   ],
   "evidence": [

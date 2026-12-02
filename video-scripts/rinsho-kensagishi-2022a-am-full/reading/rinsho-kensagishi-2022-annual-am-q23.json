@@ -35,7 +35,7 @@
     "question_official_label": "23"
   },
   "ask": {
-    "text": "64歳について、当てはまるものを1つ選んでください。",
+    "text": "家族に最近ぼーっとしていることが多いと指摘され受診した。所見を1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -44,7 +44,7 @@
       "id": "q23.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問23。64歳。",
+      "say": "問23。家族に最近ぼーっ。",
       "transform_codes": [
         "label"
       ],
@@ -64,7 +64,7 @@
       "id": "q23.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "64歳の男性。家族に最近ぼーっとしていることが多いと指摘され受診した。脳波、別冊エヌオー。6、を別に示す。所見はどれか。",
+      "say": "64歳の男性。家族に最近ぼーっとしていることが多いと指摘され受診した。脳波、別冊6番を別に示す。所見はどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -141,7 +141,7 @@
       "id": "q23.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "64歳について、当てはまるものを1つ選んでください。",
+      "say": "家族に最近ぼーっとしていることが多いと指摘され受診した。所見を1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -290,7 +290,7 @@
         "q23.reason4"
       ],
       "kind": "compare",
-      "title": "64歳",
+      "title": "家族に最近ぼーっ",
       "rows": [
         [
           "1番",
@@ -310,7 +310,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q23.reason1": 0,
+        "q23.reason2": 1,
+        "q23.reason3": 2,
+        "q23.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -318,15 +323,14 @@
         "q23.summary1"
       ],
       "kind": "compare",
-      "title": "64歳",
+      "title": "家族に最近ぼーっ",
       "rows": [
         [
           "5番",
           "周期性同期性放電では、ほぼ一定の間隔で放電が繰り返されます"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -338,7 +342,7 @@
     {
       "literal": "ECG",
       "meaning": "英字・識別記号",
-      "reading": "イー、シー、ジー"
+      "reading": "イーシージー"
     },
     {
       "literal": " Hz",

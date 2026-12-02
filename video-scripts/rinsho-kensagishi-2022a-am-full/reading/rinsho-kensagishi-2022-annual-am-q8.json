@@ -35,7 +35,7 @@
     "question_official_label": "8"
   },
   "ask": {
-    "text": "マラリア患者について、当てはまるものを1つ選んでください。",
+    "text": "マラリア患者の血液塗抹標本のGiemsa染色に適するバッファーのピーエイチはどれですか。1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -54,7 +54,7 @@
       "id": "q8.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "マラリア患者の血液塗抹標本のジーiemsa染色に適するバッファーのピーエイチはどれか。",
+      "say": "マラリア患者の血液塗抹標本のギムザ染色に適するバッファーのピーエイチはどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -121,7 +121,7 @@
       "id": "q8.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "マラリア患者について、当てはまるものを1つ選んでください。",
+      "say": "マラリア患者の血液塗抹標本のギムザ染色に適するバッファーのピーエイチはどれですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q8.reason1": 0,
+        "q8.reason2": 1,
+        "q8.reason3": 2,
+        "q8.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "8.6は、この診断用に示される範囲よりアルカリ側です"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -324,6 +328,11 @@
       "literal": "・",
       "meaning": "式・約物・記号の読み",
       "reading": "、"
+    },
+    {
+      "literal": "Giemsa",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ギムザ"
     }
   ],
   "evidence": [

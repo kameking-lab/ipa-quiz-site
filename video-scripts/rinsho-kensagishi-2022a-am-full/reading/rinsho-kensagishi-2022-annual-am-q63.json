@@ -35,7 +35,7 @@
     "question_official_label": "63"
   },
   "ask": {
-    "text": "血管拡張作用について、当てはまるものを1つ選んでください。",
+    "text": "血管拡張作用をもつものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -110,7 +110,7 @@
       "id": "q63.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。アデノシン二リン酸、エー、ディー、ピー。",
+      "say": "5番。アデノシン二リン酸、エーディーピー。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q63.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "血管拡張作用について、当てはまるものを1つ選んでください。",
+      "say": "血管拡張作用をもつものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -190,7 +190,7 @@
       "id": "q63.reason5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、アデノシン二リン酸、エー、ディー、ピーという内容でした。エー、ディー、ピーは血小板受容体を介して凝集を促す代表的な物質です。",
+      "say": "5番は、アデノシン二リン酸、エーディーピーという内容でした。エーディーピーは血小板受容体を介して凝集を促す代表的な物質です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q63.reason1": 0,
+        "q63.reason2": 1,
+        "q63.reason3": 2,
+        "q63.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "ADPは血小板受容体を介して凝集を促す代表的な物質です"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -317,8 +321,8 @@
     },
     {
       "literal": "ADP",
-      "meaning": "英字・識別記号",
-      "reading": "エー、ディー、ピー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エーディーピー"
     },
     {
       "literal": "₂",

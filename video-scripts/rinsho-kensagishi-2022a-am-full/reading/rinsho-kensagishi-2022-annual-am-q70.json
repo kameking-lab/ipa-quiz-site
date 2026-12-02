@@ -35,7 +35,7 @@
     "question_official_label": "70"
   },
   "ask": {
-    "text": "ベータ、ラクタム系抗菌薬でないについて、でないものを1つ選んでください。",
+    "text": "ベータ、ラクタム系抗菌薬でないものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -121,7 +121,7 @@
       "id": "q70.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "ベータ、ラクタム系抗菌薬でないについて、でないものを1つ選んでください。",
+      "say": "ベータ、ラクタム系抗菌薬でないものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q70.reveal1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は、5番、レボフロキサシン。",
+      "say": "選ぶ答えは、5番。条件に当てはまらないものを選ぶ問題です。該当する記述は、「レボフロキサシン」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q70.reason1": 0,
+        "q70.reason2": 1,
+        "q70.reason3": 2,
+        "q70.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "セフェム系のβ-ラクタム薬です"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -318,12 +322,12 @@
     {
       "literal": "DNA",
       "meaning": "英字・識別記号",
-      "reading": "ディー、エヌ、エー"
+      "reading": "ディーエヌエー"
     },
     {
       "literal": "IV",
       "meaning": "英字・識別記号",
-      "reading": "アイ、ブイ"
+      "reading": "アイブイ"
     }
   ],
   "evidence": [

@@ -35,7 +35,7 @@
     "question_official_label": "15"
   },
   "ask": {
-    "text": "ビタミン欠乏症について、当てはまるものを1つ選んでください。",
+    "text": "ビタミン欠乏症について正しいものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -110,7 +110,7 @@
       "id": "q15.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。ビタミンイー欠乏でダブリューernicke脳症になる。",
+      "say": "5番。ビタミンイー欠乏でウェルニッケ脳症になる。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q15.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "ビタミン欠乏症について、当てはまるものを1つ選んでください。",
+      "say": "ビタミン欠乏症について正しいものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -190,7 +190,7 @@
       "id": "q15.reason5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、ビタミンイー欠乏でダブリューernicke脳症になるという内容でした。ダブリューernicke脳症は、主にビタミンビー1の欠乏によります。",
+      "say": "5番は、ビタミンイー欠乏でウェルニッケ脳症になるという内容でした。ウェルニッケ脳症は、主にビタミンビー1の欠乏によります。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q15.reason1": 0,
+        "q15.reason2": 1,
+        "q15.reason3": 2,
+        "q15.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "Wernicke脳症は、主にビタミンB1の欠乏によります"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -339,6 +343,11 @@
       "literal": "W",
       "meaning": "英字・識別記号",
       "reading": "ダブリュー"
+    },
+    {
+      "literal": "Wernicke",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "ウェルニッケ"
     }
   ],
   "evidence": [

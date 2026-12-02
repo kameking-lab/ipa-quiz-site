@@ -35,7 +35,7 @@
     "question_official_label": "6"
   },
   "ask": {
-    "text": "化膿性髄膜炎について、誤っているものを1つ選んでください。",
+    "text": "化膿性髄膜炎を疑う髄液所見として誤っているものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -77,7 +77,7 @@
       "id": "q6.choice2",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。エル、ディーの上昇。",
+      "say": "2番。エルディーの上昇。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q6.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "化膿性髄膜炎について、誤っているものを1つ選んでください。",
+      "say": "化膿性髄膜炎を疑う髄液所見として誤っているものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q6.reveal1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は、5番、髄液糖スラッシュ血糖比の上昇。",
+      "say": "選ぶ答えは、5番。この記述が、設問で問われている誤りです。誤っているものを選ぶ問題です。該当する記述は、「髄液糖スラッシュ血糖比の上昇」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "q6.reason1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、髄液糖スラッシュ血糖比の上昇という内容でした。髄液糖は血糖に比べて低くなりやすく、比は低下方向です。",
+      "say": "5番は、髄液糖スラッシュ血糖比の上昇という内容でした。この記述は誤りです。髄液糖は血糖に比べて低くなりやすく、比は低下方向です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -166,7 +166,7 @@
       "id": "q6.reason3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、エル、ディーの上昇という内容でした。炎症に伴って髄液中の乳酸脱水素酵素、エル、ディー、が上昇し得ます。",
+      "say": "2番は、エルディーの上昇という内容でした。炎症に伴って髄液中の乳酸脱水素酵素、エルディー、が上昇し得ます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q6.reason1": 0,
+        "q6.reason2": 1,
+        "q6.reason3": 2,
+        "q6.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,15 +310,14 @@
           "細菌性の化膿性炎症では好中球などの多形核球が主体になりやすくなります"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "LD",
-      "meaning": "英字・識別記号",
-      "reading": "エル、ディー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エルディー"
     },
     {
       "literal": "/",

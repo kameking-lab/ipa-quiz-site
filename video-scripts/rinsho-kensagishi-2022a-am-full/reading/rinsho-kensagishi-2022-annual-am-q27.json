@@ -35,7 +35,7 @@
     "question_official_label": "27"
   },
   "ask": {
-    "text": "生理学的検査について、実施しないものを1つ選んでください。",
+    "text": "深部静脈血栓症に対する下肢静脈超音波検査で実施しないものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -110,7 +110,7 @@
       "id": "q27.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。ブイalsalva法、呼吸法。",
+      "say": "5番。バルサルバ法、呼吸法。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q27.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "生理学的検査について、実施しないものを1つ選んでください。",
+      "say": "深部静脈血栓症に対する下肢静脈超音波検査で実施しないものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q27.reveal1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は、3番、寒冷負荷。",
+      "say": "選ぶ答えは、3番。条件に当てはまらないものを選ぶ問題です。該当する記述は、「寒冷負荷」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -190,7 +190,7 @@
       "id": "q27.reason5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、ブイalsalva法、呼吸法という内容でした。呼吸や腹圧に対する静脈血流の変化を観察できます。",
+      "say": "5番は、バルサルバ法、呼吸法という内容でした。呼吸や腹圧に対する静脈血流の変化を観察できます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q27.reason1": 0,
+        "q27.reason2": 1,
+        "q27.reason3": 2,
+        "q27.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "呼吸や腹圧に対する静脈血流の変化を観察できます"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -314,6 +318,11 @@
       "literal": "V",
       "meaning": "英字・識別記号",
       "reading": "ブイ"
+    },
+    {
+      "literal": "Valsalva",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "バルサルバ"
     }
   ],
   "evidence": [

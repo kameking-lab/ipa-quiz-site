@@ -35,7 +35,7 @@
     "question_official_label": "30"
   },
   "ask": {
-    "text": "糖尿病について、用いられないものを1つ選んでください。",
+    "text": "糖尿病の診断で糖尿病型の判定に用いられないものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -121,7 +121,7 @@
       "id": "q30.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "糖尿病について、用いられないものを1つ選んでください。",
+      "say": "糖尿病の診断で糖尿病型の判定に用いられないものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q30.reveal1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は、4番、グリコアルブミン。",
+      "say": "選ぶ答えは、4番。条件に当てはまらないものを選ぶ問題です。該当する記述は、「グリコアルブミン」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q30.reason1": 0,
+        "q30.reason2": 1,
+        "q30.reason3": 2,
+        "q30.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "標準量を負荷した2時間後の血糖値は判定に使われます"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [

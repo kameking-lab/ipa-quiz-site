@@ -35,7 +35,7 @@
     "question_official_label": "13"
   },
   "ask": {
-    "text": "腎前性急性腎不全について、当てはまるものを1つ選んでください。",
+    "text": "腎前性急性腎不全の原因になるものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -110,7 +110,7 @@
       "id": "q13.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。全身性エリテマトーデス、エス、エル、イー。",
+      "say": "5番。全身性エリテマトーデス、エスエルイー。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q13.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "腎前性急性腎不全について、当てはまるものを1つ選んでください。",
+      "say": "腎前性急性腎不全の原因になるものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -190,7 +190,7 @@
       "id": "q13.reason5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、全身性エリテマトーデス、エス、エル、イーという内容でした。エス、エル、イーに伴うループス腎炎は、免疫反応による腎実質の障害です。",
+      "say": "5番は、全身性エリテマトーデス、エスエルイーという内容でした。エスエルイーに伴うループス腎炎は、免疫反応による腎実質の障害です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q13.reason1": 0,
+        "q13.reason2": 1,
+        "q13.reason3": 2,
+        "q13.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,15 +310,14 @@
           "SLEに伴うループス腎炎は、免疫反応による腎実質の障害です"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "SLE",
-      "meaning": "英字・識別記号",
-      "reading": "エス、エル、イー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エスエルイー"
     }
   ],
   "evidence": [

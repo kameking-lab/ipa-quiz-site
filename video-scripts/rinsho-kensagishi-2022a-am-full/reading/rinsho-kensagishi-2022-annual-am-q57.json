@@ -35,7 +35,7 @@
     "question_official_label": "57"
   },
   "ask": {
-    "text": "病理解剖について、誤っているものを1つ選んでください。",
+    "text": "病理解剖の感染対策で誤っているものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -121,7 +121,7 @@
       "id": "q57.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "病理解剖について、誤っているものを1つ選んでください。",
+      "say": "病理解剖の感染対策で誤っているものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q57.reveal1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は、1番、陽圧式空調。",
+      "say": "選ぶ答えは、1番。この記述が、設問で問われている誤りです。誤っているものを選ぶ問題です。該当する記述は、「陽圧式空調」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "q57.reason1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、陽圧式空調という内容でした。陽圧ではドアの隙間などから周囲へ空気が流れます。",
+      "say": "1番は、陽圧式空調という内容でした。この記述は誤りです。陽圧ではドアの隙間などから周囲へ空気が流れます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q57.reason1": 0,
+        "q57.reason2": 1,
+        "q57.reason3": 2,
+        "q57.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "既往などから曝露リスクを評価し、防護に反映します"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [

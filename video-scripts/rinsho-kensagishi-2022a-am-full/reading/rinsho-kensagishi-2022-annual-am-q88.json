@@ -35,7 +35,7 @@
     "question_official_label": "88"
   },
   "ask": {
-    "text": "輸血用血液製剤について、誤っているものを1つ選んでください。",
+    "text": "輸血用血液製剤について誤っているものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -121,7 +121,7 @@
       "id": "q88.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "輸血用血液製剤について、誤っているものを1つ選んでください。",
+      "say": "輸血用血液製剤について誤っているものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q88.reveal1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は、3番、濃厚血小板の有効期限は採血後7日間である。",
+      "say": "選ぶ答えは、3番。この記述が、設問で問われている誤りです。誤っているものを選ぶ問題です。該当する記述は、「濃厚血小板の有効期限は採血後7日間である」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "q88.reason1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、濃厚血小板の有効期限は採血後7日間であるという内容でした。出題当時の濃厚血小板の有効期間は採血後4日間です。",
+      "say": "3番は、濃厚血小板の有効期限は採血後7日間であるという内容でした。この記述は誤りです。出題当時の濃厚血小板の有効期間は採血後4日間です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q88.reason1": 0,
+        "q88.reason2": 1,
+        "q88.reason3": 2,
+        "q88.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "日本赤十字社の洗浄赤血球液の有効期間は製造後48時間です"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [

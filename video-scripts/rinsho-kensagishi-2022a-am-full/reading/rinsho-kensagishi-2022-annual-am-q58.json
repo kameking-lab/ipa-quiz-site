@@ -35,7 +35,7 @@
     "question_official_label": "58"
   },
   "ask": {
-    "text": "子宮頸部擦過細胞診検査について、当てはまるものを1つ選んでください。",
+    "text": "子宮頸部擦過細胞診検査のPapanicolaou染色標本。この細胞に関連の深い病原体はどれですか。1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -64,7 +64,7 @@
       "id": "q58.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "子宮頸部擦過細胞診検査のピーapanicolaou染色標本、別冊エヌオー。10、を別に示す。この細胞に関連の深い病原体はどれか。",
+      "say": "子宮頸部擦過細胞診検査のパパニコロウ染色標本、別冊10番を別に示す。この細胞に関連の深い病原体はどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -141,7 +141,7 @@
       "id": "q58.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "子宮頸部擦過細胞診検査について、当てはまるものを1つ選んでください。",
+      "say": "子宮頸部擦過細胞診検査のパパニコロウ染色標本。この細胞に関連の深い病原体はどれですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -310,7 +310,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q58.reason1": 0,
+        "q58.reason2": 1,
+        "q58.reason3": 2,
+        "q58.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -325,8 +330,7 @@
           "単純ヘルペスでは多核化、核の鋳型状配列、すりガラス状の核などに注目します"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -339,6 +343,11 @@
       "literal": "N",
       "meaning": "英字・識別記号",
       "reading": "エヌ"
+    },
+    {
+      "literal": "Papanicolaou",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "パパニコロウ"
     }
   ],
   "figures": [
