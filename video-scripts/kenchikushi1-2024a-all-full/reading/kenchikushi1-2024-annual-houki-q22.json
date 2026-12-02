@@ -1,0 +1,298 @@
+{
+  "question_id": "kenchikushi1-2024-annual-houki-q22",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2024-1st-gakka3.pdf#page=13",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2024-1st-gokakukijun.pdf#page=1",
+    "law_reference_date": "2024-01-01"
+  },
+  "original": {
+    "prompt": "建築士事務所の開設者に係る「工事監理」に関する次の記述のうち、建築士法上、誤っているものはどれか。",
+    "conditions": [
+      "法令基準日：2024年1月1日。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "建築士事務所の開設者は、工事監理の業務に関し生じた損害を賠償するために必要な金額を担保するための保険契約の締結その他の措置を講ずるよう努めなければならない。"
+      },
+      {
+        "label_official": "2",
+        "text": "建築士事務所の開設者は、工事監理の実績を含む「設計等の業務に関する報告書」を都道府県知事に事業年度ごとに提出しなかった場合、30 万円以下の罰金に処せられる。"
+      },
+      {
+        "label_official": "3",
+        "text": "建築士事務所の開設者は、建築物の新築工事に係る工事監理の業務について、延べ面積が300 m²以下の建築物であれば、委託者の許諾を得たうえで、一括して他の建築士事務所の開設者に委託することができる。"
+      },
+      {
+        "label_official": "4",
+        "text": "建築士事務所の開設者は、その建築士事務所の業務に関する工事監理報告書を、作成した日から起算して5年間保存しなければならない。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "建築士法について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q22.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。建築士事務所の開設者。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "法令基準日、2024年1月1日。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築士事務所の開設者に係る、工事監理、に関する次の記述のうち、建築士法上、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。建築士事務所の開設者は、工事監理の業務に関し生じた損害を賠償するために必要な金額を担保するための保険契約の締結その他の措置を講ずるよう努めなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q22.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。建築士事務所の開設者は、工事監理の実績を含む、設計等の業務に関する報告書、を都道府県知事に事業年度ごとに提出しなかった場合、30 万円以下の罰金に処せられる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q22.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。建築士事務所の開設者は、建築物の新築工事に係る工事監理の業務について、延べ面積が300 平方メートル以下の建築物であれば、委託者の許諾を得たうえで、一括して他の建築士事務所の開設者に委託することができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q22.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。建築士事務所の開設者は、その建築士事務所の業務に関する工事監理報告書を、作成した日から起算して5年間保存しなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q22.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築士法について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。その建築士事務所の業務に関する工事監理報告書を、作成した日から起算して5年間保存しなければならない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q22.10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、その建築士事務所の業務に関する工事監理報告書を、作成した日から起算して5年間保存しなければならない、という内容でした。工事監理報告書の保存期間は所定の図書として15年。別に定められる保存期間と取り違えない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q22.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、工事監理の業務に関し生じた損害を賠償するために必要な金額を担保するための保険契約の締結その他の措置を講ずるよう努めなければならない、という内容でした。業務に伴う賠償に備える保険等は、建築士法第24条の9により開設者に講ずるよう求められる措置です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q22.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、工事監理の実績を含む、設計等の業務に関する報告書、を都道府県知事に事業年度ごとに提出しなかった場合、という内容でした。事業年度ごとの業務報告書は工事監理の実績を含む。都道府県知事への提出を怠ると罰則の対象になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q22.13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、委託者の許諾を得たうえで、一括して他の建築士事務所の開設者に委託することができる、という内容でした。第24条の3による一括再委託の禁止は延べ面積300 平方メートルを超える新築が対象。300 平方メートル以下で委託者が許諾し、他の事務所の開設者に委託する場合は該当しない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q22.14",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "別に定められる保存期間と取り違えない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "工事監理の業務に関し生じた損害を賠償するために必要な金額を担保するための保険契約の締結その他の措置を講ずるよう努めなければならない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q22.11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "工事監理の実績を含む「設計等の業務に関する報告書」を都道府県知事に事業年度ごとに提出しなかった場合",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q22.12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "委託者の許諾を得たうえで、一括して他の建築士事務所の開設者に委託することができる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q22.13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "その建築士事務所の業務に関する工事監理報告書を、作成した日から起算して5年間保存しなければならない",
+      "error_span": "その建築士事務所の業務に関する工事監理報告書を、作成した日から起算して5年間保存しなければならない",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q22.10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": ":",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "「",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "²",
+      "meaning": "指数",
+      "reading": "の2乗"
+    },
+    {
+      "literal": "mの2乗",
+      "meaning": "単位",
+      "reading": "平方メートル"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "建築士事務所の開設者の根拠",
+      "source": "https://laws.e-gov.go.jp/document?lawid=325AC1000000202_20220617_504AC0000000069"
+    },
+    {
+      "claim": "建築士事務所の開設者の根拠",
+      "source": "https://laws.e-gov.go.jp/document?lawid=325M50004000038_20231228_505M60000800098"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q22.10",
+      "kind": "compare",
+      "title": "建築士事務所の開設者",
+      "rows": [],
+      "error_span": "その建築士事務所の業務に関する工事監理報告書を、作成した日から起算して5年間保存しなければならない",
+      "caption": "工事監理報告書の保存期間は所定の図書として15年"
+    }
+  ]
+}

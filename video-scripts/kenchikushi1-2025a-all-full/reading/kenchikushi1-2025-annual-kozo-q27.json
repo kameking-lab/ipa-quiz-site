@@ -1,0 +1,330 @@
+{
+  "question_id": "kenchikushi1-2025-annual-kozo-q27",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2025-1st-gakka4_5.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2025-1st-gokakukijun.pdf",
+    "law_reference_date": "2025-01-01"
+  },
+  "original": {
+    "prompt": "木材及び木質系材料に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [
+      "法令は出題時点に基づく。指定された省エネ関連改正法令（令和4年法律第69号・令和6年政令第172号・令和6年国土交通省令第68号）については2025-04-01現在の施行規定を適用する例外あり。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "木材を常時湿潤状態にある部分に使用する場合、繊維方向の許容応力度は、所定の割合で減じた数値とする。"
+      },
+      {
+        "label_official": "2",
+        "text": "繊維方向のせん断に対する許容応力度は、一般に、同樹種であれば、構造用製材より構造用集成材のほうが大きい。"
+      },
+      {
+        "label_official": "3",
+        "text": "木材の繊維方向の短期許容応力度は、積雪時の構造計算以外の場合、長期許容応力度の２倍と定められている。"
+      },
+      {
+        "label_official": "4",
+        "text": "製材の日本農林規格において、機械等級区分構造用製材は、構造用製材のうち、人工乾燥処理を施した材のヤング係数を機械によって測定し、等級区分したものである。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "木材及び木質系材料について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q27.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問27。木材及び木質系材料。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q27.02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "法令は出題時点に基づく。指定された省エネ関連改正法令、令和4年法律第69号、令和6年政令第172号、令和6年国土交通省令第68号、については2025 引く 04 引く 01現在の施行規定を適用する例外あり。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q27.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "木材及び木質系材料に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q27.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。木材を常時湿潤状態にある部分に使用する場合、繊維方向の許容応力度は、所定の割合で減じた数値とする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q27.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。繊維方向のせん断に対する許容応力度は、一般に、同樹種であれば、構造用製材より構造用集成材のほうが大きい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q27.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。木材の繊維方向の短期許容応力度は、積雪時の構造計算以外の場合、長期許容応力度の2倍と定められている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q27.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。製材の日本農林規格において、機械等級区分構造用製材は、構造用製材のうち、人工乾燥処理を施した材のヤング係数を機械によって測定し、等級区分したものである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q27.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "木材及び木質系材料について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q27.09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。木材の繊維方向の短期許容応力度は、積雪時の構造計算以外の場合、長期許容応力度の2倍と定められている。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q27.10",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "ここでいう応力度は、断面の単位面積にかかる力です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q27.11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、木材の繊維方向の短期許容応力度は、積雪時の構造計算以外の場合、長期許容応力度の2倍と定められている、という内容でした。通常の長期許容応力度は1.1エフ 割る 3、短期は2エフ 割る 3であり、比は1分の2.1。単純に長期の2倍と定められているのではない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q27.12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、木材を常時湿潤状態にある部分に使用する場合、繊維方向の許容応力度は、所定の割合で減じた数値とする、という内容でした。湿潤状態の木材は強度等が低下するため、繊維方向の許容応力度を所定の係数で低減する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q27.13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、繊維方向のせん断に対する許容応力度は、一般に、同樹種であれば、構造用製材より構造用集成材のほうが大きい、という内容でした。同樹種の構造用集成材は、一般に構造用製材より大きい繊維方向の許容せん断応力度が与えられる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q27.14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、機械等級区分構造用製材は、構造用製材のうち、人工乾燥処理を施した材のヤング係数を機械によって測定し、という内容でした。機械等級区分構造用製材は、人工乾燥した材のヤング係数を測定するなどして等級を区分する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q27.15",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "単純に長期の2倍と定められているのではない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "木材を常時湿潤状態にある部分に使用する場合、繊維方向の許容応力度は、所定の割合で減じた数値とする",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q27.12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "繊維方向のせん断に対する許容応力度は、一般に、同樹種であれば、構造用製材より構造用集成材のほうが大きい",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q27.13"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "木材の繊維方向の短期許容応力度は、積雪時の構造計算以外の場合、長期許容応力度の２倍と定められている",
+      "error_span": "木材の繊維方向の短期許容応力度は、積雪時の構造計算以外の場合、長期許容応力度の２倍と定められている",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q27.11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "機械等級区分構造用製材は、構造用製材のうち、人工乾燥処理を施した材のヤング係数を機械によって測定し",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q27.14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "-",
+      "meaning": "減算",
+      "reading": "引く"
+    },
+    {
+      "literal": "(令和4年法律第69号・令和6年政令第172号・令和6年国土交通省令第68号)",
+      "meaning": "補足を区切って読む",
+      "reading": "令和4年法律第69号・令和6年政令第172号・令和6年国土交通省令第68号"
+    },
+    {
+      "literal": "・",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "2/1",
+      "meaning": "分数",
+      "reading": "1分の2"
+    },
+    {
+      "literal": "/",
+      "meaning": "除算または単位当たり",
+      "reading": "割る"
+    },
+    {
+      "literal": "F",
+      "meaning": "文字の読み方",
+      "reading": "エフ"
+    },
+    {
+      "literal": "「",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "書式",
+      "reading": ""
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "木材及び木質系材料の根拠",
+      "source": "https://laws.e-gov.go.jp/law/325CO0000000338"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q27.10",
+      "kind": "term_list",
+      "title": "木材及び木質系材料の用語",
+      "rows": [
+        [
+          "応力度",
+          "断面の単位面積にかかる力です"
+        ]
+      ]
+    },
+    {
+      "after_segment": "q27.11",
+      "kind": "compare",
+      "title": "木材及び木質系材料",
+      "rows": [],
+      "error_span": "木材の繊維方向の短期許容応力度は、積雪時の構造計算以外の場合、長期許容応力度の２倍と定められている",
+      "caption": "通常の長期許容応力度は1.1F/3、短期は2F/3であり、比は2/1.1"
+    }
+  ]
+}

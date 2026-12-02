@@ -1,0 +1,440 @@
+{
+  "question_id": "kenchikushi2-2021-annual-I-q4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2021-1st-gakka1_2.pdf#page=3",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2021-1st-gokakukijun.pdf",
+    "law_reference_date": "2021-01-01"
+  },
+  "original": {
+    "prompt": "イ~ホの条件の室において、最低限必要な換気回数を計算した値として、最も適当なものは、次のうちどれか。\n\n条件\nイ. 室容積 : 50 m³\nロ. 在室者数 : 3 人\nハ. 在室者1 人当たりの呼吸による二酸化炭素の発生量 : 0.02 m³/h\nニ. 室内の二酸化炭素の許容濃度 : 0.10 %\nホ. 外気の二酸化炭素の濃度 : 0.04 %",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1.0 回/h"
+      },
+      {
+        "label_official": "2",
+        "text": "1.5 回/h"
+      },
+      {
+        "label_official": "3",
+        "text": "2.0 回/h"
+      },
+      {
+        "label_official": "4",
+        "text": "2.5 回/h"
+      },
+      {
+        "label_official": "5",
+        "text": "3.0 回/h"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "換気について、最も適当なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q4.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。換気。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "記述イ、 から ホの条件の室において、最低限必要な換気回数を計算した値として、最も適当なものは、次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "条件。記述イ、室容積 、 50 立方メートル。記述ロ、在室者数 、 3 人。記述ハ、在室者1 人当たりの呼吸による二酸化炭素の発生量 、 0.02 立方メートル 割る エイチ。記述ニ、室内の二酸化炭素の許容濃度 、 0.10 パーセント。記述ホ、外気の二酸化炭素の濃度 、 0.04 パーセント。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1.0 回 割る エイチ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q4.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。1.5 回 割る エイチ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q4.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。2.0 回 割る エイチ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q4.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。2.5 回 割る エイチ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q4.08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。3.0 回 割る エイチ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q4.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "換気について、最も適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.10",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。2.0 回 割る エイチ。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q4.11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "計算に使う条件を整理します。50 立方メートル、3 人、1 人、0.02 立方メートル、0.10 パーセント 、0.04 パーセント。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、2.0 回 割る エイチ、という内容でした。室内で発生する二酸化炭素は毎時3 掛ける 0.02 イコール 0.06 立方メートル。室内外の許容濃度差は0.10パーセント マイナス 0.04パーセント イコール 0.0006なので、必要換気量は0.06 割る 0.0006 イコール 100 立方メートル 割る エイチ。室容積50 立方メートルで割ると2.0回 割る エイチとなる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q4.13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、1.0 回 割る エイチ、という内容でした。0回 割る エイチでは50 立方メートル 割る エイチとなり、必要な100 立方メートル 割る エイチに届かない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q4.14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、1.5 回 割る エイチ、という内容でした。5回 割る エイチで入れ替わる空気は毎時75 立方メートルで、発生量に対して不足する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q4.15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、2.5 回 割る エイチ、という内容でした。5回 割る エイチは125 立方メートル 割る エイチ。許容濃度を保つための最低値より大きい。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q4.16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、3.0 回 割る エイチ、という内容でした。0回 割る エイチは150 立方メートル 割る エイチ。設問条件ではそこまで換気回数を増やす必要はない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q4.17",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "室容積50 立方メートルで割ると2.0回 割る エイチとなる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1.0 回/h",
+      "error_span": "1.0 回/h",
+      "reason_mode": "brief",
+      "covered_by": [
+        "q4.13"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "1.5 回/h",
+      "error_span": "1.5 回/h",
+      "reason_mode": "brief",
+      "covered_by": [
+        "q4.14"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "2.0 回/h",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q4.12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "2.5 回/h",
+      "error_span": "2.5 回/h",
+      "reason_mode": "brief",
+      "covered_by": [
+        "q4.15"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "3.0 回/h",
+      "error_span": "3.0 回/h",
+      "reason_mode": "brief",
+      "covered_by": [
+        "q4.16"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "meaning": "演算・範囲・記号",
+      "reading": "から"
+    },
+    {
+      "literal": "イ",
+      "meaning": "記述のラベル",
+      "reading": "記述イ"
+    },
+    {
+      "literal": "³",
+      "meaning": "指数",
+      "reading": "の3乗"
+    },
+    {
+      "literal": "mの3乗",
+      "meaning": "単位",
+      "reading": "立方メートル"
+    },
+    {
+      "literal": "%",
+      "meaning": "演算・範囲・記号",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "/",
+      "meaning": "除算または単位当たり",
+      "reading": "割る"
+    },
+    {
+      "literal": "イ. ",
+      "meaning": "記述のラベル",
+      "reading": "記述イ"
+    },
+    {
+      "literal": "ロ. ",
+      "meaning": "記述のラベル",
+      "reading": "記述ロ"
+    },
+    {
+      "literal": "ハ. ",
+      "meaning": "記述のラベル",
+      "reading": "記述ハ"
+    },
+    {
+      "literal": "ニ. ",
+      "meaning": "記述のラベル",
+      "reading": "記述ニ"
+    },
+    {
+      "literal": "ホ. ",
+      "meaning": "記述のラベル",
+      "reading": "記述ホ"
+    },
+    {
+      "literal": "h",
+      "meaning": "文字の読み方",
+      "reading": "エイチ"
+    },
+    {
+      "literal": ":",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "−",
+      "meaning": "負または減算",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "×",
+      "meaning": "演算・範囲・記号",
+      "reading": "掛ける"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算・範囲・記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "÷",
+      "meaning": "演算・範囲・記号",
+      "reading": "割る"
+    },
+    {
+      "literal": "「",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "書式",
+      "reading": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q4.11",
+        "q4.12"
+      ],
+      "kind": "calc",
+      "title": "換気の計算",
+      "rows": [
+        [
+          "手順1",
+          "室内で発生する二酸化炭素は毎時3×0.02=0.06 m3"
+        ],
+        [
+          "手順2",
+          "室内外の許容濃度差は0.10%−0.04%=0.0006なので、必要換気量は0.06÷0.0006=100 m3/h"
+        ],
+        [
+          "手順3",
+          "室容積50 m3で割ると2.0回/hとなる"
+        ]
+      ],
+      "progressive": true,
+      "caption": "室容積50 m3で割ると2.0回/hとなる",
+      "pinned_numbers": [
+        "50 m3",
+        "3 人",
+        "1 人",
+        "0.02 m3",
+        "0.10 %",
+        "0.04 %"
+      ]
+    },
+    {
+      "after_segment": "q4.13",
+      "kind": "compare",
+      "title": "換気",
+      "rows": [],
+      "error_span": "1.0 回/h",
+      "caption": "0回/hでは50 m3/hとなり、必要な100 m3/hに届かない"
+    }
+  ]
+}

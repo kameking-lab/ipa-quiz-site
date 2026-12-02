@@ -1,0 +1,441 @@
+{
+  "question_id": "kenchikushi1-2024-annual-kozo-q10",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2024-1st-gakka4_5.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2024-1st-gokakukijun.pdf",
+    "law_reference_date": "2024-01-01"
+  },
+  "original": {
+    "prompt": "図のような1階平面を有する木造軸組工法による地上2階建ての建築物（屋根は日本瓦葺きとし、1階と2階の平面形状は同じであり、平家部分はないものとする。）の1階において、建築基準法における「木造建築物の軸組の設置の基準」（いわゆる四分割法）によるX方向及びY方向の壁率比の組合せとして、最も適当なものは、次のうちどれか。ただし、図中の太線は耐力壁を示し、その軸組の倍率（壁倍率）は全て2とする。なお、壁率比は次の式による。\n\n壁率比＝壁量充足率の小さい方／壁量充足率の大きい方\nここで、壁量充足率＝存在壁量／必要壁量",
+    "conditions": [
+      "適用法令は2024年1月1日現在。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "X方向0.50、Y方向0.75"
+      },
+      {
+        "label_official": "2",
+        "text": "X方向0.75、Y方向0.50"
+      },
+      {
+        "label_official": "3",
+        "text": "X方向0.75、Y方向1.00"
+      },
+      {
+        "label_official": "4",
+        "text": "X方向1.00、Y方向0.75"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "木造建築物の軸組の設置の基準について、最も適当な組合せはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q10.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。1階において建築基準法。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "適用法令は2024年1月1日現在。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のような1階平面を有する木造軸組工法による地上2階建ての建築物、屋根は日本瓦葺きとし、1階と2階の平面形状は同じであり、平家部分はないものとする。の1階において、建築基準法における、木造建築物の軸組の設置の基準、いわゆる四分割法、によるエックス方向及びワイ方向の壁率比の組合せとして、最も適当なものは、次のうちどれか。ただし、図中の太線は耐力壁を示し、その軸組の倍率、壁倍率、は全て2とする。なお、壁率比は次の式による。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.05",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "壁率比 イコール 壁量充足率の小さい方、壁量充足率の大きい方。ここで、壁量充足率 イコール 存在壁量、必要壁量。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.06",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "1 エム方眼上のエル字形平面。上半分は幅10 エム、奥行4 エム、下半分は左側の幅5 エム、奥行4 エム。左上を起点に、右へ測った距離と下へ測った距離で耐力壁の位置を示す。水平な壁は、下へ0 エムの線で右へ0 から 2 エムと9 から 10 エム、下へ4 エムの線で右へ0 から 2 エム、4 から 6 エム、9 から 10 エム、下へ8 エムの線で右へ0 から 1 エムと4 から 5 エム。鉛直な壁は、右へ0 エムの線で下へ0 から 1 エムと7 から 8 エム、右へ3 エムの線で下へ0 から 2 エム、右へ5 エムの線で下へ0 から 2 エム、4 から 5 エム、7 から 8 エム、右へ10 エムの線で下へ0 から 1 エムと3 から 4 エム。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.07",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エックス方向0.50、ワイ方向0.75。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q10.08",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エックス方向0.75、ワイ方向0.50。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q10.09",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エックス方向0.75、ワイ方向1.00。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q10.10",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エックス方向1.00、ワイ方向0.75。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q10.11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "木造建築物の軸組の設置の基準について、最も適当な組合せはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.12",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。エックス方向0.75、ワイ方向0.50。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q10.13",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "計算に使う条件を整理します。1、2。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、エックス方向0.75、ワイ方向0.50、という内容でした。端からエックス方向は上下2 エム、ワイ方向は左右2.5 エムを調べる。倍率と単位床面積当たりの必要壁量が共通なので耐力壁長、床面積を比較できます。エックスは上20分の3、下10分の2で比0.75。ワイは左20分の2、右10分の2で比0.50。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q10.15",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、エックス方向0.50、ワイ方向0.75、という内容でした。エックス方向とワイ方向の数値を逆にしている。比較する端部と、その端部で同じ方向を向く耐力壁を対応付ける。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q10.16",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、エックス方向0.75、ワイ方向1.00、という内容でした。ワイ方向の左右では耐力壁長が同じでも、床面積が左20 平方メートル、右10 平方メートルで充足率は同じにならない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q10.17",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、エックス方向1.00、ワイ方向0.75、という内容でした。エックス方向の上下の耐力壁長と床面積は比例しない。比は1.00より小さい。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q10.18",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "ワイは左20分の2、右10分の2で比0.50。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "X方向0.50、Y方向0.75",
+      "error_span": "X方向0.50、Y方向0.75",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q10.15"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "X方向0.75、Y方向0.50",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q10.14"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "X方向0.75、Y方向1.00",
+      "error_span": "X方向0.75、Y方向1.00",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q10.16"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "X方向1.00、Y方向0.75",
+      "error_span": "X方向1.00、Y方向0.75",
+      "reason_mode": "brief",
+      "covered_by": [
+        "q10.17"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "X",
+      "meaning": "文字の読み方",
+      "reading": "エックス"
+    },
+    {
+      "literal": "Y",
+      "meaning": "文字の読み方",
+      "reading": "ワイ"
+    },
+    {
+      "literal": "(屋根は日本瓦葺きとし、1階と2階の平面形状は同じであり、平家部分はないものとする。)",
+      "meaning": "補足を区切って読む",
+      "reading": "屋根は日本瓦葺きとし、1階と2階の平面形状は同じであり、平家部分はないものとする"
+    },
+    {
+      "literal": "(いわゆる四分割法)",
+      "meaning": "補足を区切って読む",
+      "reading": "いわゆる四分割法"
+    },
+    {
+      "literal": "(壁倍率)",
+      "meaning": "補足を区切って読む",
+      "reading": "壁倍率"
+    },
+    {
+      "literal": "「",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "=",
+      "meaning": "演算・範囲・記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "/",
+      "meaning": "列の区切り",
+      "reading": ""
+    },
+    {
+      "literal": "〜",
+      "meaning": "演算・範囲・記号",
+      "reading": "から"
+    },
+    {
+      "literal": "m",
+      "meaning": "文字の読み方",
+      "reading": "エム"
+    },
+    {
+      "literal": "L",
+      "meaning": "文字の読み方",
+      "reading": "エル"
+    },
+    {
+      "literal": "・",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "3/20",
+      "meaning": "分数",
+      "reading": "20分の3"
+    },
+    {
+      "literal": "2/10",
+      "meaning": "分数",
+      "reading": "10分の2"
+    },
+    {
+      "literal": "2/20",
+      "meaning": "分数",
+      "reading": "20分の2"
+    },
+    {
+      "literal": "²",
+      "meaning": "指数",
+      "reading": "の2乗"
+    },
+    {
+      "literal": "mの2乗",
+      "meaning": "単位",
+      "reading": "平方メートル"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "imageUrls": [
+        "/images/kenchikushi1/2024-iv-v/iv-10.png"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "/images/kenchikushi1/2024-iv-v/iv-10.png"
+  ],
+  "evidence": [
+    {
+      "claim": "1階において建築基準法の根拠",
+      "source": "https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006444.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q10.13",
+        "q10.14"
+      ],
+      "kind": "calc",
+      "title": "1階において建築基準法の計算",
+      "rows": [
+        [
+          "判断の材料",
+          "Yは左2/20、右2/10で比0.50"
+        ],
+        [
+          "正答の肢",
+          "2番"
+        ]
+      ],
+      "progressive": false,
+      "caption": "Yは左2/20、右2/10で比0.50",
+      "pinned_numbers": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "after_segment": "q10.15",
+      "kind": "compare",
+      "title": "1階において建築基準法",
+      "rows": [],
+      "error_span": "X方向0.50、Y方向0.75",
+      "caption": "X方向とY方向の数値を逆にしている。比較する端部と"
+    }
+  ]
+}

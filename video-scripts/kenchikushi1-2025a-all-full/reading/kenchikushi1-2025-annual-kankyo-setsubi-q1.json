@@ -1,0 +1,298 @@
+{
+  "question_id": "kenchikushi1-2025-annual-kankyo-setsubi-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2025-1st-gakka1_2.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2025-1st-gokakukijun.pdf",
+    "law_reference_date": "2025-01-01"
+  },
+  "original": {
+    "prompt": "環境工学における用語に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [
+      "法令は出題時点に基づく。指定された省エネ関連改正法令（令和4年法律第69号・令和6年政令第172号・令和6年国土交通省令第68号）については2025-04-01現在の施行規定を適用する例外あり。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "音響インテンシティレベル（音の強さのレベル）は、音のもつ単位体積当たりの力学的エネルギー量を、基準の力学的エネルギー量で除し、デシベル表示したものである。"
+      },
+      {
+        "label_official": "2",
+        "text": "プルキンエ現象は、暗所視に移行する過程において、視感度が最大となる波長が短い波長へずれる現象である。"
+      },
+      {
+        "label_official": "3",
+        "text": "平均放射温度（MRT）は、グローブ温度、空気温度及び気流速度を用いて求める。"
+      },
+      {
+        "label_official": "4",
+        "text": "空気齢は、流入口から室内に入った所定量の空気が、室内のある地点に到達するまでに経過する平均時間である。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "環境工学について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。環境工学。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "法令は出題時点に基づく。指定された省エネ関連改正法令、令和4年法律第69号、令和6年政令第172号、令和6年国土交通省令第68号、については2025 引く 04 引く 01現在の施行規定を適用する例外あり。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "環境工学における用語に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。音響インテンシティレベル、音の強さのレベル、は、音のもつ単位体積当たりの力学的エネルギー量を、基準の力学的エネルギー量で除し、デシベル表示したものである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q1.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。プルキンエ現象は、暗所視に移行する過程において、視感度が最大となる波長が短い波長へずれる現象である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q1.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。平均放射温度、MRT、は、グローブ温度、空気温度及び気流速度を用いて求める。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q1.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。空気齢は、流入口から室内に入った所定量の空気が、室内のある地点に到達するまでに経過する平均時間である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q1.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "環境工学について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.09",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。音響インテンシティレベル、音の強さのレベル、は、音のもつ単位体積当たりの力学的エネルギー量を。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q1.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、音響インテンシティレベル、音の強さのレベル、は、音のもつ単位体積当たりの力学的エネルギー量を、という内容でした。音響インテンシティは単位面積を単位時間に通過する音のエネルギーであり、単位体積当たりのエネルギー密度ではない。これを基準値で除して対数表示したものがレベルとなる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q1.11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、プルキンエ現象は、暗所視に移行する過程において、視感度が最大となる波長が短い波長へずれる現象である、という内容でした。暗所視では感度のピークが明所視より短波長側へ移り、赤より青緑を相対的に明るく感じる。この変化をプルキンエ現象という。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q1.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、平均放射温度、MRT、は、グローブ温度、空気温度及び気流速度を用いて求める、という内容でした。グローブ温度には周囲からの放射と空気との対流双方の影響があるため、空気温度と気流速度による補正を用いて平均放射温度を推定する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q1.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、空気齢は、流入口から室内に入った所定量の空気が、室内のある地点に到達するまでに経過する平均時間である、という内容でした。空気齢は新鮮空気が流入口から室内の対象位置へ届くまでの平均経過時間を表し、換気の有効性を評価する指標となる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q1.14",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "これを基準値で除して対数表示したものがレベルとなる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "音響インテンシティレベル（音の強さのレベル）は、音のもつ単位体積当たりの力学的エネルギー量を",
+      "error_span": "音響インテンシティレベル（音の強さのレベル）は、音のもつ単位体積当たりの力学的エネルギー量を",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q1.10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "プルキンエ現象は、暗所視に移行する過程において、視感度が最大となる波長が短い波長へずれる現象である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q1.11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "平均放射温度（MRT）は、グローブ温度、空気温度及び気流速度を用いて求める",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q1.12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "空気齢は、流入口から室内に入った所定量の空気が、室内のある地点に到達するまでに経過する平均時間である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q1.13"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "-",
+      "meaning": "減算",
+      "reading": "引く"
+    },
+    {
+      "literal": "(令和4年法律第69号・令和6年政令第172号・令和6年国土交通省令第68号)",
+      "meaning": "補足を区切って読む",
+      "reading": "令和4年法律第69号・令和6年政令第172号・令和6年国土交通省令第68号"
+    },
+    {
+      "literal": "・",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "(音の強さのレベル)",
+      "meaning": "補足を区切って読む",
+      "reading": "音の強さのレベル"
+    },
+    {
+      "literal": "(MRT)",
+      "meaning": "補足を区切って読む",
+      "reading": "MRT"
+    },
+    {
+      "literal": "「",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "書式",
+      "reading": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q1.10",
+      "kind": "compare",
+      "title": "環境工学",
+      "rows": [],
+      "error_span": "音響インテンシティレベル（音の強さのレベル）は、音のもつ単位体積当たりの力学的エネルギー量を",
+      "caption": "音響インテンシティは単位面積を単位時間に通過する音のエネルギーであり"
+    }
+  ]
+}

@@ -1,0 +1,313 @@
+{
+  "question_id": "kenchikushi1-2024-annual-kankyo-setsubi-q14",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2024-1st-gakka1_2.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2024-1st-gokakukijun.pdf",
+    "law_reference_date": "2024-01-01"
+  },
+  "original": {
+    "prompt": "給水・給湯設備に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [
+      "法令基準日：2024-01-01。地方公共団体の条例は考慮しない。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "事務所ビルにおいて、節水器具を使用した場合、一般に、在勤者1人当たりの設計用の1日の給水量を120～150l程度で計画する。"
+      },
+      {
+        "label_official": "2",
+        "text": "事務所ビルにおいて、給水系統を飲用水と雑用水に分ける場合、一般に、飲用水30～40％、雑用水60～70％程度の使用水量の比率で計画する。"
+      },
+      {
+        "label_official": "3",
+        "text": "ガス瞬間式給湯機の給湯能力は、1lの水の温度を1分間に25℃上昇させる能力を1号として表示される。"
+      },
+      {
+        "label_official": "4",
+        "text": "循環式の中央式給湯設備において、レジオネラ属菌の繁殖を防ぐためには、貯湯槽内の湯の温度を60℃以上に維持する必要がある。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "給水・給湯設備について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q14.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。給水・給湯設備。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "法令基準日、2024 引く 01 引く 01。地方公共団体の条例は考慮しない。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "給水、給湯設備に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。事務所ビルにおいて、節水器具を使用した場合、一般に、在勤者1人当たりの設計用の1日の給水量を120 から 150エル程度で計画する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q14.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。事務所ビルにおいて、給水系統を飲用水と雑用水に分ける場合、一般に、飲用水30 から 40パーセント、雑用水60 から 70パーセント程度の使用水量の比率で計画する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q14.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ガス瞬間式給湯機の給湯能力は、1エルの水の温度を1分間に25度上昇させる能力を1号として表示される。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q14.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。循環式の中央式給湯設備において、レジオネラ属菌の繁殖を防ぐためには、貯湯槽内の湯の温度を60度以上に維持する必要がある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q14.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "給水、給湯設備について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.09",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。節水器具を使用した場合、一般に、在勤者1人当たりの設計用の1日の給水量を120 から 150エル程度で計画する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q14.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、節水器具を使用した場合、一般に、在勤者1人当たりの設計用の1日の給水量を120 から 150エル程度で計画する、という内容でした。節水器具を使う事務所では、器具の使用水量と使用回数などから計画用水量を見直します。節水条件にもかかわらず一般的に一人一日120 から 150 エルを見込むという肢1は過大です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q14.11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、給水系統を飲用水と雑用水に分ける場合、一般に、飲用水30 から 40パーセント、雑用水60 から 70パーセント程度の使用水量の比率で計画する、という内容でした。便器洗浄などに雑用水を使うため、給水系統を分ける計画では雑用水の割合が大きくなります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q14.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、ガス瞬間式給湯機の給湯能力は、1エルの水の温度を1分間に25度上昇させる能力を1号として表示される、という内容でした。1号は水1リットルの温度を毎分25度上昇させる能力の表示です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q14.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、レジオネラ属菌の繁殖を防ぐためには、貯湯槽内の湯の温度を60度以上に維持する必要がある、という内容でした。貯湯槽の温度を所定の水準に保つことは、レジオネラ属菌の繁殖を抑える対策です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q14.14",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "節水条件にもかかわらず一般的に一人一日120 から 150 エルを見込むという肢1は過大です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "節水器具を使用した場合、一般に、在勤者1人当たりの設計用の1日の給水量を120～150l程度で計画する",
+      "error_span": "節水器具を使用した場合、一般に、在勤者1人当たりの設計用の1日の給水量を120～150l程度で計画する",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q14.10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "給水系統を飲用水と雑用水に分ける場合、一般に、飲用水30～40％、雑用水60～70％程度の使用水量の比率で計画する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q14.11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "ガス瞬間式給湯機の給湯能力は、1lの水の温度を1分間に25℃上昇させる能力を1号として表示される",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q14.12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "レジオネラ属菌の繁殖を防ぐためには、貯湯槽内の湯の温度を60℃以上に維持する必要がある",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q14.13"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "-",
+      "meaning": "減算",
+      "reading": "引く"
+    },
+    {
+      "literal": ":",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "・",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "~",
+      "meaning": "演算・範囲・記号",
+      "reading": "から"
+    },
+    {
+      "literal": "l",
+      "meaning": "文字の読み方",
+      "reading": "エル"
+    },
+    {
+      "literal": "%",
+      "meaning": "百分率",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "℃",
+      "meaning": "温度または角度",
+      "reading": "度"
+    },
+    {
+      "literal": "L",
+      "meaning": "文字の読み方",
+      "reading": "エル"
+    },
+    {
+      "literal": "「",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "書式",
+      "reading": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q14.10",
+      "kind": "compare",
+      "title": "給水・給湯設備",
+      "rows": [],
+      "error_span": "節水器具を使用した場合、一般に、在勤者1人当たりの設計用の1日の給水量を120～150l程度で計画する",
+      "caption": "節水器具を使う事務所では、器具の使用水量と使用回数などから計画用水量を見直し"
+    }
+  ]
+}

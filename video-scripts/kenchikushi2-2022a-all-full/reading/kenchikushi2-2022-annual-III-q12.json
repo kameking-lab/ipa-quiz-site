@@ -1,0 +1,329 @@
+{
+  "question_id": "kenchikushi2-2022-annual-III-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2022-1st-gakka3_4.pdf#page=8",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2022-1st-gokakukijun-r1.pdf"
+  },
+  "original": {
+    "prompt": "木造2階建ての住宅において、地震力に対する構造耐力上必要な耐力壁の有効長さ（必要壁量）を計算する場合、各階の床面積に乗ずる数値の大小関係として、正しいものは、次のうちどれか。ただし、地盤は著しく軟弱な区域として指定されていないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ア ＞ イ ＞ ウ ＞ エ"
+      },
+      {
+        "label_official": "2",
+        "text": "ア ＞ イ ＞ エ ＞ ウ"
+      },
+      {
+        "label_official": "3",
+        "text": "ア ＞ ウ ＞ イ ＞ エ"
+      },
+      {
+        "label_official": "4",
+        "text": "ウ ＞ ア ＞ イ ＞ エ"
+      },
+      {
+        "label_official": "5",
+        "text": "ウ ＞ ア ＞ エ ＞ イ"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "木造の必要壁量について、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q12.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。木造の必要壁量。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "木造2階建ての住宅において、地震力に対する構造耐力上必要な耐力壁の有効長さ、必要壁量、を計算する場合、各階の床面積に乗ずる数値の大小関係として、正しいものは、次のうちどれか。ただし、地盤は著しく軟弱な区域として指定されていないものとする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ア 大なり イ 大なり ウ 大なり エ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q12.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ア 大なり イ 大なり エ 大なり ウ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q12.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ア 大なり ウ 大なり イ 大なり エ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q12.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ウ 大なり ア 大なり イ 大なり エ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q12.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ウ 大なり ア 大なり エ 大なり イ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q12.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "木造の必要壁量について、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。ア 大なり ウ 大なり イ 大なり エ。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q12.10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、ア 大なり ウ 大なり イ 大なり エ、という内容でした。出題時の表では、同じ階なら重い屋根の係数が大きく、同じ屋根なら上階も支える1階の係数が大きい。軽い屋根の1階の値も重い屋根の2階を上回るため、ア 大なり ウ 大なり イ 大なり エとなる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q12.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、ア 大なり イ 大なり ウ 大なり エ、という内容でした。重い屋根の2階より、軽い屋根の1階の係数が大きい。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q12.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、ア 大なり イ 大なり エ 大なり ウ、という内容でした。軽い屋根でも2階より1階の係数が大きい。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q12.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、ウ 大なり ア 大なり イ 大なり エ、という内容でした。同じ1階なら重い屋根の係数が大きい。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q12.14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、ウ 大なり ア 大なり エ 大なり イ、という内容でした。同じ2階なら、軽い屋根より重い屋根の係数が大きい。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q12.15",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "軽い屋根の1階の値も重い屋根の2階を上回るため、ア 大なり ウ 大なり イ 大なり エとなる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ア ＞ イ ＞ ウ ＞ エ",
+      "error_span": "ア ＞ イ ＞ ウ ＞ エ",
+      "reason_mode": "brief",
+      "covered_by": [
+        "q12.11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ア ＞ イ ＞ エ ＞ ウ",
+      "error_span": "ア ＞ イ ＞ エ ＞ ウ",
+      "reason_mode": "brief",
+      "covered_by": [
+        "q12.12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "ア ＞ ウ ＞ イ ＞ エ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q12.10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ウ ＞ ア ＞ イ ＞ エ",
+      "error_span": "ウ ＞ ア ＞ イ ＞ エ",
+      "reason_mode": "brief",
+      "covered_by": [
+        "q12.13"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ウ ＞ ア ＞ エ ＞ イ",
+      "error_span": "ウ ＞ ア ＞ エ ＞ イ",
+      "reason_mode": "brief",
+      "covered_by": [
+        "q12.14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(必要壁量)",
+      "meaning": "補足を区切って読む",
+      "reading": "必要壁量"
+    },
+    {
+      "literal": ">",
+      "meaning": "演算・範囲・記号",
+      "reading": "大なり"
+    },
+    {
+      "literal": "「",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "書式",
+      "reading": ""
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "木造の必要壁量の根拠",
+      "source": "https://www.mlit.go.jp/jutakukentiku/build/taishin/jisinnbousaisuisinkaigi/jisinnsannkousiryou1.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q12.10",
+      "kind": "compare",
+      "title": "木造の必要壁量",
+      "rows": [
+        [
+          "記述のポイント",
+          "ア > ウ > イ > エ"
+        ],
+        [
+          "判断の根拠",
+          "出題時の表では、同じ階なら重い屋根の係数が大きく"
+        ]
+      ]
+    },
+    {
+      "after_segment": "q12.11",
+      "kind": "compare",
+      "title": "木造の必要壁量",
+      "rows": [],
+      "error_span": "ア ＞ イ ＞ ウ ＞ エ",
+      "caption": "重い屋根の2階より、軽い屋根の1階の係数が大きい"
+    }
+  ]
+}

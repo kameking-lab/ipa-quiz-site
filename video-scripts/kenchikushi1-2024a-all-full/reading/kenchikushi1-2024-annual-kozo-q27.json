@@ -1,0 +1,289 @@
+{
+  "question_id": "kenchikushi1-2024-annual-kozo-q27",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2024-1st-gakka4_5.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2024-1st-gokakukijun.pdf",
+    "law_reference_date": "2024-01-01"
+  },
+  "original": {
+    "prompt": "木材に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [
+      "適用法令は2024年1月1日現在。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "垂木、根太等の並列材に構造用合板を張り、荷重・外力を支持する場合、並列材の曲げに対する基準強度は、割増しの係数を乗じた数値とすることができる。"
+      },
+      {
+        "label_official": "2",
+        "text": "無等級材の繊維方向の基準強度の引張、曲げ、せん断の大小関係は、せん断＜曲げ＜引張である。"
+      },
+      {
+        "label_official": "3",
+        "text": "木材のクリープによる変形は、一般に、気乾状態より湿潤状態のほうが大きい。"
+      },
+      {
+        "label_official": "4",
+        "text": "木材が繊維飽和点から絶乾状態に達するまでの収縮率の大小関係は、一般に、繊維方向＜半径方向＜年輪の接線方向である。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "木材について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q27.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問27。木材。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q27.02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "適用法令は2024年1月1日現在。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q27.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "木材に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q27.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。垂木、根太等の並列材に構造用合板を張り、荷重、外力を支持する場合、並列材の曲げに対する基準強度は、割増しの係数を乗じた数値とすることができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q27.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。無等級材の繊維方向の基準強度の引張、曲げ、せん断の大小関係は、せん断 小なり 曲げ 小なり 引張である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q27.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。木材のクリープによる変形は、一般に、気乾状態より湿潤状態のほうが大きい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q27.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。木材が繊維飽和点から絶乾状態に達するまでの収縮率の大小関係は、一般に、繊維方向 小なり 半径方向 小なり 年輪の接線方向である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q27.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "木材について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q27.09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。無等級材の繊維方向の基準強度の引張、曲げ、せん断の大小関係は、せん断 小なり 曲げ 小なり 引張である。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q27.10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、無等級材の繊維方向の基準強度の引張、曲げ、せん断の大小関係は、せん断 小なり 曲げ 小なり 引張である、という内容でした。無等級材の基準強度の表では、繊維方向の三つを比べると、せん断が最も小さく、引張よりも曲げの数値が大きい。肢2は曲げと引張の順が逆です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q27.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、荷重、外力を支持する場合、並列材の曲げに対する基準強度は、割増しの係数を乗じた数値とすることができる、という内容でした。並列材を面材でつないで荷重を伝える場合、基準強度の曲げに一定の割増しを認める条件があります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q27.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、木材のクリープによる変形は、一般に、気乾状態より湿潤状態のほうが大きい、という内容でした。木材は水分の影響を受け、載荷が長く続くと湿潤状態のほうがクリープ変形が大きくなる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q27.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、木材が繊維飽和点から絶乾状態に達するまでの収縮率の大小関係は、一般に、繊維方向 小なり 半径方向 小なり 年輪の接線方向である、という内容でした。木材の収縮は方向によって異なり、繊維方向が小さく、半径方向より接線方向が大きい。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q27.14",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "肢2は曲げと引張の順が逆です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "荷重・外力を支持する場合、並列材の曲げに対する基準強度は、割増しの係数を乗じた数値とすることができる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q27.11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "無等級材の繊維方向の基準強度の引張、曲げ、せん断の大小関係は、せん断＜曲げ＜引張である",
+      "error_span": "無等級材の繊維方向の基準強度の引張、曲げ、せん断の大小関係は、せん断＜曲げ＜引張である",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q27.10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "木材のクリープによる変形は、一般に、気乾状態より湿潤状態のほうが大きい",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q27.12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "木材が繊維飽和点から絶乾状態に達するまでの収縮率の大小関係は、一般に、繊維方向＜半径方向＜年輪の接線方向である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q27.13"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "<",
+      "meaning": "演算・範囲・記号",
+      "reading": "小なり"
+    },
+    {
+      "literal": "「",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "書式",
+      "reading": ""
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "木材の根拠",
+      "source": "https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006531.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q27.10",
+      "kind": "compare",
+      "title": "木材",
+      "rows": [],
+      "error_span": "無等級材の繊維方向の基準強度の引張、曲げ、せん断の大小関係は、せん断＜曲げ＜引張である",
+      "caption": "無等級材の基準強度の表では、繊維方向の三つを比べると、せん断が最も小さく"
+    }
+  ]
+}

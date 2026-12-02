@@ -1,0 +1,353 @@
+{
+  "question_id": "kenchikushi2-2021-annual-II-q21",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2021-1st-gakka1_2.pdf#page=24",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2021-1st-gokakukijun.pdf",
+    "law_reference_date": "2021-01-01"
+  },
+  "original": {
+    "prompt": "次の建築物を新築する場合、建築士法上、二級建築士が設計してはならないものはどれか。ただし、建築基準法第85 条第1 項又は第2 項に規定する応急仮設建築物には該当しないものとする。",
+    "conditions": [
+      "法令は2021年1月1日現在の規定に基づきます。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "延べ面積1,600 m²、高さ6 m、木造平家建ての老人ホーム"
+      },
+      {
+        "label_official": "2",
+        "text": "延べ面積800 m²、高さ12 m、軒の高さ9 m、木造3 階建ての共同住宅"
+      },
+      {
+        "label_official": "3",
+        "text": "延べ面積600 m²、高さ9 m、木造2 階建ての病院"
+      },
+      {
+        "label_official": "4",
+        "text": "延べ面積300 m²、高さ9 m、鉄骨造2 階建ての美術館"
+      },
+      {
+        "label_official": "5",
+        "text": "延べ面積200 m²、高さ13 m、軒の高さ9 m、鉄骨造3 階建ての事務所"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "建築士法について、条件に合うものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q21.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。二級建築士の業務範囲。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "法令は2021年1月1日現在の規定に基づきます。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の建築物を新築する場合、建築士法上、二級建築士が設計してはならないものはどれか。ただし、建築基準法第85 条第1 項又は第2 項に規定する応急仮設建築物には該当しないものとする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。延べ面積1600 平方メートル、高さ6 エム、木造平家建ての老人ホーム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q21.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。延べ面積800 平方メートル、高さ12 エム、軒の高さ9 エム、木造3 階建ての共同住宅。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q21.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。延べ面積600 平方メートル、高さ9 エム、木造2 階建ての病院。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q21.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。延べ面積300 平方メートル、高さ9 エム、鉄骨造2 階建ての美術館。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q21.08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。延べ面積200 平方メートル、高さ13 エム、軒の高さ9 エム、鉄骨造3 階建ての事務所。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q21.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築士法について、条件に合うものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.10",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。延べ面積600 平方メートル、高さ9 エム、木造2 階建ての病院。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q21.11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、延べ面積600 平方メートル、高さ9 エム、木造2 階建ての病院、という内容でした。当時の建築士法第3条第1項第一号では、延べ面積が500 平方メートルを超える病院の設計は一級建築士に限られる。3は木造2階建てでも600 平方メートルの病院なので対象となる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q21.12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、延べ面積1600 平方メートル、高さ6 エム、木造平家建ての老人ホーム、という内容でした。面積は1000 平方メートルを超えるが平家で、老人ホームは500 平方メートル超で一級を要する用途に列挙されていない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q21.13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、延べ面積800 平方メートル、高さ12 エム、軒の高さ9 エム、木造3 階建ての共同住宅、という内容でした。木造の高さは13 エム以下かつ軒の高さは9 エム以下で、延べ面積も1000 平方メートル以下です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q21.14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、延べ面積300 平方メートル、高さ9 エム、鉄骨造2 階建ての美術館、という内容でした。鉄骨造で面積は300 平方メートルちょうど。高さと軒の高さも一級のみとなる範囲を超えない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q21.15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、延べ面積200 平方メートル、高さ13 エム、軒の高さ9 エム、鉄骨造3 階建ての事務所、という内容でした。高さ13 エム、軒高9 エムはいずれも、超える、に当たらず、鉄骨造の面積要件も超えない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q21.16",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "3は木造2階建てでも600 平方メートルの病院なので対象となる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "延べ面積1,600 m²、高さ6 m、木造平家建ての老人ホーム",
+      "error_span": "延べ面積1,600 m²、高さ6 m、木造平家建ての老人ホーム",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q21.12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "延べ面積800 m²、高さ12 m、軒の高さ9 m、木造3 階建ての共同住宅",
+      "error_span": "延べ面積800 m²、高さ12 m、軒の高さ9 m、木造3 階建ての共同住宅",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q21.13"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "延べ面積600 m²、高さ9 m、木造2 階建ての病院",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q21.11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "延べ面積300 m²、高さ9 m、鉄骨造2 階建ての美術館",
+      "error_span": "延べ面積300 m²、高さ9 m、鉄骨造2 階建ての美術館",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q21.14"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "延べ面積200 m²、高さ13 m、軒の高さ9 m、鉄骨造3 階建ての事務所",
+      "error_span": "延べ面積200 m²、高さ13 m、軒の高さ9 m、鉄骨造3 階建ての事務所",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q21.15"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "²",
+      "meaning": "指数",
+      "reading": "の2乗"
+    },
+    {
+      "literal": "mの2乗",
+      "meaning": "単位",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": ",",
+      "meaning": "桁区切り",
+      "reading": ""
+    },
+    {
+      "literal": "m",
+      "meaning": "文字の読み方",
+      "reading": "エム"
+    },
+    {
+      "literal": "「",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "書式",
+      "reading": ""
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "二級建築士の業務範囲の根拠",
+      "source": "https://laws.e-gov.go.jp/law/325AC1000000202_20200301_430AC1000000093"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q21.11",
+      "kind": "compare",
+      "title": "二級建築士の業務範囲",
+      "rows": [
+        [
+          "記述のポイント",
+          "延べ面積600 m2、高さ9 m、木造2 階建ての病院"
+        ],
+        [
+          "判断の根拠",
+          "当時の建築士法第3条第1項第一号では、延べ面積が500 m2を超える病院の設計は一級建築"
+        ]
+      ]
+    },
+    {
+      "after_segment": "q21.12",
+      "kind": "compare",
+      "title": "二級建築士の業務範囲",
+      "rows": [],
+      "error_span": "延べ面積1,600 m²、高さ6 m、木造平家建ての老人ホーム",
+      "caption": "面積は1,000 m2を超えるが平家で"
+    }
+  ]
+}

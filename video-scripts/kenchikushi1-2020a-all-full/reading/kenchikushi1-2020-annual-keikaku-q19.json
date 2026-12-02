@@ -1,0 +1,269 @@
+{
+  "question_id": "kenchikushi1-2020-annual-keikaku-q19",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2020-1st-gakka1_2.pdf#page=10",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2020-1st-gokakukijun.pdf#page=1",
+    "law_reference_date": "2020-01-01"
+  },
+  "original": {
+    "prompt": "建築積算に関する次の記述のうち、建築工事建築数量積算研究会「建築数量積算基準」に照らして、最も不適当なものはどれか。",
+    "conditions": [
+      "法令を問う設問は、出題時に指定された2020年1月1日現在の法令に基づきます。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "屋外施設において、芝類の数量は種類及び工法ごとに面積を計測・計算するが、芝類の範囲にある排水桝等の面積が1 箇所当たり0.5 m²以下のときは、その欠除は、原則としてないものとする。"
+      },
+      {
+        "label_official": "2",
+        "text": "窓、出入口等の開口部による型枠の欠除は、原則として建具類等の開口部の内法寸法で計算するが、開口部の内法の見付面積が1 箇所当たり0.5 m²以下の場合は、原則として型枠の欠除はないものとする。"
+      },
+      {
+        "label_official": "3",
+        "text": "鉄筋の所要数量は、その設計数量の5 ％割増しを標準とする。"
+      },
+      {
+        "label_official": "4",
+        "text": "耐火被覆は、耐火被覆材の材種、材質、形状、寸法、工法、耐火時間及び部位（柱、梁）ごとに区分して計測・計算する。"
+      }
+    ],
+    "answer_official_label": "3",
+    "official_question_label": "問19"
+  },
+  "ask": {
+    "text": "建築数量積算基準について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q19.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。建築積算。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "法令を問う設問は、出題時に指定された2020年1月1日現在の法令に基づきます。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築積算に関する次の記述のうち、建築工事建築数量積算研究会、建築数量積算基準、に照らして、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。屋外施設において、芝類の数量は種類及び工法ごとに面積を計測、計算するが、芝類の範囲にある排水桝等の面積が1 箇所当たり0.5 平方メートル以下のときは、その欠除は、原則としてないものとする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q19.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。窓、出入口等の開口部による型枠の欠除は、原則として建具類等の開口部の内法寸法で計算するが、開口部の内法の見付面積が1 箇所当たり0.5 平方メートル以下の場合は、原則として型枠の欠除はないものとする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q19.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。鉄筋の所要数量は、その設計数量の5 パーセント 割増しを標準とする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q19.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。耐火被覆は、耐火被覆材の材種、材質、形状、寸法、工法、耐火時間及び部位、柱、梁、ごとに区分して計測、計算する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q19.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築数量積算基準について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。鉄筋の所要数量は、その設計数量の5 パーセント 割増しを標準とする。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q19.10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、鉄筋の所要数量は、その設計数量の5 パーセント 割増しを標準とする、という内容でした。鉄筋は切り落としなどで、図面に描かれた量よりも多く調達します。積算基準の標準は設計数量の4パーセント増しです。5パーセントではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q19.11",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "5パーセントではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "屋外施設において、芝類の数量は種類及び工法ごとに面積を計測・計算するが",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q19.10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "出入口等の開口部による型枠の欠除は、原則として建具類等の開口部の内法寸法で計算するが",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q19.10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "鉄筋の所要数量は、その設計数量の5 ％割増しを標準とする",
+      "error_span": "鉄筋の所要数量は、その設計数量の5 ％割増しを標準とする",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "耐火被覆は、耐火被覆材の材種、材質、形状、寸法、工法、耐火時間及び部位（柱、梁）ごとに区分して計測・計算する",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q19.10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "「",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "²",
+      "meaning": "指数",
+      "reading": "の2乗"
+    },
+    {
+      "literal": "mの2乗",
+      "meaning": "単位",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "・",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "%",
+      "meaning": "演算・範囲・記号",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "(柱、梁)",
+      "meaning": "補足を区切って読む",
+      "reading": "柱、梁"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "建築積算の根拠",
+      "source": "https://www.jaeic.or.jp/shiken/1k/1k-mondai.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q19.10",
+      "kind": "compare",
+      "title": "建築積算",
+      "rows": [],
+      "error_span": "鉄筋の所要数量は、その設計数量の5 ％割増しを標準とする",
+      "caption": "鉄筋は切り落としなどで、図面に描かれた量よりも多く調達します"
+    }
+  ]
+}

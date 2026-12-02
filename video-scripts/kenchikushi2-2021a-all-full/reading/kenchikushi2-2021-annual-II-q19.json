@@ -1,0 +1,342 @@
+{
+  "question_id": "kenchikushi2-2021-annual-II-q19",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2021-1st-gakka1_2.pdf#page=23",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2021-1st-gokakukijun.pdf",
+    "law_reference_date": "2021-01-01"
+  },
+  "original": {
+    "prompt": "2 階建て、延べ面積200 m²の共同住宅に関する次の記述のうち、建築基準法上、誤っているものはどれか。ただし、地階及び防火壁はないものとし、記述されているもの以外の地域、地区等は考慮しないものとする。",
+    "conditions": [
+      "法令は2021年1月1日現在の規定に基づきます。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "準防火地域内において木造建築物として新築する場合、その外壁及び軒裏で延焼のおそれのある部分を防火構造とすることができる。"
+      },
+      {
+        "label_official": "2",
+        "text": "準防火地域内において建築物に附属する高さ2 mを超える塀を設ける場合、その塀は、当該建築物の構造にかかわらず、延焼防止上支障のない構造としなければならない。"
+      },
+      {
+        "label_official": "3",
+        "text": "防火地域内において外壁を耐火構造として新築する場合、その外壁を隣地境界線に接して設けることができる。"
+      },
+      {
+        "label_official": "4",
+        "text": "建築物が「準防火地域」と「防火地域及び準防火地域として指定されていない区域」にわたる場合、その全部について準防火地域内の建築物に関する規定が適用される。"
+      },
+      {
+        "label_official": "5",
+        "text": "準防火地域内において建築物を新築する場合、屋根の構造は、市街地における通常の火災による火の粉により、防火上有害な発炎をしないものであり、かつ、屋内に達する防火上有害な溶融、亀裂その他の損傷を生じないものとしなければならない。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "建築基準法について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q19.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。防火地域。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "法令は2021年1月1日現在の規定に基づきます。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "2 階建て、延べ面積200 平方メートルの共同住宅に関する次の記述のうち、建築基準法上、誤っているものはどれか。ただし、地階及び防火壁はないものとし、記述されているもの以外の地域、地区等は考慮しないものとする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。準防火地域内において木造建築物として新築する場合、その外壁及び軒裏で延焼のおそれのある部分を防火構造とすることができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q19.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。準防火地域内において建築物に附属する高さ2 エムを超える塀を設ける場合、その塀は、当該建築物の構造にかかわらず、延焼防止上支障のない構造としなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q19.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。防火地域内において外壁を耐火構造として新築する場合、その外壁を隣地境界線に接して設けることができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q19.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。建築物が、準防火地域、と、防火地域及び準防火地域として指定されていない区域、にわたる場合、その全部について準防火地域内の建築物に関する規定が適用される。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q19.08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。準防火地域内において建築物を新築する場合、屋根の構造は、市街地における通常の火災による火の粉により、防火上有害な発炎をしないものであり、かつ、屋内に達する防火上有害な溶融、亀裂その他の損傷を生じないものとしなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q19.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.10",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。準防火地域内において建築物に附属する高さ2 エムを超える塀を設ける場合、その塀は、当該建築物の構造にかかわらず。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q19.11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、準防火地域内において建築物に附属する高さ2 エムを超える塀を設ける場合、その塀は、当該建築物の構造にかかわらず、という内容でした。施行令第136条の2第五号の2 エム超の門、塀について、準防火地域で対象となるのは木造建築物等に附属するもの。建築物の構造にかかわらず求められるとした2が誤りです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q19.12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、その外壁及び軒裏で延焼のおそれのある部分を防火構造とすることができる、という内容でした。準防火地域の2階、200 平方メートルの木造では、外壁と軒裏の延焼のおそれのある部分を防火構造とできます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q19.13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、防火地域内において外壁を耐火構造として新築する場合、その外壁を隣地境界線に接して設けることができる、という内容でした。防火地域の耐火構造の外壁は、法第63条により隣地境界線に接して設置できます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q19.14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、その全部について準防火地域内の建築物に関する規定が適用される、という内容でした。防火壁がなく準防火地域の内外にまたがる場合は、建物全体に準防火地域の規定を適用する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q19.15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、屋内に達する防火上有害な溶融、亀裂その他の損傷を生じないものとしなければならない、という内容でした。準防火地域の屋根には、火の粉で有害な発炎や屋内に達する損傷を起こさない性能が求められる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q19.16",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "建築物の構造にかかわらず求められるとした2が誤りです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "その外壁及び軒裏で延焼のおそれのある部分を防火構造とすることができる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "準防火地域内において建築物に附属する高さ2 mを超える塀を設ける場合、その塀は、当該建築物の構造にかかわらず",
+      "error_span": "準防火地域内において建築物に附属する高さ2 mを超える塀を設ける場合、その塀は、当該建築物の構造にかかわらず",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "防火地域内において外壁を耐火構造として新築する場合、その外壁を隣地境界線に接して設けることができる",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q19.13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "その全部について準防火地域内の建築物に関する規定が適用される",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.14"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "屋内に達する防火上有害な溶融、亀裂その他の損傷を生じないものとしなければならない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.15"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "²",
+      "meaning": "指数",
+      "reading": "の2乗"
+    },
+    {
+      "literal": "mの2乗",
+      "meaning": "単位",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "m",
+      "meaning": "文字の読み方",
+      "reading": "エム"
+    },
+    {
+      "literal": "「",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "・",
+      "meaning": "書式",
+      "reading": ""
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "防火地域の根拠",
+      "source": "https://laws.e-gov.go.jp/law/325AC0000000201_20200907_502AC0000000043"
+    },
+    {
+      "claim": "防火地域の根拠",
+      "source": "https://laws.e-gov.go.jp/law/325CO0000000338_20200907_502CO0000000268"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q19.11",
+      "kind": "compare",
+      "title": "防火地域",
+      "rows": [],
+      "error_span": "準防火地域内において建築物に附属する高さ2 mを超える塀を設ける場合、その塀は、当該建築物の構造にかかわらず",
+      "caption": "施行令第136条の2第五号の2 m超の門・塀について"
+    }
+  ]
+}

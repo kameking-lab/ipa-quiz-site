@@ -1,0 +1,295 @@
+{
+  "question_id": "kashikin-2020-annual-gakka-q38",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.j-fsa.or.jp/chief/doc/qualifying_exam/exam_example/exam_paper_15th.pdf",
+    "answer_url": "https://www.j-fsa.or.jp/chief/doc/qualifying_exam/exam_example/15th_answer.pdf",
+    "law_reference_date": "2020-04-01"
+  },
+  "original": {
+    "prompt": "時効に関する次の①〜④の記述のうち、民法上、その内容が適切でないものを1つだけ選び、解答欄にその番号をマークしなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "裁判上の請求がなされた場合において、確定判決又は確定判決と同一の効力を有するものによって権利が確定したときは、時効は、裁判上の請求が終了した時から新たにその進行を始める。"
+      },
+      {
+        "label_official": "2",
+        "text": "強制執行が申し立てられた場合において、当該申立ての取下げ又は法律の規定に従わないことによる取消しによって強制執行が終了したときは、その終了の時から6か月を経過するまでの間は、時効は、完成しない。"
+      },
+      {
+        "label_official": "3",
+        "text": "仮差押えが申し立てられた場合、仮差押えは時効の更新事由に該当するため、時効は、仮差押えが終了した時から新たにその進行を始める。"
+      },
+      {
+        "label_official": "4",
+        "text": "債権者が権利を行使することができることを知った時から5年間行使しないとき、又は権利を行使することができる時から 10年間行使しないときは、債権は、時効によって消滅する。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "民法について、適切でないものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q38.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問38。時効。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q38.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "時効に関する次の1番 から 4番の記述のうち、民法上、その内容が適切でないものを1つだけ選び、解答欄にその番号をマークしなさい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q38.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。裁判上の請求がなされた場合において、確定判決又は確定判決と同一の効力を有するものによって権利が確定したときは、時効は、裁判上の請求が終了した時から新たにその進行を始める。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q38.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。強制執行が申し立てられた場合において、当該申立ての取下げ又は法律の規定に従わないことによる取消しによって強制執行が終了したときは、その終了の時から6か月を経過するまでの間は、時効は、完成しない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q38.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。仮差押えが申し立てられた場合、仮差押えは時効の更新事由に該当するため、時効は、仮差押えが終了した時から新たにその進行を始める。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q38.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。債権者が権利を行使することができることを知った時から5年間行使しないとき、又は権利を行使することができる時から 10年間行使しないときは、債権は、時効によって消滅する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q38.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "民法について、適切でないものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q38.08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。仮差押えが申し立てられた場合、仮差押えは時効の更新事由に該当するため、時効は。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q38.09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、仮差押えが申し立てられた場合、仮差押えは時効の更新事由に該当するため、時効は、という内容でした。仮差押えは時効の更新事由ではなく、完成猶予事由です。終了後6か月までは時効が完成しませんが、期間がゼロから再開するわけではありません。法令、制度は問題冊子の基準日、2020年4月1日、に基づきます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q38.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、裁判上の請求がなされた場合において、確定判決又は確定判決と同一の効力を有するものによって権利が確定したときは、時効は、という内容でした。裁判上の請求で権利が確定すれば、その手続終了時から時効が新たに進みます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q38.11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、その終了の時から6か月を経過するまでの間は、時効は、完成しない、という内容でした。取下げ等で強制執行が終了した場合には、終了後6か月間の完成猶予となります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q38.12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、又は権利を行使することができる時から 10年間行使しないときは、債権は、時効によって消滅する、という内容でした。一般の債権について、知った時から5年又は行使可能時から10年という基準は適切です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q38.13",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "法令、制度は問題冊子の基準日、2020年4月1日、に基づきます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "裁判上の請求がなされた場合において、確定判決又は確定判決と同一の効力を有するものによって権利が確定したときは、時効は",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q38.10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "その終了の時から6か月を経過するまでの間は、時効は、完成しない",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q38.11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "仮差押えが申し立てられた場合、仮差押えは時効の更新事由に該当するため、時効は",
+      "error_span": "仮差押えが申し立てられた場合、仮差押えは時効の更新事由に該当するため、時効は",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q38.09"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "又は権利を行使することができる時から 10年間行使しないときは、債権は、時効によって消滅する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q38.12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "①",
+      "meaning": "選択肢の番号",
+      "reading": "1番"
+    },
+    {
+      "literal": "④",
+      "meaning": "選択肢の番号",
+      "reading": "4番"
+    },
+    {
+      "literal": "〜",
+      "meaning": "演算・範囲・記号",
+      "reading": "から"
+    },
+    {
+      "literal": "(2020年4月1日)",
+      "meaning": "補足を区切って読む",
+      "reading": "2020年4月1日"
+    },
+    {
+      "literal": "「",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "・",
+      "meaning": "書式",
+      "reading": ""
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "時効の根拠",
+      "source": "https://www.j-fsa.or.jp/chief/qualifying_exam/exam_example/"
+    },
+    {
+      "claim": "時効の根拠",
+      "source": "https://laws.e-gov.go.jp/law/129AC0000000089"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q38.09",
+      "kind": "compare",
+      "title": "時効",
+      "rows": [],
+      "error_span": "仮差押えが申し立てられた場合、仮差押えは時効の更新事由に該当するため、時効は",
+      "caption": "仮差押えは時効の更新事由ではなく、完成猶予事由です"
+    }
+  ]
+}

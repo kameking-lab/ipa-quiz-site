@@ -1,0 +1,308 @@
+{
+  "question_id": "kenchikushi1-2024-annual-keikaku-q8",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2024-1st-gakka1_2.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2024-1st-gokakukijun.pdf",
+    "law_reference_date": "2024-01-01"
+  },
+  "original": {
+    "prompt": "建築物の各部の寸法等に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [
+      "法令基準日：2024-01-01。地方公共団体の条例は考慮しない。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "保育所の計画において、乳児を対象とした定員10人のほふく室の有効面積を、40m²とした。"
+      },
+      {
+        "label_official": "2",
+        "text": "図書館の計画において、子どもや車椅子使用者に配慮して、貸出用のカウンターについては、上端高さを700mm、下端高さを650mmとした。"
+      },
+      {
+        "label_official": "3",
+        "text": "体育館の計画において、バレーボールの公式試合（日本バレーボール協会主催の競技会）が行えるようにするため、天井の高さを、10.5mとした。"
+      },
+      {
+        "label_official": "4",
+        "text": "病院の療養病床の病棟計画において、患者が使用する廊下の有効幅員は、片側居室となる部分を2.0m、両側居室となる部分を3.0mとした。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "建築物の各部の寸法等について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q8.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。建築物の各部の寸法等。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "法令基準日、2024 引く 01 引く 01。地方公共団体の条例は考慮しない。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築物の各部の寸法等に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。保育所の計画において、乳児を対象とした定員10人のほふく室の有効面積を、40平方メートルとした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q8.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。図書館の計画において、子どもや車椅子使用者に配慮して、貸出用のカウンターについては、上端高さを700ミリメートル、下端高さを650ミリメートルとした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q8.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。体育館の計画において、バレーボールの公式試合、日本バレーボール協会主催の競技会、が行えるようにするため、天井の高さを、10.5メートルとした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q8.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。病院の療養病床の病棟計画において、患者が使用する廊下の有効幅員は、片側居室となる部分を2.0メートル、両側居室となる部分を3.0メートルとした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q8.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築物の各部の寸法等について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。バレーボールの公式試合、日本バレーボール協会主催の競技会、が行えるようにするため、天井の高さを、10.5メートルとした。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q8.10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、バレーボールの公式試合、日本バレーボール協会主催の競技会、が行えるようにするため、天井の高さを、10.5メートルとした、という内容でした。バレーボールの公式大会を想定するときは、競技面の上に大会要件を満たす障害物のない高さを確保します。設問の主催競技会向けの計画として10.5 エムは不足します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q8.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、保育所の計画において、乳児を対象とした定員10人のほふく室の有効面積を、40平方メートルとした、という内容でした。40 平方メートルを10人で使うと1人当たり4平方メートルとなり、乳児のほふくに必要な面積を確保しています。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q8.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、図書館の計画において、子どもや車椅子使用者に配慮して、貸出用のカウンターについては、上端高さを700ミリメートル、という内容でした。上端を低めにし、下端にも空きを確保して子どもや車椅子使用者が使えるようにしています。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q8.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、病院の療養病床の病棟計画において、患者が使用する廊下の有効幅員は、片側居室となる部分を2.0メートル、という内容でした。療養病床の通行を考慮し、両側に病室がある場合は片側の場合より広く取っています。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q8.14",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "設問の主催競技会向けの計画として10.5 エムは不足します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "保育所の計画において、乳児を対象とした定員10人のほふく室の有効面積を、40m²とした",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q8.11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "図書館の計画において、子どもや車椅子使用者に配慮して、貸出用のカウンターについては、上端高さを700mm",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q8.12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "バレーボールの公式試合（日本バレーボール協会主催の競技会）が行えるようにするため、天井の高さを、10.5mとした",
+      "error_span": "バレーボールの公式試合（日本バレーボール協会主催の競技会）が行えるようにするため、天井の高さを、10.5mとした",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q8.10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "病院の療養病床の病棟計画において、患者が使用する廊下の有効幅員は、片側居室となる部分を2.0m",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q8.13"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "-",
+      "meaning": "減算",
+      "reading": "引く"
+    },
+    {
+      "literal": ":",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "²",
+      "meaning": "指数",
+      "reading": "の2乗"
+    },
+    {
+      "literal": "mの2乗",
+      "meaning": "単位",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "mm",
+      "meaning": "単位",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "m",
+      "meaning": "単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "(日本バレーボール協会主催の競技会)",
+      "meaning": "補足を区切って読む",
+      "reading": "日本バレーボール協会主催の競技会"
+    },
+    {
+      "literal": "「",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "書式",
+      "reading": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q8.10",
+      "kind": "compare",
+      "title": "建築物の各部の寸法等",
+      "rows": [],
+      "error_span": "バレーボールの公式試合（日本バレーボール協会主催の競技会）が行えるようにするため、天井の高さを、10.5mとした",
+      "caption": "バレーボールの公式大会を想定するときは"
+    }
+  ]
+}

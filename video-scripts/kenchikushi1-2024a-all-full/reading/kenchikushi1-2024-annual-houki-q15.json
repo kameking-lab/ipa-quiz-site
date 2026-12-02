@@ -1,0 +1,313 @@
+{
+  "question_id": "kenchikushi1-2024-annual-houki-q15",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2024-1st-gakka3.pdf#page=9",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2024-1st-gokakukijun.pdf#page=1",
+    "law_reference_date": "2024-01-01"
+  },
+  "original": {
+    "prompt": "建築物の用途の制限に関する次の記述のうち、建築基準法上、誤っているものはどれか。ただし、用途地域以外の地域、地区等の指定はなく、また、特定行政庁の許可等は考慮しないものとする。",
+    "conditions": [
+      "法令基準日：2024年1月1日。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "田園住居地域内において、「延べ面積700 m²、平家建ての老人福祉センター」は、新築することができる。"
+      },
+      {
+        "label_official": "2",
+        "text": "近隣商業地域内において、「延べ面積1,000 m²、地上2階建ての日刊新聞の印刷所」は、新築することができる。"
+      },
+      {
+        "label_official": "3",
+        "text": "全ての用途地域内において、「延べ面積500 m²、地上2階建ての地方公共団体の支所」は、新築することができる。"
+      },
+      {
+        "label_official": "4",
+        "text": "用途地域の指定のない区域(市街化調整区域を除く。)内において、「延べ面積10,000 m²、地上2階建ての店舗」は、新築することができる。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "建築基準法について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q15.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。建築物の用途の制限。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "法令基準日、2024年1月1日。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築物の用途の制限に関する次の記述のうち、建築基準法上、誤っているものはどれか。ただし、用途地域以外の地域、地区等の指定はなく、また、特定行政庁の許可等は考慮しないものとする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。田園住居地域内において、延べ面積700 平方メートル、平家建ての老人福祉センター、は、新築することができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q15.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。近隣商業地域内において、延べ面積1000 平方メートル、地上2階建ての日刊新聞の印刷所、は、新築することができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q15.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。全ての用途地域内において、延べ面積500 平方メートル、地上2階建ての地方公共団体の支所、は、新築することができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q15.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。用途地域の指定のない区域、市街化調整区域を除く。内において、延べ面積10000 平方メートル、地上2階建ての店舗、は、新築することができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q15.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.09",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。田園住居地域内において、延べ面積700 平方メートル、平家建ての老人福祉センター、は、新築することができる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q15.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、田園住居地域内において、延べ面積700 平方メートル、平家建ての老人福祉センター、は、新築することができる、という内容でした。田園住居地域では老人福祉センターを建築できる場合にも床面積の上限があります。設問の700 平方メートルは許容される規模を超える。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q15.11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、近隣商業地域内において、延べ面積1000 平方メートル、地上2階建ての日刊新聞の印刷所、は、新築することができる、という内容でした。近隣商業地域では日刊新聞の印刷所が用途制限の例外に含まれる。印刷所一般と区別して判断する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q15.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、全ての用途地域内において、延べ面積500 平方メートル、地上2階建ての地方公共団体の支所、は、新築することができる、という内容でした。地方公共団体の支所は令第130条の4が定める公益上必要な建築物に当たり、設問の規模はその範囲内。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q15.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、用途地域の指定のない区域、市街化調整区域を除く、内において、延べ面積10000 平方メートル、地上2階建ての店舗、は、という内容でした。用途地域の指定のない区域で制限される大規模集客施設は、対象用途に供する床面積が10000 平方メートルを超えるもの。設問はちょうど10000 平方メートルです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q15.14",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "設問の700 平方メートルは許容される規模を超える。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "田園住居地域内において、「延べ面積700 m²、平家建ての老人福祉センター」は、新築することができる",
+      "error_span": "田園住居地域内において、「延べ面積700 m²、平家建ての老人福祉センター」は、新築することができる",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q15.10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "近隣商業地域内において、「延べ面積1,000 m²、地上2階建ての日刊新聞の印刷所」は、新築することができる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q15.11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "全ての用途地域内において、「延べ面積500 m²、地上2階建ての地方公共団体の支所」は、新築することができる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q15.12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "用途地域の指定のない区域(市街化調整区域を除く。)内において、「延べ面積10,000 m²、地上2階建ての店舗」は、新築することができる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q15.13"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": ":",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "²",
+      "meaning": "指数",
+      "reading": "の2乗"
+    },
+    {
+      "literal": "mの2乗",
+      "meaning": "単位",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "「",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": ",",
+      "meaning": "桁区切り",
+      "reading": ""
+    },
+    {
+      "literal": "(市街化調整区域を除く。)",
+      "meaning": "補足を区切って読む",
+      "reading": "市街化調整区域を除く"
+    },
+    {
+      "literal": "(市街化調整区域を除く、)",
+      "meaning": "補足を区切って読む",
+      "reading": "市街化調整区域を除く"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "建築物の用途の制限の根拠",
+      "source": "https://laws.e-gov.go.jp/document?lawid=325AC0000000201_20230616_505AC0000000063"
+    },
+    {
+      "claim": "建築物の用途の制限の根拠",
+      "source": "https://laws.e-gov.go.jp/document?lawid=325CO0000000338_20230526_504CO0000000393"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q15.10",
+      "kind": "compare",
+      "title": "建築物の用途の制限",
+      "rows": [],
+      "error_span": "田園住居地域内において、「延べ面積700 m²、平家建ての老人福祉センター」は、新築することができる",
+      "caption": "田園住居地域では老人福祉センターを建築できる場合にも床面積の上限があります"
+    }
+  ]
+}

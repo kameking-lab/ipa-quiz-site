@@ -1,0 +1,288 @@
+{
+  "question_id": "kenchikushi1-2024-annual-houki-q24",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2024-1st-gakka3.pdf#page=14",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2024-1st-gokakukijun.pdf#page=1",
+    "law_reference_date": "2024-01-01"
+  },
+  "original": {
+    "prompt": "次の記述のうち、都市計画法上、誤っているものはどれか。",
+    "conditions": [
+      "法令基準日：2024年1月1日。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "市街化調整区域内における地区整備計画が定められた地区計画の区域内において、当該地区計画に定められた内容に適合する病院の建築の用に供する目的で行う開発行為は、所定の要件に該当すれば、都道府県知事の許可を受けることができる。"
+      },
+      {
+        "label_official": "2",
+        "text": "開発許可を受けた開発区域内において、都道府県知事の許可を受ける必要のない国土交通省令で定める軽微な変更をしたときは、遅滞なく、その旨を都道府県知事に届け出なければならない。"
+      },
+      {
+        "label_official": "3",
+        "text": "開発許可を受けた開発区域内の土地に用途地域等が定められている場合、当該開発行為に関する工事が完了した旨の公告があった後に、当該開発許可に係る予定建築物等以外の建築物を新築するときは、都道府県知事の許可を受けなければならない。"
+      },
+      {
+        "label_official": "4",
+        "text": "都市計画施設の区域内において、地階を有しない木造、地上2階建ての飲食店を新築する場合は、原則として、都道府県知事等の許可を受けなければならない。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "都市計画法について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q24.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。法規。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "法令基準日、2024年1月1日。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述のうち、都市計画法上、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。市街化調整区域内における地区整備計画が定められた地区計画の区域内において、当該地区計画に定められた内容に適合する病院の建築の用に供する目的で行う開発行為は、所定の要件に該当すれば、都道府県知事の許可を受けることができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q24.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。開発許可を受けた開発区域内において、都道府県知事の許可を受ける必要のない国土交通省令で定める軽微な変更をしたときは、遅滞なく、その旨を都道府県知事に届け出なければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q24.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。開発許可を受けた開発区域内の土地に用途地域等が定められている場合、当該開発行為に関する工事が完了した旨の公告があった後に、当該開発許可に係る予定建築物等以外の建築物を新築するときは、都道府県知事の許可を受けなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q24.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。都市計画施設の区域内において、地階を有しない木造、地上2階建ての飲食店を新築する場合は、原則として、都道府県知事等の許可を受けなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q24.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "都市計画法について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。当該開発許可に係る予定建築物等以外の建築物を新築するときは、都道府県知事の許可を受けなければならない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q24.10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、当該開発許可に係る予定建築物等以外の建築物を新築するときは、都道府県知事の許可を受けなければならない、という内容でした。都市計画法第42条の予定建築物等以外の建築を制限する規定は、用途地域等が定められている土地には適用しない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q24.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、当該地区計画に定められた内容に適合する病院の建築の用に供する目的で行う開発行為は、所定の要件に該当すれば、という内容でした。市街化調整区域でも、地区計画の内容に適合する開発行為は都市計画法第34条の基準に該当すれば許可を受けられる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q24.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、都道府県知事の許可を受ける必要のない国土交通省令で定める軽微な変更をしたときは、遅滞なく、という内容でした。許可を取り直さなくてよい軽微な変更でも、都市計画法第35条の2により遅滞なく届け出る。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q24.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、都市計画施設の区域内において、地階を有しない木造、地上2階建ての飲食店を新築する場合は、原則として、という内容でした。都市計画施設の区域内では法第53条の許可が原則。移転などが容易な小規模木造であることは許可の基準で、許可手続を省略する理由にはならない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q24.14",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "都市計画法第42条の予定建築物等以外の建築を制限する規定は、用途地域等が定められている土地には適用しない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "当該地区計画に定められた内容に適合する病院の建築の用に供する目的で行う開発行為は、所定の要件に該当すれば",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q24.11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "都道府県知事の許可を受ける必要のない国土交通省令で定める軽微な変更をしたときは、遅滞なく",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q24.12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "当該開発許可に係る予定建築物等以外の建築物を新築するときは、都道府県知事の許可を受けなければならない",
+      "error_span": "当該開発許可に係る予定建築物等以外の建築物を新築するときは、都道府県知事の許可を受けなければならない",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q24.10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "都市計画施設の区域内において、地階を有しない木造、地上2階建ての飲食店を新築する場合は、原則として",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q24.13"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": ":",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "「",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "書式",
+      "reading": ""
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "法規の根拠",
+      "source": "https://laws.e-gov.go.jp/document?lawid=343AC0000000100_20230526_504AC0000000055"
+    },
+    {
+      "claim": "法規の根拠",
+      "source": "https://laws.e-gov.go.jp/document?lawid=344CO0000000158_20220401_504CO0000000037"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q24.10",
+      "kind": "compare",
+      "title": "法規",
+      "rows": [],
+      "error_span": "当該開発許可に係る予定建築物等以外の建築物を新築するときは、都道府県知事の許可を受けなければならない",
+      "caption": "都市計画法第42条の予定建築物等以外の建築を制限する規定は"
+    }
+  ]
+}

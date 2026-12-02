@@ -1,0 +1,313 @@
+{
+  "question_id": "kenchikushi1-2024-annual-houki-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2024-1st-gakka3.pdf#page=2",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2024-1st-gokakukijun.pdf#page=1",
+    "law_reference_date": "2024-01-01"
+  },
+  "original": {
+    "prompt": "次の記述のうち、建築基準法上、誤っているものはどれか。",
+    "conditions": [
+      "法令基準日：2024年1月1日。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "建築物に設ける消火用の貯水槽は、「建築設備」に該当する。"
+      },
+      {
+        "label_official": "2",
+        "text": "建築材料の品質における「安全上、防火上又は衛生上重要である建築物の部分」には、屋外階段で防火上重要であるものとして国土交通大臣が定めるものも含まれる。"
+      },
+      {
+        "label_official": "3",
+        "text": "高さ4 mの記念塔の工事用の図面は、「設計図書」に含まれる。"
+      },
+      {
+        "label_official": "4",
+        "text": "同一敷地内に二つの地上2階建ての建築物(延べ面積はそれぞれ400 m²及び200 m²とし、いずれも耐火構造の壁等はないものとする。)を新築する場合において、当該建築物相互の外壁間の距離を5 mとする場合は、二つの建築物は「延焼のおそれのある部分」を有している。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "建築基準法について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。法規。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "法令基準日、2024年1月1日。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述のうち、建築基準法上、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。建築物に設ける消火用の貯水槽は、建築設備、に該当する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q1.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。建築材料の品質における、安全上、防火上又は衛生上重要である建築物の部分、には、屋外階段で防火上重要であるものとして国土交通大臣が定めるものも含まれる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q1.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。高さ4 エムの記念塔の工事用の図面は、設計図書、に含まれる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q1.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。同一敷地内に二つの地上2階建ての建築物、延べ面積はそれぞれ400 平方メートル及び200 平方メートルとし、いずれも耐火構造の壁等はないものとする。を新築する場合において、当該建築物相互の外壁間の距離を5 エムとする場合は、二つの建築物は、延焼のおそれのある部分、を有している。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q1.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。高さ4 エムの記念塔の工事用の図面は、設計図書、に含まれる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q1.10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、高さ4 エムの記念塔の工事用の図面は、設計図書、に含まれる、という内容でした。法第2条第12号の設計図書は建築物、その敷地または指定工作物に関する図面、仕様書。高さ4 エムちょうどの記念塔は令第138条の、4 エムを超える、工作物に当たらない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q1.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、建築物に設ける消火用の貯水槽は、建築設備、に該当する、という内容でした。消火用の貯水槽は建築物に設ける消火設備に含まれる。建築基準法第2条第3号の建築設備の定義を確認する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q1.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、防火上又は衛生上重要である建築物の部分、には、屋外階段で防火上重要であるものとして国土交通大臣が定めるものも含まれる、という内容でした。建築基準法第37条の材料規制には、防火上重要な屋外階段として指定された部分も含まれる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q1.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、当該建築物相互の外壁間の距離を5 エムとする場合は、二つの建築物は、延焼のおそれのある部分、を有している、という内容でした。同一敷地の二棟の延べ面積合計が600 平方メートルなので、一棟とみなす500 平方メートル以内の扱いを使わない。外壁間の中心線から両棟まで2.5 エムのため、延焼のおそれのある部分を有する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q1.14",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "高さ4 エムちょうどの記念塔は令第138条の、4 エムを超える、工作物に当たらない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "建築物に設ける消火用の貯水槽は、「建築設備」に該当する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q1.11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "防火上又は衛生上重要である建築物の部分」には、屋外階段で防火上重要であるものとして国土交通大臣が定めるものも含まれる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q1.12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "高さ4 mの記念塔の工事用の図面は、「設計図書」に含まれる",
+      "error_span": "高さ4 mの記念塔の工事用の図面は、「設計図書」に含まれる",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q1.10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "当該建築物相互の外壁間の距離を5 mとする場合は、二つの建築物は「延焼のおそれのある部分」を有している",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q1.13"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": ":",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "「",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "m",
+      "meaning": "文字の読み方",
+      "reading": "エム"
+    },
+    {
+      "literal": "²",
+      "meaning": "指数",
+      "reading": "の2乗"
+    },
+    {
+      "literal": "mの2乗",
+      "meaning": "単位",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "(延べ面積はそれぞれ400 平方メートル及び200 平方メートルとし、いずれも耐火構造の壁等はないものとする。)",
+      "meaning": "補足を区切って読む",
+      "reading": "延べ面積はそれぞれ400 平方メートル及び200 平方メートルとし、いずれも耐火構造の壁等はないものとする"
+    },
+    {
+      "literal": "・",
+      "meaning": "書式",
+      "reading": ""
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "法規の根拠",
+      "source": "https://laws.e-gov.go.jp/document?lawid=325AC0000000201_20230616_505AC0000000063"
+    },
+    {
+      "claim": "法規の根拠",
+      "source": "https://laws.e-gov.go.jp/document?lawid=325CO0000000338_20230526_504CO0000000393"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q1.10",
+      "kind": "compare",
+      "title": "法規",
+      "rows": [],
+      "error_span": "高さ4 mの記念塔の工事用の図面は、「設計図書」に含まれる",
+      "caption": "法第2条第12号の設計図書は建築物、その敷地または指定工作物に関する図面・仕"
+    }
+  ]
+}

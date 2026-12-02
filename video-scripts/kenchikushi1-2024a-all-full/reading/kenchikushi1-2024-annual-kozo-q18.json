@@ -1,0 +1,304 @@
+{
+  "question_id": "kenchikushi1-2024-annual-kozo-q18",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2024-1st-gakka4_5.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2024-1st-gokakukijun.pdf",
+    "law_reference_date": "2024-01-01"
+  },
+  "original": {
+    "prompt": "鉄骨構造の設計に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [
+      "適用法令は2024年1月1日現在。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "骨組の塑性変形能力を確保するために定められている柱及び梁の幅厚比の上限値は、基準強度 F が大きいほど大きくなる。"
+      },
+      {
+        "label_official": "2",
+        "text": "引張力を負担する筋かいを保有耐力接合とするためには、筋かい端部及び接合部の破断耐力を、 軸部の降伏耐力に比べて十分に大きくする必要がある。"
+      },
+      {
+        "label_official": "3",
+        "text": "保有耐力横補剛の方法には、「梁の全長にわたって均等間隔に横補剛を設ける方法」と、「梁の端部に近い部分を主として横補剛する方法」等がある。"
+      },
+      {
+        "label_official": "4",
+        "text": "繰返し応力を受けない部材及び接合部は、一般に、疲労についての検討を必要としない。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "鉄骨構造の設計について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q18.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。鉄骨構造の設計。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "適用法令は2024年1月1日現在。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "鉄骨構造の設計に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。骨組の塑性変形能力を確保するために定められている柱及び梁の幅厚比の上限値は、基準強度 エフ が大きいほど大きくなる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q18.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。引張力を負担する筋かいを保有耐力接合とするためには、筋かい端部及び接合部の破断耐力を、 軸部の降伏耐力に比べて十分に大きくする必要がある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q18.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。保有耐力横補剛の方法には、梁の全長にわたって均等間隔に横補剛を設ける方法、と、梁の端部に近い部分を主として横補剛する方法、等がある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q18.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。繰返し応力を受けない部材及び接合部は、一般に、疲労についての検討を必要としない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q18.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "鉄骨構造の設計について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.09",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。骨組の塑性変形能力を確保するために定められている柱及び梁の幅厚比の上限値は、基準強度 エフ が大きいほど大きくなる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q18.10",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "ここでいう座屈は、押された細長い部材が、横に曲がって耐えられなくなる現象です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、骨組の塑性変形能力を確保するために定められている柱及び梁の幅厚比の上限値は、基準強度 エフ が大きいほど大きくなる、という内容でした。幅厚比の上限は、局部座屈に先んじて鋼材の塑性変形を確保するための制限です。基準強度エフが大きいほど降伏に対応する応力が高くなるので、同じ条件なら幅厚比の許容上限は小さくなる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q18.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、筋かい端部及び接合部の破断耐力を、軸部の降伏耐力に比べて十分に大きくする必要がある、という内容でした。筋かい軸部が引張降伏するまで端部や接合部を破断させないため、端部、接合部の耐力に余裕を持たせる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q18.13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、保有耐力横補剛の方法には、梁の全長にわたって均等間隔に横補剛を設ける方法、と、という内容でした。梁の圧縮側の横移動を抑える横補剛は、均等配置と塑性化が予想される端部付近の補剛を区別して設計する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q18.14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、繰返し応力を受けない部材及び接合部は、一般に、疲労についての検討を必要としない、という内容でした。疲労は繰返し応力で損傷が進む現象なので、繰返し作用のない部材、接合部で通常は検討を要しない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q18.15",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "基準強度エフが大きいほど降伏に対応する応力が高くなるので、同じ条件なら幅厚比の許容上限は小さくなる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "骨組の塑性変形能力を確保するために定められている柱及び梁の幅厚比の上限値は、基準強度 F が大きいほど大きくなる",
+      "error_span": "骨組の塑性変形能力を確保するために定められている柱及び梁の幅厚比の上限値は、基準強度 F が大きいほど大きくなる",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q18.11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "引張力を負担する筋かいを保有耐力接合とするためには、筋かい端部及び接合部の破断耐力を、 軸部の降伏耐力に比べて十分に大きくする必要がある。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q18.12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "保有耐力横補剛の方法には、「梁の全長にわたって均等間隔に横補剛を設ける方法」と",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q18.13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "繰返し応力を受けない部材及び接合部は、一般に、疲労についての検討を必要としない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q18.14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "F",
+      "meaning": "文字の読み方",
+      "reading": "エフ"
+    },
+    {
+      "literal": "「",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "・",
+      "meaning": "書式",
+      "reading": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q18.10",
+      "kind": "term_list",
+      "title": "鉄骨構造の設計の用語",
+      "rows": [
+        [
+          "座屈",
+          "押された細長い部材が、横に曲がって耐えられなくなる現象です"
+        ]
+      ]
+    },
+    {
+      "after_segment": "q18.11",
+      "kind": "compare",
+      "title": "鉄骨構造の設計",
+      "rows": [],
+      "error_span": "骨組の塑性変形能力を確保するために定められている柱及び梁の幅厚比の上限値は、基準強度 F が大きいほど大きくなる",
+      "caption": "幅厚比の上限は、局部座屈に先んじて鋼材の塑性変形を確保するための制限です"
+    }
+  ]
+}

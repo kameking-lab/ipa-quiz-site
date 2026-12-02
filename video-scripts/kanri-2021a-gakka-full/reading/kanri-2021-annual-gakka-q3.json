@@ -1,0 +1,321 @@
+{
+  "question_id": "kanri-2021-annual-gakka-q3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kanrikyo.or.jp/kanri/mondaiseikai/pdf/r03.pdf",
+    "answer_url": "https://www.kanrikyo.or.jp/kanri/mondaiseikai/pdf/r03.pdf",
+    "law_reference_date": "2021-04-01"
+  },
+  "original": {
+    "prompt": "マンションの管理組合法人Ａは、区分所有者Ｂに対して有する200万円の管理費債権を保全するため、Ｂの債務者Ｃに対する500万円の金銭債権を代位行使した場合に関する記述のうち、民法の規定によれば、最も適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Ａの代位権の行使は、Ｂの代理人としてＢの権利を行使するものであるから、Ａが自己の権利として行使することは認められない。"
+      },
+      {
+        "label_official": "2",
+        "text": "Ａが代位権を行使をすることができる債権額は500万円であり、Ｂに対する債権額である200万円に制限されない。"
+      },
+      {
+        "label_official": "3",
+        "text": "ＣがＢに対して反対債権を有していたときでも、Ｃは、Ａに対して、相殺の抗弁を主張することができない。"
+      },
+      {
+        "label_official": "4",
+        "text": "Ａは、Ｃに対して、Ａ自身への直接の支払を求めることができる。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "民法について、最も適切なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q3.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。マンションの管理組合法人A。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "マンションの管理組合法人エーは、区分所有者ビーに対して有する200万円の管理費債権を保全するため、ビーの債務者シーに対する500万円の金銭債権を代位行使した場合に関する記述のうち、民法の規定によれば、最も適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーの代位権の行使は、ビーの代理人としてビーの権利を行使するものであるから、エーが自己の権利として行使することは認められない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q3.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エーが代位権を行使をすることができる債権額は500万円であり、ビーに対する債権額である200万円に制限されない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q3.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。シーがビーに対して反対債権を有していたときでも、シーは、エーに対して、相殺の抗弁を主張することができない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q3.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エーは、シーに対して、エー自身への直接の支払を求めることができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q3.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "民法について、最も適切なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。エーは、シーに対して、エー自身への直接の支払を求めることができる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q3.09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "ここでいう相殺は、互いの債権を、同じ額だけ差し引くことです。ここでいう債務は、お金を返すなど、相手に対して果たすべき義務です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、エーは、シーに対して、エー自身への直接の支払を求めることができる、という内容でした。金銭債権を代位行使する管理組合法人エーは、シーに対し、自己への直接の支払を求められる、民法423条の3。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q3.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、エーの代位権の行使は、ビーの代理人としてビーの権利を行使するものであるから、エーが自己の権利として行使することは認められない、という内容でした。エーは自己の債権を保全するために民法423条の代位権を行使する。ビーから代理権を授与される必要はない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q3.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、エーが代位権を行使をすることができる債権額は500万円であり、ビーに対する債権額である200万円に制限されない、という内容でした。可分な金銭債権の代位行使は自己の債権額200万円が限度、423条の2。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q3.13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、シーがビーに対して反対債権を有していたときでも、シーは、エーに対して、相殺の抗弁を主張することができない、という内容でした。シーはビーに対して主張できる抗弁をエーにも対抗できるため、要件を満たせばシーの反対債権による相殺も妨げられない、423条の4。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q3.14",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "金銭債権を代位行使する管理組合法人エーは、シーに対し、自己への直接の支払を求められる、民法423条の3。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Ａの代位権の行使は、Ｂの代理人としてＢの権利を行使するものであるから、Ａが自己の権利として行使することは認められない",
+      "error_span": "Ａの代位権の行使は、Ｂの代理人としてＢの権利を行使するものであるから、Ａが自己の権利として行使することは認められない",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q3.11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "Ａが代位権を行使をすることができる債権額は500万円であり、Ｂに対する債権額である200万円に制限されない",
+      "error_span": "Ａが代位権を行使をすることができる債権額は500万円であり、Ｂに対する債権額である200万円に制限されない",
+      "reason_mode": "brief",
+      "covered_by": [
+        "q3.12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ＣがＢに対して反対債権を有していたときでも、Ｃは、Ａに対して、相殺の抗弁を主張することができない",
+      "error_span": "ＣがＢに対して反対債権を有していたときでも、Ｃは、Ａに対して、相殺の抗弁を主張することができない",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q3.13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "Ａは、Ｃに対して、Ａ自身への直接の支払を求めることができる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q3.10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "文字の読み方",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "文字の読み方",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "文字の読み方",
+      "reading": "シー"
+    },
+    {
+      "literal": "(民法423条の3)",
+      "meaning": "補足を区切って読む",
+      "reading": "民法423条の3"
+    },
+    {
+      "literal": "「",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "(423条の2)",
+      "meaning": "補足を区切って読む",
+      "reading": "423条の2"
+    },
+    {
+      "literal": "(423条の4)",
+      "meaning": "補足を区切って読む",
+      "reading": "423条の4"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "マンションの管理組合法人Aの根拠",
+      "source": "https://laws.e-gov.go.jp/law/129AC0000000089?occasion_date=20210401"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q3.09",
+      "kind": "term_list",
+      "title": "マンションの管理組合法人Aの用語",
+      "rows": [
+        [
+          "相殺",
+          "互いの債権を、同じ額だけ差し引くことです"
+        ],
+        [
+          "債務",
+          "お金を返すなど、相手に対して果たすべき義務です"
+        ]
+      ]
+    },
+    {
+      "after_segment": "q3.11",
+      "kind": "compare",
+      "title": "マンションの管理組合法人A",
+      "rows": [],
+      "error_span": "Ａの代位権の行使は、Ｂの代理人としてＢの権利を行使するものであるから、Ａが自己の権利として行使することは認められない",
+      "caption": "Aは自己の債権を保全するために民法423条の代位権を行使する"
+    }
+  ]
+}

@@ -1,0 +1,264 @@
+{
+  "question_id": "kenchikushi1-2020-annual-keikaku-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2020-1st-gakka1_2.pdf#page=2",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2020-1st-gokakukijun.pdf#page=1",
+    "law_reference_date": "2020-01-01"
+  },
+  "original": {
+    "prompt": "日本の歴史的な建築物に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [
+      "法令を問う設問は、出題時に指定された2020年1月1日現在の法令に基づきます。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "東三条殿（平安時代）などの寝殿造りは、柱は丸柱とし、寝殿の周囲には蔀戸を吊り、床は板敷きであったといわれている。"
+      },
+      {
+        "label_official": "2",
+        "text": "鹿苑寺金閣（室町時代）は、最上層を禅宗様仏堂風、中間層を和様仏堂風、初層を住宅風とした三層の建築物である。"
+      },
+      {
+        "label_official": "3",
+        "text": "光浄院客殿（安土桃山時代）は、欄間や長押をはじめ、建具や金具、釘隠や引手などに技巧を凝らし、様々な意匠が施された数寄屋風の建築物である。"
+      },
+      {
+        "label_official": "4",
+        "text": "旧開智学校校舎（明治時代）は、アーチや隅石等の洋風の意匠と唐破風等の和風の意匠が混在した擬洋風の建築物である。"
+      }
+    ],
+    "answer_official_label": "3",
+    "official_question_label": "問2"
+  },
+  "ask": {
+    "text": "日本の歴史的な建築物について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q2.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。日本の歴史的な建築物。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "法令を問う設問は、出題時に指定された2020年1月1日現在の法令に基づきます。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "日本の歴史的な建築物に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。東三条殿、平安時代、などの寝殿造りは、柱は丸柱とし、寝殿の周囲には蔀戸を吊り、床は板敷きであったといわれている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q2.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。鹿苑寺金閣、室町時代、は、最上層を禅宗様仏堂風、中間層を和様仏堂風、初層を住宅風とした三層の建築物である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q2.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。光浄院客殿、安土桃山時代、は、欄間や長押をはじめ、建具や金具、釘隠や引手などに技巧を凝らし、様々な意匠が施された数寄屋風の建築物である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q2.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。旧開智学校校舎、明治時代、は、アーチや隅石等の洋風の意匠と唐破風等の和風の意匠が混在した擬洋風の建築物である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q2.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "日本の歴史的な建築物について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。釘隠や引手などに技巧を凝らし、様々な意匠が施された数寄屋風の建築物である。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q2.10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、釘隠や引手などに技巧を凝らし、様々な意匠が施された数寄屋風の建築物である、という内容でした。光浄院客殿の様式は書院造りです。公的な対面に使う部屋に、床の間などの格式が現れます。数寄屋風という説明が違います。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q2.11",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "数寄屋風という説明が違います。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "東三条殿（平安時代）などの寝殿造りは、柱は丸柱とし、寝殿の周囲には蔀戸を吊り、床は板敷きであったといわれている",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q2.10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "鹿苑寺金閣（室町時代）は、最上層を禅宗様仏堂風、中間層を和様仏堂風、初層を住宅風とした三層の建築物である",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q2.10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "釘隠や引手などに技巧を凝らし、様々な意匠が施された数寄屋風の建築物である",
+      "error_span": "釘隠や引手などに技巧を凝らし、様々な意匠が施された数寄屋風の建築物である",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q2.10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "旧開智学校校舎（明治時代）は、アーチや隅石等の洋風の意匠と唐破風等の和風の意匠が混在した擬洋風の建築物である",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q2.10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(平安時代)",
+      "meaning": "補足を区切って読む",
+      "reading": "平安時代"
+    },
+    {
+      "literal": "(室町時代)",
+      "meaning": "補足を区切って読む",
+      "reading": "室町時代"
+    },
+    {
+      "literal": "(安土桃山時代)",
+      "meaning": "補足を区切って読む",
+      "reading": "安土桃山時代"
+    },
+    {
+      "literal": "(明治時代)",
+      "meaning": "補足を区切って読む",
+      "reading": "明治時代"
+    },
+    {
+      "literal": "「",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "書式",
+      "reading": ""
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "日本の歴史的な建築物の根拠",
+      "source": "https://www.jaeic.or.jp/shiken/1k/1k-mondai.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q2.10",
+      "kind": "compare",
+      "title": "日本の歴史的な建築物",
+      "rows": [],
+      "error_span": "釘隠や引手などに技巧を凝らし、様々な意匠が施された数寄屋風の建築物である",
+      "caption": "光浄院客殿の様式は書院造りです。公的な対面に使う部屋に"
+    }
+  ]
+}

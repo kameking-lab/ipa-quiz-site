@@ -1,0 +1,308 @@
+{
+  "question_id": "kenchikushi1-2024-annual-houki-q3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2024-1st-gakka3.pdf#page=3",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2024-1st-gokakukijun.pdf#page=1",
+    "law_reference_date": "2024-01-01"
+  },
+  "original": {
+    "prompt": "次の記述のうち、建築基準法上、誤っているものはどれか。",
+    "conditions": [
+      "法令基準日：2024年1月1日。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "原動機を使用する観覧車の築造については、確認済証の交付を受けなければならない。"
+      },
+      {
+        "label_official": "2",
+        "text": "延べ面積3,000 m²、地上3階建ての病院の避難施設等に関する工事の施工中において当該建築物を使用する場合においては、建築主は、あらかじめ、当該工事の施工中における当該建築物の安全上、防火上又は避難上の措置に関する計画を作成して特定行政庁に届け出なければならない。"
+      },
+      {
+        "label_official": "3",
+        "text": "高さが60 mを超える建築物を建築しようとする場合において、建築主は、所定の構造計算によって安全性が確かめられたものとして国土交通大臣の認定を受ける必要があるが、都道府県知事又は指定構造計算適合性判定機関の構造計算適合性判定を受ける必要はない。"
+      },
+      {
+        "label_official": "4",
+        "text": "鉄骨造、地上8階建ての共同住宅の増築の工事で、避難施設等に関する工事を含むものをする場合においては、建築主は、原則として、検査済証の交付を受けた後でなければ、当該避難施設等に関する工事に係る建築物又は建築物の部分を使用することができない。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "建築基準法について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q3.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。法規。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "法令基準日、2024年1月1日。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述のうち、建築基準法上、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。原動機を使用する観覧車の築造については、確認済証の交付を受けなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q3.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。延べ面積3000 平方メートル、地上3階建ての病院の避難施設等に関する工事の施工中において当該建築物を使用する場合においては、建築主は、あらかじめ、当該工事の施工中における当該建築物の安全上、防火上又は避難上の措置に関する計画を作成して特定行政庁に届け出なければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q3.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。高さが60 エムを超える建築物を建築しようとする場合において、建築主は、所定の構造計算によって安全性が確かめられたものとして国土交通大臣の認定を受ける必要があるが、都道府県知事又は指定構造計算適合性判定機関の構造計算適合性判定を受ける必要はない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q3.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。鉄骨造、地上8階建ての共同住宅の増築の工事で、避難施設等に関する工事を含むものをする場合においては、建築主は、原則として、検査済証の交付を受けた後でなければ、当該避難施設等に関する工事に係る建築物又は建築物の部分を使用することができない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q3.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。地上3階建ての病院の避難施設等に関する工事の施工中において当該建築物を使用する場合においては、建築主は、あらかじめ。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q3.10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、地上3階建ての病院の避難施設等に関する工事の施工中において当該建築物を使用する場合においては、建築主は、あらかじめ、という内容でした。法第90条の3に基づく安全計画の届出は、避難施設等の工事中に用いる建築物のうち政令で定めるものに限る。設問の規模の病院はその対象外。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q3.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、原動機を使用する観覧車の築造については、確認済証の交付を受けなければならない、という内容でした。原動機を使用する観覧車は、法第88条と令第138条が定める確認の対象となる工作物に該当する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q3.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、都道府県知事又は指定構造計算適合性判定機関の構造計算適合性判定を受ける必要はない、という内容でした。高さ60 エムを超える建築物は、法第20条による構造方法の大臣認定が必要で、法第6条の3の構造計算適合性判定の対象となる計算とは異なる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q3.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、検査済証の交付を受けた後でなければ、当該避難施設等に関する工事に係る建築物又は建築物の部分を使用することができない、という内容でした。避難施設等の工事を含む共同住宅の増築では、法第7条の6が工事部分の使用を原則として検査済証交付後に制限する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q3.14",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "設問の規模の病院はその対象外。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "原動機を使用する観覧車の築造については、確認済証の交付を受けなければならない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q3.11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "地上3階建ての病院の避難施設等に関する工事の施工中において当該建築物を使用する場合においては、建築主は、あらかじめ",
+      "error_span": "地上3階建ての病院の避難施設等に関する工事の施工中において当該建築物を使用する場合においては、建築主は、あらかじめ",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q3.10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "都道府県知事又は指定構造計算適合性判定機関の構造計算適合性判定を受ける必要はない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q3.12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "検査済証の交付を受けた後でなければ、当該避難施設等に関する工事に係る建築物又は建築物の部分を使用することができない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q3.13"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": ":",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "²",
+      "meaning": "指数",
+      "reading": "の2乗"
+    },
+    {
+      "literal": "mの2乗",
+      "meaning": "単位",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": ",",
+      "meaning": "桁区切り",
+      "reading": ""
+    },
+    {
+      "literal": "m",
+      "meaning": "文字の読み方",
+      "reading": "エム"
+    },
+    {
+      "literal": "「",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "書式",
+      "reading": ""
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "法規の根拠",
+      "source": "https://laws.e-gov.go.jp/document?lawid=325AC0000000201_20230616_505AC0000000063"
+    },
+    {
+      "claim": "法規の根拠",
+      "source": "https://laws.e-gov.go.jp/document?lawid=325CO0000000338_20230526_504CO0000000393"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q3.10",
+      "kind": "compare",
+      "title": "法規",
+      "rows": [],
+      "error_span": "地上3階建ての病院の避難施設等に関する工事の施工中において当該建築物を使用する場合においては、建築主は、あらかじめ",
+      "caption": "法第90条の3に基づく安全計画の届出は"
+    }
+  ]
+}

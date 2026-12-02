@@ -1,0 +1,313 @@
+{
+  "question_id": "kenchikushi1-2025-annual-keikaku-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2025-1st-gakka1_2.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2025-1st-gokakukijun.pdf",
+    "law_reference_date": "2025-01-01"
+  },
+  "original": {
+    "prompt": "日本の歴史的な建築物（所在地）に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [
+      "法令は出題時点に基づく。指定された省エネ関連改正法令（令和4年法律第69号・令和6年政令第172号・令和6年国土交通省令第68号）については2025-04-01現在の施行規定を適用する例外あり。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "日光東照宮社殿（栃木県）は、本殿と拝殿を石の間でつないだ、権現造の例である。"
+      },
+      {
+        "label_official": "2",
+        "text": "慈照寺東求堂同仁斎（京都府）は、現存最古とされる違い棚と付書院をもつ、数寄屋造の例である。"
+      },
+      {
+        "label_official": "3",
+        "text": "東大寺二月堂（奈良県）は、斜面の上に張り出した床を束柱で支えた、懸造の例である。"
+      },
+      {
+        "label_official": "4",
+        "text": "出雲大社本殿（島根県）は、切妻造・妻入で、正面の2 つの柱間の片方を入口とした左右非対称の形式をもつ、大社造の例である。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "日本の歴史的な建築物(所在地について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q2.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。日本の歴史的な建築物(所在地。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "法令は出題時点に基づく。指定された省エネ関連改正法令、令和4年法律第69号、令和6年政令第172号、令和6年国土交通省令第68号、については2025 引く 04 引く 01現在の施行規定を適用する例外あり。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "日本の歴史的な建築物、所在地、に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。日光東照宮社殿、栃木県、は、本殿と拝殿を石の間でつないだ、権現造の例である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q2.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。慈照寺東求堂同仁斎、京都府、は、現存最古とされる違い棚と付書院をもつ、数寄屋造の例である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q2.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。東大寺二月堂、奈良県、は、斜面の上に張り出した床を束柱で支えた、懸造の例である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q2.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。出雲大社本殿、島根県、は、切妻造、妻入で、正面の2 つの柱間の片方を入口とした左右非対称の形式をもつ、大社造の例である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q2.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "日本の歴史的な建築物(所在地について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。慈照寺東求堂同仁斎、京都府、は、現存最古とされる違い棚と付書院をもつ、数寄屋造の例である。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q2.10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、慈照寺東求堂同仁斎、京都府、は、現存最古とされる違い棚と付書院をもつ、数寄屋造の例である、という内容でした。同仁斎は違い棚と付書院を備えた初期の書院造の例です。茶室の趣向を取り入れた数寄屋造の代表例とする説明は当たらない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q2.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、日光東照宮社殿、栃木県、は、本殿と拝殿を石の間でつないだ、権現造の例である、という内容でした。権現造は本殿と拝殿を石の間などで結ぶ形式で、日光東照宮社殿は代表的な例です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q2.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、東大寺二月堂、奈良県、は、斜面の上に張り出した床を束柱で支えた、懸造の例である、という内容でした。斜面に張り出す床を長い束柱等で支える形式を懸造という。東大寺二月堂はその例として位置付けられる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q2.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、切妻造、妻入で、正面の2 つの柱間の片方を入口とした左右非対称の形式をもつ、大社造の例である、という内容でした。大社造は切妻造、妻入で、正面中央の柱によって分かれる柱間の一方を入口とする。出雲大社本殿の左右非対称な入口と対応する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q2.14",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "茶室の趣向を取り入れた数寄屋造の代表例とする説明は当たらない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "日光東照宮社殿（栃木県）は、本殿と拝殿を石の間でつないだ、権現造の例である",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q2.11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "慈照寺東求堂同仁斎（京都府）は、現存最古とされる違い棚と付書院をもつ、数寄屋造の例である",
+      "error_span": "慈照寺東求堂同仁斎（京都府）は、現存最古とされる違い棚と付書院をもつ、数寄屋造の例である",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q2.10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "東大寺二月堂（奈良県）は、斜面の上に張り出した床を束柱で支えた、懸造の例である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q2.12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "切妻造・妻入で、正面の2 つの柱間の片方を入口とした左右非対称の形式をもつ、大社造の例である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q2.13"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "-",
+      "meaning": "減算",
+      "reading": "引く"
+    },
+    {
+      "literal": "(令和4年法律第69号・令和6年政令第172号・令和6年国土交通省令第68号)",
+      "meaning": "補足を区切って読む",
+      "reading": "令和4年法律第69号・令和6年政令第172号・令和6年国土交通省令第68号"
+    },
+    {
+      "literal": "・",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "(所在地)",
+      "meaning": "補足を区切って読む",
+      "reading": "所在地"
+    },
+    {
+      "literal": "(栃木県)",
+      "meaning": "補足を区切って読む",
+      "reading": "栃木県"
+    },
+    {
+      "literal": "(京都府)",
+      "meaning": "補足を区切って読む",
+      "reading": "京都府"
+    },
+    {
+      "literal": "(奈良県)",
+      "meaning": "補足を区切って読む",
+      "reading": "奈良県"
+    },
+    {
+      "literal": "(島根県)",
+      "meaning": "補足を区切って読む",
+      "reading": "島根県"
+    },
+    {
+      "literal": "「",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "書式",
+      "reading": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q2.10",
+      "kind": "compare",
+      "title": "日本の歴史的な建築物(所在地",
+      "rows": [],
+      "error_span": "慈照寺東求堂同仁斎（京都府）は、現存最古とされる違い棚と付書院をもつ、数寄屋造の例である",
+      "caption": "同仁斎は違い棚と付書院を備えた初期の書院造の例です"
+    }
+  ]
+}

@@ -1,0 +1,294 @@
+{
+  "question_id": "kenchikushi1-2024-annual-keikaku-q20",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2024-1st-gakka1_2.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2024-1st-gokakukijun.pdf",
+    "law_reference_date": "2024-01-01"
+  },
+  "original": {
+    "prompt": "建築のマネジメントに関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [
+      "法令基準日：2024-01-01。地方公共団体の条例は考慮しない。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "PFI事業におけるBOT方式は、民間事業者が資金調達を行って施設を建設し、完成直後に公共工事の発注者に所有権を移転し、当該民間事業者に一定期間、維持管理及び運営を委ねる方式である。"
+      },
+      {
+        "label_official": "2",
+        "text": "プロパティマネジメントは、ビル運営管理業務以外にも、リーシングマネジメント業務、コンストラクションマネジメント業務等を含むことがある。"
+      },
+      {
+        "label_official": "3",
+        "text": "ライフサイクルマネジメントは、建築物の機能や効用の維持あるいは向上を適切なコストのもとで、建築物の企画から解体・廃棄処分まで管理実行することである。"
+      },
+      {
+        "label_official": "4",
+        "text": "BIMは、3次元の建築モデルに部材の寸法、材料、コスト等の属性情報をもたせたデータベースであり、設計から施工、維持管理までの各工程での情報活用が可能である。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "建築のマネジメントについて、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q20.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。建築のマネジメント。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "法令基準日、2024 引く 01 引く 01。地方公共団体の条例は考慮しない。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築のマネジメントに関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。PFI事業におけるBOT方式は、民間事業者が資金調達を行って施設を建設し、完成直後に公共工事の発注者に所有権を移転し、当該民間事業者に一定期間、維持管理及び運営を委ねる方式である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q20.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。プロパティマネジメントは、ビル運営管理業務以外にも、リーシングマネジメント業務、コンストラクションマネジメント業務等を含むことがある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q20.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ライフサイクルマネジメントは、建築物の機能や効用の維持あるいは向上を適切なコストのもとで、建築物の企画から解体、廃棄処分まで管理実行することである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q20.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。BIMは、3次元の建築モデルに部材の寸法、材料、コスト等の属性情報をもたせたデータベースであり、設計から施工、維持管理までの各工程での情報活用が可能である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q20.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築のマネジメントについて、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.09",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。完成直後に公共工事の発注者に所有権を移転し、当該民間事業者に一定期間、維持管理及び運営を委ねる方式である。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q20.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、完成直後に公共工事の発注者に所有権を移転し、当該民間事業者に一定期間、維持管理及び運営を委ねる方式である、という内容でした。完成直後に公共へ所有権を移すのはBTO方式です。BOT方式では民間事業者が建設後に一定期間運営し、その期間が終わった時点で所有権を移します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q20.11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、プロパティマネジメントは、ビル運営管理業務以外にも、リーシングマネジメント業務、という内容でした。物件の運営に加え、賃貸契約の管理や工事の管理を扱う場合があります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q20.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、建築物の機能や効用の維持あるいは向上を適切なコストのもとで、建築物の企画から解体、廃棄処分まで管理実行することである、という内容でした。建物の企画から廃棄までの期間を通して、機能や費用を管理します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q20.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、設計から施工、維持管理までの各工程での情報活用が可能である、という内容でした。BIMは形状と属性を一つのモデルに結び付け、設計、施工、維持管理で利用できます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q20.14",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "BOT方式では民間事業者が建設後に一定期間運営し、その期間が終わった時点で所有権を移します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "完成直後に公共工事の発注者に所有権を移転し、当該民間事業者に一定期間、維持管理及び運営を委ねる方式である",
+      "error_span": "完成直後に公共工事の発注者に所有権を移転し、当該民間事業者に一定期間、維持管理及び運営を委ねる方式である",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q20.10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "プロパティマネジメントは、ビル運営管理業務以外にも、リーシングマネジメント業務",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q20.11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "建築物の機能や効用の維持あるいは向上を適切なコストのもとで、建築物の企画から解体・廃棄処分まで管理実行することである",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q20.12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "設計から施工、維持管理までの各工程での情報活用が可能である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q20.13"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "-",
+      "meaning": "減算",
+      "reading": "引く"
+    },
+    {
+      "literal": ":",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "・",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "「",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "書式",
+      "reading": ""
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "建築のマネジメントの根拠",
+      "source": "https://www.env.go.jp/hourei/11/000360.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q20.10",
+      "kind": "compare",
+      "title": "建築のマネジメント",
+      "rows": [],
+      "error_span": "完成直後に公共工事の発注者に所有権を移転し、当該民間事業者に一定期間、維持管理及び運営を委ねる方式である",
+      "caption": "完成直後に公共へ所有権を移すのはBTO方式です"
+    }
+  ]
+}

@@ -1,0 +1,339 @@
+{
+  "question_id": "kenchikushi1-2025-annual-kozo-q8",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2025-1st-gakka4_5.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2025-1st-gokakukijun.pdf",
+    "law_reference_date": "2025-01-01"
+  },
+  "original": {
+    "prompt": "建築基準法における建築物の構造計算に用いる風圧力に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [
+      "法令は出題時点に基づく。指定された省エネ関連改正法令（令和4年法律第69号・令和6年政令第172号・令和6年国土交通省令第68号）については2025-04-01現在の施行規定を適用する例外あり。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "風圧力を計算するに当たって用いる風力係数は、風洞試験によらない場合、建築物の断面及び平面の形状に応じて定める数値によらなければならない。"
+      },
+      {
+        "label_official": "2",
+        "text": "単位面積当たりの風圧力については、一般に、「外装材に用いる風圧力」より「構造骨組に用いる風圧力」のほうが小さい。"
+      },
+      {
+        "label_official": "3",
+        "text": "ガスト影響係数G_fは、風の時間的変動により建築物が揺れた場合に発生する最大の力を計算するために用いる係数である。"
+      },
+      {
+        "label_official": "4",
+        "text": "風圧力を計算するに当たって用いる速度圧qは、建築物の高さと軒の高さとの平均Hの平方根に比例する。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "建築基準法について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q8.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。建築基準法。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "法令は出題時点に基づく。指定された省エネ関連改正法令、令和4年法律第69号、令和6年政令第172号、令和6年国土交通省令第68号、については2025 引く 04 引く 01現在の施行規定を適用する例外あり。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築基準法における建築物の構造計算に用いる風圧力に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。風圧力を計算するに当たって用いる風力係数は、風洞試験によらない場合、建築物の断面及び平面の形状に応じて定める数値によらなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q8.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。単位面積当たりの風圧力については、一般に、外装材に用いる風圧力、より、構造骨組に用いる風圧力、のほうが小さい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q8.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ガスト影響係数ジー、添字エフ、は、風の時間的変動により建築物が揺れた場合に発生する最大の力を計算するために用いる係数である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q8.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。風圧力を計算するに当たって用いる速度圧キューは、建築物の高さと軒の高さとの平均エイチの平方根に比例する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q8.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。風圧力を計算するに当たって用いる速度圧キューは、建築物の高さと軒の高さとの平均エイチの平方根に比例する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q8.10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、風圧力を計算するに当たって用いる速度圧キューは、建築物の高さと軒の高さとの平均エイチの平方根に比例する、という内容でした。速度圧はキュー イコール 0.6EV、添字0、の2乗で、イーは地表面粗度や高さ等に依存する。平均高さエイチの平方根に一律比例するものではない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q8.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、風洞試験によらない場合、建築物の断面及び平面の形状に応じて定める数値によらなければならない、という内容でした。風洞試験によらない場合は、告示等による建築物形状に応じた風力係数を用いる。形状に関係なく一定値を採用するものではない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q8.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、単位面積当たりの風圧力については、一般に、外装材に用いる風圧力、より、構造骨組に用いる風圧力、のほうが小さい、という内容でした。外装材は局部的なピーク風圧を受けるため、平均化のある構造骨組用より単位面積当たりの設計風圧が一般に大きい。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q8.13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、ガスト影響係数ジー、添字エフ、は、風の時間的変動により建築物が揺れた場合に発生する最大の力を計算するために用いる係数である、という内容でした。ガスト影響係数ジー、添字エフ、は風速の時間変動等による最大荷重の増幅を評価するもので、平均風による荷重だけでは表せない変動を考慮する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q8.14",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "平均高さエイチの平方根に一律比例するものではない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "風洞試験によらない場合、建築物の断面及び平面の形状に応じて定める数値によらなければならない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q8.11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "単位面積当たりの風圧力については、一般に、「外装材に用いる風圧力」より「構造骨組に用いる風圧力」のほうが小さい",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q8.12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "ガスト影響係数G_fは、風の時間的変動により建築物が揺れた場合に発生する最大の力を計算するために用いる係数である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q8.13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "風圧力を計算するに当たって用いる速度圧qは、建築物の高さと軒の高さとの平均Hの平方根に比例する",
+      "error_span": "風圧力を計算するに当たって用いる速度圧qは、建築物の高さと軒の高さとの平均Hの平方根に比例する",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q8.10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "-",
+      "meaning": "減算",
+      "reading": "引く"
+    },
+    {
+      "literal": "(令和4年法律第69号・令和6年政令第172号・令和6年国土交通省令第68号)",
+      "meaning": "補足を区切って読む",
+      "reading": "令和4年法律第69号・令和6年政令第172号・令和6年国土交通省令第68号"
+    },
+    {
+      "literal": "・",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "「",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "G_f",
+      "meaning": "添字",
+      "reading": "G、添字f"
+    },
+    {
+      "literal": "G",
+      "meaning": "文字の読み方",
+      "reading": "ジー"
+    },
+    {
+      "literal": "f",
+      "meaning": "文字の読み方",
+      "reading": "エフ"
+    },
+    {
+      "literal": "q",
+      "meaning": "文字の読み方",
+      "reading": "キュー"
+    },
+    {
+      "literal": "H",
+      "meaning": "文字の読み方",
+      "reading": "エイチ"
+    },
+    {
+      "literal": "V_0",
+      "meaning": "添字",
+      "reading": "V、添字0"
+    },
+    {
+      "literal": "²",
+      "meaning": "指数",
+      "reading": "の2乗"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算・範囲・記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "E",
+      "meaning": "文字の読み方",
+      "reading": "イー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "建築基準法の根拠",
+      "source": "https://laws.e-gov.go.jp/law/325CO0000000338"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q8.10",
+      "kind": "compare",
+      "title": "建築基準法",
+      "rows": [],
+      "error_span": "風圧力を計算するに当たって用いる速度圧qは、建築物の高さと軒の高さとの平均Hの平方根に比例する",
+      "caption": "速度圧はq=0.6EV_02で、Eは地表面粗度や高さ等に依存する"
+    }
+  ]
+}

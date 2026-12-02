@@ -1,0 +1,298 @@
+{
+  "question_id": "kenchikushi1-2025-annual-keikaku-q16",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2025-1st-gakka1_2.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2025-1st-gokakukijun.pdf",
+    "law_reference_date": "2025-01-01"
+  },
+  "original": {
+    "prompt": "総合病院の計画に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [
+      "法令は出題時点に基づく。指定された省エネ関連改正法令（令和4年法律第69号・令和6年政令第172号・令和6年国土交通省令第68号）については2025-04-01現在の施行規定を適用する例外あり。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "病室の出入口の有効幅員は、円滑に患者をベッドごと搬送できるように、1.35 mとした。"
+      },
+      {
+        "label_official": "2",
+        "text": "下部内視鏡検査を行う部門の患者待合エリアには、検査衣に着替えるための更衣室や前処置のためのトイレを併設した。"
+      },
+      {
+        "label_official": "3",
+        "text": "中央材料部門は、手術室で使用した器材の洗浄・滅菌を行うため、手術部と専用の搬送設備で直結させたうえで、手術部以外の部門に対しては廊下経由の搬送経路を確保した。"
+      },
+      {
+        "label_official": "4",
+        "text": "産科部門は、LDR（Labor Delivery Recovery）を採用し、陣痛・分娩・回復という出産の過程に応じて、専用の部屋をそれぞれ設けた。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "総合病院の計画について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q16.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。総合病院の計画。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "法令は出題時点に基づく。指定された省エネ関連改正法令、令和4年法律第69号、令和6年政令第172号、令和6年国土交通省令第68号、については2025 引く 04 引く 01現在の施行規定を適用する例外あり。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "総合病院の計画に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。病室の出入口の有効幅員は、円滑に患者をベッドごと搬送できるように、1.35 エムとした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q16.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。下部内視鏡検査を行う部門の患者待合エリアには、検査衣に着替えるための更衣室や前処置のためのトイレを併設した。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q16.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。中央材料部門は、手術室で使用した器材の洗浄、滅菌を行うため、手術部と専用の搬送設備で直結させたうえで、手術部以外の部門に対しては廊下経由の搬送経路を確保した。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q16.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。産科部門は、LDR、Labor Delivery Recovery、を採用し、陣痛、分娩、回復という出産の過程に応じて、専用の部屋をそれぞれ設けた。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q16.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "総合病院の計画について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。陣痛、分娩、回復という出産の過程に応じて、専用の部屋をそれぞれ設けた。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q16.10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、陣痛、分娩、回復という出産の過程に応じて、専用の部屋をそれぞれ設けた、という内容でした。LDRは陣痛、分娩、回復を原則として同じ室で行い、産婦の移動を減らす方式です。過程ごとに専用の別室を設けるという説明は逆です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q16.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、病室の出入口の有効幅員は、円滑に患者をベッドごと搬送できるように、1.35 エムとした、という内容でした。病室への出入口はベッドや搬送機器が支障なく通れる幅を確保する必要があります。有効幅員1.35 エムはベッド搬送を考慮した計画です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q16.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、下部内視鏡検査を行う部門の患者待合エリアには、検査衣に着替えるための更衣室や前処置のためのトイレを併設した、という内容でした。下部内視鏡検査では更衣や排便等の前処置が必要なため、患者待合に近接して更衣室とトイレを配置すると動線を短くできます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q16.13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、中央材料部門は、手術室で使用した器材の洗浄、滅菌を行うため、手術部と専用の搬送設備で直結させたうえで、という内容でした。中央材料部門は手術部との器材搬送を効率化するとともに、他部門への供給経路も確保する。清潔物と使用済み器材の扱いを分けることも必要です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q16.14",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "過程ごとに専用の別室を設けるという説明は逆です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "病室の出入口の有効幅員は、円滑に患者をベッドごと搬送できるように、1.35 mとした",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q16.11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "下部内視鏡検査を行う部門の患者待合エリアには、検査衣に着替えるための更衣室や前処置のためのトイレを併設した",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q16.12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "中央材料部門は、手術室で使用した器材の洗浄・滅菌を行うため、手術部と専用の搬送設備で直結させたうえで",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q16.13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "陣痛・分娩・回復という出産の過程に応じて、専用の部屋をそれぞれ設けた",
+      "error_span": "陣痛・分娩・回復という出産の過程に応じて、専用の部屋をそれぞれ設けた",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q16.10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "-",
+      "meaning": "減算",
+      "reading": "引く"
+    },
+    {
+      "literal": "(令和4年法律第69号・令和6年政令第172号・令和6年国土交通省令第68号)",
+      "meaning": "補足を区切って読む",
+      "reading": "令和4年法律第69号・令和6年政令第172号・令和6年国土交通省令第68号"
+    },
+    {
+      "literal": "・",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "m",
+      "meaning": "文字の読み方",
+      "reading": "エム"
+    },
+    {
+      "literal": "(Labor Delivery Recovery)",
+      "meaning": "補足を区切って読む",
+      "reading": "Labor Delivery Recovery"
+    },
+    {
+      "literal": "「",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "書式",
+      "reading": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q16.10",
+      "kind": "compare",
+      "title": "総合病院の計画",
+      "rows": [],
+      "error_span": "陣痛・分娩・回復という出産の過程に応じて、専用の部屋をそれぞれ設けた",
+      "caption": "LDRは陣痛・分娩・回復を原則として同じ室で行い"
+    }
+  ]
+}
