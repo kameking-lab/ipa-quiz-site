@@ -49,11 +49,12 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "ワインディングのノンステムシステムに関する次の文章の空欄内に入る語句の組合せのうち、正しいものはどれか。「ボリュームを空欄A部分に用い、ストランドを110度より空欄B角度に引き出してワインディングする。輪ゴムは、ピボットポイント側の圧力を空欄Cようにとめる。」。組合せはA、B、Cの順。",
+      "say": "ワインディングのノンステムシステムに関する次の文章の空欄内に入る語句の組合せのうち、正しいものはどれか。「ボリュームを空欄エー部分に用い、ストランドを110度より空欄ビー角度に引き出してワインディングする。輪ゴムは、ピボットポイント側の圧力を空欄シーようにとめる。」。組合せはエー、ビー、シーの順。",
       "transform_codes": [
         "format",
         "oral_syntax",
-        "number_unit"
+        "number_unit",
+        "label"
       ],
       "choice_label": null
     },
@@ -141,7 +142,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「出さない、大きな、強める」という内容でした。引き出す角度が大きいBは合うが、Aを出さない、Cを強めるとする組合せが誤りです。",
+      "say": "2番は「出さない、大きな、強める」という内容でした。引き出す角度が大きいビーは合うが、エーを出さない、シーを強めるとする組合せが誤りです。",
       "transform_codes": [
         "label",
         "format"
@@ -152,7 +153,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「出す、小さな、弱める」という内容でした。AのボリュームとCの圧力は合うが、Bを110度より小さな角度とする点が異なります。",
+      "say": "3番は「出す、小さな、弱める」という内容でした。エーのボリュームとシーの圧力は合うが、ビーを110度より小さな角度とする点が異なります。",
       "transform_codes": [
         "label",
         "format",
@@ -164,7 +165,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「出さない、小さな、強める」という内容でした。A、B、Cがいずれも、ノンステムでボリュームを出すための設問の条件に対応していない。",
+      "say": "4番は「出さない、小さな、強める」という内容でした。エー、ビー、シーがいずれも、ノンステムでボリュームを出すための設問の条件に対応していない。",
       "transform_codes": [
         "label",
         "format",
@@ -190,7 +191,7 @@
       "judgement_span": "出す・大きな・弱める",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s09"
     },
     {
       "choice_label": "2",
@@ -198,7 +199,7 @@
       "judgement_span": "出さない・大きな・強める",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "3",
@@ -206,7 +207,7 @@
       "judgement_span": "出す・小さな・弱める",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "4",
@@ -214,7 +215,7 @@
       "judgement_span": "出さない・小さな・強める",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s12"
     }
   ],
   "symbols": [
@@ -242,6 +243,21 @@
       "literal": "□",
       "meaning": "空欄",
       "reading": "空欄"
+    },
+    {
+      "literal": "A",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "シー"
     }
   ],
   "visuals": [

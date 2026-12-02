@@ -49,11 +49,12 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "人口動態統計に関する次の文章の空欄内に入る語句の組合せのうち、正しいものはどれか。「2000年から2015年までのわが国の空欄Aは上昇傾向にあるが、空欄Bの異なる集団間の比較に用いられる空欄Cは低下傾向にある。」。組合せはA、B、Cの順。",
+      "say": "人口動態統計に関する次の文章の空欄内に入る語句の組合せのうち、正しいものはどれか。「2000年から2015年までのわが国の空欄エーは上昇傾向にあるが、空欄ビーの異なる集団間の比較に用いられる空欄シーは低下傾向にある。」。組合せはエー、ビー、シーの順。",
       "transform_codes": [
         "format",
         "oral_syntax",
-        "number_unit"
+        "number_unit",
+        "label"
       ],
       "choice_label": null
     },
@@ -141,7 +142,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「粗死亡率、生活習慣、年齢調整死亡率」という内容でした。AとCは合うが、集団間の年齢調整で取り除く差は生活習慣ではなく年齢構成です。",
+      "say": "1番は「粗死亡率、生活習慣、年齢調整死亡率」という内容でした。エーとシーは合うが、集団間の年齢調整で取り除く差は生活習慣ではなく年齢構成です。",
       "transform_codes": [
         "label",
         "format"
@@ -152,7 +153,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「年齢調整死亡率、生活習慣、粗死亡率」という内容でした。上昇するAを年齢調整死亡率とした点と、調整するBを生活習慣とした点が設問の関係に合わない。",
+      "say": "3番は「年齢調整死亡率、生活習慣、粗死亡率」という内容でした。上昇するエーを年齢調整死亡率とした点と、調整するビーを生活習慣とした点が設問の関係に合わない。",
       "transform_codes": [
         "label",
         "format"
@@ -163,7 +164,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「年齢調整死亡率、年齢構成、粗死亡率」という内容でした。年齢構成を比較時に調整するというBは合うが、上昇と低下の対象であるAとCが逆になっている。",
+      "say": "4番は「年齢調整死亡率、年齢構成、粗死亡率」という内容でした。年齢構成を比較時に調整するというビーは合うが、上昇と低下の対象であるエーとシーが逆になっている。",
       "transform_codes": [
         "label",
         "format"
@@ -188,7 +189,7 @@
       "judgement_span": "粗死亡率・生活習慣・年齢調整死亡率",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "2",
@@ -196,7 +197,7 @@
       "judgement_span": "粗死亡率・年齢構成・年齢調整死亡率",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s09"
     },
     {
       "choice_label": "3",
@@ -204,7 +205,7 @@
       "judgement_span": "年齢調整死亡率・生活習慣・粗死亡率",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "4",
@@ -212,7 +213,7 @@
       "judgement_span": "年齢調整死亡率・年齢構成・粗死亡率",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s12"
     }
   ],
   "symbols": [
@@ -240,6 +241,21 @@
       "literal": "□",
       "meaning": "空欄",
       "reading": "空欄"
+    },
+    {
+      "literal": "A",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "シー"
     }
   ]
 }

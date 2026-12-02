@@ -29,7 +29,7 @@
     "answer_official_label": "2"
   },
   "ask": {
-    "text": "次の文章の空欄内に入る語句の組合せのうち、正しいものはどれですか。1つ選んでください。",
+    "text": "微生物を殺したり除いたりする操作を表す、3つの空欄に入る正しい語句の組合せを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -49,10 +49,11 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "次の文章の空欄内に入る語句の組合せのうち、正しいものはどれか。「病原微生物を殺すか除去して感染力をなくすことを空欄Aという。あらゆる微生物を殺すか除去して微生物の存在をなくすことを空欄Bという。また、空欄Cとは、微生物を殺すことの総称をいう。」。組合せはA、B、Cの順。",
+      "say": "次の文章の空欄内に入る語句の組合せのうち、正しいものはどれか。「病原微生物を殺すか除去して感染力をなくすことを空欄エーという。あらゆる微生物を殺すか除去して微生物の存在をなくすことを空欄ビーという。また、空欄シーとは、微生物を殺すことの総称をいう。」。組合せはエー、ビー、シーの順。",
       "transform_codes": [
         "format",
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -108,7 +109,7 @@
       "id": "s07",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "次の文章の空欄内に入る語句の組合せのうち、正しいものはどれですか。1つ選んでください。",
+      "say": "微生物を殺したり除いたりする操作を表す、3つの空欄に入る正しい語句の組合せを1つ選んでください。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -140,7 +141,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「殺菌、消毒、滅菌」という内容でした。病原微生物の感染力をなくすAは消毒、すべての微生物をなくすBは滅菌であり、この組合せは用語が入れ替わっている。",
+      "say": "1番は「殺菌、消毒、滅菌」という内容でした。病原微生物の感染力をなくすエーは消毒、すべての微生物をなくすビーは滅菌であり、この組合せは用語が入れ替わっている。",
       "transform_codes": [
         "label",
         "format"
@@ -151,7 +152,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「滅菌、消毒、殺菌」という内容でした。Aの滅菌とBの消毒が逆であり、対象となる微生物の範囲と達成する状態を区別する必要があります。",
+      "say": "3番は「滅菌、消毒、殺菌」という内容でした。エーの滅菌とビーの消毒が逆であり、対象となる微生物の範囲と達成する状態を区別する必要があります。",
       "transform_codes": [
         "label",
         "format"
@@ -162,7 +163,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「消毒、殺菌、滅菌」という内容でした。Aの消毒は合うが、Bは滅菌、Cは殺菌なので、BとCを入れ替えた組合せは誤りです。",
+      "say": "4番は「消毒、殺菌、滅菌」という内容でした。エーの消毒は合うが、ビーは滅菌、シーは殺菌なので、ビーとシーを入れ替えた組合せは誤りです。",
       "transform_codes": [
         "label",
         "format"
@@ -187,7 +188,7 @@
       "judgement_span": "殺菌・消毒・滅菌",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "2",
@@ -195,7 +196,7 @@
       "judgement_span": "消毒・滅菌・殺菌",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s09"
     },
     {
       "choice_label": "3",
@@ -203,7 +204,7 @@
       "judgement_span": "滅菌・消毒・殺菌",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "4",
@@ -211,7 +212,7 @@
       "judgement_span": "消毒・殺菌・滅菌",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s12"
     }
   ],
   "symbols": [
@@ -239,6 +240,21 @@
       "literal": "□",
       "meaning": "空欄",
       "reading": "空欄"
+    },
+    {
+      "literal": "A",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "シー"
     }
   ],
   "visuals": [

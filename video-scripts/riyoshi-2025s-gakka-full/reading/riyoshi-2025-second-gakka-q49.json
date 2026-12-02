@@ -49,10 +49,11 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "すくい刈に関する次の文章の空欄内に入る語句の組合せのうち、正しいものはどれか。「すくい刈を使う部分の毛髪は上部側へ空欄Aなる部分で、上下の長さの差が大きいほどすくい刈の回数は空欄B、差が小さいほど回数は空欄Cなる。」。組合せはA、B、Cの順。",
+      "say": "すくい刈に関する次の文章の空欄内に入る語句の組合せのうち、正しいものはどれか。「すくい刈を使う部分の毛髪は上部側へ空欄エーなる部分で、上下の長さの差が大きいほどすくい刈の回数は空欄ビー、差が小さいほど回数は空欄シーなる。」。組合せはエー、ビー、シーの順。",
       "transform_codes": [
         "format",
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -140,7 +141,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「短く、多く、少なく」という内容でした。上部側ほど毛髪が長くなる部分に使うため、Aを短くとする点が設問のすくい刈の説明と異なります。",
+      "say": "1番は「短く、多く、少なく」という内容でした。上部側ほど毛髪が長くなる部分に使うため、エーを短くとする点が設問のすくい刈の説明と異なります。",
       "transform_codes": [
         "label",
         "format"
@@ -151,7 +152,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「短く、少なく、多く」という内容でした。回数のB、Cは合うが、上部側ほど短くなるとするAが誤りなので、この組合せは選べない。",
+      "say": "3番は「短く、少なく、多く」という内容でした。回数のビー、シーは合うが、上部側ほど短くなるとするエーが誤りなので、この組合せは選べない。",
       "transform_codes": [
         "label",
         "format",
@@ -163,7 +164,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「長く、多く、少なく」という内容でした。Aは合うが、上下差とすくい刈の回数の関係でB、Cを逆にしているため誤りです。",
+      "say": "4番は「長く、多く、少なく」という内容でした。エーは合うが、上下差とすくい刈の回数の関係でビー、シーを逆にしているため誤りです。",
       "transform_codes": [
         "label",
         "format",
@@ -189,7 +190,7 @@
       "judgement_span": "短く・多く・少なく",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "2",
@@ -197,7 +198,7 @@
       "judgement_span": "長く・少なく・多く",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s09"
     },
     {
       "choice_label": "3",
@@ -205,7 +206,7 @@
       "judgement_span": "短く・少なく・多く",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "4",
@@ -213,7 +214,7 @@
       "judgement_span": "長く・多く・少なく",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s12"
     }
   ],
   "symbols": [
@@ -241,6 +242,21 @@
       "literal": "□",
       "meaning": "空欄",
       "reading": "空欄"
+    },
+    {
+      "literal": "A",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "シー"
     }
   ]
 }

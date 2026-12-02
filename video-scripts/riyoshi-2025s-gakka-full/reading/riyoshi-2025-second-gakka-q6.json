@@ -49,10 +49,11 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "次のうち、理容所の閉鎖処分となることがある場合として正しいものの組合せはどれか。aの記述、管理理容師を置くべき理容所に管理理容師を置かなかった場合。bの記述、開設者が構造設備の検査前に理容所を使用した場合。cの記述、開設者が届出事項の変更について届出を怠った場合。dの記述、従事する理容師が衛生上必要な措置を講じなかった場合。",
+      "say": "次のうち、理容所の閉鎖処分となることがある場合として正しいものの組合せはどれか。エーの記述、管理理容師を置くべき理容所に管理理容師を置かなかった場合。ビーの記述、開設者が構造設備の検査前に理容所を使用した場合。シーの記述、開設者が届出事項の変更について届出を怠った場合。ディーの記述、従事する理容師が衛生上必要な措置を講じなかった場合。",
       "transform_codes": [
         "format",
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -60,7 +61,7 @@
       "id": "s03",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。aとb。",
+      "say": "1番。エーとビー。",
       "transform_codes": [
         "label",
         "format"
@@ -71,7 +72,7 @@
       "id": "s04",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。bとc。",
+      "say": "2番。ビーとシー。",
       "transform_codes": [
         "label",
         "format"
@@ -82,7 +83,7 @@
       "id": "s05",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。cとd。",
+      "say": "3番。シーとディー。",
       "transform_codes": [
         "label",
         "format"
@@ -93,7 +94,7 @@
       "id": "s06",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。aとd。",
+      "say": "4番。エーとディー。",
       "transform_codes": [
         "label",
         "format"
@@ -114,7 +115,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。aとdです。",
+      "say": "正解は4番。エーとディーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +126,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「aとd」という内容でした。必要な管理理容師を置かないaと、従事者が衛生措置を講じないdが閉鎖処分となり得る事項です。",
+      "say": "4番は「エーとd」という内容でした。必要な管理理容師を置かないエーと、従事者が衛生措置を講じないディーが閉鎖処分となり得る事項です。",
       "transform_codes": [
         "label",
         "format"
@@ -136,7 +137,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「aとb」という内容でした。aの管理理容師不設置は閉鎖処分の対象となり得るが、bの検査前使用を合わせたこの組合せは正答ではない。",
+      "say": "1番は「エーとb」という内容でした。エーの管理理容師不設置は閉鎖処分の対象となり得るが、ビーの検査前使用を合わせたこの組合せは正答ではない。",
       "transform_codes": [
         "label",
         "format"
@@ -147,7 +148,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「bとc」という内容でした。bとcは、設問が問う閉鎖処分となり得る二つの事項の組合せではなく、違反への措置を区別します。",
+      "say": "2番は「ビーとc」という内容でした。ビーとシーは、設問が問う閉鎖処分となり得る二つの事項の組合せではなく、違反への措置を区別します。",
       "transform_codes": [
         "label",
         "format"
@@ -158,7 +159,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「cとd」という内容でした。dは閉鎖処分の対象となり得るが、cの変更届出の懈怠との組合せは設問の条件を満たさない。",
+      "say": "3番は「シーとd」という内容でした。ディーは閉鎖処分の対象となり得るが、シーの変更届出の懈怠との組合せは設問の条件を満たさない。",
       "transform_codes": [
         "label",
         "format"
@@ -169,9 +170,10 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "必要な管理理容師を置かないaと、従事者が衛生措置を講じないdが閉鎖処分となり得る事項です。",
+      "say": "必要な管理理容師を置かないエーと、従事者が衛生措置を講じないディーが閉鎖処分となり得る事項です。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     }
@@ -183,7 +185,7 @@
       "judgement_span": "aとb",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "2",
@@ -191,7 +193,7 @@
       "judgement_span": "bとc",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "3",
@@ -199,7 +201,7 @@
       "judgement_span": "cとd",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "4",
@@ -207,7 +209,7 @@
       "judgement_span": "aとd",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s09"
     }
   ],
   "symbols": [
@@ -230,6 +232,26 @@
       "literal": "d ",
       "meaning": "記述ラベル",
       "reading": "dの記述、"
+    },
+    {
+      "literal": "a",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "シー"
+    },
+    {
+      "literal": "d",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ディー"
     }
   ]
 }
