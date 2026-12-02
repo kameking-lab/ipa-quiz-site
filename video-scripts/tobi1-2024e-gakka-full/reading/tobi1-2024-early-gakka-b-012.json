@@ -29,7 +29,7 @@
     "answer_official_label": "ロ"
   },
   "ask": {
-    "text": "滑車と必要な力について、当てはまるものを1つ選んでください。",
+    "text": "摩擦などを考えないとき、動滑車2個で重さWの荷をつるす力Pとして、正しいものを1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -141,7 +141,7 @@
       "id": "q37.10",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "滑車と必要な力について、当てはまるものを1つ選んでください。",
+      "say": "摩擦などを考えないとき、動滑車2個で重さダブリューの荷をつるす力ピーとして、正しいものを1つ選んでください。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -193,6 +193,39 @@
       "choice_label": "ロ"
     },
     {
+      "id": "q37.a414",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、ダブリューの3分の1という値でした。この値は、今の条件で求めた値と一致しません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q37.a415",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハは、ダブリューの6分の1という値でした。この値は、今の条件で求めた値と一致しません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q37.a416",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニは、ダブリューの8分の1という値でした。この値は、今の条件で求めた値と一致しません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
       "id": "q37.15",
       "role": "summary",
       "source_ref": "prompt",
@@ -211,9 +244,10 @@
       "verdict": "incorrect",
       "judgement_span": "Wの1／3",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "q37.14"
+        "q37.14",
+        "q37.a414"
       ]
     },
     {
@@ -229,9 +263,10 @@
       "verdict": "incorrect",
       "judgement_span": "Wの1／6",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "q37.14"
+        "q37.14",
+        "q37.a415"
       ]
     },
     {
@@ -239,9 +274,10 @@
       "verdict": "incorrect",
       "judgement_span": "Wの1／8",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "q37.14"
+        "q37.14",
+        "q37.a416"
       ]
     }
   ],
@@ -306,6 +342,9 @@
       "after_segment": [
         "q37.13",
         "q37.14",
+        "q37.a414",
+        "q37.a415",
+        "q37.a416",
         "q37.15"
       ],
       "kind": "calc",
