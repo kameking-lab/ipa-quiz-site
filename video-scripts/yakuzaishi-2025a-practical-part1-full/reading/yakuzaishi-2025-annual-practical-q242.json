@@ -37,7 +37,7 @@
     "answer_official_label": "3"
   },
   "ask": {
-    "text": "当てはまるものを1つ選んでください。",
+    "text": "野球大会の午前8時と午後2時の測定値と式から求める、暑さ指数の正しい組合せを1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -174,7 +174,7 @@
       "id": "q242.c11",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "当てはまるものを1つ選んでください。",
+      "say": "野球大会の午前8時と午後2時の測定値と式から求める、暑さ指数の正しい組合せを1つ選んでください。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -271,6 +271,16 @@
         "oral_syntax"
       ],
       "choice_label": "6"
+    },
+    {
+      "id": "q242.c19",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "暑さの指標は、3つの温度にそれぞれ指定された重みを掛けてから足します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
     }
   ],
   "explanations": [
@@ -345,6 +355,11 @@
       "literal": "%",
       "meaning": "百分率",
       "reading": "パーセント"
+    },
+    {
+      "literal": "WBGT",
+      "meaning": "湿度や熱の受け方も反映する暑さ指数",
+      "reading": "あつさしすう"
     }
   ],
   "evidence": [
@@ -371,9 +386,9 @@
         ]
       ],
       "pinned_numbers": [
-        "湿球0.7",
-        "黒球0.2",
-        "乾球0.1"
+        "午前8時 湿球25 ℃・黒球34 ℃・乾球28 ℃",
+        "午後2時 湿球19 ℃・黒球38 ℃・乾球32 ℃",
+        "重み 湿球0.7・黒球0.2・乾球0.1"
       ],
       "progressive": true
     }
