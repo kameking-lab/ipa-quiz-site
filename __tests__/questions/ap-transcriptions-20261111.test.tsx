@@ -1,4 +1,3 @@
-import { publishedQuestions } from "@/data/questions/published";
 import { afterEach, describe, expect, it } from "vitest";
 import { cleanup, render } from "@testing-library/react";
 import { AP_QUESTIONS } from "@/data/questions/ap";
@@ -70,7 +69,7 @@ describe("AP official-PDF transcription restorations", () => {
       expect(q.sourcePdfUrl).toMatch(/^https:\/\/www\.ipa\.go\.jp\/.*_qs\.pdf$/);
       expect(q.sourceAnswerUrl).toBe(q.sourcePdfUrl.replace("_qs.pdf", "_ans.pdf"));
     }
-    expect(await getQuestionsForExam("ap")).toEqual(publishedQuestions(AP_QUESTIONS));
+    expect(await getQuestionsForExam("ap")).toEqual(AP_QUESTIONS);
   });
 
   it("preserves the scope of negation for all 256 byte values", () => {

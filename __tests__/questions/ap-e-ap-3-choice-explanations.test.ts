@@ -1,4 +1,3 @@
-import { publishedQuestions } from "@/data/questions/published";
 import parallelOverlay from "@/data/questions/ap/choice-explanations-cx-k4.json";
 import { describe, expect, it } from "vitest";
 import { AP_QUESTIONS } from "@/data/questions/ap";
@@ -46,6 +45,6 @@ describe("AP e-ap-3 choice explanations", () => {
   });
 
   it("loads the same data through the lazy exam loader", async () => {
-    expect(await getQuestionsForExam("ap")).toEqual(publishedQuestions(AP_QUESTIONS));
+    expect(await getQuestionsForExam("ap")).toEqual(AP_QUESTIONS);
   });
 });
