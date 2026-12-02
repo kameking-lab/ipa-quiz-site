@@ -35,7 +35,7 @@
     "question_official_label": "8"
   },
   "ask": {
-    "text": "52歳について、当てはまるものを1つ選んでください。",
+    "text": "踏み台から転落して左踵骨骨折を受傷し、手術が行われた。この患者に対する運動療法で正しいものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -44,7 +44,7 @@
       "id": "q8.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問8。52歳。",
+      "say": "問8。踏み台から転落して左踵骨骨折。",
       "transform_codes": [
         "label"
       ],
@@ -64,7 +64,7 @@
       "id": "q8.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "52歳の女性。踏み台から転落して左踵骨骨折を受傷し、手術が行われた。術後翌日の単純エックス線写真、別冊エヌオー。 3、を別に示す。この患者に対する運動療法で正しいのはどれか。",
+      "say": "52歳の女性。踏み台から転落して左踵骨骨折を受傷し、手術が行われた。術後翌日の単純エックス線写真、別冊3番を別に示す。この患者に対する運動療法で正しいのはどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -76,7 +76,7 @@
       "id": "q8.figure_overview1",
       "role": "figure_overview",
       "source_ref": "figure-1",
-      "say": "別冊エヌオー。 3。左踵骨の術後翌日の単純エックス線写真。",
+      "say": "別冊3番。左踵骨の術後翌日の単純エックス線写真。",
       "transform_codes": [
         "figure"
       ],
@@ -130,7 +130,7 @@
       "id": "q8.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。術後2週からエム、ピー 関節の可動域練習を行う。",
+      "say": "5番。術後2週からエムピー 関節の可動域練習を行う。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -141,7 +141,7 @@
       "id": "q8.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "52歳について、当てはまるものを1つ選んでください。",
+      "say": "踏み台から転落して左踵骨骨折を受傷し、手術が行われた。この患者に対する運動療法で正しいものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -210,7 +210,7 @@
       "id": "q8.reason5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、術後2週からエム、ピー 関節の可動域練習を行うという内容でした。足趾のエム、ピー関節を一律に2週間動かさないとする理由は示されていない。",
+      "say": "5番は、術後2週からエムピー 関節の可動域練習を行うという内容でした。足趾のエムピー関節を一律に2週間動かさないとする理由は示されていない。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,7 @@
         "q8.reason4"
       ],
       "kind": "compare",
-      "title": "52 歳",
+      "title": "踏み台から転落して左踵骨骨折",
       "rows": [
         [
           "2番",
@@ -310,7 +310,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q8.reason1": 0,
+        "q8.reason2": 1,
+        "q8.reason3": 2,
+        "q8.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -318,15 +323,14 @@
         "q8.summary1"
       ],
       "kind": "compare",
-      "title": "52 歳",
+      "title": "踏み台から転落して左踵骨骨折",
       "rows": [
         [
           "5番",
           "足趾のMP関節を一律に2週間動かさないとする理由は示されていない"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -337,8 +341,8 @@
     },
     {
       "literal": "MP",
-      "meaning": "英字・識別記号",
-      "reading": "エム、ピー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エムピー"
     }
   ],
   "figures": [

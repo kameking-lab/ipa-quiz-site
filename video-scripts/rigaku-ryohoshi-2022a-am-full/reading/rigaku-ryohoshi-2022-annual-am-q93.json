@@ -35,7 +35,7 @@
     "question_official_label": "93"
   },
   "ask": {
-    "text": "感染性心内膜炎について、当てはまるものを1つ選んでください。",
+    "text": "感染性心内膜炎が原因で生じやすいものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -121,7 +121,7 @@
       "id": "q93.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "感染性心内膜炎について、当てはまるものを1つ選んでください。",
+      "say": "感染性心内膜炎が原因で生じやすいものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q93.reason1": 0,
+        "q93.reason2": 1,
+        "q93.reason3": 2,
+        "q93.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "感染によるショックが起こる場合、循環血液量の喪失によるショックとは機序が異なる"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "evidence": [

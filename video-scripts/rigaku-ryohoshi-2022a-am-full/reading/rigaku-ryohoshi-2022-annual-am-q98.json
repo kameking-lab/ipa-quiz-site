@@ -35,7 +35,7 @@
     "question_official_label": "98"
   },
   "ask": {
-    "text": "睡眠、覚醒について、当てはまるものを1つ選んでください。",
+    "text": "睡眠、覚醒のパターンを記録する睡眠日誌、睡眠表の記載が最も有用なものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -54,7 +54,7 @@
       "id": "q98.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "睡眠、覚醒のパターンを記録する睡眠日誌、睡眠表、の記載が最も有用なのはどれか。",
+      "say": "睡眠、覚醒のパターンを記録する睡眠日誌、睡眠表の記載が最も有用なのはどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -121,7 +121,7 @@
       "id": "q98.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "睡眠、覚醒について、当てはまるものを1つ選んでください。",
+      "say": "睡眠、覚醒のパターンを記録する睡眠日誌、睡眠表の記載が最も有用なものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q98.reason1": 0,
+        "q98.reason2": 1,
+        "q98.reason3": 2,
+        "q98.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "閉塞性睡眠時無呼吸の確認には呼吸を記録する検査が必要になる"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [

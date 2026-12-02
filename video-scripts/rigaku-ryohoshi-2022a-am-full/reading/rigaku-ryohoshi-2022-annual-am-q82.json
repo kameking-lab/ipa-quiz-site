@@ -35,7 +35,7 @@
     "question_official_label": "82"
   },
   "ask": {
-    "text": "エー、エス、アイ、エー の評価法について、当てはまるものを1つ選んでください。",
+    "text": "ASIA の評価法における脊髄髄節とそのkey muscle との組合せで正しいものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -44,7 +44,7 @@
       "id": "q82.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問82。エー、エス、アイ、エー の評価法。",
+      "say": "問82。エーエスアイエー の評価法。",
       "transform_codes": [
         "label"
       ],
@@ -54,7 +54,7 @@
       "id": "q82.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "エー、エス、アイ、エー の評価法における脊髄髄節とそのkey muscle との組合せで正しいのはどれか。",
+      "say": "エーエスアイエー の評価法における脊髄髄節とそのキーマッスル との組合せで正しいのはどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -121,7 +121,7 @@
       "id": "q82.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "エー、エス、アイ、エー の評価法について、当てはまるものを1つ選んでください。",
+      "say": "エーエスアイエー の評価法における脊髄髄節とそのキーマッスル との組合せで正しいものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q82.reason1": 0,
+        "q82.reason2": 1,
+        "q82.reason3": 2,
+        "q82.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,15 +310,14 @@
           "足関節背屈筋群はL4で、L3は膝伸展筋群である"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "ASIA",
-      "meaning": "英字・識別記号",
-      "reading": "エー、エス、アイ、エー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エーエスアイエー"
     },
     {
       "literal": "C",
@@ -329,6 +333,11 @@
       "literal": "T",
       "meaning": "英字・識別記号",
       "reading": "ティー"
+    },
+    {
+      "literal": "key muscle",
+      "meaning": "公式の用語と読みの対応",
+      "reading": "キーマッスル"
     }
   ],
   "evidence": [

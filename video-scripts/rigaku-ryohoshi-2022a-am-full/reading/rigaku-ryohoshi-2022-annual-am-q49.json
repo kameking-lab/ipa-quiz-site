@@ -35,7 +35,7 @@
     "question_official_label": "49"
   },
   "ask": {
-    "text": "介護保険制度について、当てはまるものを1つ選んでください。",
+    "text": "介護保険制度について正しいものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -121,7 +121,7 @@
       "id": "q49.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "介護保険制度について、当てはまるものを1つ選んでください。",
+      "say": "介護保険制度について正しいものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q49.reason1": 0,
+        "q49.reason2": 1,
+        "q49.reason3": 2,
+        "q49.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "保険者は市町村および特別区である"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "evidence": [

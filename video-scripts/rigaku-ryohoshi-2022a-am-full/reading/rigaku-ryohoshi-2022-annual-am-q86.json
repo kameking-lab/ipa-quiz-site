@@ -38,7 +38,7 @@
     "question_official_label": "86"
   },
   "ask": {
-    "text": "エフ、アイ、エムについて、当てはまるものを2つ選んでください。",
+    "text": "FIMについて、当てはまるものを2つ選んでください。",
     "direction": "correct",
     "selection": "all"
   },
@@ -47,7 +47,7 @@
       "id": "q86.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問86。エフ、アイ、エム。",
+      "say": "問86。フィム。",
       "transform_codes": [
         "label"
       ],
@@ -57,7 +57,7 @@
       "id": "q86.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "エフ、アイ、エムについて正しいのはどれか。2つ選べ。",
+      "say": "フィムについて正しいのはどれか。2つ選べ。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -124,7 +124,7 @@
       "id": "q86.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "エフ、アイ、エムについて、当てはまるものを2つ選んでください。",
+      "say": "フィムについて、当てはまるものを2つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -148,7 +148,7 @@
       "id": "q86.reason1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、社会的交流を評価するという内容でした。社会的交流はエフ、アイ、エムの認知項目に含まれる。",
+      "say": "2番は、社会的交流を評価するという内容でした。フィムは、生活動作をどこまで自分でできるか測る評価です。社会的交流はフィムの認知項目に含まれる。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -172,7 +172,7 @@
       "id": "q86.reason3",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、見当識を評価するという内容でした。見当識は認知機能検査で扱うが、エフ、アイ、エムの独立した項目ではありません。",
+      "say": "1番は、見当識を評価するという内容でした。見当識は認知機能検査で扱うが、フィムの独立した項目ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -296,7 +296,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q86.reason1": 0,
+        "q86.reason2": 1,
+        "q86.reason3": 2,
+        "q86.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -311,15 +316,14 @@
           "杖を使う自立は通常6点の修正自立で、完全自立ではない"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "FIM",
-      "meaning": "英字・識別記号",
-      "reading": "エフ、アイ、エム"
+      "meaning": "生活動作をどこまで自分でできるか測る評価",
+      "reading": "フィム"
     },
     {
       "literal": "・",

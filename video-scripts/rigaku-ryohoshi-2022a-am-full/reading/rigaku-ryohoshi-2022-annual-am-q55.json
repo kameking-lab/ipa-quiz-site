@@ -35,7 +35,7 @@
     "question_official_label": "55"
   },
   "ask": {
-    "text": "反回神経支配でないについて、でないものを1つ選んでください。",
+    "text": "反回神経支配でないものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -121,7 +121,7 @@
       "id": "q55.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "反回神経支配でないについて、でないものを1つ選んでください。",
+      "say": "反回神経支配でないものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q55.reveal1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は、3番、輪状甲状筋。",
+      "say": "選ぶ答えは、3番。条件に当てはまらないものを選ぶ問題です。該当する記述は、「輪状甲状筋」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q55.reason1": 0,
+        "q55.reason2": 1,
+        "q55.reason3": 2,
+        "q55.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "披裂喉頭蓋筋は反回神経の支配を受ける"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "evidence": [

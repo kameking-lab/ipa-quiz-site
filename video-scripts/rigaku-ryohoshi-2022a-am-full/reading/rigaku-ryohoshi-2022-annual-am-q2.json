@@ -35,7 +35,7 @@
     "question_official_label": "2"
   },
   "ask": {
-    "text": "74歳について、当てはまるものを1つ選んでください。",
+    "text": "左片麻痺があり、立位で膝折れする患者の記録です。問題指向型医療記録で評価に当たるものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -44,7 +44,7 @@
       "id": "q2.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問2。74歳。",
+      "say": "問2。片麻痺の立位介助。",
       "transform_codes": [
         "label"
       ],
@@ -54,7 +54,7 @@
       "id": "q2.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "74歳の女性。左片麻痺。ブルンストローム法ステージ上肢2、下肢3。患側の筋緊張は低く、随意的な筋収縮もわずかにみられる程度である。平行棒内立位は中等度介助が必要で、左下肢は膝伸展位を保持することが困難で、体重をかけると膝折れが生じる。診療録の問題指向型医療記録の記載でassessment、評価、はどれか。",
+      "say": "74歳の女性。左片麻痺。ブルンストローム法ステージ上肢2、下肢3。患側の筋緊張は低く、随意的な筋収縮もわずかにみられる程度である。平行棒内立位は中等度介助が必要で、左下肢は膝伸展位を保持することが困難で、体重をかけると膝折れが生じる。診療録の問題指向型医療記録の記載でアセスメント、評価、はどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -121,7 +121,7 @@
       "id": "q2.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "74歳について、当てはまるものを1つ選んでください。",
+      "say": "左片麻痺があり、立位で膝折れする患者の記録です。問題指向型医療記録で評価に当たるものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -270,7 +270,7 @@
         "q2.reason4"
       ],
       "kind": "compare",
-      "title": "74 歳",
+      "title": "片麻痺の立位介助",
       "rows": [
         [
           "5番",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q2.reason1": 0,
+        "q2.reason2": 1,
+        "q2.reason3": 2,
+        "q2.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -298,15 +303,14 @@
         "q2.summary1"
       ],
       "kind": "compare",
-      "title": "74 歳",
+      "title": "片麻痺の立位介助",
       "rows": [
         [
           "4番",
           "装具と立位練習の使用方針は計画に当たる"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -314,6 +318,11 @@
       "literal": "Brunnstrom",
       "meaning": "略称または単位",
       "reading": "ブルンストローム"
+    },
+    {
+      "literal": "assessment",
+      "meaning": "公式の用語と読みの対応",
+      "reading": "アセスメント"
     }
   ],
   "evidence": [

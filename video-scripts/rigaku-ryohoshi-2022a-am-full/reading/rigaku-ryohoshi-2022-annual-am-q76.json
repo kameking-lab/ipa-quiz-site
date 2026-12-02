@@ -35,7 +35,7 @@
     "question_official_label": "76"
   },
   "ask": {
-    "text": "脳波検査について、誤っているものを1つ選んでください。",
+    "text": "脳波検査について誤っているものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -121,7 +121,7 @@
       "id": "q76.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "脳波検査について、誤っているものを1つ選んでください。",
+      "say": "脳波検査について誤っているものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q76.reveal1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は、5番、成人の安静覚醒閉眼時の背景活動はシータ帯域である。",
+      "say": "選ぶ答えは、5番。この記述が、設問で問われている誤りです。誤っているものを選ぶ問題です。該当する記述は、「成人の安静覚醒閉眼時の背景活動はシータ帯域である」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "q76.reason1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、成人の安静覚醒閉眼時の背景活動はシータ帯域であるという内容でした。安静覚醒閉眼時に優位なのはアルファ波で、シータ帯域とする記述が誤りです。",
+      "say": "5番は、成人の安静覚醒閉眼時の背景活動はシータ帯域であるという内容でした。この記述は誤りです。安静覚醒閉眼時に優位なのはアルファ波で、シータ帯域とする記述が誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q76.reason1": 0,
+        "q76.reason2": 1,
+        "q76.reason3": 2,
+        "q76.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "発達の途中では背景波の周波数が成人より低い"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [

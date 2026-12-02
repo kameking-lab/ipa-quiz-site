@@ -35,7 +35,7 @@
     "question_official_label": "40"
   },
   "ask": {
-    "text": "脳卒中後のピーusher 現象について、誤っているものを1つ選んでください。",
+    "text": "脳卒中後のピーusher 現象について誤っているものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -44,7 +44,7 @@
       "id": "q40.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問40。脳卒中後のピーusher 現象。",
+      "say": "問40。脳卒中後のプッシャー 現象。",
       "transform_codes": [
         "label"
       ],
@@ -54,7 +54,7 @@
       "id": "q40.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "脳卒中後のピーusher 現象について誤っているのはどれか。",
+      "say": "脳卒中後のプッシャー 現象について誤っているのはどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -121,7 +121,7 @@
       "id": "q40.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "脳卒中後のピーusher 現象について、誤っているものを1つ選んでください。",
+      "say": "脳卒中後のプッシャー 現象について誤っているものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q40.reveal1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は、3番、身体軸が非麻痺側に傾斜する。",
+      "say": "選ぶ答えは、3番。この記述が、設問で問われている誤りです。誤っているものを選ぶ問題です。該当する記述は、「身体軸が非麻痺側に傾斜する」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "q40.reason1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、身体軸が非麻痺側に傾斜するという内容でした。身体軸の傾きは麻痺側であり、非麻痺側という記述は誤りです。",
+      "say": "3番は、身体軸が非麻痺側に傾斜するという内容でした。この記述は誤りです。身体軸の傾きは麻痺側であり、非麻痺側という記述は誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q40.reason1": 0,
+        "q40.reason2": 1,
+        "q40.reason3": 2,
+        "q40.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "体幹の修正に抵抗し、非麻痺側の下肢を支持に使うときに股関節外旋がみられる"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -314,6 +318,11 @@
       "literal": "P",
       "meaning": "英字・識別記号",
       "reading": "ピー"
+    },
+    {
+      "literal": "Pusher",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "プッシャー"
     }
   ],
   "evidence": [

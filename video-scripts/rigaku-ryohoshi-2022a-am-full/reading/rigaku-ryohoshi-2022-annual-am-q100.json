@@ -46,7 +46,7 @@
     ]
   },
   "ask": {
-    "text": "ベンゾジアゼピン系睡眠薬について、当てはまるものを1つ選んでください。",
+    "text": "ベンゾジアゼピン系睡眠薬の副作用はどれですか。1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -121,7 +121,7 @@
       "id": "q100.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。ピーarkinson 症候群。",
+      "say": "5番。パーキンソン 症候群。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -132,7 +132,7 @@
       "id": "q100.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "ベンゾジアゼピン系睡眠薬について、当てはまるものを1つ選んでください。",
+      "say": "ベンゾジアゼピン系睡眠薬の副作用はどれですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -204,7 +204,7 @@
       "id": "q100.reason5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、ピーarkinson 症候群という内容でした。薬剤性ピーarkinson症候群は主にドパミン遮断薬などで問題になります。",
+      "say": "5番は、パーキンソン 症候群という内容でした。薬剤性パーキンソン症候群は主にドパミン遮断薬などで問題になります。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -304,7 +304,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q100.reason1": 0,
+        "q100.reason2": 1,
+        "q100.reason3": 2,
+        "q100.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -319,8 +324,7 @@
           "薬剤性Parkinson症候群は主にドパミン遮断薬などで問題になる"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -328,6 +332,11 @@
       "literal": "P",
       "meaning": "英字・識別記号",
       "reading": "ピー"
+    },
+    {
+      "literal": "Parkinson",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "パーキンソン"
     }
   ],
   "evidence": [

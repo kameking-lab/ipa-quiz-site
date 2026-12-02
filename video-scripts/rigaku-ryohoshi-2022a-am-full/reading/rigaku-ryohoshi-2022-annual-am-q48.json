@@ -35,7 +35,7 @@
     "question_official_label": "48"
   },
   "ask": {
-    "text": "認知症患者について、適切でないものを1つ選んでください。",
+    "text": "認知症患者の運動療法を行うときの対応として適切でないものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -121,7 +121,7 @@
       "id": "q48.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "認知症患者について、適切でないものを1つ選んでください。",
+      "say": "認知症患者の運動療法を行うときの対応として適切でないものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q48.reveal1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は、4番、運動を拒否しても説得して行う。",
+      "say": "選ぶ答えは、4番。不適切なものを選ぶ問題です。該当する記述は、「運動を拒否しても説得して行う」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "q48.reason1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、運動を拒否しても説得して行うという内容でした。拒否を押し切ると不安や不信につながり得る。まず理由を確認します。",
+      "say": "4番は、運動を拒否しても説得して行うという内容でした。この記述は誤りです。拒否を押し切ると不安や不信につながり得る。まず理由を確認します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q48.reason1": 0,
+        "q48.reason2": 1,
+        "q48.reason3": 2,
+        "q48.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "なじみのある動作なら手順を想起しやすい"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "evidence": [

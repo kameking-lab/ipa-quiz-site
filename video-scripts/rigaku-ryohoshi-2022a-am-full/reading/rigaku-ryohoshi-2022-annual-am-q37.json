@@ -35,7 +35,7 @@
     "question_official_label": "37"
   },
   "ask": {
-    "text": "感染予防について、当てはまるものを1つ選んでください。",
+    "text": "感染予防の標準予防策、standard precautions、について正しいものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -54,7 +54,7 @@
       "id": "q37.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "感染予防の標準予防策、standard precautions、について正しいのはどれか。",
+      "say": "感染予防の標準予防策、スタンダードプリコーションズ、について正しいのはどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -121,7 +121,7 @@
       "id": "q37.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "感染予防について、当てはまるものを1つ選んでください。",
+      "say": "感染予防の標準予防策、スタンダードプリコーションズ、について正しいものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q37.reason1": 0,
+        "q37.reason2": 1,
+        "q37.reason3": 2,
+        "q37.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "必要な防護具は曝露リスクに応じて選び、常にN95を使うことを標準予防策とはしない"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -314,6 +318,11 @@
       "literal": "N",
       "meaning": "英字・識別記号",
       "reading": "エヌ"
+    },
+    {
+      "literal": "standard precautions",
+      "meaning": "公式の用語と読みの対応",
+      "reading": "スタンダードプリコーションズ"
     }
   ]
 }

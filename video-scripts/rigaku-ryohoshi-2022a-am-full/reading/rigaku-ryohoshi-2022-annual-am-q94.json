@@ -35,7 +35,7 @@
     "question_official_label": "94"
   },
   "ask": {
-    "text": "心房細動に対する治療として誤っているについて、誤っているものを1つ選んでください。",
+    "text": "心房細動に対する治療として誤っているものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -121,7 +121,7 @@
       "id": "q94.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "心房細動に対する治療として誤っているについて、誤っているものを1つ選んでください。",
+      "say": "心房細動に対する治療として誤っているものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q94.reveal1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は、5番、ニトログリセリン。",
+      "say": "選ぶ答えは、5番。この記述が、設問で問われている誤りです。誤っているものを選ぶ問題です。該当する記述は、「ニトログリセリン」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "q94.reason1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、ニトログリセリンという内容でした。ニトログリセリンは心房細動そのものの治療薬ではありません。",
+      "say": "5番は、ニトログリセリンという内容でした。この記述は誤りです。ニトログリセリンは心房細動そのものの治療薬ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q94.reason1": 0,
+        "q94.reason2": 1,
+        "q94.reason3": 2,
+        "q94.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "アブレーションは原因となる電気的経路の治療に使う"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [

@@ -35,7 +35,7 @@
     "question_official_label": "80"
   },
   "ask": {
-    "text": "リエゾン精神医学について、適切でないものを1つ選んでください。",
+    "text": "リエゾン精神医学における医療スタッフのベッドサイドマナーとして適切でないものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -121,7 +121,7 @@
       "id": "q80.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "リエゾン精神医学について、適切でないものを1つ選んでください。",
+      "say": "リエゾン精神医学における医療スタッフのベッドサイドマナーとして適切でないものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q80.reveal1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は、4番、抽象的な情報を与える。",
+      "say": "選ぶ答えは、4番。不適切なものを選ぶ問題です。該当する記述は、「抽象的な情報を与える」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "q80.reason1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、抽象的な情報を与えるという内容でした。抽象的な説明より、具体的な言葉や例を使う。",
+      "say": "4番は、抽象的な情報を与えるという内容でした。この記述は誤りです。抽象的な説明より、具体的な言葉や例を使う。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q80.reason1": 0,
+        "q80.reason2": 1,
+        "q80.reason3": 2,
+        "q80.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "患者が大切にする事柄を認めることで、本人の強みを尊重できる"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "evidence": [

@@ -35,7 +35,7 @@
     "question_official_label": "53"
   },
   "ask": {
-    "text": "深部反射と反射中枢について、誤っているものを1つ選んでください。",
+    "text": "深部反射と反射中枢の組合せで誤っているものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -121,7 +121,7 @@
       "id": "q53.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "深部反射と反射中枢について、誤っているものを1つ選んでください。",
+      "say": "深部反射と反射中枢の組合せで誤っているものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q53.reveal1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は、3番、腕橈骨筋反射 、 シー8、ティーエイチ1。",
+      "say": "選ぶ答えは、3番。この記述が、設問で問われている誤りです。誤っているものを選ぶ問題です。該当する記述は、「腕橈骨筋反射 、 シー8、ティーエイチ1」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "q53.reason1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、腕橈骨筋反射 、 シー8、ティーエイチ1という内容でした。腕橈骨筋反射は主にシー5、シー6であり、シー8、ティーエイチ1との組合せは誤りです。",
+      "say": "3番は、腕橈骨筋反射 、 シー8、ティーエイチ1という内容でした。この記述は誤りです。腕橈骨筋反射は主にシー5、シー6であり、シー8、ティーエイチ1との組合せは誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q53.reason1": 0,
+        "q53.reason2": 1,
+        "q53.reason3": 2,
+        "q53.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "アキレス腱反射では主にS1をみる"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [

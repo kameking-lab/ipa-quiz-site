@@ -35,7 +35,7 @@
     "question_official_label": "20"
   },
   "ask": {
-    "text": "75歳について、適切でないものを1つ選んでください。",
+    "text": "自宅の住環境整備で適切でないものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -44,7 +44,7 @@
       "id": "q20.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問20。75歳。",
+      "say": "問20。パーキンソン病の歩行。",
       "transform_codes": [
         "label"
       ],
@@ -54,7 +54,7 @@
       "id": "q20.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "75歳の男性。3年前にピーarkinson 病を発症。エイチoehn & ワイahr の重症度分類ステージ3。3か月前からトイレ前で小刻み歩行を生じるほか、歩行や立ち座りが不安定となり、屋内移動で妻の介助が必要となった。現在、妻とマンションで2人暮らしである。自宅の住環境整備で適切でないのはどれか。",
+      "say": "75歳の男性。3年前にパーキンソン 病を発症。ホーン & ヤール の重症度分類ステージ3。3か月前からトイレ前で小刻み歩行を生じるほか、歩行や立ち座りが不安定となり、屋内移動で妻の介助が必要となった。現在、妻とマンションで2人暮らしである。自宅の住環境整備で適切でないのはどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -121,7 +121,7 @@
       "id": "q20.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "75歳について、適切でないものを1つ選んでください。",
+      "say": "自宅の住環境整備で適切でないものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q20.reveal1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は、2番、居室の出入り口を開き戸にする。",
+      "say": "選ぶ答えは、2番。不適切なものを選ぶ問題です。該当する記述は、「居室の出入り口を開き戸にする」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "q20.reason1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、居室の出入り口を開き戸にするという内容でした。開き戸は開閉時に後退や回避が必要になることがあり、引き戸のほうが通過動作を単純化できます。",
+      "say": "2番は、居室の出入り口を開き戸にするという内容でした。この記述は誤りです。開き戸は開閉時に後退や回避が必要になることがあり、引き戸のほうが通過動作を単純化できます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -270,7 +270,7 @@
         "q20.reason4"
       ],
       "kind": "compare",
-      "title": "75 歳",
+      "title": "パーキンソン病の歩行",
       "rows": [
         [
           "2番",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q20.reason1": 0,
+        "q20.reason2": 1,
+        "q20.reason3": 2,
+        "q20.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -298,15 +303,14 @@
         "q20.summary1"
       ],
       "kind": "compare",
-      "title": "75 歳",
+      "title": "パーキンソン病の歩行",
       "rows": [
         [
           "5番",
           "床の目印を使うと一歩の位置を視覚的に決めやすい"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -324,6 +328,21 @@
       "literal": "Y",
       "meaning": "英字・識別記号",
       "reading": "ワイ"
+    },
+    {
+      "literal": "Parkinson",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "パーキンソン"
+    },
+    {
+      "literal": "Hoehn",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ホーン"
+    },
+    {
+      "literal": "Yahr",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ヤール"
     }
   ],
   "evidence": [

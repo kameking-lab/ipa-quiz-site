@@ -69,7 +69,7 @@
       "id": "q81.choice1",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。エム、エム、ピー、アイ。",
+      "say": "1番。エムエムピーアイ。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -80,7 +80,7 @@
       "id": "q81.choice2",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。ダブリュー、シー、エス、ティー。",
+      "say": "2番。ダブリューシーエスティー。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -91,7 +91,7 @@
       "id": "q81.choice3",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。ワイ、ジー 性格検査。",
+      "say": "3番。ワイジー 性格検査。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -113,7 +113,7 @@
       "id": "q81.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。アールorschach テスト。",
+      "say": "5番。ロールシャッハ テスト。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -134,7 +134,7 @@
       "id": "q81.reveal1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は、1番、エム、エム、ピー、アイ。3番、ワイ、ジー 性格検査。",
+      "say": "正解は、1番、エムエムピーアイ。3番、ワイジー 性格検査。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -148,7 +148,7 @@
       "id": "q81.reason1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、エム、エム、ピー、アイという内容でした。エム、エム、ピー、アイは質問項目への回答を用いる人格検査です。",
+      "say": "1番は、エムエムピーアイという内容でした。エムエムピーアイは質問項目への回答を用いる人格検査です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -160,7 +160,7 @@
       "id": "q81.reason2",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ワイ、ジー 性格検査という内容でした。ワイ、ジー性格検査は質問紙に回答して人格特性を評価します。",
+      "say": "3番は、ワイジー 性格検査という内容でした。ワイジー性格検査は質問紙に回答して人格特性を評価します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -172,7 +172,7 @@
       "id": "q81.reason3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ダブリュー、シー、エス、ティーという内容でした。ダブリュー、シー、エス、ティーはカード分類で認知の切替えをみる遂行検査です。",
+      "say": "2番は、ダブリューシーエスティーという内容でした。ダブリューシーエスティーはカード分類で認知の切替えをみる遂行検査です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -196,7 +196,7 @@
       "id": "q81.reason5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、アールorschach テストという内容でした。アールorschachテストではインクの図版を示し、どう見えるかを尋ねる。",
+      "say": "5番は、ロールシャッハ テストという内容でした。ロールシャッハテストではインクの図版を示し、どう見えるかを尋ねる。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -208,7 +208,7 @@
       "id": "q81.summary1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "エム、エム、ピー、アイとワイ、ジー性格検査はこの形式で、課題の遂行や描画、図版への反応を評価する検査とは異なる。",
+      "say": "エムエムピーアイとワイジー性格検査はこの形式で、課題の遂行や描画、図版への反応を評価する検査とは異なる。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -296,7 +296,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q81.reason1": 0,
+        "q81.reason2": 1,
+        "q81.reason3": 2,
+        "q81.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -311,30 +316,34 @@
           "Rorschachテストではインクの図版を示し、どう見えるかを尋ねる"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "MMPI",
-      "meaning": "英字・識別記号",
-      "reading": "エム、エム、ピー、アイ"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エムエムピーアイ"
     },
     {
       "literal": "WCST",
-      "meaning": "英字・識別記号",
-      "reading": "ダブリュー、シー、エス、ティー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ダブリューシーエスティー"
     },
     {
       "literal": "YG",
-      "meaning": "英字・識別記号",
-      "reading": "ワイ、ジー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ワイジー"
     },
     {
       "literal": "R",
       "meaning": "英字・識別記号",
       "reading": "アール"
+    },
+    {
+      "literal": "Rorschach",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ロールシャッハ"
     }
   ],
   "evidence": [

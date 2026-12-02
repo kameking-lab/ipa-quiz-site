@@ -35,7 +35,7 @@
     "question_official_label": "62"
   },
   "ask": {
-    "text": "シナプス前膜について、当てはまるものを1つ選んでください。",
+    "text": "シナプス前膜の脱分極に続いて軸索終末に流入するものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -121,7 +121,7 @@
       "id": "q62.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "シナプス前膜について、当てはまるものを1つ選んでください。",
+      "say": "シナプス前膜の脱分極に続いて軸索終末に流入するものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -154,7 +154,7 @@
       "id": "q62.reason2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ガンマアミノ酪酸という内容でした。ジー、エー、ビー、エーは伝達物質で、脱分極に応じて終末に流入するイオンではありません。",
+      "say": "2番は、ガンマアミノ酪酸という内容でした。ギャバは伝達物質で、脱分極に応じて終末に流入するイオンではありません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q62.reason1": 0,
+        "q62.reason2": 1,
+        "q62.reason3": 2,
+        "q62.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,15 +310,14 @@
           "リン酸イオンの流入がこの段階の小胞放出を引き起こすわけではない"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "GABA",
       "meaning": "英字・識別記号",
-      "reading": "ジー、エー、ビー、エー"
+      "reading": "ギャバ"
     }
   ],
   "evidence": [

@@ -35,7 +35,7 @@
     "question_official_label": "3"
   },
   "ask": {
-    "text": "心電図、別冊エヌオー。 1について、当てはまるものを1つ選んでください。",
+    "text": "心房粗動はどれですか。1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -64,7 +64,7 @@
       "id": "q3.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "心電図、別冊エヌオー。 1、を別に示す。心房粗動はどれか。",
+      "say": "心電図、別冊1番を別に示す。心房粗動はどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -76,7 +76,7 @@
       "id": "q3.figure_overview1",
       "role": "figure_overview",
       "source_ref": "figure-1",
-      "say": "別冊エヌオー。 1。1から5までの心電図波形。",
+      "say": "別冊1番。1から5までの心電図波形。",
       "transform_codes": [
         "figure"
       ],
@@ -141,7 +141,7 @@
       "id": "q3.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "心電図、別冊エヌオー。 1について、当てはまるものを1つ選んでください。",
+      "say": "心房粗動はどれですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -310,7 +310,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q3.reason1": 0,
+        "q3.reason2": 1,
+        "q3.reason3": 2,
+        "q3.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -325,8 +330,7 @@
           "QRS波の間隔が不均一で、1のような規則的な粗動波を示さない"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -338,7 +342,7 @@
     {
       "literal": "QRS",
       "meaning": "英字・識別記号",
-      "reading": "キュー、アール、エス"
+      "reading": "キューアールエス"
     }
   ],
   "figures": [

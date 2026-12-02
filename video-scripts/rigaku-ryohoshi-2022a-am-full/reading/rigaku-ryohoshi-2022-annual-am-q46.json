@@ -35,7 +35,7 @@
     "question_official_label": "46"
   },
   "ask": {
-    "text": "運動療法について、誤っているものを1つ選んでください。",
+    "text": "運動療法を中止する状態として誤っているものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -121,7 +121,7 @@
       "id": "q46.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "運動療法について、誤っているものを1つ選んでください。",
+      "say": "運動療法を中止する状態として誤っているものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q46.reveal1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は、3番、単発性心室期外収縮。",
+      "say": "選ぶ答えは、3番。この記述が、設問で問われている誤りです。誤っているものを選ぶ問題です。該当する記述は、「単発性心室期外収縮」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "q46.reason1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、単発性心室期外収縮という内容でした。単発性の心室期外収縮のみは、この設問で挙げた他の中止所見と区別します。",
+      "say": "3番は、単発性心室期外収縮という内容でした。この記述は誤りです。単発性の心室期外収縮のみは、この設問で挙げた他の中止所見と区別します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q46.reason1": 0,
+        "q46.reason2": 1,
+        "q46.reason3": 2,
+        "q46.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "胸部不快感を伴う心室頻拍は中止して速やかに対応する"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "evidence": [

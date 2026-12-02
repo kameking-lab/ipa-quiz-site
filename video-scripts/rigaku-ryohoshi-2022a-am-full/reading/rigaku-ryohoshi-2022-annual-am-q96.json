@@ -35,7 +35,7 @@
     "question_official_label": "96"
   },
   "ask": {
-    "text": "てんかん発作で意識障害について、伴わないものを1つ選んでください。",
+    "text": "てんかん発作で意識障害を伴わないものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -99,7 +99,7 @@
       "id": "q96.choice4",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。ジェーackson 発作。",
+      "say": "4番。ジャクソン 発作。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q96.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "てんかん発作で意識障害について、伴わないものを1つ選んでください。",
+      "say": "てんかん発作で意識障害を伴わないものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q96.reveal1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は、4番、ジェーackson 発作。",
+      "say": "選ぶ答えは、4番。条件に当てはまらないものを選ぶ問題です。該当する記述は、「ジャクソン 発作」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "q96.reason1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ジェーackson 発作という内容でした。ジェーackson発作では意識が保たれる焦点運動発作が典型です。",
+      "say": "4番は、ジャクソン 発作という内容でした。ジャクソン発作では意識が保たれる焦点運動発作が典型です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q96.reason1": 0,
+        "q96.reason2": 1,
+        "q96.reason3": 2,
+        "q96.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "非定型欠神発作でも反応性の低下を伴う"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -314,6 +318,11 @@
       "literal": "J",
       "meaning": "英字・識別記号",
       "reading": "ジェー"
+    },
+    {
+      "literal": "Jackson",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ジャクソン"
     }
   ],
   "evidence": [

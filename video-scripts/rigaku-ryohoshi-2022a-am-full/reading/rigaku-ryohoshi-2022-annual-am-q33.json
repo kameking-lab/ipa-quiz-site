@@ -38,7 +38,7 @@
     "question_official_label": "33"
   },
   "ask": {
-    "text": "エヌ、アイ、エイチ、エス、エスで評価されるについて、当てはまるものを2つ選んでください。",
+    "text": "NIHSSで評価されるについて、当てはまるものを2つ選んでください。",
     "direction": "correct",
     "selection": "all"
   },
@@ -47,7 +47,7 @@
       "id": "q33.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問33。NIHSSの評価項目。",
+      "say": "問33。エヌアイエイチエスエスの評価項目。",
       "transform_codes": [
         "label"
       ],
@@ -57,7 +57,7 @@
       "id": "q33.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "エヌ、アイ、エイチ、エス、エスで評価されるのはどれか。2つ選べ。",
+      "say": "エヌアイエイチエスエスで評価されるのはどれか。2つ選べ。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -124,7 +124,7 @@
       "id": "q33.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "エヌ、アイ、エイチ、エス、エスで評価されるについて、当てはまるものを2つ選んでください。",
+      "say": "エヌアイエイチエスエスで評価されるについて、当てはまるものを2つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -184,7 +184,7 @@
       "id": "q33.reason4",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、深部腱反射という内容でした。深部腱反射は一般の神経診察で重要だが、エヌ、アイ、エイチ、エス、エスの評価項目には含まれない。",
+      "say": "2番は、深部腱反射という内容でした。深部腱反射は一般の神経診察で重要だが、エヌアイエイチエスエスの評価項目には含まれない。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -196,7 +196,7 @@
       "id": "q33.reason5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、歩行速度という内容でした。歩行速度はエヌ、アイ、エイチ、エス、エスの評価項目ではなく、歩行機能の別の検査で調べる。",
+      "say": "5番は、歩行速度という内容でした。歩行速度はエヌアイエイチエスエスの評価項目ではなく、歩行機能の別の検査で調べる。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -296,7 +296,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q33.reason1": 0,
+        "q33.reason2": 1,
+        "q33.reason3": 2,
+        "q33.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -311,15 +316,14 @@
           "歩行速度はNIHSSの評価項目ではなく、歩行機能の別の検査で調べる"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "NIHSS",
-      "meaning": "英字・識別記号",
-      "reading": "エヌ、アイ、エイチ、エス、エス"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エヌアイエイチエスエス"
     },
     {
       "literal": "・",
