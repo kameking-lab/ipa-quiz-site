@@ -21,7 +21,8 @@ describe("verified common AM I source corrections", () => {
   });
   it("SG satisfaction uses all 500 responses", async () => {
     const q = (await getQuestionsForExam("sg")).find((q) => q.id === "sg-2025cbt-kamoku-a-q9")!;
-    expect(q.explanation).toContain("1,800÷500 = 3.6");
+    expect(q.explanation.normalize("NFKC")).toMatch(/1,800\s*÷\s*500\s*=\s*3\.6/);
+    expect(q.explanation.normalize("NFKC")).toMatch(/3\.6\s*÷\s*4\.0\s*=\s*0\.9/);
     expect(q.answer).toBe("エ");
     expect(hasUnrenderableContent(q)).toBe(false);
   });
