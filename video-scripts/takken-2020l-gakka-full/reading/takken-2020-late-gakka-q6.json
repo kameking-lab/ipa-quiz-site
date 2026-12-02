@@ -30,7 +30,7 @@
     "answer_official_label": "1"
   },
   "ask": {
-    "text": "転貸借について、に適法・民法に照らし、誤っているものはどれか。",
+    "text": "Aの承諾を得てBがCに適法に転貸しました。民法の規定及び判例によれば、誤っている記述を1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -124,7 +124,7 @@
       "id": "q6.07",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "転貸借について、に適法・民法に照らし、誤っているものはどれか。",
+      "say": "エーの承諾を得てビーがシーに適法に転貸しました。民法の規定及び判例によれば、誤っている記述を1つ選んでください。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -146,7 +146,7 @@
       "id": "q6.09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「合意解除したことをもってシーに対抗することはできない」という内容でした。貸主と借主が契約を合意で終わらせても、原則として又借りした人には主張できません。ただし、合意解除の時点で借主の契約違反を理由に解除できた場合は、又借りした人にも解除を主張できます。",
+      "say": "1番は「借主の不履行で解除できた場合でも、合意解除を又借りした人に主張できない」という記述でした。この記述が誤りです。貸主が借主の不履行を理由に契約を解除できる状態なら、合意で終わらせてもその解除を主張できます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -154,10 +154,43 @@
       "choice_label": "1"
     },
     {
+      "id": "q6.a401",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「又借りした人の使い方で建物が傷んだとき、貸主から借主への賠償請求は返還から1年以内」という記述でした。ルールに反する使用で生じた損害は、建物を返してもらったときから期間を数えます。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q6.a402",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「特別な合意がなければ、建物を買った人に貸主の立場が移る」という記述でした。借りる権利を新しい所有者にも主張できるときは、原則として新しい所有者が貸主になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q6.a403",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「借主が払わないとき、又借りした人は貸主に直接払う義務があり、借主への前払いを理由に断れない」という記述でした。又借りした人は借主が負う家賃の範囲内で、自分の負う家賃を貸主に直接払う義務があります。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
       "id": "q6.10",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "貸主と借主が契約を合意で終わらせても、原則として又借りした人には主張できません。",
+      "say": "貸主と借主が合意で契約を終える場面では、合意した時点で債務不履行を理由に解除できたかを確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -178,24 +211,24 @@
       "verdict": "incorrect",
       "judgement_span": "Cの用法違反によって甲建物に損害が生じた場合、AはBに対して、甲建物の返還を受けた時から1年以内に損害賠償を請求しなければならない。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q6.09"
+      "reason_mode": "brief",
+      "covered_by": "q6.a401"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "AがDに甲建物を売却した場合、AD間で特段の合意をしない限り、賃貸人の地位はDに移転する。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q6.09"
+      "reason_mode": "brief",
+      "covered_by": "q6.a402"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "BがAに約定の賃料を支払わない場合、Cは、Bの債務の範囲を限度として、Aに対して転貸借に基づく債務を直接履行する義務を負い、Bに賃料を前払いしたことをもってAに対抗することはできない。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q6.09"
+      "reason_mode": "brief",
+      "covered_by": "q6.a403"
     }
   ],
   "visuals": [
@@ -214,6 +247,23 @@
       "active": {
         "q6.09": 0
       }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "設問中の人物、地点または方向の記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "設問中の人物、地点または方向の記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "設問中の人物、地点または方向の記号",
+      "reading": "シー"
     }
   ]
 }
