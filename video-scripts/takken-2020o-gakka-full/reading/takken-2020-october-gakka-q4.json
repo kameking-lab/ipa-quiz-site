@@ -159,7 +159,7 @@
       "id": "q4.10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「賃借人から敷金の返還請求を受けた賃貸人は、賃貸物の返還を受けるまでは、これを拒むことができる」という内容でした。賃貸借が終わっても敷金の返還は賃貸物の返還後です。契約終了と物の明渡しを区別します。",
+      "say": "3番は「貸主は建物を返してもらうまで敷金の返還を拒める」という記述で、正しいです。敷金は、家賃などの支払いを確保するために預けるお金です。契約が終わり、建物が返った時に精算します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -167,10 +167,43 @@
       "choice_label": "3"
     },
     {
+      "id": "q4.a401",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「普通に使って生じた傷みも、借主が元に戻す」という記述でした。通常の使用による傷みは、特別な合意がなければ借主の負担になりません。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q4.a402",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「借主に責任がない傷みでも、借主が元に戻す」という記述でした。借主の責任と言えない理由で生じた傷みは、その義務から外れます。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q4.a403",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「借主が敷金で未払家賃を払うよう貸主に求められる」という記述でした。貸主は敷金を支払いに充てられますが、借主からそれを求めることはできません。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
       "id": "q4.11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "賃貸借が終わっても敷金の返還は賃貸物の返還後です。",
+      "say": "敷金をいつ返すかは、契約の終了と、借りた物を実際に返した時点を分けて考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,16 +216,16 @@
       "verdict": "incorrect",
       "judgement_span": "賃借人は、賃借物を受け取った後にこれに生じた損傷がある場合、通常の使用及び収益によって生じた損耗も含めてその損傷を原状に復する義務を負う。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q4.10"
+      "reason_mode": "brief",
+      "covered_by": "q4.a401"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "賃借人は、賃借物を受け取った後にこれに生じた損傷がある場合、賃借人の帰責事由の有無にかかわらず、その損傷を原状に復する義務を負う。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q4.10"
+      "reason_mode": "brief",
+      "covered_by": "q4.a402"
     },
     {
       "choice_label": "3",
@@ -207,8 +240,8 @@
       "verdict": "incorrect",
       "judgement_span": "賃借人は、未払賃料債務がある場合、賃貸人に対し、敷金をその債務の弁済に充てるよう請求することができる。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q4.10"
+      "reason_mode": "brief",
+      "covered_by": "q4.a403"
     }
   ],
   "visuals": [

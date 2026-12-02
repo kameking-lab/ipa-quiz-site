@@ -35,9 +35,9 @@
     "answer_official_label": "3"
   },
   "ask": {
-    "text": "建物売却の媒介と重要事項について、宅地建物取引業法に照らし、正しいものはどれか。",
+    "text": "住宅売却の媒介と重要事項の説明について、宅地建物取引業法の規定によれば、正しい記述はいくつありますか。",
     "direction": "correct",
-    "selection": "one"
+    "selection": "count"
   },
   "segments": [
     {
@@ -202,7 +202,7 @@
       "id": "q29.12",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "建物売却の媒介と重要事項について、宅地建物取引業法に照らし、正しいものはどれか。",
+      "say": "住宅売却の媒介と重要事項の説明について、宅地建物取引業法の規定によれば、正しい記述はいくつありますか。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -242,6 +242,39 @@
       "choice_label": "3"
     },
     {
+      "id": "q29.a401",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「一つ」でした。同じ記述の判定で数えると3つなので、数が足りません。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q29.a402",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「二つ」でした。同じ記述の判定で数えると3つなので、数が足りません。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q29.a403",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「四つ」でした。同じ記述の判定で数えると3つなので、数が多すぎます。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
       "id": "q29.16",
       "role": "summary",
       "source_ref": "prompt",
@@ -258,16 +291,16 @@
       "verdict": "incorrect",
       "judgement_span": "一つ",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q29.15"
+      "reason_mode": "brief",
+      "covered_by": "q29.a401"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "二つ",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q29.15"
+      "reason_mode": "brief",
+      "covered_by": "q29.a402"
     },
     {
       "choice_label": "3",
@@ -282,8 +315,8 @@
       "verdict": "incorrect",
       "judgement_span": "四つ",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q29.15"
+      "reason_mode": "brief",
+      "covered_by": "q29.a403"
     }
   ],
   "visuals": [
