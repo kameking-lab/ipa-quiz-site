@@ -1,0 +1,373 @@
+{
+  "question_id": "kogai-12-2022-annual-kogai-noise-technology-q23",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R04_12.pdf#page=15",
+    "answer_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR04.pdf",
+    "law_reference_date": "2022-04-01",
+    "paper_archive_url": "https://web.archive.org/web/20221218020317/https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R04_12.pdf#page=15",
+    "answer_archive_url": "https://web.archive.org/web/20240724172205/https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR04.pdf"
+  },
+  "original": {
+    "prompt": "下表は、防振用ばねの特徴をまとめたものである。防振用ばねの種別の組合せとして、正しいものはどれか。\n\n| 項目 | ⒜ | ⒝ | ⒞ |\n| --- | --- | --- | --- |\n| 通常実用し得る固有振動数（Hz） | 1～10 | 0.7～3.5 | 4～15 |\n| 減衰性能 | なし | 使用法による | あり |\n| 高周波振動絶縁性 | やや問題がある | 非常によい | よい |\n| 必要空間 | よい | よい | 非常によい |\n\n⒜ — ⒝ — ⒞",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "コイルばね — 空気ばね — 防振ゴム"
+      },
+      {
+        "label_official": "2",
+        "text": "重ね板ばね — 皿ばね — コイルばね"
+      },
+      {
+        "label_official": "3",
+        "text": "皿ばね — 防振ゴム — 空気ばね"
+      },
+      {
+        "label_official": "4",
+        "text": "コイルばね — 重ね板ばね — 空気ばね"
+      },
+      {
+        "label_official": "5",
+        "text": "重ね板ばね — 空気ばね — 皿ばね"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "防振用ばねの種別の組合せとして、正しいものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q23.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。防振ばねの特性。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "条件の表は、防振用ばねの特徴をまとめたものである。防振用ばねの種別の組合せとして、正しいものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.03",
+      "role": "condition",
+      "source_ref": "table-1",
+      "say": "項目は通常実用し得る固有振動数、ヘルツ。記号エーは1から10。記号ビーは0.7から3.5。記号シーは4から15。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.04",
+      "role": "condition",
+      "source_ref": "table-1",
+      "say": "項目は減衰性能。記号エーはなし。記号ビーは使用法による。記号シーはあり。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.05",
+      "role": "condition",
+      "source_ref": "table-1",
+      "say": "項目は高周波振動絶縁性。記号エーはやや問題がある。記号ビーは非常によい。記号シーはよい。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.06",
+      "role": "condition",
+      "source_ref": "table-1",
+      "say": "項目は必要空間。記号エーはよい。記号ビーはよい。記号シーは非常によい。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.07",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "記号エー、記号ビー、記号シー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.08",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。記号エーは、コイルばね。記号ビーは、空気ばね。記号シーは、防振ゴム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q23.09",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。記号エーは、重ね板ばね。記号ビーは、皿ばね。記号シーは、コイルばね。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q23.10",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。記号エーは、皿ばね。記号ビーは、防振ゴム。記号シーは、空気ばね。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q23.11",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。記号エーは、コイルばね。記号ビーは、重ね板ばね。記号シーは、空気ばね。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q23.12",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。記号エーは、重ね板ばね。記号ビーは、空気ばね。記号シーは、皿ばね。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q23.13",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "防振用ばねの種別の組合せとして、正しいものはどれか。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.14",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は1番。記号エーは、コイルばね。記号ビーは、空気ばね。記号シーは、防振ゴム。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q23.15",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "固有振動数は、外から繰り返し押さなくても、その物体が自然に揺れる速さです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.16",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、記号エーは、コイルばね。記号ビーは、空気ばね。記号シーは、防振ゴム、という内容でした。減衰をほとんど持たないコイルばねが記号エー、低い固有振動数を得られる空気ばねが記号ビー、内部減衰のある防振ゴムが記号シーに当たります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q23.17",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、記号エーは、重ね板ばね。記号ビーは、皿ばね。記号シーは、コイルばね、という内容でした。記号ビーの低い固有振動数を実現しやすいのは空気ばねで、減衰がある記号シーをコイルばねとする割当ても合わない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q23.18",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、記号エーは、皿ばね。記号ビーは、防振ゴム。記号シーは、空気ばね、という内容でした。記号ビーと記号シーの組合せは逆であり、記号ビーの低い固有振動数と高周波絶縁性は空気ばねの特徴です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q23.19",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、記号エーは、コイルばね。記号ビーは、重ね板ばね。記号シーは、空気ばね、という内容でした。記号エーは当てはまるが、記号ビーには高周波の絶縁に優れた空気ばね、記号シーには内部減衰のある防振ゴムが入る。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q23.20",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、記号エーは、重ね板ばね。記号ビーは、空気ばね。記号シーは、皿ばね、という内容でした。記号ビーは当てはまるが、板間摩擦を持つ重ね板ばねを記号エーとする点と、防振ゴムに当たる記号シーを皿ばねとする点が誤りです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q23.21",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "減衰をほとんど持たないコイルばねが記号エー、低い固有振動数を得られる空気ばねが記号ビー、内部減衰のある防振ゴムが記号シーに当たります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "コイルばね — 空気ばね — 防振ゴム",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q23.16"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "重ね板ばね — 皿ばね — コイルばね",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q23.17"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "皿ばね — 防振ゴム — 空気ばね",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q23.18"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "コイルばね — 重ね板ばね — 空気ばね",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q23.19"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "重ね板ばね — 空気ばね — 皿ばね",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q23.20"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "⒜",
+      "meaning": "記号エー",
+      "reading": "記号エー"
+    },
+    {
+      "literal": "⒝",
+      "meaning": "記号ビー",
+      "reading": "記号ビー"
+    },
+    {
+      "literal": "⒞",
+      "meaning": "記号シー",
+      "reading": "記号シー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "table-1",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q23.16",
+      "kind": "term_list",
+      "title": "防振ばねの特性",
+      "rows": [
+        [
+          "固有振動数",
+          "外から繰り返し押さなくても、その物体が自然に揺れる速さ"
+        ]
+      ]
+    }
+  ]
+}

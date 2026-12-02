@@ -1,0 +1,392 @@
+{
+  "question_id": "kogai-12-2024-annual-kogai-noise-technology-q16",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R06_12.pdf#page=11",
+    "answer_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR06.pdf",
+    "law_reference_date": "2024-04-01",
+    "paper_archive_url": "https://web.archive.org/web/20250214040752/https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R06_12.pdf#page=11",
+    "answer_archive_url": "https://web.archive.org/web/20241108075658/https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR06.pdf"
+  },
+  "original": {
+    "prompt": "騒音対策を行ったところ、下表の結果が得られた。対策後に騒音レベルは約何dB 減少したか。\n\n| 中心周波数（Hz） | 対策前（dB） | 対策後（dB） |\n| ---: | ---: | ---: |\n| 63 | 75 | 73 |\n| 125 | 71 | 69 |\n| 250 | 70 | 65 |\n| 500 | 72 | 66 |\n| 1000 | 74 | 66 |\n| 2000 | 69 | 59 |\n| 4000 | 62 | 48 |\n| 8000 | 52 | 32 |",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "2"
+      },
+      {
+        "label_official": "2",
+        "text": "5"
+      },
+      {
+        "label_official": "3",
+        "text": "8"
+      },
+      {
+        "label_official": "4",
+        "text": "11"
+      },
+      {
+        "label_official": "5",
+        "text": "14"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "対策後に騒音レベルは約何dB 減少したか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q16.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。A特性補正後の騒音レベル。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "騒音対策を行ったところ、条件の表の結果が得られた。対策後に騒音レベルは約何デシベル減少したか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.03",
+      "role": "condition",
+      "source_ref": "table-1",
+      "say": "中心周波数、ヘルツが対策前、デシベル。63は75。125は71。250は70。500は72。1000は74。2000は69。4000は62。8000は52。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.04",
+      "role": "condition",
+      "source_ref": "table-1",
+      "say": "中心周波数、ヘルツが対策後、デシベル。63は73。125は69。250は65。500は66。1000は66。2000は59。4000は48。8000は32。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。2デシベル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q16.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。5デシベル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q16.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。8デシベル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q16.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。11デシベル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q16.09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。14デシベル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q16.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "対策後に騒音レベルは約何デシベル減少したか。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.11",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は3番。8デシベル。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q16.12",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "音圧レベルは、音で生じる空気の圧力変化を、デシベルで表した値です。オクターブは、高い方の周波数が低い方の2倍になる間隔です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.13",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、63は対策前、デシベル、75、割る、対策後、デシベル、73。125は対策前、デシベル、71、割る、対策後、デシベル、69。250は対策前、デシベル、70、割る、対策後、デシベル、65。500は対策前、デシベル、72、割る、対策後、デシベル、66。1000は対策前、デシベル、74、割る、対策後、デシベル、66。2000は対策前、デシベル、69、割る、対策後、デシベル、59。4000は対策前、デシベル、62、割る、対策後、デシベル、48。8000は対策前、デシベル、52、割る、対策後、デシベル、32。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、8デシベル、という内容でした。各オクターブ帯域の音圧レベルにエー特性の補正を加え、エネルギーを合計します。対策前は約76.7デシベル、対策後は約68.9デシベルなので、約8デシベル小さくなる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q16.15",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "対策前は約76.7デシベル、対策後は約68.9デシベルなので、約8デシベル小さくなる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "2",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q16.14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "5",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q16.14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "8",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q16.14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "11",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q16.14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "14",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q16.14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "dB",
+      "meaning": "デシベル",
+      "reading": "デシベル"
+    },
+    {
+      "literal": "/",
+      "meaning": "割る",
+      "reading": "割る"
+    },
+    {
+      "literal": "76.7 dB",
+      "meaning": "76.7デシベル",
+      "reading": "76.7デシベル"
+    },
+    {
+      "literal": "68.9 dB",
+      "meaning": "68.9デシベル",
+      "reading": "68.9デシベル"
+    },
+    {
+      "literal": "8 dB",
+      "meaning": "8デシベル",
+      "reading": "8デシベル"
+    },
+    {
+      "literal": "A",
+      "meaning": "エー",
+      "reading": "エー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "table-1",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "pinned_numbers": [
+    [
+      "63",
+      "対策前（dB） 75 / 対策後（dB） 73"
+    ],
+    [
+      "125",
+      "対策前（dB） 71 / 対策後（dB） 69"
+    ],
+    [
+      "250",
+      "対策前（dB） 70 / 対策後（dB） 65"
+    ],
+    [
+      "500",
+      "対策前（dB） 72 / 対策後（dB） 66"
+    ],
+    [
+      "1000",
+      "対策前（dB） 74 / 対策後（dB） 66"
+    ],
+    [
+      "2000",
+      "対策前（dB） 69 / 対策後（dB） 59"
+    ],
+    [
+      "4000",
+      "対策前（dB） 62 / 対策後（dB） 48"
+    ],
+    [
+      "8000",
+      "対策前（dB） 52 / 対策後（dB） 32"
+    ]
+  ],
+  "visuals": [
+    {
+      "after_segment": "q16.14",
+      "kind": "calc",
+      "title": "A特性補正後の騒音レベル",
+      "rows": [
+        [
+          "条件",
+          "対策前（dB） 75 / 対策後（dB） 73 / 対策前（dB） 71 / 対策後（dB） 69 / 対策前（dB） 70 / 対策後（dB） 65 / 対策前（dB） 72 / 対策後（dB） 66"
+        ],
+        [
+          "計算 1",
+          "対策前は約76.7 dB、対策後は約68.9 dBなので、約8 dB小さくなる"
+        ]
+      ],
+      "progressive": false,
+      "caption": "対策前は約76.7 dB、対策後は約68.9 dBなので、約8 dB小さくなる",
+      "pinned_numbers": [
+        [
+          "63",
+          "対策前（dB） 75 / 対策後（dB） 73"
+        ],
+        [
+          "125",
+          "対策前（dB） 71 / 対策後（dB） 69"
+        ],
+        [
+          "250",
+          "対策前（dB） 70 / 対策後（dB） 65"
+        ],
+        [
+          "500",
+          "対策前（dB） 72 / 対策後（dB） 66"
+        ],
+        [
+          "1000",
+          "対策前（dB） 74 / 対策後（dB） 66"
+        ],
+        [
+          "2000",
+          "対策前（dB） 69 / 対策後（dB） 59"
+        ],
+        [
+          "4000",
+          "対策前（dB） 62 / 対策後（dB） 48"
+        ],
+        [
+          "8000",
+          "対策前（dB） 52 / 対策後（dB） 32"
+        ]
+      ]
+    }
+  ]
+}

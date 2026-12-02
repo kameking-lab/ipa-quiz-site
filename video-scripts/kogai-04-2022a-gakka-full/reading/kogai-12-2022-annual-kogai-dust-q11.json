@@ -1,0 +1,336 @@
+{
+  "question_id": "kogai-12-2022-annual-kogai-dust-q11",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R04_04.pdf#page=8",
+    "answer_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR04.pdf",
+    "law_reference_date": "2022-04-01",
+    "paper_archive_url": "https://web.archive.org/web/20240724185936/https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R04_04.pdf#page=8",
+    "answer_archive_url": "https://web.archive.org/web/20240724172205/https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR04.pdf"
+  },
+  "original": {
+    "prompt": "各種石綿の特性を示す表において、ア～ウの空欄の中に挿入すべき石綿の種類の組合せとして、正しいものはどれか。\n\n| 特性 | ア | イ | ウ |\n| --- | --- | --- | --- |\n| 主な成分 | けい素、マグネシウム | けい素、鉄、マグネシウム | けい素、鉄、マグネシウム、ナトリウム |\n| 電気抵抗率（MΩ・m） | 0.003～0.15 | 500未満 | 0.2～0.5 |\n| 耐酸性 | 劣 | 良 | 優 |\n\nア — イ — ウ",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "クリソタイル — クロシドライト — アモサイト"
+      },
+      {
+        "label_official": "2",
+        "text": "クロシドライト — クリソタイル — アモサイト"
+      },
+      {
+        "label_official": "3",
+        "text": "クリソタイル — アモサイト — クロシドライト"
+      },
+      {
+        "label_official": "4",
+        "text": "クロシドライト — アモサイト — クリソタイル"
+      },
+      {
+        "label_official": "5",
+        "text": "アモサイト — クリソタイル — クロシドライト"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "石綿の種類と鉱物組成について、正しいものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q11.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。石綿の種類と鉱物組成。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "各種石綿の特性を示す表において、アからウの空欄の中に挿入すべき石綿の種類の組合せとして、正しいものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.03",
+      "role": "condition",
+      "source_ref": "table-1",
+      "say": "特性は主な成分。アはけい素、マグネシウム。イはけい素、鉄、マグネシウム。ウはけい素、鉄、マグネシウム、ナトリウム。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.04",
+      "role": "condition",
+      "source_ref": "table-1",
+      "say": "特性は電気抵抗率、メグオームメートル。アは0.003から0.15。イは500未満。ウは0.2から0.5。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.05",
+      "role": "condition",
+      "source_ref": "table-1",
+      "say": "特性は耐酸性。アは劣。イは良。ウは優。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.06",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "ア、イ、ウ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.07",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。アは、クリソタイル。イは、クロシドライト。ウは、アモサイト。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q11.08",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。アは、クロシドライト。イは、クリソタイル。ウは、アモサイト。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q11.09",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。アは、クリソタイル。イは、アモサイト。ウは、クロシドライト。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q11.10",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。アは、クロシドライト。イは、アモサイト。ウは、クリソタイル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q11.11",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。アは、アモサイト。イは、クリソタイル。ウは、クロシドライト。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q11.12",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "石綿の種類と鉱物組成について、正しいものはどれか。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.13",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は3番。アは、クリソタイル。イは、アモサイト。ウは、クロシドライト。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q11.14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、アは、クリソタイル。イは、アモサイト。ウは、クロシドライト、という内容でした。マグネシウムの多いアはクリソタイル、鉄を含むイはアモサイトです。ナトリウムを含み耐酸性の高いウはクロシドライトです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q11.15",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、アは、クリソタイル。イは、クロシドライト。ウは、アモサイト、という内容でした。アがクリソタイルは合うが、鉄を含むイはアモサイト、ナトリウムを含むウはクロシドライトです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q11.16",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、アは、クロシドライト。イは、クリソタイル。ウは、アモサイト、という内容でした。マグネシウムを主成分に含み、耐酸性が劣るアはクリソタイルです。ナトリウムを含むクロシドライトはウに対応します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q11.17",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、アは、クロシドライト。イは、アモサイト。ウは、クリソタイル、という内容でした。イがアモサイトは合うが、耐酸性の比較とナトリウムの有無から、アはクリソタイルでウはクロシドライトです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q11.18",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、アは、アモサイト。イは、クリソタイル。ウは、クロシドライト、という内容でした。ウはクロシドライトで合うが、クリソタイルは鉄を主成分として挙げていないアに入る。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q11.19",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "ナトリウムを含み耐酸性の高いウはクロシドライトです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "クリソタイル — クロシドライト — アモサイト",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q11.15"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "クロシドライト — クリソタイル — アモサイト",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q11.16"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "クリソタイル — アモサイト — クロシドライト",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q11.14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "クロシドライト — アモサイト — クリソタイル",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q11.17"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "アモサイト — クリソタイル — クロシドライト",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q11.18"
+    }
+  ],
+  "symbols": [],
+  "figures": [
+    {
+      "id": "table-1",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q11.14",
+      "kind": "compare",
+      "title": "石綿の種類と鉱物組成",
+      "rows": [
+        [
+          "3番の内容",
+          "クリソタイル — アモサイト — クロシドライト"
+        ],
+        [
+          "判断の根拠",
+          "マグネシウムの多いアはクリソタイル"
+        ]
+      ]
+    }
+  ]
+}

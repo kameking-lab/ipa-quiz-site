@@ -1,0 +1,411 @@
+{
+  "question_id": "kogai-12-2022-annual-kogai-noise-technology-q15",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R04_12.pdf#page=11",
+    "answer_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR04.pdf",
+    "law_reference_date": "2022-04-01",
+    "paper_archive_url": "https://web.archive.org/web/20221218020317/https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R04_12.pdf#page=11",
+    "answer_archive_url": "https://web.archive.org/web/20240724172205/https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR04.pdf"
+  },
+  "original": {
+    "prompt": "下表のように、オクターブバンド音圧レベルの測定結果①の騒音に対して、②で示す遮音処理を行う。対策前後の騒音レベルの差は約何dB か。\n\n| 中心周波数（Hz） | ①対策前の音圧レベル（dB） | ②遮音設計値（dB） |\n| ---: | ---: | ---: |\n| 31.5 | 52 | 8 |\n| 63 | 63 | 8 |\n| 125 | 60 | 8 |\n| 250 | 54 | 10 |\n| 500 | 54 | 10 |\n| 1000 | 58 | 17 |\n| 2000 | 62 | 25 |\n| 4000 | 53 | 30 |\n| 8000 | 44 | 35 |",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "25"
+      },
+      {
+        "label_official": "2",
+        "text": "22"
+      },
+      {
+        "label_official": "3",
+        "text": "19"
+      },
+      {
+        "label_official": "4",
+        "text": "16"
+      },
+      {
+        "label_official": "5",
+        "text": "13"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "対策前後の騒音レベルの差は約何dB か。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q15.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。遮音対策とA特性。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "条件の表のように、オクターブバンド音圧レベルの測定結果記号1の騒音に対して、記号2で示す遮音処理を行う。対策前後の騒音レベルの差は約何デシベルか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.03",
+      "role": "condition",
+      "source_ref": "table-1",
+      "say": "中心周波数、ヘルツが記号1対策前の音圧レベル、デシベル。31.5は52。63は63。125は60。250は54。500は54。1000は58。2000は62。4000は53。8000は44。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.04",
+      "role": "condition",
+      "source_ref": "table-1",
+      "say": "中心周波数、ヘルツが記号2遮音設計値、デシベル。31.5は8。63は8。125は8。250は10。500は10。1000は17。2000は25。4000は30。8000は35。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。25デシベル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q15.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。22デシベル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q15.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。19デシベル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q15.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。16デシベル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q15.09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。13デシベル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q15.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "対策前後の騒音レベルの差は約何デシベルか。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.11",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は3番。19デシベル。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q15.12",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "音圧レベルは、音で生じる空気の圧力変化を、デシベルで表した値です。オクターブは、高い方の周波数が低い方の2倍になる間隔です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.13",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、31.5は記号1対策前の音圧レベル、デシベル、52、割る、記号2遮音設計値、デシベル、8。63は記号1対策前の音圧レベル、デシベル、63、割る、記号2遮音設計値、デシベル、8。125は記号1対策前の音圧レベル、デシベル、60、割る、記号2遮音設計値、デシベル、8。250は記号1対策前の音圧レベル、デシベル、54、割る、記号2遮音設計値、デシベル、10。500は記号1対策前の音圧レベル、デシベル、54、割る、記号2遮音設計値、デシベル、10。1000は記号1対策前の音圧レベル、デシベル、58、割る、記号2遮音設計値、デシベル、17。2000は記号1対策前の音圧レベル、デシベル、62、割る、記号2遮音設計値、デシベル、25。4000は記号1対策前の音圧レベル、デシベル、53、割る、記号2遮音設計値、デシベル、30。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、19デシベル、という内容でした。対策前の各帯域をエー特性で補正し、対策後は各帯域から設計遮音量を引いたうえで同じ補正を行う。それぞれをパワー合成した約65デシベルと46デシベルの差は約19デシベルです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q15.15",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "それぞれをパワー合成した約65デシベルと46デシベルの差は約19デシベルです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "25",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q15.14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "22",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q15.14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "19",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q15.14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "16",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q15.14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "13",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q15.14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "①",
+      "meaning": "記号1",
+      "reading": "記号1"
+    },
+    {
+      "literal": "②",
+      "meaning": "記号2",
+      "reading": "記号2"
+    },
+    {
+      "literal": "dB",
+      "meaning": "デシベル",
+      "reading": "デシベル"
+    },
+    {
+      "literal": "/",
+      "meaning": "割る",
+      "reading": "割る"
+    },
+    {
+      "literal": "65 dB",
+      "meaning": "65デシベル",
+      "reading": "65デシベル"
+    },
+    {
+      "literal": "46 dB",
+      "meaning": "46デシベル",
+      "reading": "46デシベル"
+    },
+    {
+      "literal": "19 dB",
+      "meaning": "19デシベル",
+      "reading": "19デシベル"
+    },
+    {
+      "literal": "A",
+      "meaning": "エー",
+      "reading": "エー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "table-1",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "pinned_numbers": [
+    [
+      "31.5",
+      "①対策前の音圧レベル（dB） 52 / ②遮音設計値（dB） 8"
+    ],
+    [
+      "63",
+      "①対策前の音圧レベル（dB） 63 / ②遮音設計値（dB） 8"
+    ],
+    [
+      "125",
+      "①対策前の音圧レベル（dB） 60 / ②遮音設計値（dB） 8"
+    ],
+    [
+      "250",
+      "①対策前の音圧レベル（dB） 54 / ②遮音設計値（dB） 10"
+    ],
+    [
+      "500",
+      "①対策前の音圧レベル（dB） 54 / ②遮音設計値（dB） 10"
+    ],
+    [
+      "1000",
+      "①対策前の音圧レベル（dB） 58 / ②遮音設計値（dB） 17"
+    ],
+    [
+      "2000",
+      "①対策前の音圧レベル（dB） 62 / ②遮音設計値（dB） 25"
+    ],
+    [
+      "4000",
+      "①対策前の音圧レベル（dB） 53 / ②遮音設計値（dB） 30"
+    ],
+    [
+      "8000",
+      "①対策前の音圧レベル（dB） 44 / ②遮音設計値（dB） 35"
+    ]
+  ],
+  "visuals": [
+    {
+      "after_segment": "q15.14",
+      "kind": "calc",
+      "title": "遮音対策とA特性",
+      "rows": [
+        [
+          "条件",
+          "①対策前の音圧レベル（dB） 52 / ②遮音設計値（dB） 8 / ①対策前の音圧レベル（dB） 63 / ②遮音設計値（dB） 8 / ①対策前の音圧レベル（dB） 60 / ②遮音設計値（dB） 8 / ①対策前の音圧レベル（dB） 54 / ②遮音設計値（dB） 10"
+        ],
+        [
+          "計算 1",
+          "それぞれをパワー合成した約65 dBと46 dBの差は約19 dBである"
+        ]
+      ],
+      "progressive": false,
+      "caption": "それぞれをパワー合成した約65 dBと46 dBの差は約19 dBである",
+      "pinned_numbers": [
+        [
+          "31.5",
+          "①対策前の音圧レベル（dB） 52 / ②遮音設計値（dB） 8"
+        ],
+        [
+          "63",
+          "①対策前の音圧レベル（dB） 63 / ②遮音設計値（dB） 8"
+        ],
+        [
+          "125",
+          "①対策前の音圧レベル（dB） 60 / ②遮音設計値（dB） 8"
+        ],
+        [
+          "250",
+          "①対策前の音圧レベル（dB） 54 / ②遮音設計値（dB） 10"
+        ],
+        [
+          "500",
+          "①対策前の音圧レベル（dB） 54 / ②遮音設計値（dB） 10"
+        ],
+        [
+          "1000",
+          "①対策前の音圧レベル（dB） 58 / ②遮音設計値（dB） 17"
+        ],
+        [
+          "2000",
+          "①対策前の音圧レベル（dB） 62 / ②遮音設計値（dB） 25"
+        ],
+        [
+          "4000",
+          "①対策前の音圧レベル（dB） 53 / ②遮音設計値（dB） 30"
+        ],
+        [
+          "8000",
+          "①対策前の音圧レベル（dB） 44 / ②遮音設計値（dB） 35"
+        ]
+      ]
+    }
+  ]
+}
