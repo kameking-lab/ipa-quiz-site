@@ -31,7 +31,7 @@
     "answer_official_label": "ア"
   },
   "ask": {
-    "text": "問題3の解答欄4に当てはまる選択肢を一つ選べ。",
+    "text": "データを先に入れた順に取り出し、最後に変数エックスに入る値を一つ選べ。",
     "direction": "correct",
     "selection": "one"
   },
@@ -130,7 +130,7 @@
       "id": "ask",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "問題3の解答欄4に当てはまる選択肢を一つ選べ。",
+      "say": "データを先に入れた順に取り出し、最後に変数エックスに入る値を一つ選べ。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -152,7 +152,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、10、という内容でした。キューの取り出し順は50、30、10です。最後のdeqでxに入るのは10です。",
+      "say": "アは、10、という内容でした。キューの取り出し順は50、30、10です。最後のディーイーキューでエックスに入るのは10です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -163,7 +163,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "最後のdeqでxに入るのは10です。",
+      "say": "最後のディーイーキューでエックスに入るのは10です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -235,6 +235,16 @@
       "literal": ")",
       "meaning": "補足や式の範囲",
       "reading": "、"
+    },
+    {
+      "literal": "x",
+      "meaning": "取り出した値の変数",
+      "reading": "エックス"
+    },
+    {
+      "literal": "deq",
+      "meaning": "待ち行列で先頭にある値を取り出す操作",
+      "reading": "ディーイーキュー"
     }
   ]
 }

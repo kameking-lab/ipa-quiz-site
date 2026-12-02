@@ -31,7 +31,7 @@
     "answer_official_label": "イ"
   },
   "ask": {
-    "text": "問題3の解答欄1に当てはまる選択肢を一つ選べ。",
+    "text": "データを後から入れた順に取り出し、最後に変数エックスに入る値を一つ選べ。",
     "direction": "correct",
     "selection": "one"
   },
@@ -130,7 +130,7 @@
       "id": "ask",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "問題3の解答欄1に当てはまる選択肢を一つ選べ。",
+      "say": "データを後から入れた順に取り出し、最後に変数エックスに入る値を一つ選べ。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -152,7 +152,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、30、という内容でした。popで取り出す値を順に追うと10、30、40、30となり、最後のxは30です。",
+      "say": "イは、30、という内容でした。ポップで取り出す値を順に追うと10、30、40、30となり、最後のエックスは30です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -163,7 +163,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "popで取り出す値を順に追うと10、30、40、30となり、最後のxは30です。",
+      "say": "ポップで取り出す値を順に追うと10、30、40、30となり、最後のエックスは30です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -300,6 +300,16 @@
       "literal": ")",
       "meaning": "補足や式の範囲",
       "reading": "、"
+    },
+    {
+      "literal": "x",
+      "meaning": "取り出した値の変数",
+      "reading": "エックス"
+    },
+    {
+      "literal": "pop",
+      "meaning": "最後に積んだ値を取り出す操作",
+      "reading": "ポップ"
     }
   ]
 }
