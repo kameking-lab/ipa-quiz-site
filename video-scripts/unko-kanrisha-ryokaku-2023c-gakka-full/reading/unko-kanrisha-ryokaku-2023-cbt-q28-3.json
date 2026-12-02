@@ -21,7 +21,7 @@
     "answer_official_label": "2"
   },
   "ask": {
-    "text": "空欄シーに入る正しいものを1つ選んでください。",
+    "text": "車の重量と速度が同じで、カーブの半径が2倍のときの遠心力を1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -80,7 +80,7 @@
       "id": "q28.c05",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "空欄シーに入る正しいものを1つ選んでください。",
+      "say": "車の重量と速度が同じで、カーブの半径が2倍のときの遠心力を1つ選んでください。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -104,7 +104,7 @@
       "id": "q28.c07",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、2分の1、という内容です。遠心力エフイコールエム・ブイ2、アールより、重量・速度が同じで半径が2倍なら力は2分の1となります。",
+      "say": "2番は、遠心力が半分になるという答えです。条件は、車の重さと速度を変えずにカーブの半径を2倍にすることです。遠心力はカーブで外へ押されるように感じる力です。重さに速さの2乗を掛け、半径で割って求めます。半径だけが2倍なら、力は半分になります。",
       "transform_codes": [
         "label",
         "format",
@@ -117,7 +117,7 @@
       "id": "q28.c08",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、4分の1、という内容です。同じ重量・速度で遠心力は半径に反比例する。半径2倍で4分の1にはならない。",
+      "say": "1番は、力が4分の1になるという答えです。2乗するのは速さです。半径は2乗しないので、半径だけが2倍なら4分の1にはなりません。",
       "transform_codes": [
         "label",
         "format",
@@ -125,6 +125,16 @@
         "oral_syntax"
       ],
       "choice_label": "1"
+    },
+    {
+      "id": "q28.c09",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "同じ速度では、緩いカーブほど外へ押される力が小さくなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
     }
   ],
   "explanations": [
@@ -177,6 +187,28 @@
         "重量と速度は一定"
       ],
       "progressive": true
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "F",
+      "meaning": "遠心力",
+      "reading": "エフ"
+    },
+    {
+      "literal": "m",
+      "meaning": "車の質量",
+      "reading": "エム"
+    },
+    {
+      "literal": "v",
+      "meaning": "車の速さ",
+      "reading": "ブイ"
+    },
+    {
+      "literal": "r",
+      "meaning": "カーブの半径",
+      "reading": "アール"
     }
   ]
 }

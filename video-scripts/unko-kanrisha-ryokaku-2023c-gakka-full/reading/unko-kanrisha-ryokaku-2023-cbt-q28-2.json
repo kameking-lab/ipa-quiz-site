@@ -21,7 +21,7 @@
     "answer_official_label": "2"
   },
   "ask": {
-    "text": "空欄ビーに入る正しいものを1つ選んでください。",
+    "text": "急停止などの前後の映像と加速度などを記録する車載装置を1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -80,7 +80,7 @@
       "id": "q28.c05",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "空欄ビーに入る正しいものを1つ選んでください。",
+      "say": "急停止などの前後の映像と加速度などを記録する車載装置を1つ選んでください。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -104,7 +104,7 @@
       "id": "q28.c07",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、映像記録型ドライブレコーダー、という内容です。衝撃前後の映像や加速度等を記録する装置は、映像記録型ドライブレコーダーです。",
+      "say": "2番は映像記録型ドライブレコーダーです。急停止などの前後をカメラで撮り、車がどう動いたかを示す加速度などと合わせて記録します。",
       "transform_codes": [
         "label",
         "format",
@@ -117,7 +117,7 @@
       "id": "q28.c08",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、デジタル式運行記録計、という内容です。デジタル式運行記録計ではなく、映像と走行データを記録する映像記録型ドライブレコーダーの説明。",
+      "say": "1番はデジタル式運行記録計です。運行中の速度や時間などを記録しますが、設問は事故の前後の映像も記録する装置を求めています。",
       "transform_codes": [
         "label",
         "format",
@@ -125,6 +125,16 @@
         "oral_syntax"
       ],
       "choice_label": "1"
+    },
+    {
+      "id": "q28.c09",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "記録するのが運行データだけか、映像も含むかを見分けます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
     }
   ],
   "explanations": [

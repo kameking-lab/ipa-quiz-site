@@ -21,7 +21,7 @@
     "answer_official_label": "1"
   },
   "ask": {
-    "text": "空欄エーに入る正しいものを1つ選んでください。",
+    "text": "他の条件が同じで、衝突する車の総重量が2倍になったときの衝撃力を1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -80,7 +80,7 @@
       "id": "q28.c05",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "空欄エーに入る正しいものを1つ選んでください。",
+      "say": "他の条件が同じで、衝突する車の総重量が2倍になったときの衝撃力を1つ選んでください。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -104,7 +104,7 @@
       "id": "q28.c07",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、2 倍、という内容です。他の条件が同じなら、車両総重量2倍に対して衝突時の衝撃力は2倍となります。",
+      "say": "1番は衝撃力が2倍という答えです。条件は車両総重量が2倍、衝突のほかの条件は同じです。衝撃力は、ぶつかった短い時間にかかる力です。この設問の条件では車の重さが2倍なら、力も2倍になります。",
       "transform_codes": [
         "label",
         "format",
@@ -117,7 +117,7 @@
       "id": "q28.c08",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、4 倍、という内容です。重量2倍だけで衝撃力が4倍にはならない。速度を2倍にする場合との違いに注意する。",
+      "say": "2番は衝撃力が4倍という答えです。速度や止まるまでの条件は変えず、重さだけを2倍にしても、4倍にはなりません。",
       "transform_codes": [
         "label",
         "format",
@@ -125,6 +125,16 @@
         "oral_syntax"
       ],
       "choice_label": "2"
+    },
+    {
+      "id": "q28.c09",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "何を変え、どの条件を固定したかを先に確かめます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
     }
   ],
   "explanations": [
