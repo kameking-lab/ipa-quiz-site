@@ -1,0 +1,162 @@
+{
+  "question_id": "katei-shoku-chori-2025-second-gakka-q39",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.katei-ed.or.jp/custom_contents/cms_rwd/linkfile/R7shokuJ1_mondai.pdf#page=1",
+    "answer_url": "https://www.katei-ed.or.jp/custom_contents/cms_rwd/linkfile/R7shokuJ1_kaito.pdf#page=1"
+  },
+  "original": {
+    "prompt": "温州みかんの可食部50 gを準備する。廃棄率が20%のとき，何g購入すればよいか。小数点以下は切り上げて整数で答えなさい。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "63"
+  },
+  "ask": {
+    "text": "みかんの可食部50グラム、廃棄率20パーセントのとき、購入量を求め、小数点以下を切り上げなさい。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q19.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。みかんの購入量。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "温州みかんの可食部50グラムを準備する。廃棄率が20パーセントのとき、何グラム購入すればよいか。小数点以下は切り上げて整数で答えなさい。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.c03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "みかんの可食部50グラム、廃棄率20パーセントのとき、購入量を求め、小数点以下を切り上げなさい。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.c04",
+      "role": "reveal",
+      "source_ref": "answer",
+      "say": "正解は、63グラム。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "63"
+    },
+    {
+      "id": "q19.c05",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、食べる部分が50グラム、捨てる割合が20パーセントです。答えは小数点以下を切り上げた整数です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.c06",
+      "role": "reason",
+      "source_ref": "answer",
+      "say": "全体の100パーセントから20パーセントを引くと、食べられるのは80パーセントです。可食部は全体の0.8倍なので、全体は50を0.8で割ります。62.5グラムを切り上げ、63グラムです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "63"
+    },
+    {
+      "id": "q19.c07",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "購入量を求めるときは、可食部を食べられる割合で割り、指定どおりに丸めます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "63",
+      "verdict": "correct",
+      "judgement_span": "温州みかんの可食部50 gを準備する。廃棄率が20%のとき，何g購入すればよいか。小数点以下は切り上げて整数で答えなさい。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.c06"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "g",
+      "meaning": "質量の単位",
+      "reading": "グラム"
+    },
+    {
+      "literal": "%",
+      "meaning": "100分のいくつかを表す単位",
+      "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q19.c05",
+        "q19.c06"
+      ],
+      "kind": "calc",
+      "title": "計算の手順",
+      "rows": [
+        [
+          "可食部の割合",
+          "100% − 20% = 80%"
+        ],
+        [
+          "購入量",
+          "50 g ÷ 0.8 = 62.5 g"
+        ],
+        [
+          "切り上げ",
+          "63 g"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "可食部",
+          "50 g"
+        ],
+        [
+          "廃棄率",
+          "20%"
+        ],
+        [
+          "端数処理",
+          "小数点以下を切り上げ"
+        ]
+      ]
+    }
+  ]
+}
