@@ -21,7 +21,7 @@
     "answer_official_label": "×"
   },
   "ask": {
-    "text": "この記述は正しいですか。まるか、ばつで答えてください。",
+    "text": "「RC造において、鉄筋は、主に圧縮力を負担している」は正しいですか。まるか、ばつで答えてください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -41,9 +41,10 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "RC造において、鉄筋は、主に圧縮力を負担している。",
+      "say": "アールシー造において、鉄筋は、主に圧縮力を負担している。",
       "transform_codes": [
-        "format"
+        "format",
+        "label"
       ],
       "choice_label": null
     },
@@ -75,9 +76,10 @@
       "id": "s05",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "この記述は正しいですか。まるか、ばつで答えてください。",
+      "say": "「アールシー造において、鉄筋は、主に圧縮力を負担している」は正しいですか。まるか、ばつで答えてください。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -96,7 +98,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "ばつと判断するのは、「RC造において、鉄筋は、主に圧縮力を負担している」という記述です。RC造ではコンクリートが圧縮に、鉄筋が引張りに対する役割を主に担います。鉄筋が主に圧縮力を負担するという説明は役割の捉え方が逆です。",
+      "say": "ばつと判断するのは、「アールシー造において、鉄筋は、主に圧縮力を負担している」という記述です。アールシー造ではコンクリートが圧縮に、鉄筋が引張りに対する役割を主に担います。鉄筋が主に圧縮力を負担するという説明は役割の捉え方が逆です。",
       "transform_codes": [
         "label",
         "format"
@@ -107,9 +109,10 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "RC造ではコンクリートが圧縮に、鉄筋が引張りに対する役割を主に担います。",
+      "say": "アールシー造ではコンクリートが圧縮に、鉄筋が引張りに対する役割を主に担います。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     }
@@ -129,7 +132,7 @@
       "judgement_span": "RC造において、鉄筋は、主に圧縮力を負担している。",
       "error_span": "RC造において、鉄筋は、主に圧縮力を負担している。",
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s07"
     }
   ],
   "symbols": [
@@ -142,6 +145,11 @@
       "literal": "(×)",
       "meaning": "真偽記号",
       "reading": "ばつ"
+    },
+    {
+      "literal": "RC",
+      "meaning": "略語の読み",
+      "reading": "アールシー"
     }
   ]
 }

@@ -49,9 +49,10 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "S造の説明として、適切なものはどれか。",
+      "say": "エス造の説明として、適切なものはどれか。",
       "transform_codes": [
-        "format"
+        "format",
+        "label"
       ],
       "choice_label": null
     },
@@ -103,9 +104,10 @@
       "id": "s07",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "S造の説明として、適切なものはどれですか。1つ選んでください。",
+      "say": "エス造の説明として、適切なものはどれですか。1つ選んでください。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -113,7 +115,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。架構式構造、ラーメン構造、であるです。",
+      "say": "正解はロ。架構式構造、ラーメン構造、であるという記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +126,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは「架構式構造、ラーメン構造、である」という内容でした。S造は鉄骨の柱、梁などで構成する架構式構造として説明できます。",
+      "say": "ロは「架構式構造、ラーメン構造、である」という内容でした。エス造は鉄骨の柱、梁などで構成する架構式構造として説明できます。",
       "transform_codes": [
         "label",
         "format",
@@ -136,7 +138,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは「組積式構造である」という内容でした。S造は鋼材で骨組を構成するもので、組積式という説明は不適切です。",
+      "say": "イは「組積式構造である」という内容でした。エス造は鋼材で骨組を構成するもので、組積式という説明は不適切です。",
       "transform_codes": [
         "label",
         "format"
@@ -147,7 +149,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは「枠組壁工法、ツーバイフォー構法、である」という内容でした。枠組壁工法は木造の構法で、S造とは異なります。",
+      "say": "ハは「枠組壁工法、ツーバイフォー構法、である」という内容でした。枠組壁工法は木造の構法で、エス造とは異なります。",
       "transform_codes": [
         "label",
         "format"
@@ -169,9 +171,10 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "S造は鉄骨の柱、梁などで構成する架構式構造として説明できます。",
+      "say": "エス造は鉄骨の柱、梁などで構成する架構式構造として説明できます。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     }
@@ -183,7 +186,7 @@
       "judgement_span": "組積式構造である。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "ロ",
@@ -191,7 +194,7 @@
       "judgement_span": "架構式構造(ラーメン構造)である。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s09"
     },
     {
       "choice_label": "ハ",
@@ -199,7 +202,7 @@
       "judgement_span": "枠組壁工法(ツーバイフォー構法)である。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "ニ",
@@ -207,7 +210,7 @@
       "judgement_span": "一体式構造である。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s12"
     }
   ],
   "symbols": [
@@ -215,6 +218,11 @@
       "literal": "・",
       "meaning": "語句の区切り",
       "reading": "、"
+    },
+    {
+      "literal": "S",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エス"
     }
   ],
   "visuals": [
