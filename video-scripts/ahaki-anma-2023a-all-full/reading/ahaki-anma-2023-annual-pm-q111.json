@@ -29,7 +29,7 @@
     "answer_official_label": "3"
   },
   "ask": {
-    "text": "肩関節周囲炎患者に対する診療について、どれが当てはまりますか。一つ選んでください。",
+    "text": "肩関節周囲炎の診療をSOAP形式で記録するとき、Pに当たる内容はどれですか。",
     "direction": "other",
     "selection": "one"
   },
@@ -114,7 +114,7 @@
       "id": "s07",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "肩関節周囲炎患者に対する診療について、どれが当てはまりますか。一つ選んでください。",
+      "say": "肩関節周囲炎の診療をソープ形式で記録するとき、ピーに当たる内容はどれですか。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、運動療法という内容でした。運動療法の実施は今後の治療方針なのでピーに当たります。",
+      "say": "3番は、運動療法です。ソープは診療の記録を四つに分ける形式です。ピーは今後の計画です。これから行う運動療法はここに入ります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -151,7 +151,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、夜間痛という内容でした。患者が訴える夜間痛はエスに記録します。",
+      "say": "1番は、夜間痛です。本人が訴える痛みは、主観的な情報のエスに入ります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -164,7 +164,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、結帯動作制限という内容でした。結帯動作で確認した可動性の制限はオーに記録します。",
+      "say": "2番は、結帯動作の制限です。帯を結ぶように手を背中に回せるかを診た結果は、客観的な情報のオーに入ります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -177,7 +177,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ペインフルアークサイン陽性という内容でした。ペインフルアークサインの検査結果はオーです。",
+      "say": "4番は、ペインフルアークサイン陽性です。腕をある角度まで上げると痛むという診察所見も、オーに入ります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -190,7 +190,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "エス・オー・エー・ピーは患者の訴え、エス、観察した所見、オー、評価、エー、今後の計画、ピー、を分けて記録します。",
+      "say": "ソープでは、本人の訴え、検査や観察の結果、判断、これからの計画を分けて整理します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -235,8 +235,8 @@
   "symbols": [
     {
       "literal": "SOAP",
-      "meaning": "エス・オー・エー・ピー",
-      "reading": "エス・オー・エー・ピー"
+      "meaning": "診療記録の整理形式",
+      "reading": "ソープ"
     },
     {
       "literal": "P",
