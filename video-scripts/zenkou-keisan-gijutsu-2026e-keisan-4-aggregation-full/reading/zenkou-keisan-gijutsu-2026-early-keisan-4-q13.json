@@ -1,0 +1,210 @@
+{
+  "question_id": "zenkou-keisan-gijutsu-2026-early-keisan-4-q13",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/94kei_kekka.pdf#page=30",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/94kei_kekka.pdf#page=34"
+  },
+  "original": {
+    "prompt": "販売台数の合計計算。表の①〜⑤を求めよ。A〜Eの4月、5月、6月の台数は順に A (671, 852, 943)、B (740, 892, 701)、C (983, 720, 804)、D (476, 308, 251)、E (436, 542, 650)。",
+    "conditions": [
+      "答は指定されたものおよび整数以外は四捨五入により小数第2位まで求めること。"
+    ],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "① 2466、② 2507、③ 3306、④ 3349、⑤ 9969（台）",
+    "question_official_label": "2－3"
+  },
+  "ask": {
+    "text": "4月から6月の品物別販売台数から、集計表の空欄1から5までを求めてください。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q13.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。販売台数の行と列の合計。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.c02",
+      "role": "figure_notice",
+      "source_ref": "prompt",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "販売台数の合計を計算し、表の空欄一番から五番を求めてください。",
+      "transform_codes": [
+        "formula",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.c04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "指定のある場合と整数の欄を除き、四捨五入で小数第二位まで求めます。",
+      "transform_codes": [
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.c05",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "四月、五月、六月の順に台数を読みます。エーは六百七十一、八百五十二、九百四十三台。ビーは七百四十、八百九十二、七百一台で、合計二千三百三十三台。シーは九百八十三、七百二十、八百四台。ディーは四百七十六、三百八、二百五十一台で、合計千三十五台。イーは四百三十六、五百四十二、六百五十台で、合計千六百二十八台。五月の合計は三千三百十四台です。一番はエー、二番はシーの合計です。三番は四月、四番は六月の合計です。五番は総計です。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.c06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "四月から六月の品物別販売台数から、集計表の空欄一から五までを求めてください。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.c07",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は、一番は二千四百六十六台。二番は二千五百七台。三番は三千三百六台。四番は三千三百四十九台。五番は九千九百六十九台です。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.c08",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、四月から六月の三か月分、単位は台です。品物別の合計は横方向です。月別の合計は、同じ月に売れた全品目を縦方向に足します。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.c09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "エーは六百七十一と八百五十二と九百四十三を足し、二千四百六十六台です。シーも横に足して二千五百七台。四月は三千三百六台、六月は三千三百四十九台です。五月の三千三百十四台も足し、総計は九千九百六十九台です。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.c10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "各品目の合計と各月の合計のどちらから足しても、総計は同じになります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "symbols": [
+    {
+      "literal": "()",
+      "meaning": "囲んだ式をまとめる",
+      "reading": "括弧、括弧閉じ"
+    },
+    {
+      "literal": "A",
+      "meaning": "品物を表す記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "E",
+      "meaning": "品物を表す記号",
+      "reading": "イー"
+    },
+    {
+      "literal": "C",
+      "meaning": "品物を表す記号",
+      "reading": "シー"
+    },
+    {
+      "literal": "B",
+      "meaning": "品物を表す記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "D",
+      "meaning": "品物を表す記号",
+      "reading": "ディー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "imageUrls": [
+    "https://kakomon-ai.jp/images/questions/zenkou-keisan-gijutsu/94-4-2-3.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q13.c08",
+        "q13.c09",
+        "q13.c10"
+      ],
+      "kind": "calc",
+      "title": "販売台数の行と列の合計",
+      "rows": [
+        [
+          "品物A・C",
+          "2,466台、2,507台"
+        ],
+        [
+          "4月",
+          "671 + 740 + 983 + 476 + 436 ＝ 3,306台"
+        ],
+        [
+          "6月",
+          "943 + 701 + 804 + 251 + 650 ＝ 3,349台"
+        ],
+        [
+          "3か月の総計",
+          "3,306 + 3,314 + 3,349 ＝ 9,969台"
+        ]
+      ],
+      "progressive": true,
+      "caption": "途中の値を保ち、指定の桁で答える。",
+      "pinned_numbers": [
+        "集計期間　4月〜6月",
+        "既知の5月合計　3,314台",
+        "集計対象　5品目"
+      ]
+    }
+  ]
+}

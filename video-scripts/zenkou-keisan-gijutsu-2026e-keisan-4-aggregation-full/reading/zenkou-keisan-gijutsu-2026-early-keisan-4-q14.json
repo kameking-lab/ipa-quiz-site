@@ -1,0 +1,211 @@
+{
+  "question_id": "zenkou-keisan-gijutsu-2026-early-keisan-4-q14",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/94kei_kekka.pdf#page=30",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/94kei_kekka.pdf#page=34"
+  },
+  "original": {
+    "prompt": "打率の計算。打者A〜Fの (打数, 安打数) は (102, 29)、(129, 36)、(130, 49)、(148, 50)、(163, 58)、(190, 51)。Dの打率0.338を除き、①〜⑤を小数第3位まで求めよ。",
+    "conditions": [
+      "答は指定されたものおよび整数以外は四捨五入により小数第2位まで求めること。"
+    ],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "① 0.284、② 0.279、③ 0.377、④ 0.356、⑤ 0.268",
+    "question_official_label": "2－4"
+  },
+  "ask": {
+    "text": "打数と安打数から、5人の打率を小数第3位まで求めてください。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q14.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。打数と安打数の比。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.c02",
+      "role": "figure_notice",
+      "source_ref": "prompt",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "打率の表の空欄一番から五番を小数第三位まで求めてください。",
+      "transform_codes": [
+        "formula",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.c04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "指定のある場合と整数の欄を除き、四捨五入で小数第二位まで求めます。",
+      "transform_codes": [
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.c05",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "打数と安打数の順に読みます。エーは百二、二十九。ビーは百二十九、三十六。シーは百三十、四十九。ディーは百四十八、五十で、打率はゼロ点さんさんはち。イーは百六十三、五十八。エフは百九十、五十一。空欄一番から五番はエー、ビー、シー、イー、エフの順です。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.c06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "打数と安打数から、五人の打率を小数第三位まで求めてください。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.c07",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は、一番はゼロ点にはちよん。二番はゼロ点にななきゅう。三番はゼロ点さんなななな。四番はゼロ点さんごろく。五番はゼロ点にろくはちです。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.c08",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、エーの打数が百二、安打数が二十九です。ディーの打率は既に分かっています。打率は、打った機会のうち安打になった割合です。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.c09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "安打数を打数でわります。エーは二十九を百二でわって、約ゼロ点にはちよん。ビーは三十六を百二十九でわります。同じ順でシー、イー、エフを計算して、小数第三位までにします。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.c10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "割合は、該当した数を機会全体の数でわります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "symbols": [
+    {
+      "literal": "()",
+      "meaning": "囲んだ式をまとめる",
+      "reading": "括弧、括弧閉じ"
+    },
+    {
+      "literal": "A",
+      "meaning": "打者を表す記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "F",
+      "meaning": "打者を表す記号",
+      "reading": "エフ"
+    },
+    {
+      "literal": "B",
+      "meaning": "打者を表す記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "打者を表す記号",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "打者を表す記号",
+      "reading": "ディー"
+    },
+    {
+      "literal": "E",
+      "meaning": "打者を表す記号",
+      "reading": "イー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "imageUrls": [
+    "https://kakomon-ai.jp/images/questions/zenkou-keisan-gijutsu/94-4-2-4.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q14.c08",
+        "q14.c09",
+        "q14.c10"
+      ],
+      "kind": "calc",
+      "title": "打数と安打数の比",
+      "rows": [
+        [
+          "打者A・B",
+          "29 ÷ 102 ≈ 0.284、36 ÷ 129 ≈ 0.279"
+        ],
+        [
+          "打者C",
+          "49 ÷ 130 ≈ 0.377"
+        ],
+        [
+          "打者E・F",
+          "58 ÷ 163 ≈ 0.356、51 ÷ 190 ≈ 0.268"
+        ]
+      ],
+      "progressive": true,
+      "caption": "途中の値を保ち、指定の桁で答える。",
+      "pinned_numbers": [
+        "A　102打数、29安打",
+        "既知のD　0.338",
+        "丸め　小数第3位"
+      ]
+    }
+  ]
+}
