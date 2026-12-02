@@ -36,7 +36,7 @@ describe("maritime2 registered original-only candidate", () => {
     expect(new Set(getRegisteredExamCodes())).toEqual(new Set(ALL_QUIZ_EXAM_CODES));expect(ALL_EXAM_CODES).not.toContain(exam);
     expect(getQuestionsByExamStrict("kai-toku2")).toHaveLength(72);
     expect(defaultPracticeSession(exam)).toBe("kiso");
-    expect(EXAM_CONFIGS[exam].sessions.map(s=>s.expectedQuestions)).toEqual([25,25,25,20]);
+    expect(EXAM_CONFIGS[exam].sessions.map(s=>s.expectedQuestions)).toEqual([25,25,25,20,24]);
     expect(stored.every(isPracticeReadyQuestion)).toBe(true);
   });
   it("keeps190 canonical original routes unique including40 printed B numbers", () => {

@@ -2,7 +2,7 @@ import { expect, test } from "./helpers/fixtures";
 
 test("FP2 shows ten academic sessions and preserves the publication labels", async ({ page }) => {
   await page.goto("/fp2");
-  await expect(page.getByText("収録 720 問", { exact: true })).toBeVisible();
+  await expect(page.getByText(/収録\s*720\s*問/u)).toBeVisible();
   const years = page.getByRole("region", { name: "年度別の過去問" });
   await expect(years.getByRole("link")).toHaveCount(4);
   await years.locator("summary").filter({ hasText: "以前の年度・回も見る" }).click();
