@@ -40,7 +40,7 @@
     "answer_official_label": "1"
   },
   "ask": {
-    "text": "修理するシステムの故障率の空欄コに最も適したものを1つ選べ。",
+    "text": "稼働できる割合99.5%、平均修復4時間のシステムの故障率を有効数字3桁で1つ選べ。",
     "direction": "correct",
     "selection": "one"
   },
@@ -188,8 +188,10 @@
       "id": "q46.14",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "修理するシステムの故障率の空欄コに最も適したものを1つ選べ。",
-      "transform_codes": [],
+      "say": "稼働できる割合99.5パーセント、平均修復4時間のシステムの故障率を有効数字3桁で1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
       "choice_label": null
     },
     {
@@ -207,13 +209,21 @@
       "id": "q46.16",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番の、1.26かける10のマイナス3乗件毎時、についてです。条件は、使える時間の割合が99.5パーセント、1回の平均修復時間が4時間です。使える時間と止まっている時間の割合は、0.995対0.005です。平均の動作時間は、4時間に0.995を掛けて0.005で割った796時間です。故障率が一定の期間なので、1をその796時間で割ります。約0.00125628件毎時です。有効数字3桁で丸めて、1.26かける10のマイナス3乗件毎時です。",
+      "say": "1番。1.26かける10のマイナス3乗件毎時。条件は、使える時間の割合が99.5パーセント、1回の平均修復時間が4時間です。使える時間と止まっている時間の割合は、0.995対0.005です。平均の動作時間は、4時間に0.995を掛けて0.005で割った796時間です。故障率が一定の期間なので、1をその796時間で割ります。約0.00125628件毎時です。有効数字3桁で丸めて、1.26かける10のマイナス3乗件毎時です。",
       "transform_codes": [
         "number_unit",
         "formula",
         "format"
       ],
       "choice_label": "1"
+    },
+    {
+      "id": "q46.alt",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "これらは同じ理由で外れるので、まとめます。2番の4.15かける10のマイナス3乗、3番の2.01かける10のマイナス2乗、4番の2.49かける10のマイナス1乗。5番の2.51かける10のマイナス1乗、6番の7.49かける10のマイナス1乗。これらの選択肢は、条件を使った今の計算結果に合いません。",
+      "transform_codes": [],
+      "choice_label": null
     },
     {
       "id": "q46.17",
@@ -239,7 +249,7 @@
       "judgement_span": "4.15×10^(−3)",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q46.16"
+      "covered_by": "q46.alt"
     },
     {
       "choice_label": "3",
@@ -247,7 +257,7 @@
       "judgement_span": "2.01×10^(−2)",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q46.16"
+      "covered_by": "q46.alt"
     },
     {
       "choice_label": "4",
@@ -255,7 +265,7 @@
       "judgement_span": "2.49×10^(−1)",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q46.16"
+      "covered_by": "q46.alt"
     },
     {
       "choice_label": "5",
@@ -263,7 +273,7 @@
       "judgement_span": "2.51×10^(−1)",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q46.16"
+      "covered_by": "q46.alt"
     },
     {
       "choice_label": "6",
@@ -271,7 +281,7 @@
       "judgement_span": "7.49×10^(−1)",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q46.16"
+      "covered_by": "q46.alt"
     }
   ],
   "symbols": [
@@ -279,11 +289,6 @@
       "literal": "(コ)",
       "meaning": "空欄または項目ラベル",
       "reading": "空欄コ"
-    },
-    {
-      "literal": "空欄空欄",
-      "meaning": "空欄",
-      "reading": "空欄"
     },
     {
       "literal": "問7(6)",

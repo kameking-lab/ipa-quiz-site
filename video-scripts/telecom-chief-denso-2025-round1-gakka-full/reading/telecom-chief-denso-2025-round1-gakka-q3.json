@@ -125,11 +125,12 @@
       "id": "q3.06",
       "role": "condition",
       "source_ref": "conditions[1]",
-      "say": "ダブリューディーエム伝送システムでは、エスディーエイチ、エスオーエヌイーティー伝送装置などから受信した光信号は、一般に、送信側のダブリューディーエム端局装置の、空欄ア、において電気信号に変換され、雑音の除去及び波形の整形が行われた後、波長制御された光信号に変換されて波長多重部に送られる。",
+      "say": "ダブリューディーエム伝送システムでは、エスディーエイチ、ソネット伝送装置などから受信した光信号は、一般に、送信側のダブリューディーエム端局装置の空欄アにおいて電気信号に変換され、雑音の除去及び波形の整形が行われた後、波長制御された光信号に変換されて波長多重部に送られる。",
       "transform_codes": [
         "label",
         "formula",
-        "format"
+        "format",
+        "oral_syntax"
       ],
       "choice_label": null,
       "pause_after_sec": 0.6
@@ -156,10 +157,11 @@
       "id": "q3.09",
       "role": "condition",
       "source_ref": "conditions[1]",
-      "say": "光ファイバ増幅器には、一般に、光ファイバのコア部分に希土類イオンを添加した、空欄イ、が用いられる。",
+      "say": "光ファイバ増幅器には、一般に、光ファイバのコア部分に希土類イオンを添加した空欄イが用いられる。",
       "transform_codes": [
         "label",
-        "format"
+        "format",
+        "oral_syntax"
       ],
       "choice_label": null,
       "pause_after_sec": 0.6
@@ -168,11 +170,12 @@
       "id": "q3.10",
       "role": "condition",
       "source_ref": "conditions[1]",
-      "say": "光ファイバケーブル伝送路を伝送された光信号は、受信側のダブリューディーエム端局装置において、光信号を分波する波長分離部及び、空欄ア、を経てエスディーエイチ、エスオーエヌイーティー伝送装置などに出力される。",
+      "say": "光ファイバケーブル伝送路を伝送された光信号は、受信側のダブリューディーエム端局装置において、光信号を分波する波長分離部及び空欄アを経てエスディーエイチ、ソネット伝送装置などに出力される。",
       "transform_codes": [
         "label",
         "formula",
-        "format"
+        "format",
+        "oral_syntax"
       ],
       "choice_label": null,
       "pause_after_sec": 0.6
@@ -181,10 +184,11 @@
       "id": "q3.11",
       "role": "condition",
       "source_ref": "conditions[1]",
-      "say": "波長多重部及び波長分離部には、一般に、石英系プレーナ光波回路、ピーエルシー、によって構成された、空欄ウ、が用いられる。",
+      "say": "波長多重部及び波長分離部には、一般に、石英系プレーナ光波回路、ピーエルシー、によって構成された空欄ウが用いられる。",
       "transform_codes": [
         "label",
-        "format"
+        "format",
+        "oral_syntax"
       ],
       "choice_label": null
     },
@@ -256,9 +260,10 @@
       "id": "q3.18",
       "role": "choice",
       "source_ref": "choices[7]",
-      "say": "7番。エムイーエムエス。",
+      "say": "7番。メムス。",
       "transform_codes": [
-        "label"
+        "label",
+        "oral_syntax"
       ],
       "choice_label": "7",
       "pause_after_sec": 0.8
@@ -313,7 +318,9 @@
       "role": "ask",
       "source_ref": "prompt",
       "say": "波長の合波と分波の空欄ウに最も適したものを1つ選べ。",
-      "transform_codes": [],
+      "transform_codes": [
+        "oral_syntax"
+      ],
       "choice_label": null
     },
     {
@@ -330,7 +337,7 @@
       "id": "q3.26",
       "role": "reason",
       "source_ref": "choices[6]",
-      "say": "6番の、エーダブリュージー、についてです。合波は波長の違う光を集めること、分波はそれを分けることです。エーダブリュージーは、長さの異なる光の通り道を並べた部品です。光が重なり合うときの波長ごとの違いを利用して、波長ごとの出入口に光を振り分けます。",
+      "say": "6番。エーダブリュージー。合波は波長の違う光を集めること、分波はそれを分けることです。エーダブリュージーは、長さの異なる光の通り道を並べた部品です。光が重なり合うときの波長ごとの違いを利用して、波長ごとの出入口に光を振り分けます。",
       "transform_codes": [
         "label",
         "format"
@@ -341,11 +348,19 @@
       "id": "q3.27",
       "role": "reason",
       "source_ref": "choices[10]",
-      "say": "10番の、トランスポンダ、についてです。光を電気に変えて整え、別の波長の光に戻せます。複数の光の出入口を振り分ける素子とは役割が違います。",
+      "say": "10番。トランスポンダ。光を電気に変えて整え、別の波長の光に戻せます。複数の光の出入口を振り分ける素子とは役割が違います。",
       "transform_codes": [
         "format"
       ],
       "choice_label": "10"
+    },
+    {
+      "id": "q3.alt",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "これらは同じ理由で外れるので、まとめます。1番のディーエスエフ、2番のイーディーエフエー、3番のディーピーピーエルエル。4番の半導体光増幅器、5番のディーエスユー、7番のメムス。8番のラマン増幅器、9番のオーケストレータ、11番のエラスティックストア。12番のデジタルフィルタ。ここで必要なのは、別々の波長をまとめたり、波長ごとに分けたりする機器です。",
+      "transform_codes": [],
+      "choice_label": null
     },
     {
       "id": "q3.28",
@@ -363,7 +378,7 @@
       "judgement_span": "DSF",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q3.26"
+      "covered_by": "q3.alt"
     },
     {
       "choice_label": "2",
@@ -371,7 +386,7 @@
       "judgement_span": "EDFA",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q3.26"
+      "covered_by": "q3.alt"
     },
     {
       "choice_label": "3",
@@ -379,7 +394,7 @@
       "judgement_span": "DPPLL",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q3.26"
+      "covered_by": "q3.alt"
     },
     {
       "choice_label": "4",
@@ -387,7 +402,7 @@
       "judgement_span": "半導体光増幅器",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q3.26"
+      "covered_by": "q3.alt"
     },
     {
       "choice_label": "5",
@@ -395,7 +410,7 @@
       "judgement_span": "DSU",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q3.26"
+      "covered_by": "q3.alt"
     },
     {
       "choice_label": "6",
@@ -411,7 +426,7 @@
       "judgement_span": "MEMS",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q3.26"
+      "covered_by": "q3.alt"
     },
     {
       "choice_label": "8",
@@ -419,7 +434,7 @@
       "judgement_span": "ラマン増幅器",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q3.26"
+      "covered_by": "q3.alt"
     },
     {
       "choice_label": "9",
@@ -427,7 +442,7 @@
       "judgement_span": "オーケストレータ",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q3.26"
+      "covered_by": "q3.alt"
     },
     {
       "choice_label": "10",
@@ -443,7 +458,7 @@
       "judgement_span": "エラスティックストア",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q3.26"
+      "covered_by": "q3.alt"
     },
     {
       "choice_label": "12",
@@ -451,7 +466,7 @@
       "judgement_span": "デジタルフィルタ",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q3.26"
+      "covered_by": "q3.alt"
     }
   ],
   "symbols": [
@@ -461,18 +476,13 @@
       "reading": "空欄ウ"
     },
     {
-      "literal": "空欄空欄",
-      "meaning": "空欄",
-      "reading": "空欄"
-    },
-    {
       "literal": "問1(1)",
       "meaning": "親番号と小問番号",
       "reading": "問1の小問1"
     },
     {
       "literal": "WDM",
-      "meaning": "英字をそのまま読む",
+      "meaning": "波長の違う光信号を1本の光ファイバにまとめる技術",
       "reading": "ダブリューディーエム"
     },
     {
@@ -502,8 +512,8 @@
     },
     {
       "literal": "SONET",
-      "meaning": "英字をそのまま読む",
-      "reading": "エスオーエヌイーティー"
+      "meaning": "同期方式の光通信網の規格",
+      "reading": "ソネット"
     },
     {
       "literal": "/",
@@ -547,8 +557,8 @@
     },
     {
       "literal": "MEMS",
-      "meaning": "英字をそのまま読む",
-      "reading": "エムイーエムエス"
+      "meaning": "微小な機械と電子回路を一体化した装置",
+      "reading": "メムス"
     }
   ],
   "visuals": [
