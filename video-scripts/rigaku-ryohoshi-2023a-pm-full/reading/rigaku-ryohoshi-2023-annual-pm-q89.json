@@ -38,7 +38,7 @@
     "question_official_label": "89"
   },
   "ask": {
-    "text": "シー、アール、ピー、エス type アイに分類されるについて、当てはまるものを2つ選んでください。",
+    "text": "複合性局所疼痛症候群、CRPSのタイプ1に分類されるものを2つ選んでください。",
     "direction": "correct",
     "selection": "all"
   },
@@ -57,7 +57,7 @@
       "id": "q89.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "シー、アール、ピー、エス type 1に分類されるのはどれか。2つ選べ。",
+      "say": "シーアールピーエス タイプ 1に分類されるのはどれか。2つ選べ。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -102,7 +102,7 @@
       "id": "q89.choice4",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。エスudeck 骨萎縮。",
+      "say": "4番。ズデック 骨萎縮。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -124,7 +124,7 @@
       "id": "q89.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "シー、アール、ピー、エス type アイに分類されるについて、当てはまるものを2つ選んでください。",
+      "say": "複合性局所疼痛症候群、シーアールピーエスのタイプ1に分類されるものを2つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -134,7 +134,7 @@
       "id": "q89.reveal1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は、3番、肩手症候群。4番、エスudeck 骨萎縮。",
+      "say": "正解は、3番、肩手症候群。4番、ズデック 骨萎縮。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -148,7 +148,7 @@
       "id": "q89.reason1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、肩手症候群という内容でした。肩手症候群とエスudeck骨萎縮は、明らかな神経損傷を前提としないシー、アール、ピー、エス type 1に対応します。視床痛や帯状疱疹後神経痛は別の病態です。",
+      "say": "3番は、肩手症候群という内容でした。肩手症候群とズデック骨萎縮は、明らかな神経損傷を前提としないシーアールピーエス タイプ 1に対応します。視床痛や帯状疱疹後神経痛は別の病態です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -160,7 +160,7 @@
       "id": "q89.reason2",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、エスudeck 骨萎縮という内容でした。肩手症候群とエスudeck骨萎縮は、明らかな神経損傷を前提としないシー、アール、ピー、エス type 1に対応します。視床痛や帯状疱疹後神経痛は別の病態です。",
+      "say": "4番は、ズデック 骨萎縮という内容でした。肩手症候群とズデック骨萎縮は、明らかな神経損傷を前提としないシーアールピーエス タイプ 1に対応します。視床痛や帯状疱疹後神経痛は別の病態です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -254,14 +254,17 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q89.reason1": 0,
+        "q89.reason2": 1
+      }
     }
   ],
   "symbols": [
     {
       "literal": "CRPS",
-      "meaning": "英字・識別記号",
-      "reading": "シー、アール、ピー、エス"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "シーアールピーエス"
     },
     {
       "literal": "I",
@@ -272,6 +275,16 @@
       "literal": "S",
       "meaning": "英字・識別記号",
       "reading": "エス"
+    },
+    {
+      "literal": "type",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "タイプ"
+    },
+    {
+      "literal": "Sudeck",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "ズデック"
     }
   ]
 }

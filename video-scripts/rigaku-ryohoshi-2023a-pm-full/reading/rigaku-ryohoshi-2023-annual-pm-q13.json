@@ -35,7 +35,7 @@
     "question_official_label": "13"
   },
   "ask": {
-    "text": "45歳について、当てはまるものを1つ選んでください。",
+    "text": "体重60 kgの女性が3 METsで1時間歩いたとき、消費カロリーに最も近い値を1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -44,7 +44,7 @@
       "id": "q13.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問13。45歳。",
+      "say": "問13。45 歳の女性。",
       "transform_codes": [
         "label"
       ],
@@ -54,7 +54,7 @@
       "id": "q13.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "45歳の女性。身長155センチメートル、体重60キログラム。3 エム、イー、ティーエス程度の歩行速度で1 時間歩いた場合の消費カロリー量に最も近いのはどれか。ただし、ウォーキングで消費するカロリー、kcal、を1.05 かけるエム、イー、ティーエスかける時間、エイチ、かける体重、キログラム、とする。",
+      "say": "45歳の女性。身長155センチメートル、体重60キログラム。3 メッツエス程度の歩行速度で1 時間歩いた場合の消費カロリー量に最も近いのはどれか。ただし、ウォーキングで消費するカロリー、キロカロリーを1.05 かけるメッツエスかける時間、エイチ、かける体重、キログラム、とする。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -66,7 +66,7 @@
       "id": "q13.choice1",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。190 kcal。",
+      "say": "1番。190 キロカロリー。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -77,7 +77,7 @@
       "id": "q13.choice2",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。230 kcal。",
+      "say": "2番。230 キロカロリー。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -88,7 +88,7 @@
       "id": "q13.choice3",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。270 kcal。",
+      "say": "3番。270 キロカロリー。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -99,7 +99,7 @@
       "id": "q13.choice4",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。310 kcal。",
+      "say": "4番。310 キロカロリー。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -110,7 +110,7 @@
       "id": "q13.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。350 kcal。",
+      "say": "5番。350 キロカロリー。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q13.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "45歳について、当てはまるものを1つ選んでください。",
+      "say": "体重60キロの女性が3 メッツで1時間歩いたとき、消費カロリーに最も近い値を1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q13.reveal1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は、1番、190 kcal。",
+      "say": "正解は、1番、190 キロカロリー。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "q13.reason1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、190 kcalという内容でした。条件の値を確認します。155センチメートル、60キログラム、1 時間です。問題の式に3 エム、イー、ティーエス、1時間、60キログラムを入れると、1.05かける3 かける 1かける60イコール189 kcalとなります。選択肢のうち190 kcalが最も近い。",
+      "say": "1番は、190 キロカロリーという内容でした。運動の強さは3メッツ、時間は1時間、体重は60キログラムです。問題で示す式の係数は1.05です。問題の式に3 メッツエス、1時間、60キログラムを入れると、1.05かける3 かける 1かける60イコール189 キロカロリーとなります。選択肢のうち190 キロカロリーが最も近い。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "q13.summary1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "問題の式に3 エム、イー、ティーエス、1時間、60キログラムを入れると、1.05かける3 かける 1かける60イコール189 kcalとなります。",
+      "say": "問題の式に3 メッツエス、1時間、60キログラムを入れると、1.05かける3 かける 1かける60イコール189 キロカロリーとなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -220,12 +220,8 @@
         "q13.summary1"
       ],
       "kind": "calc",
-      "title": "45 歳",
+      "title": "45 歳の女性",
       "rows": [
-        [
-          "条件",
-          "155 cm、60 kg、1 時間"
-        ],
         [
           "手順1",
           "問題の式に3 METs、1時間、60 kgを入れると、1.05 × 3 × 1 × 60=189 kcalとなる"
@@ -238,9 +234,10 @@
       "progressive": true,
       "caption": "条件と計算結果",
       "pinned_numbers": [
-        "155 cm",
-        "60 kg",
-        "1 時間"
+        "3 METs",
+        "1時間",
+        "体重60 kg",
+        "換算係数1.05"
       ]
     }
   ],
@@ -263,7 +260,7 @@
     {
       "literal": "MET",
       "meaning": "英字・識別記号",
-      "reading": "エム、イー、ティー"
+      "reading": "メッツ"
     },
     {
       "literal": "H",
@@ -289,6 +286,16 @@
       "literal": "=",
       "meaning": "式・約物・記号の読み",
       "reading": "イコール"
+    },
+    {
+      "literal": "kcal",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "キロカロリー"
+    },
+    {
+      "literal": "METs",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "メッツ"
     }
   ]
 }
