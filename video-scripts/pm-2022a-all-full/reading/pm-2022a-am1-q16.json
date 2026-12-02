@@ -1,0 +1,275 @@
+{
+  "question_id": "pm-2022a-am1-q16",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_koudo_am1_ans.pdf"
+  },
+  "title": "問16。机上でのレビュー。",
+  "original": {
+    "prompt": "仕様書やソースコードといった成果物について、作成者を含めた複数人で、記述されたシステムやソフトウェアの振る舞いを机上でシミュレートして、問題点を発見する手法はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "ウォークスルー"
+      },
+      {
+        "label_official": "イ",
+        "text": "サンドイッチテスト"
+      },
+      {
+        "label_official": "ウ",
+        "text": "トップダウンテスト"
+      },
+      {
+        "label_official": "エ",
+        "text": "並行シミュレーション"
+      }
+    ],
+    "answer_official_label": "ア",
+    "question_official_label": "16"
+  },
+  "ask": {
+    "text": "作成者を含む複数人で成果物の振る舞いを机上で追う手法を1つ選ぶ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q16.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。机上でのレビュー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "仕様書やソースコードといった成果物について、作成者を含めた複数人で、記述されたシステムやソフトウェアの振る舞いを机上でシミュレートして、問題点を発見する手法はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.choice1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。ウォークスルー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q16.choice2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。サンドイッチテスト。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q16.choice3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。トップダウンテスト。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q16.choice4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。並行シミュレーション。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q16.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "作成者を含む複数人で成果物の振る舞いを机上で追う手法を1つ選ぶ。",
+      "transform_codes": [
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.reveal",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解は、ア。ウォークスルー。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q16.axis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "レビューでは成果物を読み、例に沿って処理をたどれる。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q16.reason1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。要点は、ウォークスルー。作成者が説明し、参加者とともに処理を机上でたどって誤りを探すレビューです。プログラムを実行せず、仕様や処理の流れを確認する点が特徴です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q16.reason2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。要点は、サンドイッチテスト。サンドイッチテストは上位からと下位からの結合試験を組み合わせる方法です。成果物を机上で確認する静的レビューではなく、実行を伴うテストです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q16.reason3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。要点は、トップダウンテスト。トップダウンテストは上位のモジュールから下位へ結合を進めます。作成者を含む参加者が仕様やコードを机上でシミュレートするレビューとは異なります。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q16.reason4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ。要点は、並行シミュレーション。並行シミュレーションは監査などで同じ入力を別の処理にかけ、結果を比較する方法です。机上で振る舞いを追うウォークスルーとは手続が異なります。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q16.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "実行によるテストか、作成者が説明して読み合わせるかを見る。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "ウォークスルー",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q16.reason1"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "サンドイッチテスト",
+      "error_span": "サンドイッチテスト",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q16.reason2"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "トップダウンテスト",
+      "error_span": "トップダウンテスト",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q16.reason3"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "並行シミュレーション",
+      "error_span": "並行シミュレーション",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q16.reason4"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "机上でのレビュー",
+      "rows": [
+        [
+          "ア",
+          "ウォークスルー"
+        ],
+        [
+          "イ",
+          "サンドイッチテスト"
+        ],
+        [
+          "ウ",
+          "トップダウンテスト"
+        ],
+        [
+          "エ",
+          "並行シミュレーション"
+        ]
+      ],
+      "caption": "実行によるテストか、作成者が説明して読み合わせるかを見る。",
+      "after_segment": [
+        "q16.axis",
+        "q16.reason1",
+        "q16.reason2",
+        "q16.reason3",
+        "q16.reason4",
+        "q16.summary"
+      ],
+      "active": {
+        "q16.reason1": 0,
+        "q16.reason2": 1,
+        "q16.reason3": 2,
+        "q16.reason4": 3
+      }
+    }
+  ]
+}

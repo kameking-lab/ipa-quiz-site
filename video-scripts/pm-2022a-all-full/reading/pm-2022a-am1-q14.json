@@ -1,0 +1,312 @@
+{
+  "question_id": "pm-2022a-am1-q14",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_koudo_am1_ans.pdf"
+  },
+  "title": "問14。WAFの防御対象。",
+  "original": {
+    "prompt": "WAF による防御が有効な攻撃として、最も適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "DNS サーバに対する DNS キャッシュポイズニング"
+      },
+      {
+        "label_official": "イ",
+        "text": "REST API サービスに対するAPI の脆弱性を狙った攻撃"
+      },
+      {
+        "label_official": "ウ",
+        "text": "SMTP サーバの第三者不正中継の脆弱性を悪用したフィッシングメールの配信"
+      },
+      {
+        "label_official": "エ",
+        "text": "電子メールサービスに対する電子メール爆弾"
+      }
+    ],
+    "answer_official_label": "イ",
+    "question_official_label": "14"
+  },
+  "ask": {
+    "text": "WAFによる防御が有効な攻撃を1つ選ぶ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q14.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。ダブリューエーエフの防御対象。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ダブリューエーエフによる防御が有効な攻撃として、最も適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.choice1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。ディーエヌエスサーバに対するディーエヌエスキャッシュポイズニング。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q14.choice2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。アールイーエスティーエーピーアイサービスに対するエーピーアイの脆弱性を狙った攻撃。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q14.choice3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。エスエムティーピーサーバの第三者不正中継の脆弱性を悪用したフィッシングメールの配信。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q14.choice4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。電子メールサービスに対する電子メール爆弾。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q14.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ダブリューエーエフによる防御が有効な攻撃を1つ選ぶ。",
+      "transform_codes": [
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解は、イ。アールイーエスティーエーピーアイへの攻撃。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q14.axis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "ダブリューエーエフはダブリューイービーアプリケーションへのエイチティーティーピー通信を検査する。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q14.reason2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。要点は、アールイーエスティーエーピーアイへの攻撃。アールイーエスティーエーピーアイもダブリューイービーの通信で提供されるため、ダブリューエーエフが要求内容を検査して異常な入力などを遮断する対象になり得ます。ただし全てのエーピーアイの弱点を防ぐ保証ではありません。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q14.reason1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。要点は、ディーエヌエスのキャッシュ。ディーエヌエスキャッシュの偽情報混入はディーエヌエスの仕組みを狙う攻撃です。ダブリューエーエフが主に検査するダブリューイービーアプリケーション向けのエイチティーティーピー要求とは、対象の層や通信が異なります。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q14.reason3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。要点は、メールの不正中継。メールサーバの不正中継はエスエムティーピーの設定や運用の問題です。ダブリューイービー通信を調べるダブリューエーエフではなく、メールサーバの中継制限や認証などで対処します。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q14.reason4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ。要点は、電子メール爆弾。大量のメールを送り付ける攻撃は電子メールの通信や処理を対象にします。ダブリューエーエフは主にダブリューイービー向けの要求を検査するため、そのままメールの大量配送を防ぐものではありません。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q14.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "通信の宛先と使うプロトコルを手掛かりにする。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "DNS サーバに対する DNS キャッシュポイズニング",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q14.reason1"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "REST API サービスに対するAPI の脆弱性を狙った攻撃",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q14.reason2"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "SMTP サーバの第三者不正中継の脆弱性を悪用したフィッシングメールの配信",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q14.reason3"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "電子メール爆弾",
+      "error_span": "電子メール爆弾",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q14.reason4"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "WAF",
+      "meaning": "本文または選択肢に記載された用語の表記",
+      "reading": "ダブリューエーエフ"
+    },
+    {
+      "literal": "DNS",
+      "meaning": "名前から接続先の情報を調べる仕組み",
+      "reading": "ディーエヌエス"
+    },
+    {
+      "literal": "REST",
+      "meaning": "本文または選択肢に記載された用語の表記",
+      "reading": "アールイーエスティー"
+    },
+    {
+      "literal": "API",
+      "meaning": "本文または選択肢に記載された用語の表記",
+      "reading": "エーピーアイ"
+    },
+    {
+      "literal": "SMTP",
+      "meaning": "本文または選択肢に記載された用語の表記",
+      "reading": "エスエムティーピー"
+    },
+    {
+      "literal": "HTTP",
+      "meaning": "ウェブのデータをやり取りする規則",
+      "reading": "エイチティーティーピー"
+    },
+    {
+      "literal": "Web",
+      "meaning": "本文または選択肢に記載された用語の表記",
+      "reading": "ダブリューイービー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "WAFの防御対象",
+      "rows": [
+        [
+          "ア",
+          "DNSのキャッシュ"
+        ],
+        [
+          "イ",
+          "REST APIへの攻撃"
+        ],
+        [
+          "ウ",
+          "メールの不正中継"
+        ],
+        [
+          "エ",
+          "電子メール爆弾"
+        ]
+      ],
+      "caption": "通信の宛先と使うプロトコルを手掛かりにする。",
+      "after_segment": [
+        "q14.axis",
+        "q14.reason2",
+        "q14.reason1",
+        "q14.reason3",
+        "q14.reason4",
+        "q14.summary"
+      ],
+      "active": {
+        "q14.reason1": 0,
+        "q14.reason2": 1,
+        "q14.reason3": 2,
+        "q14.reason4": 3
+      }
+    }
+  ]
+}

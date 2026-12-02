@@ -1,0 +1,291 @@
+{
+  "question_id": "pm-2022a-am1-q4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_koudo_am1_ans.pdf"
+  },
+  "title": "問4。2段キャッシュ。",
+  "original": {
+    "prompt": "L1, L2 と2段のキャッシュをもつプロセッサにおいて、あるプログラムを実行したとき、L1 キャッシュのヒット率が0.95, L2キャッシュのヒット率が0.6であった。このキャッシュシステムのヒット率は幾らか。ここでL1 キャッシュにあるデータは全てL2キャッシュにもあるものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "0.57"
+      },
+      {
+        "label_official": "イ",
+        "text": "0.6"
+      },
+      {
+        "label_official": "ウ",
+        "text": "0.95"
+      },
+      {
+        "label_official": "エ",
+        "text": "0.98"
+      }
+    ],
+    "answer_official_label": "エ",
+    "question_official_label": "4"
+  },
+  "ask": {
+    "text": "L1のヒット率が0.95、L2が0.6のとき、全体のヒット率を1つ選ぶ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q4.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。2段キャッシュ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エル1、エル2と2段のキャッシュをもつプロセッサにおいて、あるプログラムを実行したとき、エル1キャッシュのヒット率が0.95、エル2キャッシュのヒット率が0.6であった。このキャッシュシステムのヒット率は幾らか。ここでエル1キャッシュにあるデータは全てエル2キャッシュにもあるものとする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.choice1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。0.57。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q4.choice2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。0.6。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q4.choice3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。0.95。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q4.choice4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。0.98。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q4.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エル1のヒット率が0.95、エル2が0.6のとき、全体のヒット率を1つ選ぶ。",
+      "transform_codes": [
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.reveal",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解は、エ。0.98。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q4.axis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "エル2に進むのはエル1で見つからなかったアクセスだけ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q4.reason4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ。要点は、0.98。0.95に、残り0.05のうち0.6に当たる0.03を足す。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q4.reason1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。要点は、0.57。両方のヒット率を掛けるとエル1で外れた場合を表せない。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q4.reason2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。要点は、0.6。エル2に進んだ場合だけの値。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q4.reason3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。要点は、0.95。エル1で見つかった分だけの値。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q4.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "各段で初めて見つかる確率を足す。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "0.57",
+      "error_span": "0.57",
+      "reason_mode": "brief",
+      "covered_by": [
+        "q4.reason1"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "0.6",
+      "error_span": "0.6",
+      "reason_mode": "brief",
+      "covered_by": [
+        "q4.reason2"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "0.95",
+      "error_span": "0.95",
+      "reason_mode": "brief",
+      "covered_by": [
+        "q4.reason3"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "0.98",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q4.reason4"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "L",
+      "meaning": "設問に登場するラベルまたは変数",
+      "reading": "エル"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "2段で見つかる割合",
+      "rows": [
+        [
+          "L1で発見",
+          "0.95"
+        ],
+        [
+          "L1で外れる",
+          "1−0.95＝0.05"
+        ],
+        [
+          "L2で初めて発見",
+          "0.05×0.6＝0.03"
+        ],
+        [
+          "合計",
+          "0.95＋0.03＝0.98"
+        ]
+      ],
+      "caption": "エルいちで外れる確率、れいてんれいごに、エルにのヒット率れいてんろくを掛ける。",
+      "pinned_numbers": [
+        [
+          "L1ヒット率",
+          "0.95"
+        ],
+        [
+          "L2ヒット率",
+          "0.6"
+        ],
+        [
+          "全体",
+          "0.98"
+        ]
+      ],
+      "after_segment": [
+        "q4.axis",
+        "q4.reason4",
+        "q4.reason1",
+        "q4.reason2",
+        "q4.reason3",
+        "q4.summary"
+      ],
+      "progressive": false
+    }
+  ]
+}

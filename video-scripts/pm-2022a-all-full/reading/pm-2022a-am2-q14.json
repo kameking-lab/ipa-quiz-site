@@ -1,0 +1,292 @@
+{
+  "question_id": "pm-2022a-am2-q14",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_pm_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_pm_am2_ans.pdf"
+  },
+  "title": "問14。信頼性の品質副特性。",
+  "original": {
+    "prompt": "問14 JIS X 25010:2013 (システム及びソフトウェア製品の品質要求及び評価(SQuaRE) ーシステム及びソフトウェア品質モデル)で規定された品質副特性の説明のうち、信頼性の品質副特性の説明はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "製品又はシステムが、それらを運用操作しやすく、制御しやすくする属性をもっている度合い"
+      },
+      {
+        "label_official": "イ",
+        "text": "製品若しくはシステムの一つ以上の部分への意図した変更が製品若しくはシステムに与える影響を総合評価すること、欠陥若しくは故障の原因を診断すること、又は修正しなければならない部分を識別することが可能であることについての有効性及び効率性の度合い"
+      },
+      {
+        "label_official": "ウ",
+        "text": "中断時又は故障時に、製品又はシステムが直接的に影響を受けたデータを回復し、システムを希望する状態に復元することができる度合い"
+      },
+      {
+        "label_official": "エ",
+        "text": "二つ以上のシステム、製品又は構成要素が情報を交換し、既に交換された情報を使用することができる度合い"
+      }
+    ],
+    "answer_official_label": "ウ",
+    "question_official_label": "14"
+  },
+  "ask": {
+    "text": "JIS X 25010の品質副特性のうち、信頼性に属するものの説明を1つ選ぶ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q14.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。信頼性の品質副特性。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ジスエックス25010、2013、システム及びソフトウェア製品の品質要求及び評価、エスキューユーエーアールイー、ーシステム及びソフトウェア品質モデル、で規定された品質副特性の説明のうち、信頼性の品質副特性の説明はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.choice1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。製品又はシステムが、それらを運用操作しやすく、制御しやすくする属性をもっている度合い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q14.choice2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。製品若しくはシステムの一つ以上の部分への意図した変更が製品若しくはシステムに与える影響を総合評価すること、欠陥若しくは故障の原因を診断すること、又は修正しなければならない部分を識別することが可能であることについての有効性及び効率性の度合い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q14.choice3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。中断時又は故障時に、製品又はシステムが直接的に影響を受けたデータを回復し、システムを希望する状態に復元することができる度合い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q14.choice4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。二つ以上のシステム、製品又は構成要素が情報を交換し、既に交換された情報を使用することができる度合い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q14.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ジスエックス25010の品質副特性のうち、信頼性に属するものの説明を1つ選ぶ。",
+      "transform_codes": [
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解は、ウ。データと状態を復元。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q14.axis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "故障しても機能を維持し、中断後にデータや状態を回復できることが信頼性に関わる。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q14.reason3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。要点は、データと状態を復元。中断や故障の影響を受けたデータを回復し、希望する状態へ復元できることは回復性です。正常な運用状態を取り戻せる能力として、信頼性に属する品質副特性に対応します。出題当時のジスエックス25010、2013に基づきます。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q14.reason1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。要点は、操作、制御しやすい。操作しやすく制御しやすいという説明は、使用性に関する運用操作性です。信頼性の副特性として問われる、中断や故障から状態を戻す回復性とは異なります。出題当時のジスエックス25010、2013に基づきます。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q14.reason2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。要点は、故障原因を診断。変更の影響評価や故障原因の診断、修正箇所の特定を行いやすいことは、保守性に関する解析性です。故障からデータや状態を回復する信頼性とは区別します。出題当時のジスエックス25010、2013に基づきます。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q14.reason4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ。要点は、交換した情報を利用。情報を交換し、受け取った情報を利用できるという説明は、互換性に関する相互運用性です。障害時にデータやシステムを戻す能力という信頼性の副特性ではありません。出題当時のジスエックス25010、2013に基づきます。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q14.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "運用、変更、障害からの回復、情報交換のどの場面かで区別する。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "製品又はシステムが、それらを運用操作しやすく、制御しやすくする属性をもっている度合い",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q14.reason1"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "製品若しくはシステムの一つ以上の部分への意図した変更が製品若しくはシステムに与える影響を総合評価すること、欠陥若しくは故障の原因を診断すること、又は修正しなければならない部分を識別することが可能であることについての有効性及び効率性の度合い",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q14.reason2"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "中断時又は故障時に、製品又はシステムが直接的に影響を受けたデータを回復し、システムを希望する状態に復元することができる度合い",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q14.reason3"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "二つ以上のシステム、製品又は構成要素が情報を交換し、既に交換された情報を使用することができる度合い",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q14.reason4"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "JIS",
+      "meaning": "日本産業規格",
+      "reading": "ジス"
+    },
+    {
+      "literal": "X",
+      "meaning": "設問に登場するラベルまたは変数",
+      "reading": "エックス"
+    },
+    {
+      "literal": "SQuaRE",
+      "meaning": "本文または選択肢に記載された用語の表記",
+      "reading": "エスキューユーエーアールイー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "信頼性の品質副特性",
+      "rows": [
+        [
+          "ア",
+          "操作・制御しやすい"
+        ],
+        [
+          "イ",
+          "故障原因を診断"
+        ],
+        [
+          "ウ",
+          "データと状態を復元"
+        ],
+        [
+          "エ",
+          "交換した情報を利用"
+        ]
+      ],
+      "caption": "運用、変更、障害からの回復、情報交換のどの場面かで区別する。",
+      "after_segment": [
+        "q14.axis",
+        "q14.reason3",
+        "q14.reason1",
+        "q14.reason2",
+        "q14.reason4",
+        "q14.summary"
+      ],
+      "active": {
+        "q14.reason1": 0,
+        "q14.reason2": 1,
+        "q14.reason3": 2,
+        "q14.reason4": 3
+      }
+    }
+  ]
+}

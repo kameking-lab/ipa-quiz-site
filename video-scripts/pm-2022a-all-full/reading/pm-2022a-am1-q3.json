@@ -1,0 +1,308 @@
+{
+  "question_id": "pm-2022a-am1-q3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_koudo_am1_ans.pdf"
+  },
+  "title": "問3。ハッシュ値の衝突。",
+  "original": {
+    "prompt": "自然数をキーとするデータを、ハッシュ表を用いて管理する。キーxのハッシュ関数 h(x) を h(x) = x mod n とすると、任意のキーaとbが衝突する条件はどれか。ここで、nはハッシュ表の大きさであり, x mod nはxをnで割った余りを表す。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "a+bがnの倍数"
+      },
+      {
+        "label_official": "イ",
+        "text": "a-bがnの倍数"
+      },
+      {
+        "label_official": "ウ",
+        "text": "nがa+bの倍数"
+      },
+      {
+        "label_official": "エ",
+        "text": "nがa-bの倍数"
+      }
+    ],
+    "answer_official_label": "イ",
+    "question_official_label": "3"
+  },
+  "ask": {
+    "text": "表の大きさnで割った余りを使うとき、キーaとbが衝突する条件を1つ選ぶ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q3.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。ハッシュ値の衝突。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "自然数をキーとするハッシュ表があります。キー、エックスのハッシュ値は、エックスを表の大きさエヌで割った余りです。キー、エーとビーが衝突する条件はどれですか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.choice1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。エー足すビーがエヌの倍数。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q3.choice2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。エー引くビーがエヌの倍数。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q3.choice3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。エヌが、エー足すビーの倍数。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q3.choice4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。エヌが、エー引くビーの倍数。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q3.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "表の大きさエヌで割った余りを使うとき、キーエーとビーが衝突する条件を1つ選ぶ。",
+      "transform_codes": [
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解は、イ。差がエヌの倍数。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q3.axis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "同じ余りをもつ数の差は割る数の倍数になる。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q3.reason2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。要点は、差がエヌの倍数。余り同士が引き算で消え、エヌの整数倍が残る。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q3.reason1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。要点は、和がエヌの倍数。例えば3と7の和は10だが、10で割った余りは違う。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q3.reason3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。要点は、エヌが和の倍数。10が3と7の和の倍数でも余りは違う。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q3.reason4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ。要点は、エヌが差の倍数。10が7と5の差の倍数でも余りは違う。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q3.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "倍数なのが差と表の大きさのどちらかを確認する。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "a+bがnの倍数",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q3.reason1"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "a-bがnの倍数",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q3.reason2"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "nがa+bの倍数",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q3.reason3"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "nがa-bの倍数",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q3.reason4"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "n",
+      "meaning": "設問に登場するラベルまたは変数",
+      "reading": "エヌ"
+    },
+    {
+      "literal": "a",
+      "meaning": "設問に登場するラベルまたは変数",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "設問に登場するラベルまたは変数",
+      "reading": "ビー"
+    },
+    {
+      "literal": "mod",
+      "meaning": "整数の割り算の余りを求める。",
+      "reading": "もっど"
+    },
+    {
+      "literal": "x",
+      "meaning": "設問に登場するラベルまたは変数",
+      "reading": "エックス"
+    },
+    {
+      "literal": "h",
+      "meaning": "設問に登場するラベルまたは変数",
+      "reading": "エイチ"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "余りが同じ数の例",
+      "rows": [
+        [
+          "キー13",
+          "10で割った余り3"
+        ],
+        [
+          "キー3",
+          "10で割った余り3"
+        ],
+        [
+          "キーの差",
+          "13−3＝10"
+        ]
+      ],
+      "caption": "差が表の大きさの倍数になる。",
+      "pinned_numbers": [
+        [
+          "表の大きさ",
+          "10"
+        ],
+        [
+          "共通の余り",
+          "3"
+        ]
+      ],
+      "after_segment": [
+        "q3.axis",
+        "q3.reason2",
+        "q3.reason1",
+        "q3.reason3",
+        "q3.reason4",
+        "q3.summary"
+      ],
+      "progressive": false
+    }
+  ]
+}

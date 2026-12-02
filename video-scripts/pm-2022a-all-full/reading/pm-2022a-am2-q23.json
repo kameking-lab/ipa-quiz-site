@@ -1,0 +1,269 @@
+{
+  "question_id": "pm-2022a-am2-q23",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_pm_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_pm_am2_ans.pdf"
+  },
+  "title": "問23。証明書失効リスト。",
+  "original": {
+    "prompt": "問23 認証局が発行する CRL に関する記述のうち、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "CRLには、失効したデジタル証明書に対応する秘密鍵が登録される。"
+      },
+      {
+        "label_official": "イ",
+        "text": "CRLには、有効期限内のデジタル証明書のうち失効したデジタル証明書のシリアル番号と失効した日時の対応が提示される。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "CRLは、鍵の漏えい、失効申請の状況をリアルタイムに反映するプロトコルである。"
+      },
+      {
+        "label_official": "エ",
+        "text": "有効期限切れで失効したデジタル証明書は、所有者が新たなデジタル証明書を取得するまでの間、CRL に登録される。"
+      }
+    ],
+    "answer_official_label": "イ",
+    "question_official_label": "23"
+  },
+  "ask": {
+    "text": "認証局が発行するCRLの記載内容や性質について正しいものを1つ選ぶ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q23.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。証明書失効リスト。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "認証局が発行するシーアールエルに関する記述のうち、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.choice1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。シーアールエルには、失効したデジタル証明書に対応する秘密鍵が登録される。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q23.choice2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。シーアールエルには、有効期限内のデジタル証明書のうち失効したデジタル証明書のシリアル番号と失効した日時の対応が提示される。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q23.choice3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。シーアールエルは、鍵の漏えい、失効申請の状況をリアルタイムに反映するプロトコルである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q23.choice4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。有効期限切れで失効したデジタル証明書は、所有者が新たなデジタル証明書を取得するまでの間、シーアールエルに登録される。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q23.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "認証局が発行するシーアールエルの記載内容や性質について正しいものを1つ選ぶ。",
+      "transform_codes": [
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解は、イ。シリアル番号と失効日時。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q23.axis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "期限前に失効した証明書をシリアル番号などで一覧にする。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q23.reason2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。要点は、シリアル番号と失効日時。シーアールエルでは、有効期間が残っていても失効した証明書をシリアル番号などで識別し、失効日時とともに示します。証明書の期限だけでは判断できない、途中での失効を確認するための情報です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q23.reason1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。要点は、秘密鍵を登録。シーアールエルは証明書の失効情報を公開するリストであり、秘密鍵を登録、公開するものではありません。証明書を識別するシリアル番号などを載せるので、鍵そのものと混同しないことが重要です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q23.reason3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。要点は、リアルタイムのプロトコル。シーアールエルは失効した証明書を示すリストであり、失効申請を常時リアルタイムに反映する通信プロトコルではありません。リストの更新と取得の時点を考慮して、失効状態を確認する必要があります。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q23.reason4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ。要点は、再取得まで登録。証明書の有効期限が過ぎたことは、その証明書の期限から判断できます。シーアールエルへの登録期間が所有者の新しい証明書の取得まで延びるわけではなく、再取得の有無と失効情報を混同しています。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q23.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "期限による無効化と、有効期間中の失効を区別する。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "CRLには、失効したデジタル証明書に対応する秘密鍵が登録される。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q23.reason1"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "CRLには、有効期限内のデジタル証明書のうち失効したデジタル証明書のシリアル番号と失効した日時の対応が提示される。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q23.reason2"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "CRLは、鍵の漏えい、失効申請の状況をリアルタイムに反映するプロトコルである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q23.reason3"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "有効期限切れで失効したデジタル証明書は、所有者が新たなデジタル証明書を取得するまでの間、CRL に登録される。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q23.reason4"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "CRL",
+      "meaning": "本文または選択肢に記載された用語の表記",
+      "reading": "シーアールエル"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "2つの失効確認方法",
+      "rows": [
+        [
+          "CRL",
+          "認証局が発行する失効証明書の一覧"
+        ],
+        [
+          "OCSP",
+          "対象証明書の状態を問い合わせて応答を受ける"
+        ]
+      ],
+      "caption": "期限による無効化と、有効期間中の失効を区別する。",
+      "after_segment": [
+        "q23.axis",
+        "q23.reason2",
+        "q23.reason1",
+        "q23.reason3",
+        "q23.reason4",
+        "q23.summary"
+      ],
+      "progressive": false
+    }
+  ]
+}

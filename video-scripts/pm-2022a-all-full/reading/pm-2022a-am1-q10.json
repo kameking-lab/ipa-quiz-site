@@ -1,0 +1,292 @@
+{
+  "question_id": "pm-2022a-am1-q10",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_koudo_am1_ans.pdf"
+  },
+  "title": "問10。トランザクションの性質。",
+  "original": {
+    "prompt": "ACID 特性の四つの性質に含まれないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "一貫性"
+      },
+      {
+        "label_official": "イ",
+        "text": "可用性"
+      },
+      {
+        "label_official": "ウ",
+        "text": "原子性"
+      },
+      {
+        "label_official": "エ",
+        "text": "耐久性"
+      }
+    ],
+    "answer_official_label": "イ",
+    "question_official_label": "10"
+  },
+  "ask": {
+    "text": "ACID特性に含まれないものを1つ選ぶ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q10.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。トランザクションの性質。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーシーアイディー特性の四つの性質に含まれないものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.choice1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。一貫性。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q10.choice2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。可用性。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q10.choice3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。原子性。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q10.choice4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。耐久性。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q10.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エーシーアイディー特性に含まれないものを1つ選ぶ。",
+      "transform_codes": [
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解は、イ。可用性。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q10.axis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "エーシーアイディーは原子性、一貫性、独立性、耐久性。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q10.reason2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。要点は、可用性。この記述が条件に合わないので、この肢を選びます。利用可能な状態を保つ性質で、四つの頭文字のいずれにも当たらない。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q10.reason1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。要点は、一貫性。この記述は条件に合います。制約を満たす状態を保つシーに当たる。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q10.reason3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。要点は、原子性。この記述は条件に合います。全操作をまとめて成功又は取消しにするエーに当たる。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q10.reason4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ。要点は、耐久性。この記述は条件に合います。確定した更新が残るディーに当たる。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q10.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "障害後にも結果が残る性質と、サービスを使える性質を区別する。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "一貫性",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q10.reason1"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "可用性",
+      "error_span": "可用性",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q10.reason2"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "原子性",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q10.reason3"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "耐久性",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q10.reason4"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ACID",
+      "meaning": "本文または選択肢に記載された用語の表記",
+      "reading": "エーシーアイディー"
+    },
+    {
+      "literal": "C",
+      "meaning": "設問に登場するラベルまたは変数",
+      "reading": "シー"
+    },
+    {
+      "literal": "A",
+      "meaning": "設問に登場するラベルまたは変数",
+      "reading": "エー"
+    },
+    {
+      "literal": "D",
+      "meaning": "設問に登場するラベルまたは変数",
+      "reading": "ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "4つの頭文字",
+      "rows": [
+        [
+          "A 原子性",
+          "全部を行うか、全く行わないか"
+        ],
+        [
+          "C 一貫性",
+          "データが制約を満たす"
+        ],
+        [
+          "I 独立性",
+          "同時実行の干渉を制御"
+        ],
+        [
+          "D 耐久性",
+          "確定した結果を保持"
+        ]
+      ],
+      "caption": "障害後にも結果が残る性質と、サービスを使える性質を区別する。",
+      "after_segment": [
+        "q10.axis",
+        "q10.reason2",
+        "q10.reason1",
+        "q10.reason3",
+        "q10.reason4",
+        "q10.summary"
+      ],
+      "progressive": false
+    }
+  ]
+}

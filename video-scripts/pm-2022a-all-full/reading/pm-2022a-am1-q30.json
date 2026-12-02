@@ -1,0 +1,288 @@
+{
+  "question_id": "pm-2022a-am1-q30",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_koudo_am1_ans.pdf"
+  },
+  "title": "問30。委託開発の職務著作。",
+  "original": {
+    "prompt": "A社は顧客管理システムの開発を、情報システム子会社であるB社に委託し、B社は要件定義を行った上で、ソフトウェア設計・プログラミング・ソフトウェアテストまでを、協力会社であるC社に委託した。C社では自社の社員Dにその作業を担当させた。このとき、開発したプログラムの著作権はどこに帰属するか。ここで、関係者の間には、著作権の帰属に関する特段の取決めはないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "A社"
+      },
+      {
+        "label_official": "イ",
+        "text": "B社"
+      },
+      {
+        "label_official": "ウ",
+        "text": "C社"
+      },
+      {
+        "label_official": "エ",
+        "text": "社員 D"
+      }
+    ],
+    "answer_official_label": "ウ",
+    "question_official_label": "30"
+  },
+  "ask": {
+    "text": "特約がなく、再委託先C社の社員Dが職務で開発したプログラムの著作権者を1つ選ぶ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q30.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問30。委託開発の職務著作。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エー社は顧客管理システムの開発を、情報システム子会社であるビー社に委託し、ビー社は要件定義を行った上で、ソフトウェア設計、プログラミング、ソフトウェアテストまでを、協力会社であるシー社に委託した。シー社では自社の社員ディーにその作業を担当させた。このとき、開発したプログラムの著作権はどこに帰属するか。ここで、関係者の間には、著作権の帰属に関する特段の取決めはないものとする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.choice1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。エー社。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q30.choice2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ビー社。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q30.choice3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。シー社。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q30.choice4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。社員ディー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q30.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "特約がなく、再委託先シー社の社員ディーが職務で開発したプログラムの著作権者を1つ選ぶ。",
+      "transform_codes": [
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解は、ウ。雇用主シー社。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q30.axis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "法人の発意で従業員が職務上作成するプログラムは職務著作になり得る。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q30.reason3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。要点は、雇用主シー社。自社の社員に職務として作成させており、特約もない。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q30.reason1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。要点は、発注者エー社。発注だけでプログラムの著作権が移るわけではない。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q30.reason2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。要点は、要件定義のビー社。要件定義をしたが、プログラムの作成は再委託した。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q30.reason4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ。要点は、担当社員ディー。職務著作の条件を満たすため個人には帰属しない。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q30.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "委託の順序と実際の作成者の雇用関係を分けて追う。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "A社",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q30.reason1"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "B社",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q30.reason2"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "C社",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q30.reason3"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "社員 D",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q30.reason4"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "設問に登場するラベルまたは変数",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "設問に登場するラベルまたは変数",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "設問に登場するラベルまたは変数",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "設問に登場するラベルまたは変数",
+      "reading": "ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "発注と創作の関係",
+      "rows": [
+        [
+          "A社",
+          "開発をB社へ委託"
+        ],
+        [
+          "B社",
+          "要件定義後、実装等をC社へ委託"
+        ],
+        [
+          "C社",
+          "社員Dに職務としてプログラムを作成させる"
+        ]
+      ],
+      "caption": "委託の順序と実際の作成者の雇用関係を分けて追う。",
+      "after_segment": [
+        "q30.axis",
+        "q30.reason3",
+        "q30.reason1",
+        "q30.reason2",
+        "q30.reason4",
+        "q30.summary"
+      ],
+      "progressive": false
+    }
+  ]
+}

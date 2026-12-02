@@ -1,0 +1,266 @@
+{
+  "question_id": "pm-2022a-am2-q19",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_pm_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_pm_am2_ans.pdf"
+  },
+  "title": "問19。バックアップサイトの待機方式。",
+  "original": {
+    "prompt": "問19 バックアップサイトを用いたサービス復旧方法の説明のうち、ウォームスタンバイの説明として、最も適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "同じようなシステムを運用する外部の企業や組織と協定を結び、緊急時には互いのシステムを貸し借りして、サービスを復旧する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "緊急時にはバックアップシステムを持ち込んでシステムを再開し、サービスを復旧する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "常にデータの同期が取れているバックアップシステムを用意しておき、緊急時にはバックアップシステムに切り替えて直ちにサービスを復旧する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "バックアップシステムを用意しておき、緊急時にはバックアップシステムを起動して、データを最新状態にする処理を行った後にサービスを復旧する。"
+      }
+    ],
+    "answer_official_label": "エ",
+    "question_official_label": "19"
+  },
+  "ask": {
+    "text": "ウォームスタンバイによるサービス復旧の説明を1つ選ぶ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q19.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。バックアップサイトの待機方式。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "バックアップサイトを用いたサービス復旧方法の説明のうち、ウォームスタンバイの説明として、最も適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.choice1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。同じようなシステムを運用する外部の企業や組織と協定を結び、緊急時には互いのシステムを貸し借りして、サービスを復旧する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q19.choice2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。緊急時にはバックアップシステムを持ち込んでシステムを再開し、サービスを復旧する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q19.choice3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。常にデータの同期が取れているバックアップシステムを用意しておき、緊急時にはバックアップシステムに切り替えて直ちにサービスを復旧する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q19.choice4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。バックアップシステムを用意しておき、緊急時にはバックアップシステムを起動して、データを最新状態にする処理を行った後にサービスを復旧する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q19.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ウォームスタンバイによるサービス復旧の説明を1つ選ぶ。",
+      "transform_codes": [
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.reveal",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解は、エ。起動しデータを最新化。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q19.axis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "代替設備を事前に用意し、障害時に起動してデータを最新化する。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q19.reason4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ。要点は、起動しデータを最新化。ウォームスタンバイでは、用意したバックアップシステムを起動し、必要なデータ更新などを行って復旧します。即時切替えができるホットスタンバイと、設備を持ち込む方式の中間の準備状態です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q19.reason1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。要点は、相互の設備を借用。他組織と設備を貸し借りする協定は、相互支援による復旧方法です。自社用にバックアップシステムを用意しておき、起動とデータ更新後に使うウォームスタンバイの説明とは異なります。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q19.reason2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。要点は、緊急時に設備を搬入。緊急時になってシステムを持ち込む方法では、あらかじめ起動可能なバックアップシステムが用意されていません。ウォームスタンバイより準備状態が低い、設備持込み型の復旧です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q19.reason3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。要点は、同期済みで即時切替え。常時データを同期して直ちに切り替えるのは、ホットスタンバイに対応する説明です。起動やデータを最新にする処理を経て復旧するウォームスタンバイとは、待機の状態が異なります。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q19.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "障害前の準備状態と、切替え前に残る作業を確かめる。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "同じようなシステムを運用する外部の企業や組織と協定を結び、緊急時には互いのシステムを貸し借りして、サービスを復旧する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.reason1"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "緊急時にはバックアップシステムを持ち込んでシステムを再開し、サービスを復旧する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.reason2"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "常にデータの同期が取れているバックアップシステムを用意しておき、緊急時にはバックアップシステムに切り替えて直ちにサービスを復旧する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.reason3"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "バックアップシステムを用意しておき、緊急時にはバックアップシステムを起動して、データを最新状態にする処理を行った後にサービスを復旧する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.reason4"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "障害時に残る準備",
+      "rows": [
+        [
+          "ホット",
+          "同期済みの待機系へ直ちに切替え"
+        ],
+        [
+          "ウォーム",
+          "用意した設備を起動しデータを最新化"
+        ],
+        [
+          "設備の持込み",
+          "現地でシステムを再構成"
+        ]
+      ],
+      "caption": "障害前の準備状態と、切替え前に残る作業を確かめる。",
+      "after_segment": [
+        "q19.axis",
+        "q19.reason4",
+        "q19.reason1",
+        "q19.reason2",
+        "q19.reason3",
+        "q19.summary"
+      ],
+      "progressive": false
+    }
+  ]
+}

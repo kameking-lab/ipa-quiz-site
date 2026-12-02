@@ -1,0 +1,262 @@
+{
+  "question_id": "pm-2022a-am1-q20",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_koudo_am1_ans.pdf"
+  },
+  "title": "問20。サービスの問題管理。",
+  "original": {
+    "prompt": "サービスマネジメントにおける問題管理の目的はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "インシデントの解決を、合意したサービスレベル目標の時間枠内に達成することを確実にする。"
+      },
+      {
+        "label_official": "イ",
+        "text": "インシデントの未知の根本原因を特定し,インシデントの発生又は再発を防ぐ。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "合意した目標の中で、合意したサービス継続のコミットメントを果たすことを確実にする。"
+      },
+      {
+        "label_official": "エ",
+        "text": "変更の影響を評価し、リスクを最小とするようにして実施し,レビューすることを確実にする。"
+      }
+    ],
+    "answer_official_label": "イ",
+    "question_official_label": "20"
+  },
+  "ask": {
+    "text": "サービスマネジメントにおける問題管理の目的を1つ選ぶ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q20.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。サービスの問題管理。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "サービスマネジメントにおける問題管理の目的はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.choice1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。インシデントの解決を、合意したサービスレベル目標の時間枠内に達成することを確実にする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q20.choice2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。インシデントの未知の根本原因を特定し、インシデントの発生又は再発を防ぐ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q20.choice3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。合意した目標の中で、合意したサービス継続のコミットメントを果たすことを確実にする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q20.choice4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。変更の影響を評価し、リスクを最小とするようにして実施し、レビューすることを確実にする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q20.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "サービスマネジメントにおける問題管理の目的を1つ選ぶ。",
+      "transform_codes": [
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解は、イ。未知の根本原因を特定。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q20.axis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "再発を防ぐにはインシデントを引き起こした根本原因を扱う。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q20.reason2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。要点は、未知の根本原因を特定。インシデントを引き起こした根本原因を調べ、同じ原因で起きる事象を減らします。単発の早期復旧に加えて、発生、再発の予防を重視する目的です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q20.reason1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。要点は、規定時間内の解決。目標時間内の解決と復旧を管理するのはインシデント管理に関する目的です。問題管理は、障害の背後にある原因を調べ、再発や影響を抑えます。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q20.reason3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。要点は、サービス継続。合意した継続性の水準を満たすのはサービス継続管理に関する目的です。問題管理では、インシデントの傾向や根本原因を調べて再発防止へつなげます。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q20.reason4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ。要点は、変更の影響評価。変更の影響とリスクを評価し、安全に実施して確認するのは変更管理です。問題管理は発生した障害などの原因に着目し、再発や悪影響を減らします。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q20.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "今の復旧と将来の再発防止を区別する。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "インシデントの解決を、合意したサービスレベル目標の時間枠内に達成することを確実にする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q20.reason1"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "未知の根本原因を特定",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q20.reason2"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "サービス継続",
+      "error_span": "サービス継続",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q20.reason3"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "変更の影響を評価し、リスクを最小とするようにして実施し,レビューすることを確実にする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q20.reason4"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "2つの管理の対象",
+      "rows": [
+        [
+          "インシデント管理",
+          "中断したサービスを早く復旧"
+        ],
+        [
+          "問題管理",
+          "背景にある原因を調べ、再発や影響を抑える"
+        ]
+      ],
+      "caption": "今の復旧と将来の再発防止を区別する。",
+      "after_segment": [
+        "q20.axis",
+        "q20.reason2",
+        "q20.reason1",
+        "q20.reason3",
+        "q20.reason4",
+        "q20.summary"
+      ],
+      "progressive": false
+    }
+  ]
+}

@@ -1,0 +1,287 @@
+{
+  "question_id": "pm-2022a-am2-q24",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_pm_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_pm_am2_ans.pdf"
+  },
+  "title": "問24。シングルサインオン。",
+  "original": {
+    "prompt": "問24 Web サーバでのシングルサインオンの実装方式に関する記述のうち、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "cookieを使ったシングルサインオンの場合, Web サーバごとの認証情報を含んだcookie をクライアントで生成し、各Webサーバ上で保存,管理する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "cookie を使ったシングルサインオンの場合、認証対象の Web サーバを、異なるインターネットドメインに配置する必要がある。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "リバースプロキシを使ったシングルサインオンの場合、認証対象の Web サーバを、異なるインターネットドメインに配置する必要がある。"
+      },
+      {
+        "label_official": "エ",
+        "text": "リバースプロキシを使ったシングルサインオンの場合,利用者認証においてパスワードの代わりにデジタル証明書を用いることができる。"
+      }
+    ],
+    "answer_official_label": "エ",
+    "question_official_label": "24"
+  },
+  "ask": {
+    "text": "Webサーバのシングルサインオンの実装について適切な記述を1つ選ぶ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q24.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。シングルサインオン。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ダブリューイービーサーバでのシングルサインオンの実装方式に関する記述のうち、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.choice1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。シーオーオーケーアイイーを使ったシングルサインオンの場合、ダブリューイービーサーバごとの認証情報を含んだシーオーオーケーアイイーをクライアントで生成し、各ダブリューイービーサーバ上で保存、管理する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q24.choice2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。シーオーオーケーアイイーを使ったシングルサインオンの場合、認証対象のダブリューイービーサーバを、異なるインターネットドメインに配置する必要がある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q24.choice3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。リバースプロキシを使ったシングルサインオンの場合、認証対象のダブリューイービーサーバを、異なるインターネットドメインに配置する必要がある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q24.choice4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。リバースプロキシを使ったシングルサインオンの場合、利用者認証においてパスワードの代わりにデジタル証明書を用いることができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q24.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ダブリューイービーサーバのシングルサインオンの実装について適切な記述を1つ選ぶ。",
+      "transform_codes": [
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.reveal",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解は、エ。プロキシで証明書認証。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q24.axis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "リバースプロキシが入口で認証を引き受ければ証明書で本人確認することもできる。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q24.reason4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ。要点は、プロキシで証明書認証。リバースプロキシで利用者認証を集約する際、パスワード以外にクライアントのディジタル証明書を利用する構成も可能です。認証の実施場所と、本人確認に用いる手段は分けて考えます。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q24.reason1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。要点は、端末がクッキーを生成。シーオーオーケーアイイーは通常、サーバが発行した情報をクライアント側で保存し、条件に応じて送信するものです。クライアントで認証情報を生成し各サーバ上でシーオーオーケーアイイーを管理するという説明は、役割が逆です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q24.reason2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。要点は、クッキーには異なるドメインが必須。シーオーオーケーアイイーの送信対象はドメインなどの条件で制限されます。異なるインターネットドメインへサーバを配置する必要はなく、むしろ配置を変えるだけで認証情報を共有できるわけではありません。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q24.reason3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。要点は、プロキシには異なるドメインが必須。リバースプロキシは、背後のダブリューイービーサーバへのアクセスを仲介して認証を集約します。背後のサーバを異なるインターネットドメインに置くことは必須条件ではなく、配置と認証方式を混同しています。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q24.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "認証をどこで受けるかと、どの手段で本人確認するかを分ける。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "cookieを使ったシングルサインオンの場合, Web サーバごとの認証情報を含んだcookie をクライアントで生成し、各Webサーバ上で保存,管理する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q24.reason1"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "cookie を使ったシングルサインオンの場合、認証対象の Web サーバを、異なるインターネットドメインに配置する必要がある。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q24.reason2"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "リバースプロキシを使ったシングルサインオンの場合、認証対象の Web サーバを、異なるインターネットドメインに配置する必要がある。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q24.reason3"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "リバースプロキシを使ったシングルサインオンの場合,利用者認証においてパスワードの代わりにデジタル証明書を用いることができる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q24.reason4"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Web",
+      "meaning": "本文または選択肢に記載された用語の表記",
+      "reading": "ダブリューイービー"
+    },
+    {
+      "literal": "cookie",
+      "meaning": "本文または選択肢に記載された用語の表記",
+      "reading": "シーオーオーケーアイイー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "シングルサインオン",
+      "rows": [
+        [
+          "ア",
+          "端末がクッキーを生成"
+        ],
+        [
+          "イ",
+          "クッキーには異なるドメインが必須"
+        ],
+        [
+          "ウ",
+          "プロキシには異なるドメインが必須"
+        ],
+        [
+          "エ",
+          "プロキシで証明書認証"
+        ]
+      ],
+      "caption": "認証をどこで受けるかと、どの手段で本人確認するかを分ける。",
+      "after_segment": [
+        "q24.axis",
+        "q24.reason4",
+        "q24.reason1",
+        "q24.reason2",
+        "q24.reason3",
+        "q24.summary"
+      ],
+      "active": {
+        "q24.reason1": 0,
+        "q24.reason2": 1,
+        "q24.reason3": 2,
+        "q24.reason4": 3
+      }
+    }
+  ]
+}

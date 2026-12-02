@@ -1,0 +1,269 @@
+{
+  "question_id": "pm-2022a-am1-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_koudo_am1_ans.pdf"
+  },
+  "title": "問2。訓練精度と未知データ。",
+  "original": {
+    "prompt": "AIにおける過学習の説明として、最も適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "ある領域で学習した学習済みモデルを、別の領域に再利用することによって、効率的に学習させる。"
+      },
+      {
+        "label_official": "イ",
+        "text": "学習に使った訓練データに対しては精度が高い結果となる一方で、未知のデータに対しては精度が下がる。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "期待している結果とは掛け離れている場合に、結果側から逆方向に学習させて、その差を少なくする。"
+      },
+      {
+        "label_official": "エ",
+        "text": "膨大な訓練データを学習させても効果が得られない場合に、学習目標として成功と判断するための報酬を与えることによって、何が成功か分かるようにする。"
+      }
+    ],
+    "answer_official_label": "イ",
+    "question_official_label": "2"
+  },
+  "ask": {
+    "text": "AIの過学習を最も適切に説明するものを1つ選ぶ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q2.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。訓練精度と未知データ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーアイにおける過学習の説明として、最も適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.choice1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。ある領域で学習した学習済みモデルを、別の領域に再利用することによって、効率的に学習させる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q2.choice2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。学習に使った訓練データに対しては精度が高い結果となる一方で、未知のデータに対しては精度が下がる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q2.choice3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。期待している結果とは掛け離れている場合に、結果側から逆方向に学習させて、その差を少なくする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q2.choice4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。膨大な訓練データを学習させても効果が得られない場合に、学習目標として成功と判断するための報酬を与えることによって、何が成功か分かるようにする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q2.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エーアイの過学習を最も適切に説明するものを1つ選ぶ。",
+      "transform_codes": [
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解は、イ。未知のデータで精度低下。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q2.axis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "学習に使ったデータと未使用のデータで精度を比べる。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q2.reason2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。要点は、未知のデータで精度低下。訓練例特有のばらつきまで覚えると新しい例で誤りが増える。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q2.reason1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。要点は、学習済みモデルを再利用。別領域への再利用は転移学習。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q2.reason3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。要点は、誤差を逆向きに伝える。誤差逆伝播は重みを調整する仕組み。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q2.reason4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ。要点は、報酬を与える。報酬は行動の良し悪しを学ぶ手掛かり。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q2.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "訓練精度が高くても未知のデータで確かめる。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "ある領域で学習した学習済みモデルを、別の領域に再利用することによって、効率的に学習させる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q2.reason1"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "学習に使った訓練データに対しては精度が高い結果となる一方で、未知のデータに対しては精度が下がる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q2.reason2"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "期待している結果とは掛け離れている場合に、結果側から逆方向に学習させて、その差を少なくする。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q2.reason3"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "報酬を与える",
+      "error_span": "報酬を与える",
+      "reason_mode": "brief",
+      "covered_by": [
+        "q2.reason4"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "AI",
+      "meaning": "人工知能",
+      "reading": "エーアイ"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "精度を確かめるデータ",
+      "rows": [
+        [
+          "訓練例",
+          "偶然の偏りまで覚えれば高精度になる"
+        ],
+        [
+          "未知の例",
+          "覚えた偏りが再現せず、精度が低下する"
+        ]
+      ],
+      "caption": "訓練精度が高くても未知のデータで確かめる。",
+      "after_segment": [
+        "q2.axis",
+        "q2.reason2",
+        "q2.reason1",
+        "q2.reason3",
+        "q2.reason4",
+        "q2.summary"
+      ],
+      "progressive": false
+    }
+  ]
+}

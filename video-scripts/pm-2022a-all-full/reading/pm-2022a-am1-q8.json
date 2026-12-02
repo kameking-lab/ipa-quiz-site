@@ -1,0 +1,296 @@
+{
+  "question_id": "pm-2022a-am1-q8",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_koudo_am1_ans.pdf"
+  },
+  "title": "問8。顧客コードの桁数。",
+  "original": {
+    "prompt": "顧客に、A~Zの英大文字26種類を用いた顧客コードを割り当てたい。現在の顧客総数は8,000人であって、毎年,前年対比で2割ずつ顧客が増えていくものとする。3年後まで全顧客にコードを割り当てられるようにするためには、顧客コードは少なくとも何桁必要か。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "3"
+      },
+      {
+        "label_official": "イ",
+        "text": "4"
+      },
+      {
+        "label_official": "ウ",
+        "text": "5"
+      },
+      {
+        "label_official": "エ",
+        "text": "6"
+      }
+    ],
+    "answer_official_label": "ア",
+    "question_official_label": "8"
+  },
+  "ask": {
+    "text": "英大文字26種類で、毎年2割増える8,000人に3年後まで割り当てられる最少桁数を1つ選ぶ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q8.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。顧客コードの桁数。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "顧客に、エーからゼットの英大文字26種類を用いた顧客コードを割り当てたい。現在の顧客総数は8000人であって、毎年、前年対比で2割ずつ顧客が増えていくものとする。3年後まで全顧客にコードを割り当てられるようにするためには、顧客コードは少なくとも何桁必要か。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.choice1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。3。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q8.choice2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。4。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q8.choice3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。5。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q8.choice4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。6。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q8.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "英大文字26種類で、毎年2割増える8000人に3年後まで割り当てられる最少桁数を1つ選ぶ。",
+      "transform_codes": [
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.reveal",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解は、ア。3桁。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q8.axis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "将来の顧客数と各桁数で作れるコード数を比べる。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q8.reason1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。要点は、3桁。2桁は676通りで不足し、3桁の17576通りは13824人を覆う。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q8.reason2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。要点は、4桁。4桁に増やす前に3桁で足りる。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q8.reason3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。要点は、5桁。必要数は26の3乗以内に収まる。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q8.reason4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ。要点は、6桁。3桁分を余計に確保しており最少ではない。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q8.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "毎年の増加率は前年の人数に掛ける。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "3",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q8.reason1"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "4",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q8.reason2"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "5",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q8.reason3"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "6",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q8.reason4"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "設問に登場するラベルまたは変数",
+      "reading": "エー"
+    },
+    {
+      "literal": "Z",
+      "meaning": "設問に登場するラベルまたは変数",
+      "reading": "ゼット"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "必要人数とコード数",
+      "rows": [
+        [
+          "3年後",
+          "8,000×1.2×1.2×1.2＝13,824人"
+        ],
+        [
+          "2桁",
+          "26×26＝676通り"
+        ],
+        [
+          "3桁",
+          "26×26×26＝17,576通り"
+        ]
+      ],
+      "caption": "八千に一点二を三回掛けた人数を、二十六の各べき乗と比べる。",
+      "pinned_numbers": [
+        [
+          "現在",
+          "8,000人"
+        ],
+        [
+          "毎年の倍率",
+          "1.2"
+        ],
+        [
+          "3年後",
+          "13,824人"
+        ],
+        [
+          "3桁",
+          "17,576通り"
+        ]
+      ],
+      "after_segment": [
+        "q8.axis",
+        "q8.reason1",
+        "q8.reason2",
+        "q8.reason3",
+        "q8.reason4",
+        "q8.summary"
+      ],
+      "progressive": false
+    }
+  ]
+}
