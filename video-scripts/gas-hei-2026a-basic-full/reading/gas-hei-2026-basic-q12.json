@@ -1,0 +1,315 @@
+{
+  "question_id": "gas-hei-2026-basic-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jia-page.or.jp/files/user/doc/exam/q_hei_R8.pdf",
+    "answer_url": "https://www.jia-page.or.jp/files/user/doc/exam/a_hei_R8.pdf",
+    "question_data_path": "data/questions/gas/hei/ready.json",
+    "question_path": "data/questions/gas/hei/ready.json"
+  },
+  "original": {
+    "prompt": "次に示す可燃性ガスを完全燃焼させるために必要な最少の空気量の大小関係として、正しいものはどれか。ただし、可燃性ガス及び空気は標準状態（温度0 ℃、圧力0.1 MPa）にあるものとする。",
+    "conditions": [
+      "A：水素10 m³　B：メタン2 m³　C：プロパン1.5 m³"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "A ＞ B ＞ C"
+      },
+      {
+        "label_official": "2",
+        "text": "A ＞ C ＞ B"
+      },
+      {
+        "label_official": "3",
+        "text": "B ＞ A ＞ C"
+      },
+      {
+        "label_official": "4",
+        "text": "B ＞ C ＞ A"
+      },
+      {
+        "label_official": "5",
+        "text": "C ＞ A ＞ B"
+      }
+    ],
+    "answer_official_label": "5",
+    "question_label_official": "12"
+  },
+  "ask": {
+    "text": "完全燃焼に必要な最少の空気量の大小関係として、正しいものを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問12。完全燃焼に必要な空気。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次に示す可燃性ガスを完全燃焼させるために必要な最少の空気量の大小関係として、正しいものはどれか。ただし、可燃性ガス及び空気は標準状態、温度0度、圧力0.1メガパスカル、にあるものとする。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エー、水素10立方メートルビー、メタン2立方メートルシー、プロパン1.5立方メートル。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。必要な空気量は、エー がビー がシーの順に多い。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。必要な空気量は、エー がシー がビーの順に多い。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。必要な空気量は、ビー がエー がシーの順に多い。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。必要な空気量は、ビー がシー がエーの順に多い。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。必要な空気量は、シー がエー がビーの順に多い。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "完全燃焼に必要な最少の空気量の大小関係として、正しいものを一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": null,
+      "say": "正解は、5番。必要な空気量は、シー がエー がビーの順に多いです。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "cov-reason-basis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "完全燃焼は、燃料が十分な酸素と反応して燃えきることです。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "cov-reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、必要な空気量は、シー がエー がビーの順に多いという記述です。必要酸素量7.5大なり5大なり4立方メートルなのでシー大なりエー大なりビー。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "cov-reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、必要な空気量は、エー がビー がシーの順に多いという記述です。エーよりシーの必要酸素量が大きく、ビーはシーより小さい。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "cov-reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、必要な空気量は、エー がシー がビーの順に多いという記述です。シーイコール7.5立方メートルがエーイコール5立方メートルを上回る。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "cov-reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、必要な空気量は、ビー がエー がシーの順に多いという記述です。ビーイコール4立方メートルはエーイコール5立方メートルより小さい。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "cov-reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、必要な空気量は、ビー がシー がエーの順に多いという記述です。ビーイコール4立方メートルはエーとシーの両方より小さい。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "cov-summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "完全燃焼に必要な酸素を先に求めれば、空気量の大小を比較できます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "A ＞ B ＞ C",
+      "error_span": "A ＞ B ＞ C",
+      "reason_mode": "brief",
+      "covered_by": [
+        "cov-reason-1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "A ＞ C ＞ B",
+      "error_span": "A ＞ C ＞ B",
+      "reason_mode": "brief",
+      "covered_by": [
+        "cov-reason-2"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "B ＞ A ＞ C",
+      "error_span": "B ＞ A ＞ C",
+      "reason_mode": "brief",
+      "covered_by": [
+        "cov-reason-3"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "B ＞ C ＞ A",
+      "error_span": "B ＞ C ＞ A",
+      "reason_mode": "brief",
+      "covered_by": [
+        "cov-reason-4"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "C ＞ A ＞ B",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "cov-reason-5"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "=",
+      "meaning": "式・表記の記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": ">",
+      "meaning": "式・表記の記号",
+      "reading": "大なり"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字・変数",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字・変数",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字・変数",
+      "reading": "シー"
+    },
+    {
+      "literal": "MPa",
+      "meaning": "単位",
+      "reading": "メガパスカル"
+    },
+    {
+      "literal": "m³",
+      "meaning": "単位",
+      "reading": "立方メートル"
+    },
+    {
+      "literal": "℃",
+      "meaning": "単位",
+      "reading": "度"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "cov-reason-5",
+        "cov-summary"
+      ],
+      "kind": "table",
+      "title": "完全燃焼に必要な空気",
+      "rows": [
+        [
+          "判断の基準",
+          "完全燃焼"
+        ],
+        [
+          "該当する記述",
+          "C ＞ A ＞ B"
+        ]
+      ],
+      "caption": "設問の条件と照合"
+    }
+  ]
+}
