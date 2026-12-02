@@ -36,7 +36,7 @@
     ]
   },
   "ask": {
-    "text": "歯科用コーンビームCT で判断できる偶発症はどれか。 2 つ選べ。",
+    "text": "歯科用コーンビームCT で判断できる偶発症はどれか。 2つ選べ。",
     "direction": "other",
     "selection": "all"
   },
@@ -55,8 +55,10 @@
       "id": "q70.02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "歯科用コーンビームCT で判断できる偶発症はどれか。2 つ選べ。",
-      "transform_codes": [],
+      "say": "歯科用コーンビームシーティー で判断できる偶発症はどれか。2 つ選べ。",
+      "transform_codes": [
+        "label"
+      ],
       "choice_label": null
     },
     {
@@ -128,7 +130,7 @@
       "id": "q70.08",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "歯科用コーンビームCT で判断できる偶発症はどれか。 2 つ選べ。",
+      "say": "歯科用コーンビームシーティー で判断できる偶発症はどれか。 2つ選べ。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +172,7 @@
       "id": "q70.12",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー番は、器具の誤飲という内容でした。誤飲した器具は口腔外の消化管へ移動し得るため、歯科用CBCTの対象範囲ではない。",
+      "say": "エー番は、器具の誤飲という内容でした。誤飲した器具は口腔外の消化管へ移動し得るため、歯科用シービーシーティーの対象範囲ではない。",
       "transform_codes": [
         "oral_reference",
         "oral_syntax"
@@ -181,7 +183,7 @@
       "id": "q70.13",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディー番は、口腔軟組織の化学的損傷という内容でした。軟組織の化学的損傷はCBCTの硬組織画像から判断しにくい。",
+      "say": "ディー番は、口腔軟組織の化学的損傷という内容でした。軟組織の化学的損傷はシービーシーティーの硬組織画像から判断しにくい。",
       "transform_codes": [
         "oral_reference",
         "oral_syntax"
@@ -192,7 +194,7 @@
       "id": "q70.14",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イー番は、根管清掃剤の根尖孔外溢出という内容でした。根管清掃剤の根尖孔外溢出は液体で、CBCTで直接判断する対象ではない。",
+      "say": "イー番は、根管清掃剤の根尖孔外溢出という内容でした。根管清掃剤の根尖孔外溢出は液体で、シービーシーティーで直接判断する対象ではない。",
       "transform_codes": [
         "oral_reference",
         "oral_syntax"
@@ -203,7 +205,7 @@
       "id": "q70.15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "CBCTは硬組織・高吸収物の三次元位置を評価できる。",
+      "say": "シービーシーティーは硬組織・高吸収物の三次元位置を評価できる。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -286,6 +288,43 @@
         "q70.12": 2,
         "q70.13": 3
       }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "CBCT",
+      "meaning": "円すい状のエックス線で立体画像を撮る検査",
+      "reading": "シービーシーティー"
+    },
+    {
+      "literal": "CT",
+      "meaning": "エックス線で体の断面を見る検査",
+      "reading": "シーティー"
+    },
+    {
+      "literal": "a",
+      "meaning": "選択肢または本文中の識別記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "選択肢または本文中の識別記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "選択肢または本文中の識別記号",
+      "reading": "シー"
+    },
+    {
+      "literal": "d",
+      "meaning": "選択肢または本文中の識別記号",
+      "reading": "ディー"
+    },
+    {
+      "literal": "e",
+      "meaning": "選択肢または本文中の識別記号",
+      "reading": "イー"
     }
   ]
 }
