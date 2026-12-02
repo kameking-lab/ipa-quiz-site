@@ -1,0 +1,175 @@
+{
+  "question_id": "zenkou-joho-2025-early-joho-level2-q02-04",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/74joho_kekka.pdf#page=38",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/74joho_kekka.pdf#page=61"
+  },
+  "original": {
+    "prompt": "図の論理回路の真理値表を完成させなさい。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "① 0\n② 0\n③ 0\n④ 1\n⑤ 0\n⑥ 1\n⑦ 1\n⑧ 0"
+  },
+  "ask": {
+    "text": "入力の4通りについて、出力シーの空欄1から4と、エスの空欄5から8を埋めなさい。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q4.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。論理回路の入力と出力。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.02",
+      "role": "figure_notice",
+      "source_ref": "f1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図の論理回路の真理値表を完成させなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.04",
+      "role": "figure_overview",
+      "source_ref": "f1",
+      "say": "左から入力エーとビーが入り、上の出力がシー、下の出力がエスです。表では、入力のエーとビーが上からゼロゼロ、ゼロイチ、イチゼロ、イチイチです。出力シーは上から空欄1から4、エスは空欄5から8です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "入力の4通りについて、出力シーの空欄1から4と、エスの空欄5から8を埋めなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.06",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "公式の解答です。シーは上から、ゼロ、ゼロ、ゼロ、1。エスは上から、ゼロ、1、1、ゼロです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.07",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "上の回路は論理積です。2本とも1のときだけ1を出すので、シーは最後の行だけ1です。下の回路では、エーを反転してビーと比べる枝と、ビーを反転してエーと比べる枝があります。反転とはゼロと1を入れ替えることです。どちらかの枝が1なら、エスは1になります。つまり入力が異なるゼロイチとイチゼロの行が1です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "それぞれの出力線を別にたどり、1になる入力の組合せを探します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "入力の一方",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "入力の一方",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "上側の出力",
+      "reading": "シー"
+    },
+    {
+      "literal": "S",
+      "meaning": "下側の出力",
+      "reading": "エス"
+    }
+  ],
+  "figures": [
+    {
+      "id": "f1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": null
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "public/images/questions/zenkou-joho/74-joho-level2-p38-08.webp"
+    }
+  ],
+  "figure_regions": [
+    [
+      0.02,
+      0.04,
+      0.52,
+      0.92
+    ],
+    [
+      0.55,
+      0.04,
+      0.99,
+      0.94
+    ]
+  ],
+  "visuals": [
+    {
+      "after_segment": "q4.07",
+      "kind": "table",
+      "title": "論理回路の入力と出力",
+      "rows": [
+        [
+          "A B",
+          "C S"
+        ],
+        [
+          "00 / 01",
+          "00 / 01"
+        ],
+        [
+          "10 / 11",
+          "01 / 10"
+        ]
+      ],
+      "progressive": true,
+      "caption": "それぞれの出力線を別にたどり、1になる入力の組合せを探します"
+    }
+  ]
+}

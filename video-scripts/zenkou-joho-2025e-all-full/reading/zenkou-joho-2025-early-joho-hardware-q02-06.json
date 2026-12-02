@@ -1,0 +1,179 @@
+{
+  "question_id": "zenkou-joho-2025-early-joho-hardware-q02-06",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/74joho_kekka.pdf#page=22",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/74joho_kekka.pdf#page=59"
+  },
+  "original": {
+    "prompt": "コンパレータは入力電圧Vᵢₙ＋がVᵢₙ－より高いとき1、以下のとき0を出力する。図のVₐの値によってA、B、Cへ出力される論理の真理値表を完成させなさい。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "| Vₐの範囲 | A | B | C | D | E |\n|---|---|---|---|---|---|\n| Vₐ≦V₁ | 0 | 0 | 0 | 0 | 0 |\n| V₁＜Vₐ≦V₂ | 0 | 0 | 1 | 0 | 1 |\n| V₂＜Vₐ≦V₃ | 0 | 1 | 1 | 1 | 0 |\n| V₃＜Vₐ | 1 | 1 | 1 | 1 | 1 |"
+  },
+  "ask": {
+    "text": "入力電圧の4つの範囲ごとに、比較器の出力をエー、ビー、シーの順で求めなさい。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q6.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。入力電圧と比較器。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.02",
+      "role": "figure_notice",
+      "source_ref": "f1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "コンパレータは、プラス入力の電圧がマイナス入力の電圧より高いとき1、以下のとき0を出します。入力電圧ブイエーの範囲ごとに、エー、ビー、シーの出力を表に書きなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.04",
+      "role": "figure_overview",
+      "source_ref": "f1",
+      "say": "回路の上、中、下の比較器は、同じ入力電圧をブイ3、ブイ2、ブイ1と比べます。表の1行目はブイ1以下、2行目はブイ1より高くブイ2以下です。3行目はブイ2より高くブイ3以下、4行目はブイ3より高い範囲です。それぞれの行で、表のディー、イーにはゼロゼロ、ゼロイチ、イチゼロ、イチイチが入っています。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "入力電圧の4つの範囲ごとに、比較器の出力をエー、ビー、シーの順で求めなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.06",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "公式の解答です。上から、ゼロゼロゼロ、ゼロゼロイチ、ゼロイチイチ、イチイチイチです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.07",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "しきい値は、出力が切り替わる境目の値です。エーは最も高いブイ3、ビーはブイ2、シーは最も低いブイ1と比べます。入力がブイ1以下なら全部ゼロです。ブイ1を超えると、まずシーだけが1になります。ブイ2も超えるとビーも1になります。ブイ3を超えると、残りのエーが1になります。同じ値なら超えていないので、その比較器の出力はゼロです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "比較器は、基準を超えたときに1、基準と同じか低いときに0を出します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "symbols": [
+    {
+      "literal": "Vₐ",
+      "meaning": "比較する入力電圧",
+      "reading": "ブイエー"
+    },
+    {
+      "literal": "V₁",
+      "meaning": "電圧を比べる基準",
+      "reading": "ブイ1"
+    },
+    {
+      "literal": "V₂",
+      "meaning": "電圧を比べる基準",
+      "reading": "ブイ2"
+    },
+    {
+      "literal": "V₃",
+      "meaning": "電圧を比べる基準",
+      "reading": "ブイ3"
+    }
+  ],
+  "figures": [
+    {
+      "id": "f1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": null
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "public/images/questions/zenkou-joho/74-joho-hardware-p22-01.webp"
+    }
+  ],
+  "figure_regions": [
+    [
+      0.28,
+      0.02,
+      0.67,
+      0.55
+    ],
+    [
+      0.2,
+      0.67,
+      0.71,
+      0.99
+    ]
+  ],
+  "visuals": [
+    {
+      "after_segment": "q6.07",
+      "kind": "table",
+      "title": "入力電圧と比較器",
+      "rows": [
+        [
+          "Vₐ ≤ V₁",
+          "A B C = 0 0 0"
+        ],
+        [
+          "V₁ < Vₐ ≤ V₂",
+          "A B C = 0 0 1"
+        ],
+        [
+          "V₂ < Vₐ ≤ V₃",
+          "A B C = 0 1 1"
+        ],
+        [
+          "V₃ < Vₐ",
+          "A B C = 1 1 1"
+        ]
+      ],
+      "progressive": true,
+      "caption": "比較器は、基準を超えたときに1、基準と同じか低いときに0を出します"
+    }
+  ]
+}
