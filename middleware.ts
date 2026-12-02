@@ -145,7 +145,7 @@ export function middleware(req: NextRequest) {
   if (archive === 410) return gone();
   if (archive) {
     const url = new URL(req.url);
-    url.pathname = archive;
+    url.pathname = topicRedirectForPath(archive) ?? archive;
     return NextResponse.redirect(url, 301);
   }
 
