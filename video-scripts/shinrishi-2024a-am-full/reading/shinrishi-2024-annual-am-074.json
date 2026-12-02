@@ -38,7 +38,7 @@
     ]
   },
   "ask": {
-    "text": "この時点で、地域包括支援センターのエーへの支援として、適切なものを2つ選べ。",
+    "text": "認知症で、世話をしていた夫を亡くし独居となった女性に、地域包括支援センターが行う適切な支援を2つ選べ。",
     "direction": "correct",
     "selection": "all"
   },
@@ -57,7 +57,7 @@
       "id": "q74.02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "80 歳の女性エー、自宅で一人暮らし。エーは、Alzheimer 型認知症と診断されている。先日、エーの日常生活の世話をしていた夫ビーが、急性心筋梗塞で亡くなった。このことを受け、エーを担当する居宅介護支援事業所のケアマネージャーシーから、地域包括支援センターに連携の依頼があった。シーによると、エーは、3年前に要介護認定を受け、訪問看護とデイサービスの利用を開始した。その後も、エーの認知機能は徐々に低下し、1年前には、一人で買い物や金銭の管理をすることが困難な状態になった。最近は、食事や服の着替えについてもビーの介助が必要であった。ビーが亡くなった現在、エーに存命の親族はいない。",
+      "say": "80 歳の女性エー、自宅で一人暮らし。エーは、アルツハイマー 型認知症と診断されている。先日、エーの日常生活の世話をしていた夫ビーが、急性心筋梗塞で亡くなった。このことを受け、エーを担当する居宅介護支援事業所のケアマネージャーシーから、地域包括支援センターに連携の依頼があった。シーによると、エーは、3年前に要介護認定を受け、訪問看護とデイサービスの利用を開始した。その後も、エーの認知機能は徐々に低下し、1年前には、一人で買い物や金銭の管理をすることが困難な状態になった。最近は、食事や服の着替えについてもビーの介助が必要であった。ビーが亡くなった現在、エーに存命の親族はいない。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -148,7 +148,7 @@
       "id": "q74.09",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "この時点で、地域包括支援センターのエーへの支援として、適切なものを2つ選べ。",
+      "say": "認知症で、世話をしていた夫を亡くし独居となった女性に、地域包括支援センターが行う適切な支援を2つ選べ。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -197,6 +197,17 @@
       "choice_label": "3"
     },
     {
+      "id": "q74.15",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "1番の自立支援医療の申請、4番の介護予防サービス計画の作成、5番の認知症初期集中支援チームとの連携は、今の条件に当てはまりません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
       "id": "q74.14",
       "role": "summary",
       "source_ref": "prompt",
@@ -214,7 +225,7 @@
       "judgement_span": "自立支援医療の申請",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q74.12"
+      "covered_by": "q74.15"
     },
     {
       "choice_label": "2",
@@ -238,7 +249,7 @@
       "judgement_span": "介護予防サービス計画の作成",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q74.12"
+      "covered_by": "q74.15"
     },
     {
       "choice_label": "5",
@@ -246,7 +257,7 @@
       "judgement_span": "認知症初期集中支援チームとの連携",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q74.12"
+      "covered_by": "q74.15"
     }
   ],
   "visuals": [
@@ -277,6 +288,28 @@
     {
       "claim": "設問と解説の参照資料",
       "source": "https://guardianship.mhlw.go.jp/organization/welfare/"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "選択肢または本文中の識別記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "選択肢または本文中の識別記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "選択肢または本文中の識別記号",
+      "reading": "シー"
+    },
+    {
+      "literal": "Alzheimer",
+      "meaning": "認知症の病型の名称",
+      "reading": "アルツハイマー"
     }
   ]
 }

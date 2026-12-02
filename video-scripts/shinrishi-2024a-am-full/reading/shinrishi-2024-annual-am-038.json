@@ -33,7 +33,7 @@
     "answer_official_label": "5"
   },
   "ask": {
-    "text": "心理支援と評価について、不適切ものを1つ選べ。",
+    "text": "心理支援と評価について、不適切なものを1つ選べ。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -129,7 +129,7 @@
       "id": "q38.08",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "心理支援と評価について、不適切ものを1つ選べ。",
+      "say": "心理支援と評価について、不適切なものを1つ選べ。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -139,7 +139,7 @@
       "id": "q38.09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は、5番、パーソナル・コンストラクト。",
+      "say": "不適切ものとして選ぶ答えは、5番、パーソナル・コンストラクト。",
       "transform_codes": [
         "label"
       ],
@@ -149,12 +149,23 @@
       "id": "q38.10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、パーソナル・コンストラクトという内容でした。パーソナル・コンストラクトはKellyの理論に基づく概念です。この設問では、Rogersの純粋性や、体験過程・フェルトセンスなど、傾聴に関係する概念と区別します。",
+      "say": "5番は、パーソナル・コンストラクトという内容でした。パーソナル・コンストラクトはKellyの理論に基づく概念です。この設問では、ロジャーズの純粋性や、体験過程・フェルトセンスなど、傾聴に関係する概念と区別します。",
       "transform_codes": [
         "oral_reference",
         "oral_syntax"
       ],
       "choice_label": "5"
+    },
+    {
+      "id": "q38.12",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "1番の純粋性、2番の体験過程、3番の深い関係性、4番のフェルトセンスは、今の条件に当てはまりません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
     },
     {
       "id": "q38.11",
@@ -174,7 +185,7 @@
       "judgement_span": "純粋性",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q38.10"
+      "covered_by": "q38.12"
     },
     {
       "choice_label": "2",
@@ -182,7 +193,7 @@
       "judgement_span": "体験過程",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q38.10"
+      "covered_by": "q38.12"
     },
     {
       "choice_label": "3",
@@ -190,7 +201,7 @@
       "judgement_span": "深い関係性",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q38.10"
+      "covered_by": "q38.12"
     },
     {
       "choice_label": "4",
@@ -198,7 +209,7 @@
       "judgement_span": "フェルトセンス",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q38.10"
+      "covered_by": "q38.12"
     },
     {
       "choice_label": "5",
@@ -222,6 +233,13 @@
           "パーソナル・コンストラクトはKellyの理論に基づく概念です"
         ]
       ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Rogers",
+      "meaning": "心理療法を研究した人の姓",
+      "reading": "ロジャーズ"
     }
   ]
 }

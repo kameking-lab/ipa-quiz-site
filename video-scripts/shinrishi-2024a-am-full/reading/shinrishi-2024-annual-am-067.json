@@ -119,7 +119,7 @@
       "id": "q67.07",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。Lewy 小体型認知症。",
+      "say": "4番。レビー 小体型認知症。",
       "transform_codes": [
         "label",
         "format",
@@ -133,7 +133,7 @@
       "id": "q67.08",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。Alzheimer 型認知症。",
+      "say": "5番。アルツハイマー 型認知症。",
       "transform_codes": [
         "label",
         "format",
@@ -175,6 +175,17 @@
       "choice_label": "3"
     },
     {
+      "id": "q67.13",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "1番のうつ病、2番のせん妄、4番のレビー 小体型認知症、5番のアルツハイマー 型認知症は、今の条件に当てはまりません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
       "id": "q67.12",
       "role": "summary",
       "source_ref": "prompt",
@@ -192,7 +203,7 @@
       "judgement_span": "うつ病",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q67.11"
+      "covered_by": "q67.13"
     },
     {
       "choice_label": "2",
@@ -200,7 +211,7 @@
       "judgement_span": "せん妄",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q67.11"
+      "covered_by": "q67.13"
     },
     {
       "choice_label": "3",
@@ -216,7 +227,7 @@
       "judgement_span": "Lewy 小体型認知症",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q67.11"
+      "covered_by": "q67.13"
     },
     {
       "choice_label": "5",
@@ -224,7 +235,7 @@
       "judgement_span": "Alzheimer 型認知症",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q67.11"
+      "covered_by": "q67.13"
     }
   ],
   "visuals": [
@@ -240,6 +251,28 @@
           "一時的に反応が途絶えることや、口をもぐもぐさせる反復動作、発作時の記憶がない点が手掛かりです"
         ]
       ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "選択肢または本文中の識別記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "選択肢または本文中の識別記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "Alzheimer",
+      "meaning": "認知症の病型の名称",
+      "reading": "アルツハイマー"
+    },
+    {
+      "literal": "Lewy",
+      "meaning": "神経細胞に見られる構造の名称",
+      "reading": "レビー"
     }
   ]
 }

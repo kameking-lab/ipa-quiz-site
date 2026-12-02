@@ -1,7 +1,7 @@
 {
   "unitId": "shinrishi-2024a-am-full",
   "status": "PASS",
-  "scope": "作成済み台本の機械検査",
+  "scope": "R5 台本の構造と A4 の発話・参照の機械検査",
   "sourceRevision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
   "questionCount": 77,
   "writtenCount": 77,
@@ -15,11 +15,69 @@
   "checks": [
     "必須項目・読み上げ順・空の発話",
     "問題文・条件・公式順の全選択肢に対する source_ref",
-    "音読に残る書式・演算記号",
-    "対応する公式正答・正解発表と選択肢の判定",
-    "題名と問いの書式および長さ",
-    "図の案内・読み上げ概要・図の参照先",
+    "公式正答・原文・出典の同一性と、読み上げの正答ラベル・選択肢の判定",
+    "題名と問いの長さ、全選択設問で正答数を先出ししていないこと",
+    "全選択肢の explanations と covered_by の対応",
+    "図の案内・概要・画像参照の存在",
     "解説スライドのセグメント参照と計算条件の固定表示"
   ],
-  "warnings": []
+  "warnings": [
+    {
+      "code": "a4_reading_symbols",
+      "description": "英語の固有名・専門語・式の音読候補。表記だけでは読みの正誤を判定できない箇所",
+      "questionIds": [
+        "shinrishi-2024-annual-am-004",
+        "shinrishi-2024-annual-am-006",
+        "shinrishi-2024-annual-am-008",
+        "shinrishi-2024-annual-am-015",
+        "shinrishi-2024-annual-am-016",
+        "shinrishi-2024-annual-am-018",
+        "shinrishi-2024-annual-am-025",
+        "shinrishi-2024-annual-am-030",
+        "shinrishi-2024-annual-am-031",
+        "shinrishi-2024-annual-am-033",
+        "shinrishi-2024-annual-am-036",
+        "shinrishi-2024-annual-am-038",
+        "shinrishi-2024-annual-am-042",
+        "shinrishi-2024-annual-am-044",
+        "shinrishi-2024-annual-am-048",
+        "shinrishi-2024-annual-am-060",
+        "shinrishi-2024-annual-am-061",
+        "shinrishi-2024-annual-am-062",
+        "shinrishi-2024-annual-am-063",
+        "shinrishi-2024-annual-am-077"
+      ]
+    },
+    {
+      "code": "a4_shared_reason",
+      "description": "共通発話は参照できるが、各選択肢の要点と判断理由を個別に確認する箇所",
+      "questionIds": [
+        "shinrishi-2024-annual-am-021",
+        "shinrishi-2024-annual-am-040",
+        "shinrishi-2024-annual-am-041",
+        "shinrishi-2024-annual-am-043",
+        "shinrishi-2024-annual-am-047",
+        "shinrishi-2024-annual-am-048",
+        "shinrishi-2024-annual-am-051",
+        "shinrishi-2024-annual-am-058",
+        "shinrishi-2024-annual-am-061",
+        "shinrishi-2024-annual-am-071",
+        "shinrishi-2024-annual-am-072",
+        "shinrishi-2024-annual-am-073",
+        "shinrishi-2024-annual-am-076",
+        "shinrishi-2024-annual-am-077"
+      ]
+    }
+  ],
+  "a4": {
+    "checkedAt": "2026-12-02",
+    "checkedCount": 77,
+    "updatedCount": 74,
+    "askUpdatedCount": 24,
+    "choiceCoverageUpdatedCount": 63,
+    "symbolsUpdatedCount": 35,
+    "figureOverviewUpdatedCount": 0,
+    "calculationCheckedCount": 0,
+    "calculationVisualUpdatedCount": 0
+  }
 }
