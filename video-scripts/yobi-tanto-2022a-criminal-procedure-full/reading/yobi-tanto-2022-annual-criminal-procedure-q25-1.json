@@ -22,8 +22,8 @@
     "answer_official_label": "1"
   },
   "ask": {
-    "text": "刑事訴訟法について、誤っているものを1つ選んでください。",
-    "direction": "incorrect",
+    "text": "アの記述が正しい場合は1番、誤っている場合は2番を選んでください。",
+    "direction": "other",
     "selection": "one"
   },
   "segments": [
@@ -81,7 +81,7 @@
       "id": "q25.c05",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "刑事訴訟法について、誤っているものを1つ選んでください。",
+      "say": "アの記述が正しい場合は1番、誤っている場合は2番を選んでください。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -92,7 +92,7 @@
       "id": "q25.c06",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番、正しいです。",
+      "say": "正解は1番です。記述は正しいと判断します。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -104,7 +104,7 @@
       "id": "q25.c07",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "この記述の論点は、正しい。アイが虚偽防止だけを根拠とすると、内容が真実と確認された自白を排除できないのではないかという批判が成り立つ。",
+      "say": "1番は「正しい」です。アの記述は正しいと判断します。アイが虚偽防止だけを根拠とすると、内容が真実と確認された自白を排除できないのではないかという批判が成り立つ。",
       "transform_codes": [
         "label",
         "format",
@@ -117,7 +117,7 @@
       "id": "q25.c08",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番の内容は、誤っている。この判定は当てはまりません。アイが虚偽防止だけを根拠とすると、内容が真実と確認された自白を排除できないのではないかという批判が成り立つ。",
+      "say": "2番は「誤っている」です。アの記述は正しいと判断するので、2番は選びません。この判定は当てはまりません。アイが虚偽防止だけを根拠とすると、内容が真実と確認された自白を排除できないのではないかという批判が成り立つ。",
       "transform_codes": [
         "label",
         "format",
@@ -146,7 +146,7 @@
       "judgement_span": "正しい",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "q25.c07"
     },
     {
       "choice_label": "2",
@@ -154,7 +154,7 @@
       "judgement_span": "誤っている",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "q25.c08"
     }
   ],
   "visuals": [
