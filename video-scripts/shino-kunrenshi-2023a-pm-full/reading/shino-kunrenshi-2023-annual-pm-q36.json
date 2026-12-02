@@ -155,7 +155,7 @@
       "id": "q36.10",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "計算の条件です。問題文の値は、1.0。logMARは最小視角MARの常用対数である。ログマーイコール1.0ならMARイコール10の1乗イコール10分となる。",
+      "say": "ログマーは、最小視角を分で表した値が10の何乗かを示す尺度です。最小視角は、細かい切れ目を見分けられる限界の角度です。条件はログマーがプラス1.0です。10の1乗に戻すと、最小視角は10分です。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -221,7 +221,7 @@
       "id": "q36.16",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "logMARは最小視角MARの常用対数です。",
+      "say": "ログマーから最小視角に戻るときは、10を底として、ログマーの値を指数にします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -279,18 +279,18 @@
       "title": "logMAR 値が +1.0",
       "rows": [
         [
-          "手順1",
-          "logMARは最小視角MARの常用対数である"
+          "定義",
+          "logMAR ＝ log₁₀(最小視角/分)"
         ],
         [
-          "手順2",
-          "logMAR=1.0ならMAR=10の1乗=10分となる"
+          "最小視角",
+          "10¹ ＝ 10分"
         ]
       ],
       "pinned_numbers": [
         [
-          "問題文の値",
-          "1.0"
+          "logMAR",
+          "＋1.0"
         ]
       ],
       "progressive": true
@@ -300,6 +300,13 @@
     {
       "claim": "設問と解説の参照資料",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp240424-10.html"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "logMAR",
+      "meaning": "最小視角を対数で表す尺度",
+      "reading": "ログマー"
     }
   ]
 }
