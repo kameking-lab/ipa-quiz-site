@@ -5615,21 +5615,22 @@
     ]
   },
   "pol10": {
-    "checked_at": "2026-12-02T16:10:10+09:00",
+    "checked_at": "2026-12-02T16:17:41+09:00",
     "baseline": "4cc0bb98f0ddd3907d0405919a360535a2b98365",
     "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
     "brief_revision": "3753a63d66e8482d3261a6119d2c5125d49aecb4",
     "checked_questions": 60,
-    "changed_questions": 6,
+    "changed_questions": 7,
     "held_questions": 0,
     "mechanical_status": "PASS",
     "checks": [
       "manifestの問IDと台本の対応、本文と選択肢の発話参照、発話IDと必須ロール",
-      "公式本文・公式正答、正解発表、スライド、変更対象外の発話をaud10と照合",
-      "説明対象の肢とcovered_byの発話参照、問い直しの字数と文頭の断片"
+      "公式本文・公式正答、表示用の問い、正解発表、スライドと全セグメントのID・参照・変更対象外の発話をaud10と照合",
+      "説明対象の肢とcovered_byの発話参照、読み上げの問いの字数と文頭の断片、変更した発話に残る英字と演算記号"
     ],
     "limitations": [
-      "正答の出典はaud10の記録を参照。",
+      "正答の根拠はaud10の照合記録を参照した。",
+      "問いと解説の読み合わせは、修正箇所と機械検査で抽出した候補を対象とした。",
       "音声合成・ASR・描画検査は未実施。"
     ],
     "results": [
@@ -5816,7 +5817,10 @@
       {
         "question_id": "amateur1-2026-november-houki-q7",
         "status": "PASS",
-        "sha256": "51ca23732874e7116cae2f28270cab9b0372de7ba833ea3a16c2ff79e822007b"
+        "sha256": "522f110c968dcddd32e6f0701d19888f9803baf5edb43600a9efc17d9bc7daa8",
+        "changes": [
+          "choice_recap"
+        ]
       },
       {
         "question_id": "amateur1-2026-november-houki-q8",
@@ -5851,7 +5855,7 @@
       {
         "question_id": "amateur1-2026-november-houki-q13",
         "status": "PASS",
-        "sha256": "dbc2b189cc72c89da2955868ee2a07261507878140f6f1eaa3ed51e2d065f61d",
+        "sha256": "19b91de16d0bc2ebea22e1cb81081955dab8067355bea88694b985f65d245a35",
         "changes": [
           "ask",
           "choice_recap",
@@ -5862,7 +5866,7 @@
       {
         "question_id": "amateur1-2026-november-houki-q14",
         "status": "PASS",
-        "sha256": "fde05cdd4aa69ea77bb777dd97c1c968c5be8a6c93c608d55ce6d32c2e0535ce",
+        "sha256": "d93b5c7f4e9f20f4f90d3dad6be79f01e8ac3392d6449f4cce764c766fe35a0d",
         "changes": [
           "ask",
           "word_break",
@@ -5872,7 +5876,7 @@
       {
         "question_id": "amateur1-2026-november-houki-q15",
         "status": "PASS",
-        "sha256": "4fdb63991f0e6fa506ddfe5586ba271b6160f9dc94419739a674c6a9a4ead663",
+        "sha256": "a934b824d6647f9f43a1b998843235a0422f2ff2120acee618526610fc6dbfb3",
         "changes": [
           "ask",
           "word_break",
@@ -5882,7 +5886,7 @@
       {
         "question_id": "amateur1-2026-november-houki-q16",
         "status": "PASS",
-        "sha256": "2cad090abfaa399b7df7c8cbe2c83934e80717ee95420f656497d48f479d509d",
+        "sha256": "c3183ccae9b6462b6e9f733405ea92e3a161f5117e618cea2fb7bf85811329e4",
         "changes": [
           "ask",
           "word_break",
@@ -5963,6 +5967,13 @@
         "status": "PASS",
         "sha256": "110b4c2cfe8256b103d4b49ac70d967194139d0ae3d35e963d936762e7ccb71e"
       }
-    ]
+    ],
+    "brief_revision_rechecked": "569d9bf9da99777de062a086f2dcea8f5417c4d6",
+    "legacy_unit_checker": {
+      "available": true,
+      "as_written": "PRE_EDIT_TEXT_OR_SYMBOLS_REQUIRED",
+      "comparison_copy": "PASS",
+      "comparison_copy_matches": "askのsayとsymbolsだけをaud10の値に戻した一時コピー"
+    }
   }
 }
