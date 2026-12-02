@@ -30,7 +30,7 @@
     "answer_official_label": "ニ"
   },
   "ask": {
-    "text": "日本産業規格、ジスの検査、品質管理について、含まれないものを一つ選んでください。",
+    "text": "JISの総合信頼性の用語に含まれないものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -109,7 +109,7 @@
       "id": "ask",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "日本産業規格、ジスの検査、品質管理について、含まれないものを一つ選んでください。",
+      "say": "ジスの総合信頼性の用語に含まれないものを1つ選んでください。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -130,7 +130,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "選択肢ニは「稼働率」でした。この設問の規格における用語に含まれないものとして、稼働率が公式正答です。",
+      "say": "ニは稼働率でした。稼働率は、決めた時間のうち、機械が動いていた時間の割合です。問われた総合信頼性の用語から外れます。故障するまでの性質や故障の起こりやすさ、直しやすさを表す用語を見分けます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -174,7 +174,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "この設問の規格における用語に含まれないものとして、稼働率が公式正答です。",
+      "say": "故障の起こり方や直しやすさを表す語か、実際に動いた時間の割合を表す語かを考えます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -214,6 +214,13 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "JIS",
+      "meaning": "日本産業規格",
+      "reading": "ジス"
     }
   ]
 }
