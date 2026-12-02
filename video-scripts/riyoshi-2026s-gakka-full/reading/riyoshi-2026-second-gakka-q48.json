@@ -29,7 +29,7 @@
     "answer_official_label": "1"
   },
   "ask": {
-    "text": "アウトサイドグラデーションのカットラインを1つ選びなさい。",
+    "text": "髪を水平に引き出した4つの図で、アウトサイドグラデーションのカットラインを1つ選びなさい。",
     "direction": "other",
     "selection": "one"
   },
@@ -130,7 +130,7 @@
       "id": "ask",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "アウトサイドグラデーションのカットラインを1つ選びなさい。",
+      "say": "髪を水平に引き出した4つの図で、アウトサイドグラデーションのカットラインを1つ選びなさい。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -153,7 +153,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": null,
-      "say": "1番は、髪を水平に引き出した線と切る線の間の角が45度より大きい図です。この設問のアウトサイドグラデーションは、その角度の範囲に当たります。ちょうど45度を示す4番とは区別します。",
+      "say": "1番は、上の水平な線と右のカットラインが作る角が45度より大きい図です。右の切り口は急な斜めで、この形がアウトサイドグラデーションです。2番は90度で、右の線が真下に伸びます。3番と4番は切り口が斜めですが、3番は45度より小さく、4番はちょうど45度です。45度を超える斜めの切り口を選ぶ条件から、どちらも外れます。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "測る2本の線を先に確かめ、45度より大きいかを判断します。",
+      "say": "髪を水平に引き出した線と切る線が作る角を測り、45度と直角を目安に、斜めの傾きを比べます。",
       "transform_codes": [
         "format"
       ],
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "図(2) a = 90°",
       "error_span": "図(2) a = 90°",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "図(3) a < 45°",
       "error_span": "図(3) a < 45°",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "図(4) a = 45°",
       "error_span": "図(4) a = 45°",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     }
   ],
@@ -266,14 +266,22 @@
       "rows": [
         [
           "1番",
-          "45°より大きい"
+          "45°より大きい斜めの切り口"
+        ],
+        [
+          "2番",
+          "90°で垂直な切り口"
+        ],
+        [
+          "3番",
+          "45°より小さい斜めの切り口"
         ],
         [
           "4番",
-          "45°ちょうど"
+          "45°ちょうどの切り口"
         ]
       ],
-      "caption": "アウトサイドグラデーションは1番"
+      "caption": "上の水平線と右のカットラインが作る角"
     }
   ],
   "imageUrls": [
