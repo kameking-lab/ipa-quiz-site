@@ -322,7 +322,7 @@ export const SG_FE_PUBLIC_SET_COMPLETIONS: Record<string, Partial<Question>> = {
   },
   "fe-2025cbt-kamoku-a-q3": {
     "question": "図の木構造は2分探索木である。a～gの値の大小関係として適切なものはどれか。値は重複しない。\n\n〔原図の構造〕根aの左子はb、右子はc。bの左子はd、右子はe。cの左子はf、右子はg。",
-    "explanation": "2分探索木では各節点の左部分木の全値がその節点より小さく、右部分木の全値が大きい。原図を中間順（左→根→右）に読むと d<b<e<a<f<c<g となるためイ。アは根aより左子bを大きく置き、ウはbより右子eを小さく置き、エは根aより右子cを小さく置いているため、原図に反する。",
+    "explanation": "二分探索木では、各節点の左側にある全ての値がその節点より小さく、右側の全ての値は大きくなります。左部分木はd＜b＜e、右部分木はf＜c＜gで、前者の値は全て根aより小さく、後者は全てaより大きくなります。これらをつなげるとイの d＜b＜e＜a＜f＜c＜g です。\n\nアは左の子bを根aより大きく、dをbより大きくしています。ウは右の子cを根aより小さくしています。エはcの右の子gをcより小さくし、左右の大小関係も逆です。",
     "hasImage": false,
     "imageUrls": [],
     "choiceExplanations": {
@@ -516,7 +516,7 @@ export const SG_FE_PUBLIC_SET_COMPLETIONS: Record<string, Partial<Question>> = {
     }
   },
   "fe-2025cbt-kamoku-b-q3": {
-    "explanation": "stackPosは次に格納する位置で、初期値3ならstack[1]=4、stack[2]=3が使用済みである。pushはstack[stackPos]へ書くのでa=stackPos。popは直前の使用済み位置を取り出すため、まずstackPosを1減らしてからstack[stackPos]を読むのでb=stackPos−1。したがってイ。アはpopで未使用側へ進み、ウはpushで既存要素を上書きした上でpopも未使用側へ進む。エはpop方向は正しいがpushで既存要素を上書きする。",
+    "explanation": "stackPosは次の空き位置です。初期状態からpush(7)を呼ぶと、stack[3]に7を書き、stackPosを4に進めます。次にpopを呼ぶと、stackPosを3へ戻し、stack[3]の7を返してその要素を空にします。この動作をするa＝stackPos、b＝stackPos－1のイが正解です。\n\nアはpopで位置を進め、初期状態なら空き要素を読みます。ウはpushで既存の頂上を上書きし、popでも空き側へ進みます。エはpopの位置を正しく戻しますが、pushで既存の頂上を上書きします。",
     "hasImage": false,
     "imageUrls": [],
     "choiceExplanations": {
