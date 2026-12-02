@@ -1,0 +1,177 @@
+{
+  "question_id": "zenkou-joho-2025-early-joho-level3-q02-11",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/74joho_kekka.pdf#page=50",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/74joho_kekka.pdf#page=62"
+  },
+  "original": {
+    "prompt": "次の表中の空欄①〜⑥に当てはまる数値を答えなさい。\n\n| 2進数 | 10進数 | 16進数 |\n|---|---|---|\n|①|②|15|\n|③|44|④|\n|1110 1111|⑤|⑥|",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "① 1 0101\n② 21\n③ 10 1100\n④ 2C\n⑤ 239\n⑥ EF"
+  },
+  "ask": {
+    "text": "15（16進）、44（10進）、1110 1111（2進）を、それぞれ残りの2種類の表記に直しなさい。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q11.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。2進数・10進数・16進数。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "表の空欄1から6に当てはまる数値を答えなさい。列は左から2進数、10進数、16進数です。1行目は2進数が空欄1、10進数が空欄2、16進数がイチゴです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_seconds": 0.6
+    },
+    {
+      "id": "q11.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "2行目は2進数が空欄3、10進数が44、16進数が空欄4です。3行目は2進数がイチイチイチゼロ、イチイチイチイチ、10進数が空欄5、16進数が空欄6です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_seconds": 0.6
+    },
+    {
+      "id": "q11.04",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "16進数の15、10進数の44、2進数のイチイチイチゼロ、イチイチイチイチを、残りの2種類の表記に直しなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.05",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "公式の解答です。空欄1は、イチゼロイチゼロイチ。空欄2は21。空欄3は、イチゼロイチイチゼロゼロ。空欄4は、ニシー。空欄5は239。空欄6は、イーエフです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.06",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "1行目の16進数イチゴは、16が1個と1が5個なので、10進数で21です。16進数の各桁を4ビットに置き換えると、ゼロゼロゼロイチとゼロイチゼロイチです。先頭のゼロを省いてイチゼロイチゼロイチになります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.07",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "2行目の10進数44は、16が2個と余り12です。16進数で12はシーなので、ニシーになります。2とシーを4ビットずつにするとゼロゼロイチゼロとイチイチゼロゼロです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.08",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "3行目の上の4ビットは14でイー、下の4ビットは15でエフです。16が14個で224、そこに15を足すと239です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.09",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "16進数と2進数を行き来するときは、16進数の1桁を2進数の4桁に対応させます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "symbols": [
+    {
+      "literal": "C",
+      "meaning": "16進数で12を表す桁",
+      "reading": "シー"
+    },
+    {
+      "literal": "E",
+      "meaning": "16進数で14を表す桁",
+      "reading": "イー"
+    },
+    {
+      "literal": "F",
+      "meaning": "16進数で15を表す桁",
+      "reading": "エフ"
+    },
+    {
+      "literal": "①〜⑥",
+      "meaning": "表の空欄番号",
+      "reading": "空欄1から6"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q11.06",
+        "q11.07",
+        "q11.08"
+      ],
+      "kind": "calc",
+      "title": "2進数・10進数・16進数",
+      "rows": [
+        [
+          "16進数の15",
+          "1 × 16 + 5 = 21 → 1 0101"
+        ],
+        [
+          "10進数の44",
+          "2 × 16 + 12 = 44 → 2C → 10 1100"
+        ],
+        [
+          "2進数の1110 1111",
+          "EF → 14 × 16 + 15 = 239"
+        ]
+      ],
+      "progressive": true,
+      "caption": "16進数の1桁は2進数の4桁",
+      "pinned_numbers": [
+        [
+          "1行目",
+          "15（16進）"
+        ],
+        [
+          "2行目",
+          "44（10進）"
+        ],
+        [
+          "3行目",
+          "1110 1111（2進）"
+        ]
+      ]
+    }
+  ]
+}
