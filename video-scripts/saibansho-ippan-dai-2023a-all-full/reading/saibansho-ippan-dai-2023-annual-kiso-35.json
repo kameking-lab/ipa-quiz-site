@@ -53,10 +53,11 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "ラテンアメリカに関する次のA~Dの記述のうち、妥当なもののみを全て挙げているものはどれか。Aの記述、ラテンアメリカ諸国のうち、ポルトガル語を公用語としているのはブラジルとチリ、エクアドルである。Bの記述、ラテンアメリカ諸国の宗教人口をみると、ほとんどの国でカトリックよりもプロテスタントの方が多い。Cの記述、アマゾン川は流域面積が世界最大で、長さはナイル川に次ぐ世界第二位である。Dの記述、アルゼンチンの中央部にはパンパと呼ばれる草原が広がっており、牧畜などが行われている。",
+      "say": "ラテンアメリカに関する次のエーからディーの記述のうち、妥当なもののみを全て挙げているものはどれか。エーの記述、ラテンアメリカ諸国のうち、ポルトガル語を公用語としているのはブラジルとチリ、エクアドルである。ビーの記述、ラテンアメリカ諸国の宗教人口をみると、ほとんどの国でカトリックよりもプロテスタントの方が多い。シーの記述、アマゾン川は流域面積が世界最大で、長さはナイル川に次ぐ世界第二位である。ディーの記述、アルゼンチンの中央部にはパンパと呼ばれる草原が広がっており、牧畜などが行われている。",
       "transform_codes": [
         "format",
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -64,7 +65,7 @@
       "id": "s03",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。A、B。",
+      "say": "1番。エー、ビー。",
       "transform_codes": [
         "label",
         "format"
@@ -75,7 +76,7 @@
       "id": "s04",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。A、C。",
+      "say": "2番。エー、シー。",
       "transform_codes": [
         "label",
         "format"
@@ -86,7 +87,7 @@
       "id": "s05",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。B、C。",
+      "say": "3番。ビー、シー。",
       "transform_codes": [
         "label",
         "format"
@@ -97,7 +98,7 @@
       "id": "s06",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。B、D。",
+      "say": "4番。ビー、ディー。",
       "transform_codes": [
         "label",
         "format"
@@ -108,7 +109,7 @@
       "id": "s07",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。C、D。",
+      "say": "5番。シー、ディー。",
       "transform_codes": [
         "label",
         "format"
@@ -119,9 +120,10 @@
       "id": "s08",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "ラテンアメリカに関する次のA~Dの記述のうち、妥当なもののみを全て挙げているものはどれですか。1つ選んでください。",
+      "say": "ラテンアメリカに関する次のエーからディーの記述のうち、妥当なもののみを全て挙げているものはどれですか。1つ選んでください。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -129,7 +131,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。C、Dです。",
+      "say": "正解は5番。シー、ディーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +142,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は「C、D」という内容でした。Cについては、設問の一般的な地理上の整理では、アマゾン川は流域面積が世界最大で、長さはナイル川に次ぐ。Dについては、アルゼンチン中部のパンパは大規模な草原地帯で、牧畜や農業が行われる。",
+      "say": "5番は「シー、ディー」という内容でした。シーについては、設問の一般的な地理上の整理では、アマゾン川は流域面積が世界最大で、長さはナイル川に次ぐ。ディーについては、アルゼンチン中部のパンパは大規模な草原地帯で、牧畜や農業が行われる。",
       "transform_codes": [
         "label",
         "format"
@@ -151,7 +153,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「A、B」という内容でした。Aについては、ブラジルではポルトガル語が公用語だが、チリとエクアドルではスペイン語が主に用いられる。Bについては、ラテンアメリカでは歴史的にカトリックが広く信仰されており、設問時点の多くの国でプロテスタントを上回る。",
+      "say": "1番は「エー、ビー」という内容でした。エーについては、ブラジルではポルトガル語が公用語だが、チリとエクアドルではスペイン語が主に用いられる。ビーについては、ラテンアメリカでは歴史的にカトリックが広く信仰されており、設問時点の多くの国でプロテスタントを上回る。",
       "transform_codes": [
         "label",
         "format"
@@ -162,7 +164,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「A、C」という内容でした。Aについては、ブラジルではポルトガル語が公用語だが、チリとエクアドルではスペイン語が主に用いられる。Dについては、アルゼンチン中部のパンパは大規模な草原地帯で、牧畜や農業が行われる。",
+      "say": "2番は「エー、シー」という内容でした。エーについては、ブラジルではポルトガル語が公用語だが、チリとエクアドルではスペイン語が主に用いられる。ディーについては、アルゼンチン中部のパンパは大規模な草原地帯で、牧畜や農業が行われる。",
       "transform_codes": [
         "label",
         "format"
@@ -173,7 +175,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「B、C」という内容でした。Bについては、ラテンアメリカでは歴史的にカトリックが広く信仰されており、設問時点の多くの国でプロテスタントを上回る。Dについては、アルゼンチン中部のパンパは大規模な草原地帯で、牧畜や農業が行われる。",
+      "say": "3番は「ビー、シー」という内容でした。ビーについては、ラテンアメリカでは歴史的にカトリックが広く信仰されており、設問時点の多くの国でプロテスタントを上回る。ディーについては、アルゼンチン中部のパンパは大規模な草原地帯で、牧畜や農業が行われる。",
       "transform_codes": [
         "label",
         "format"
@@ -184,7 +186,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「B、D」という内容でした。Bについては、ラテンアメリカでは歴史的にカトリックが広く信仰されており、設問時点の多くの国でプロテスタントを上回る。Cについては、設問の一般的な地理上の整理では、アマゾン川は流域面積が世界最大で、長さはナイル川に次ぐ。",
+      "say": "4番は「ビー、ディー」という内容でした。ビーについては、ラテンアメリカでは歴史的にカトリックが広く信仰されており、設問時点の多くの国でプロテスタントを上回る。シーについては、設問の一般的な地理上の整理では、アマゾン川は流域面積が世界最大で、長さはナイル川に次ぐ。",
       "transform_codes": [
         "label",
         "format"
@@ -195,9 +197,10 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "要点は、Cについては、設問の一般的な地理上の整理では、アマゾン川は流域面積が世界最大で、長さはナイル川に次ぐ。",
+      "say": "要点は、シーについては、設問の一般的な地理上の整理では、アマゾン川は流域面積が世界最大で、長さはナイル川に次ぐ。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     }
@@ -209,7 +212,7 @@
       "judgement_span": "Ａ、Ｂ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "2",
@@ -217,7 +220,7 @@
       "judgement_span": "Ａ、Ｃ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "3",
@@ -225,7 +228,7 @@
       "judgement_span": "Ｂ、Ｃ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "4",
@@ -233,7 +236,7 @@
       "judgement_span": "Ｂ、Ｄ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s14"
     },
     {
       "choice_label": "5",
@@ -241,7 +244,7 @@
       "judgement_span": "Ｃ、Ｄ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     }
   ],
   "symbols": [
@@ -264,6 +267,31 @@
       "literal": "D ",
       "meaning": "記述ラベル",
       "reading": "Dの記述、"
+    },
+    {
+      "literal": "~",
+      "meaning": "範囲・数値・数式の記号",
+      "reading": "から"
+    },
+    {
+      "literal": "A",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "D",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ディー"
+    },
+    {
+      "literal": "B",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "シー"
     }
   ]
 }

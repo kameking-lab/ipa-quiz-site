@@ -53,10 +53,11 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "正方形5枚を使って下のA~Lの12種類のピースを作った。これらの中の異なる2枚のピースを使い、図形Mの中に埋め込むことを考える。どのピースも裏返して使ってよいこととするとき、正しくいえるのは次のうちどれか。",
+      "say": "正方形5枚を使って下のエーからエルの12種類のピースを作った。これらの中の異なる2枚のピースを使い、図形エムの中に埋め込むことを考える。どのピースも裏返して使ってよいこととするとき、正しくいえるのは次のうちどれか。",
       "transform_codes": [
         "format",
-        "number_unit"
+        "number_unit",
+        "label"
       ],
       "choice_label": null
     },
@@ -64,7 +65,7 @@
       "id": "s03",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。AからLのピースの中で埋め込みに使えないのは5枚である。",
+      "say": "1番。エーからエルのピースの中で埋め込みに使えないのは5枚である。",
       "transform_codes": [
         "label",
         "format",
@@ -76,7 +77,7 @@
       "id": "s04",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。Cのピースを使う埋め込み方は2通りである。",
+      "say": "2番。シーのピースを使う埋め込み方は2通りである。",
       "transform_codes": [
         "label",
         "format",
@@ -88,7 +89,7 @@
       "id": "s05",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。Dのピースを使う埋め込み方は3通りである。",
+      "say": "3番。ディーのピースを使う埋め込み方は3通りである。",
       "transform_codes": [
         "label",
         "format",
@@ -100,7 +101,7 @@
       "id": "s06",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。Eのピースを使う埋め込み方は4通りである。",
+      "say": "4番。イーのピースを使う埋め込み方は4通りである。",
       "transform_codes": [
         "label",
         "format",
@@ -134,7 +135,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。Cのピースを使う埋め込み方は2通りであるです。",
+      "say": "正解は2番。シーのピースを使う埋め込み方は2通りであるという記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,7 +146,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「Cのピースを使う埋め込み方は2通りである」という内容でした。Mの10マスから、回転、裏返しを含めてCの占める5マスを取り、残りの形を照合します。相方がDとEになる2通りが見つかる。",
+      "say": "2番は「シーのピースを使う埋め込み方は2通りである」という内容でした。エムの10マスから、回転、裏返しを含めてシーの占める5マスを取り、残りの形を照合します。相方がディーとイーになる2通りが見つかる。",
       "transform_codes": [
         "label",
         "format",
@@ -158,7 +159,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「AからLのピースの中で埋め込みに使えないのは5枚である」という内容でした。置ける二つの形を順に照合すると、A、J、K、Lが使えない。使えないのは5枚ではなく4枚となります。",
+      "say": "1番は「エーからエルのピースの中で埋め込みに使えないのは5枚である」という内容でした。置ける二つの形を順に照合すると、エー、ジェー、ケー、エルが使えない。使えないのは5枚ではなく4枚となります。",
       "transform_codes": [
         "label",
         "format",
@@ -171,7 +172,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「Dのピースを使う埋め込み方は3通りである」という内容でした。Dを入れて残る領域がいずれかのピースになるのは、CまたはIを相方にする2通りです。",
+      "say": "3番は「ディーのピースを使う埋め込み方は3通りである」という内容でした。ディーを入れて残る領域がいずれかのピースになるのは、シーまたはアイを相方にする2通りです。",
       "transform_codes": [
         "label",
         "format",
@@ -183,7 +184,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「Eのピースを使う埋め込み方は4通りである」という内容でした。Eと組にできるのはB、C、F、G、Hの5種類で、それぞれ1通りの配置ができます。",
+      "say": "4番は「イーのピースを使う埋め込み方は4通りである」という内容でした。イーと組にできるのはビー、シー、エフ、ジー、エイチの5種類で、それぞれ1通りの配置ができます。",
       "transform_codes": [
         "label",
         "format",
@@ -196,7 +197,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は「埋め込み方は全部で6通りである」という内容でした。埋め込みはBE、CD、CE、DI、EF、EG、EHの7通りです。たとえば長い横棒を作れるBは、Mの最下段に沿うように入る。",
+      "say": "5番は「埋め込み方は全部で6通りである」という内容でした。埋め込みはBE、CD、CE、DI、EF、EG、EHの7通りです。たとえば長い横棒を作れるビーは、エムの最下段に沿うように入る。",
       "transform_codes": [
         "label",
         "format",
@@ -208,9 +209,10 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "Mの10マスから、回転、裏返しを含めてCの占める5マスを取り、残りの形を照合します。",
+      "say": "エムの10マスから、回転、裏返しを含めてシーの占める5マスを取り、残りの形を照合します。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     }
@@ -222,7 +224,7 @@
       "judgement_span": "ＡからＬのピースの中で埋め込みに使えないのは５枚である。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "2",
@@ -230,7 +232,7 @@
       "judgement_span": "Ｃのピースを使う埋め込み方は２通りである。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "3",
@@ -238,7 +240,7 @@
       "judgement_span": "Ｄのピースを使う埋め込み方は３通りである。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "4",
@@ -246,7 +248,7 @@
       "judgement_span": "Ｅのピースを使う埋め込み方は４通りである。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "5",
@@ -254,7 +256,7 @@
       "judgement_span": "埋め込み方は全部で６通りである。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s14"
     }
   ],
   "symbols": [
@@ -262,6 +264,76 @@
       "literal": "・",
       "meaning": "語句の区切り",
       "reading": "、"
+    },
+    {
+      "literal": "~",
+      "meaning": "範囲・数値・数式の記号",
+      "reading": "から"
+    },
+    {
+      "literal": "A",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "L",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エル"
+    },
+    {
+      "literal": "M",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エム"
+    },
+    {
+      "literal": "C",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ディー"
+    },
+    {
+      "literal": "E",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "イー"
+    },
+    {
+      "literal": "J",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ジェー"
+    },
+    {
+      "literal": "K",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ケー"
+    },
+    {
+      "literal": "I",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "アイ"
+    },
+    {
+      "literal": "B",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "F",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エフ"
+    },
+    {
+      "literal": "G",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ジー"
+    },
+    {
+      "literal": "H",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エイチ"
     }
   ],
   "visuals": [

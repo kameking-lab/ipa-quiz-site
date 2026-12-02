@@ -53,10 +53,11 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "A、B、C、Dの4人が前を向いて横一列に立っており、4人のうちの1人だけが帽子をかぶっている。以下は、異なる4人の発言である。ア「私の右隣はBです。」。イ「私の右隣はDです。」。ウ「私の2人左がDです。」。エ「私の左隣の人が帽子をかぶっています。」このとき、確実にいえるのは次のうちどれか。",
+      "say": "エー、ビー、シー、ディーの4人が前を向いて横一列に立っており、4人のうちの1人だけが帽子をかぶっている。以下は、異なる4人の発言である。ア「私の右隣はビーです。」。イ「私の右隣はディーです。」。ウ「私の2人左がディーです。」。エ「私の左隣の人が帽子をかぶっています。」このとき、確実にいえるのは次のうちどれか。",
       "transform_codes": [
         "format",
-        "number_unit"
+        "number_unit",
+        "label"
       ],
       "choice_label": null
     },
@@ -64,7 +65,7 @@
       "id": "s03",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。Aは端にいる。",
+      "say": "1番。エーは端にいる。",
       "transform_codes": [
         "label",
         "format"
@@ -75,7 +76,7 @@
       "id": "s04",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。AとBは隣り合っている。",
+      "say": "2番。エーとビーは隣り合っている。",
       "transform_codes": [
         "label",
         "format"
@@ -86,7 +87,7 @@
       "id": "s05",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。Bは帽子をかぶっていない。",
+      "say": "3番。ビーは帽子をかぶっていない。",
       "transform_codes": [
         "label",
         "format"
@@ -97,7 +98,7 @@
       "id": "s06",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。CとDは隣り合っている。",
+      "say": "4番。シーとディーは隣り合っている。",
       "transform_codes": [
         "label",
         "format"
@@ -108,7 +109,7 @@
       "id": "s07",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。Dは帽子をかぶっている。",
+      "say": "5番。ディーは帽子をかぶっている。",
       "transform_codes": [
         "label",
         "format"
@@ -129,7 +130,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。Bは帽子をかぶっていないです。",
+      "say": "正解は3番。ビーは帽子をかぶっていないです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +141,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「Bは帽子をかぶっていない」という内容でした。右隣がBの人と右隣がDの人、2人左がDの人を別々に置くと、左からCDBA、CDAB、ADCB、ADBCの4通りとなります。残った発言者の左隣にいるのは順にD、C、A、Dなので、Bは帽子をかぶっていない。",
+      "say": "3番は「ビーは帽子をかぶっていない」という内容でした。右隣がビーの人と右隣がディーの人、2人左がディーの人を別々に置くと、左からCDBA、CDAB、ADCB、ADBCの4通りとなります。残った発言者の左隣にいるのは順にディー、シー、エー、ディーなので、ビーは帽子をかぶっていない。",
       "transform_codes": [
         "label",
         "format",
@@ -152,7 +153,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「Aは端にいる」という内容でした。左からC、D、A、Bの並びが成立します。このときAはBが右隣だと言った人なので、端である必要はない。",
+      "say": "1番は「エーは端にいる」という内容でした。左からシー、ディー、エー、ビーの並びが成立します。このときエーはビーが右隣だと言った人なので、端である必要はない。",
       "transform_codes": [
         "label",
         "format",
@@ -164,7 +165,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「AとBは隣り合っている」という内容でした。左からA、D、C、Bの場合、右隣がBと発言する人はCです。AとBは両端に離れている。",
+      "say": "2番は「エーとビーは隣り合っている」という内容でした。左からエー、ディー、シー、ビーの場合、右隣がビーと発言する人はシーです。エーとビーは両端に離れている。",
       "transform_codes": [
         "label",
         "format",
@@ -176,7 +177,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「CとDは隣り合っている」という内容でした。左からA、D、B、Cの並びでは、Cの2人左にDがいる。DとCの間にBがいるため、隣り合うとは限らない。",
+      "say": "4番は「シーとディーは隣り合っている」という内容でした。左からエー、ディー、ビー、シーの並びでは、シーの2人左にディーがいる。ディーとシーの間にビーがいるため、隣り合うとは限らない。",
       "transform_codes": [
         "label",
         "format",
@@ -189,7 +190,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は「Dは帽子をかぶっている」という内容でした。左からC、D、A、Bの並びでは、右隣がBと発言するのはA、右隣がDと発言するのはC、2人左がDと発言するのはBです。残るDの左隣にいるCが帽子をかぶるので、Dとは限らない。",
+      "say": "5番は「ディーは帽子をかぶっている」という内容でした。左からシー、ディー、エー、ビーの並びでは、右隣がビーと発言するのはエー、右隣がディーと発言するのはシー、2人左がディーと発言するのはビーです。残るディーの左隣にいるシーが帽子をかぶるので、ディーとは限らない。",
       "transform_codes": [
         "label",
         "format",
@@ -202,9 +203,10 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "右隣がBの人と右隣がDの人、2人左がDの人を別々に置くと、左からCDBA、CDAB、ADCB、ADBCの4通りとなります。",
+      "say": "右隣がビーの人と右隣がディーの人、2人左がディーの人を別々に置くと、左からCDBA、CDAB、ADCB、ADBCの4通りとなります。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     }
@@ -216,7 +218,7 @@
       "judgement_span": "Ａは端にいる。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "2",
@@ -224,7 +226,7 @@
       "judgement_span": "ＡとＢは隣り合っている。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "3",
@@ -232,7 +234,7 @@
       "judgement_span": "Ｂは帽子をかぶっていない。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "4",
@@ -240,7 +242,7 @@
       "judgement_span": "ＣとＤは隣り合っている。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "5",
@@ -248,7 +250,7 @@
       "judgement_span": "Ｄは帽子をかぶっている。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s14"
     }
   ],
   "symbols": [
@@ -256,6 +258,26 @@
       "literal": "・",
       "meaning": "語句の区切り",
       "reading": "、"
+    },
+    {
+      "literal": "A",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ディー"
     }
   ]
 }

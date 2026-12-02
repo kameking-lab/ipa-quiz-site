@@ -33,7 +33,7 @@
     "answer_official_label": "5"
   },
   "ask": {
-    "text": "判断推理について、条件に当てはまるのはどれですか。1つ選んでください。",
+    "text": "4人を身長、体重、年齢の順に並べます。順位の条件から確実にいえるものを1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -53,11 +53,12 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "A、B、C、Dの4人は、身長も体重も年齢もすべて異なっており、次のア、イのことがわかっている。アの記述、最年長はAであり、最も体重が重いのはBである。イの記述、最年少のCは、Dよりも体重は軽いが身長は高い。4人を身長の高い順、体重の重い順、年齢の高い順にそれぞれ並べたとき、各人の身長、体重、年齢において同じ順位はない、例えば、身長が一番高い者が、体重も一番重いということはない、とすると、正しくいえるのは次のうちどれか。",
+      "say": "エー、ビー、シー、ディーの4人は、身長も体重も年齢もすべて異なっており、次のア、イのことがわかっている。アの記述、最年長はエーであり、最も体重が重いのはビーである。イの記述、最年少のシーは、ディーよりも体重は軽いが身長は高い。4人を身長の高い順、体重の重い順、年齢の高い順にそれぞれ並べたとき、各人の身長、体重、年齢において同じ順位はない、例えば、身長が一番高い者が、体重も一番重いということはない、とすると、正しくいえるのは次のうちどれか。",
       "transform_codes": [
         "format",
         "oral_syntax",
-        "number_unit"
+        "number_unit",
+        "label"
       ],
       "choice_label": null
     },
@@ -65,7 +66,7 @@
       "id": "s03",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。Aは、3番目に身長が高い。",
+      "say": "1番。エーは、3番目に身長が高い。",
       "transform_codes": [
         "label",
         "format",
@@ -77,7 +78,7 @@
       "id": "s04",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。Bは、Dより若い。",
+      "say": "2番。ビーは、ディーより若い。",
       "transform_codes": [
         "label",
         "format"
@@ -88,7 +89,7 @@
       "id": "s05",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。Cは、2番目に体重が重い。",
+      "say": "3番。シーは、2番目に体重が重い。",
       "transform_codes": [
         "label",
         "format",
@@ -100,7 +101,7 @@
       "id": "s06",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。Dは、2番目に体重が軽い。",
+      "say": "4番。ディーは、2番目に体重が軽い。",
       "transform_codes": [
         "label",
         "format",
@@ -112,7 +113,7 @@
       "id": "s07",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。Cは、最も身長が高い。",
+      "say": "5番。シーは、最も身長が高い。",
       "transform_codes": [
         "label",
         "format"
@@ -123,7 +124,7 @@
       "id": "s08",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "判断推理について、条件に当てはまるのはどれですか。1つ選んでください。",
+      "say": "4人を身長、体重、年齢の順に並べます。順位の条件から確実にいえるものを1つ選んでください。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -133,7 +134,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。Cは、最も身長が高いです。",
+      "say": "正解は5番。シーは、最も身長が高いです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -144,7 +145,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は「Cは、最も身長が高い」という内容でした。年齢と体重を確定するとDは身長4位、Bは3位となります。Aは年齢1位なので身長1位になれず、残るCが身長1位となります。",
+      "say": "5番は「シーは、最も身長が高い」という内容でした。年齢と体重を確定するとディーは身長4位、ビーは3位となります。エーは年齢1位なので身長1位になれず、残るシーが身長1位となります。",
       "transform_codes": [
         "label",
         "format",
@@ -156,7 +157,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「Aは、3番目に身長が高い」という内容でした。Cは身長1位、Dは4位となり、Bは体重1位、年齢2位なので身長3位です。Aの身長は残る2位になる。",
+      "say": "1番は「エーは、3番目に身長が高い」という内容でした。シーは身長1位、ディーは4位となり、ビーは体重1位、年齢2位なので身長3位です。エーの身長は残る2位になる。",
       "transform_codes": [
         "label",
         "format",
@@ -169,7 +170,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「Bは、Dより若い」という内容でした。Cは年齢4位なので体重が4位になれず、体重はB、D、C、Aの順になる。Dは体重2位なので年齢2位になれず、Bが年齢2位、Dが3位です。",
+      "say": "2番は「ビーは、ディーより若い」という内容でした。シーは年齢4位なので体重が4位になれず、体重はビー、ディー、シー、エーの順になる。ディーは体重2位なので年齢2位になれず、ビーが年齢2位、ディーが3位です。",
       "transform_codes": [
         "label",
         "format",
@@ -181,7 +182,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「Cは、2番目に体重が重い」という内容でした。CはDより軽く、Bが最も重い。年齢でCは4位なので体重4位にもなれず、体重3位となります。",
+      "say": "3番は「シーは、2番目に体重が重い」という内容でした。シーはディーより軽く、ビーが最も重い。年齢でシーは4位なので体重4位にもなれず、体重3位となります。",
       "transform_codes": [
         "label",
         "format",
@@ -193,7 +194,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「Dは、2番目に体重が軽い」という内容でした。Dより重いのはBだけです。Dは体重2位、つまり2番目に重い人となります。",
+      "say": "4番は「ディーは、2番目に体重が軽い」という内容でした。ディーより重いのはビーだけです。ディーは体重2位、つまり2番目に重い人となります。",
       "transform_codes": [
         "label",
         "format",
@@ -205,9 +206,10 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "年齢と体重を確定するとDは身長4位、Bは3位となります。",
+      "say": "年齢と体重を確定するとディーは身長4位、ビーは3位となります。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     }
@@ -219,7 +221,7 @@
       "judgement_span": "Ａは、３番目に身長が高い。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "2",
@@ -227,7 +229,7 @@
       "judgement_span": "Ｂは、Ｄより若い。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "3",
@@ -235,7 +237,7 @@
       "judgement_span": "Ｃは、２番目に体重が重い。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "4",
@@ -243,7 +245,7 @@
       "judgement_span": "Ｄは、２番目に体重が軽い。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s14"
     },
     {
       "choice_label": "5",
@@ -251,7 +253,7 @@
       "judgement_span": "Ｃは、最も身長が高い。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     }
   ],
   "symbols": [
@@ -269,6 +271,26 @@
       "literal": "・",
       "meaning": "語句の区切り",
       "reading": "、"
+    },
+    {
+      "literal": "A",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ディー"
     }
   ],
   "visuals": [

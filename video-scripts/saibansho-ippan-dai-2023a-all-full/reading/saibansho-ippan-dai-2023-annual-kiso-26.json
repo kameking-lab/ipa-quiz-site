@@ -53,11 +53,12 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "三角形ABCにおいて、角BACの二等分線をAD、角ABCの二等分線をBEとし、2つの線分AD、BEの交点をFとする。ABイコール6、BCイコール5、CAイコール4のとき、AF、FDの値として正しいものはどれか。",
+      "say": "三角形ABCにおいて、角BACの二等分線をAD、角ABCの二等分線をBEとし、2つの線分AD、BEの交点をエフとする。ABイコール6、BCイコール5、CAイコール4のとき、AF、FDの値として正しいものはどれか。",
       "transform_codes": [
         "format",
         "oral_syntax",
-        "number_unit"
+        "number_unit",
+        "label"
       ],
       "choice_label": null
     },
@@ -146,7 +147,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「2:1」という内容でした。ADが角Aを二等分するため、BD、DCイコールAB、ACイコール6:4、よってBDイコール3となります。三角形ABDでBFが角Bを二等分するので、AF、FDイコールAB、BDイコール6:3イコール2:1です。",
+      "say": "2番は「2:1」という内容でした。ADが角エーを二等分するため、BD、ディーシーイコールAB、エーシーイコール6:4、よってBDイコール3となります。三角形ABDでBFが角ビーを二等分するので、AF、FDイコールAB、BDイコール6:3イコール2:1です。",
       "transform_codes": [
         "label",
         "format",
@@ -159,7 +160,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「3:2」という内容でした。角の二等分線の性質からBD、DCイコール6:4で、BDイコール3です。三角形ABDの角Bの二等分線BFによって、AF、FDイコール6:3となります。",
+      "say": "1番は「3:2」という内容でした。角の二等分線の性質からBD、ディーシーイコール6:4で、BDイコール3です。三角形ABDの角ビーの二等分線BFによって、AF、FDイコール6:3となります。",
       "transform_codes": [
         "label",
         "format",
@@ -172,7 +173,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「4:3」という内容でした。6:4はADが分けるBC上の比です。AD上の比は、三角形ABDで角Bの二等分線BFを使うとAB、BDイコール6:3となります。",
+      "say": "3番は「4:3」という内容でした。6:4はADが分けるBC上の比です。AD上の比は、三角形ABDで角ビーの二等分線BFを使うとAB、BDイコール6:3となります。",
       "transform_codes": [
         "label",
         "format",
@@ -185,7 +186,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「5:2」という内容でした。BC全体の5を使ってAF、FDを求めるのではなく、BCのうちBDイコール3を使う。角Bの二等分線によって比は6:3となります。",
+      "say": "4番は「5:2」という内容でした。BC全体の5を使ってAF、FDを求めるのではなく、BCのうちBDイコール3を使う。角ビーの二等分線によって比は6:3となります。",
       "transform_codes": [
         "label",
         "format",
@@ -198,7 +199,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は「5:3」という内容でした。BDの長さは3だが、比の前項はBCの5ではなく、三角形ABDでBに隣接する辺ABの6です。",
+      "say": "5番は「5:3」という内容でした。BDの長さは3だが、比の前項はBCの5ではなく、三角形ABDでビーに隣接する辺ABの6です。",
       "transform_codes": [
         "label",
         "format",
@@ -210,9 +211,10 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ADが角Aを二等分するため、BD、DCイコールAB、ACイコール6:4、よってBDイコール3となります。",
+      "say": "ADが角エーを二等分するため、BD、ディーシーイコールAB、エーシーイコール6:4、よってBDイコール3となります。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     }
@@ -224,7 +226,7 @@
       "judgement_span": "３：２",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "2",
@@ -232,7 +234,7 @@
       "judgement_span": "２：１",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "3",
@@ -240,7 +242,7 @@
       "judgement_span": "４：３",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "4",
@@ -248,7 +250,7 @@
       "judgement_span": "５：２",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "5",
@@ -256,7 +258,7 @@
       "judgement_span": "５：３",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s14"
     }
   ],
   "symbols": [
@@ -274,6 +276,31 @@
       "literal": ":",
       "meaning": "区切り記号",
       "reading": "、"
+    },
+    {
+      "literal": "F",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エフ"
+    },
+    {
+      "literal": "A",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "DC",
+      "meaning": "略語の読み",
+      "reading": "ディーシー"
+    },
+    {
+      "literal": "AC",
+      "meaning": "略語の読み",
+      "reading": "エーシー"
+    },
+    {
+      "literal": "B",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ビー"
     }
   ]
 }
