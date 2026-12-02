@@ -28,6 +28,6 @@ test("FP2 academic question keeps text choices, figure crop and per-choice expla
   await page.goto("/q/fp2/2024-may/gakka/q53");
   await expect(page.getByText(/親族関係図/).first()).toBeVisible();
   await expect(page.getByRole("img", { name: /問53|図表/ }).first()).toBeVisible();
-  await expect(page.getByText(/妻Cは配偶者なので常に相続人/)).toBeVisible();
+  await expect(page.getByText(/配偶者Cさんと、生存している子E・F・Gさんが相続人/)).toBeVisible();
   await expect(page.getByText(/代襲相続人/).first()).toBeVisible();
 });
