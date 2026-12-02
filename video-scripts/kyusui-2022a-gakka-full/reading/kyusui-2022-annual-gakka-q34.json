@@ -1,0 +1,384 @@
+{
+  "question_id": "kyusui-2022-annual-gakka-q34",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kyuukou.or.jp/shiken/file-r04/file-r04_gakka-01.pdf",
+    "answer_url": "https://www.kyuukou.or.jp/shiken/file-r04/file-r04_seitou-num.pdf"
+  },
+  "original": {
+    "prompt": "図－1 に示す事務所ビル全体（6 事務所）の同時使用水量を給水用具給水負荷単位により算定した場合、次のうち、適当なものはどれか。ここで、6 つの事務所には、それぞれ大便器（洗浄弁）、小便器（洗浄弁）、洗面器、事務室用流し、掃除用流しが1 栓ずつ設置されているものとし、各給水用具の給水負荷単位及び同時使用水量との関係は、表－1 及び図－2 を用いるものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "約60 L/min"
+      },
+      {
+        "label_official": "2",
+        "text": "約150 L/min"
+      },
+      {
+        "label_official": "3",
+        "text": "約200 L/min"
+      },
+      {
+        "label_official": "4",
+        "text": "約250 L/min"
+      },
+      {
+        "label_official": "5",
+        "text": "約300 L/min"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "給水負荷単位で算定した6事務所全体の同時使用水量のうち、適当なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q34.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問34。事務所ビルの同時使用水量。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null,
+      "caption": "問34。事務所ビルの同時使用水量。"
+    },
+    {
+      "id": "q34.02",
+      "role": "figure_notice",
+      "source_ref": "f1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q34.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図1の事務所ビル全体、6事務所の同時使用水量を、給水用具給水負荷単位で算定すると、適当なものはどれか。6事務所には、それぞれ洗浄弁付きの大便器、洗浄弁付きの小便器、洗面器、事務室用流し、掃除用流しが1栓ずつあります。各給水用具の給水負荷単位は表1、負荷単位と同時使用水量の関係は図2を用います。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q34.04",
+      "role": "figure_overview",
+      "source_ref": "f1",
+      "say": "表1は、器具名、水栓、器具給水負荷単位の順で並びます。大便器は洗浄弁で10、小便器は洗浄弁で5、洗面器は給水栓で2、事務室用流しは給水栓で3、掃除用流しは給水栓で4です。図1では配水管から水道メーターを通った給水管が、上下に3室ずつ、合計6事務所につながっています。",
+      "transform_codes": [
+        "figure",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q34.05",
+      "role": "figure_overview",
+      "source_ref": "f2",
+      "say": "図2の横軸は給水器具単位数で0から240、縦軸は同時使用水量で毎分0から400リットルです。大便器の洗浄弁が多いときは上の曲線1、ロータンク便器など洗浄タンクが多いときは下の曲線2を使います。",
+      "transform_codes": [
+        "figure",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q34.06",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。約60リットル毎分。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8,
+      "caption": "約60 L/min"
+    },
+    {
+      "id": "q34.07",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。約150リットル毎分。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8,
+      "caption": "約150 L/min"
+    },
+    {
+      "id": "q34.08",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。約200リットル毎分。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8,
+      "caption": "約200 L/min"
+    },
+    {
+      "id": "q34.09",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。約250リットル毎分。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8,
+      "caption": "約250 L/min"
+    },
+    {
+      "id": "q34.10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。約300リットル毎分。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8,
+      "caption": "約300 L/min"
+    },
+    {
+      "id": "q34.11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "給水負荷単位で算定した6事務所全体の同時使用水量のうち、適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q34.12",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。約300リットル毎分。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q34.13",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "給水負荷単位とは、器具が給水管にかける負担を比べる点数です。器具を同時に使うときの流量は、点数を足してグラフで読みます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q34.14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。約300リットル毎分でした。条件は6事務所、各器具は1栓。負荷単位は10、5、2、3、4です。1事務所の合計は24。6を掛けて、全体は144です。洗浄弁の曲線1を選びます。横軸が144の点から上がり、曲線と交わる高さは毎分約300リットルです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q34.15",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。約60リットル毎分でした。全体144単位の位置で曲線1を読むと、その約5倍の流量になります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q34.16",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。約150リットル毎分でした。144単位で洗浄弁の曲線を読むと、その値より大きくなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q34.17",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。約200リットル毎分でした。便器に洗浄弁があるので、流量が少ない下の曲線は使いません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q34.18",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。約250リットル毎分でした。洗浄弁の曲線で144単位を読むと、250よりも300に近い値です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q34.19",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "同時使用水量は、器具の負荷単位を全事務所分足し、便器の方式に対応する曲線から読み取ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "約60 L/min",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q34.15"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "約150 L/min",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q34.16"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "約200 L/min",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q34.17"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "約250 L/min",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q34.18"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "約300 L/min",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q34.14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q34.13",
+        "q34.14",
+        "q34.19"
+      ],
+      "kind": "calc",
+      "title": "6事務所の同時使用水量",
+      "rows": [
+        [
+          "1事務所の負荷単位",
+          "10 + 5 + 2 + 3 + 4 = 24"
+        ],
+        [
+          "ビル全体の負荷単位",
+          "24 × 6 = 144"
+        ],
+        [
+          "図2の曲線1",
+          "144 単位で約 300 L/min"
+        ]
+      ],
+      "caption": "洗浄弁の便器は曲線1を選ぶ",
+      "pinned_numbers": [
+        "6事務所",
+        "各器具1栓",
+        "大便器10・小便器5・洗面器2・事務室用流し3・掃除用流し4（負荷単位）"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "L/min",
+      "reading": "リットル毎分",
+      "meaning": "設問中の表記"
+    }
+  ],
+  "figures": [
+    {
+      "id": "f1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "表1は、器具名、水栓、器具給水負荷単位の順で並びます。大便器は洗浄弁で10、小便器は洗浄弁で5、洗面器は給水栓で2、事務室用流しは給水栓で3、掃除用流しは給水栓で4です。図1では配水管から水道メーターを通った給水管が、上下に3室ずつ、合計6事務所につながっています。",
+      "imageUrls": [
+        "https://www.kakomon-ai.jp/images/questions/kyusui/2022-gakka1-q34-p27.webp"
+      ]
+    },
+    {
+      "id": "f2",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "図2の横軸は給水器具単位数で0から240、縦軸は同時使用水量で毎分0から400リットルです。大便器の洗浄弁が多いときは上の曲線1、ロータンク便器など洗浄タンクが多いときは下の曲線2を使います。",
+      "imageUrls": [
+        "https://www.kakomon-ai.jp/images/questions/kyusui/2022-gakka1-q34-p28.webp"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/kyusui/2022-gakka1-q34-p27.webp",
+    "https://www.kakomon-ai.jp/images/questions/kyusui/2022-gakka1-q34-p28.webp"
+  ],
+  "pinned_numbers": [
+    "6事務所",
+    "各器具1栓",
+    "大便器10・小便器5・洗面器2・事務室用流し3・掃除用流し4（負荷単位）"
+  ],
+  "evidence": [
+    {
+      "claim": "1事務所当たりの負荷単位は10＋5＋2＋3＋4＝24",
+      "source": "https://www.kyuukou.or.jp/shiken/file-r04/file-r04_gakka-01.pdf"
+    }
+  ]
+}
