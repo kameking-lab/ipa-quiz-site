@@ -1,0 +1,282 @@
+{
+  "question_id": "zenkou-keisan-gijutsu-2026-early-keisan-2-q15",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/94kei_kekka.pdf#page=25",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/94kei_kekka.pdf#page=36"
+  },
+  "original": {
+    "prompt": "長さ l [mm]、断面積 A [mm²] の丸棒を力 W [N] で引っ張ったときの伸びを Δl [mm] とする。ひずみ ε = Δl/l、応力 σ = W/A、ヤング係数 E = σ/ε。\n(1) l、A、W、E から Δl を求める式をつくれ。\n(2) l = 2000 mm、断面の直径17 mm、W = 5000 N、E = 2.3 × 10⁵ MPa のとき Δl を小数第2位まで求めよ。ただし 1 MPa = 1 N/mm²。",
+    "conditions": [
+      "答は四捨五入により指定された位まで求めよ。"
+    ],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "(1) Δl = Wl/(AE)\n(2) 0.19 mm",
+    "question_official_label": "3－3"
+  },
+  "ask": {
+    "text": "引っ張った丸棒の伸びの式を作り、条件の伸びを小数第2位まで求めてください。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q15.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。丸棒の伸びと弾性係数。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "長さエルミリメートル、断面積エー平方ミリメートルの丸棒を、力ダブリュー、単位はニュートンで引っ張ります。伸びをデルタエルミリメートルとします。",
+      "transform_codes": [
+        "formula",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ひずみイプシロンはデルタエルをエルでわった値。応力シグマはダブリューをエーでわった値。弾性係数、またはヤング係数イーはシグマをイプシロンでわった値です。",
+      "transform_codes": [
+        "formula",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.c04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "一番。エル、エー、ダブリュー、イーから、デルタエルを求める式を作ってください。",
+      "transform_codes": [
+        "formula",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.c05",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "二番。エルは二千ミリメートル、断面の直径は十七ミリメートル、力は五千ニュートン。ヤング係数は二点さんかける十の五乗メガパスカルです。一メガパスカルは、一平方ミリメートルあたり一ニュートンとします。伸びを小数第二位まで、ミリメートルで求めてください。",
+      "transform_codes": [
+        "formula",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.c06",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "答えは、四捨五入により指定された位まで求めます。",
+      "transform_codes": [
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "引っ張った丸棒の伸びの式を作り、条件の伸びを小数第二位まで求めてください。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.c08",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は、一番。伸びは、力と元の長さの積を、断面積とヤング係数の積でわった値。二番。ゼロ点いちきゅうミリメートルです。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.c09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、長さ二千ミリメートル、直径十七ミリメートル、力五千ニュートンです。ヤング係数は平方ミリメートルあたり二十三万ニュートンです。ひずみは元の長さのうち何割伸びたかです。応力は断面積あたりにかかった力です。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.c10",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "ひずみは応力をヤング係数でわった値です。それに元の長さをかけると、伸びになります。直径十七の半分、八点ごミリメートルを二乗して円周率をかけ、断面積を出します。力と長さの積を、断面積とヤング係数の積でわると、約ゼロ点いちきゅうミリメートルです。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.c11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "円の面積は直径をそのまま二乗せず、まず半径を求めます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "symbols": [
+    {
+      "literal": "×",
+      "meaning": "乗法",
+      "reading": "かける"
+    },
+    {
+      "literal": "/",
+      "meaning": "分数または除法",
+      "reading": "分子と分母に分けて読む"
+    },
+    {
+      "literal": "²",
+      "meaning": "2乗",
+      "reading": "二乗"
+    },
+    {
+      "literal": "()",
+      "meaning": "囲んだ式をまとめる",
+      "reading": "括弧、括弧閉じ"
+    },
+    {
+      "literal": "[]",
+      "meaning": "囲んだ式をまとめる",
+      "reading": "括弧、括弧閉じ"
+    },
+    {
+      "literal": "=",
+      "meaning": "左右が等しい",
+      "reading": "は"
+    },
+    {
+      "literal": "m",
+      "meaning": "長さの単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "m²",
+      "meaning": "面積の単位",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "mm",
+      "meaning": "長さの単位",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "mm²",
+      "meaning": "面積の単位",
+      "reading": "平方ミリメートル"
+    },
+    {
+      "literal": "N",
+      "meaning": "力の単位",
+      "reading": "ニュートン"
+    },
+    {
+      "literal": "N/mm²",
+      "meaning": "面積あたりの力",
+      "reading": "平方ミリメートルあたりのニュートン"
+    },
+    {
+      "literal": "MPa",
+      "meaning": "応力などの単位",
+      "reading": "メガパスカル"
+    },
+    {
+      "literal": "l",
+      "meaning": "元の長さ",
+      "reading": "エル"
+    },
+    {
+      "literal": "A",
+      "meaning": "断面積",
+      "reading": "エー"
+    },
+    {
+      "literal": "W",
+      "meaning": "引く力",
+      "reading": "ダブリュー"
+    },
+    {
+      "literal": "E",
+      "meaning": "ヤング係数",
+      "reading": "イー"
+    },
+    {
+      "literal": "Δl",
+      "meaning": "棒の伸び",
+      "reading": "デルタエル"
+    },
+    {
+      "literal": "ε",
+      "meaning": "ひずみ",
+      "reading": "イプシロン"
+    },
+    {
+      "literal": "σ",
+      "meaning": "応力",
+      "reading": "シグマ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q15.c09",
+        "q15.c10",
+        "q15.c11"
+      ],
+      "kind": "calc",
+      "title": "丸棒の伸びと弾性係数",
+      "rows": [
+        [
+          "伸びの式",
+          "Δl ＝ Wl ÷ (AE)"
+        ],
+        [
+          "断面積",
+          "π × (17 ÷ 2)² ≈ 226.980 mm²"
+        ],
+        [
+          "伸び",
+          "5,000 × 2,000 ÷ (A × 230,000) ≈ 0.19 mm"
+        ]
+      ],
+      "progressive": true,
+      "caption": "途中の値を保ち、指定の桁で答える。",
+      "pinned_numbers": [
+        "l・直径　2,000 mm、17 mm",
+        "W　5,000 N",
+        "E　2.3 × 10^5 MPa",
+        "単位換算　1 MPa ＝ 1 N/mm²"
+      ]
+    }
+  ]
+}

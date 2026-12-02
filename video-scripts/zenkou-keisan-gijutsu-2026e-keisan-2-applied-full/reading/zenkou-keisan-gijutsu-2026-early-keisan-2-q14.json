@@ -1,0 +1,219 @@
+{
+  "question_id": "zenkou-keisan-gijutsu-2026-early-keisan-2-q14",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/94kei_kekka.pdf#page=25",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/94kei_kekka.pdf#page=36"
+  },
+  "original": {
+    "prompt": "放物線 y = ax² について、(1) x 軸方向に b、y 軸方向に c だけ平行移動した式をつくれ。\n(2) y = 2.41x² − 8.68x + 5.64 は y = 2.41x² を x 軸方向、y 軸方向にそれぞれどれだけ平行移動したものか。小数第2位まで求めよ。",
+    "conditions": [
+      "答は四捨五入により指定された位まで求めよ。"
+    ],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "(1) y = a(x − b)² + c\n(2) x 軸方向に 1.80、y 軸方向に −2.18",
+    "question_official_label": "3－2"
+  },
+  "ask": {
+    "text": "放物線の移動後の式を作り、元の放物線からの横と縦の移動量を小数第2位まで求めてください。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q14.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。放物線の平行移動。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "放物線、ワイはエーかけるエックスの二乗について答えてください。",
+      "transform_codes": [
+        "formula",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "一番。エックス軸方向にビー、ワイ軸方向にシーだけ平行移動した式を作ってください。",
+      "transform_codes": [
+        "formula",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.c04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "二番。ワイは二点よんいちかけるエックスの二乗、ひく八点ろくはちかけるエックス、たす五点ろくよんです。ワイは二点よんいちかけるエックスの二乗、を、エックス軸方向とワイ軸方向にそれぞれどれだけ平行移動したものか、小数第二位まで求めてください。",
+      "transform_codes": [
+        "formula",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.c05",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "答えは、四捨五入により指定された位まで求めます。",
+      "transform_codes": [
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.c06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "放物線の移動後の式を作り、元の放物線からの横と縦の移動量を小数第二位まで求めてください。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.c07",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は、一番。ワイは、エーかける括弧エックスひくビー括弧閉じの二乗、たすシー。二番。エックス軸方向に一点はちゼロ、ワイ軸方向にマイナス二点いちはちです。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.c08",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、二乗の係数が二点よんいち、一次の係数がマイナス八点ろくはちです。縦の移動は、計算したワイにシーを足します。横にビーだけ動かすときは、式のエックスをエックスひくビーで置き換えます。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.c09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "この形を広げると、エックスの係数はマイナス二かけるエーかけるビーです。八点ろくはちを二と二点よんいちの積でわると、ビーは約一点はちゼロです。定数五点ろくよんから、二点よんいちかける丸める前のビーの二乗を引きます。シーは約マイナス二点いちはちです。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.c10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "放物線の平行移動は、二乗する括弧の中と、括弧の外の足し算で区別します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "symbols": [
+    {
+      "literal": "−",
+      "meaning": "減法または負の符号",
+      "reading": "ひく、またはマイナス"
+    },
+    {
+      "literal": "+",
+      "meaning": "加法",
+      "reading": "たす"
+    },
+    {
+      "literal": "²",
+      "meaning": "2乗",
+      "reading": "二乗"
+    },
+    {
+      "literal": "()",
+      "meaning": "囲んだ式をまとめる",
+      "reading": "括弧、括弧閉じ"
+    },
+    {
+      "literal": "=",
+      "meaning": "左右が等しい",
+      "reading": "は"
+    },
+    {
+      "literal": "y",
+      "meaning": "式または表の文字",
+      "reading": "ワイ"
+    },
+    {
+      "literal": "x",
+      "meaning": "式または表の文字",
+      "reading": "エックス"
+    },
+    {
+      "literal": "b",
+      "meaning": "式または表の文字",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "式または表の文字",
+      "reading": "シー"
+    },
+    {
+      "literal": "a",
+      "meaning": "式または表の文字",
+      "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q14.c08",
+        "q14.c09",
+        "q14.c10"
+      ],
+      "kind": "calc",
+      "title": "放物線の平行移動",
+      "rows": [
+        [
+          "移動後の式",
+          "y ＝ a(x − b)² + c"
+        ],
+        [
+          "横の移動",
+          "b ＝ 8.68 ÷ (2 × 2.41) ≈ 1.80"
+        ],
+        [
+          "縦の移動",
+          "c ＝ 5.64 − 2.41b² ≈ −2.18"
+        ]
+      ],
+      "progressive": true,
+      "caption": "途中の値を保ち、指定の桁で答える。",
+      "pinned_numbers": [
+        "a　2.41",
+        "xの項　−8.68x",
+        "定数　5.64"
+      ]
+    }
+  ]
+}

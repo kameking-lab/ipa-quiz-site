@@ -1,0 +1,316 @@
+{
+  "question_id": "zenkou-keisan-gijutsu-2026-early-keisan-2-q17",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/94kei_kekka.pdf#page=25",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/94kei_kekka.pdf#page=36"
+  },
+  "original": {
+    "prompt": "図のように、重量 W [N] の荷物を天井から2本のロープでつり下げた。OAに働く力を F₁ [N]、OBに働く力を F₂ [N] とする。ロープの重さは考えない。水平・垂直方向について −F₁ cos 45° + F₂ cos θ = 0、F₁ sin 45° + F₂ sin θ − W = 0 が成り立つ。\n(1) F₂、θ を用いて W を求める式をつくれ。\n(2) F₂ = 40.5 N、θ = 23°2′ のとき W を小数第2位まで求めよ。",
+    "conditions": [
+      "答は四捨五入により指定された位まで求めよ。"
+    ],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "(1) W = F₂(cos θ + sin θ)\n(2) 53.12 N",
+    "question_official_label": "3－5"
+  },
+  "ask": {
+    "text": "荷物の重さを表す式を作り、条件の重さをニュートンで小数第2位まで求めてください。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q17.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。2本のロープの力のつり合い。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.c02",
+      "role": "figure_notice",
+      "source_ref": "prompt",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "重さダブリューニュートンの荷物が、天井から二本のロープでつり下がっています。オーエーに働く力をエフ一番、オービーに働く力をエフ二番とし、どちらも単位はニュートンです。ロープの重さは考えません。",
+      "transform_codes": [
+        "formula",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.c04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "水平方向の式。マイナスのエフ一番かける四十五度のコサイン、たす、エフ二番かけるシータのコサイン、はゼロです。",
+      "transform_codes": [
+        "formula",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.c05",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "垂直方向の式。エフ一番かける四十五度のサイン、たす、エフ二番かけるシータのサイン、ひくダブリュー、はゼロです。",
+      "transform_codes": [
+        "formula",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.c06",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "一番。エフ二番とシータを用いて、ダブリューを求める式を作ってください。二番。エフ二番は四十点ごニュートン、シータは二十三度二分です。ダブリューを小数第二位まで求めてください。",
+      "transform_codes": [
+        "formula",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.c07",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "答えは、四捨五入により指定された位まで求めます。",
+      "transform_codes": [
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.c08",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "荷物の上に結び目オーがあります。ロープはそこから左上のエーと右上のビーに伸びます。左は水平に対して四十五度で、右は水平に対して角度シータを作ります。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "荷物の重さを表す式を作り、条件の重さをニュートンで小数第二位まで求めてください。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.c10",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は、一番。ダブリューは、エフ二番かける、括弧シータのコサインたすシータのサイン括弧閉じ。二番。五十三点いちにニュートンです。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.c11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、左のロープが水平から四十五度、右のロープのシータが二十三度二分です。右の力は四十点ごニュートン。力は横向きと縦向きに分けると、つり合いを別々に考えられます。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.c12",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "四十五度ではサインとコサインが同じです。左の力の縦成分は左の力の横成分と同じ大きさです。横のつり合いから、その値はエフ二番かけるシータのコサインです。これに右の縦成分を足します。四十点ごに、二十三度二分で求めたコサインとサインの和をかけると、五十三点いちにニュートンです。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "力のつり合いは横と縦を分け、一方の式で分かった量を他方にも使います。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "symbols": [
+    {
+      "literal": "−",
+      "meaning": "減法または負の符号",
+      "reading": "ひく、またはマイナス"
+    },
+    {
+      "literal": "+",
+      "meaning": "加法",
+      "reading": "たす"
+    },
+    {
+      "literal": "sin",
+      "meaning": "正弦",
+      "reading": "サイン"
+    },
+    {
+      "literal": "cos",
+      "meaning": "余弦",
+      "reading": "コサイン"
+    },
+    {
+      "literal": "()",
+      "meaning": "囲んだ式をまとめる",
+      "reading": "括弧、括弧閉じ"
+    },
+    {
+      "literal": "[]",
+      "meaning": "囲んだ式をまとめる",
+      "reading": "括弧、括弧閉じ"
+    },
+    {
+      "literal": "=",
+      "meaning": "左右が等しい",
+      "reading": "は"
+    },
+    {
+      "literal": "°",
+      "meaning": "角度の度",
+      "reading": "ど"
+    },
+    {
+      "literal": "′",
+      "meaning": "角度の分または変数名のプライム",
+      "reading": "ふん、またはプライム"
+    },
+    {
+      "literal": "N",
+      "meaning": "力の単位",
+      "reading": "ニュートン"
+    },
+    {
+      "literal": "s",
+      "meaning": "秒、または式の変数",
+      "reading": "秒、または小文字のエス"
+    },
+    {
+      "literal": "W",
+      "meaning": "荷物の重さ",
+      "reading": "ダブリュー"
+    },
+    {
+      "literal": "F₁",
+      "meaning": "左のロープの力",
+      "reading": "エフ一番"
+    },
+    {
+      "literal": "F₂",
+      "meaning": "右のロープの力",
+      "reading": "エフ二番"
+    },
+    {
+      "literal": "θ",
+      "meaning": "角度を表す文字",
+      "reading": "シータ"
+    },
+    {
+      "literal": "OA",
+      "meaning": "結び目から左の天井までのロープ",
+      "reading": "オーエー"
+    },
+    {
+      "literal": "OB",
+      "meaning": "結び目から右の天井までのロープ",
+      "reading": "オービー"
+    },
+    {
+      "literal": "O",
+      "meaning": "ロープの結び目",
+      "reading": "オー"
+    },
+    {
+      "literal": "A",
+      "meaning": "左の取付点",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "右の取付点",
+      "reading": "ビー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "imageUrls": [
+    "https://kakomon-ai.jp/images/questions/zenkou-keisan-gijutsu/94-2-3-5.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q17.c11",
+        "q17.c12",
+        "q17.c13"
+      ],
+      "kind": "calc",
+      "title": "2本のロープの力のつり合い",
+      "rows": [
+        [
+          "水平のつり合い",
+          "F₁ cos 45° ＝ F₂ cos θ"
+        ],
+        [
+          "45°の関係",
+          "F₁ sin 45° ＝ F₁ cos 45°"
+        ],
+        [
+          "鉛直のつり合い",
+          "W ＝ F₂(cos θ + sin θ)"
+        ],
+        [
+          "W",
+          "40.5 × [cos(23°2′) + sin(23°2′)] ≈ 53.12 N"
+        ]
+      ],
+      "progressive": true,
+      "caption": "途中の値を保ち、指定の桁で答える。",
+      "pinned_numbers": [
+        "左の角度　45°",
+        "F₂　40.5 N",
+        "右の角度θ　23°2′"
+      ]
+    }
+  ]
+}
