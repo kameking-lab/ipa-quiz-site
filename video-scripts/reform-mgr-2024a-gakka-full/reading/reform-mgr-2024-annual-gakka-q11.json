@@ -32,7 +32,7 @@
     "question_official_label": "11"
   },
   "ask": {
-    "text": "建築基準法について、誤っているものを1つ選んでください。",
+    "text": "用語に関する次の記述のうち、建築基準法上、誤っているものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -107,7 +107,7 @@
       "id": "q11.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "建築基準法について、誤っているものを1つ選んでください。",
+      "say": "用語に関する次の記述のうち、建築基準法上、誤っているものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -117,7 +117,7 @@
       "id": "q11.reveal1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は、3番、共同住宅の最下階の床は、主要構造部である。",
+      "say": "選ぶ答えは、3番。この記述が、設問で問われている誤りです。誤っているものを選ぶ問題です。該当する記述は、「共同住宅の最下階の床は、主要構造部である」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -128,7 +128,7 @@
       "id": "q11.reason1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、共同住宅の最下階の床は、主要構造部であるという内容でした。最下階の床は、建築基準法の主要構造部の定義から除外されている。",
+      "say": "3番は、共同住宅の最下階の床は、主要構造部であるという内容でした。この記述は誤りです。最下階の床は、建築基準法の主要構造部の定義から除外されている。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -255,7 +255,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q11.reason1": 0,
+        "q11.reason2": 1,
+        "q11.reason3": 2,
+        "q11.reason4": 3
+      }
     }
   ]
 }

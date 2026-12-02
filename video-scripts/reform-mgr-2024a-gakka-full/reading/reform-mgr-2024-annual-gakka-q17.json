@@ -32,7 +32,7 @@
     "question_official_label": "17"
   },
   "ask": {
-    "text": "管理組合の業務について、含まれていないものを1つ選んでください。",
+    "text": "管理組合の業務に関する次の記述のうち、標準管理規約に規定される管理組合の業務に含まれていないものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -107,7 +107,7 @@
       "id": "q17.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "管理組合の業務について、含まれていないものを1つ選んでください。",
+      "say": "管理組合の業務に関する次の記述のうち、標準管理規約に規定される管理組合の業務に含まれていないものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -117,7 +117,7 @@
       "id": "q17.reveal1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は、1番、災害時の要援護者名簿の作成と管理。",
+      "say": "選ぶ答えは、1番。条件に当てはまらないものを選ぶ問題です。該当する記述は、「災害時の要援護者名簿の作成と管理」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -255,7 +255,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q17.reason1": 0,
+        "q17.reason2": 1,
+        "q17.reason3": 2,
+        "q17.reason4": 3
+      }
     }
   ],
   "symbols": [
