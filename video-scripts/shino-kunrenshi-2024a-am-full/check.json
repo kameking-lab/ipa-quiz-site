@@ -1,7 +1,7 @@
 {
   "unitId": "shino-kunrenshi-2024a-am-full",
   "status": "PASS",
-  "scope": "作成済み台本の機械検査",
+  "scope": "R5 台本の構造と A4 の発話・参照の機械検査",
   "sourceRevision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
   "questionCount": 75,
   "writtenCount": 75,
@@ -15,11 +15,70 @@
   "checks": [
     "必須項目・読み上げ順・空の発話",
     "問題文・条件・公式順の全選択肢に対する source_ref",
-    "音読に残る書式・演算記号",
-    "対応する公式正答・正解発表と選択肢の判定",
-    "題名と問いの書式および長さ",
-    "図の案内・読み上げ概要・図の参照先",
+    "公式正答・原文・出典の同一性と、読み上げの正答ラベル・選択肢の判定",
+    "題名と問いの長さ、全選択設問で正答数を先出ししていないこと",
+    "全選択肢の explanations と covered_by の対応",
+    "図の案内・概要・画像参照の存在",
     "解説スライドのセグメント参照と計算条件の固定表示"
   ],
-  "warnings": []
+  "warnings": [
+    {
+      "code": "a4_reading_symbols",
+      "description": "英語の固有名・専門語・式の音読候補。表記だけでは読みの正誤を判定できない箇所",
+      "questionIds": [
+        "shino-kunrenshi-2024-annual-am-q1",
+        "shino-kunrenshi-2024-annual-am-q3",
+        "shino-kunrenshi-2024-annual-am-q7",
+        "shino-kunrenshi-2024-annual-am-q9",
+        "shino-kunrenshi-2024-annual-am-q15",
+        "shino-kunrenshi-2024-annual-am-q16",
+        "shino-kunrenshi-2024-annual-am-q18",
+        "shino-kunrenshi-2024-annual-am-q19",
+        "shino-kunrenshi-2024-annual-am-q20",
+        "shino-kunrenshi-2024-annual-am-q23",
+        "shino-kunrenshi-2024-annual-am-q24",
+        "shino-kunrenshi-2024-annual-am-q25",
+        "shino-kunrenshi-2024-annual-am-q26",
+        "shino-kunrenshi-2024-annual-am-q28",
+        "shino-kunrenshi-2024-annual-am-q34",
+        "shino-kunrenshi-2024-annual-am-q35",
+        "shino-kunrenshi-2024-annual-am-q39",
+        "shino-kunrenshi-2024-annual-am-q40",
+        "shino-kunrenshi-2024-annual-am-q44",
+        "shino-kunrenshi-2024-annual-am-q48",
+        "shino-kunrenshi-2024-annual-am-q53",
+        "shino-kunrenshi-2024-annual-am-q55",
+        "shino-kunrenshi-2024-annual-am-q57",
+        "shino-kunrenshi-2024-annual-am-q64",
+        "shino-kunrenshi-2024-annual-am-q70",
+        "shino-kunrenshi-2024-annual-am-q74"
+      ]
+    },
+    {
+      "code": "a4_figure_context",
+      "description": "図の種類までは説明済みで、位置・比較値や図の肢を個別に確認する箇所",
+      "questionIds": [
+        "shino-kunrenshi-2024-annual-am-q14",
+        "shino-kunrenshi-2024-annual-am-q18",
+        "shino-kunrenshi-2024-annual-am-q31",
+        "shino-kunrenshi-2024-annual-am-q34",
+        "shino-kunrenshi-2024-annual-am-q66",
+        "shino-kunrenshi-2024-annual-am-q70",
+        "shino-kunrenshi-2024-annual-am-q71",
+        "shino-kunrenshi-2024-annual-am-q72",
+        "shino-kunrenshi-2024-annual-am-q74"
+      ]
+    }
+  ],
+  "a4": {
+    "checkedAt": "2026-12-02",
+    "checkedCount": 75,
+    "updatedCount": 46,
+    "askUpdatedCount": 15,
+    "choiceCoverageUpdatedCount": 0,
+    "symbolsUpdatedCount": 37,
+    "figureOverviewUpdatedCount": 3,
+    "calculationCheckedCount": 5,
+    "calculationVisualUpdatedCount": 2
+  }
 }
