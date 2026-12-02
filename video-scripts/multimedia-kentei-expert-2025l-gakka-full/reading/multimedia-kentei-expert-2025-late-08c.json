@@ -1,0 +1,311 @@
+{
+  "question_id": "multimedia-kentei-expert-2025-late-08c",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.cgarts.or.jp/static/past_download/past_download_files/pdf/2025/b/exp_mm_25b.pdf#page=23",
+    "answer_url": "https://www.cgarts.or.jp/static/past_download/past_download_files/pdf/2025/b/an05-exp_mm_25b.pdf"
+  },
+  "original": {
+    "prompt": "システムの冗長化には、アクティブ／アクティブの構成と、アクティブ／スタンバイの構成がある。アクティブ／アクティブの構成を示す図と、その特徴の組み合わせはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "図1 ／ 多重化されたすべてのシステムが同じ機能を並列で動かす構成"
+      },
+      {
+        "label_official": "イ",
+        "text": "図1 ／ 多重化したシステムのうち1つのみを動作させ、それが故障したときに待機させておいたシステムに切り替える構成"
+      },
+      {
+        "label_official": "ウ",
+        "text": "図2 ／ 多重化されたすべてのシステムが同じ機能を並列で動かす構成"
+      },
+      {
+        "label_official": "エ",
+        "text": "図2 ／ 多重化したシステムのうち1つのみを動作させ、それが故障したときに待機させておいたシステムに切り替える構成"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "アクティブ／アクティブを示す図と特徴の組み合わせはどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q32.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問32。システムの予備構成。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q32.02",
+      "role": "figure_notice",
+      "source_ref": "prompt",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q32.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "システムの冗長化には、アクティブ、アクティブの構成と、アクティブ、スタンバイの構成がある。アクティブ、アクティブの構成を示す図と、その特徴の組み合わせはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q32.04",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "図1では通常動く主系と待機する従系があります。図2では上の負荷分散装置から、下に並ぶ2つの稼働系へ要求が分かれます。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q32.05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア番。図1 、 多重化されたすべてのシステムが同じ機能を並列で動かす構成。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q32.06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ番。図1 、 多重化したシステムのうち1つのみを動作させ、それが故障したときに待機させておいたシステムに切り替える構成。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q32.07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。図2 、 多重化されたすべてのシステムが同じ機能を並列で動かす構成。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q32.08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ番。図2 、 多重化したシステムのうち1つのみを動作させ、それが故障したときに待機させておいたシステムに切り替える構成。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q32.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "アクティブ、アクティブを示す図と特徴の組み合わせはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q32.10",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ番。図2 、 多重化されたすべてのシステムが同じ機能を並列で動かす構成。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q32.11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "冗長化とは、障害があっても続けられるように機器などを複数用意することです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q32.12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。図2 、 多重化されたすべてのシステムが同じ機能を並列で動かす構成という内容です。図2では負荷分散装置がリクエストを複数の稼働系へ振り分ける。複数系が普段から並列に動くアクティブ、アクティブの構成です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q32.13",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア番。図1 、 多重化されたすべてのシステムが同じ機能を並列で動かす構成という内容です。説明はアクティブ、アクティブに合うが、図1は従系を待機させている。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q32.14",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ番。図1 、 多重化したシステムのうち1つのみを動作させ、それが故障したときに待機させておいたシステムに切り替える構成という内容です。図1とその説明はアクティブ、スタンバイの構成を表します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q32.15",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ番。図2 、 多重化したシステムのうち1つのみを動作させ、それが故障したときに待機させておいたシステムに切り替える構成という内容です。図2は複数の系が稼働しており、片方だけを動かして障害時に切り替える説明に合わない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q32.16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "平常時に全台で処理する構成と、待機する機器を持つ構成を区別します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "図1 ／ 多重化されたすべてのシステムが同じ機能を並列で動かす構成",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q32.13"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "図1 ／ 多重化したシステムのうち1つのみを動作させ、それが故障したときに待機させておいたシステムに切り替える構成",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q32.14"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "図2 ／ 多重化されたすべてのシステムが同じ機能を並列で動かす構成",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q32.12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "図2 ／ 多重化したシステムのうち1つのみを動作させ、それが故障したときに待機させておいたシステムに切り替える構成",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q32.15"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "／",
+      "meaning": "原文の式・順序・項目の区切り",
+      "reading": "、"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "図1では通常動く主系と待機する従系があります。図2では上の負荷分散装置から、下に並ぶ2つの稼働系へ要求が分かれます。"
+    }
+  ],
+  "imageUrls": [
+    "https://kakomon-ai.jp/images/multimedia-kentei-expert/2025-late/08c-1.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q32.12",
+        "q32.13"
+      ],
+      "kind": "compare",
+      "title": "システムの予備構成",
+      "rows": [
+        [
+          "図1",
+          "1系が稼働し、別系は待機"
+        ],
+        [
+          "図2",
+          "負荷分散装置が複数の稼働系に振り分ける"
+        ]
+      ],
+      "active": {
+        "q32.12": 0,
+        "q32.13": 1
+      }
+    }
+  ]
+}

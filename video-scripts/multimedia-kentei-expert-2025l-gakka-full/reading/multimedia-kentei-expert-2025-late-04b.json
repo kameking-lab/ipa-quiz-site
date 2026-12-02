@@ -1,0 +1,331 @@
+{
+  "question_id": "multimedia-kentei-expert-2025-late-04b",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.cgarts.or.jp/static/past_download/past_download_files/pdf/2025/b/exp_mm_25b.pdf#page=14",
+    "answer_url": "https://www.cgarts.or.jp/static/past_download/past_download_files/pdf/2025/b/an05-exp_mm_25b.pdf"
+  },
+  "original": {
+    "prompt": "データ量が432MBの画像を，実効速度54Mbpsの回線で4秒以内に伝送する場合，少なくともデータ量をいくらに圧縮する必要があるか．なお，1バイト=8ビット，1kbps=1,000bps とする．",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "1/4"
+      },
+      {
+        "label_official": "イ",
+        "text": "1/8"
+      },
+      {
+        "label_official": "ウ",
+        "text": "1/16"
+      },
+      {
+        "label_official": "エ",
+        "text": "1/32"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "432MBを実効54Mbpsの回線で4秒以内に送るには、元の何分の1まで圧縮しますか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q15.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。画像転送の圧縮。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "データ量が432メガバイトの画像を、実効速度54メガビット毎秒の回線で4秒以内に伝送する場合、少なくともデータ量をいくらに圧縮する必要があるか。なお、1バイトイコール8ビット、1キロビット毎秒イコール1000ビット毎秒 とする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q15.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア番。4分の1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q15.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ番。8分の1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q15.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。16分の1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q15.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ番。32分の1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q15.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "432メガバイトを実効54メガビット毎秒の回線で4秒以内に送るには、元の何分の1まで圧縮しますか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ番。16分の1。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q15.09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "通信速度はビット毎秒で示されます。1バイトは8ビットです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.10",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。16分の1という内容です。条件は元が432メガバイト。実効速度が毎秒54メガビット、制限が4秒です。54に4を掛けて216メガビットを送れます。1バイトは8ビットなので、216を8で割ると27メガバイトです。27を元の432で割ると16分の1です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q15.11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア番。4分の1という内容です。4分の1の108メガバイトは864メガビットになり、4秒で送れる216メガビットを超える。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q15.12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ番。8分の1という内容です。8分の1の54メガバイトは432メガビットで、54メガビット毎秒の回線で8秒かかる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q15.13",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ番。32分の1という内容です。32分の1なら4秒以内で送れるが、必要な圧縮は16分の1までで足りる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q15.14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "先に時間内に送れるデータ量を出して、元の量との割合を求めます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "1/4",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q15.11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "1/8",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q15.12"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "1/16",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q15.10"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "1/32",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q15.13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "MB",
+      "meaning": "データ量の単位",
+      "reading": "メガバイト"
+    },
+    {
+      "literal": "Mbps",
+      "meaning": "1秒あたりのデータ量",
+      "reading": "メガビット毎秒"
+    },
+    {
+      "literal": "kbps",
+      "meaning": "原文の表記",
+      "reading": "キロビット毎秒"
+    },
+    {
+      "literal": "bps",
+      "meaning": "原文の表記",
+      "reading": "ビット毎秒"
+    },
+    {
+      "literal": "=",
+      "meaning": "原文の式・順序・項目の区切り",
+      "reading": "イコール"
+    },
+    {
+      "literal": "1/4",
+      "meaning": "分数",
+      "reading": "4分の1"
+    },
+    {
+      "literal": "1/8",
+      "meaning": "分数",
+      "reading": "8分の1"
+    },
+    {
+      "literal": "1/16",
+      "meaning": "分数",
+      "reading": "16分の1"
+    },
+    {
+      "literal": "1/32",
+      "meaning": "分数",
+      "reading": "32分の1"
+    },
+    {
+      "literal": "Mbit",
+      "meaning": "原文の表記",
+      "reading": "メガビット"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q15.09",
+        "q15.10",
+        "q15.14"
+      ],
+      "kind": "calc",
+      "title": "画像転送の圧縮",
+      "rows": [
+        [
+          "4秒で送れるビット数",
+          "54 × 4 = 216 Mbit"
+        ],
+        [
+          "バイトに換算",
+          "216 ÷ 8 = 27 MB"
+        ],
+        [
+          "元の量との比",
+          "27 ÷ 432 = 1/16"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "432 MB",
+        "54 Mbps",
+        "4秒以内",
+        "1 B = 8 bit"
+      ]
+    }
+  ]
+}
