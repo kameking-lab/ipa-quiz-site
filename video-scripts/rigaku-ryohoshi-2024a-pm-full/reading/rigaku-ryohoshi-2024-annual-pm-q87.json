@@ -35,7 +35,7 @@
     "question_official_label": "87"
   },
   "ask": {
-    "text": "装具療法について、でないものを1つ選んでください。",
+    "text": "装具療法の主たる目的でないものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -121,7 +121,7 @@
       "id": "q87.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "装具療法について、でないものを1つ選んでください。",
+      "say": "装具療法の主たる目的でないものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q87.reveal1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は、3番、筋力の強化。",
+      "say": "選ぶ答えは、3番。条件に当てはまらないものを選ぶ問題です。該当する記述は、「筋力の強化」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q87.reason1": 0,
+        "q87.reason2": 1,
+        "q87.reason3": 2,
+        "q87.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "適切な位置に誘導し、変形の矯正や進行予防を目的とすることがあります"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "evidence": [

@@ -35,7 +35,7 @@
     "question_official_label": "90"
   },
   "ask": {
-    "text": "骨粗鬆症について、誤っているものを1つ選んでください。",
+    "text": "骨粗鬆症の危険因子で誤っているものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -121,7 +121,7 @@
       "id": "q90.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "骨粗鬆症について、誤っているものを1つ選んでください。",
+      "say": "骨粗鬆症の危険因子で誤っているものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q90.reveal1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は、2番、ビタミンエーの不足。",
+      "say": "選ぶ答えは、2番。この記述が、設問で問われている誤りです。誤っているものを選ぶ問題です。該当する記述は、「ビタミンエーの不足」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "q90.reason1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ビタミンエーの不足という内容でした。骨の健康で代表的なのはビタミンディー不足などです。この選択肢のビタミンエー不足とは区別します。",
+      "say": "2番は、ビタミンエーの不足という内容でした。この記述は誤りです。骨の健康で代表的なのはビタミンディー不足などです。この選択肢のビタミンエー不足とは区別します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q90.reason1": 0,
+        "q90.reason2": 1,
+        "q90.reason3": 2,
+        "q90.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "ステロイド薬の長期使用は続発性骨粗鬆症の原因になります"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [

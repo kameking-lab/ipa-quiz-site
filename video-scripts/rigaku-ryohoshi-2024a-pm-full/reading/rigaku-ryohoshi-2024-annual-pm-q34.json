@@ -35,7 +35,7 @@
     "question_official_label": "34"
   },
   "ask": {
-    "text": "脳卒中片麻痺患者について、当てはまるものを1つ選んでください。",
+    "text": "MAS、modified エーshworth scale、における筋緊張のレベルはどれですか。1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -54,7 +54,7 @@
       "id": "q34.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "脳卒中片麻痺患者の足関節を底屈位から背屈位に他動的に動かし、最終域に若干の抵抗感を感じた。エム、エー、エス、modified エーshworth scale、における筋緊張のレベルはどれか。",
+      "say": "脳卒中片麻痺患者の足関節を底屈位から背屈位に他動的に動かし、最終域に若干の抵抗感を感じた。エムエーエス、モディファイドアシュワース スケール、における筋緊張のレベルはどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -121,7 +121,7 @@
       "id": "q34.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "脳卒中片麻痺患者について、当てはまるものを1つ選んでください。",
+      "say": "エムエーエス、モディファイドアシュワース スケール、における筋緊張のレベルはどれですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q34.reason1": 0,
+        "q34.reason2": 1,
+        "q34.reason3": 2,
+        "q34.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,15 +310,14 @@
           "3は抵抗が著しく、他動運動が難しくなります"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "MAS",
-      "meaning": "英字・識別記号",
-      "reading": "エム、エー、エス"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エムエーエス"
     },
     {
       "literal": "A",
@@ -324,6 +328,21 @@
       "literal": "+",
       "meaning": "式・約物・記号の読み",
       "reading": "足す"
+    },
+    {
+      "literal": "scale",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "スケール"
+    },
+    {
+      "literal": "Ashworth",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "アシュワース"
+    },
+    {
+      "literal": "modified Ashworth",
+      "meaning": "公式の用語と読みの対応",
+      "reading": "モディファイドアシュワース"
     }
   ],
   "evidence": [

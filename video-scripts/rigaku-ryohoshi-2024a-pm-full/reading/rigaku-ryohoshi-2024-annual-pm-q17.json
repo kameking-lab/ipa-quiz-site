@@ -38,7 +38,7 @@
     "question_official_label": "17"
   },
   "ask": {
-    "text": "85歳について、当てはまるものを2つ選んでください。",
+    "text": "脳梗塞が急に発症して2日目の患者で、積極的に離床を行ってもよい場合を2つ選んでください。",
     "direction": "correct",
     "selection": "all"
   },
@@ -47,7 +47,7 @@
       "id": "q17.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問17。85歳。",
+      "say": "問17。急性発症2日目の脳梗塞に対して。",
       "transform_codes": [
         "label"
       ],
@@ -113,7 +113,7 @@
       "id": "q17.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。アール、エー、エス、エス、アールichmond エーgitation エスedation エスcale、マイナス3。",
+      "say": "5番。ラス、リッチモンド アジテーション セデーション スケール、マイナス3。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -124,7 +124,7 @@
       "id": "q17.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "85歳について、当てはまるものを2つ選んでください。",
+      "say": "脳梗塞が急に発症して2日目の患者で、積極的に離床を行ってもよい場合を2つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -196,7 +196,7 @@
       "id": "q17.reason5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、アール、エー、エス、エス、アールichmond エーgitation エスedation エスcale、マイナス3という内容でした。アール、エー、エス、エス引く3では呼びかけへの反応が限られ、積極的な離床には適しません。",
+      "say": "5番は、ラス、リッチモンド アジテーション セデーション スケール、マイナス3という内容でした。ラス引く3では呼びかけへの反応が限られ、積極的な離床には適しません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -276,7 +276,7 @@
         "q17.reason4"
       ],
       "kind": "compare",
-      "title": "85歳",
+      "title": "急性発症2日目の脳梗塞に対して",
       "rows": [
         [
           "2番",
@@ -296,7 +296,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q17.reason1": 0,
+        "q17.reason2": 1,
+        "q17.reason3": 2,
+        "q17.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -304,15 +309,14 @@
         "q17.summary1"
       ],
       "kind": "compare",
-      "title": "85歳",
+      "title": "急性発症2日目の脳梗塞に対して",
       "rows": [
         [
           "5番",
           "RASS −3では呼びかけへの反応が限られ、積極的な離床には適しません"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -333,8 +337,8 @@
     },
     {
       "literal": "RASS",
-      "meaning": "英字・識別記号",
-      "reading": "アール、エー、エス、エス"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ラス"
     },
     {
       "literal": "R",
@@ -360,6 +364,26 @@
       "literal": "・",
       "meaning": "式・約物・記号の読み",
       "reading": "、"
+    },
+    {
+      "literal": "Scale",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "スケール"
+    },
+    {
+      "literal": "Agitation",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "アジテーション"
+    },
+    {
+      "literal": "Richmond",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "リッチモンド"
+    },
+    {
+      "literal": "Sedation",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "セデーション"
     }
   ],
   "evidence": [

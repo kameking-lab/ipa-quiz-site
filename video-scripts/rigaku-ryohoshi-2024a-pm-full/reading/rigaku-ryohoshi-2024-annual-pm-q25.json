@@ -47,7 +47,7 @@
       "id": "q25.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問25。エルawton。",
+      "say": "問25。ロートン。",
       "transform_codes": [
         "label"
       ],
@@ -57,7 +57,7 @@
       "id": "q25.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "エルawtonのアイ、エー、ディー、エルスケールに含まれるのはどれか。2つ選べ。",
+      "say": "ロートンのアイエーディーエルスケールに含まれるのはどれか。2つ選べ。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -124,7 +124,7 @@
       "id": "q25.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "エルawtonについて、当てはまるものを2つ選んでください。",
+      "say": "ロートンについて、当てはまるものを2つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -184,7 +184,7 @@
       "id": "q25.reason4",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、階段昇降という内容でした。階段昇降は基本的な移動能力で、エルawtonの尺度の項目名には含まれません。",
+      "say": "2番は、階段昇降という内容でした。階段昇降は基本的な移動能力で、ロートンの尺度の項目名には含まれません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -296,7 +296,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q25.reason1": 0,
+        "q25.reason2": 1,
+        "q25.reason3": 2,
+        "q25.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -311,8 +316,7 @@
           "排泄コントロールは基本的日常生活動作の項目です"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -323,8 +327,18 @@
     },
     {
       "literal": "IADL",
-      "meaning": "英字・識別記号",
-      "reading": "アイ、エー、ディー、エル"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "アイエーディーエル"
+    },
+    {
+      "literal": "Lawton",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "ロートン"
+    },
+    {
+      "literal": "ADL",
+      "meaning": "公式問題で使われる略語",
+      "reading": "エーディーエル"
     }
   ],
   "evidence": [

@@ -35,7 +35,7 @@
     "question_official_label": "46"
   },
   "ask": {
-    "text": "エヌ、アイ、シー、ユー入室中について、当てはまるものを1つ選んでください。",
+    "text": "NICU入室中の低緊張児に対する理学療法で優先順位が低いものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -44,7 +44,7 @@
       "id": "q46.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問46。エヌ、アイ、シー、ユー入室中。",
+      "say": "問46。エヌアイシーユー入室中。",
       "transform_codes": [
         "label"
       ],
@@ -54,7 +54,7 @@
       "id": "q46.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "エヌ、アイ、シー、ユー入室中の低緊張児に対する理学療法で優先順位が低いのはどれか。",
+      "say": "エヌアイシーユー入室中の低緊張児に対する理学療法で優先順位が低いのはどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -121,7 +121,7 @@
       "id": "q46.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "エヌ、アイ、シー、ユー入室中について、当てはまるものを1つ選んでください。",
+      "say": "エヌアイシーユー入室中の低緊張児に対する理学療法で優先順位が低いものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q46.reason1": 0,
+        "q46.reason2": 1,
+        "q46.reason3": 2,
+        "q46.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,15 +310,14 @@
           "家族が児を扱うときの方法を支援することも重要です"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "NICU",
-      "meaning": "英字・識別記号",
-      "reading": "エヌ、アイ、シー、ユー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エヌアイシーユー"
     }
   ],
   "evidence": [

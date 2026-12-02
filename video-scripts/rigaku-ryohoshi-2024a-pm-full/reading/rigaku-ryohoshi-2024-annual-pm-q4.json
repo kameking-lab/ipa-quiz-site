@@ -35,7 +35,7 @@
     "question_official_label": "4"
   },
   "ask": {
-    "text": "51歳について、当てはまるものを1つ選んでください。",
+    "text": "突然の意識障害で急性期病院に搬入された。この患者で疑う疾患はどれですか。1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -44,7 +44,7 @@
       "id": "q4.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問4。51歳。",
+      "say": "問4。突然の意識障害で急性期病院に搬入された。",
       "transform_codes": [
         "label"
       ],
@@ -64,7 +64,7 @@
       "id": "q4.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "51歳の女性。突然の意識障害で急性期病院に搬入された。意識レベルはジェーシーエス、3桁群の200。血圧182対102ミリメートル水銀柱。心拍数は毎分72拍。項部硬直は陽性。発症時の頭部シー、ティー、別冊エヌオー。1、を別に示す。この患者で疑う疾患はどれか。",
+      "say": "51歳の女性。突然の意識障害で急性期病院に搬入された。意識レベルはジェーシーエス、3桁群の200。血圧182対102ミリメートル水銀柱。心拍数は毎分72拍。項部硬直は陽性。発症時の頭部シーティー、別冊1番を別に示す。この患者で疑う疾患はどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -76,7 +76,7 @@
       "id": "q4.figure_overview1",
       "role": "figure_overview",
       "source_ref": "figure-1",
-      "say": "頭部シー、ティー。図の左が右側、右が左側。脳の中央にある槽から脳溝に沿って明るい領域が広がる。",
+      "say": "頭部シーティー。図の左が右側、右が左側。脳の中央にある槽から脳溝に沿って明るい領域が広がる。",
       "transform_codes": [
         "figure"
       ],
@@ -141,7 +141,7 @@
       "id": "q4.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "51歳について、当てはまるものを1つ選んでください。",
+      "say": "突然の意識障害で急性期病院に搬入された。この患者で疑う疾患はどれですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -290,7 +290,7 @@
         "q4.reason4"
       ],
       "kind": "compare",
-      "title": "51歳",
+      "title": "突然の意識障害で急性期病院に搬入された",
       "rows": [
         [
           "4番",
@@ -310,7 +310,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q4.reason1": 0,
+        "q4.reason2": 1,
+        "q4.reason3": 2,
+        "q4.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -318,15 +323,14 @@
         "q4.summary1"
       ],
       "kind": "compare",
-      "title": "51歳",
+      "title": "突然の意識障害で急性期病院に搬入された",
       "rows": [
         [
           "5番",
           "急性硬膜下血腫は大脳半球の表面に沿った三日月状の高吸収域が典型です"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -348,12 +352,12 @@
     {
       "literal": "JCS",
       "meaning": "英字・識別記号",
-      "reading": "ジェー、シー、エス"
+      "reading": "ジェーシーエス"
     },
     {
       "literal": "CT",
-      "meaning": "英字・識別記号",
-      "reading": "シー、ティー"
+      "meaning": "エックス線で体の断面を撮る検査",
+      "reading": "シーティー"
     },
     {
       "literal": "N",

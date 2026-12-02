@@ -35,7 +35,7 @@
     "question_official_label": "29"
   },
   "ask": {
-    "text": "動的バランス能力評価検査について、当てはまるものを1つ選んでください。",
+    "text": "動的バランス能力評価検査を1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -88,7 +88,7 @@
       "id": "q29.choice3",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。ティーrunk control test。",
+      "say": "3番。トランク コントロール テスト。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -99,7 +99,7 @@
       "id": "q29.choice4",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。エフunctional reach test。",
+      "say": "4番。ファンクショナルリーチ テスト。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q29.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "動的バランス能力評価検査について、当てはまるものを1つ選んでください。",
+      "say": "動的バランス能力評価検査を1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q29.reveal1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は、4番、エフunctional reach test。",
+      "say": "正解は、4番、ファンクショナルリーチ テスト。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "q29.reason1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、エフunctional reach testという内容でした。前方へリーチする動作中に姿勢を保つ能力を評価します。",
+      "say": "4番は、ファンクショナルリーチ テストという内容でした。前方へリーチする動作中に姿勢を保つ能力を評価します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -178,7 +178,7 @@
       "id": "q29.reason4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ティーrunk control testという内容でした。寝返り、起き上がり、座位保持などから体幹の機能を評価する尺度です。",
+      "say": "3番は、トランク コントロール テストという内容でした。寝返り、起き上がり、座位保持などから体幹の機能を評価する尺度です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q29.reason1": 0,
+        "q29.reason2": 1,
+        "q29.reason3": 2,
+        "q29.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "一定姿勢で立っていられる時間を測る静的バランス評価です"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -324,6 +328,31 @@
       "literal": "F",
       "meaning": "英字・識別記号",
       "reading": "エフ"
+    },
+    {
+      "literal": "control",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "コントロール"
+    },
+    {
+      "literal": "test",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "テスト"
+    },
+    {
+      "literal": "Functional",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "ファンクショナル"
+    },
+    {
+      "literal": "Trunk",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "トランク"
+    },
+    {
+      "literal": "functional reach",
+      "meaning": "公式の用語と読みの対応",
+      "reading": "ファンクショナルリーチ"
     }
   ],
   "evidence": [

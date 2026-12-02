@@ -35,7 +35,7 @@
     "question_official_label": "60"
   },
   "ask": {
-    "text": "体細胞分裂について、当てはまるものを1つ選んでください。",
+    "text": "体細胞分裂の開始に関わる細胞内小器官はどれですか。1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -99,7 +99,7 @@
       "id": "q60.choice4",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。ジーolgi装置。",
+      "say": "4番。ゴルジ装置。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q60.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "体細胞分裂について、当てはまるものを1つ選んでください。",
+      "say": "体細胞分裂の開始に関わる細胞内小器官はどれですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -178,7 +178,7 @@
       "id": "q60.reason4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ジーolgi装置という内容でした。ジーolgi装置はタンパク質の修飾や輸送先への仕分けを担います。",
+      "say": "4番は、ゴルジ装置という内容でした。ゴルジ装置はタンパク質の修飾や輸送先への仕分けを担います。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q60.reason1": 0,
+        "q60.reason2": 1,
+        "q60.reason3": 2,
+        "q60.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "ミトコンドリアは主にATP産生などに関わります"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -323,7 +327,12 @@
     {
       "literal": "ATP",
       "meaning": "英字・識別記号",
-      "reading": "エー、ティー、ピー"
+      "reading": "エーティーピー"
+    },
+    {
+      "literal": "Golgi",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ゴルジ"
     }
   ],
   "evidence": [

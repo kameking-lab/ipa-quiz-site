@@ -35,7 +35,7 @@
     "question_official_label": "66"
   },
   "ask": {
-    "text": "脂質について、誤っているものを1つ選んでください。",
+    "text": "脂質の消化と吸収で誤っているものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -66,7 +66,7 @@
       "id": "q66.choice1",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。エルangerhans、ランゲルハンス、島からリパーゼが分泌される。",
+      "say": "1番。ランゲルハンス、ランゲルハンス、島からリパーゼが分泌される。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q66.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "脂質について、誤っているものを1つ選んでください。",
+      "say": "脂質の消化と吸収で誤っているものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q66.reveal1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は、1番、エルangerhans、ランゲルハンス、島からリパーゼが分泌される。",
+      "say": "選ぶ答えは、1番。この記述が、設問で問われている誤りです。誤っているものを選ぶ問題です。該当する記述は、「ランゲルハンス、ランゲルハンス、島からリパーゼが分泌される」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "q66.reason1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、エルangerhans、ランゲルハンス、島からリパーゼが分泌されるという内容でした。ランゲルハンス島はインスリンやグルカゴンを分泌します。",
+      "say": "1番は、ランゲルハンス、ランゲルハンス、島からリパーゼが分泌されるという内容でした。この記述は誤りです。ランゲルハンス島はインスリンやグルカゴンを分泌します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q66.reason1": 0,
+        "q66.reason2": 1,
+        "q66.reason3": 2,
+        "q66.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "胆汁酸の多くは回腸で再吸収され、門脈で肝臓に戻ります"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -314,6 +318,11 @@
       "literal": "L",
       "meaning": "英字・識別記号",
       "reading": "エル"
+    },
+    {
+      "literal": "Langerhans",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "ランゲルハンス"
     }
   ],
   "evidence": [

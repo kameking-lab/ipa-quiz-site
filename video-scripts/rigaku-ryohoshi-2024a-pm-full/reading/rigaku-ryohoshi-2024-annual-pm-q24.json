@@ -35,7 +35,7 @@
     "question_official_label": "24"
   },
   "ask": {
-    "text": "軽度について、誤っているものを1つ選んでください。",
+    "text": "軽度の片麻痺患者が車椅子から床へ移乗する手順で誤っているものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -121,7 +121,7 @@
       "id": "q24.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "軽度について、誤っているものを1つ選んでください。",
+      "say": "軽度の片麻痺患者が車椅子から床へ移乗する手順で誤っているものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q24.reveal1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は、4番、上体を前傾させて麻痺側の膝を床につく。",
+      "say": "選ぶ答えは、4番。この記述が、設問で問われている誤りです。誤っているものを選ぶ問題です。該当する記述は、「上体を前傾させて麻痺側の膝を床につく」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "q24.reason1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、上体を前傾させて麻痺側の膝を床につくという内容でした。この手順では支持しやすい非麻痺側の膝を床につきます。",
+      "say": "4番は、上体を前傾させて麻痺側の膝を床につくという内容でした。この記述は誤りです。この手順では支持しやすい非麻痺側の膝を床につきます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q24.reason1": 0,
+        "q24.reason2": 1,
+        "q24.reason3": 2,
+        "q24.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "膝をついた側の殿部を床へ移し、体の向きを変えて着座します"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "evidence": [

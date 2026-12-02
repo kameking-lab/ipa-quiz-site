@@ -35,7 +35,7 @@
     "question_official_label": "39"
   },
   "ask": {
-    "text": "第59回について、当てはまるものを1つ選んでください。",
+    "text": "寛解期にある多発性硬化症に対する理学療法の禁忌はどれですか。1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -44,7 +44,7 @@
       "id": "q39.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問39。第59回。",
+      "say": "問39。多発性硬化症の理学療法。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "q39.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "第59回について、当てはまるものを1つ選んでください。",
+      "say": "寛解期にある多発性硬化症に対する理学療法の禁忌はどれですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -142,7 +142,7 @@
       "id": "q39.reason1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、温熱療法という内容でした。温熱によって症状が一時的に増悪するユーhthoff現象に注意します。",
+      "say": "5番は、温熱療法という内容でした。温熱によって症状が一時的に増悪するウートフ現象に注意します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -270,7 +270,7 @@
         "q39.reason4"
       ],
       "kind": "compare",
-      "title": "第59回",
+      "title": "多発性硬化症の理学療法",
       "rows": [
         [
           "5番",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q39.reason1": 0,
+        "q39.reason2": 1,
+        "q39.reason3": 2,
+        "q39.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -298,15 +303,14 @@
         "q39.summary1"
       ],
       "kind": "compare",
-      "title": "第59回",
+      "title": "多発性硬化症の理学療法",
       "rows": [
         [
           "4番",
           "電気刺激療法は適応や機器の禁忌を評価します"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -314,6 +318,11 @@
       "literal": "U",
       "meaning": "英字・識別記号",
       "reading": "ユー"
+    },
+    {
+      "literal": "Uhthoff",
+      "meaning": "公式の用語と読みの対応",
+      "reading": "ウートフ"
     }
   ],
   "evidence": [

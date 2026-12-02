@@ -35,7 +35,7 @@
     "question_official_label": "80"
   },
   "ask": {
-    "text": "エフreudについて、当てはまるものを1つ選んでください。",
+    "text": "Freudの発達論で6から12歳ころはどれですか。1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -44,7 +44,7 @@
       "id": "q80.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問80。エフreud。",
+      "say": "問80。フロイト。",
       "transform_codes": [
         "label"
       ],
@@ -54,7 +54,7 @@
       "id": "q80.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "エフreudの発達論で6から12歳ころはどれか。",
+      "say": "フロイトの発達論で6から12歳ころはどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -121,7 +121,7 @@
       "id": "q80.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "エフreudについて、当てはまるものを1つ選んでください。",
+      "say": "フロイトの発達論で6から12歳ころはどれですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -142,7 +142,7 @@
       "id": "q80.reason1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、潜在期という内容でした。6から12歳頃はエフreudの潜在期に相当します。",
+      "say": "4番は、潜在期という内容でした。6から12歳頃はフロイトの潜在期に相当します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "q80.reason2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、感覚運動期という内容でした。感覚運動期はピーiagetの認知発達の区分です。",
+      "say": "1番は、感覚運動期という内容でした。感覚運動期はピアジェの認知発達の区分です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -166,7 +166,7 @@
       "id": "q80.reason3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、形式的操作期という内容でした。形式的操作期はピーiagetの区分で、抽象的な思考が可能になる段階です。",
+      "say": "2番は、形式的操作期という内容でした。形式的操作期はピアジェの区分で、抽象的な思考が可能になる段階です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -178,7 +178,7 @@
       "id": "q80.reason4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、性器期という内容でした。エフreudの性器期は思春期以降に相当します。",
+      "say": "3番は、性器期という内容でした。フロイトの性器期は思春期以降に相当します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -190,7 +190,7 @@
       "id": "q80.reason5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、前操作期という内容でした。前操作期はピーiagetの認知発達の区分です。",
+      "say": "5番は、前操作期という内容でした。前操作期はピアジェの認知発達の区分です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q80.reason1": 0,
+        "q80.reason2": 1,
+        "q80.reason3": 2,
+        "q80.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "前操作期はPiagetの認知発達の区分です"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -324,6 +328,16 @@
       "literal": "P",
       "meaning": "英字・識別記号",
       "reading": "ピー"
+    },
+    {
+      "literal": "Freud",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "フロイト"
+    },
+    {
+      "literal": "Piaget",
+      "meaning": "公式の用語と読みの対応",
+      "reading": "ピアジェ"
     }
   ],
   "evidence": [

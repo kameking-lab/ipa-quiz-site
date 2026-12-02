@@ -35,7 +35,7 @@
     "question_official_label": "7"
   },
   "ask": {
-    "text": "17歳について、当てはまるものを1つ選んでください。",
+    "text": "17歳の女子。正しいものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -44,7 +44,7 @@
       "id": "q7.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問7。17歳。",
+      "say": "問7。右足関節外側靱帯損傷と診断され。",
       "transform_codes": [
         "label"
       ],
@@ -110,7 +110,7 @@
       "id": "q7.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。筋力トレーニングは閉鎖性運動連鎖、シー、ケー、シー、closed kinetic chain、から開始する。",
+      "say": "5番。筋力トレーニングは閉鎖性運動連鎖、シーケーシー、クローズドキネティックチェーン、から開始する。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q7.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "17歳について、当てはまるものを1つ選んでください。",
+      "say": "17歳の女子。正しいものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -190,7 +190,7 @@
       "id": "q7.reason5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、筋力トレーニングは閉鎖性運動連鎖、シー、ケー、シー、closed kinetic chain、から開始するという内容でした。急性期に閉鎖性運動連鎖から一律に始めるのではなく、痛みと荷重能力に応じて負荷を選びます。",
+      "say": "5番は、筋力トレーニングは閉鎖性運動連鎖、シーケーシー、クローズドキネティックチェーン、から開始するという内容でした。急性期に閉鎖性運動連鎖から一律に始めるのではなく、痛みと荷重能力に応じて負荷を選びます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -270,7 +270,7 @@
         "q7.reason4"
       ],
       "kind": "compare",
-      "title": "17歳",
+      "title": "右足関節外側靱帯損傷と診断され",
       "rows": [
         [
           "1番",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q7.reason1": 0,
+        "q7.reason2": 1,
+        "q7.reason3": 2,
+        "q7.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -298,22 +303,26 @@
         "q7.summary1"
       ],
       "kind": "compare",
-      "title": "17歳",
+      "title": "右足関節外側靱帯損傷と診断され",
       "rows": [
         [
           "5番",
           "急性期に閉鎖性運動連鎖から一律に始めるのではなく、痛みと荷重能力に応じて負荷を選びます"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "CKC",
-      "meaning": "英字・識別記号",
-      "reading": "シー、ケー、シー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "シーケーシー"
+    },
+    {
+      "literal": "closed kinetic chain",
+      "meaning": "公式の用語と読みの対応",
+      "reading": "クローズドキネティックチェーン"
     }
   ],
   "evidence": [

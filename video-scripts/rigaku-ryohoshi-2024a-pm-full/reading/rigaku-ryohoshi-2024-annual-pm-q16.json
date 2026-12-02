@@ -35,7 +35,7 @@
     "question_official_label": "16"
   },
   "ask": {
-    "text": "心電図、別冊エヌオー。4について、当てはまるものを1つ選んでください。",
+    "text": "心電図、別冊4番について、当てはまるものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -64,7 +64,7 @@
       "id": "q16.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "心電図、別冊エヌオー。4、を別に示す。考えられるのはどれか。",
+      "say": "心電図、別冊4番を別に示す。考えられるのはどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -141,7 +141,7 @@
       "id": "q16.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "心電図、別冊エヌオー。4について、当てはまるものを1つ選んでください。",
+      "say": "心電図、別冊4番について、当てはまるものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -310,7 +310,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q16.reason1": 0,
+        "q16.reason2": 1,
+        "q16.reason3": 2,
+        "q16.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -325,8 +330,7 @@
           "心室細動では整ったQRS波を認めず、波形全体が不規則になります"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -353,7 +357,7 @@
     {
       "literal": "QRS",
       "meaning": "英字・識別記号",
-      "reading": "キュー、アール、エス"
+      "reading": "キューアールエス"
     },
     {
       "literal": "P",

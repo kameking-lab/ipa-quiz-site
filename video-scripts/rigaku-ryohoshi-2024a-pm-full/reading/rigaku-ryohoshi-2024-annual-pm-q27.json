@@ -35,7 +35,7 @@
     "question_official_label": "27"
   },
   "ask": {
-    "text": "第59回について、当てはまるものを1つ選んでください。",
+    "text": "理学療法士の行動で適切なものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -44,7 +44,7 @@
       "id": "q27.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問27。第59回。",
+      "say": "問27。理学療法士の行動。",
       "transform_codes": [
         "label"
       ],
@@ -110,7 +110,7 @@
       "id": "q27.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。利用者限定のエス、エヌ、エス、エスocial networking service、に患者の個人情報を投稿する。",
+      "say": "5番。利用者限定のエスエヌエス、ソーシャルネットワーキングサービス、に患者の個人情報を投稿する。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q27.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "第59回について、当てはまるものを1つ選んでください。",
+      "say": "理学療法士の行動で適切なものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -190,7 +190,7 @@
       "id": "q27.reason5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、利用者限定のエス、エヌ、エス、エスocial networking service、に患者の個人情報を投稿するという内容でした。限定公開であっても、診療目的の管理下から患者の個人情報を持ち出して投稿するのは不適切です。",
+      "say": "5番は、利用者限定のエスエヌエス、ソーシャルネットワーキングサービス、に患者の個人情報を投稿するという内容でした。限定公開であっても、診療目的の管理下から患者の個人情報を持ち出して投稿するのは不適切です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -270,7 +270,7 @@
         "q27.reason4"
       ],
       "kind": "compare",
-      "title": "第59回",
+      "title": "理学療法士の行動",
       "rows": [
         [
           "3番",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q27.reason1": 0,
+        "q27.reason2": 1,
+        "q27.reason3": 2,
+        "q27.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -298,27 +303,36 @@
         "q27.summary1"
       ],
       "kind": "compare",
-      "title": "第59回",
+      "title": "理学療法士の行動",
       "rows": [
         [
           "5番",
           "限定公開であっても、診療目的の管理下から患者の個人情報を持ち出して投稿するのは不適切です"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "SNS",
-      "meaning": "英字・識別記号",
-      "reading": "エス、エヌ、エス"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エスエヌエス"
     },
     {
       "literal": "S",
       "meaning": "英字・識別記号",
       "reading": "エス"
+    },
+    {
+      "literal": "Social",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "ソーシャル"
+    },
+    {
+      "literal": "social networking service",
+      "meaning": "公式の用語と読みの対応",
+      "reading": "ソーシャルネットワーキングサービス"
     }
   ],
   "evidence": [

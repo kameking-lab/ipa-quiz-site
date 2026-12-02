@@ -35,7 +35,7 @@
     "question_official_label": "45"
   },
   "ask": {
-    "text": "特別支援学校について、誤っているものを1つ選んでください。",
+    "text": "特別支援学校の教育環境で誤っているものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -121,7 +121,7 @@
       "id": "q45.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "特別支援学校について、誤っているものを1つ選んでください。",
+      "say": "特別支援学校の教育環境で誤っているものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q45.reveal1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は、3番、学級編成人数は10名以上である。",
+      "say": "選ぶ答えは、3番。この記述が、設問で問われている誤りです。誤っているものを選ぶ問題です。該当する記述は、「学級編成人数は10名以上である」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "q45.reason1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、学級編成人数は10名以上であるという内容でした。学級の編成人数を10名以上とする基準ではありません。",
+      "say": "3番は、学級編成人数は10名以上であるという内容でした。この記述は誤りです。学級の編成人数を10名以上とする基準ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q45.reason1": 0,
+        "q45.reason2": 1,
+        "q45.reason3": 2,
+        "q45.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "介助やおむつ交換等がしやすいベッドを設ける設備もあります"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [

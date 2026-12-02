@@ -35,7 +35,7 @@
     "question_official_label": "64"
   },
   "ask": {
-    "text": "各臓器と血流量について、当てはまるものを1つ選んでください。",
+    "text": "各臓器と血流量の局所性調節の組合せで正しいものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -121,7 +121,7 @@
       "id": "q64.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "各臓器と血流量について、当てはまるものを1つ選んでください。",
+      "say": "各臓器と血流量の局所性調節の組合せで正しいものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -286,11 +286,16 @@
         ],
         [
           "3番",
-          "二酸化炭素分圧の上昇は通常、脳の血管を拡張させます"
+          "2酸化炭素分圧の上昇は通常、脳の血管を拡張させます"
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q64.reason1": 0,
+        "q64.reason2": 1,
+        "q64.reason3": 2,
+        "q64.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "皮膚の交感神経性の血管収縮が強まると血流は減少します"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "evidence": [

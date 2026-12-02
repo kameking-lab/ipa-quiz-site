@@ -35,7 +35,7 @@
     "question_official_label": "14"
   },
   "ask": {
-    "text": "42歳について、当てはまるものを1つ選んでください。",
+    "text": "2週前に感冒症状が出現。最も考えられるものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -44,7 +44,7 @@
       "id": "q14.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問14。42歳。",
+      "say": "問14。2週前に感冒症状。",
       "transform_codes": [
         "label"
       ],
@@ -54,7 +54,7 @@
       "id": "q14.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "42歳の男性。2週前に感冒症状が出現。3日前から両下肢のしびれと脱力を自覚し、症状が進行したため精査入院。握力は両側5キログラム未満。エム、エム、ティーは上肢3、下肢2。四肢の深部腱反射は消失し病的反射は認めない。表在感覚は両側下腿以下で重度に低下し異常感覚を伴う。神経伝導検査で両側正中神経および両側腓骨神経の活動電位の振幅の著明な減少を認める。最も考えられるのはどれか。",
+      "say": "42歳の男性。2週前に感冒症状が出現。3日前から両下肢のしびれと脱力を自覚し、症状が進行したため精査入院。握力は両側5キログラム未満。エムエムティーは上肢3、下肢2。四肢の深部腱反射は消失し病的反射は認めない。表在感覚は両側下腿以下で重度に低下し異常感覚を伴う。神経伝導検査で両側正中神経および両側腓骨神経の活動電位の振幅の著明な減少を認める。最も考えられるのはどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -110,7 +110,7 @@
       "id": "q14.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。ジーuillain、ビーarré症候群。",
+      "say": "5番。ギランバレー症候群。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q14.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "42歳について、当てはまるものを1つ選んでください。",
+      "say": "2週前に感冒症状が出現。最も考えられるものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q14.reveal1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は、5番、ジーuillain、ビーarré症候群。",
+      "say": "正解は、5番、ギランバレー症候群。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "q14.reason1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、ジーuillain、ビーarré症候群という内容でした。感染後の急性末梢神経障害として、筋力低下、反射消失、感覚異常が一致します。",
+      "say": "5番は、ギランバレー症候群という内容でした。感染後の急性末梢神経障害として、筋力低下、反射消失、感覚異常が一致します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -270,7 +270,7 @@
         "q14.reason4"
       ],
       "kind": "compare",
-      "title": "42歳",
+      "title": "2週前に感冒症状",
       "rows": [
         [
           "5番",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q14.reason1": 0,
+        "q14.reason2": 1,
+        "q14.reason3": 2,
+        "q14.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -298,15 +303,14 @@
         "q14.summary1"
       ],
       "kind": "compare",
-      "title": "42歳",
+      "title": "2週前に感冒症状",
       "rows": [
         [
           "4番",
           "ALSではこのような急速な経過と強い感覚低下、全般的な腱反射消失の組合せは典型的ではありません"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -317,8 +321,8 @@
     },
     {
       "literal": "MMT",
-      "meaning": "英字・識別記号",
-      "reading": "エム、エム、ティー"
+      "meaning": "手で抵抗を加えて筋力を調べる検査",
+      "reading": "エムエムティー"
     },
     {
       "literal": "G",
@@ -333,7 +337,22 @@
     {
       "literal": "ALS",
       "meaning": "英字・識別記号",
-      "reading": "エー、エル、エス"
+      "reading": "エーエルエス"
+    },
+    {
+      "literal": "Guillain-Barré",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ギラン、バレー"
+    },
+    {
+      "literal": "Guillain",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "ギラン"
+    },
+    {
+      "literal": "Barré",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "バレー"
     }
   ],
   "evidence": [
