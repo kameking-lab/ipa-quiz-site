@@ -26,7 +26,7 @@
     "answer_official_label": "ア"
   },
   "ask": {
-    "text": "消費者契約法。両方正しければまる。誤っている箇所が一つある場合、その記号はどれか。",
+    "text": "消費者契約法の不実告知。故意か過失の要否はア、重要事項の説明はイ。両方正しければまる、誤りならその記号です。",
     "direction": "other",
     "selection": "one"
   },
@@ -176,7 +176,7 @@
       "id": "ask-1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "消費者契約法。両方正しければまる。誤っている箇所が一つある場合、その記号はどれか。",
+      "say": "消費者契約法の不実告知。故意か過失の要否はア、重要事項の説明はイ。両方正しければまる、誤りならその記号です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -197,7 +197,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは「アの箇所が誤り」でした。不実告知取消しに事業者の故意過失は要件ではありません。",
+      "say": "アは、事業者がわざと、または不注意で事実と違う説明をしたことが必要だ、という記述です。消費者契約法の不実告知は、重要な点を事実と違って伝えることです。わざとか不注意かを、取消しの条件にはしていません。アが誤りなので、アを選びます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -205,10 +205,32 @@
       "choice_label": "ア"
     },
     {
+      "id": "pol07-イ",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、事実と違う説明が重要事項に関わるという部分です。購入するかを決めるような重要な点が対象なので、イを誤りとは判定しません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "pol07-まる",
+      "role": "reason",
+      "source_ref": "choices[〇]",
+      "say": "まるは、アとイが両方正しい場合です。ここではアが誤りなので、まるは選びません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "〇"
+    },
+    {
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "ただし重要事項についての事実と異なる告知が必要です。",
+      "say": "不実告知で取消しを考えるときは、伝え方がわざとかより、何について事実と違うことを言ったかを確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -221,8 +243,8 @@
       "verdict": "incorrect",
       "judgement_span": "されている と 限られる",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "reason_mode": "brief",
+      "covered_by": "pol07-まる"
     },
     {
       "choice_label": "ア",
@@ -237,8 +259,8 @@
       "verdict": "incorrect",
       "judgement_span": "限られる",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "reason_mode": "brief",
+      "covered_by": "pol07-イ"
     }
   ],
   "symbols": [

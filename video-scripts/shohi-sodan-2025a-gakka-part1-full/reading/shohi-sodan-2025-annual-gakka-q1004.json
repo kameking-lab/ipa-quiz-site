@@ -26,7 +26,7 @@
     "answer_official_label": "ア"
   },
   "ask": {
-    "text": "消費者契約法。両方正しければまる。誤っている箇所が一つある場合、その記号はどれか。",
+    "text": "消費者契約法の断定的判断。消費者の困惑はア、説明の具体例はイ。両方正しければまる、誤りならその記号です。",
     "direction": "other",
     "selection": "one"
   },
@@ -183,7 +183,7 @@
       "id": "ask-1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "消費者契約法。両方正しければまる。誤っている箇所が一つある場合、その記号はどれか。",
+      "say": "消費者契約法の断定的判断。消費者の困惑はア、説明の具体例はイ。両方正しければまる、誤りならその記号です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -204,7 +204,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは「アの箇所が誤り」でした。断定的判断の提供は誤認を生じさせる類型で、困惑ではありません。",
+      "say": "アは、事業者が将来のことを断言したため、消費者が困惑したという部分です。断定的判断の提供は、本当は確実でないことを確実だと言い切ることです。その言葉を信じて誤解したかを見ます。要件を困惑としたアを選びます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -212,10 +212,32 @@
       "choice_label": "ア"
     },
     {
+      "id": "pol07-イ",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イの例は、利益が出るのも夢ではない、という表現です。実現を保証した言い方ではないので、それだけで断定したとはいえません。イは誤りではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "pol07-まる",
+      "role": "reason",
+      "source_ref": "choices[〇]",
+      "say": "まるは、アとイが両方正しい場合です。この問題ではアに誤りがあります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "〇"
+    },
+    {
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "夢ではないという表現だけでは確実な実現を断定していない。",
+      "say": "将来の結果を確実だと言い切ったか、そのために消費者が思い違いをしたかを確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -228,8 +250,8 @@
       "verdict": "incorrect",
       "judgement_span": "困惑 と 当たらない",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "reason_mode": "brief",
+      "covered_by": "pol07-まる"
     },
     {
       "choice_label": "ア",
@@ -244,8 +266,8 @@
       "verdict": "incorrect",
       "judgement_span": "当たらない",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "reason_mode": "brief",
+      "covered_by": "pol07-イ"
     }
   ],
   "symbols": [
