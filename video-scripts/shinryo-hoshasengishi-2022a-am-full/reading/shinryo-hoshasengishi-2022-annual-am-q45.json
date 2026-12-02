@@ -1,0 +1,338 @@
+{
+  "question_id": "shinryo-hoshasengishi-2022-annual-am-q45",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-06a_01.pdf#page=21",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-06seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "エッジ検出フィルタとして正しいのはどれか。2つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ガウシアンフィルタ"
+      },
+      {
+        "label_official": "2",
+        "text": "ソーベルフィルタ"
+      },
+      {
+        "label_official": "3",
+        "text": "バターワースフィルタ"
+      },
+      {
+        "label_official": "4",
+        "text": "メディアンフィルタ"
+      },
+      {
+        "label_official": "5",
+        "text": "ラプラシアンフィルタ"
+      }
+    ],
+    "answer_official_label": [
+      "2",
+      "5"
+    ]
+  },
+  "ask": {
+    "text": "エッジ検出フィルタとして正しいのはどれか。2つ選べ。",
+    "direction": "correct",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q45.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問45。画像のエッジ検出。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q45.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エッジ検出フィルタとして正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q45.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "2つ選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q45.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ガウシアンフィルタ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q45.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ソーベルフィルタ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q45.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。バターワースフィルタ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q45.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。メディアンフィルタ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q45.08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ラプラシアンフィルタ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q45.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エッジ検出フィルタとして正しいのはどれか。2つ選べ。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q45.10",
+      "role": "reveal",
+      "source_ref": [
+        "choices[2]",
+        "choices[5]"
+      ],
+      "say": "正解は2番、ソーベルフィルタ。5番、ラプラシアンフィルタです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q45.11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「ソーベルフィルタ」という内容でした。エッジ検出では、画素値が急に変化する場所を微分によって強調する。ソーベルフィルタは一次微分、ラプラシアンフィルタは二次微分を利用する。平滑化や雑音低減のためのフィルタとは目的が異なる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q45.12",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「ラプラシアンフィルタ」という内容でした。エッジ検出では、画素値が急に変化する場所を微分によって強調する。ソーベルフィルタは一次微分、ラプラシアンフィルタは二次微分を利用する。平滑化や雑音低減のためのフィルタとは目的が異なる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q45.13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「ガウシアンフィルタ」という内容でした。主に画像の平滑化に用いる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q45.14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「バターワースフィルタ」という内容でした。主に周波数領域で雑音を抑える低域通過フィルタである。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q45.15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「メディアンフィルタ」という内容でした。中央値を用いて突発的な雑音などを除く。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q45.16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "エッジ検出では、画素値が急に変化する場所を微分によって強調する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ガウシアンフィルタ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q45.13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "ソーベルフィルタ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q45.11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "バターワースフィルタ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q45.14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "メディアンフィルタ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q45.15"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "ラプラシアンフィルタ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q45.12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q45.11",
+        "q45.12",
+        "q45.13",
+        "q45.14",
+        "q45.15"
+      ],
+      "kind": "compare",
+      "title": "画像のエッジ検出",
+      "rows": [
+        [
+          "2番",
+          "エッジ検出では、画素値が急に変化する場所を微分によって強調する"
+        ],
+        [
+          "5番",
+          "エッジ検出では、画素値が急に変化する場所を微分によって強調する"
+        ],
+        [
+          "1番",
+          "主に画像の平滑化に用いる"
+        ],
+        [
+          "3番",
+          "主に周波数領域で雑音を抑える低域通過フィルタである"
+        ],
+        [
+          "4番",
+          "中央値を用いて突発的な雑音などを除く"
+        ]
+      ],
+      "active": {
+        "q45.11": 0,
+        "q45.12": 1,
+        "q45.13": 2,
+        "q45.14": 3,
+        "q45.15": 4
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "画像のエッジ検出の出題時点の制度・数値の参照資料",
+      "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp220421-06.html"
+    }
+  ]
+}

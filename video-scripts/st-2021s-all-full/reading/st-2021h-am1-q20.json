@@ -1,0 +1,282 @@
+{
+  "question_id": "st-2021h-am1-q20",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "プロジェクトメンバが16人のとき,1対1の総当たりでプロジェクトメンバ相互の顔合わせ会を行うためには、延べ何時間の顔合わせ会が必要か。ここで、顔合わせ会1回の所要時間は0.5時間とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "8"
+      },
+      {
+        "label_official": "イ",
+        "text": "16"
+      },
+      {
+        "label_official": "ウ",
+        "text": "30"
+      },
+      {
+        "label_official": "エ",
+        "text": "60"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "プロジェクトマネジメントについて、該当するものはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q20.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。プロジェクトマネジメント。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "プロジェクトメンバが16人のとき,1対1の総当たりでプロジェクトメンバ相互の顔合わせ会を行うためには、延べ何時間の顔合わせ会が必要か。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ここで、顔合わせ会1回の所要時間は0.5時間とする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.04",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。8。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q20.05",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。16。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q20.06",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。30。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q20.07",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。60。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q20.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "プロジェクトマネジメントについて、該当するものはどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.09",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ、60です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q20.10",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「60」という内容でした。16人から異なる2人を選ぶ組合せは16かける15割る2イコール120組です。顔合わせ1回が0.5時間なので、延べ所要時間は120かける0.5イコール60時間です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q20.11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「8」という内容でした。16かける0.5イコール8時間は各人を一回ずつ数えた値です。総当たりでは異なる2人の組合せ16かける15割る2イコール120組の全てが顔合わせを行います。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q20.12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「16」という内容でした。顔合わせの回数は人数16ではなく、異なる2人の組合せ120組です。各回0.5時間を掛けるので、延べ時間は120かける0.5イコール60時間です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q20.13",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「30」という内容でした。異なる2人の組合せを16かける15割る2イコール120組と数えた時点で重複は除いています。各組0.5時間を一度だけ掛けるため、30時間ではなく60時間です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q20.14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "16人から異なる2人を選ぶ組合せは16かける15割る2イコール120組です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "8",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q20.11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "16",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q20.12"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "30",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q20.13"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "60",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q20.10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q20.10",
+        "q20.11",
+        "q20.12",
+        "q20.13"
+      ],
+      "kind": "compare",
+      "title": "プロジェクトマネジメント",
+      "rows": [
+        [
+          "エ",
+          "16人から異なる2人を選ぶ組合せは16かける15割る2イコール120組です"
+        ],
+        [
+          "ア",
+          "16かける0.5イコール8時間は各人を1回ずつ数えた値です"
+        ],
+        [
+          "イ",
+          "顔合わせの回数は人数16ではなく、異なる2人の組合せ120組です"
+        ],
+        [
+          "ウ",
+          "異なる2人の組合せを16かける15割る2イコール120組と数えた時点で重複は除いています"
+        ]
+      ],
+      "active": {
+        "q20.10": 0,
+        "q20.11": 1,
+        "q20.12": 2,
+        "q20.13": 3
+      }
+    }
+  ]
+}

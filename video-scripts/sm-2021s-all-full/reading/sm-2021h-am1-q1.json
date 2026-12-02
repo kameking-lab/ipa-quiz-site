@@ -1,0 +1,292 @@
+{
+  "question_id": "sm-2021h-am1-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "任意のオペランドに対するブール演算Aの結果とブール演算Bの結果が互いに否定の関係にあるとき、AはBの(又は、BはAの) 相補演算であるという。排他的論理和の相補演算はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "等価演算"
+      },
+      {
+        "label_official": "イ",
+        "text": "否定論理和"
+      },
+      {
+        "label_official": "ウ",
+        "text": "論理積"
+      },
+      {
+        "label_official": "エ",
+        "text": "論理和"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "排他的論理和の相補演算はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。基礎理論。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "任意のオペランドに対するブール演算エーの結果とブール演算ビーの結果が互いに否定の関係にあるとき、エーはビーの、又は、ビーはエーの、 相補演算であるという。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "排他的論理和の相補演算はどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.04",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。等価演算。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.05",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。否定論理和。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.06",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。論理積。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.07",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。論理和。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "排他的論理和の相補演算はどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.09",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア、等価演算です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q1.10",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "排他的論理和は、2つの入力が違うときだけ1になります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「等価演算」という内容でした。排他的論理和、エックスオーアール、は入力が異なる場合に真を返し、等価演算、エックスエヌオーアール、は入力が同じ場合に真を返します。この二つの演算結果は常に互いに否定の関係にあるため、等価演算が排他的論理和の相補演算となります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q1.12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「否定論理和」という内容でした。否定論理和はオアの結果を反転するエヌオーアールです。排他的論理和エックスオーアールは入力が異なると1になるため、その反転は入力が等しいと1になる等価演算です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q1.13",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「論理積」という内容でした。論理積アンドは両方の入力が1の場合だけ1です。エックスオーアールの否定は両方0の場合も1になるので、アンドは全ての入力に対して否定の関係にはなりません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q1.14",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「論理和」という内容でした。論理和オアは少なくとも一方が1なら1です。エックスオーアールの否定は入力が異なる場合0なので、オアとは結果が異なり、等価演算が相補演算になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q1.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "排他的論理和、エックスオーアール、は入力が異なる場合に真、同じ場合に偽となる演算です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "等価演算",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1.11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "否定論理和",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1.12"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "論理積",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1.13"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "論理和",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1.14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q1.11",
+        "q1.12",
+        "q1.13",
+        "q1.14"
+      ],
+      "kind": "compare",
+      "title": "基礎理論",
+      "rows": [
+        [
+          "ア",
+          "排他的論理和"
+        ],
+        [
+          "イ",
+          "否定論理和はオアの結果を反転するエヌオーアールです"
+        ],
+        [
+          "ウ",
+          "論理積アンドは両方の入力が1の場合だけ1です"
+        ],
+        [
+          "エ",
+          "論理和オアは少なくとも一方が1なら1です"
+        ]
+      ],
+      "active": {
+        "q1.11": 0,
+        "q1.12": 1,
+        "q1.13": 2,
+        "q1.14": 3
+      }
+    }
+  ]
+}

@@ -1,0 +1,255 @@
+{
+  "question_id": "takken-2020-october-gakka-q3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.retio.or.jp/wp-content/uploads/2024/10/R2-question.pdf#page=4",
+    "answer_url": "https://www.retio.or.jp/wp-content/uploads/2024/10/R2-question.pdf#page=29",
+    "law_reference_date": "2020-04-01"
+  },
+  "original": {
+    "prompt": "次の1から4までの契約に関する記述のうち、民法の規定及び下記判決文によれば、誤っているものはどれか。なお、これらの契約は令和2年4月1日以降に締結されたものとする。",
+    "conditions": [
+      "（判決文）\n法律が債務の不履行による契約の解除を認める趣意は、契約の要素をなす債務の履行がないために、該契約をなした目的を達することができない場合を救済するためであり、当事者が契約をなした主たる目的の達成に必須的でない附随的義務の履行を怠ったに過ぎないような場合には、特段の事情の存しない限り、相手方は当該契約を解除することができないものと解するのが相当である。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "土地の売買契約において、売主が負担した当該土地の税金相当額を買主が償還する付随的義務が定められ、買主が売買代金を支払っただけで税金相当額を償還しなかった場合、特段の事情がない限り、売主は当該売買契約の解除をすることができない。"
+      },
+      {
+        "label_official": "2",
+        "text": "債務者が債務を履行しない場合であっても、債務不履行について債務者の責めに帰すべき事由がないときは付随的義務の不履行となり、特段の事情がない限り、債権者は契約の解除をすることができない。"
+      },
+      {
+        "label_official": "3",
+        "text": "債務不履行に対して債権者が相当の期間を定めて履行を催告してその期間内に履行がなされない場合であっても、催告期間が経過した時における債務不履行がその契約及び取引上の社会通念に照らして軽微であるときは、債権者は契約の解除をすることができない。"
+      },
+      {
+        "label_official": "4",
+        "text": "債務者が債務を履行しない場合であって、債務者がその債務の全部の履行を拒絶する意思を明確に表示したときは、債権者は、相当の期間を定めてその履行を催告することなく、直ちに契約の解除をすることができる。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "次の1から4までの契約に関する記述のうち、民法の規定及び下記判決文によれば、誤っているものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q3.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。債務不履行と契約解除。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の1から4までの契約に関する記述のうち、民法の規定及び下記判決文によれば、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "なお、これらの契約は令和2年4月1日以降に締結されたものとする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "判決文、 法律が債務の不履行による契約の解除を認める趣意は、契約の要素をなす債務の履行がないために、該契約をなした目的を達することができない場合を救済するためであり、当事者が契約をなした主たる目的の達成に必須的でない附随的義務の履行を怠ったに過ぎないような場合には、特段の事情の存しない限り、相手方は当該契約を解除することができないものと解するのが相当である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q3.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。土地の売買契約において、売主が負担した当該土地の税金相当額を買主が償還する付随的義務が定められ、買主が売買代金を支払っただけで税金相当額を償還しなかった場合、特段の事情がない限り、売主は当該売買契約の解除をすることができない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q3.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。債務者が債務を履行しない場合であっても、債務不履行について債務者の責めに帰すべき事由がないときは付随的義務の不履行となり、特段の事情がない限り、債権者は契約の解除をすることができない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q3.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。債務不履行に対して債権者が相当の期間を定めて履行を催告してその期間内に履行がなされない場合であっても、催告期間が経過した時における債務不履行がその契約及び取引上の社会通念に照らして軽微であるときは、債権者は契約の解除をすることができない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q3.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。債務者が債務を履行しない場合であって、債務者がその債務の全部の履行を拒絶する意思を明確に表示したときは、債権者は、相当の期間を定めてその履行を催告することなく、直ちに契約の解除をすることができる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q3.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "次の1から4までの契約に関する記述のうち、民法の規定及び下記判決文によれば、誤っているものはどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.10",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番、債権者は契約の解除をすることができないです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q3.11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「債権者は契約の解除をすることができない」という内容でした。改正後の解除では、債務者に帰責事由がないことだけで解除が妨げられるわけではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q3.12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "改正後の解除では、債務者に帰責事由がないことだけで解除が妨げられるわけではありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "土地の売買契約において、売主が負担した当該土地の税金相当額を買主が償還する付随的義務が定められ、買主が売買代金を支払っただけで税金相当額を償還しなかった場合、特段の事情がない限り、売主は当該売買契約の解除をすることができない。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q3.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "債務者が債務を履行しない場合であっても、債務不履行について債務者の責めに帰すべき事由がないときは付随的義務の不履行となり、特段の事情がない限り、債権者は契約の解除をすることができない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q3.11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "債務不履行に対して債権者が相当の期間を定めて履行を催告してその期間内に履行がなされない場合であっても、催告期間が経過した時における債務不履行がその契約及び取引上の社会通念に照らして軽微であるときは、債権者は契約の解除をすることができない。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q3.11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "債務者が債務を履行しない場合であって、債務者がその債務の全部の履行を拒絶する意思を明確に表示したときは、債権者は、相当の期間を定めてその履行を催告することなく、直ちに契約の解除をすることができる。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q3.11"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q3.11"
+      ],
+      "kind": "term_list",
+      "title": "債務不履行と契約解除",
+      "rows": [
+        [
+          "2番",
+          "改正後の解除では、債務者に帰責事由がないことだけで解除が妨げられるわけではありません"
+        ]
+      ],
+      "active": {
+        "q3.11": 0
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "債務不履行と契約解除の出題時点の制度・数値の参照資料",
+      "source": "https://www.retio.or.jp/exam/past_ques_ans/other/"
+    }
+  ]
+}

@@ -1,0 +1,278 @@
+{
+  "question_id": "tohan-kyushu-okinawa-2021-annual-gakka-q100",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.fukuoka.lg.jp/uploaded/life/671718_61619103_misc.pdf#page=25",
+    "answer_url": "https://www.pref.fukuoka.lg.jp/uploaded/life/671718_61619101_misc.pdf#page=2"
+  },
+  "original": {
+    "prompt": "妊娠及び妊娠検査薬に関する以下の記述のうち、誤っているものを一つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "妊娠初期（妊娠１２週まで）は、胎児の脳や内臓などの諸器官が形づくられる重要な時期であり、母体が摂取した物質の影響を受けやすい時期である。"
+      },
+      {
+        "label_official": "2",
+        "text": "一般的な妊娠検査薬は、月経予定日が過ぎて概ね1 週目以降の検査が推奨されている。"
+      },
+      {
+        "label_official": "3",
+        "text": "妊娠検査薬の検体は、早朝尿（起床直後の尿）が適しているが、尿が濃すぎると、かえって正確な結果が得られないことがある。"
+      },
+      {
+        "label_official": "4",
+        "text": "高濃度のタンパク尿や糖尿の場合、擬陰性を示すことがある。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "妊娠及び妊娠検査薬に関する以下の記述のうち、誤っているものを1つ選びなさい。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q100.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問100。妊娠及び妊娠検査薬。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q100.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "妊娠及び妊娠検査薬に関する以下の記述のうち、誤っているものを一つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q100.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。妊娠初期、妊娠12週まで、は、胎児の脳や内臓などの諸器官が形づくられる重要な時期であり、母体が摂取した物質の影響を受けやすい時期である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q100.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。一般的な妊娠検査薬は、月経予定日が過ぎて概ね1 週目以降の検査が推奨されている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q100.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。妊娠検査薬の検体は、早朝尿、起床直後の尿、が適しているが、尿が濃すぎると、かえって正確な結果が得られないことがある。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q100.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。高濃度のタンパク尿や糖尿の場合、擬陰性を示すことがある。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q100.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "妊娠及び妊娠検査薬に関する以下の記述のうち、誤っているものを1つ選びなさい。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q100.08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番、高濃度のタンパク尿や糖尿の場合、擬陰性を示すことがあるです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q100.09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「高濃度のタンパク尿や糖尿の場合、擬陰性を示すことがある」という内容でした。高濃度のたんぱく尿や糖尿で起こり得るのは擬陽性とされる。擬陰性とする記述が誤りである。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q100.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「母体が摂取した物質の影響を受けやすい時期である」という内容でした。妊娠初期には胎児の器官が形成され、母体が摂取した物質の影響を受けやすい。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q100.11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「一般的な妊娠検査薬は、月経予定日が過ぎて概ね1 週目以降の検査が推奨されている」という内容でした。通常の一般用妊娠検査薬は、月経予定日の約1週間後からを使用の目安とする。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q100.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「かえって正確な結果が得られないことがある」という内容でした。早朝尿は検査に向くが、尿の濃さなどによって正確に判定できない場合がある。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q100.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "高濃度のたんぱく尿や糖尿で起こり得るのは擬陽性とされる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "妊娠初期（妊娠１２週まで）は、胎児の脳や内臓などの諸器官が形づくられる重要な時期であり、母体が摂取した物質の影響を受けやすい時期である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q100.10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "一般的な妊娠検査薬は、月経予定日が過ぎて概ね1 週目以降の検査が推奨されている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q100.11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "妊娠検査薬の検体は、早朝尿（起床直後の尿）が適しているが、尿が濃すぎると、かえって正確な結果が得られないことがある。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q100.12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "高濃度のタンパク尿や糖尿の場合、擬陰性を示すことがある。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q100.09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q100.09",
+        "q100.10",
+        "q100.11",
+        "q100.12"
+      ],
+      "kind": "compare",
+      "title": "妊娠及び妊娠検査薬",
+      "rows": [
+        [
+          "4番",
+          "高濃度のたんぱく尿や糖尿で起こり得るのは擬陽性とされる"
+        ],
+        [
+          "1番",
+          "妊娠初期には胎児の器官が形成され、母体が摂取した物質の影響を受けやすい"
+        ],
+        [
+          "2番",
+          "通常の一般用妊娠検査薬は、月経予定日の約1週間後からを使用の目安とする"
+        ],
+        [
+          "3番",
+          "早朝尿は検査に向くが、尿の濃さなどによって正確に判定できない場合がある"
+        ]
+      ],
+      "active": {
+        "q100.09": 0,
+        "q100.10": 1,
+        "q100.11": 2,
+        "q100.12": 3
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "妊娠及び妊娠検査薬の出題時点の制度・数値の参照資料",
+      "source": "https://www.mhlw.go.jp/file/06-Seisakujouhou-11120000-Iyakushokuhinkyoku/sikentebiki_4.pdf"
+    },
+    {
+      "claim": "妊娠及び妊娠検査薬の出題時点の制度・数値の参照資料",
+      "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ]
+}

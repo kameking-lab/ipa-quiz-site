@@ -1,0 +1,282 @@
+{
+  "question_id": "st-2021h-am1-q4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "キャッシュメモリへの書込み動作には、ライトスルー方式とライトバック方式がある。それぞれの特徴のうち、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "ライトスルー方式では、データをキャッシュメモリにだけ書き込むので、高速に書込みができる。"
+      },
+      {
+        "label_official": "イ",
+        "text": "ライトスルー方式では、データをキャッシュメモリと主記憶の両方に同時に書き込むので,主記憶の内容は常に最新である。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ライトバック方式では、データをキャッシュメモリと主記憶の両方に同時に書き込むので、速度が遅い。"
+      },
+      {
+        "label_official": "エ",
+        "text": "ライトバック方式では、読出し時にキャッシュミスが発生してキャッシュメモリの内容が追い出されるときに、主記憶に書き戻す必要が生じることはない。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "それぞれの特徴のうち、適切なものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q4.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。コンピュータシステム。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "キャッシュメモリへの書込み動作には、ライトスルー方式とライトバック方式がある。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "それぞれの特徴のうち、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.04",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。ライトスルー方式では、データをキャッシュメモリにだけ書き込むので、高速に書込みができる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.05",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ライトスルー方式では、データをキャッシュメモリと主記憶の両方に同時に書き込むので,主記憶の内容は常に最新である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.06",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。ライトバック方式では、データをキャッシュメモリと主記憶の両方に同時に書き込むので、速度が遅い。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.07",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ライトバック方式では、読出し時にキャッシュミスが発生してキャッシュメモリの内容が追い出されるときに、主記憶に書き戻す必要が生じることはない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "それぞれの特徴のうち、適切なものはどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.09",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ、データをキャッシュメモリと主記憶の両方に同時に書き込むので,主記憶の内容は常に最新であるです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q4.10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「データをキャッシュメモリと主記憶の両方に同時に書き込むので,主記憶の内容は常に最新である」という内容でした。ライトスルー方式は、シーピーユーがデータを書き込む際に、キャッシュメモリと主記憶の両方に同時に書き込む方式です。これにより、主記憶の内容が常にキャッシュメモリと同期され、最新の状態に保たれるという特徴があります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q4.11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「ライトスルー方式では、データをキャッシュメモリにだけ書き込むので、高速に書込みができる」という内容でした。キャッシュにだけ書き、主記憶への反映を後にするのはライトバックです。ライトスルーは書込みの都度キャッシュと主記憶の両方を更新します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q4.12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「ライトバック方式では、データをキャッシュメモリと主記憶の両方に同時に書き込むので、速度が遅い」という内容でした。両方を同時に更新するのはライトスルーです。ライトバックはキャッシュを先に更新し、更新済みのブロックを追い出す際などに主記憶へ書き戻します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q4.13",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「主記憶に書き戻す必要が生じることはない」という内容でした。読出し時のミスでも、追い出すブロックが書込みで変更されていれば主記憶への書戻しが必要です。ライトバックでは追出し時に変更の有無を確認します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q4.14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "これにより、主記憶の内容が常にキャッシュメモリと同期され、最新の状態に保たれるという特徴があります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "ライトスルー方式では、データをキャッシュメモリにだけ書き込むので、高速に書込みができる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4.11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "ライトスルー方式では、データをキャッシュメモリと主記憶の両方に同時に書き込むので,主記憶の内容は常に最新である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4.10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "ライトバック方式では、データをキャッシュメモリと主記憶の両方に同時に書き込むので、速度が遅い。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4.12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "ライトバック方式では、読出し時にキャッシュミスが発生してキャッシュメモリの内容が追い出されるときに、主記憶に書き戻す必要が生じることはない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4.13"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q4.10",
+        "q4.11",
+        "q4.12",
+        "q4.13"
+      ],
+      "kind": "compare",
+      "title": "コンピュータシステム",
+      "rows": [
+        [
+          "イ",
+          "ライトスルー方式は"
+        ],
+        [
+          "ア",
+          "キャッシュにだけ書き、主記憶への反映を後にするのはライトバックです"
+        ],
+        [
+          "ウ",
+          "両方を同時に更新するのはライトスルーです"
+        ],
+        [
+          "エ",
+          "読出し時のミスでも、追い出すブロックが書込みで変更されていれば主記憶への書戻しが必要です"
+        ]
+      ],
+      "active": {
+        "q4.10": 0,
+        "q4.11": 1,
+        "q4.12": 2,
+        "q4.13": 3
+      }
+    }
+  ]
+}

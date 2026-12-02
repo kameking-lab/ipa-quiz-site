@@ -1,0 +1,268 @@
+{
+  "question_id": "sm-2021h-am2-q23",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_sm_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_sm_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "媒体障害により停止したデータベースを回復するときに使用するデータとして、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "異常終了したトランザクションのログデータ"
+      },
+      {
+        "label_official": "イ",
+        "text": "障害発生時点でコミットもロールバックもしていなかった全てのトランザクションのログデータ"
+      },
+      {
+        "label_official": "ウ",
+        "text": "データベースのバックアップコピーと、バックアップ取得以降に発生した全てのトランザクションのログデータ"
+      },
+      {
+        "label_official": "エ",
+        "text": "データベースバッファの内容と、チェックポイントレコード"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "媒体障害により停止したデータベースを回復するときに使用するデータとして、適切なものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q23.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。ITサービスマネジメント。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "媒体障害により停止したデータベースを回復するときに使用するデータとして、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。異常終了したトランザクションのログデータ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q23.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。障害発生時点でコミットもロールバックもしていなかった全てのトランザクションのログデータ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q23.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。データベースのバックアップコピーと、バックアップ取得以降に発生した全てのトランザクションのログデータ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q23.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。データベースバッファの内容と、チェックポイントレコード。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q23.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "媒体障害により停止したデータベースを回復するときに使用するデータとして、適切なものはどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ、バックアップ取得以降に発生した全てのトランザクションのログデータです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q23.09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「バックアップ取得以降に発生した全てのトランザクションのログデータ」という内容でした。バックアップで基準となる状態を戻し、取得後のログを用いて確定更新の反映や未完了処理の調整を行えるため適切です。媒体障害では保存データ自体が失われ得るため、バックアップを土台にして、その後の更新をログから反映します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q23.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「異常終了したトランザクションのログデータ」という内容でした。異常終了した処理だけのログでは正常終了した更新や元のデータを復元できず、媒体障害からの回復には不十分です。媒体障害では保存データ自体が失われ得るため、バックアップを土台にして、その後の更新をログから反映します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q23.11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「障害発生時点でコミットもロールバックもしていなかった全てのトランザクションのログデータ」という内容でした。未完了の処理だけのログでは既に確定した更新や元のデータが不足し、失われたデータベース全体を回復できません。媒体障害では保存データ自体が失われ得るため、バックアップを土台にして、その後の更新をログから反映します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q23.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「データベースバッファの内容と、チェックポイントレコード」という内容でした。バッファやチェックポイントだけでは媒体上の全データを作り直せず、バックアップとその後の更新ログが必要です。媒体障害では保存データ自体が失われ得るため、バックアップを土台にして、その後の更新をログから反映します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q23.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ウ、バックアップ取得以降に発生した全てのトランザクションのログデータが、この問いで選ぶ内容です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "異常終了したトランザクションのログデータ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q23.10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "障害発生時点でコミットもロールバックもしていなかった全てのトランザクションのログデータ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q23.11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "データベースのバックアップコピーと、バックアップ取得以降に発生した全てのトランザクションのログデータ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q23.09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "データベースバッファの内容と、チェックポイントレコード",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q23.12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q23.09",
+        "q23.10",
+        "q23.11",
+        "q23.12"
+      ],
+      "kind": "compare",
+      "title": "ITサービスマネジメント",
+      "rows": [
+        [
+          "ウ",
+          "バックアップで基準となる状態を戻し"
+        ],
+        [
+          "ア",
+          "異常終了した処理だけのログでは正常終了した更新や元のデータを復元できず"
+        ],
+        [
+          "イ",
+          "未完了の処理だけのログでは既に確定した更新や元のデータが不足し"
+        ],
+        [
+          "エ",
+          "バッファやチェックポイントだけでは媒体上の全データを作り直せず"
+        ]
+      ],
+      "active": {
+        "q23.09": 0,
+        "q23.10": 1,
+        "q23.11": 2,
+        "q23.12": 3
+      }
+    }
+  ]
+}

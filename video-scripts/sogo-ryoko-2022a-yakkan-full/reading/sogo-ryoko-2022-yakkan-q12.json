@@ -1,0 +1,269 @@
+{
+  "question_id": "sogo-ryoko-2022-yakkan-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://static.jata-net.or.jp/wp/wp-content/uploads/kenshu/2022_eqq02.pdf",
+    "answer_url": "https://static.jata-net.or.jp/wp/wp-content/uploads/kenshu/2022_examsogo_correctan.pdf",
+    "law_reference_date": "2022-08-01"
+  },
+  "original": {
+    "prompt": "次の記述のうち、変更補償金の支払いが必要となるものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "確定書面には、A レストランの『四川料理』と記載したが、当日 A レストランの『広東料理』に変更となったとき。"
+      },
+      {
+        "label_official": "b",
+        "text": "確定書面には、『B 航空のエコノミークラス利用』と記載したが、B 航空の過剰予約受付により、『C 航空のビジネスクラス利用』に変更となったとき。"
+      },
+      {
+        "label_official": "c",
+        "text": "確定書面には、『D ホテルのスタンダードルーム』宿泊と記載したが、D ホテルの過剰予約受付により、旅行業者の定めた上位クラスの『E ホテルのスイートルーム』に変更となったとき。"
+      },
+      {
+        "label_official": "d",
+        "text": "確定書面には、利用列車の等級を『グリーン車指定席』と記載したが、当該列車が運休となり、また、後続列車のグリーン車が満席であったため、後続列車の『普通車指定席』に変更となったとき。"
+      }
+    ],
+    "answer_official_label": "c"
+  },
+  "ask": {
+    "text": "次の記述のうち、変更補償金の支払いが必要となるものはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q12.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。変更補償金。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述のうち、変更補償金の支払いが必要となるものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー。確定書面には、エーレストランの『四川料理』と記載したが、当日エーレストランの『広東料理』に変更となったとき。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "a",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q12.04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー。確定書面には、『ビー航空のエコノミークラス利用』と記載したが、ビー航空の過剰予約受付により、『シー航空のビジネスクラス利用』に変更となったとき。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "b",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q12.05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー。確定書面には、『ディーホテルのスタンダードルーム』宿泊と記載したが、ディーホテルの過剰予約受付により、旅行業者の定めた上位クラスの『イーホテルのスイートルーム』に変更となったとき。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "c",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q12.06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー。確定書面には、利用列車の等級を『グリーン車指定席』と記載したが、当該列車が運休となり、また、後続列車のグリーン車が満席であったため、後続列車の『普通車指定席』に変更となったとき。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "d",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q12.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "次の記述のうち、変更補償金の支払いが必要となるものはどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.08",
+      "role": "reveal",
+      "source_ref": "choices[c]",
+      "say": "正解はシー、旅行業者の定めた上位クラスの『イーホテルのスイートルーム』に変更となったときです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "q12.09",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シーは「旅行業者の定めた上位クラスの『イーホテルのスイートルーム』に変更となったとき」という内容でした。ホテルの過剰予約による宿泊機関の名称変更は、客室が上位になっても補償の対象です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "q12.10",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エーは「当日エーレストランの『広東料理』に変更となったとき」という内容でした。同じレストランでの料理の種類の変更は、旅程保証の重要な変更に該当しません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "q12.11",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "ビーは「『シー航空のビジネスクラス利用』に変更となったとき」という内容でした。航空会社の変更と同時に高い等級への変更があった場合、この航空会社名変更は対象から除かれます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "q12.12",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "ディーは「後続列車の『普通車指定席』に変更となったとき」という内容でした。運休で運送サービスが中止となったことで生じた変更は、旅程保証の例外に当たります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "q12.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ホテルの過剰予約による宿泊機関の名称変更は、客室が上位になっても補償の対象です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "確定書面には、A レストランの『四川料理』と記載したが、当日 A レストランの『広東料理』に変更となったとき。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q12.10"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "確定書面には、『B 航空のエコノミークラス利用』と記載したが、B 航空の過剰予約受付により、『C 航空のビジネスクラス利用』に変更となったとき。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q12.11"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "correct",
+      "judgement_span": "確定書面には、『D ホテルのスタンダードルーム』宿泊と記載したが、D ホテルの過剰予約受付により、旅行業者の定めた上位クラスの『E ホテルのスイートルーム』に変更となったとき。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q12.09"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "確定書面には、利用列車の等級を『グリーン車指定席』と記載したが、当該列車が運休となり、また、後続列車のグリーン車が満席であったため、後続列車の『普通車指定席』に変更となったとき。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q12.12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q12.09",
+        "q12.10",
+        "q12.11",
+        "q12.12"
+      ],
+      "kind": "compare",
+      "title": "変更補償金",
+      "rows": [
+        [
+          "シー",
+          "ホテルの過剰予約による宿泊機関の名称変更は、客室が上位になっても補償の対象です"
+        ],
+        [
+          "エー",
+          "同じレストランでの料理の種類の変更は、旅程保証の重要な変更に該当しません"
+        ],
+        [
+          "ビー",
+          "航空会社の変更と同時に高い等級への変更があった場合、この航空会社名変更は対象から除かれます"
+        ],
+        [
+          "ディー",
+          "運休で運送サービスが中止となったことで生じた変更は、旅程保証の例外に当たります"
+        ]
+      ],
+      "active": {
+        "q12.09": 0,
+        "q12.10": 1,
+        "q12.11": 2,
+        "q12.12": 3
+      }
+    }
+  ]
+}

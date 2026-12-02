@@ -1,0 +1,294 @@
+{
+  "question_id": "st-2021h-am1-q6",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "ページング方式の仮想記憶において、ページアクセス時に発生する事象をその回数の多い順に並べたものはどれか。ここで、A≥Bは、Aの回数がBの回数以上,A=Bは、AとBの回数が常に同じであることを表す。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "ページアウト≥ ページイン ≥ ページフォールト"
+      },
+      {
+        "label_official": "イ",
+        "text": "ページアウト ≥ ページフォールト≥ ページイン"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ページフォールト = ページアウト ≥ ページイン"
+      },
+      {
+        "label_official": "エ",
+        "text": "ページフォールト = ページイン ≥ ページアウト"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "ページング方式の仮想記憶において、ページアクセス時に発生する事象をその回数の多い順に並べたものはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q6.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。コンピュータシステム。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ページング方式の仮想記憶において、ページアクセス時に発生する事象をその回数の多い順に並べたものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ここで、エー以上ビーは、エーの回数がビーの回数以上,エーイコールビーは、エーとビーの回数が常に同じであることを表す。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.04",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。ページアウト以上ページイン以上ページフォールト。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q6.05",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ページアウト以上ページフォールト以上ページイン。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q6.06",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。ページフォールトイコールページアウト以上ページイン。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q6.07",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ページフォールトイコールページイン以上ページアウト。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q6.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ページング方式の仮想記憶において、ページアクセス時に発生する事象をその回数の多い順に並べたものはどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.09",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ、ページフォールトイコールページイン以上ページアウトです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q6.10",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「ページフォールトイコールページイン以上ページアウト」という内容でした。仮想記憶システムにおいて、シーピーユーがアクセスしたページが主記憶にない場合にページフォールトが発生します。ページフォールトが発生すると必ず、そのページを補助記憶から主記憶に読み込むページインが実行されるため、ページフォールトとページインの回数は等しくなります。ページアウトは、主記憶の空きが不足した場合にのみ発生するため、その回数はページイン以下となることが多いです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q6.11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「ページアウト以上ページイン以上ページフォールト」という内容でした。ページフォールトに対応してページインしますが、空きページ枠があればページアウトは不要です。ページアウト回数がページイン以上になるという関係は逆です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q6.12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「ページアウト以上ページフォールト以上ページイン」という内容でした。ページアウトはページインに先立つ退避が必要な場合だけ発生します。ページフォールトより回数が多いとはいえず、両者より少ないか同じになります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q6.13",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「ページフォールトイコールページアウト以上ページイン」という内容でした。フォールト時に空きページ枠へ読み込める場合はページアウトしません。設問のモデルではフォールトとページインが対応し、ページアウトは必ず同回数にはなりません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q6.14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "仮想記憶システムにおいて、シーピーユーがアクセスしたページが主記憶にない場合にページフォールトが発生します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "ページアウト≥ ページイン ≥ ページフォールト",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q6.11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "ページアウト ≥ ページフォールト≥ ページイン",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q6.12"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "ページフォールト = ページアウト ≥ ページイン",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q6.13"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "ページフォールト = ページイン ≥ ページアウト",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q6.10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q6.10",
+        "q6.11",
+        "q6.12",
+        "q6.13"
+      ],
+      "kind": "compare",
+      "title": "コンピュータシステム",
+      "rows": [
+        [
+          "エ",
+          "仮想記憶システムにおいて"
+        ],
+        [
+          "ア",
+          "ページフォールトに対応してページインしますが、空きページ枠があればページアウトは不要です"
+        ],
+        [
+          "イ",
+          "ページアウトはページインに先立つ退避が必要な場合だけ発生します"
+        ],
+        [
+          "ウ",
+          "フォールト時に空きページ枠へ読み込める場合はページアウトしません"
+        ]
+      ],
+      "active": {
+        "q6.10": 0,
+        "q6.11": 1,
+        "q6.12": 2,
+        "q6.13": 3
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "≥",
+      "meaning": "以上",
+      "reading": "以上"
+    },
+    {
+      "literal": "=",
+      "meaning": "イコール",
+      "reading": "イコール"
+    }
+  ]
+}
