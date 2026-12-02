@@ -1,0 +1,233 @@
+{
+  "question_id": "zenkou-keisan-gijutsu-2026-early-keisan-2-q6",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/94kei_kekka.pdf#page=21",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/94kei_kekka.pdf#page=36"
+  },
+  "original": {
+    "prompt": "f(x) = (eˣ − e⁻ˣ)/2。a = 6.93 × 10⁻²、b = 7.01 × 10⁻²、e = 2.7183 のとき、f(b) − f(a) を有効数字3けたまで求めよ。",
+    "conditions": [
+      "答は指定されたもの以外は、四捨五入により小数第2位まで求めること。"
+    ],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "8.02 × 10^−4",
+    "question_official_label": "1－6"
+  },
+  "ask": {
+    "text": "ビーでの関数値からエーでの関数値を引き、有効数字3けたまで求めてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q6.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。近い入力の関数値の差。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エフ、エックス。分子はイーのエックス乗ひく、イーのマイナスエックス乗。分母は二です。",
+      "transform_codes": [
+        "formula",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーは六点きゅうさんかける十のマイナス二乗。ビーは七点ゼロいちかける十のマイナス二乗。イーは二点なないちはちさん。",
+      "transform_codes": [
+        "formula",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.c04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エフのビーの値から、エフのエーの値を引き、有効数字三けたまで求めてください。",
+      "transform_codes": [
+        "formula",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.c05",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "指定されたもの以外は、四捨五入で小数第二位まで求めます。",
+      "transform_codes": [
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.c06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ビーでの関数値からエーでの関数値を引き、有効数字三けたまで求めてください。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.c07",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は、八点ゼロにかける十のマイナス四乗です。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.c08",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、エーがゼロ点ゼロろくきゅうさん、ビーがゼロ点ゼロななゼロいち、イーが二点なないちはちさんです。十のマイナス二乗は百分の一なので、エーとビーは近い値です。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.c09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "それぞれをエックスに入れ、イーの正の指数の累乗から負の指数の累乗を引いて二でわります。二つの関数値が近いので、表示途中では丸めません。ビーのときの値からエーのときの値を引き、答えだけ有効数字三けたにします。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.c10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "近い数の差を取るときは、先に丸めると小さい差が変わります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "symbols": [
+    {
+      "literal": "−",
+      "meaning": "減法または負の符号",
+      "reading": "ひく、またはマイナス"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗法",
+      "reading": "かける"
+    },
+    {
+      "literal": "/",
+      "meaning": "分数または除法",
+      "reading": "分子と分母に分けて読む"
+    },
+    {
+      "literal": "^",
+      "meaning": "累乗の指数",
+      "reading": "何乗"
+    },
+    {
+      "literal": "²",
+      "meaning": "2乗",
+      "reading": "二乗"
+    },
+    {
+      "literal": "()",
+      "meaning": "囲んだ式をまとめる",
+      "reading": "括弧、括弧閉じ"
+    },
+    {
+      "literal": "=",
+      "meaning": "左右が等しい",
+      "reading": "は"
+    },
+    {
+      "literal": "f",
+      "meaning": "式または表の文字",
+      "reading": "エフ"
+    },
+    {
+      "literal": "x",
+      "meaning": "式または表の文字",
+      "reading": "エックス"
+    },
+    {
+      "literal": "e",
+      "meaning": "式または表の文字",
+      "reading": "イー"
+    },
+    {
+      "literal": "a",
+      "meaning": "式または表の文字",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "式または表の文字",
+      "reading": "ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q6.c08",
+        "q6.c09",
+        "q6.c10"
+      ],
+      "kind": "calc",
+      "title": "近い入力の関数値の差",
+      "rows": [
+        [
+          "f(a)",
+          "(2.7183^0.0693 − 2.7183^−0.0693) ÷ 2"
+        ],
+        [
+          "f(b)",
+          "(2.7183^0.0701 − 2.7183^−0.0701) ÷ 2"
+        ],
+        [
+          "f(b) − f(a)",
+          "約8.01949 × 10^−4"
+        ],
+        [
+          "有効数字3けた",
+          "8.02 × 10^−4"
+        ]
+      ],
+      "progressive": true,
+      "caption": "途中の値を保ち、指定の桁で答える。",
+      "pinned_numbers": [
+        "a　6.93 × 10^−2",
+        "b　7.01 × 10^−2",
+        "e　2.7183"
+      ]
+    }
+  ]
+}

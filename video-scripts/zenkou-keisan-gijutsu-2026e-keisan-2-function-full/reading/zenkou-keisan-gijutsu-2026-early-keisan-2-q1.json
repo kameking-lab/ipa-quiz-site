@@ -1,0 +1,218 @@
+{
+  "question_id": "zenkou-keisan-gijutsu-2026-early-keisan-2-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/94kei_kekka.pdf#page=21",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/94kei_kekka.pdf#page=36"
+  },
+  "original": {
+    "prompt": "S = (1 − xⁿ)/(1 − x)² − nxⁿ/(1 − x) について、x = −0.615、n = 30 のとき S を小数第3位まで求めよ。",
+    "conditions": [
+      "答は指定されたもの以外は、四捨五入により小数第2位まで求めること。"
+    ],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "0.383",
+    "question_official_label": "1－1"
+  },
+  "ask": {
+    "text": "エックスとエヌを代入したエスを、小数第3位まで求めてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。偶数乗を含む分数の差。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エスは、二つの分数の差です。最初の分数の分子は、一ひくエックスのエヌ乗。分母は、括弧一ひくエックス括弧閉じの二乗です。",
+      "transform_codes": [
+        "formula",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "そこから引く分数の分子は、エヌかけるエックスのエヌ乗。分母は、一ひくエックスです。",
+      "transform_codes": [
+        "formula",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エックスはマイナスゼロ点ろくいちごです。エヌは三十です。エスを小数第三位まで求めてください。",
+      "transform_codes": [
+        "formula",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c05",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "指定されたもの以外は、四捨五入で小数第二位まで求めます。",
+      "transform_codes": [
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エックスとエヌを代入したエスを、小数第三位まで求めてください。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c07",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は、ゼロ点さんはちさんです。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c08",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、エックスがマイナスゼロ点ろくいちご、エヌが三十です。一から負のエックスを引くと、一点ろくいちごになります。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "三十は偶数なので、エックスの三十乗は正の小さい値です。最初の分数には、一からその値を引いた数を入れ、分母には一点ろくいちごの二乗を入れます。次の分数を先の値から引くと約ゼロ点さんはちさんです。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "同じ部分が分数に繰り返し出る場合は、先にその値を計算して使い回します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "symbols": [
+    {
+      "literal": "−",
+      "meaning": "減法または負の符号",
+      "reading": "ひく、またはマイナス"
+    },
+    {
+      "literal": "/",
+      "meaning": "分数または除法",
+      "reading": "分子と分母に分けて読む"
+    },
+    {
+      "literal": "²",
+      "meaning": "2乗",
+      "reading": "二乗"
+    },
+    {
+      "literal": "ⁿ",
+      "meaning": "n乗",
+      "reading": "エヌ乗"
+    },
+    {
+      "literal": "()",
+      "meaning": "囲んだ式をまとめる",
+      "reading": "括弧、括弧閉じ"
+    },
+    {
+      "literal": "=",
+      "meaning": "左右が等しい",
+      "reading": "は"
+    },
+    {
+      "literal": "S",
+      "meaning": "式で求める値",
+      "reading": "エス"
+    },
+    {
+      "literal": "x",
+      "meaning": "式または表の文字",
+      "reading": "エックス"
+    },
+    {
+      "literal": "n",
+      "meaning": "式または表の文字",
+      "reading": "エヌ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q1.c08",
+        "q1.c09",
+        "q1.c10"
+      ],
+      "kind": "calc",
+      "title": "偶数乗を含む分数の差",
+      "rows": [
+        [
+          "共通の部分",
+          "1 − (−0.615) ＝ 1.615"
+        ],
+        [
+          "xの30乗",
+          "(−0.615)^30 ≈ 4.63717 × 10^−7"
+        ],
+        [
+          "分数の差",
+          "(1 − x^30) ÷ 1.615² − 30 × x^30 ÷ 1.615"
+        ],
+        [
+          "S",
+          "約0.383"
+        ]
+      ],
+      "progressive": true,
+      "caption": "途中の値を保ち、指定の桁で答える。",
+      "pinned_numbers": [
+        "x　−0.615",
+        "n　30",
+        "丸め　小数第3位"
+      ]
+    }
+  ]
+}
