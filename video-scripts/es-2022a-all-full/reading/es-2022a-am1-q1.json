@@ -1,0 +1,250 @@
+{
+  "question_id": "es-2022a-am1-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "A、B、C、Dを論理変数とするとき、次のカルノー図と等価な論理式はどれか。ここで、・は論理積、＋は論理和、¬XはXの否定を表す。\n\n| AB ＼ CD | 00 | 01 | 11 | 10 |\n|---|---|---|---|---|\n| 00 | 1 | 0 | 0 | 1 |\n| 01 | 0 | 1 | 1 | 0 |\n| 11 | 0 | 1 | 1 | 0 |\n| 10 | 0 | 0 | 0 | 0 |",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "A・B・¬C・D＋¬B・¬D"
+      },
+      {
+        "label_official": "イ",
+        "text": "¬A・¬B・¬C・¬D＋B・D"
+      },
+      {
+        "label_official": "ウ",
+        "text": "A・B・D＋¬B・¬D"
+      },
+      {
+        "label_official": "エ",
+        "text": "¬A・¬B・¬D＋B・D"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "当てはまるものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。基礎理論。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エー、ビー、シー、ディーを論理変数とするとき、次のカルノー図と等価な論理式はどれか。ここで、は論理積、足すは論理和、否定 エックスはエックスの否定を表す。 表の項目は、エービー ＼ シーディー、00、01、11、10です。 エービー ＼ シーディーは、00。00は、1。01は、0。11は、0。10は、1。 エービー ＼ シーディーは、01。00は、0。01は、1。11は、1。10は、0。 エービー ＼ シーディーは、11。00は、0。01は、1。11は、1。10は、0。 エービー ＼ シーディーは、10。00は、0。01は、0。11は、0。10は、0。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、エー、ビー、否定 シー、ディー足す否定 ビー、否定 ディー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、否定 エー、否定 ビー、否定 シー、否定 ディー足すビー、ディー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、エー、ビー、ディー足す否定 ビー、否定 ディー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、否定 エー、否定 ビー、否定 ディー足すビー、ディー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "当てはまるものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。否定 エー、否定 ビー、否定 ディー足すビー、ディーです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「否定 エー、否定 ビー、否定 ディー足すビー、ディー」という内容でした。カルノー図の中央の4個の1は、行エービーイコール01、11、列シーディーイコール01、11にあります。この範囲ではビーイコール1、ディーイコール1が共通で、エーとシーは変化するため、項はビー、ディーです。残る上段の左右端の1は端同士が隣接しており、エーイコール0、ビーイコール0、ディーイコール0が共通でシーが変化するので、項は否定 エー、否定 ビー、否定 ディーです。両者の論理和を取ると否定 エー、否定 ビー、否定 ディー足すビー、ディーとなり、エが正解です。列の順序が00、01、11、10であることと、否定記号の付く変数に注意します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "カルノー図の中央の4個の1は、行エービーイコール01、11、列シーディーイコール01、11にあります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "¬A・¬B・¬D＋B・D",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "A・B・¬C・D＋¬B・¬D",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "¬A・¬B・¬C・¬D＋B・D",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "A・B・D＋¬B・¬D",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "＋",
+      "meaning": "足す",
+      "reading": "足す"
+    },
+    {
+      "literal": "A",
+      "meaning": "エー",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "ビー",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "シー",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "ディー",
+      "reading": "ディー"
+    },
+    {
+      "literal": "X",
+      "meaning": "エックス",
+      "reading": "エックス"
+    },
+    {
+      "literal": "AB",
+      "meaning": "エービー",
+      "reading": "エービー"
+    },
+    {
+      "literal": "CD",
+      "meaning": "シーディー",
+      "reading": "シーディー"
+    },
+    {
+      "literal": "＝",
+      "meaning": "イコール",
+      "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "基礎理論",
+      "rows": [
+        [
+          "判断のポイント",
+          "カルノー図の中央の4個の1は、行AB＝01・11、列CD＝01・11にあります"
+        ]
+      ],
+      "caption": "カルノー図の中央の4個の1は、行AB＝01・11、列CD＝01・11にあります"
+    }
+  ]
+}

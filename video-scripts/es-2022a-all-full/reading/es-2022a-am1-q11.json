@@ -1,0 +1,258 @@
+{
+  "question_id": "es-2022a-am1-q11",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "IP アドレスの自動設定をするために DHCP サーバが設置された LAN 環境の説明のうち、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "DHCPによる自動設定を行うPCでは、IPアドレスは自動設定できるが、サブネットマスクやデフォルトゲートウェイアドレスは自動設定できない。"
+      },
+      {
+        "label_official": "イ",
+        "text": "DHCP による自動設定を行うPCと、IPアドレスが固定のPCを混在させることはできない。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "DHCP による自動設定を行うPCに, DHCP サーバのアドレスを設定しておく必要はない。"
+      },
+      {
+        "label_official": "エ",
+        "text": "一度IPアドレスを割り当てられたPCは、その後電源が切られた期間があっても必ず同じIPアドレスを割り当てられる。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "適切なものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。ネットワーク。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アイピー アドレスの自動設定をするために ディーエイチシーピー サーバが設置された エルエーエヌ 環境の説明のうち、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、ディーエイチシーピーによる自動設定を行うピーシーでは、アイピーアドレスは自動設定できるが、サブネットマスクやデフォルトゲートウェイアドレスは自動設定できない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、ディーエイチシーピー による自動設定を行うピーシーと、アイピーアドレスが固定のピーシーを混在させることはできない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、ディーエイチシーピー による自動設定を行うピーシーに、 ディーエイチシーピー サーバのアドレスを設定しておく必要はない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、一度アイピーアドレスを割り当てられたピーシーは、その後電源が切られた期間があっても必ず同じアイピーアドレスを割り当てられる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "適切なものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。ディーエイチシーピー による自動設定を行うピーシーに、 ディーエイチシーピー サーバのアドレスを設定しておく必要はないです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「ディーエイチシーピー による自動設定を行うピーシーに、 ディーエイチシーピー サーバのアドレスを設定しておく必要はない」という内容でした。端末は初期の探索メッセージを使ってディーエイチシーピーサーバを見つけられます。まだアドレス設定がない段階でも利用できるよう、サーバのアイピーを事前指定する必要はありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「ディーエイチシーピーによる自動設定を行うピーシーでは、アイピーアドレスは自動設定できるが、サブネットマスクやデフォルトゲートウェイアドレスは自動設定できない」という内容でした。ディーエイチシーピーはアイピーアドレスだけでなく、サブネットマスクやデフォルトゲートウェイなども通知できます。それらを全て端末で手作業設定することが必須ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「ディーエイチシーピー による自動設定を行うピーシーと、アイピーアドレスが固定のピーシーを混在させることはできない」という内容でした。固定設定の端末とディーエイチシーピーの端末は共存できます。固定アドレスを自動配布の範囲から除くなど、同じアドレスが二重に使われないよう管理します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「一度アイピーアドレスを割り当てられたピーシーは、その後電源が切られた期間があっても必ず同じアイピーアドレスを割り当てられる」という内容でした。ディーエイチシーピーの割当てには有効期間などがあり、再接続時に同じアドレスになる保証はありません。必ず同じにしたい場合は予約などを別途設定します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ディーエイチシーピークライアントは、ネットワーク上でディーエイチシーピーサーバを自動的に探索し、アイピーアドレスなどのネットワーク設定情報を要求します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "DHCP による自動設定を行うPCに, DHCP サーバのアドレスを設定しておく必要はない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "DHCPによる自動設定を行うPCでは、IPアドレスは自動設定できるが、サブネットマスクやデフォルトゲートウェイアドレスは自動設定できない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "DHCP による自動設定を行うPCと、IPアドレスが固定のPCを混在させることはできない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "一度IPアドレスを割り当てられたPCは、その後電源が切られた期間があっても必ず同じIPアドレスを割り当てられる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "IP",
+      "meaning": "アイピー",
+      "reading": "アイピー"
+    },
+    {
+      "literal": "DHCP",
+      "meaning": "ディーエイチシーピー",
+      "reading": "ディーエイチシーピー"
+    },
+    {
+      "literal": "LAN",
+      "meaning": "エルエーエヌ",
+      "reading": "エルエーエヌ"
+    },
+    {
+      "literal": "PC",
+      "meaning": "ピーシー",
+      "reading": "ピーシー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "ネットワーク",
+      "rows": [
+        [
+          "判断のポイント",
+          "端末は初期の探索メッセージを使ってDHCPサーバを見つけられます"
+        ]
+      ],
+      "caption": "端末は初期の探索メッセージを使ってDHCPサーバを見つけられます"
+    }
+  ]
+}

@@ -1,0 +1,258 @@
+{
+  "question_id": "es-2022a-am1-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "デジタル証明書が失効しているかどうかをオンラインで確認するためのプロトコルはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "CHAP"
+      },
+      {
+        "label_official": "イ",
+        "text": "LDAP"
+      },
+      {
+        "label_official": "ウ",
+        "text": "OCSP"
+      },
+      {
+        "label_official": "エ",
+        "text": "SNMP"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "デジタル証明書が失効しているかどうかをオンラインで確認するためのプロトコルはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。セキュリティ。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "デジタル証明書が失効しているかどうかをオンラインで確認するためのプロトコルはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、シーエイチエーピー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、エルディーエーピー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、オーシーエスピー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、エスエヌエムピー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "デジタル証明書が失効しているかどうかをオンラインで確認するためのプロトコルはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。オーシーエスピーです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「オーシーエスピー」という内容でした。オーシーエスピーは証明書の状態を応答者へ問い合わせ、失効しているかなどを確認します。失効リスト全体を取得する方法とは別に、オンラインで状態を調べられます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「シーエイチエーピー」という内容でした。シーエイチエーピーはチャレンジとレスポンスによる認証の方式です。証明書の有効、失効の状態をオンラインの応答者へ問い合わせるプロトコルではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「エルディーエーピー」という内容でした。エルディーエーピーはディレクトリ内の情報を検索、更新するためのプロトコルです。証明書の失効状況に特化してオンラインで確認する仕組みはオーシーエスピーです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「エスエヌエムピー」という内容でした。エスエヌエムピーはネットワーク機器の状態の取得や管理に使うプロトコルです。証明書を識別して失効状況を問い合わせる専用のプロトコルではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "オーシーエスピー 、Online Certificate Status Protocol、 は、デジタル証明書が発行者によって失効されているかどうかを、オンラインでリアルタイムに確認するためのプロトコルです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "OCSP",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "CHAP",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "LDAP",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "SNMP",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "CHAP",
+      "meaning": "シーエイチエーピー",
+      "reading": "シーエイチエーピー"
+    },
+    {
+      "literal": "LDAP",
+      "meaning": "エルディーエーピー",
+      "reading": "エルディーエーピー"
+    },
+    {
+      "literal": "OCSP",
+      "meaning": "オーシーエスピー",
+      "reading": "オーシーエスピー"
+    },
+    {
+      "literal": "SNMP",
+      "meaning": "エスエヌエムピー",
+      "reading": "エスエヌエムピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "セキュリティ",
+      "rows": [
+        [
+          "判断のポイント",
+          "OCSPは証明書の状態を応答者へ問い合わせ、失効しているかなどを確認します"
+        ]
+      ],
+      "caption": "OCSPは証明書の状態を応答者へ問い合わせ、失効しているかなどを確認します"
+    }
+  ]
+}

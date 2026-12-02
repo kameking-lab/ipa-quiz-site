@@ -1,0 +1,251 @@
+{
+  "question_id": "es-2023a-am1-q9",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "DBMS をシステム障害発生後に再立上げするとき、ロールフォワードすべきトランザクションとロールバックすべきトランザクションの組合せとして、適切なものはどれか。ここで、トランザクションの中で実行される処理内容は次のとおりとする。\n〔処理内容〕T1・T2：Read 10回、Write 20回。T3・T4：Read 100回のみ。T5・T6：Read 20回、Write 10回。\n〔時間関係〕T1はチェックポイント前にコミット。T2はチェックポイント前に開始し、その後かつ障害前にコミット。T3はチェックポイント後に開始し障害時に未コミット。T4はチェックポイント前に開始し障害時に未コミット。T5はチェックポイント後に開始し障害前にコミット。T6はチェックポイント後に開始し障害時に未コミット。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "T2, T5 (ロールフォワード), T6 (ロールバック)"
+      },
+      {
+        "label_official": "イ",
+        "text": "T2, T5 (ロールフォワード), T3, T6 (ロールバック)"
+      },
+      {
+        "label_official": "ウ",
+        "text": "T1, T2, T5 (ロールフォワード), T6 (ロールバック)"
+      },
+      {
+        "label_official": "エ",
+        "text": "T1, T2, T5 (ロールフォワード), T3, T6 (ロールバック)"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "適切なものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。データベース。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ディービーエムエス をシステム障害発生後に再立上げするとき、ロールフォワードすべきトランザクションとロールバックすべきトランザクションの組合せとして、適切なものはどれか。ここで、トランザクションの中で実行される処理内容は次のとおりとする。 〔処理内容〕ティー1、ティー2、Read 10回、Write 20回。ティー3、ティー4、Read 100回のみ。ティー5、ティー6、Read 20回、Write 10回。 〔時間関係〕ティー1はチェックポイント前にコミット。ティー2はチェックポイント前に開始し、その後かつ障害前にコミット。ティー3はチェックポイント後に開始し障害時に未コミット。ティー4はチェックポイント前に開始し障害時に未コミット。ティー5はチェックポイント後に開始し障害前にコミット。ティー6はチェックポイント後に開始し障害時に未コミット。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "処理ごとの読み込み、書き込みの回数をまとめた表と、開始や確定の時刻をまとめた図です。横軸は時間で、途中にチェックポイントと障害発生時刻があります。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、ティー2、 ティー5 、ロールフォワード、 ティー6 、ロールバック。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、ティー2、 ティー5 、ロールフォワード、 ティー3、 ティー6 、ロールバック。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、ティー1、 ティー2、 ティー5 、ロールフォワード、 ティー6 、ロールバック。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、ティー1、 ティー2、 ティー5 、ロールフォワード、 ティー3、 ティー6 、ロールバック。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "適切なものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。ティー2、 ティー5 、ロールフォワード、 ティー6 、ロールバックです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「ティー2、 ティー5 、ロールフォワード、 ティー6 、ロールバック」という内容でした。ロールフォワードの対象は、チェックポイント後にコミットし、更新を確定させる必要のあるティー2とティー5です。ティー1はチェックポイント前にコミット済みなので、その時点の状態に反映されています。障害時に未コミットなのはティー3、ティー4、ティー6ですが、ティー3とティー4はReadだけで更新していないため、データを元に戻す処理は不要です。Writeを含むティー6だけをロールバックするので、アが正解です。コミット時刻だけでなく、各トランザクションが実際に更新を行うかも確認します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ロールフォワードの対象は、チェックポイント後にコミットし、更新を確定させる必要のあるティー2とティー5です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "T2, T5 (ロールフォワード), T6 (ロールバック)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "T2, T5 (ロールフォワード), T3, T6 (ロールバック)",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "T1, T2, T5 (ロールフォワード), T6 (ロールバック)",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "T1, T2, T5 (ロールフォワード), T3, T6 (ロールバック)",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "DBMS",
+      "meaning": "ディービーエムエス",
+      "reading": "ディービーエムエス"
+    },
+    {
+      "literal": "T",
+      "meaning": "ティー",
+      "reading": "ティー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "compare",
+      "title": "データベース",
+      "rows": [
+        [
+          "判断のポイント",
+          "ロールフォワードの対象は、チェックポイント後にコミットし、更新を確定させる必要のあるT2とT5です"
+        ]
+      ],
+      "caption": "ロールフォワードの対象は、チェックポイント後にコミットし、更新を確定させる必要のあるT2とT5です"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/es-2023a-am1-q9.png"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "処理ごとの読み込み、書き込みの回数をまとめた表と、開始や確定の時刻をまとめた図です。横軸は時間で、途中にチェックポイントと障害発生時刻があります。"
+    }
+  ]
+}

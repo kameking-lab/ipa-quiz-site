@@ -1,0 +1,243 @@
+{
+  "question_id": "fe-2023cbt-kamoku-a-q4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_fe_kamoku_a_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_fe_kamoku_a_ans.pdf"
+  },
+  "original": {
+    "prompt": "エッジコンピューティングの説明として,最も適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "画面生成やデータ処理をクライアント側で実行することによって, Web アプリケーションソフトウェアの操作性や表現力を高めること"
+      },
+      {
+        "label_official": "イ",
+        "text": "データが送信されてきたときだけ必要なサーバを立ち上げて,処理が終わり次第サーバを停止してリソースを解放すること"
+      },
+      {
+        "label_official": "ウ",
+        "text": "複数のサーバや PC を仮想化して統合することによって一つの高性能なコンピュータを作り上げ,並列処理によって処理能力を高めること"
+      },
+      {
+        "label_official": "エ",
+        "text": "利用者や機器に取り付けられたセンサなどのデータ発生源に近い場所にあるサーバなどでデータを一次処理し,処理のリアルタイム性を高めること"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "エッジコンピューティングの説明として、最も適切なものはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。エッジコンピューティング。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エッジコンピューティングの説明として、最も適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、画面生成やデータ処理をクライアント側で実行することによって、 Web アプリケーションソフトウェアの操作性や表現力を高めること。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、データが送信されてきたときだけ必要なサーバを立ち上げて、処理が終わり次第サーバを停止してリソースを解放すること。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、複数のサーバや ピーシー を仮想化して統合することによって一つの高性能なコンピュータを作り上げ、並列処理によって処理能力を高めること。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、利用者や機器に取り付けられたセンサなどのデータ発生源に近い場所にあるサーバなどでデータを一次処理し、処理のリアルタイム性を高めること。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エッジコンピューティングの説明として、最も適切なものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。利用者や機器に取り付けられたセンサなどのデータ発生源に近い場所にあるサーバなどでデータを一次処理しという内容の選択肢です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「利用者や機器に取り付けられたセンサなどのデータ発生源に近い場所にあるサーバなどでデータを一次処理し、処理のリアルタイム性を高めること」という内容でした。データ発生源の近くで先に処理すれば、遠隔のサーバへ往復させる時間を減らせます。遅延を抑えたい処理を近くで行うのがエッジコンピューティングです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「画面生成やデータ処理をクライアント側で実行することによって、 Web アプリケーションソフトウェアの操作性や表現力を高めること」という内容でした。画面操作のすぐ近くで処理していても、この例が述べているのはWebアプリケーションのクライアント側処理です。データの一次処理の配置が主題ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「データが送信されてきたときだけ必要なサーバを立ち上げて、処理が終わり次第サーバを停止してリソースを解放すること」という内容でした。必要になったときだけ計算資源を割り当てる仕組みの説明です。サーバを起動する条件を変えても、データ発生源との距離が近づくとは限りません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「複数のサーバや ピーシー を仮想化して統合することによって一つの高性能なコンピュータを作り上げ、並列処理によって処理能力を高めること」という内容でした。複数の機器の計算能力をまとめて使う並列処理の説明です。エッジコンピューティングは処理能力の統合より、データ発生源に近い配置に着目します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "利用者や機器から発生するデータを、データ発生源に近い場所に配置されたサーバなどで一次処理する分散コンピューティングの概念です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "利用者や機器に取り付けられたセンサなどのデータ発生源に近い場所にあるサーバなどでデータを一次処理し,処理のリアルタイム性を高めること",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "画面生成やデータ処理をクライアント側で実行することによって, Web アプリケーションソフトウェアの操作性や表現力を高めること",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "データが送信されてきたときだけ必要なサーバを立ち上げて,処理が終わり次第サーバを停止してリソースを解放すること",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "複数のサーバや PC を仮想化して統合することによって一つの高性能なコンピュータを作り上げ,並列処理によって処理能力を高めること",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "PC",
+      "meaning": "ピーシー",
+      "reading": "ピーシー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "エッジコンピューティング",
+      "rows": [
+        [
+          "判断のポイント",
+          "データ発生源の近くで先に処理すれば、遠隔のサーバへ往復させる時間を減らせます"
+        ]
+      ],
+      "caption": "データ発生源の近くで先に処理すれば、遠隔のサーバへ往復させる時間を減らせます"
+    }
+  ]
+}

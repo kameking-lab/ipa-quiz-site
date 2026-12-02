@@ -1,0 +1,352 @@
+{
+  "question_id": "fe-2023cbt-kamoku-a-q13",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_fe_kamoku_a_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_fe_kamoku_a_ans.pdf"
+  },
+  "original": {
+    "prompt": "図に示すとおりに作業を実施する予定であったが、作業Aで1日の遅れが生じた。\n各作業の費用増加率を表の値とするとき,当初の予定日数で終了するために掛かる増加費用を最も少なくするには,どの作業を短縮すべきか。ここで、費用増加率とは,\n作業を1日短縮するために要する増加費用のことである。\n表\n作業名\t費用増加率\nA\t4\nB\t6\nC\t3\nD\t2\nE\t2.5\nF\t2.5\nG\t5",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "B"
+      },
+      {
+        "label_official": "イ",
+        "text": "C"
+      },
+      {
+        "label_official": "ウ",
+        "text": "D"
+      },
+      {
+        "label_official": "エ",
+        "text": "E"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "当てはまるものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。マネジメント。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図に示すとおりに作業を実施する予定であったが、作業エーで1日の遅れが生じた。 各作業の費用増加率を表の値とするとき、当初の予定日数で終了するために掛かる増加費用を最も少なくするには、どの作業を短縮すべきか。ここで、費用増加率とは、 作業を1日短縮するために要する増加費用のことである。 表作業名 費用増加率 エー 4 ビー 6 シー 3 ディー 2 イー 2.5 エフ 2.5 ジー 5。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "作業エーの後に3経路に分かれます。上はビー、イーの順で6日と5日。中央はシーの8日。下はディー、エフの順で4日と4日です。3経路の終了後に5日間の作業ジーを行います。エーは4日間です。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、ビー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、シー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、ディー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、イー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "当てはまるものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。イーです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "計算の条件を確認します。遅れ1日、作業ビーの費用増加率6、作業イーの費用増加率2.5です。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「イー」という内容でした。最長経路はエー、次に、ビー、次に、イー、次に、ジーです。イーを1日短縮すればエーの遅れを取り戻せ、同じ最長経路上にあるビーより費用増加率が小さくなります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「ビー」という内容でした。ビーは最長経路上にあるため、1日短縮すれば遅れを取り戻せます。ただし費用増加率が6で、同じ効果を得られるイーの2.5より大きくなります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「シー」という内容でした。シーを短くしても、エー、次に、ビー、次に、イー、次に、ジーの長さは変わりません。費用を掛けても、エーの遅れによるプロジェクト全体の遅れを取り戻せません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「ディー」という内容でした。ディーの費用増加率は選択肢の中で最小の2ですが、ディーを通る経路は最長ではありません。短縮しても完了日が早まらないので条件を満たしません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "当初の最長経路はエー、次に、ビー、次に、イー、次に、ジーで、4足す6足す5足す5イコール20日です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "E",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "B",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "C",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "D",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s15"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "エー",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "ビー",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "シー",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "ディー",
+      "reading": "ディー"
+    },
+    {
+      "literal": "E",
+      "meaning": "イー",
+      "reading": "イー"
+    },
+    {
+      "literal": "F",
+      "meaning": "エフ",
+      "reading": "エフ"
+    },
+    {
+      "literal": "G",
+      "meaning": "ジー",
+      "reading": "ジー"
+    },
+    {
+      "literal": "＋",
+      "meaning": "足す",
+      "reading": "足す"
+    },
+    {
+      "literal": "＝",
+      "meaning": "イコール",
+      "reading": "イコール"
+    },
+    {
+      "literal": "→",
+      "meaning": "、次に、",
+      "reading": "、次に、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s12",
+      "kind": "calc",
+      "title": "マネジメント",
+      "rows": [
+        [
+          "条件1",
+          "遅れ1日"
+        ],
+        [
+          "条件2",
+          "作業Bの費用増加率6"
+        ],
+        [
+          "条件3",
+          "作業Eの費用増加率2.5"
+        ],
+        [
+          "計算結果",
+          "E"
+        ]
+      ],
+      "pinned_numbers": [
+        "遅れ1日",
+        "作業Bの費用増加率6",
+        "作業Eの費用増加率2.5"
+      ],
+      "caption": "条件から答えを求める"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/fe-2023cbt-kamoku-a-q13.png"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "作業エーの後に3経路に分かれます。上はビー、イーの順で6日と5日。中央はシーの8日。下はディー、エフの順で4日と4日です。3経路の終了後に5日間の作業ジーを行います。エーは4日間です。"
+    }
+  ]
+}

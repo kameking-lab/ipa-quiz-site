@@ -1,0 +1,236 @@
+{
+  "question_id": "es-2024a-am2-q23",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_es_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_es_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "製品のロードマップに従って製品を開発していく場合に、プロダクトライン開発を適用する利点はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "技術者個人の力を組織力よりも重視するので、成熟度が低い組織でも製品開発に成功しやすい。"
+      },
+      {
+        "label_official": "イ",
+        "text": "品質が安定した資産を再利用していくので、品質が安定した製品を低いコストで開発できる。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ロードマップ上の各製品を完全に独立して開発していくので、一つの製品の不具合が他の製品に波及することがない。"
+      },
+      {
+        "label_official": "エ",
+        "text": "ロードマップ上の最初の機種の開発開始時に、開発環境を準備するなどの初期投資が不要なので、市場への新規参入が容易になる。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "当てはまるものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。組込みシステム。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "製品のロードマップに従って製品を開発していく場合に、プロダクトライン開発を適用する利点はどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、技術者個人の力を組織力よりも重視するので、成熟度が低い組織でも製品開発に成功しやすい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、品質が安定した資産を再利用していくので、品質が安定した製品を低いコストで開発できる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、ロードマップ上の各製品を完全に独立して開発していくので、一つの製品の不具合が他の製品に波及することがない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、ロードマップ上の最初の機種の開発開始時に、開発環境を準備するなどの初期投資が不要なので、市場への新規参入が容易になる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "当てはまるものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。品質が安定した資産を再利用していくので、品質が安定した製品を低いコストで開発できるです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「品質が安定した資産を再利用していくので、品質が安定した製品を低いコストで開発できる」という内容でした。複数の製品で使える共通の資産を整備し、検証済みの部品などを繰り返し利用します。共通部分の作り直しを減らし、品質を安定させながら開発費を抑えます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「技術者個人の力を組織力よりも重視するので、成熟度が低い組織でも製品開発に成功しやすい」という内容でした。プロダクトラインは組織として共通資産を整え、継続して利用する開発です。個人の能力を組織力より優先するから成功しやすいという説明ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「ロードマップ上の各製品を完全に独立して開発していくので、一つの製品の不具合が他の製品に波及することがない」という内容でした。各製品を完全に独立して作るのではなく、コア資産を共有します。そのため共通資産の不具合が複数製品へ影響する可能性もあり、管理が必要です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「ロードマップ上の最初の機種の開発開始時に、開発環境を準備するなどの初期投資が不要なので、市場への新規参入が容易になる」という内容でした。共通資産や開発環境を整えるため、通常は初期の準備や投資が必要です。その投資を複数の製品へ展開して回収するので、初期投資が不要という説明は誤りです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "共通のアーキテクチャやコンポーネント、開発プロセスといった資産を複数の類似製品で再利用することを前提とする開発手法です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "品質が安定した資産を再利用していくので、品質が安定した製品を低いコストで開発できる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "技術者個人の力を組織力よりも重視するので、成熟度が低い組織でも製品開発に成功しやすい。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "ロードマップ上の各製品を完全に独立して開発していくので、一つの製品の不具合が他の製品に波及することがない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "ロードマップ上の最初の機種の開発開始時に、開発環境を準備するなどの初期投資が不要なので、市場への新規参入が容易になる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "組込みシステム",
+      "rows": [
+        [
+          "判断のポイント",
+          "複数の製品で使える共通の資産を整備し、検証済みの部品などを繰り返し利用します"
+        ]
+      ],
+      "caption": "複数の製品で使える共通の資産を整備し、検証済みの部品などを繰り返し利用します"
+    }
+  ]
+}

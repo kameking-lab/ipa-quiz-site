@@ -1,0 +1,253 @@
+{
+  "question_id": "es-2024a-am2-q21",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_es_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_es_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "小型のセンサーを搭載したモニタリング機器、及びその機器との通信を行ってデータを蓄積し、データを可視化するクラウドサーバのアプリケーションを開発して、サービスを社外に公開する。モニタリング機器のファームウェアは全て自社で開発し、サーバのアプリケーションには AGPL バージョン3のライセンスで公開されたソフトウェアを改変して使用することを決定した。このとき、ライセンスの趣旨に沿うものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "サーバ側のソースコードを開示する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "ソースコードの開示は必要ない。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "モニタリング機器側とサーバ側の両方のソースコードを開示する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "モニタリング機器側のソースコードを開示する。"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "このとき、ライセンスの趣旨に沿うものはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。センサーのデータ。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "小型のセンサーを搭載したモニタリング機器、およびその機器との通信を行ってデータを蓄積し、データを可視化するクラウドサーバのアプリケーションを開発して、サービスを社外に公開する。モニタリング機器のファームウェアは全て自社で開発し、サーバのアプリケーションには エージーピーエル バージョン3のライセンスで公開されたソフトウェアを改変して使用することを決定した。このとき、ライセンスの趣旨に沿うものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、サーバ側のソースコードを開示する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、ソースコードの開示は必要ない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、モニタリング機器側とサーバ側の両方のソースコードを開示する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、モニタリング機器側のソースコードを開示する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "このとき、ライセンスの趣旨に沿うものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。サーバ側のソースコードを開示するです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「サーバ側のソースコードを開示する」という内容でした。改変したエージーピーエル対象のサーバプログラムには、ネットワーク越しの利用者へのソース提供が必要です。出題当時のエージーピーエルバージョン3に基づく解説です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「ソースコードの開示は必要ない」という内容でした。通常のジーピーエルの配布条件だけで判断してはいけません。エージーピーエルには改変版をネットワーク経由で利用させる場合の条件があり、対応ソースを提供する機会が必要です。出題当時のエージーピーエルバージョン3に基づく解説です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「モニタリング機器側とサーバ側の両方のソースコードを開示する」という内容でした。サーバと通信するだけで、独立して自社開発した機器のファームウェアまで自動的にエージーピーエル対象にはなりません。設問ではサーバ側の対象ソースを提供します。出題当時のエージーピーエルバージョン3に基づく解説です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「モニタリング機器側のソースコードを開示する」という内容でした。エージーピーエルの改変ソフトを使うのはサーバ側です。独立した機器側のソースだけを開示しても、対象となるサーバプログラムの対応ソースを提供したことになりません。出題当時のエージーピーエルバージョン3に基づく解説です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "AGPLv3、Affero General Public License ブイ3、は、ネットワークサービスとしてソフトウェアを利用した場合でも、そのソフトウェアの改変版のソースコードを開示する義務を課す特徴的なライセンスです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "サーバ側のソースコードを開示する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "ソースコードの開示は必要ない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "モニタリング機器側とサーバ側の両方のソースコードを開示する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "モニタリング機器側のソースコードを開示する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "AGPL",
+      "meaning": "エージーピーエル",
+      "reading": "エージーピーエル"
+    },
+    {
+      "literal": "v",
+      "meaning": "ブイ",
+      "reading": "ブイ"
+    },
+    {
+      "literal": "GPL",
+      "meaning": "ジーピーエル",
+      "reading": "ジーピーエル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "センサーのデータ",
+      "rows": [
+        [
+          "判断のポイント",
+          "改変したＡＧＰＬ対象のサーバプログラムには、ネットワーク越しの利用者へのソース提供が必要です"
+        ]
+      ],
+      "caption": "改変したＡＧＰＬ対象のサーバプログラムには、ネットワーク越しの利用者へのソース提供が必要です"
+    }
+  ]
+}

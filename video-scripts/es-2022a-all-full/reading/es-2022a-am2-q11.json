@@ -1,0 +1,253 @@
+{
+  "question_id": "es-2022a-am2-q11",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_es_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_es_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "主記憶管理に関する記述のうち、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "LRUアルゴリズムとは、主記憶中で最も早く主記憶にロードされたページをページアウトするアルゴリズムである。"
+      },
+      {
+        "label_official": "イ",
+        "text": "仮想記憶とは、主記憶の容量以上の記憶空間を提供する機能である。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "スラッシングを防ぐためには、システムの多重度を上げることが有効である。"
+      },
+      {
+        "label_official": "エ",
+        "text": "デマンドページングとは、プログラムの実行時に必要な実行モジュールを動的にリンクすることである。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "主記憶管理に関する記述のうち、適切なものはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。主記憶管理。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "主記憶管理に関する記述のうち、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、エルアールユーアルゴリズムとは、主記憶中で最も早く主記憶にロードされたページをページアウトするアルゴリズムである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、仮想記憶とは、主記憶の容量以上の記憶空間を提供する機能である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、スラッシングを防ぐためには、システムの多重度を上げることが有効である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、デマンドページングとは、プログラムの実行時に必要な実行モジュールを動的にリンクすることである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "主記憶管理に関する記述のうち、適切なものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。仮想記憶とは、主記憶の容量以上の記憶空間を提供する機能であるです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「仮想記憶とは、主記憶の容量以上の記憶空間を提供する機能である」という内容でした。仮想アドレスと物理アドレスを対応付け、必要な部分を主記憶へ置いて実行します。これにより、物理的な主記憶容量を超える記憶空間を提供できます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「エルアールユーアルゴリズムとは、主記憶中で最も早く主記憶にロードされたページをページアウトするアルゴリズムである」という内容でした。最も早く読み込んだページを追い出す方式はエフアイエフオーです。エルアールユーは読み込んだ時刻ではなく、最後に参照してから最も長く使われていないページを選びます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「スラッシングを防ぐためには、システムの多重度を上げることが有効である」という内容でした。多重度を上げると主記憶の競合が増え、ページ入替えが頻発することがあります。スラッシングへの対策としては、むしろ多重度を抑える方が有効です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「デマンドページングとは、プログラムの実行時に必要な実行モジュールを動的にリンクすることである」という内容でした。必要時に実行モジュールを結合するのは動的リンキングです。デマンドページングは、参照が必要になったページをその時点で主記憶へ読み込む方式です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "仮想記憶とは、物理的な主記憶、アールエーエム、の容量を超えた記憶空間をプログラムに提供する機能です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "仮想記憶とは、主記憶の容量以上の記憶空間を提供する機能である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "LRUアルゴリズムとは、主記憶中で最も早く主記憶にロードされたページをページアウトするアルゴリズムである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "スラッシングを防ぐためには、システムの多重度を上げることが有効である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "デマンドページングとは、プログラムの実行時に必要な実行モジュールを動的にリンクすることである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "LRU",
+      "meaning": "エルアールユー",
+      "reading": "エルアールユー"
+    },
+    {
+      "literal": "RAM",
+      "meaning": "アールエーエム",
+      "reading": "アールエーエム"
+    },
+    {
+      "literal": "FIFO",
+      "meaning": "エフアイエフオー",
+      "reading": "エフアイエフオー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "主記憶管理",
+      "rows": [
+        [
+          "判断のポイント",
+          "仮想アドレスと物理アドレスを対応付け、必要な部分を主記憶へ置いて実行します"
+        ]
+      ],
+      "caption": "仮想アドレスと物理アドレスを対応付け、必要な部分を主記憶へ置いて実行します"
+    }
+  ]
+}

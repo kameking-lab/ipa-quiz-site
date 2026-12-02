@@ -1,0 +1,276 @@
+{
+  "question_id": "es-2022a-am1-q7",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "入力XとYの値が同じときにだけ、出力Zに1を出力する回路はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "XとYのAND、¬Xと¬YのANDを、最後にANDする回路。"
+      },
+      {
+        "label_official": "イ",
+        "text": "XとYのOR、¬Xと¬YのORを、最後にORする回路。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "XとYのNAND、¬Xと¬YのNANDを、最後にNANDする回路。"
+      },
+      {
+        "label_official": "エ",
+        "text": "XとYのNOR、¬Xと¬YのNORを、最後にNORする回路。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "入力エックスとワイの値が同じときにだけ、出力ゼットに1を出力する回路はどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。基礎理論。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "入力エックスとワイの値が同じときにだけ、出力ゼットに1を出力する回路はどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "4つの回路は、2入力の論理ゲート3個と、入力を反転するゲート2個を使います。選択肢の順に、各回路で使う3個のゲートの種類を読みます。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、エックスとワイのと論理積を取る、否定 エックスと否定 ワイのと論理積を取るを、最後にと論理積を取るする回路。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、エックスとワイのと論理和を取る、否定 エックスと否定 ワイのと論理和を取るを、最後にと論理和を取るする回路。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、エックスとワイのエヌエーエヌディー、否定 エックスと否定 ワイのエヌエーエヌディーを、最後にエヌエーエヌディーする回路。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、エックスとワイのエヌオーアール、否定 エックスと否定 ワイのエヌオーアールを、最後にエヌオーアールする回路。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "入力エックスとワイの値が同じときにだけ、出力ゼットに1を出力する回路はどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。エックスとワイのエヌエーエヌディー、否定 エックスと否定 ワイのエヌエーエヌディーを、最後にエヌエーエヌディーする回路です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「エックスとワイのエヌエーエヌディー、否定 エックスと否定 ワイのエヌエーエヌディーを、最後にエヌエーエヌディーする回路」という内容でした。求める回路は、エックスとワイがともに0、又はともに1のとき1となる一致回路で、式はエックスワイ足す否定 エックス否定 ワイです。ウでは上側のエヌエーエヌディー出力が否定 、エックスワイ、下側のエヌエーエヌディー出力が否定 、否定 エックス否定 ワイ、で、最後もエヌエーエヌディーです。ド、モルガンの法則から、その出力はエックスワイ足す否定 エックス否定 ワイとなり、条件を満たします。アはエックスワイと否定 エックス否定 ワイをと論理積を取るするので常に0、イはエックス、ワイ、その否定をと論理和を取るするので常に1です。エは、エックス足すワイ、否定 エックス足す否定 ワイ、となり、入力が異なる場合に1を出すため逆です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "求める回路は、エックスとワイがともに0、又はともに1のとき1となる一致回路で、式はエックスワイ足す否定 エックス否定 ワイです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "XとYのNAND、¬Xと¬YのNANDを、最後にNANDする回路。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "XとYのAND、¬Xと¬YのANDを、最後にANDする回路。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "XとYのOR、¬Xと¬YのORを、最後にORする回路。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "XとYのNOR、¬Xと¬YのNORを、最後にNORする回路。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "X",
+      "meaning": "エックス",
+      "reading": "エックス"
+    },
+    {
+      "literal": "Y",
+      "meaning": "ワイ",
+      "reading": "ワイ"
+    },
+    {
+      "literal": "Z",
+      "meaning": "ゼット",
+      "reading": "ゼット"
+    },
+    {
+      "literal": "NAND",
+      "meaning": "エヌエーエヌディー",
+      "reading": "エヌエーエヌディー"
+    },
+    {
+      "literal": "NOR",
+      "meaning": "エヌオーアール",
+      "reading": "エヌオーアール"
+    },
+    {
+      "literal": "＋",
+      "meaning": "足す",
+      "reading": "足す"
+    },
+    {
+      "literal": "XY",
+      "meaning": "エックスワイ",
+      "reading": "エックスワイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "compare",
+      "title": "基礎理論",
+      "rows": [
+        [
+          "判断のポイント",
+          "求める回路は、XとYがともに0、又はともに1のとき1となる一致回路で、式はXY＋¬X¬Yです"
+        ]
+      ],
+      "caption": "求める回路は、XとYがともに0、又はともに1のとき1となる一致回路で、式はXY＋¬X¬Yです"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/es-2022a-am1-q7.png"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "4つの回路は、2入力の論理ゲート3個と、入力を反転するゲート2個を使います。選択肢の順に、各回路で使う3個のゲートの種類を読みます。"
+    }
+  ]
+}

@@ -1,0 +1,243 @@
+{
+  "question_id": "es-2024a-am2-q14",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_es_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_es_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "サイドチャネル攻撃に該当するものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "暗号アルゴリズムを実装した攻撃対象の物理デバイスから得られる物理量(処理時間,消費電力など)やエラーメッセージから、攻撃対象の秘密情報を得る。"
+      },
+      {
+        "label_official": "イ",
+        "text": "企業などの秘密情報を不正に取得する手法の一つであり、不用意に捨てられた秘密情報の印刷物をオフィスの紙ごみの中から探し出す。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "通信を行う2者の間に割り込み、両者が交換する情報を自分のものとすり替えることによって、その後の通信を気付かれることなく盗聴する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "データベースを利用する Web サイトに入力パラメータとしてSQL文の断片を送信することによって、データベースを改ざんする。"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "サイドチャネル攻撃に該当するものはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。安全性設計。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "サイドチャネル攻撃に該当するものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、暗号アルゴリズムを実装した攻撃対象の物理デバイスから得られる物理量、処理時間、消費電力など、やエラーメッセージから、攻撃対象の秘密情報を得る。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、企業などの秘密情報を不正に取得する手法の一つであり、不用意に捨てられた秘密情報の印刷物をオフィスの紙ごみの中から探し出す。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、通信を行う2者の間に割り込み、両者が交換する情報を自分のものとすり替えることによって、その後の通信を気付かれることなく盗聴する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、データベースを利用する Web サイトに入力パラメータとしてエスキューエル文の断片を送信することによって、データベースを改ざんする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "サイドチャネル攻撃に該当するものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。暗号アルゴリズムを実装した攻撃対象の物理デバイスから得られる物理量という内容の選択肢です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「暗号アルゴリズムを実装した攻撃対象の物理デバイスから得られる物理量、処理時間、消費電力など、やエラーメッセージから、攻撃対象の秘密情報を得る」という内容でした。暗号の計算式を直接解く代わりに、実装が漏らす時間や消費電力などの情報を観測します。こうした副次的な情報から秘密を推定するのが特徴です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「企業などの秘密情報を不正に取得する手法の一つであり、不用意に捨てられた秘密情報の印刷物をオフィスの紙ごみの中から探し出す」という内容でした。廃棄された文書などから情報を探すトラッシングの説明です。暗号装置の消費電力や処理時間を測定して秘密情報を推定するサイドチャネル攻撃とは異なります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「通信を行う2者の間に割り込み、両者が交換する情報を自分のものとすり替えることによって、その後の通信を気付かれることなく盗聴する」という内容でした。通信相手同士の間へ入り、交換される情報をすり替える中間者攻撃の説明です。装置から漏れる物理量などを観測する攻撃とは侵入方法が異なります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「データベースを利用する Web サイトに入力パラメータとしてエスキューエル文の断片を送信することによって、データベースを改ざんする」という内容でした。入力にエスキューエルの断片を混入させて意図しない処理を実行させるエスキューエルインジェクションです。実装に伴う副次的な情報を分析する攻撃ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "暗号処理を実行している物理デバイスから漏洩する副次的な情報、サイドチャネル、を分析することで、秘密情報を推測する手法です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "暗号アルゴリズムを実装した攻撃対象の物理デバイスから得られる物理量(処理時間,消費電力など)やエラーメッセージから、攻撃対象の秘密情報を得る。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "企業などの秘密情報を不正に取得する手法の一つであり、不用意に捨てられた秘密情報の印刷物をオフィスの紙ごみの中から探し出す。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "通信を行う2者の間に割り込み、両者が交換する情報を自分のものとすり替えることによって、その後の通信を気付かれることなく盗聴する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "データベースを利用する Web サイトに入力パラメータとしてSQL文の断片を送信することによって、データベースを改ざんする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "SQL",
+      "meaning": "エスキューエル",
+      "reading": "エスキューエル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "安全性設計",
+      "rows": [
+        [
+          "判断のポイント",
+          "暗号の計算式を直接解く代わりに、実装が漏らす時間や消費電力などの情報を観測します"
+        ]
+      ],
+      "caption": "暗号の計算式を直接解く代わりに、実装が漏らす時間や消費電力などの情報を観測します"
+    }
+  ]
+}

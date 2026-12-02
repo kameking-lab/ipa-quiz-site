@@ -1,0 +1,258 @@
+{
+  "question_id": "fe-2023cbt-kamoku-a-q6",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_fe_kamoku_a_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_fe_kamoku_a_ans.pdf"
+  },
+  "original": {
+    "prompt": "次の関数従属を満足するとき,成立する推移的関数従属はどれか。ここで,“A→B”は Bが Aに関数従属していることを表し,“A→{B, C}”は,“A→B”かつ“A→C”が成立することを表す。\n〔関数従属〕\n{注文コード,商品コード}→{顧客注文数量,注文金額}\n注文コード → {注文日,顧客コード,注文担当者コード}\n商品コード →{商品名,仕入先コード,商品販売価格}\n仕入先コード → {仕入先名,仕入先住所,仕入担当者コード}\n顧客コード → {顧客名,顧客住所}",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "仕入先コード → 仕入担当者コード → 仕入先住所"
+      },
+      {
+        "label_official": "イ",
+        "text": "商品コード → 仕入先コード → 商品販売価格"
+      },
+      {
+        "label_official": "ウ",
+        "text": "注文コード → 顧客コード → 顧客住所"
+      },
+      {
+        "label_official": "エ",
+        "text": "注文コード → 商品コード → 顧客注文数量"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "当てはまるものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。データベース。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の関数従属を満足するとき、成立する推移的関数従属はどれか。ここで、「エー、次に、ビー」は ビーが エーに関数従属していることを表し、「エー、次に、並びの始め、ビー、 シー、並びの終わり」は、「エー、次に、ビー」かつ「エー、次に、シー」が成立することを表す。 〔関数従属〕 並びの始め、注文コード、商品コード、並びの終わり、次に、並びの始め、顧客注文数量、注文金額、並びの終わり注文コード 、次に、 並びの始め、注文日、顧客コード、注文担当者コード、並びの終わり商品コード 、次に、並びの始め、商品名、仕入先コード、商品販売価格、並びの終わり仕入先コード 、次に、 並びの始め、仕入先名、仕入先住所、仕入担当者コード、並びの終わり顧客コード 、次に、 並びの始め、顧客名、顧客住所、並びの終わり。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、仕入先コード 、次に、 仕入担当者コード 、次に、 仕入先住所。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、商品コード 、次に、 仕入先コード 、次に、 商品販売価格。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、注文コード 、次に、 顧客コード 、次に、 顧客住所。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、注文コード 、次に、 商品コード 、次に、 顧客注文数量。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "当てはまるものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。注文コード 、次に、 顧客コード 、次に、 顧客住所です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「注文コード 、次に、 顧客コード 、次に、 顧客住所」という内容でした。注文コードが決まると顧客コードが一意に決まり、顧客コードから住所が一意に決まります。この二つをつなげると、注文コードから住所が決まります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「仕入先コード 、次に、 仕入担当者コード 、次に、 仕入先住所」という内容でした。仕入先コードで担当者コードと住所の両方が決まります。しかし、担当者コードだけでどの仕入先住所か決まるという条件はありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「商品コード 、次に、 仕入先コード 、次に、 商品販売価格」という内容でした。商品コードが決まると仕入先コードと販売価格が決まります。逆に、同じ仕入先の商品は複数あり得るので、仕入先コードだけで価格が決まるとはいえません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「注文コード 、次に、 商品コード 、次に、 顧客注文数量」という内容でした。顧客注文数量には、注文コードと商品コードの組が必要です。注文コードだけで商品コードが決まり、商品コードだけで数量が決まるという条件はありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "推移的関数従属は、エー、次に、ビーかつビー、次に、シーが成り立つ場合にエー、次に、シーとなる従属関係です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "注文コード → 顧客コード → 顧客住所",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "仕入先コード → 仕入担当者コード → 仕入先住所",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "商品コード → 仕入先コード → 商品販売価格",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "注文コード → 商品コード → 顧客注文数量",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "→",
+      "meaning": "、次に、",
+      "reading": "、次に、"
+    },
+    {
+      "literal": "A",
+      "meaning": "エー",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "ビー",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "シー",
+      "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "データベース",
+      "rows": [
+        [
+          "判断のポイント",
+          "注文コードが決まると顧客コードが一意に決まり、顧客コードから住所が一意に決まります"
+        ]
+      ],
+      "caption": "注文コードが決まると顧客コードが一意に決まり、顧客コードから住所が一意に決まります"
+    }
+  ]
+}

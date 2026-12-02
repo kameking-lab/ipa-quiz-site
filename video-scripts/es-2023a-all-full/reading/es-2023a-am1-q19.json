@@ -1,0 +1,337 @@
+{
+  "question_id": "es-2023a-am1-q19",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "プロジェクトのスケジュールを短縮したい。当初の計画は図1のとおりである。作業Eを作業 E1, E2, E3 に分けて、図2のとおりに計画を変更すると、スケジュールは全体で何日短縮できるか。\n〔図1〕作業と日数はA5、B8、C7、D7、E9、F5、G7、H4、I2。先行関係はA→B・C、B→D・E、C→F、D→G、E・F→H、H→I。GとIの両方で全体完了。\n〔図2〕EをBの後のE1（3日）とE2（4日）の並行作業に分け、両方の完了後にE3（2日）を実施する。HはE3とFの両方の完了後に開始。他の作業・関係は図1と同じ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "1"
+      },
+      {
+        "label_official": "イ",
+        "text": "2"
+      },
+      {
+        "label_official": "ウ",
+        "text": "3"
+      },
+      {
+        "label_official": "エ",
+        "text": "4"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "当てはまるものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。プロジェクトマネジメント。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "プロジェクトのスケジュールを短縮したい。当初の計画は図1のとおりである。作業イーを作業 イー1、 イー2、 イー3 に分けて、図2のとおりに計画を変更すると、スケジュールは全体で何日短縮できるか。 〔図1〕作業と日数はエー5、ビー8、シー7、ディー7、イー9、エフ5、ジー7、エイチ4、アイ2。先行関係はエー、次に、ビー、シー、ビー、次に、ディー、イー、シー、次に、エフ、ディー、次に、ジー、イー、エフ、次に、エイチ、エイチ、次に、アイ。ジーとアイの両方で全体完了。 〔図2〕イーをビーの後のイー1、3日、とイー2、4日、の並行作業に分け、両方の完了後にイー3、2日、を実施する。エイチはイー3とエフの両方の完了後に開始。他の作業、関係は図1と同じ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "上の図は変更前、下の図は変更後の作業日程です。矢印で前後関係を、数字で作業に要る日数を示します。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、2。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、3。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、4。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "当てはまるものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。1です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "計算の条件を確認します。作業エー 5日、作業ビー 8日、作業イー 9日、イー1 3日、イー2 4日、イー3 2日です。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「1」という内容でした。変更前はエー、次に、ビー、次に、イー、次に、エイチ、次に、アイが5足す8足す9足す4足す2イコール28日で最長です。変更後はビー終了後にイー1の3日とイー2の4日を並行実施し、両方の完了後にイー3の2日を行うため、この部分は6日になります。したがってこの経路は25日に短縮しますが、エー、次に、ビー、次に、ディー、次に、ジーの5足す8足す7足す7イコール27日は変わりません。全体の完了は最長経路で決まるので、変更後は27日、短縮は28引く27イコール1日となりアが正解です。イーの短縮3日をそのまま全体の短縮量にしてはいけません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "変更前はエー、次に、ビー、次に、イー、次に、エイチ、次に、アイが5足す8足す9足す4足す2イコール28日で最長です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "1",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "2",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "3",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "4",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "→",
+      "meaning": "、次に、",
+      "reading": "、次に、"
+    },
+    {
+      "literal": "E",
+      "meaning": "イー",
+      "reading": "イー"
+    },
+    {
+      "literal": "A",
+      "meaning": "エー",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "ビー",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "シー",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "ディー",
+      "reading": "ディー"
+    },
+    {
+      "literal": "F",
+      "meaning": "エフ",
+      "reading": "エフ"
+    },
+    {
+      "literal": "G",
+      "meaning": "ジー",
+      "reading": "ジー"
+    },
+    {
+      "literal": "H",
+      "meaning": "エイチ",
+      "reading": "エイチ"
+    },
+    {
+      "literal": "I",
+      "meaning": "アイ",
+      "reading": "アイ"
+    },
+    {
+      "literal": "＋",
+      "meaning": "足す",
+      "reading": "足す"
+    },
+    {
+      "literal": "＝",
+      "meaning": "イコール",
+      "reading": "イコール"
+    },
+    {
+      "literal": "－",
+      "meaning": "引く",
+      "reading": "引く"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s12",
+      "kind": "calc",
+      "title": "プロジェクトマネジメント",
+      "rows": [
+        [
+          "条件1",
+          "作業A 5日"
+        ],
+        [
+          "条件2",
+          "作業B 8日"
+        ],
+        [
+          "条件3",
+          "作業E 9日"
+        ],
+        [
+          "計算結果",
+          "1"
+        ]
+      ],
+      "pinned_numbers": [
+        "作業A 5日",
+        "作業B 8日",
+        "作業E 9日",
+        "E1 3日",
+        "E2 4日",
+        "E3 2日"
+      ],
+      "caption": "条件から答えを求める"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/es-2023a-am1-q19.png"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "上の図は変更前、下の図は変更後の作業日程です。矢印で前後関係を、数字で作業に要る日数を示します。"
+    }
+  ]
+}

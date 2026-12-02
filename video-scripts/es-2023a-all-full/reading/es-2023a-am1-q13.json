@@ -1,0 +1,231 @@
+{
+  "question_id": "es-2023a-am1-q13",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "自社の中継用メールサーバで、接続元 IP アドレス、電子メールの送信者のメールアドレスのドメイン名,及び電子メールの受信者のメールアドレスのドメイン名から成るログを取得するとき、外部ネットワークからの第三者中継と判断できるログはどれか。ここで、AAA.168.1.5とAAA.168.1.10は自社のグローバルIPアドレスとし、BBB.45.67.89とBBB.45.67.90は社外のグローバルIPアドレスとする。a.b.cは自社のドメイン名とし、a.b.dとa.b.eは他社のドメイン名とする。また、IP アドレスとドメイン名は詐称されていないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "AAA.168.1.5 (接続元IPアドレス), a.b.c (送信者のドメイン名), a.b.d (受信者のドメイン名)"
+      },
+      {
+        "label_official": "イ",
+        "text": "AAA.168.1.10 (接続元IPアドレス), a.b.c (送信者のドメイン名), a.b.c (受信者のドメイン名)"
+      },
+      {
+        "label_official": "ウ",
+        "text": "BBB.45.67.89 (接続元IPアドレス), a.b.d (送信者のドメイン名), a.b.e (受信者のドメイン名)"
+      },
+      {
+        "label_official": "エ",
+        "text": "BBB.45.67.90 (接続元IPアドレス), a.b.d (送信者のドメイン名), a.b.c (受信者のドメイン名)"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "また、アイピー アドレスとドメイン名は詐称されていないものとする。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。セキュリティ。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "自社の中継用メールサーバで、接続元 アイピー アドレス、電子メールの送信者のメールアドレスのドメイン名、および電子メールの受信者のメールアドレスのドメイン名から成るログを取得するとき、外部ネットワークからの第三者中継と判断できるログはどれか。ここで、エーエーエー.168.1.5とエーエーエー.168.1.10は自社のグローバルアイピーアドレスとし、ビービービー.45.67.89とビービービー.45.67.90は社外のグローバルアイピーアドレスとする。エー.ビー.シーは自社のドメイン名とし、エー.ビー.ディーとエー.ビー.イーは他社のドメイン名とする。また、アイピー アドレスとドメイン名は詐称されていないものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、エーエーエー.168.1.5 、接続元アイピーアドレス、 エー.ビー.シー 、送信者のドメイン名、 エー.ビー.ディー 、受信者のドメイン名。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、エーエーエー.168.1.10 、接続元アイピーアドレス、 エー.ビー.シー 、送信者のドメイン名、 エー.ビー.シー 、受信者のドメイン名。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、ビービービー.45.67.89 、接続元アイピーアドレス、 エー.ビー.ディー 、送信者のドメイン名、 エー.ビー.イー 、受信者のドメイン名。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、ビービービー.45.67.90 、接続元アイピーアドレス、 エー.ビー.ディー 、送信者のドメイン名、 エー.ビー.シー 、受信者のドメイン名。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "また、アイピー アドレスとドメイン名は詐称されていないものとする。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。ビービービー.45.67.89 という内容の選択肢です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「ビービービー.45.67.89 、接続元アイピーアドレス、 エー.ビー.ディー 、送信者のドメイン名、 エー.ビー.イー 、受信者のドメイン名」という内容でした。第三者中継とは、外部のアイピーアドレスから接続されたメールサーバが、そのメールサーバのドメイン以外の送信元から、そのメールサーバのドメイン以外の宛先へメールを中継することです。選択肢ウは、接続元が社外アイピー、送信者ドメインが他社、受信者ドメインも他社であるため、この定義に合致します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "第三者中継とは、外部のアイピーアドレスから接続されたメールサーバが、そのメールサーバのドメイン以外の送信元から、そのメールサーバのドメイン以外の宛先へメールを中継することです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "BBB.45.67.89 (接続元IPアドレス), a.b.d (送信者のドメイン名), a.b.e (受信者のドメイン名)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "AAA.168.1.5 (接続元IPアドレス), a.b.c (送信者のドメイン名), a.b.d (受信者のドメイン名)",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "AAA.168.1.10 (接続元IPアドレス), a.b.c (送信者のドメイン名), a.b.c (受信者のドメイン名)",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "BBB.45.67.90 (接続元IPアドレス), a.b.d (送信者のドメイン名), a.b.c (受信者のドメイン名)",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "IP",
+      "meaning": "アイピー",
+      "reading": "アイピー"
+    },
+    {
+      "literal": "AAA",
+      "meaning": "エーエーエー",
+      "reading": "エーエーエー"
+    },
+    {
+      "literal": "BBB",
+      "meaning": "ビービービー",
+      "reading": "ビービービー"
+    },
+    {
+      "literal": "a",
+      "meaning": "エー",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "ビー",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "シー",
+      "reading": "シー"
+    },
+    {
+      "literal": "d",
+      "meaning": "ディー",
+      "reading": "ディー"
+    },
+    {
+      "literal": "e",
+      "meaning": "イー",
+      "reading": "イー"
+    }
+  ]
+}

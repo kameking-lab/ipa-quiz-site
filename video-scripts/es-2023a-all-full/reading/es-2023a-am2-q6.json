@@ -1,0 +1,324 @@
+{
+  "question_id": "es-2023a-am2-q6",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_es_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_es_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "優先度に基づくプリエンプティブスケジューリングのリアルタイム OS を使用した組込みシステムにおいて、入力装置及び出力装置にアクセスする二つのタスク X, Y がある。XはYより優先度が低く、Xが資源待ち状態でない場合にYが資源待ち状態に遷移するとXが実行状態に遷移する。入力装置及び出力装置へのアクセスを排他制御するために、入力装置及び出力装置にそれぞれバイナリセマフォi及びoを用意し,X, Y を図のように実装したとき、デッドロックが発生するのはXの処理 A,B,C又はDのうち、どの処理中にプリエンプションが発生してYが実行されたときか。ここで、Yの実行はαから行うものとし、Xの処理 A, B, C及びDでは入力装置及び出力装置へのアクセス及びバイナリセマフォの操作は行わないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "処理A"
+      },
+      {
+        "label_official": "イ",
+        "text": "処理 B"
+      },
+      {
+        "label_official": "ウ",
+        "text": "処理C"
+      },
+      {
+        "label_official": "エ",
+        "text": "処理D"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "当てはまるものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。リアルタイムOS。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "優先度に基づくプリエンプティブスケジューリングのリアルタイム オーエス を使用した組込みシステムにおいて、入力装置および出力装置にアクセスする二つのタスク エックス、 ワイ がある。エックスはワイより優先度が低く、エックスが資源待ち状態でない場合にワイが資源待ち状態に遷移するとエックスが実行状態に遷移する。入力装置および出力装置へのアクセスを排他制御するために、入力装置および出力装置にそれぞれバイナリセマフォアイおよびオーを用意し、エックス、 ワイ を図のように実装したとき、デッドロックが発生するのはエックスの処理 エー、ビー、シー又はディーのうち、どの処理中にプリエンプションが発生してワイが実行されたときか。ここで、ワイの実行はアルファから行うものとし、エックスの処理 エー、 ビー、 シーおよびディーでは入力装置および出力装置へのアクセスおよびバイナリセマフォの操作は行わないものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "タスクエックスとワイが、入出力装置を同時に使わないようにする流れ図です。エックスは入力用のアイ、出力用のオーの順に取得し、ワイはオー、アイの順です。エックスの処理エーは取得前、ビーはアイだけを取得した後、シーは両方を取得した後、ディーは装置を使った後です。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、処理エー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、処理 ビー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、処理シー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、処理ディー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "当てはまるものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。処理 ビーです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「処理 ビー」という内容でした。エックスがアイだけを持つ間にワイがオーを取得すると、ワイはエックスのアイを待ちます。エックスは再開してもワイのオーを待つため、互いに資源を解放できません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「処理エー」という内容でした。処理エーはまだエックスがセマフォアイもオーも取得していない段階です。ワイは先にオー、次にアイを確保できるため、エックスが資源を解放するのを待つことはありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「処理シー」という内容でした。処理シーまでにエックスはアイとオーの両方を取得しています。ワイは最初のオーの取得で待つため、再開したエックスは資源を追加取得せずに処理を進められます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「処理ディー」という内容でした。処理ディーは入出力の後ですが、エックスはまだアイとオーを保持しています。ワイがオーの取得で待っている間にエックスが再開し、両方を順に解放できます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "処理ビーの時点では、エックスは入力用セマフォアイを取得済みで、出力用オーはまだ取得していません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "処理 B",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "処理A",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "処理C",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "処理D",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "α",
+      "meaning": "アルファ",
+      "reading": "アルファ"
+    },
+    {
+      "literal": "OS",
+      "meaning": "オーエス",
+      "reading": "オーエス"
+    },
+    {
+      "literal": "X",
+      "meaning": "エックス",
+      "reading": "エックス"
+    },
+    {
+      "literal": "Y",
+      "meaning": "ワイ",
+      "reading": "ワイ"
+    },
+    {
+      "literal": "i",
+      "meaning": "アイ",
+      "reading": "アイ"
+    },
+    {
+      "literal": "o",
+      "meaning": "オー",
+      "reading": "オー"
+    },
+    {
+      "literal": "A",
+      "meaning": "エー",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "ビー",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "シー",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "ディー",
+      "reading": "ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "compare",
+      "title": "リアルタイムOS",
+      "rows": [
+        [
+          "判断のポイント",
+          "Xがiだけを持つ間にYがoを取得すると、YはXのiを待ちます"
+        ]
+      ],
+      "caption": "Xがiだけを持つ間にYがoを取得すると、YはXのiを待ちます"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/es-2023a-am2-q6.png"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "タスクエックスとワイが、入出力装置を同時に使わないようにする流れ図です。エックスは入力用のアイ、出力用のオーの順に取得し、ワイはオー、アイの順です。エックスの処理エーは取得前、ビーはアイだけを取得した後、シーは両方を取得した後、ディーは装置を使った後です。"
+    }
+  ]
+}

@@ -1,0 +1,283 @@
+{
+  "question_id": "es-2023a-am2-q3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_es_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_es_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "パイプラインの深さをD, パイプラインピッチをP秒とすると、I個の命令をパイプラインで実行するのに要する時間を表す式はどれか。ここで、パイプラインは1本だけとし、全ての命令は処理にDステージ分の時間が掛かり、各ステージは1ピッチで処理されるものとする。また、パイプラインハザードについては、考慮しなくてよい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "(I+D)XP"
+      },
+      {
+        "label_official": "イ",
+        "text": "(I+D-1)×P"
+      },
+      {
+        "label_official": "ウ",
+        "text": "(I×D) + P"
+      },
+      {
+        "label_official": "エ",
+        "text": "(I×D-1)+P"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "また、パイプラインハザードについては、考慮しなくてよい。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。組込みシステム。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "パイプラインの深さをディー、 パイプラインピッチをピー秒とすると、アイ個の命令をパイプラインで実行するのに要する時間を表す式はどれか。ここで、パイプラインは1本だけとし、全ての命令は処理にディーステージ分の時間が掛かり、各ステージは1ピッチで処理されるものとする。また、パイプラインハザードについては、考慮しなくてよい。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、アイ足すディー、エックスピー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、アイ足すディー引く1、かけるピー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、アイかけるディー、 足す ピー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、アイかけるディー引く1、足すピー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "また、パイプラインハザードについては、考慮しなくてよい。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。アイ足すディー引く1、かけるピーです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「アイ足すディー引く1、かけるピー」という内容でした。最初の命令はディーステージを通るのでディーピッチ掛かり、その後は1ピッチごとに1命令が完了します。合計はディー足すアイ引く1ピッチとなり、ピーを掛けます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「アイ足すディー、エックスピー」という内容でした。命令数と段数をそのまま足すと、最初の命令を1回余分に数えます。最初の完了にディーピッチ、残るアイ引く1命令に各1ピッチが必要です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「アイかけるディー、 足す ピー」という内容でした。アイかけるディーは逐次実行の段数に相当し、パイプラインで処理を重ねる効果を反映していません。また段数と時間ピーを加える形では、時間の単位も一致しません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「アイかけるディー引く1、足すピー」という内容でした。命令数と段数の積では、命令ごとのステージを全て直列に数えてしまいます。ピーは加えるのではなく、全体のアイ足すディー引く1ピッチに掛けて時間へ直します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "パイプライン処理では、最初の命令が完了するまでにディーステージ分のピッチ時間、ディーかけるピー、がかかります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "(I+D-1)×P",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "(I+D)XP",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "(I×D) + P",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "(I×D-1)+P",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "D",
+      "meaning": "ディー",
+      "reading": "ディー"
+    },
+    {
+      "literal": "P",
+      "meaning": "ピー",
+      "reading": "ピー"
+    },
+    {
+      "literal": "I",
+      "meaning": "アイ",
+      "reading": "アイ"
+    },
+    {
+      "literal": "+",
+      "meaning": "足す",
+      "reading": "足す"
+    },
+    {
+      "literal": "XP",
+      "meaning": "エックスピー",
+      "reading": "エックスピー"
+    },
+    {
+      "literal": "×",
+      "meaning": "かける",
+      "reading": "かける"
+    },
+    {
+      "literal": "-",
+      "meaning": "引く",
+      "reading": "引く"
+    },
+    {
+      "literal": "－",
+      "meaning": "引く",
+      "reading": "引く"
+    },
+    {
+      "literal": "＋",
+      "meaning": "足す",
+      "reading": "足す"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "組込みシステム",
+      "rows": [
+        [
+          "判断のポイント",
+          "最初の命令はＤステージを通るのでＤピッチ掛かり、その後は１ピッチごとに１命令が完了します"
+        ]
+      ],
+      "caption": "最初の命令はＤステージを通るのでＤピッチ掛かり、その後は１ピッチごとに１命令が完了します"
+    }
+  ]
+}

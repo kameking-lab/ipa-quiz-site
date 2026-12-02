@@ -1,0 +1,263 @@
+{
+  "question_id": "es-2023a-am2-q4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_es_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_es_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "ビッグエンディアン方式を採用しているCPUが、表のようにデータが格納された主記憶の1000番地から2バイトのデータを,16 ビット長のレジスタにロードしたとき,レジスタの値はどれになるか。ここで、番地及びデータは全て16進表示である。\n\n| 番地（16進） | データ（16進、1バイト） |\n| --- | --- |\n| 0FFE | FE |\n| 0FFF | FF |\n| 1000 | 00 |\n| 1001 | 01 |",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "0001"
+      },
+      {
+        "label_official": "イ",
+        "text": "00FF"
+      },
+      {
+        "label_official": "ウ",
+        "text": "0100"
+      },
+      {
+        "label_official": "エ",
+        "text": "FF00"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "当てはまるものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。ハードウェア設計。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ビッグエンディアン方式を採用しているシーピーユーが、表のようにデータが格納された主記憶の1000番地から2バイトのデータを、16 ビット長のレジスタにロードしたとき、レジスタの値はどれになるか。ここで、番地およびデータは全て16進表示である。 表の項目は、番地、16進、データ、16進、1バイト、です。 番地、16進、は、0エフエフイー。データ、16進、1バイト、は、エフイー。 番地、16進、は、0エフエフエフ。データ、16進、1バイト、は、エフエフ。 番地、16進、は、1000。データ、16進、1バイト、は、00。 番地、16進、は、1001。データ、16進、1バイト、は、01。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、0001。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、00エフエフ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、0100。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、エフエフ00。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "当てはまるものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。0001です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「0001」という内容でした。レジスタとは、処理装置の中で値を一時的に記憶する場所です。ビッグエンディアンでは小さい番地に上位バイトを置きます。1000番地の00が上位、1001番地の01が下位なので、レジスタ値は0001です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「00エフエフ」という内容でした。エフエフは0エフエフエフ番地の値で、指定された1000番地からの2バイトに含まれません。読み出すのは1000の00と1001の01です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「0100」という内容でした。下位番地の00を下位バイトに置くと0100になりますが、それはリトルエンディアンの並べ方です。ビッグエンディアンでは00を上位に置きます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「エフエフ00」という内容でした。エフエフを含む番地は今回の読出し対象外です。1000と1001の2バイトを、低い番地から上位、下位の順で並べるので0001になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ビッグエンディアン方式では、複数バイトの値の上位バイトを低い番地に格納します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "0001",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "00FF",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "0100",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "FF00",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "CPU",
+      "meaning": "シーピーユー",
+      "reading": "シーピーユー"
+    },
+    {
+      "literal": "FFE",
+      "meaning": "エフエフイー",
+      "reading": "エフエフイー"
+    },
+    {
+      "literal": "FE",
+      "meaning": "エフイー",
+      "reading": "エフイー"
+    },
+    {
+      "literal": "FFF",
+      "meaning": "エフエフエフ",
+      "reading": "エフエフエフ"
+    },
+    {
+      "literal": "FF",
+      "meaning": "エフエフ",
+      "reading": "エフエフ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "ハードウェア設計",
+      "rows": [
+        [
+          "判断のポイント",
+          "ビッグエンディアンでは小さい番地に上位バイトを置きます"
+        ]
+      ],
+      "caption": "ビッグエンディアンでは小さい番地に上位バイトを置きます"
+    }
+  ]
+}

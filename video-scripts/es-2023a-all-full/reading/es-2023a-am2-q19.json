@@ -1,0 +1,299 @@
+{
+  "question_id": "es-2023a-am2-q19",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_es_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_es_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "表の状態遷移に従って動作する組込みシステムがある。最初の状態がS0の場合に、a → b → c → d → a の順序でイベントが発生すると、最後の状態がS4になる。表の(*)には同じ状態名が入るが、その状態名はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "S1"
+      },
+      {
+        "label_official": "イ",
+        "text": "S2"
+      },
+      {
+        "label_official": "ウ",
+        "text": "S3"
+      },
+      {
+        "label_official": "エ",
+        "text": "S4"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "表の、かける、には同じ状態名が入るが、その状態名はどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。組込みシステム。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "表の状態遷移に従って動作する組込みシステムがある。最初の状態がエス0の場合に、エー 、次に、 ビー 、次に、 シー 、次に、 ディー 、次に、 エー の順序でイベントが発生すると、最後の状態がエス4になる。表の、かける、には同じ状態名が入るが、その状態名はどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "figure1",
+      "say": "列はイベントエー、ビー、シー、ディーの順です。状態エスゼロの行は、エス1、エスゼロ、エスゼロ、エスゼロ。状態エス1の行は、エス2、空欄、エスゼロ、エスゼロ。状態エス2の行は、エス2、エスゼロ、エス2、空欄。状態エス3の行は、エス4、エス3、エス2、エス3。状態エス4の行は、エスゼロ、エス3、エス4、エス4。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、エス1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、エス2。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、エス3。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、エス4。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "表の、かける、には同じ状態名が入るが、その状態名はどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。エス3です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「エス3」という内容でした。エス0からエーでエス1、ビーでエス3、シーでエス2と進みます。エス2でディーが起きるともう一方の空欄からエス3に戻り、最後のエーでエス4になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「エス1」という内容でした。空欄をエス1とするとエー、ビーの後もエス1です。そこからシーでエス0へ戻り、ディーでもエス0に留まるので、最後のエーでエス1となります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「エス2」という内容でした。空欄をエス2とするとエー、ビーの後にエス2に達します。エス2ではシー、ディー、最後のエーのどれでもエス2のままで、最終状態はエス4になりません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「エス4」という内容でした。空欄をエス4とすると、最初のエー、ビーでエス4に到達しても、そこが終点ではありません。シーとディーではエス4に留まり、最後のエーでエス0へ移ります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "空欄をエス3と置いて、指定されたイベントを順番に追います。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "S3",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "S1",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "S2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "S4",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "→",
+      "meaning": "、次に、",
+      "reading": "、次に、"
+    },
+    {
+      "literal": "*",
+      "meaning": "かける",
+      "reading": "かける"
+    },
+    {
+      "literal": "S",
+      "meaning": "エス",
+      "reading": "エス"
+    },
+    {
+      "literal": "a",
+      "meaning": "エー",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "ビー",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "シー",
+      "reading": "シー"
+    },
+    {
+      "literal": "d",
+      "meaning": "ディー",
+      "reading": "ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "組込みシステム",
+      "rows": [
+        [
+          "判断のポイント",
+          "S0からaでS1、bでS3、cでS2と進みます"
+        ]
+      ],
+      "caption": "S0からaでS1、bでS3、cでS2と進みます"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/es-2023a-am2-q19.png"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "列はイベントエー、ビー、シー、ディーの順です。状態エスゼロの行は、エス1、エスゼロ、エスゼロ、エスゼロ。状態エス1の行は、エス2、空欄、エスゼロ、エスゼロ。状態エス2の行は、エス2、エスゼロ、エス2、空欄。状態エス3の行は、エス4、エス3、エス2、エス3。状態エス4の行は、エスゼロ、エス3、エス4、エス4。"
+    }
+  ]
+}

@@ -1,0 +1,293 @@
+{
+  "question_id": "fe-2025cbt-kamoku-b-q3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/tbl5kb0000005r9r-att/2025r07_fe_kamoku_b_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/tbl5kb0000005r9r-att/2025r07_fe_kamoku_b_ans.pdf"
+  },
+  "original": {
+    "prompt": "問3 次のプログラム中の a と b に入れる正しい答えの組合せを,解答群の中から選べ。ここで,配列の要素番号は1から始まる。\n関数 push は、引数で与えられた整数をスタックに格納する。格納できた場合は true を返し、格納できなかった場合は false を返す。\n関数 pop は,スタックから値を取り出して返す。スタックが空のときは未定義の値を返す。\nスタックを,要素数が4である大域の整数型の配列 stack, 及び次に値を格納する位置を示す大域の変数 stackPos で表現する。スタックの初期状態は次のとおりである。\n\n| 要素番号 | 1 | 2 | 3 | 4 |\n| :-- | --: | --: | :-- | :-- |\n| stackの値 | 4 | 3 | 未定義の値 | 未定義の値 |\n\nstackPosの初期値は3であり、次に値を格納する位置を指す。\nプログラムでは,配列の領域外を参照してはならないものとする。\n[プログラム]\n大域:整数型: stackPos ← 3\n大域:整数型の配列: stack ← {4,3,未定義の値,未定義の値}\n○論理型:push(整数型: inputData)\nif (stackPos ≦ stackの要素数)\n stack[ a ] ← inputData\n stackPos ← stackPos + 1\n return true\nelse\n return false\nendif\n\n○整数型:pop()\n整数型:popData ← 未定義の値\nif (stackPos > 1)\n stackPos ← b\n popData ← stack[stackPos]\n stack[stackPos] ← 未定義の値\nendif\nreturn popData",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "a: stackPos, b: stackPos + 1"
+      },
+      {
+        "label_official": "イ",
+        "text": "a: stackPos, b: stackPos - 1"
+      },
+      {
+        "label_official": "ウ",
+        "text": "a: stackPos - 1, b: stackPos + 1"
+      },
+      {
+        "label_official": "エ",
+        "text": "a: stackPos - 1, b: stackPos - 1"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "正しいものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。アルゴリズムとプログラミング。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "問3 次のプログラム中の エー と ビー に入れる正しい答えの組合せを、解答群の中から選べ。ここで、配列の要素番号は1から始まる。 関数 push は、引数で与えられた整数をスタックに格納する。格納できた場合は true を返し、格納できなかった場合は false を返す。 関数 pop は、スタックから値を取り出して返す。スタックが空のときは未定義の値を返す。 スタックを、要素数が4である大域の整数型の配列 stack、 および次に値を格納する位置を示す大域の変数 stackPos で表現する。スタックの初期状態は次のとおりである。 表の項目は、要素番号、1、2、3、4です。 要素番号は、stackの値。1は、4。2は、3。3は、未定義の値。4は、未定義の値。 stackPosの初期値は3であり、次に値を格納する位置を指す。 プログラムでは、配列の領域外を参照してはならないものとする。 空欄プログラム 大域:整数型: stackPos に代入する値は、 3 大域:整数型の配列: stack に代入する値は、 並びの始め、4,3、未定義の値、未定義の値、並びの終わり 論理型:push、整数型: inputData、 if 、stackPos 以下 stackの要素数、 stackの要素番号、 エー 、の値 に代入する値は、 inputData stackPos に代入する値は、 stackPos 足す 1 return true else return false endif 整数型:pop空欄 整数型:popData に代入する値は、 未定義の値 if 、stackPosは1より大きい、 stackPos に代入する値は、 ビー popData に代入する値は、 stackの要素番号、stackPos、の値 stackの要素番号、stackPos、の値 に代入する値は、 未定義の値 endif return popData。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、エー: stackPos、 ビー: stackPos 足す 1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、エー: stackPos、 ビー: stackPos マイナス1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、エー: stackPos マイナス1、 ビー: stackPos 足す 1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、エー: stackPos マイナス1、 ビー: stackPos マイナス1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "正しいものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。エー: stackPos、 ビー: stackPos マイナス1です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「エー: stackPos、 ビー: stackPos マイナス1」という内容でした。次の空き位置にpushし、pop前に1戻って直前の使用済み位置を読む。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「エー: stackPos、 ビー: stackPos 足す 1」という内容でした。エーイコールstackPosは正しいが、popでstackPos足す1にすると未使用側へ進み、最上部を取り出せない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「エー: stackPos マイナス1、 ビー: stackPos 足す 1」という内容でした。pushでstackPos引く1を使うと既存の最上部を上書きし、popも足す1で空き側へ進む。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「エー: stackPos マイナス1、 ビー: stackPos マイナス1」という内容でした。popの引く1は正しいが、pushのstackPos引く1は既存要素を上書きする。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "stackPosは次に格納する位置で、初期値3ならstack空欄1イコール4、stack空欄2イコール3が使用済みである。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "a: stackPos, b: stackPos - 1",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "a: stackPos, b: stackPos + 1",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "a: stackPos - 1, b: stackPos + 1",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "a: stackPos - 1, b: stackPos - 1",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": ">",
+      "meaning": "より大きい",
+      "reading": "より大きい"
+    },
+    {
+      "literal": "()",
+      "meaning": "空欄",
+      "reading": "空欄"
+    },
+    {
+      "literal": "[プログラム]",
+      "meaning": "空欄プログラム",
+      "reading": "空欄プログラム"
+    },
+    {
+      "literal": "≦",
+      "meaning": "以下",
+      "reading": "以下"
+    },
+    {
+      "literal": "+",
+      "meaning": "足す",
+      "reading": "足す"
+    },
+    {
+      "literal": "a",
+      "meaning": "エー",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "ビー",
+      "reading": "ビー"
+    },
+    {
+      "literal": "[1]",
+      "meaning": "空欄1",
+      "reading": "空欄1"
+    },
+    {
+      "literal": "[2]",
+      "meaning": "空欄2",
+      "reading": "空欄2"
+    },
+    {
+      "literal": "=",
+      "meaning": "イコール",
+      "reading": "イコール"
+    },
+    {
+      "literal": "−",
+      "meaning": "引く",
+      "reading": "引く"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "アルゴリズムとプログラミング",
+      "rows": [
+        [
+          "判断のポイント",
+          "次の空き位置にpushし、pop前に1戻って直前の使用済み位置を読む"
+        ]
+      ],
+      "caption": "次の空き位置にpushし、pop前に1戻って直前の使用済み位置を読む"
+    }
+  ]
+}
