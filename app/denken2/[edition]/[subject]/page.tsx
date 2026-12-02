@@ -1,7 +1,7 @@
 import { electricalSubjectMetadata, electricalSubjectNames } from "@/lib/electrical/paper-metadata";
 import { ElectricalPaperTrail } from "@/components/denken2/ElectricalPaperTrail";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { notFound } from "next/navigation";
 import {
   NATIVE_QUESTIONS, getNativeSubjectQuestions, nativeQuestionPath, nativeSubjectPath,

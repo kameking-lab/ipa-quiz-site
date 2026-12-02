@@ -43,7 +43,7 @@ import { buildQuestionJsonLd, questionBreadcrumbItems, sessionLabel, withQuotaPa
 import { questionHeadingContext, questionSnippet, questionTitle } from "@/lib/seo/question-meta";
 import { practiceCategoryLabel } from "@/lib/questions/practice-session";
 import { CurrentLearningLinks } from "@/components/term-relations/CurrentLearningLinks";
-import { QuestionAnswerCard } from "@/components/quiz/QuestionAnswerCard";
+import { QuestionPageAnswerCard } from "@/components/quiz/QuestionAnswerCard";
 import { DescriptiveAnswerCard } from "@/components/quiz/DescriptiveAnswerCard";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { QuestionVideoExplanation } from "@/components/youtube/VideoExplanations";
@@ -166,10 +166,6 @@ export default async function QuestionPage({
   const answerKeys = Array.isArray(q.answer) ? q.answer : [q.answer];
   const questionNumber = questionDisplayNumber(q);
   const questionContext = questionHeadingContext(q);
-  const answerText = q.type === "ordering" ? undefined :
-    q.choices
-      ? answerKeys.map(key => q.choices?.[key as ChoiceKey]).filter(Boolean).join(" ／ ")
-      : undefined;
   const showRealExplanation = !isPlaceholderExplanation(q);
 
   // Same-exam lists iterate the pre-grouped exam pool (~hundreds–few-thousand)
@@ -419,24 +415,7 @@ export default async function QuestionPage({
       {hasAnswerCard && (
         <section aria-label={q.type === "native-b" ? "五つの空欄と解答" : q.type === "numeric" ? "数値記入と解答" : "選択肢と解答"} className="mt-4" data-auto-ad-keep-clear="question-choices">
           <h2 className="mb-1.5 text-sm font-bold">{q.type === "native-b" ? "五つの空欄" : q.type === "numeric" ? "数値記入" : "選択肢"}</h2>
-          <QuestionAnswerCard
-            key={q.id}
-            question={q}
-            questionId={q.id}
-            choices={q.choices}
-            choiceImageUrls={q.choiceImageUrls}
-            answerKey={q.answer}
-            answerText={answerText}
-            exam={q.exam}
-            year={q.year}
-            season={q.season}
-            session={q.session}
-            qNumber={q.qNumber}
-            part={q.part}
-            explanation={explanation}
-            source={source}
-            requiredSelections={q.requiredSelections}
-          />
+          <QuestionPageAnswerCard key={q.id} question={q} explanation={explanation} source={source} />
         </section>
       )}
 

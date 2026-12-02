@@ -6,7 +6,7 @@ import { referralPracticeHref } from "@/lib/questions/referral-practice";
 import { PUBLISHED_SENTAKU } from "@/lib/sharoushi/sentaku";
 import { practiceSessionLabel } from "@/lib/questions/practice-session";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { notFound } from "next/navigation";
 import { ArrowRight, ChevronRight, Clock, Code2, PenLine, TrendingUp } from "lucide-react";
 

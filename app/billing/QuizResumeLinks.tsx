@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { useAccountStatus } from "@/components/account/AccountNavigation";
 import { billingHref, readQuizReturn, safeQuizReturn, saveQuizReturn } from "@/lib/billing/quiz-return";
 

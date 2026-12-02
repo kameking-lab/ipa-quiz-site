@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { ChevronRight } from "lucide-react";
 import type { ExamCode } from "@/lib/questions/types";
 import { isMockExamCode } from "@/lib/mock-exam/config";

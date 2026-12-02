@@ -1,5 +1,5 @@
 import {NativeQuestionGate} from "@/mobile/shared/NativeQuestionGate";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import {FIELD_LABELS,sentakuParagraphs,sentakuPath} from "@/lib/sharoushi/sentaku-format";
 import type {SentakuQuestion} from "@/lib/sharoushi/sentaku";
 

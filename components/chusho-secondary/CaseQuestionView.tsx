@@ -1,5 +1,5 @@
 import {NativeQuestionGate} from "@/mobile/shared/NativeQuestionGate";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import {CaseSource} from "./CaseSource";
 import {AnswerPractice} from "./AnswerPractice";
 import {chushoCasePath,chushoQuestionPath,INDEPENDENT_EXAMPLE_NOTICE} from "@/lib/chusho-secondary/format";

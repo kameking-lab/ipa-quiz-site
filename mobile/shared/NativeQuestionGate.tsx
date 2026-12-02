@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { nativeClient } from "./contracts";
 import { fetchPracticeQuestion } from "@/lib/billing/guest-client";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { PracticeDailyLimit } from "@/components/quiz/PracticeTransition";
 import { QuestionPracticeGate } from "@/components/quiz/QuestionPracticeGate";
 interface Permission { id: string; allowed: boolean; error: string }

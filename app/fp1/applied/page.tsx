@@ -1,7 +1,7 @@
 import { withCanonicalSocialMetadata } from "@/lib/seo/page-metadata";
 import { getFp1ExtensionQuestions, getFp1PublishedExtension } from "@/lib/fp1/published-extension";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { FP1_APPLIED_EDITIONS, getFp1AppliedEdition } from "@/lib/fp1/applied";
 
 export const metadata: Metadata = withCanonicalSocialMetadata({

@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { listExamLearningSummaries, type ExamTabSummary } from "@/lib/exam-library-session";
 import { subscribeExamProgress } from "@/lib/exam-library-progress";
 import { ChihuahuaMascot } from "@/components/ChihuahuaMascot";

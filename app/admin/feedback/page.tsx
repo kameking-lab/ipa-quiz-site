@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { prisma } from "@/lib/db/prisma";
 import { feedbackRealm, feedbackStore } from "@/lib/feedback/unlock-runtime";
 import { IMPROVEMENT_CHOICES } from "@/lib/feedback/unlock-contract";

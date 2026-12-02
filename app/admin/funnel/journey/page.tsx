@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { readJourney } from "@/lib/billing/journey";
 import { readFunnel } from "@/lib/billing/funnel";
 import type { JourneyPage, JourneyStage } from "@/lib/billing/journey-contract";

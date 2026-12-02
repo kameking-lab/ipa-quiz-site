@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { notFound } from "next/navigation";
 import { GAS_EXAMS, GAS_ESSAY_SUBJECT_LABELS, getGasEssays, isGasExam } from "@/data/questions/gas/essays";
 import { examLabel } from "@/lib/utils";

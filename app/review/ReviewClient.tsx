@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { Button } from "@/components/ui/button";
 import { QualificationSelect } from "@/components/qualifications/QualificationSelect";
 import { WeakMark } from "@/components/quiz/WeakMark";

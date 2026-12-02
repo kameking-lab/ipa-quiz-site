@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { getMockConfig, isMockExamCode, MOCK_EXAM_CONFIGS, type MockExamCode } from "@/lib/mock-exam/config";
 import { quizBackHref } from "@/lib/questions/practice-session";
 import { getMockExamHistoryByExam } from "@/lib/mock-exam/storage";

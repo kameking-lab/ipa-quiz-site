@@ -5,7 +5,7 @@ import {NativeQuestionGate} from "@/mobile/shared/NativeQuestionGate";
 
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import type { SecondaryQuestion } from "@/lib/denken2/secondary";
 
 type Draft = { answers: Record<string, string>; status: "unreviewed" | "done" | "retry" };

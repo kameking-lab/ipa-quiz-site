@@ -1,3 +1,4 @@
+import { questionSitemapChunks } from "@/lib/seo/question-sitemap-chunks";
 import { describe, expect, it } from "vitest";
 
 import { ALL_QUESTIONS } from "@/data/questions";
@@ -23,7 +24,6 @@ import {
   renderQuestionsSitemapChunkXml,
   renderTopicsSitemapXml,
 } from "@/lib/seo/sitemap-xml";
-import { getSitemapChunkCount } from "@/lib/seo/sitemap-pagination";
 import { getPracticalEdition as getFp2PracticalEdition } from "@/lib/fp2/practical";
 import { getPracticalEdition as getFp3PracticalEdition } from "@/lib/fp3/practical";
 import type { ExamCode } from "@/lib/questions/types";
@@ -111,10 +111,9 @@ describe("sitemap data-driven URLs all resolve (no 404s emitted)", () => {
     expect(paths.filter((path) => !isResolvable(path))).toEqual([]);
   });
   it("every question URL resolves to an answerable, non-needsReview question", () => {
-    const chunks = getSitemapChunkCount();
     const bad: string[] = [];
-    for (let i = 0; i < chunks; i += 1) {
-      for (const p of locs(renderQuestionsSitemapChunkXml(i))) {
+    for (const { id } of questionSitemapChunks()) {
+      for (const p of locs(renderQuestionsSitemapChunkXml(id))) {
         if (!isResolvable(p)) bad.push(p);
       }
     }

@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useId, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { Loader2 } from "lucide-react";
 import { showToastAcrossReload } from "@/lib/ui/toast";
 import { IMPROVEMENT_CHOICES, UnlockFeedbackSchema, type UnlockStatus } from "@/lib/feedback/unlock-contract";

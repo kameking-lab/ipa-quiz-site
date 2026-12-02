@@ -8,7 +8,7 @@ import { StreamQuizLoader } from "@/components/quiz/stream/StreamQuizLoader";
 import { QuizModeTabs } from "@/components/quiz/QuizModeTabs";
 import { ALL_QUIZ_EXAM_CODES, EXAM_CONFIGS } from "@/lib/exam-config";
 import { streamAccess } from "@/lib/billing/stream-access";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { practiceGateEnabled } from "@/lib/billing/practice-access";
 import { QuizClient } from "../QuizClient";
 

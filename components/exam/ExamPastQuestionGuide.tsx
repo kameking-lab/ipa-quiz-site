@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import type { ExamEntryCode } from "@/lib/seo/exam-entry";
 import type { Question } from "@/lib/questions/types";
 import { groupByYearSeason } from "@/lib/seo/exam-meta";

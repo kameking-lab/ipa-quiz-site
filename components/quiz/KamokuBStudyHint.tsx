@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { Code2, ArrowRight } from "lucide-react";
 
 import type { ExamCode, Session } from "@/lib/questions/types";

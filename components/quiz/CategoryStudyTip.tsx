@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { GraduationCap, ArrowRight } from "lucide-react";
 
 import type { ExamCode } from "@/lib/questions/types";

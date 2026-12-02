@@ -1,7 +1,7 @@
 import { GlossaryFinder } from "@/components/glossary/GlossaryFinder";
 import { CurrentLearningLinks } from "@/components/term-relations/CurrentLearningLinks";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { BookA } from "lucide-react";
 
 import { JsonLd } from "@/components/seo/JsonLd";

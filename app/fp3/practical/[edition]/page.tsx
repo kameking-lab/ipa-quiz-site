@@ -1,6 +1,6 @@
 import { withCanonicalSocialMetadata } from "@/lib/seo/page-metadata";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { notFound } from "next/navigation";
 import { ChevronRight } from "lucide-react";
 import { FP3_PRACTICAL_EDITIONS, getPracticalEdition, practicalSourceUrls } from "@/lib/fp3/practical";

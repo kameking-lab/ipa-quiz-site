@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { ScheduleTaskItem } from "@/components/ScheduleTaskItem";
 import { computeCompletionStats, getProgress, listPlans, setTaskDone } from "@/lib/study-plan/storage";
 import type { ProgressMap, StudyPlan } from "@/lib/study-plan/types";

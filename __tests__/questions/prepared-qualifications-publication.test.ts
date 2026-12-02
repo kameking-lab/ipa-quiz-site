@@ -1,3 +1,4 @@
+import { questionSitemapChunks } from "@/lib/seo/question-sitemap-chunks";
 import { describe, expect, it } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -17,7 +18,6 @@ import { generateStaticParams, generateMetadata } from "@/app/[exam]/page";
 import { getAvailableExams, getQuestionsByExamStrict, groupByYearSeason } from "@/lib/seo/exam-meta";
 import { questionPagePath, findQuestionByRoute } from "@/lib/seo/question-url";
 import { renderExamsSitemapXml, renderQuestionsSitemapChunkXml } from "@/lib/seo/sitemap-xml";
-import { getSitemapChunkCount } from "@/lib/seo/sitemap-pagination";
 import { searchQuestions } from "@/lib/search/question-index";
 import { defaultPracticeSession, practiceSessionLabel } from "@/lib/questions/practice-session";
 import type { ExamCode, Question } from "@/lib/questions/types";
@@ -32,7 +32,7 @@ describe("eight prepared qualifications are published", () => {
     "unko-kanrisha-kamotsu": 86, "unko-kanrisha-ryokaku": 92,
   };
   const examSitemap = renderExamsSitemapXml();
-  const questionSitemap = Array.from({ length: getSitemapChunkCount() }, (_, i) => renderQuestionsSitemapChunkXml(i)).join("");
+  const questionSitemap = questionSitemapChunks().map(({ id }) => renderQuestionsSitemapChunkXml(id)).join("");
 
   it("renders all eight qualification cards and includes each hub in static generation", async () => {
     const doc = new DOMParser().parseFromString(renderToStaticMarkup(createElement(QualificationsPage)), "text/html");

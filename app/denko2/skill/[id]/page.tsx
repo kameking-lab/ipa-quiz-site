@@ -2,7 +2,7 @@ import { strictContentGateEnabled } from "@/lib/billing/content-policy";
 import { ContentPage } from "@/mobile/server/ContentPage";
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { notFound } from "next/navigation";
 import { isExamPublished } from "@/lib/qualifications/catalog";
 import { DENKO2_SKILL_PROBLEMS, getSkillDefectChecks, getSkillNeighbors, getSkillProblem, skillDateLabel } from "@/lib/denko2/skills";

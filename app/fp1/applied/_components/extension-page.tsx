@@ -1,5 +1,5 @@
 import {NativeQuestionGate} from "@/mobile/shared/NativeQuestionGate";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import type { Fp1AppliedExtension, Fp1AppliedExtensionQuestion } from "@/lib/fp1/applied-extension";
 import { AppliedExtensionAnswers, AppliedExtensionQuestionBody, AppliedExtensionSharedCase } from "./extension-view";
 function AppliedExtensionPageBody({ data, question }: { data: Omit<Fp1AppliedExtension,"questions">; question: Fp1AppliedExtensionQuestion }) {

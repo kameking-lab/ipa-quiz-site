@@ -56,6 +56,23 @@ interface Props {
   requiredSelections?: number;
 }
 
+// Send one question through Flight, including for multi-select and image questions.
+export function QuestionPageAnswerCard({ question, explanation, source }: {
+  question: Question;
+  explanation: React.ReactNode;
+  source: React.ReactNode;
+}) {
+  const keys = Array.isArray(question.answer) ? question.answer : [question.answer];
+  const answerText = question.type !== "ordering" && question.choices
+    ? keys.map(key => question.choices?.[key as ChoiceKey]).filter(Boolean).join(" ／ ")
+    : undefined;
+  return <QuestionAnswerCard question={question} questionId={question.id} choices={question.choices}
+    choiceImageUrls={question.choiceImageUrls} answerKey={question.answer} answerText={answerText}
+    exam={question.exam} year={question.year} season={question.season} session={question.session}
+    qNumber={question.qNumber} part={question.part} requiredSelections={question.requiredSelections}
+    explanation={explanation} source={source} />;
+}
+
 /**
  * Inline "solve in place" answer UI for the /q/* SEO landing pages (致命傷⑤).
  *

@@ -2,7 +2,7 @@ import { ALL_QUESTIONS } from "@/data/questions";
 import { isPracticeReadyQuestion } from "@/lib/questions/filter";
 import { isQuestionCanonicalRepresentative } from "@/lib/seo/question-canonical";
 
-export const SITEMAP_CHUNK_SIZE = 10000;
+export const SITEMAP_CHUNK_SIZE = 2000;
 
 // Match the direct question route exactly. This is also the published/usable
 // count source; the canonical-only sitemap subset is derived separately below.
@@ -19,8 +19,4 @@ export function getSitemapQuestions() {
   return getIndexableQuestions().filter((q) =>
     isQuestionCanonicalRepresentative(ALL_QUESTIONS, q),
   );
-}
-
-export function getSitemapChunkCount(): number {
-  return Math.max(1, Math.ceil(getSitemapQuestions().length / SITEMAP_CHUNK_SIZE));
 }

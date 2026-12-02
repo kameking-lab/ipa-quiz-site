@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { TsuginoWelcome } from "@/components/analytics/TsuginoWelcome";
 import { filterReferralPapers } from "@/lib/analytics/referral-query";
 import { ArrowLeft, ArrowRight, Calendar, ChevronRight } from "lucide-react";

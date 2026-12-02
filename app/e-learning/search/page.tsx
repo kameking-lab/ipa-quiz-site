@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { EXAM_CATALOG } from "@/lib/exam-library-catalog";
 import { loadExamPaper } from "@/lib/exam-library-papers";
 import { describeExamDate } from "@/lib/exam-library-model";
