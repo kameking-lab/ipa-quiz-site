@@ -33,7 +33,7 @@
     "answer_official_label": "5"
   },
   "ask": {
-    "text": "その内容に関して、最も適切なものを1つ選びなさい。",
+    "text": "支援経過を記録するSOAP方式の説明として、最も適切なものを1つ選びなさい。",
     "direction": "correct",
     "selection": "one"
   },
@@ -42,10 +42,11 @@
       "id": "q111.01",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問111。記録の方式の1つにＳＯＡＰ方式。",
+      "say": "問111。記録の方式の1つにソープ方式。",
       "transform_codes": [
         "format",
-        "label"
+        "label",
+        "oral_syntax"
       ],
       "choice_label": null
     },
@@ -53,9 +54,10 @@
       "id": "q111.02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "記録の方式の一つにSOAP方式がある。その内容に関して、最も適切なものを1つ選びなさい。",
+      "say": "記録の方式の一つにソープ方式がある。その内容に関して、最も適切なものを1つ選びなさい。",
       "transform_codes": [
-        "format"
+        "format",
+        "oral_syntax"
       ],
       "choice_label": null
     },
@@ -110,10 +112,11 @@
       "id": "q111.07",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。SOAP記録は、問題と援助者の思考が明確になる問題志向型記録の一つである。",
+      "say": "5番。ソープ記録は、問題と援助者の思考が明確になる問題志向型記録の一つである。",
       "transform_codes": [
         "format",
-        "label"
+        "label",
+        "oral_syntax"
       ],
       "choice_label": "5",
       "pause_after_sec": 0.8
@@ -122,7 +125,7 @@
       "id": "q111.08",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "その内容に関して、最も適切なものを1つ選びなさい。",
+      "say": "支援経過を記録するソープ方式の説明として、最も適切なものを1つ選びなさい。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -132,10 +135,11 @@
       "id": "q111.09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番、SOAP記録は、問題と援助者の思考が明確になる問題志向型記録の一つであるです。",
+      "say": "正解は5番、ソープ記録は、問題と援助者の思考が明確になる問題志向型記録の一つであるです。",
       "transform_codes": [
         "format",
-        "label"
+        "label",
+        "oral_syntax"
       ],
       "choice_label": "5"
     },
@@ -143,7 +147,7 @@
       "id": "q111.10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、SOAP記録は、問題と援助者の思考が明確になる問題志向型記録の一つであるという内容でした。情報と評価、計画が分かれるため、援助者の思考過程を追えます。",
+      "say": "5番は、ソープ記録は、問題と援助者の思考が明確になる問題志向型記録の一つであるという内容でした。情報と評価、計画が分かれるため、援助者の思考過程を追えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +202,7 @@
       "id": "q111.15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "SOAPは、主観的情報、客観的情報、評価、計画を分けて記録し、問題の把握と援助者の判断を追いやすくする方式です。",
+      "say": "ソープは、主観的情報、客観的情報、評価、計画を分けて記録し、問題の把握と援助者の判断を追いやすくする方式です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -289,6 +293,13 @@
         "q111.14": 3,
         "q111.10": 4
       }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "SOAP",
+      "meaning": "支援経過を4項目に分けて記録する方式",
+      "reading": "ソープ"
     }
   ]
 }
