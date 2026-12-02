@@ -36,6 +36,7 @@ import {
   questionPagePath,
   type QuestionRouteParams,
 } from "@/lib/seo/question-url";
+import { mergedTopic } from "@/lib/seo/topic-destinations";
 import { examTopicPageExists } from "@/lib/seo/exam-meta";
 import { questionBreadcrumbItems, sessionLabel } from "@/lib/seo/question-jsonld";
 import { questionHeadingContext, questionSnippet, questionTitle } from "@/lib/seo/question-meta";
@@ -172,8 +173,8 @@ export default async function QuestionPage({
   const examPool = QUESTIONS_BY_EXAM[q.exam] ?? [];
 
   // 分野見出しリンクは /[exam]/topic/[category] へ張るが、そのページは
-  // サイトマップにも掲載する分野だけにリンクし、それ以外は分野名をテキストで表示する。
-  const topicPageExists = examTopicPageExists(q.exam, q.category);
+  // 統合した分野はサイトマップから除外されるため、リンクも張らない。
+  const topicPageExists = !mergedTopic(q.exam, q.category) && examTopicPageExists(q.exam, q.category);
   const categoryLabel = practiceCategoryLabel(q.category, q.exam);
 
   // Sequential prev/next nav skips needsReview questions: their pages

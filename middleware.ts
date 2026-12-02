@@ -1,5 +1,6 @@
 import { canonicalTopicEncoding, ipaArchiveDestination } from "@/lib/seo/ipa-archive";
 import { NextRequest, NextResponse } from "next/server";
+import { topicRedirectForPath } from "@/lib/seo/topic-destinations";
 import { legacyExamPath } from "@/lib/seo/legacy-exam-path";
 import { referralRedirectHref } from "@/lib/analytics/referral-query";
 import { EXAM_CATALOG, EXAM_LIBRARY_PATH } from "@/lib/exam-library-catalog";
@@ -156,6 +157,12 @@ export function middleware(req: NextRequest) {
   if (req.nextUrl.pathname === EXAM_LIBRARY_PATH) return examLibraryRedirect(req);
 
   const path = req.nextUrl.pathname;
+  const merged = topicRedirectForPath(path);
+  if (merged) {
+    const target = req.nextUrl.clone();
+    target.pathname = merged;
+    return NextResponse.redirect(target, 301);
+  }
   if (!/^\/(?:api\/)?admin(?:\/|$)/.test(path)) {
     if (!legacyExamPath(path)) {
       if (path.endsWith("/") && path !== "/") {

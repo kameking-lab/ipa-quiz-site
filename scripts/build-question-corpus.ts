@@ -5,6 +5,8 @@ import { dirname, join, resolve } from "node:path";
 import { gunzipSync, gzipSync } from "node:zlib";
 import { serialize } from "node:v8";
 import { ALL_QUESTIONS, QUESTIONS_BY_EXAM } from "@/data/questions";
+import { isPracticeReadyQuestion } from "@/lib/questions/filter";
+import { buildTopicRedirects } from "@/lib/seo/build-topic-redirects";
 import { getAllQuestionsLazy, getQuestionsForExam, getRegisteredExamCodes } from "@/lib/questions/get-questions";
 import { openQuestionCorpus, QUESTION_CORPUS_DIR, STATIC_CORPUS_FILE, type QuestionCorpusManifest } from "@/lib/questions/corpus-files";
 import type { ExamCode, Question } from "@/lib/questions/types";
@@ -58,6 +60,10 @@ async function main() {
   same(restored.staticCodes().flatMap(restored.staticExam), ALL_QUESTIONS, "static order and content");
   for (const [exam, questions] of lazy) same(restored.lazyExam(exam), questions, exam);
   same(restored.lazyCodes().flatMap(restored.lazyExam), await getAllQuestionsLazy(), "lazy order and content");
+  const groups = buildTopicRedirects(ALL_QUESTIONS.filter(isPracticeReadyQuestion));
+  // One destination per line keeps the checked-in development snapshot reviewable.
+  const rows = Object.entries(groups).map(([path, names]) => `  ${JSON.stringify(path)}: ${JSON.stringify(names)}`);
+  writeFileSync(join(root, "lib/seo/topic-redirects.generated.json"), `{\n${rows.join(",\n")}\n}\n`);
   console.log(`[question-corpus] Verified ${ALL_QUESTIONS.length} questions, ${restored.staticCodes().length} static / ${restored.lazyCodes().length} lazy exams, ${written.size} files, ${(bytes / 1024 / 1024).toFixed(1)} MiB.`);
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });

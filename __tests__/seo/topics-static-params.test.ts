@@ -1,18 +1,11 @@
 import { describe, expect, it } from "vitest";
 
 import TopicHubPage, { generateMetadata, generateStaticParams } from "@/app/topics/[slug]/page";
+import groups from "@/lib/seo/topic-redirects.generated.json";
+import { topicRedirectForPath } from "@/lib/seo/topic-destinations";
 import { getAllTopics, getQuestionsByTopic } from "@/lib/seo/topics";
 
-/**
- * /topics 索引ページは「その他のトピック」節で getAllTopics() の全トピックを
- * /topics/{slug} へリンクする。/topics/[slug] はビルド時に事前生成せず、初回
- * アクセス時に生成してデプロイまでキャッシュする（dynamicParams=true・
- * generateStaticParams は空）。そのため「到達できる URL = 索引のリンク先」は
- * ページ側の判定（正規スラッグとの完全一致）で保証する。
- *
- * 過去に静的生成セットが getHubTopics(80, 4) に限定され、ロングテール（count<4）
- * のトピックが索引からリンクされているのに 404 を返す内部リンク切れが発生した。
- */
+// The index and sitemap link only to retained slugs. They render on first access.
 describe("/topics/[slug] resolves every linked topic and nothing else", () => {
   it("prerenders nothing at build time", async () => {
     expect(await generateStaticParams()).toEqual([]);
@@ -33,17 +26,14 @@ describe("/topics/[slug] resolves every linked topic and nothing else", () => {
     }
   });
 
-  it("resolves a topic whose decoded slug contains a literal percent sign", async () => {
-    const topic = getAllTopics().find(t => t.slug.includes("%"));
-    expect(topic).toBeDefined();
-    const decoded = topic!.slug;
-    const encoded = encodeURIComponent(decoded);
-    expect(encoded).toContain("%25");
-    for (const slug of [decoded, encoded]) {
-      const params = Promise.resolve({ slug });
-      expect((await generateMetadata({ params })).alternates?.canonical).toBe(`/topics/${encoded}`);
-      await expect(TopicHubPage({ params })).resolves.toBeTruthy();
-    }
+  it("resolves a retired slug containing a literal percent sign without double decoding", () => {
+    const [destination, sources] = Object.entries(groups).find(([, sources]) =>
+      sources.some(key => key.startsWith("topics/") && key.includes("%")))!;
+    const key = sources.find(key => key.startsWith("topics/") && key.includes("%"))!;
+    const path = "/topics/" + encodeURIComponent(key.slice("topics/".length));
+    expect(path).toContain("%25");
+    expect(topicRedirectForPath(path)).toBe(destination);
+    expect(topicRedirectForPath("/topics/%zz")).toBeUndefined();
   });
 
   it("returns 404 for unknown, alias and malformed slugs", async () => {

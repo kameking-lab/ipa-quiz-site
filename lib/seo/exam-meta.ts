@@ -1,4 +1,3 @@
-import { isIndexableCategoryCollection } from "./collection-policy";
 import {DENKEN1_NATIVE_FIELD_COUNT, DENKEN1_NATIVE_QUESTIONS, DENKEN1_NATIVE_YEARS_LABEL, DENKEN1_PUBLISHED_ORIGINAL_COUNT} from "@/lib/denken1/native";
 import { DENKO2_SKILL_PROBLEMS } from "@/lib/denko2/skills";
 
@@ -460,16 +459,9 @@ export function getQuestionsByExamStrict(exam: ExamCode): Question[] {
 
 }
 
-/** Only link to categories advertised by the exam sitemap. */
+/** A known category has practice-ready questions, including categories served by a permanent redirect. */
 export function examTopicPageExists(exam: ExamCode, category: string): boolean {
-    let count = 0;
-    for (const q of QUESTIONS_BY_EXAM[exam] ?? []) {
-        if (q.category === category && isPracticeReadyQuestion(q)) {
-            count++;
-            if (isIndexableCategoryCollection(count)) return true;
-        }
-    }
-    return false;
+    return getQuestionsByExamStrict(exam).some(q => q.category === category);
 }
 
 export interface YearSeasonGroup {

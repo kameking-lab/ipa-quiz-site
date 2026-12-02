@@ -1,4 +1,4 @@
-import { isIndexableCategoryCollection } from "@/lib/seo/collection-policy";
+import { mergedTopic } from "@/lib/seo/topic-destinations";
 import { NextExamSchedule } from "@/components/exam/NextExamSchedule";
 import { PLAN_OFFER } from "@/lib/billing/plan-offer";
 import { ReferralPracticeLink } from "@/components/analytics/ReferralPracticeLink";
@@ -154,7 +154,7 @@ export default async function ExamTopPage({
       missingSpecialist: sessions.includes("am1") && !sessions.includes("am2"),
     };
   });
-  const categories = groupByCategory(questions).filter(group => isIndexableCategoryCollection(group.count));
+  const categories = groupByCategory(questions).filter(c => !mergedTopic(exam, c.category));
   const absUrl = `${SITE_BASE_URL}/${exam}`;
   const externalQualification = getQualificationByExamCode(code);
 

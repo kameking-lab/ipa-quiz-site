@@ -13,18 +13,13 @@ import { questionPagePath } from "@/lib/seo/question-url";
 import { decodeRouteSegment } from "@/lib/seo/route-segment";
 import {
   findTopicBySlug,
-  getHubTopics,
   getQuestionsByTopic,
 } from "@/lib/seo/topics";
-import { examLabel, formatYearSeason } from "@/lib/utils";
+import { questionSourceEdition } from "@/lib/questions/source-label";
+import { topicContext } from "@/lib/seo/topic-context";
+import { examLabel } from "@/lib/utils";
 
-// ~9,000 topic hubs are rendered on their first request and then cached until
-// the next deployment (no revalidate: the content only changes on deploy).
-// Prerendering all of them took ~4 min of every Vercel build. The reachable set
-// is unchanged: resolveTopic() only accepts the canonical slugs of
-// getAllTopics() — the same list the /topics index links (the sitemap lists
-// the hub subset of it) — and everything else, including alias spellings, is
-// a hard 404.
+// Retained topics are generated on demand and cached until the next deploy.
 export const dynamicParams = true;
 
 interface RouteParams {
@@ -101,6 +96,7 @@ export default async function TopicHubPage({
     return a.qNumber - b.qNumber;
   });
 
+  const context = topicContext(pool, topic.tag, `/topics/${encodeURIComponent(topic.slug)}`);
   const examBreakdown = new Map<ExamCode, number>();
   for (const q of pool) {
     examBreakdown.set(q.exam, (examBreakdown.get(q.exam) ?? 0) + 1);
@@ -162,7 +158,7 @@ export default async function TopicHubPage({
         </h1>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           収録済みの公開過去問から「{topic.tag}」を扱う問題を掲載しています。
-          資格・実施回・試験実施団体の出典は各問題ページで確認できます。
+          {context.mentions && `解説で扱う主な用語は${context.mentions}です。`}
         </p>
         <div className="mt-3 flex flex-wrap gap-2 text-xs">
           <Badge variant="outline">{pool.length} 問</Badge>
@@ -186,26 +182,18 @@ export default async function TopicHubPage({
         </Button>
       </section>
 
-      <section aria-label="関連トピック" className="mb-6">
+      {context.related.length > 0 && <section aria-label="関連トピック" className="mb-6">
         <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-          他のトピックも見る
+          同じ問題を扱う分野
         </h2>
         <ul className="flex flex-wrap gap-1.5">
-          {getHubTopics(20, 4)
-            .filter((t) => t.slug !== topic.slug)
-            .slice(0, 12)
-            .map((t) => (
-              <li key={t.slug}>
-                <Link
-                  href={`/topics/${encodeURIComponent(t.slug)}`}
-                  className="inline-flex items-center gap-1 rounded-full border border-border bg-card px-2.5 py-1 text-[11px] text-muted-foreground transition hover:border-primary/40 hover:text-primary"
-                >
-                  #{t.tag}
-                </Link>
-              </li>
-            ))}
+          {context.related.map((t) => (
+            <li key={t.label} className="inline-flex items-center rounded-full border border-border bg-card px-2.5 py-1 text-[11px]">
+              {t.href ? <Link prefetch={false} href={t.href} className="hover:underline">{t.label}</Link> : t.label}
+            </li>
+          ))}
         </ul>
-      </section>
+      </section>}
 
       <ul className="space-y-2">
         {pool.slice(0, 200).map((q) => {
@@ -214,6 +202,7 @@ export default async function TopicHubPage({
             <li key={q.id}>
               <Link
                 href={questionPagePath(q)}
+                prefetch={false}
                 className="group flex items-start gap-3 rounded-2xl border border-border bg-card p-4 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
               >
                 <span className="flex h-8 shrink-0 items-center justify-center rounded-lg bg-primary-soft px-2.5 text-xs font-bold text-primary-soft-foreground">
@@ -222,7 +211,7 @@ export default async function TopicHubPage({
                 <span className="flex-1 space-y-1.5 min-w-0">
                   <span className="flex flex-wrap items-center gap-1.5 text-xs">
                     <Badge variant="outline">{examLabel(q.exam)}</Badge>
-                    <Badge variant="outline">{formatYearSeason(q.year, q.season)}</Badge>
+                    <Badge variant="outline">{questionSourceEdition(q)}</Badge>
                     <Badge variant="outline">{q.category}</Badge>
                     {isPlaceholder && <Badge variant="warn">解説準備中</Badge>}
                   </span>
