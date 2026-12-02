@@ -21,7 +21,7 @@
     "answer_official_label": "1"
   },
   "ask": {
-    "text": "空欄エーに入る正しいものを1つ選んでください。",
+    "text": "車の重量とカーブの半径を変えず、速度を半分にしたときの遠心力を1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -80,7 +80,7 @@
       "id": "q28.c05",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "空欄エーに入る正しいものを1つ選んでください。",
+      "say": "車の重量とカーブの半径を変えず、速度を半分にしたときの遠心力を1つ選んでください。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -104,7 +104,7 @@
       "id": "q28.c07",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、4分の1、という内容です。遠心力は速度の2乗に比例するので、速度を半分にすると4分の1になる。",
+      "say": "1番は、遠心力が4分の1という答えです。条件は、車の重さとカーブの半径が同じで、速度だけが半分です。遠心力は、カーブで外側に押されるように感じる力です。速さを2回掛けた値に比例します。2分の1を2回掛けるので、4分の1になります。",
       "transform_codes": [
         "label",
         "format",
@@ -117,7 +117,7 @@
       "id": "q28.c08",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、2分の1、という内容です。速度に比例して半分になるのではなく、2乗に比例して4分の1になる。",
+      "say": "2番は、遠心力も速度と同じく半分という答えです。速度の変化を1回しか掛けていないので、力の変化より大きく出ています。",
       "transform_codes": [
         "label",
         "format",
@@ -125,6 +125,16 @@
         "oral_syntax"
       ],
       "choice_label": "2"
+    },
+    {
+      "id": "q28.c09",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "カーブで速度だけを変えるときは、速度が何倍かを2回掛けます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
     }
   ],
   "explanations": [

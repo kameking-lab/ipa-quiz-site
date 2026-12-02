@@ -21,7 +21,7 @@
     "answer_official_label": "2"
   },
   "ask": {
-    "text": "運行計画の条件に合うものを1つ選んでください。",
+    "text": "当日の連続運転時間は改善基準告示に違反していますか。正しい方を1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -106,7 +106,7 @@
       "id": "q29.c07",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "運行計画の条件に合うものを1つ選んでください。",
+      "say": "当日の連続運転時間は改善基準告示に違反していますか。正しい方を1つ選んでください。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -130,7 +130,7 @@
       "id": "q29.c09",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "拘束時間は、仕事が始まってから終わるまでです。休息期間は、勤務と勤務の間に仕事から離れられる時間です。出題年度の基準で判断します。",
+      "say": "条件は、帰りのディーからイーまで70キロメートル、イーからエフまで60キロメートルです。どちらも時速30キロメートルで、間の休憩は10分だけです。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -142,7 +142,7 @@
       "id": "q29.c10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、違反している、という内容です。復路ディーからエフの連続運転が4時間20分となり、出題時の4時間上限を超える。",
+      "say": "2番は、違反しているという判定です。距離を時速30キロメートルで割ると、初めが2時間20分、次が2時間です。休憩10分では出題時の中断の要件を満たしません。そこで運転時間を合計すると4時間20分で、4時間を超えます。",
       "transform_codes": [
         "label",
         "format",
@@ -155,7 +155,7 @@
       "id": "q29.c11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、違反していない、という内容です。復路ディーからエフは2時間20分プラス2時間で、途中の休憩10分だけでは必要な運転中断にならない。",
+      "say": "1番は、違反していないという判定です。10分の休憩があっても、必要な中断時間に届かないので、運転を最初から数え直せません。",
       "transform_codes": [
         "label",
         "format",
@@ -163,6 +163,16 @@
         "oral_syntax"
       ],
       "choice_label": "1"
+    },
+    {
+      "id": "q29.c12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "休憩は、決められた中断時間を満たすかを確かめてから区切りとして数えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
     }
   ],
   "explanations": [
@@ -234,5 +244,22 @@
   "imageUrls": [
     "/images/questions/unko-kanrisha-kamotsu/2023-page-29.png",
     "/images/questions/unko-kanrisha-kamotsu/2023-page-30.png"
+  ],
+  "symbols": [
+    {
+      "literal": "D",
+      "meaning": "復路で荷積みする地点",
+      "reading": "ディー"
+    },
+    {
+      "literal": "E",
+      "meaning": "10分休憩する地点",
+      "reading": "イー"
+    },
+    {
+      "literal": "F",
+      "meaning": "復路で荷下ろしする地点",
+      "reading": "エフ"
+    }
   ]
 }

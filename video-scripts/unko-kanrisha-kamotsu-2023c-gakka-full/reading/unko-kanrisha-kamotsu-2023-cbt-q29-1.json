@@ -25,7 +25,7 @@
     "answer_official_label": "1"
   },
   "ask": {
-    "text": "運行計画の条件に合うものを1つ選んでください。",
+    "text": "7時にエー地点を出て11時50分にシー地点に着く計画で、ビーからシーまでの距離を1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -123,7 +123,7 @@
       "id": "q29.c08",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "運行計画の条件に合うものを1つ選んでください。",
+      "say": "7時にエー地点を出て11時50分にシー地点に着く計画で、ビーからシーまでの距離を1つ選んでください。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -147,7 +147,7 @@
       "id": "q29.c10",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "拘束時間は、仕事が始まってから終わるまでです。休息期間は、勤務と勤務の間に仕事から離れられる時間です。出題年度の基準で判断します。",
+      "say": "条件はエーを7時に出て、シーに11時50分に着くことです。ビーまで20分、荷積みは20分です。ビーからシーの途中で10分休み、走っている間の平均速度は時速70キロメートルです。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -159,7 +159,7 @@
       "id": "q29.c11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、280 キロメートル、という内容です。全体4時間50分からエーからビーの20分、荷積み20分、中間休憩10分を引くと4時間。70かける4イコール280キロメートル。",
+      "say": "1番は280キロメートルです。4時間50分から、ビーまでの20分、荷積みの20分、休憩の10分を引くと、走行は4時間です。時速70キロメートルに4時間を掛けると280キロメートルです。",
       "transform_codes": [
         "label",
         "format",
@@ -172,7 +172,7 @@
       "id": "q29.c12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、294 キロメートル、という内容です。294キロメートルは4時間12分の走行に相当し、与えられた到着時刻に合わない。",
+      "say": "2番は294キロメートルです。時速70キロメートルで4時間12分かかり、走行できる4時間を超えます。",
       "transform_codes": [
         "label",
         "format",
@@ -185,7 +185,7 @@
       "id": "q29.c13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、315 キロメートル、という内容です。315キロメートルは4時間30分の走行に相当し、荷積み等の時間を除いた4時間と一致しない。",
+      "say": "3番は315キロメートルです。時速70キロメートルで4時間30分かかり、走行できる4時間には収まりません。",
       "transform_codes": [
         "label",
         "format",
@@ -193,6 +193,16 @@
         "oral_syntax"
       ],
       "choice_label": "3"
+    },
+    {
+      "id": "q29.c14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "到着までの時間から、対象外の走行、作業、休憩を引いてから速度を掛けます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
     }
   ],
   "explanations": [
@@ -255,10 +265,12 @@
         ]
       ],
       "pinned_numbers": [
-        "7:00 出庫",
-        "11:50 到着",
-        "70 km/h",
-        "10分休憩"
+        "A出庫 7:00",
+        "C到着 11:50",
+        "A→B 20分",
+        "荷積み 20分",
+        "中間休憩 10分",
+        "B→C 走行中の平均70 km/h"
       ],
       "progressive": true
     }
@@ -274,5 +286,22 @@
   "imageUrls": [
     "/images/questions/unko-kanrisha-kamotsu/2023-page-29.png",
     "/images/questions/unko-kanrisha-kamotsu/2023-page-30.png"
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "出庫する営業所",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "荷積みする地点",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "11時50分に着く地点",
+      "reading": "シー"
+    }
   ]
 }
