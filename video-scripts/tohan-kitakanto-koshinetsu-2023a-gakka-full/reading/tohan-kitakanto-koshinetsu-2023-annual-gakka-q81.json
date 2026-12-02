@@ -194,7 +194,7 @@
       "id": "q81.15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、エーは正しい、ビーは誤り、シーは誤り、ディーは正しいの組合せでした。記述ごとに確認します。",
+      "say": "2番は、エーは正しい、ビーは誤り、シーは誤り、ディーは正しいの組合せでした。同じ記述の判定を、ほかの組合せにも使います。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -246,10 +246,54 @@
       "choice_label": null
     },
     {
+      "id": "q81.a419",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、エーを誤りとする組合せです。エーの記述は正しいので、この組合せは外れます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q81.a420",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、エーを誤りとする組合せです。エーの記述は正しいので、この組合せは外れます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q81.a421",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、ビーを正しいとする組合せです。ビーの記述は誤りなので、この組合せは外れます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q81.a422",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、シーを正しいとする組合せです。シーの記述は誤りなので、この組合せは外れます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
       "id": "q81.20",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "作用が緩和な医薬部外品の胃腸薬は、配合できる成分や量の上限が定められている。",
+      "say": "組合せは、記述ごとに正誤を決めてから、判定の一致する行を選びます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -266,9 +310,7 @@
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "q81.16",
-        "q81.17",
-        "q81.18",
-        "q81.19"
+        "q81.a419"
       ]
     },
     {
@@ -277,7 +319,13 @@
       "judgement_span": "ａ正　ｂ誤　ｃ誤　ｄ正",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "q81.15"
+      "covered_by": [
+        "q81.15",
+        "q81.16",
+        "q81.17",
+        "q81.18",
+        "q81.19"
+      ]
     },
     {
       "choice_label": "3",
@@ -287,9 +335,7 @@
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "q81.16",
-        "q81.17",
-        "q81.18",
-        "q81.19"
+        "q81.a420"
       ]
     },
     {
@@ -299,10 +345,8 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "q81.16",
         "q81.17",
-        "q81.18",
-        "q81.19"
+        "q81.a421"
       ]
     },
     {
@@ -312,33 +356,31 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "q81.16",
-        "q81.17",
         "q81.18",
-        "q81.19"
+        "q81.a422"
       ]
     }
   ],
   "symbols": [
     {
-      "literal": "a ",
+      "literal": "a",
       "meaning": "記述のラベル",
-      "reading": "エー。"
+      "reading": "エー"
     },
     {
-      "literal": "b ",
+      "literal": "b",
       "meaning": "記述のラベル",
-      "reading": "ビー。"
+      "reading": "ビー"
     },
     {
-      "literal": "c ",
+      "literal": "c",
       "meaning": "記述のラベル",
-      "reading": "シー。"
+      "reading": "シー"
     },
     {
-      "literal": "d ",
+      "literal": "d",
       "meaning": "記述のラベル",
-      "reading": "ディー。"
+      "reading": "ディー"
     },
     {
       "literal": "a誤",
@@ -394,19 +436,19 @@
       "title": "胃腸に作用する薬とその成分",
       "rows": [
         [
-          "エー",
+          "a",
           "作用が緩和な医薬部外品の胃腸薬は、配合できる成分や量の上限が定められている"
         ],
         [
-          "ビー",
+          "b",
           "オウバクやケイヒの苦味や芳香で唾液や胃液の分泌が促されるため"
         ],
         [
-          "シー",
+          "c",
           "セトラキサート塩酸塩は代謝によりトラネキサム酸を生じ、血栓が分解されにくくなる場合がある"
         ],
         [
-          "ディー",
+          "d",
           "ウルソデオキシコール酸は胆汁分泌を促進し、消化を助ける目的で配合される"
         ]
       ],
