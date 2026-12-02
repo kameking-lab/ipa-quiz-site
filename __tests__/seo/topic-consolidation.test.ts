@@ -18,6 +18,17 @@ describe("topic consolidation", () => {
     expect(Object.keys(groups).filter(path => topicRedirectForPath(path))).toEqual([]);
   });
 
+  it("sends double-encoded and trailing-slash variants directly to the retained topic", () => {
+    const slug = encodeURIComponent("第32回");
+    const destination = topicRedirectForPath("/topics/" + slug);
+    expect(destination).toBeTruthy();
+    for (const path of ["/topics/" + encodeURIComponent(slug), "/topics/" + slug + "/"]) {
+      const response = middleware(new NextRequest("https://example.org" + path + "?from=archive"));
+      expect(response.status).toBe(301);
+      expect(response.headers.get("location")).toBe("https://example.org" + destination + "?from=archive");
+    }
+  });
+
   it("returns an HTTP 301 before rendering and preserves query parameters", () => {
     expect(topicRedirectForPath("/topics/topic/" + encodeURIComponent("第32回"))).toBeUndefined();
     for (const path of ["/topics/" + encodeURIComponent("第32回"), "/topics/" + encodeURIComponent("労働経済の分析")]) {

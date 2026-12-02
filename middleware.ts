@@ -140,29 +140,21 @@ function decodeBasicCredentials(header: string): { user: string; pass: string } 
 }
 
 export function middleware(req: NextRequest) {
-  const pathname = req.nextUrl.pathname;
-  const archive = ipaArchiveDestination(pathname) ?? canonicalTopicEncoding(pathname);
-  if (archive === 410) return gone();
-  if (archive) {
-    const url = new URL(req.url);
-    url.pathname = archive;
-    return NextResponse.redirect(url, 301);
-  }
-
-  // 削除済みルートは admin 認証より前に 410 を返す（admin パスとは重複しない）。
-  if (GONE_SET.has(req.nextUrl.pathname)) return gone();
-
-  // React のストリーミング開始後に page.tsx で redirect() すると、HTTP 200 と
-  // クライアント側リダイレクトになる。旧絞り込みURLはヘッダー送信前に 308 へ寄せる。
-  if (req.nextUrl.pathname === EXAM_LIBRARY_PATH) return examLibraryRedirect(req);
-
   const path = req.nextUrl.pathname;
-  const merged = topicRedirectForPath(path);
-  if (merged) {
-    const target = req.nextUrl.clone();
-    target.pathname = merged;
+  const archive = ipaArchiveDestination(path);
+  if (archive === 410 || GONE_SET.has(path)) return gone();
+
+  // Resolve alternate encodings and merged topics together to avoid a second redirect.
+  const encoded = canonicalTopicEncoding(path);
+  const destination = archive ?? topicRedirectForPath(encoded ?? path.replace(/\/$/, "")) ?? encoded;
+  if (destination) {
+    const target = new URL(req.url);
+    target.pathname = destination;
     return NextResponse.redirect(target, 301);
   }
+
+  if (path === EXAM_LIBRARY_PATH) return examLibraryRedirect(req);
+
   if (!/^\/(?:api\/)?admin(?:\/|$)/.test(path)) {
     if (!legacyExamPath(path)) {
       if (path.endsWith("/") && path !== "/") {
