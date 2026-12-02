@@ -30,7 +30,7 @@
     "answer_official_label": "2"
   },
   "ask": {
-    "text": "食品中の汚染物質に関する記述のうち、誤っているものはどれか。",
+    "text": "食品中の汚染物質に関する説明から、誤っているものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -97,7 +97,7 @@
       "id": "ask-7",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "食品中の汚染物質に関する記述のうち、誤っているものはどれか。",
+      "say": "食品中の汚染物質に関する説明から、誤っているものを1つ選んでください。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -123,7 +123,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "アフラトキシンビー1はとくに肝臓に対する強い発がん性で知られる。",
+      "say": "2番は肺とした点が誤りです。かびが作る毒のアフラトキシンビー1は、特に肝臓に対する強い発がん性で知られます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -131,7 +131,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、平成24年4月から食品中の放射性セシウムの基準値が設けられ、一般食品、牛乳、飲料水および乳児用食品以外、の基準値は100ベクレルまたはkgであるという内容でした。",
+      "say": "1番は、平成24年4月からの基準を述べたものです。一般食品の放射性セシウムは、1キログラムあたり100ベクレルという内容でした。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一般食品の放射性セシウムの基準値は100、Bqまたはkgで、2012年4月から適用された。",
+      "say": "1番は正しい記述です。ベクレルは放射能の強さを数える単位です。一般食品では、食品1キログラムあたりの値で基準と比べます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -182,7 +182,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "アフラトキシンビー1はとくに肝臓に対する強い発がん性で知られる。",
+      "say": "食品の汚染物質は、規制の対象になる食品と、影響を受ける臓器を区別しましょう。",
       "transform_codes": [
         "format"
       ],
@@ -240,6 +240,11 @@
       "literal": "/",
       "meaning": "併記",
       "reading": "または"
+    },
+    {
+      "literal": "Bq/kg",
+      "meaning": "食品1キログラムあたりのベクレル",
+      "reading": "1キログラムあたりのベクレル"
     }
   ],
   "visuals": [
