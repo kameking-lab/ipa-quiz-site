@@ -94,7 +94,8 @@ for (const [name, kind, flags] of [
     const qualification = page.locator('main a[href="/ip"]');
     await qualification.click();
     await expect(page).toHaveURL(/\/ip$/);
-    await expect(page.locator('meta[property="og:image"]')).not.toHaveAttribute("content", /type=study-card/);
+    await expect(page.locator('meta[property="og:image"][content*="type=exam"]')).toHaveCount(1);
+    await expect(page.locator('meta[property="og:image"][content*="type=study-card"]')).toHaveCount(0);
   });
 }
 
