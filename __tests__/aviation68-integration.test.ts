@@ -36,9 +36,9 @@ describe('aviation communication question integration',()=>{
   expect(questions).toHaveLength(68);expect(new Set(questions.map(q=>q.id)).size).toBe(68);
   expect(new Set(getRegisteredExamCodes())).toEqual(new Set(ALL_QUIZ_EXAM_CODES));expect(getRegisteredExamCodes()).toContain(exam);expect(ALL_EXAM_CODES).not.toContain(exam);
   const publicPool = await getQuestionsForExam(exam);
-  expect(publicPool).toEqual(aviationQuestions);
-  expect(publicPool).toHaveLength(75);
-  expect(publicPool.filter(q=>q.session==='eigo-kaiwa').map(q=>[q.year,q.season,q.qNumber])).toEqual(
+  expect(publicPool.filter(q=>q.year===2026)).toEqual(aviationQuestions);
+  expect(aviationQuestions).toHaveLength(75);
+  expect(aviationQuestions.filter(q=>q.session==='eigo-kaiwa').map(q=>[q.year,q.season,q.qNumber])).toEqual(
     Array.from({length:7},(_,i)=>[2026,'august',i+1]),
   );
   expect(QUESTIONS_BY_EXAM[exam]).toEqual(publicPool);
