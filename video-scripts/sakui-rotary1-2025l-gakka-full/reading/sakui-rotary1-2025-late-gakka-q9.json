@@ -1,0 +1,163 @@
+{
+  "question_id": "sakui-rotary1-2025-late-gakka-q9",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B02-さく井（ロータリー式さく井工事作業）-1級-学科試験問題.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B02-さく井（ロータリー式さく井工事作業）-1級-学科試験正解表.pdf",
+    "official_question_label": "A群 9"
+  },
+  "original": {
+    "prompt": "ワイヤロープの寿命は、同一条件で使用した場合、巻き付けるドラムの径が小さいほど短くなる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "同一条件では、ワイヤロープを巻くドラムの径が小さいほど寿命は短くなりますか？",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。ドラム径とロープ寿命。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null,
+      "subtitle": "問9。ドラム径とロープ寿命。"
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ワイヤロープの寿命は、同一条件で使用した場合、巻き付けるドラムの径が小さいほど短くなる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "同一条件では、ワイヤロープを巻くドラムの径が小さいほど寿命は短くなりますか？",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解は、まる。記述は正しいです。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "reason-axis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "まる。判断するのは「ドラムの径が小さいほど短くなる」という記述です。まるとばつは、同じ根拠で判断できます。ドラムはロープを巻き取る筒です。筒が細いほどロープはきつく曲がります。その曲げが何度も繰り返されると、細い鋼線の傷みが早まります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ロープが傷む理由は、重さだけでなく曲げの急さにもあります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "ドラムの径が小さいほど短くなる",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "reason-axis"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "ドラムの径が小さいほど短くなる",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-axis"
+    }
+  ],
+  "title": "問9。ドラム径とロープ寿命。",
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-axis",
+        "summary"
+      ],
+      "kind": "steps",
+      "title": "ドラム径とロープ寿命",
+      "rows": [
+        [
+          "ドラムの径が小さい",
+          "曲げがきつい"
+        ],
+        [
+          "巻く・ほどく",
+          "きつい曲げを繰り返す"
+        ],
+        [
+          "ロープ",
+          "疲労が進みやすい"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

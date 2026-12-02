@@ -1,0 +1,173 @@
+{
+  "question_id": "sakui-rotary1-2025-late-gakka-q20",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B02-さく井（ロータリー式さく井工事作業）-1級-学科試験問題.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B02-さく井（ロータリー式さく井工事作業）-1級-学科試験正解表.pdf",
+    "official_question_label": "A群 20"
+  },
+  "original": {
+    "prompt": "エアリフトポンプにおける空気管の浸水深は、揚程の1.5〜2倍とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "エアリフトポンプの空気管の浸水深は、揚程の1.5〜2倍としますか？",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。エアリフトポンプの水深。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null,
+      "subtitle": "問20。エアリフトポンプの水深。"
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エアリフトポンプにおける空気管の浸水深は、揚程の1.5から2倍とする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エアリフトポンプの空気管の浸水深は、揚程の1.5から2倍としますか？",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解は、まる。記述は正しいです。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "reason-axis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "まる。判断するのは「浸水深は、揚程の1.5から2倍とする」という記述です。まるとばつは、同じ根拠で判断できます。空気を水に混ぜると、管内の水が気泡とともに上がります。揚程は水を上げる高さ、浸水深は水面下の深さです。十分深い位置から空気を入れるため、この設問では浸水深を揚程の1.5倍から2倍とします。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "水面を基準に、空気を入れる深さと、水を上げる高さを分けましょう。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "浸水深は、揚程の1.5〜2倍とする",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "reason-axis"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "浸水深は、揚程の1.5〜2倍とする",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-axis"
+    }
+  ],
+  "title": "問20。エアリフトポンプの水深。",
+  "symbols": [
+    {
+      "literal": "〜",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-axis",
+        "summary"
+      ],
+      "kind": "table",
+      "title": "エアリフトポンプの水深",
+      "rows": [
+        [
+          "揚程",
+          "水を持ち上げる高さ"
+        ],
+        [
+          "浸水深",
+          "水面から空気注入位置まで"
+        ],
+        [
+          "設問の目安",
+          "揚程の1.5〜2倍"
+        ]
+      ],
+      "progressive": false
+    }
+  ]
+}

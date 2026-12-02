@@ -1,0 +1,166 @@
+{
+  "question_id": "sakui-rotary1-2025-late-gakka-q22",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B02-さく井（ロータリー式さく井工事作業）-1級-学科試験問題.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B02-さく井（ロータリー式さく井工事作業）-1級-学科試験正解表.pdf",
+    "official_question_label": "A群 22",
+    "law_reference_date": "2026-02-01"
+  },
+  "original": {
+    "prompt": "温泉法関係法令によれば、温泉源とは、未だ採取されない温泉をいう。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "温泉法関係法令によれば、温泉源とは、未だ採取されない温泉をいいますか？",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。温泉源の定義。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null,
+      "subtitle": "問22。温泉源の定義。"
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "温泉法関係法令によれば、温泉源とは、未だ採取されない温泉をいう。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "温泉法関係法令によれば、温泉源とは、未だ採取されない温泉をいいますか？",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解は、まる。記述は正しいです。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "reason-axis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "まる。判断するのは「未だ採取されない温泉をいう」という記述です。まるとばつは、同じ根拠で判断できます。温泉法第2条第2項では、まだ採取されていない温泉を温泉源と呼びます。地下にある状態と、くみ上げた後の温泉を分ける言葉です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "温泉法では、温泉を採取する前か後かで用語を見分けましょう。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "未だ採取されない温泉をいう",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "reason-axis"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "未だ採取されない温泉をいう",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-axis"
+    }
+  ],
+  "title": "問22。温泉源の定義。",
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-axis",
+        "summary"
+      ],
+      "kind": "compare",
+      "title": "温泉源の定義",
+      "rows": [
+        [
+          "採取前",
+          "温泉源"
+        ],
+        [
+          "採取後",
+          "採取した温泉"
+        ]
+      ],
+      "progressive": false
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "温泉源の定義は温泉法第2条第2項",
+      "source": "https://laws.e-gov.go.jp/law/323AC0000000125"
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "question_id": "sakui-rotary1-2025-late-gakka-q25",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B02-さく井（ロータリー式さく井工事作業）-1級-学科試験問題.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B02-さく井（ロータリー式さく井工事作業）-1級-学科試験正解表.pdf",
+    "official_question_label": "A群 25"
+  },
+  "original": {
+    "prompt": "ダイレクトマッドロータリー式工法において、環状間隙内の泥水の上昇流速は、掘くずの沈降速度よりも速くしなければならない。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "ダイレクトマッドロータリー式工法では、泥水の上昇流速は掘くずの沈降速度より速くしなければなりませんか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問25。掘りくずと上向きの流れ。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null,
+      "subtitle": "問25。掘りくずと上向きの流れ。"
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ダイレクトマッドロータリー式工法において、環状間隙内の泥水の上昇流速は、掘くずの沈降速度よりも速くしなければならない。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ダイレクトマッドロータリー式工法では、泥水の上昇流速は掘くずの沈降速度より速くしなければなりませんか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解は、まる。記述は正しいです。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "reason-axis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "まる。判断するのは「掘くずの沈降速度よりも速くしなければならない」という記述です。まるとばつは、同じ根拠で判断できます。泥水は、掘る管と穴の壁とのすき間を上がります。上へ運ぶ流れが、粒が沈む速さよりも速ければ、粒は全体として上へ動きます。同じ速さなら粒はその場にとどまります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "掘った粒の行き先は、上へ運ぶ速さと粒が沈む速さの大小で決まります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "掘くずの沈降速度よりも速くしなければならない",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "reason-axis"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "掘くずの沈降速度よりも速くしなければならない",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-axis"
+    }
+  ],
+  "title": "問25。掘りくずと上向きの流れ。",
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-axis",
+        "summary"
+      ],
+      "kind": "compare",
+      "title": "掘りくずと上向きの流れ",
+      "rows": [
+        [
+          "泥水の上昇流速 ＞ 沈降速度",
+          "粒が上に運ばれる"
+        ],
+        [
+          "2つの速さが等しい",
+          "粒はとどまる"
+        ]
+      ],
+      "progressive": false
+    }
+  ]
+}
