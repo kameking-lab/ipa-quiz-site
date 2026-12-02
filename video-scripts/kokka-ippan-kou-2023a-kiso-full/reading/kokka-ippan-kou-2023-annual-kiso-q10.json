@@ -1,0 +1,381 @@
+{
+  "question_id": "kokka-ippan-kou-2023-annual-kiso-q10",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000010522.pdf#page=12",
+    "answer_url": "https://www.jinji.go.jp/content/000010522.pdf#page=32"
+  },
+  "original": {
+    "prompt": "図のように、A～Dの4区画から成る土地があり、それぞれの区画には、金、銀、銅、鉄、鉛の5種類の鉱物のうち、いくつかが埋蔵されている。次のことが分かっているとき、確実にいえるのはどれか。",
+    "conditions": [
+      "○ 全ての隣り合う区画について、埋蔵されている鉱物の種類は全て異なっている。",
+      "○ 金は、ある1区画だけに埋蔵されている。",
+      "○ 金が埋蔵されている区画に隣り合う区画には、必ず銀が埋蔵されている。",
+      "○ 鉄と鉛は、必ず同じ区画に埋蔵されている。",
+      "○ A、B、C、Dには、5種類の鉱物のうち、それぞれ1、3、2、2種類の鉱物が埋蔵されている。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Aには、金が埋蔵されている。"
+      },
+      {
+        "label_official": "2",
+        "text": "BとDに埋蔵されている鉱物のうち、同じ種類の鉱物は1種類だけである。"
+      },
+      {
+        "label_official": "3",
+        "text": "Cには、銀が埋蔵されている。"
+      },
+      {
+        "label_official": "4",
+        "text": "Cに埋蔵されている鉱物のうち、Aに埋蔵されている鉱物と同じ種類のものはない。"
+      },
+      {
+        "label_official": "5",
+        "text": "Dには、銅が埋蔵されている。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "隣接する区画について、条件に合うものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q10.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。隣接する区画。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.figure_notice01",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q10.prompt02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のように、エーからディーまでの4区画から成る土地があり、それぞれの区画には、金、銀、銅、鉄、鉛の5種類の鉱物のうち、いくつかが埋蔵されている。次のことが分かっているとき、確実にいえるのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.condition03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "条件。全ての隣り合う区画について、埋蔵されている鉱物の種類は全て異なっている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.condition04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "条件。金は、ある1区画だけに埋蔵されている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.condition05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "条件。金が埋蔵されている区画に隣り合う区画には、必ず銀が埋蔵されている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.condition06",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "条件。鉄と鉛は、必ず同じ区画に埋蔵されている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.condition07",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "条件。エー、ビー、シー、ディーには、5種類の鉱物のうち、それぞれ1、3、2、2種類の鉱物が埋蔵されている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.figure_overview08",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "土地を左からエー、ビー、シー、ディーの4つに分けた図です。隣り合う組はエーとビー、ビーとシー、シーとディーの3組です。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.choice09",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーには、金が埋蔵されている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q10.choice10",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ビーとディーに埋蔵されている鉱物のうち、同じ種類の鉱物は1種類だけである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q10.choice11",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。シーには、銀が埋蔵されている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q10.choice12",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。シーに埋蔵されている鉱物のうち、エーに埋蔵されている鉱物と同じ種類のものはない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q10.choice13",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ディーには、銅が埋蔵されている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q10.ask14",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "隣接する区画について、条件に合うものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.reveal15",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。シーには、銀が埋蔵されている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q10.reason16",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は『シーには、銀が埋蔵されている』という内容でした。区画エーには1種類しか入らないので、鉄と鉛の組は入りません。ビーにその組が入らないと、金、銀、銅が全部ビーに入り、エーの鉱物がなくなります。ビーに鉄と鉛があるので、隣のシーには金、銀、銅のうち2種類が入ります。シーの隣のディーには、その3種類はあと1種類しか残りません。よってディーにも鉄と鉛が入ります。金がシーなら、ディーに銀がなく、条件に反します。エーに金を入れると、金は1区画だけなので、シーに残せる鉱物が不足します。金はビーに入り、その隣のシーには銀が入ります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q10.reason17",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は『エーには、金が埋蔵されている』という内容でした。ビーに鉄、鉛がなければビーは金、銀、銅を占め、隣のエーには単独で入れられる鉱物がなくなる。ビーとディーが鉄、鉛を持つため、ディーに隣接するシーや銀をビーに求めるエーを金の区画にすると条件を満たせず、金はビーに入る。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q10.reason18",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は『ビーとディーに埋蔵されている鉱物のうち、同じ種類の鉱物は1種類だけである』という内容でした。ビーとディーはどちらもシーと重複せず、ビーは残り3種類をすべて持つ。ディーが持つ2種類はいずれもビーと共通する。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q10.reason19",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は『シーに埋蔵されている鉱物のうち、エーに埋蔵されている鉱物と同じ種類のものはない』という内容でした。ビーが金、鉄、鉛なので、シーは銀、銅になる。金を持つビーに接するエーにも銀がある。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q10.reason20",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は『ディーには、銅が埋蔵されている』という内容でした。ビーの3種類は金、鉄、鉛で、シーは残る銀と銅である。シーに隣接するディーは金を重複できないため鉄と鉛を持つ。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q10.summary21",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "金はビーに入り、その隣のシーには銀が入ります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Aには、金が埋蔵されている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q10.reason17"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "BとDに埋蔵されている鉱物のうち、同じ種類の鉱物は1種類だけである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q10.reason18"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "Cには、銀が埋蔵されている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q10.reason16"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "Cに埋蔵されている鉱物のうち、Aに埋蔵されている鉱物と同じ種類のものはない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q10.reason19"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "Dには、銅が埋蔵されている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q10.reason20"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "imageUrls": [
+    "/questions/kokka-ippan-kou/2023-kiso-q10-diagram.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q10.reason16"
+      ],
+      "kind": "compare",
+      "title": "隣接する区画",
+      "rows": [
+        [
+          "話題",
+          "隣接する区画"
+        ],
+        [
+          "判断の根拠",
+          "金はビーに入り、その隣のシーには銀が入ります"
+        ]
+      ],
+      "progressive": false,
+      "caption": "隣接する区画"
+    }
+  ]
+}

@@ -1,0 +1,313 @@
+{
+  "question_id": "kounin-2022-round2-en-q6",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mext.go.jp/content/20240520-mxt_syogai02-mext_000026003_14eigo.pdf#page=3",
+    "answer_url": "https://www.mext.go.jp/content/20221117-mxt_syogai02-mext_1411255_14eigo.pdf"
+  },
+  "original": {
+    "prompt": "対話文の空欄［6］に入る最も適当なものを選びなさい。",
+    "conditions": [
+      "(In an airplane)",
+      "A:Would you like something to drink?",
+      "B:Yes.  ［6］",
+      "A:Orange juice, apple juice, black tea, green tea, and coffee.",
+      "B:I'll have green tea, please."
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "What do you have?"
+      },
+      {
+        "label_official": "2",
+        "text": "Do you have some drinks?"
+      },
+      {
+        "label_official": "3",
+        "text": "Are you thirsty?"
+      },
+      {
+        "label_official": "4",
+        "text": "What should I do?"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "対話文の空欄6に入る最も適当なものを、1つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q6.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。機内での飲み物。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.prompt01",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "対話文の空欄6に入る最も適当なものを選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.condition02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "In an airplane。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.condition03",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "Aさん。Would you like something to drink?",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.condition04",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "Bさん。Yes.  空欄6。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.condition05",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "Aさん。Orange juice, apple juice, black tea, green tea, and coffee.",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.condition06",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "Bさん。I'll have green tea, please.",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.choice07",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。What do you have?",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q6.choice08",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。Do you have some drinks?",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q6.choice09",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。Are you thirsty?",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q6.choice10",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。What should I do?",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q6.ask11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "対話文の空欄6に入る最も適当なものを、1つ選びなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.reveal12",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。What do you have?",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q6.reason13",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "質問の直後に、ジュース、お茶、コーヒーが並びます。何を選べるか聞いています。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q6.reason14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は『どんな飲み物があるか尋ねる』という内容でした。飲み物を勧められて「何がありますか」と尋ねたので、選べる飲み物が列挙されています。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q6.reason15",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は『飲み物があるか尋ねる』という内容でした。飲み物があるかどうかは勧められた時点で分かっています。返答は何を選べるかを具体的に示しています。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q6.reason16",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は『相手ののどが渇いているか尋ねる』という内容でした。相手が喉が渇いているかを尋ねる文で、乗客自身が注文するための質問ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q6.reason17",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は『自分は何をすべきか尋ねる』という内容でした。何をすべきかと尋ねる文で、飲み物の種類を答える流れにはなりません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q6.summary18",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "What do you have? は、店や機内で品ぞろえを尋ねるときにも使えます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "What do you have?",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q6.reason14"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "Do you have some drinks?",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q6.reason15"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "Are you thirsty?",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q6.reason16"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "What should I do?",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q6.reason17"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q6.reason13",
+        "q6.reason14"
+      ],
+      "kind": "compare",
+      "title": "機内での飲み物",
+      "rows": [
+        [
+          "場面",
+          "機内での飲み物"
+        ],
+        [
+          "会話のつながり",
+          "質問の直後に、ジュース、お茶、コーヒーが並びます。何を選べるか聞いています。"
+        ]
+      ],
+      "progressive": false,
+      "caption": "機内での飲み物"
+    }
+  ]
+}

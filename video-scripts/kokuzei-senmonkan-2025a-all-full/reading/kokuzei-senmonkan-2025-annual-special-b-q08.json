@@ -1,0 +1,291 @@
+{
+  "question_id": "kokuzei-senmonkan-2025-annual-special-b-q08",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016239.pdf#page=5",
+    "answer_url": "https://www.jinji.go.jp/content/000016239.pdf#page=55"
+  },
+  "original": {
+    "prompt": "−π/2からπ/2までの cos³θ の定積分の値はいくらか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0"
+      },
+      {
+        "label_official": "2",
+        "text": "1/8"
+      },
+      {
+        "label_official": "3",
+        "text": "1/2"
+      },
+      {
+        "label_official": "4",
+        "text": "2/3"
+      },
+      {
+        "label_official": "5",
+        "text": "4/3"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "三角関数の定積分について、最も妥当なものを1つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q8.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。三角関数の定積分。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.prompt01",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "マイナス、パイ、割る、2から、パイ、割る、2までの コサインの3乗、シータ、の定積分の値はいくらか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.choice02",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。0。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q8.choice03",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。8分の1。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q8.choice04",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。2分の1。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q8.choice05",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。3分の2。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q8.choice06",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。3分の4。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q8.ask07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "三角関数の定積分について、最も妥当なものを1つ選びなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.reveal08",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。3分の4。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q8.reason09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "偶関数は、縦の軸の左右でグラフが同じです。右半分の面積を求めて2倍にします。条件は、積分区間、マイナス、パイ、割る、2、から、パイ、割る、2。被積分関数 コサインの3乗、シータ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q8.reason10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は『3分の4』という内容でした。偶関数なので、0から、パイ、割る、2までの積分の2倍です。ユー、イコール、サイン、シータ、を代入すると2、積分、添字0、の1乗、括弧、1、マイナス、ユーの2乗、括弧終わり、ディー、ユー、イコール、3分の4となる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q8.reason11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は『0』という内容でした。コサインの3乗、シータ、はこの区間で非負です。区間の内側では正です。奇関数のように正負の面積が打ち消し合うことはない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q8.reason12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は『8分の1』という内容でした。ユー、イコール、サイン、シータ、と置くと積分区間は、マイナス、1から1になり、被積分関数は1、マイナス、ユーの2乗、となります。0から1まででも3分の2あり、8分の1より大きい。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q8.reason13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は『2分の1』という内容でした。コサインの3乗、シータ、イコール、コサイン、シータ、括弧、1、マイナス、サインの2乗、シータ、括弧終わり、です。ユー、イコール、サイン、シータ、と置いて0から1まで積分した積分値は1、マイナス、3分の1、イコール、3分の2で、さらに2倍する。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q8.reason14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は『3分の2』という内容でした。3分の2は0から、パイ、割る、2までの積分値です。コサインの3乗、シータ、は偶関数なので、負の側の区間の値も足す。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q8.summary15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "結果。2、積分、添字0、の1乗、括弧、1、マイナス、ユーの2乗、括弧終わり、ディー、ユー、イコール、3分の4。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "0",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q8.reason11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "1/8",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q8.reason12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "1/2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q8.reason13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "2/3",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q8.reason14"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "4/3",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q8.reason10"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q8.reason09",
+        "q8.reason10"
+      ],
+      "kind": "calc",
+      "title": "三角関数の定積分",
+      "rows": [
+        [
+          "左右対称",
+          "0 ～ π/2 の積分を2倍"
+        ],
+        [
+          "置換",
+          "u = sin θ"
+        ],
+        [
+          "結果",
+          "2∫₀¹(1 − u²)du = 4/3"
+        ]
+      ],
+      "progressive": true,
+      "caption": "三角関数の定積分",
+      "pinned_numbers": [
+        "積分区間 −π/2 ～ π/2",
+        "被積分関数 cos³ θ"
+      ]
+    }
+  ]
+}

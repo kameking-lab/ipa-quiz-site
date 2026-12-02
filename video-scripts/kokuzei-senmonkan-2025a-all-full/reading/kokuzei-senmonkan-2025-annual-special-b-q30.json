@@ -1,0 +1,291 @@
+{
+  "question_id": "kokuzei-senmonkan-2025-annual-special-b-q30",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016239.pdf#page=20",
+    "answer_url": "https://www.jinji.go.jp/content/000016239.pdf#page=55"
+  },
+  "original": {
+    "prompt": "1から6までの数字のいずれかが各面に書かれたサイコロを繰り返し投げ、6の目が少なくとも1回出る確率を80％以上にしたい。必要な試行回数の最小値はいくつか。ただし、log₁₀2＝0.30、log₁₀3＝0.48、log₁₀5＝0.70とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "5"
+      },
+      {
+        "label_official": "2",
+        "text": "6"
+      },
+      {
+        "label_official": "3",
+        "text": "7"
+      },
+      {
+        "label_official": "4",
+        "text": "8"
+      },
+      {
+        "label_official": "5",
+        "text": "9"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "少なくとも1回の確率について、最も妥当なものを1つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q30.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問30。少なくとも1回の確率。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.prompt01",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "1から6までの数字のいずれかが各面に書かれたサイコロを繰り返し投げ、6の目が少なくとも1回出る確率を80、パーセント、以上にしたい。必要な試行回数の最小値はいくつか。ただし、対数添字10、2、イコール、0.30、対数添字10、3、イコール、0.48、対数添字10、5、イコール、0.70とする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.choice02",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。5。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q30.choice03",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。6。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q30.choice04",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。7。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q30.choice05",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。8。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q30.choice06",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。9。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q30.ask07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "少なくとも1回の確率について、最も妥当なものを1つ選びなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.reveal08",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。9。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q30.reason09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "少なくとも1回起こる確率は、1回も起こらない確率を1から引くと求まります。条件は、1回で6が出る確率 6分の1。目標 0.8以上。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q30.reason10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は『9』という内容でした。エヌ回全てで6が出ない確率は、括弧、6分の5、括弧終わり、のエヌ乗、です。エヌ、イコール、8では約0.233で0.2を上回り、エヌ、イコール、9では約0.194で下回るため、最小は9回である。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q30.reason11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は『5』という内容でした。5回全てで6が出ない確率は、括弧、6分の5、括弧終わり、の5乗、で約0.402です。少なくとも1回出る確率は約0.598で、80、パーセント、には届かない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q30.reason12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は『6』という内容でした。試行回数が6であっても、6の目が必ず出るわけではない。少なくとも1回出る確率は1、マイナス、括弧、6分の5、括弧終わり、の6乗、で、約0.665である。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q30.reason13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は『7』という内容でした。7回全てで6以外になる確率は約0.279です。残りの約0.721だけが6を含むため、80、パーセント、未満である。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q30.reason14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は『8』という内容でした。8回で6が1回以上出る確率は約0.767です。外れ続ける確率が0.2より大きいので、さらに投げる必要がある。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q30.summary15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "9回。約0.194、より小さい、右辺は、0.2。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "5",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q30.reason11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "6",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q30.reason12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "7",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q30.reason13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "8",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q30.reason14"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "9",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q30.reason10"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q30.reason09",
+        "q30.reason10"
+      ],
+      "kind": "calc",
+      "title": "少なくとも1回の確率",
+      "rows": [
+        [
+          "6が出ない確率",
+          "(5/6)ⁿ"
+        ],
+        [
+          "8回",
+          "約0.233 > 0.2"
+        ],
+        [
+          "9回",
+          "約0.194 < 0.2"
+        ]
+      ],
+      "progressive": true,
+      "caption": "少なくとも1回の確率",
+      "pinned_numbers": [
+        "1回で6が出る確率 1/6",
+        "目標 0.8以上"
+      ]
+    }
+  ]
+}

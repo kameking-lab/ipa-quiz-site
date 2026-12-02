@@ -1,0 +1,295 @@
+{
+  "question_id": "kokka-sogo-kyoyo-2023-autumn-kiso-i-q09",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000010518.pdf#page=16",
+    "answer_url": "https://www.jinji.go.jp/content/000010518.pdf#page=35"
+  },
+  "original": {
+    "prompt": "議案Xの検討を行う会議をリモートで行うこととなり、参加者にパソコンを貸与した。会議において参加者は、質問への回答が「はい」のときはAボタンを、回答が「いいえ」のときはBボタンを押すことになっていたが、一部の参加者は、誤って逆の回答方法を伝達されていたため、回答が「はい」のときにBボタンを、回答が「いいえ」のときにAボタンを押すこととなってしまった。この状況で、参加者全員に対して様々な質問を行ったとき、質問に対する回答結果が論理的に正しいのはどれか。ただし、参加者は全員、議案Xに対して賛成又は反対のいずれかの立場であり、ボタンの押し間違いはなかったものとする。また、通常の回答方法を伝達された参加者と、逆の回答方法を伝達された参加者は、いずれの参加者についても、議案Xに賛成する者と反対する者が含まれていた。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "「あなたは議案Xに賛成しますか」と質問すると、議案Xに賛成する参加者は、全員Aボタンを押した。"
+      },
+      {
+        "label_official": "2",
+        "text": "「「あなたは議案Xに賛成しますか」という質問に対して、Aボタンを押して回答しますか」と質問すると、議案Xに賛成する参加者は、全員Aボタンを押した。"
+      },
+      {
+        "label_official": "3",
+        "text": "「「あなたは議案Xに賛成しますか」という質問に対して、「はい」と回答しますか」と質問すると、議案Xに賛成する参加者は、全員Aボタンを押した。"
+      },
+      {
+        "label_official": "4",
+        "text": "「「あなたは議案Xに賛成しますか」という質問に対して、「いいえ」と回答しますか」と質問した結果、Aボタンを押した参加者は、全員議案Xに賛成していた。"
+      },
+      {
+        "label_official": "5",
+        "text": "「あなたは、質問への回答が「はい」のときにAボタンを押す者であり、かつ、議案Xに賛成しますか」と質問した結果、Aボタンを押した参加者は、全員議案Xに賛成していた。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "質問に対する回答結果が論理的に正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q9.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。回答ボタンの論理。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.prompt01",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "議案エックスの検討を行う会議をリモートで行うこととなり、参加者にパソコンを貸与した。会議において参加者は、質問への回答が「はい」のときはエーボタンを、回答が「いいえ」のときはビーボタンを押すことになっていたが、一部の参加者は、誤って逆の回答方法を伝達されていたため、回答が「はい」のときにビーボタンを、回答が「いいえ」のときにエーボタンを押すこととなってしまった。この状況で、参加者全員に対して様々な質問を行ったとき、質問に対する回答結果が論理的に正しいのはどれか。ただし、参加者は全員、議案エックスに対して賛成又は反対のいずれかの立場であり、ボタンの押し間違いはなかったものとする。また、通常の回答方法を伝達された参加者と、逆の回答方法を伝達された参加者は、いずれの参加者についても、議案エックスに賛成する者と反対する者が含まれていた。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.choice02",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。「あなたは議案エックスに賛成しますか」と質問すると、議案エックスに賛成する参加者は、全員エーボタンを押した。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q9.choice03",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。「「あなたは議案エックスに賛成しますか」という質問に対して、エーボタンを押して回答しますか」と質問すると、議案エックスに賛成する参加者は、全員エーボタンを押した。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q9.choice04",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。「「あなたは議案エックスに賛成しますか」という質問に対して、「はい」と回答しますか」と質問すると、議案エックスに賛成する参加者は、全員エーボタンを押した。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q9.choice05",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。「「あなたは議案エックスに賛成しますか」という質問に対して、「いいえ」と回答しますか」と質問した結果、エーボタンを押した参加者は、全員議案エックスに賛成していた。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q9.choice06",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。「あなたは、質問への回答が「はい」のときにエーボタンを押す者であり、かつ、議案エックスに賛成しますか」と質問した結果、エーボタンを押した参加者は、全員議案エックスに賛成していた。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q9.ask07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "質問に対する回答結果が論理的に正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.reveal08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。賛成するかという問いにエーボタンを押すかを尋ねる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q9.reason09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "相手が答える内容と、答えを伝えるために押すボタンを分けます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q9.reason10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は『賛成するかという問いにエーボタンを押すかを尋ねる』という内容でした。通常の手順を使う賛成者は元の質問にエーで答えるので、聞き直しても「はい」のエーを押す。逆の手順を使う賛成者は元の質問にビーで答えるため、聞き直しには「いいえ」のエーを押す。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q9.reason11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は『議案に賛成するかを直接尋ねる』という内容でした。議案に賛成でも逆の手順を伝えられた人は、「はい」を表すビーボタンを押す。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q9.reason12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は『賛成するかという問いに「はい」と答えるかを尋ねる』という内容でした。元の質問への答えは、賛成者ならどちらの手順でも「はい」である。逆の手順を使う人は「はい」をビーで回答する。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q9.reason13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は『賛成するかという問いに「いいえ」と答えるかを尋ねる』という内容でした。反対者は元の質問に「いいえ」と答える。通常の手順を使う反対者は、聞き直しに「はい」と答えエーを押す。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q9.reason14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は『「はい」でエーを押す人であり、かつ賛成するかを尋ねる』という内容でした。逆の手順の参加者は、通常の手順を使うという条件を満たさないので「いいえ」となる。賛否に関係なくエーを押すため、反対者も含まれる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q9.summary15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "逆の手順を使う賛成者は元の質問にビーで答えるため、聞き直しには「いいえ」のエーを押す。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "「あなたは議案Xに賛成しますか」と質問すると、議案Xに賛成する参加者は、全員Aボタンを押した。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q9.reason11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "「「あなたは議案Xに賛成しますか」という質問に対して、Aボタンを押して回答しますか」と質問すると、議案Xに賛成する参加者は、全員Aボタンを押した。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q9.reason10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "「「あなたは議案Xに賛成しますか」という質問に対して、「はい」と回答しますか」と質問すると、議案Xに賛成する参加者は、全員Aボタンを押した。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q9.reason12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "「「あなたは議案Xに賛成しますか」という質問に対して、「いいえ」と回答しますか」と質問した結果、Aボタンを押した参加者は、全員議案Xに賛成していた。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q9.reason13"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "「あなたは、質問への回答が「はい」のときにAボタンを押す者であり、かつ、議案Xに賛成しますか」と質問した結果、Aボタンを押した参加者は、全員議案Xに賛成していた。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q9.reason14"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q9.reason09",
+        "q9.reason10"
+      ],
+      "kind": "compare",
+      "title": "回答ボタンの論理",
+      "rows": [
+        [
+          "判断の手がかり",
+          "相手が答える内容と、答えを伝えるために押すボタンを分けます。"
+        ],
+        [
+          "結論",
+          "逆の手順を使う賛成者は元の質問にビーで答えるため、聞き直しには「いいえ」のエーを押す"
+        ]
+      ],
+      "progressive": false,
+      "caption": "回答ボタンの論理"
+    }
+  ]
+}

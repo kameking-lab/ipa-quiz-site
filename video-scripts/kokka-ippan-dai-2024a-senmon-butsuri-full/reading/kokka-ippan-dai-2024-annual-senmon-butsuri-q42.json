@@ -1,0 +1,312 @@
+{
+  "question_id": "kokka-ippan-dai-2024-annual-senmon-butsuri-q42",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000007508.pdf#page=36",
+    "answer_url": "https://www.jinji.go.jp/content/000007508.pdf#page=43"
+  },
+  "original": {
+    "prompt": "標高100 mにおいて気温30℃の空気塊がある。この空気塊が断熱的に上昇したところ、標高1700 mを雲底高度とする雲が発生した。この空気塊の標高100 mにおける露点温度として最も妥当なのはどれか。",
+    "conditions": [
+      "ただし、乾燥断熱減率は0.010℃/mとする。また、露点温度は標高が1 m上がるごとに0.0020℃下がるものとする。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "15℃"
+      },
+      {
+        "label_official": "2",
+        "text": "17℃"
+      },
+      {
+        "label_official": "3",
+        "text": "19℃"
+      },
+      {
+        "label_official": "4",
+        "text": "21℃"
+      },
+      {
+        "label_official": "5",
+        "text": "23℃"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "標高100メートルでの露点温度を1つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q42.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問42。雲底高度と露点。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q42.prompt01",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "標高100メートルにおいて気温30、度、の空気塊がある。この空気塊が断熱的に上昇したところ、標高1700メートルを雲底高度とする雲が発生した。この空気塊の標高100メートルにおける露点温度として最も妥当なのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "notation"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q42.condition02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ただし、乾燥断熱減率は0.010度毎メートルとする。また、露点温度は標高が1メートル上がるごとに0.0020、度、下がるものとする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q42.choice03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。15、度。",
+      "transform_codes": [
+        "label",
+        "format",
+        "notation"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q42.choice04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。17、度。",
+      "transform_codes": [
+        "label",
+        "format",
+        "notation"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q42.choice05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。19、度。",
+      "transform_codes": [
+        "label",
+        "format",
+        "notation"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q42.choice06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。21、度。",
+      "transform_codes": [
+        "label",
+        "format",
+        "notation"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q42.choice07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。23、度。",
+      "transform_codes": [
+        "label",
+        "format",
+        "notation"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q42.ask08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "標高100メートルでの露点温度を1つ選びなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q42.reveal09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。17、度。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q42.reason10",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "露点は、空気中の水蒸気が水滴になり始める温度です。雲ができ始めた高さでは、気温と露点が一致します。この問題の条件は、標高 100メートル、の次に、1700メートル。出発高度の気温 30、度。気温、マイナス、0.010度毎メートル、露点、マイナス、0.0020度毎メートル。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q42.reason11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は『17、度』という内容でした。上昇距離は1700、マイナス、100、イコール、1600メートルなので、雲底の気温は30、マイナス、0.010、かける、1600、イコール、14、度、となります。そこでは露点も14、度、です。上昇中の低下分0.0020、かける、1600、イコール、3.2、度、を戻すと元の露点は約17、度、となる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q42.reason12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は『15、度』という内容でした。空気塊は1600メートル上昇する間に16、度、冷え、雲底における気温と露点はともに14、度、になります。元の露点は上昇中の低下分3.2、度、を足すので約17、度、である。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q42.reason13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は『19、度』という内容でした。地上の気温と露点の差は、空気塊の気温と露点の減率の差0.0080度毎メートルに1600メートルを掛けた12.8、度、です。したがって露点は30、マイナス、12.8、イコール、17.2、度、である。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q42.reason14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は『21、度』という内容でした。露点を21、度、とすると最初の気温との差は9、度、です。差は1メートル当たり0.0080、度、縮むので、飽和するのは1600メートル上昇する前になる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q42.reason15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は『23、度』という内容でした。露点が23、度、なら最初の露点差は7、度、しかない。温度と露点の差が0になるのは7、割る、0.0080、イコール、875メートル上昇した時点で、示された雲底と合わない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q42.summary16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "まとめ。元の露点は、14、プラス、0.0020、かける、1600、イコール、17.2、度、です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "15℃",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q42.reason12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "17℃",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q42.reason11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "19℃",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q42.reason13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "21℃",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q42.reason14"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "23℃",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q42.reason15"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q42.reason10",
+        "q42.reason11"
+      ],
+      "kind": "calc",
+      "title": "雲底高度と露点",
+      "rows": [
+        [
+          "上昇距離",
+          "1700 − 100 = 1600 m"
+        ],
+        [
+          "雲底の温度",
+          "30 − 0.010 × 1600 = 14℃"
+        ],
+        [
+          "元の露点",
+          "14 + 0.0020 × 1600 = 17.2℃"
+        ]
+      ],
+      "progressive": true,
+      "caption": "雲底高度と露点",
+      "pinned_numbers": [
+        "標高 100 m → 1700 m",
+        "出発高度の気温 30℃",
+        "気温 −0.010℃/m、露点 −0.0020℃/m"
+      ]
+    }
+  ]
+}

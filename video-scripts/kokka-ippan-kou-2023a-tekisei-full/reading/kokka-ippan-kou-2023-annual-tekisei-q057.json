@@ -1,0 +1,258 @@
+{
+  "question_id": "kokka-ippan-kou-2023-annual-tekisei-q057",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000010523.pdf#page=5",
+    "answer_url": "https://www.jinji.go.jp/content/000010523.pdf#page=10"
+  },
+  "original": {
+    "prompt": "会議室使用表の見本と抜粋の太枠内に相当する4欄を、同じ行・列どうしで比べ、異なる欄の数を選べ。",
+    "conditions": [
+      "【見本の表】\n｜A室｜B室｜C室｜D室｜E室\n月曜日｜総務｜技術｜営業｜人事｜企画\n火曜日｜企画｜総務｜法務｜営業｜広報\n水曜日｜広報｜営業｜企画｜経理｜人事\n木曜日｜法務｜技術｜人事｜経理｜企画\n金曜日｜広報｜経理｜企画｜総務｜技術\n\n【抜粋】\n｜C室｜D室\n水曜日｜企画｜経理\n木曜日｜企画｜総務"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1"
+      },
+      {
+        "label_official": "2",
+        "text": "2"
+      },
+      {
+        "label_official": "3",
+        "text": "3"
+      },
+      {
+        "label_official": "4",
+        "text": "4"
+      },
+      {
+        "label_official": "5",
+        "text": "0"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "見本と抜粋で異なる欄の数を1つ選んでください。",
+    "direction": "correct",
+    "selection": "count"
+  },
+  "segments": [
+    {
+      "id": "q57.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問57。会議室使用表の照合。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q57.prompt01",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "会議室使用表の見本と抜粋から取り出した4欄を、同じ行・列どうしで比べ、異なる欄の数を選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q57.condition02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "見本の表。列の見出し。エー室、ビー室、シー室、ディー室、イー室。月曜日。総務、技術、営業、人事、企画。火曜日。企画、総務、法務、営業、広報。水曜日。広報、営業、企画、経理、人事。木曜日。法務、技術、人事、経理、企画。金曜日。広報、経理、企画、総務、技術。抜粋。列の見出し。シー室、ディー室。水曜日。企画、経理。木曜日。企画、総務。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q57.choice03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1欄。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q57.choice04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。2欄。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q57.choice05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。3欄。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q57.choice06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。4欄。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q57.choice07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。0欄。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q57.ask08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "見本と抜粋で異なる欄の数を1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q57.reveal09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。2欄。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q57.reason10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は『2欄』という内容でした。同じ行の見出しと同じ列の見出しを持つ欄を比べます。水曜日のシー室は両方とも企画です。水曜日のディー室は両方とも経理です。木曜日のシー室は見本が人事、抜粋が企画です。木曜日のディー室は見本が経理、抜粋が総務です。異なる欄は2つです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q57.summary11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "見本と抜粋は、行と列の名前が一致する欄どうしを対応させます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q57.reason10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q57.reason10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "3",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q57.reason10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "4",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q57.reason10"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "0",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q57.reason10"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q57.reason10"
+      ],
+      "kind": "compare",
+      "title": "会議室使用表の照合",
+      "rows": [
+        [
+          "水曜日・C室",
+          "企画で一致"
+        ],
+        [
+          "水曜日・D室",
+          "経理で一致"
+        ],
+        [
+          "木曜日・C室",
+          "人事 → 企画"
+        ],
+        [
+          "木曜日・D室",
+          "経理 → 総務"
+        ]
+      ],
+      "progressive": true,
+      "caption": "会議室使用表の照合"
+    }
+  ]
+}

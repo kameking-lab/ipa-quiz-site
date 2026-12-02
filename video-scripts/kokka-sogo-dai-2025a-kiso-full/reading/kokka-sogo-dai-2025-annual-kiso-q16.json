@@ -1,0 +1,376 @@
+{
+  "question_id": "kokka-sogo-dai-2025-annual-kiso-q16",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016296.pdf",
+    "answer_url": "https://www.jinji.go.jp/content/000016296.pdf#page=39"
+  },
+  "original": {
+    "prompt": "AからEの5人の審査員が、アからカの6種類の菓子に対して評価を行い、それぞれの菓子に対して同順位とならないように順位を決めて得点を付けた。順位とそれに対応する得点は次のとおりである。 この結果を集計し、 5 人の審査員が付けた得点の合計得点が高いものから順に、総合順位を 1 位、 2 位、・・・、 6位と付けた。 しかし、評価が分かれた菓子があったので、得点方法の確認を行ったところ、1位: 1点、 2位: 2点、・・・、6位: 6点と、誤って得点を逆に付けている審査員がいることが分かった。 そこで、誤った得点を付けた審査員に、評価した菓子の順位は変更せずに、正しい方法で付け直した得点に修正してもらい、再度集計した。次のことが分かっているとき、確実にいえるのはどれか。 条件。得点を逆に付けていた審査員は 2 人で、そのうちの 1 人はCであった。 条件。Aと同じ得点を付けた菓子があった審査員は、修正前の集計では B だけで、修正後の集計ではCだけであった。 条件。BとDが付けた菓子イの得点は、修正前の集計では異なっていたが、修正後の集計では同じだった。 条件。修正後の集計における、総合順位・菓子・合計得点とEが付けた得点は、次のとおりである。",
+    "conditions": [
+      "正しい順位と点は、1位から順に6、5、4、3、2、1点です。",
+      "修正後の総合順位は1位がウ、2位がカ、3位がア、4位がエ、5位がイ、6位がオです。",
+      "合計得点は順位順に28、26、19、17、9、6点。イーの点は6、4、5、3、2、1点です。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "修正前の集計で、B とCの付けた得点が同じだった菓子は、イとエの 2 種類であった。"
+      },
+      {
+        "label_official": "2",
+        "text": "修正前の集計で、総合順位が 1 位であった菓子はカであり、その合計得点は 22 点であった。"
+      },
+      {
+        "label_official": "3",
+        "text": "修正前の集計で、AEがそれぞれ 3 点を付けた菓子は、エ、カの 2 種類のいずれかであった。"
+      },
+      {
+        "label_official": "4",
+        "text": "修正後の集計で、総合順位とDの決めた順位が同じだった菓子は、 3 種類であった。"
+      },
+      {
+        "label_official": "5",
+        "text": "CとEの付けた得点が同じだった菓子は、修正前の集計では 1 種類で、修正後の集計では 2 種類であった。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "採点の修正前後について、確実にいえることを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q16.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。菓子の順位と採点。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.figure_notice01",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q16.prompt02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーからイーの5人の審査員が、アからカの6種類の菓子に対して評価を行い、それぞれの菓子に対して同順位とならないように順位を決めて得点を付けた。順位とそれに対応する得点は次のとおりである。 この結果を集計し、 5 人の審査員が付けた得点の合計得点が高いものから順に、総合順位を 1 位、 2 位、、、 6位と付けた。 しかし、評価が分かれた菓子があったので、得点方法の確認を行ったところ、1位: 1点、 2位: 2点、、、6位: 6点と、誤って得点を逆に付けている審査員がいることが分かった。 そこで、誤った得点を付けた審査員に、評価した菓子の順位は変更せずに、正しい方法で付け直した得点に修正してもらい、再度集計した。次のことが分かっているとき、確実にいえるのはどれか。 条件。得点を逆に付けていた審査員は 2 人で、そのうちの 1 人はシーであった。 条件。エーと同じ得点を付けた菓子があった審査員は、修正前の集計では ビー だけで、修正後の集計ではシーだけであった。 条件。ビーとディーが付けた菓子イの得点は、修正前の集計では異なっていたが、修正後の集計では同じだった。 条件。修正後の集計における、総合順位、菓子、合計得点とイーが付けた得点は、次のとおりである。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.condition03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "正しい順位と点は、1位から順に6、5、4、3、2、1点です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.condition04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "修正後の総合順位は1位がウ、2位がカ、3位がア、4位がエ、5位がイ、6位がオです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.condition05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "合計得点は順位順に28、26、19、17、9、6点。イーの点は6、4、5、3、2、1点です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.figure_overview06",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "採点表と修正後の集計表が付いています。総合順位ごとに、菓子の記号、合計得点とイーが付けた得点を示します。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.choice07",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。修正前の集計で、ビー とシーの付けた得点が同じだった菓子は、イとエの 2 種類であった。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q16.choice08",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。修正前の集計で、総合順位が 1 位であった菓子はカであり、その合計得点は 22 点であった。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q16.choice09",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。修正前の集計で、AEがそれぞれ 3 点を付けた菓子は、エ、カの 2 種類のいずれかであった。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q16.choice10",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。修正後の集計で、総合順位とディーの決めた順位が同じだった菓子は、 3 種類であった。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q16.choice11",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。シーとイーの付けた得点が同じだった菓子は、修正前の集計では 1 種類で、修正後の集計では 2 種類であった。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q16.ask12",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "採点の修正前後について、確実にいえることを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.reveal13",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。シーとイーの付けた得点が同じだった菓子は、修正前の集計では 1 種類で、修正後の集計では 2 種類であった。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q16.reason14",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "使う条件は、採点は1〜6点、修正した審査員は2人です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q16.reason15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は『シーとイーの得点が一致した菓子は修正前1種類、修正後2種類』という内容でした。シーとイーの一致は修正前のエだけで、修正後はイとオである。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q16.reason16",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は『修正前にビーとシーの得点が一致した菓子はイとエの2種類』という内容でした。修正前のビーとシーの一致はイとオ。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q16.reason17",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は『修正前の総合1位はカで、合計22点』という内容でした。修正前のカの合計は18点。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q16.reason18",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は『全員が3点を付けた菓子はエ、カの2種類のいずれか』という内容でした。エに全員が3点を付けていれば合計は15点だが、修正後のエは17点である。カは26点。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q16.reason19",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は『修正後に総合順位とディーの順位が一致した菓子は3種類』という内容でした。ディーと総合順位の一致はウ、カ、ア、エ、イ、オの6種類。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q16.summary20",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "シーとイーの一致は修正前のエだけで、修正後はイとオである。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "修正前の集計で、B とCの付けた得点が同じだった菓子は、イとエの 2 種類であった。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q16.reason16"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "修正前の集計で、総合順位が 1 位であった菓子はカであり、その合計得点は 22 点であった。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q16.reason17"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "修正前の集計で、AEがそれぞれ 3 点を付けた菓子は、エ、カの 2 種類のいずれかであった。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q16.reason18"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "修正後の集計で、総合順位とDの決めた順位が同じだった菓子は、 3 種類であった。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q16.reason19"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "CとEの付けた得点が同じだった菓子は、修正前の集計では 1 種類で、修正後の集計では 2 種類であった。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q16.reason15"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/kokka-sogo-dai/2025-kiso/q16-1.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q16.reason14",
+        "q16.reason15"
+      ],
+      "kind": "calc",
+      "title": "菓子の順位と採点",
+      "rows": [
+        [
+          "修正後のC",
+          "5、6、3、4、2、1"
+        ],
+        [
+          "修正前のC",
+          "2、1、4、3、5、6"
+        ],
+        [
+          "Eの点",
+          "6、4、5、3、2、1"
+        ],
+        [
+          "CとEの一致",
+          "修正前1種類、修正後2種類"
+        ]
+      ],
+      "progressive": true,
+      "caption": "菓子の順位と採点",
+      "pinned_numbers": [
+        "採点は1〜6点",
+        "修正した審査員は2人"
+      ]
+    }
+  ]
+}

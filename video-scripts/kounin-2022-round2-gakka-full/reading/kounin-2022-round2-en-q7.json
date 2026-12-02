@@ -1,0 +1,313 @@
+{
+  "question_id": "kounin-2022-round2-en-q7",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mext.go.jp/content/20240520-mxt_syogai02-mext_000026003_14eigo.pdf#page=4",
+    "answer_url": "https://www.mext.go.jp/content/20221117-mxt_syogai02-mext_1411255_14eigo.pdf"
+  },
+  "original": {
+    "prompt": "対話文の空欄［7］に入る最も適当なものを選びなさい。",
+    "conditions": [
+      "(At home)",
+      "A:Mom, I need some colored paper for my art project.",
+      "B:Oh, I'm afraid  ［7］",
+      "A:Can we go to the arts and crafts store and buy some this afternoon?",
+      "B:Sure, no problem."
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "we bought a lot."
+      },
+      {
+        "label_official": "2",
+        "text": "we don't have any."
+      },
+      {
+        "label_official": "3",
+        "text": "you can draw on it."
+      },
+      {
+        "label_official": "4",
+        "text": "you won't like it."
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "対話文の空欄7に入る最も適当なものを、1つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q7.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。工作の材料。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.prompt01",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "対話文の空欄7に入る最も適当なものを選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.condition02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "At home。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.condition03",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "Aさん。Mom, I need some colored paper for my art project.",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.condition04",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "Bさん。Oh, I'm afraid  空欄7。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.condition05",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "Aさん。Can we go to the arts and crafts store and buy some this afternoon?",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.condition06",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "Bさん。Sure, no problem.",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.choice07",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。we bought a lot.",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q7.choice08",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。we don't have any.",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q7.choice09",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。you can draw on it.",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q7.choice10",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。you won't like it.",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q7.ask11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "対話文の空欄7に入る最も適当なものを、1つ選びなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.reveal12",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。we don't have any.",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q7.reason13",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "子どもが色紙を買いに行こうと言います。家に色紙がないので買う必要があります。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q7.reason14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は『色紙が1枚もない』という内容でした。色紙が一枚もないと伝えるので、手芸用品店に買いに行こうとする展開になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q7.reason15",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は『色紙をたくさん買った』という内容でした。大量に買ったという発言なら、さらに店に買いに行く必要性が示されません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q7.reason16",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は『その色紙に絵を描ける』という内容でした。色紙に絵を描けると言っても、これから色紙を買いに行く理由が分かりません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q7.reason17",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は『その色紙を気に入らない』という内容でした。色紙が気に入らないだろうと予想するだけでは、手元に色紙があるかどうかは伝わりません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q7.summary18",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "否定文の any は『1つもない』という意味を表せます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "we bought a lot.",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q7.reason15"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "we don't have any.",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q7.reason14"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "you can draw on it.",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q7.reason16"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "you won't like it.",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q7.reason17"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q7.reason13",
+        "q7.reason14"
+      ],
+      "kind": "compare",
+      "title": "工作の材料",
+      "rows": [
+        [
+          "場面",
+          "工作の材料"
+        ],
+        [
+          "会話のつながり",
+          "子どもが色紙を買いに行こうと言います。家に色紙がないので買う必要があります。"
+        ]
+      ],
+      "progressive": false,
+      "caption": "工作の材料"
+    }
+  ]
+}

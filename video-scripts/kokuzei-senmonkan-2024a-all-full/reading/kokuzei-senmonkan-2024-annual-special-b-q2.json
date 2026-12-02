@@ -1,0 +1,246 @@
+{
+  "question_id": "kokuzei-senmonkan-2024-annual-special-b-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000007526.pdf#page=2",
+    "answer_url": "https://www.jinji.go.jp/content/000007526.pdf#page=49"
+  },
+  "original": {
+    "prompt": "等式 mn−5m＋2n＝18 を満たす整数の組 (m,n) は全部でいくつあるか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "4個"
+      },
+      {
+        "label_official": "2",
+        "text": "6個"
+      },
+      {
+        "label_official": "3",
+        "text": "8個"
+      },
+      {
+        "label_official": "4",
+        "text": "10個"
+      },
+      {
+        "label_official": "5",
+        "text": "12個"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "2変数の整数解について、最も妥当なものを1つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q2.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。2変数の整数解。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.prompt01",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "等式 エム、エヌ、マイナス、5エム、プラス、2エヌ、イコール、18 を満たす整数の組、括弧、エム、エヌ、括弧終わり、は全部でいくつあるか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.choice02",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。4個。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q2.choice03",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。6個。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q2.choice04",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。8個。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q2.choice05",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。10個。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q2.choice06",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。12個。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q2.ask07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "2変数の整数解について、最も妥当なものを1つ選びなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.reveal08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。8個。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q2.reason09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "整数の積が決まっていれば、片方の整数をその数の約数から選べます。条件は、エム、エヌ、マイナス、5エム、プラス、2エヌ、イコール、18。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q2.reason10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は『8個』という内容でした。もとの式にマイナス10を足して、エム足す2とエヌ引く5の積を8にします。8の正の約数は1、2、4、8です。負の約数も4個あります。どの約数にももう一方の整数が1つ決まるため、8組です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q2.summary11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "組数。8。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "4個",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q2.reason10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "6個",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q2.reason10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "8個",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q2.reason10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "10個",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q2.reason10"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "12個",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q2.reason10"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q2.reason09",
+        "q2.reason10"
+      ],
+      "kind": "calc",
+      "title": "2変数の整数解",
+      "rows": [
+        [
+          "因数分解",
+          "(m+2)(n−5)=8"
+        ],
+        [
+          "約数",
+          "±1、±2、±4、±8"
+        ],
+        [
+          "組数",
+          "8"
+        ]
+      ],
+      "progressive": true,
+      "caption": "2変数の整数解",
+      "pinned_numbers": [
+        "mn−5m＋2n＝18"
+      ]
+    }
+  ]
+}

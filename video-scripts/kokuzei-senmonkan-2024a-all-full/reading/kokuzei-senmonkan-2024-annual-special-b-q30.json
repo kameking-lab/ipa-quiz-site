@@ -1,0 +1,244 @@
+{
+  "question_id": "kokuzei-senmonkan-2024-annual-special-b-q30",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000007526.pdf#page=17",
+    "answer_url": "https://www.jinji.go.jp/content/000007526.pdf#page=49"
+  },
+  "original": {
+    "prompt": "あるショッピングモールにおける和菓子Aの 1日の販売個数は、平均 80 個、標準偏差 15 個の正規分布に従うものとする。95％ 以上の確率で品切れを起こさないようにするために、 1日の初めに準備しておく和菓子Aの最低個数として最も妥当なのはどれか。 ただし、 1日に販売する和菓子Aは、全てその日の初めに準備するものとする。また、標準正規分布の上側 5％ 点は 1.64、上側 2.5％ 点は 1.96 とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "100"
+      },
+      {
+        "label_official": "2",
+        "text": "105"
+      },
+      {
+        "label_official": "3",
+        "text": "110"
+      },
+      {
+        "label_official": "4",
+        "text": "115"
+      },
+      {
+        "label_official": "5",
+        "text": "120"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "販売数と品切れの確率について、最も妥当なものを1つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q30.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問30。販売数と品切れの確率。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.prompt01",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "あるショッピングモールにおける和菓子エーの 1日の販売個数は、平均 80 個、標準偏差 15 個の正規分布に従うものとする。95、パーセント、以上の確率で品切れを起こさないようにするために、1日の初めに準備しておく和菓子エーの最低個数として最も妥当なのはどれか。 ただし、1日に販売する和菓子エーは、全てその日の初めに準備するものとする。また、標準正規分布の上側 5、パーセント、点は 1.64、上側 2.5、パーセント、点は 1.96 とする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.choice02",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。100。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q30.choice03",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。105。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q30.choice04",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。110。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q30.choice05",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。115。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q30.choice06",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。120。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q30.ask07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "販売数と品切れの確率について、最も妥当なものを1つ選びなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.reveal08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。105。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q30.reason09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "平均と標準偏差が分かると、正規分布のどこに95パーセントが入るかを計算できます。多い側の5パーセントだけを除きます。条件は、平均80個。標準偏差15個。上側5、パーセント、点1.64。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q30.reason10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は『105』という内容でした。平均80個に、標準偏差15個の1.64倍を足します。80足す24.6で104.6個です。個数は整数なので、必要な最小個数は105個です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q30.summary11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "整数に切上げ。105個。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "100",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q30.reason10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "105",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q30.reason10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "110",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q30.reason10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "115",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q30.reason10"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "120",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q30.reason10"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q30.reason09",
+        "q30.reason10"
+      ],
+      "kind": "calc",
+      "title": "販売数と品切れの確率",
+      "rows": [
+        [
+          "境界",
+          "80+1.64×15=104.6個"
+        ],
+        [
+          "整数に切上げ",
+          "105個"
+        ]
+      ],
+      "progressive": false,
+      "caption": "販売数と品切れの確率",
+      "pinned_numbers": [
+        "平均80個",
+        "標準偏差15個",
+        "上側5%点1.64"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,305 @@
+{
+  "question_id": "kokka-sogo-kyoyo-2023-autumn-kiso-i-q21",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000010518.pdf#page=31",
+    "answer_url": "https://www.jinji.go.jp/content/000010518.pdf#page=35"
+  },
+  "original": {
+    "prompt": "A、B、Cの3チームが、以下のルールに従って試合を行う。",
+    "conditions": [
+      "〈ルール〉\n・試合では、3チームが同時に対戦し、1チームのみが勝利する。\n・敗北した2チームは、勝利したチームの人数と同じ人数のメンバーがそれぞれのチームから抜け、勝利したチームに加わる。",
+      "いま、3試合が行われた結果、次のことが分かっているとき、1試合目開始時点でのAチームの人数は何人か。ただし、試合に負けたチームの人数は、そのチームからメンバーが抜ける前の時点で、常に勝利したチームの人数よりも多かった。",
+      "○ 1試合目はAチームが勝利し、3試合目はCチームが勝利した。\n○ Cチームの人数は、1試合目開始時点で250人であり、3試合目終了時にメンバーが加わった時点で30人であった。\n○ Aチームの人数は1試合目開始時点で100人以上であり、3試合目終了時にメンバーが抜けた時点でのAチームの人数はBチームの人数よりも50人少なかった。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "100人"
+      },
+      {
+        "label_official": "2",
+        "text": "110人"
+      },
+      {
+        "label_official": "3",
+        "text": "120人"
+      },
+      {
+        "label_official": "4",
+        "text": "130人"
+      },
+      {
+        "label_official": "5",
+        "text": "140人"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "1試合目開始時点でのエーチームの人数を1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q21.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。チームの人数の変化。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.prompt01",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エー、ビー、シーの3チームが、以下のルールに従って試合を行う。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.condition02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ルール、。、試合では、3チームが同時に対戦し、1チームのみが勝利する。、敗北した2チームは、勝利したチームの人数と同じ人数のメンバーがそれぞれのチームから抜け、勝利したチームに加わる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.condition03",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "いま、3試合が行われた結果、次のことが分かっているとき、1試合目開始時点でのエーチームの人数は何人か。ただし、試合に負けたチームの人数は、そのチームからメンバーが抜ける前の時点で、常に勝利したチームの人数よりも多かった。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.condition04",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "条件。1試合目はエーチームが勝利し、3試合目はシーチームが勝利した。条件。シーチームの人数は、1試合目開始時点で250人であり、3試合目終了時にメンバーが加わった時点で30人であった。条件。エーチームの人数は1試合目開始時点で100人以上であり、3試合目終了時にメンバーが抜けた時点でのエーチームの人数はビーチームの人数よりも50人少なかった。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.choice05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。100人。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q21.choice06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。110人。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q21.choice07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。120人。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q21.choice08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。130人。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q21.choice09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。140人。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q21.ask10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "1試合目開始時点でのエーチームの人数を1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.reveal11",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。130人。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q21.reason12",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "3試合で、シーチームは初め250人、最後に30人です。最後のビーチームはエーチームより50人多くなりました。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q21.reason13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は『130人』という内容でした。勝ったチームは元の人数の3倍になります。最後に勝ったシーは直前に10人です。2試合目の勝者はビーで、最初のビーは250から10を引いた240人です。最初のエーをエー人とすると、最後の前のビーは240引くエーの3倍、エーは4エー引く240人です。その差50人を使うと、最初のエーは130人です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q21.summary14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "その差50人を使うと、最初のエーは130人です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "100人",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q21.reason13"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "110人",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q21.reason13"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "120人",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q21.reason13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "130人",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q21.reason13"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "140人",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q21.reason13"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q21.reason12",
+        "q21.reason13"
+      ],
+      "kind": "calc",
+      "title": "チームの人数の変化",
+      "rows": [
+        [
+          "3試合目の直前のC",
+          "30 ÷ 3 ＝ 10人"
+        ],
+        [
+          "当初のB",
+          "250 − 10 ＝ 240人"
+        ],
+        [
+          "Aの初期人数をa",
+          "3(240 − a) − (4a − 240) ＝ 50"
+        ],
+        [
+          "初めのA",
+          "a＝130人"
+        ]
+      ],
+      "progressive": true,
+      "caption": "チームの人数の変化",
+      "pinned_numbers": [
+        "3試合",
+        "Cの初回250人",
+        "Cの最終30人",
+        "最終のBとAの差50人"
+      ]
+    }
+  ]
+}

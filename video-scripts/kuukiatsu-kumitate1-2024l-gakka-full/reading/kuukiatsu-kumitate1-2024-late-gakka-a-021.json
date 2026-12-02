@@ -1,0 +1,178 @@
+{
+  "question_id": "kuukiatsu-kumitate1-2024-late-gakka-a-021",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B23-%E7%A9%BA%E6%B0%97%E5%9C%A7%E8%A3%85%E7%BD%AE%E7%B5%84%E7%AB%8B%E3%81%A6%EF%BC%88%E7%A9%BA%E6%B0%97%E5%9C%A7%E8%A3%85%E7%BD%AE%E7%B5%84%E7%AB%8B%E3%81%A6%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B23-%E7%A9%BA%E6%B0%97%E5%9C%A7%E8%A3%85%E7%BD%AE%E7%B5%84%E7%AB%8B%E3%81%A6%EF%BC%88%E7%A9%BA%E6%B0%97%E5%9C%A7%E8%A3%85%E7%BD%AE%E7%B5%84%E7%AB%8B%E3%81%A6%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "実効値200Vの正弦波交流電圧の最大値は、約283Vである。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "「交流電圧の最大値」の記述は正しいですか。まるか、ばつを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q21.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。交流電圧の最大値。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.prompt01",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "実効値200ボルトの正弦波交流電圧の最大値は、約283ボルトである。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.choice02",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q21.choice03",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q21.ask04",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "「交流電圧の最大値」の記述は正しいですか。まるか、ばつを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.reveal05",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。正しいです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q21.reason06",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は正弦波の実効値が200ボルトです。実効値は、同じ抵抗で同じ熱を出す直流に置き換えた値です。正弦波では実効値にルート2をかけます。最大値は約282.8ボルトです。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q21.reason07",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "『実効値200ボルトの正弦波交流電圧の最大値は、約283ボルトである』という記述でした。小数を丸めると283ボルトです。記述の最大値と一致します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q21.summary08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "正弦波の実効値から最大値へ戻すにはルート2をかけます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "正しい（○）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q21.reason07"
+      ]
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "誤り（×）",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q21.reason07"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "×",
+      "meaning": "かける",
+      "reading": "かける"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q21.reason06",
+        "q21.reason07"
+      ],
+      "kind": "calc",
+      "title": "交流電圧の最大値",
+      "rows": [
+        [
+          "実効値",
+          "200 V"
+        ],
+        [
+          "最大値",
+          "200 × √2 ≒ 282.8 V"
+        ]
+      ],
+      "progressive": false,
+      "caption": "交流電圧の最大値",
+      "pinned_numbers": [
+        "200 V"
+      ]
+    }
+  ]
+}
