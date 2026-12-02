@@ -1,0 +1,270 @@
+{
+  "question_id": "pm-2024a-am1-q7",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf"
+  },
+  "title": "問7。コンパイラの処理順。",
+  "original": {
+    "prompt": "手続型言語のコンパイラがコード生成までに行う処理のうち、最後に行うものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "意味解析"
+      },
+      {
+        "label_official": "イ",
+        "text": "構文解析"
+      },
+      {
+        "label_official": "ウ",
+        "text": "最適化"
+      },
+      {
+        "label_official": "エ",
+        "text": "字句解析"
+      }
+    ],
+    "answer_official_label": "ウ",
+    "question_official_label": "7"
+  },
+  "ask": {
+    "text": "コンパイラのコード生成までの処理で、選択肢のうち最後に行うものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q7.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。コンパイラの処理順。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "手続型言語のコンパイラがコード生成までに行う処理のうち、最後に行うものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.choice1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。意味解析。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q7.choice2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。構文解析。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q7.choice3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。最適化。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q7.choice4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。字句解析。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q7.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "コンパイラのコード生成までの処理で、選択肢のうち最後に行うものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解は、ウ。処理の最適化。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q7.axis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "文字列を単語に分け、構造と意味を解析してからコードを整える。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q7.reason3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。要点は、処理の最適化。解析結果を用いて処理を効率化し、コード生成に渡す。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q7.reason1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。要点は、意味の検査。型などの検査は最適化の前に行う。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q7.reason2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。要点は、文法構造の解析。単語列の文法構造を調べてから意味を検査する。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q7.reason4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ。要点は、単語への分割。文字列からトークンを得る最初の処理。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q7.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "字句、構文、意味、最適化の順にたどる。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "意味解析",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q7.reason1"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "構文解析",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q7.reason2"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "最適化",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q7.reason3"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "字句解析",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q7.reason4"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "コード生成までの順序",
+      "rows": [
+        [
+          "字句解析",
+          "文字から単語へ"
+        ],
+        [
+          "構文解析",
+          "単語から文の構造へ"
+        ],
+        [
+          "意味解析",
+          "型や名前を検査"
+        ],
+        [
+          "最適化",
+          "解析後の処理を効率化"
+        ]
+      ],
+      "caption": "選択肢にある処理では最適化が最後。",
+      "after_segment": [
+        "q7.axis",
+        "q7.reason3",
+        "q7.reason1",
+        "q7.reason2",
+        "q7.reason4",
+        "q7.summary"
+      ],
+      "progressive": false
+    }
+  ]
+}

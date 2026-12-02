@@ -1,0 +1,287 @@
+{
+  "question_id": "pm-2024a-am1-q4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf"
+  },
+  "title": "問4。実効メモリアクセス時間。",
+  "original": {
+    "prompt": "キャッシュメモリのアクセス時間が主記憶のアクセス時間の1/30で、ヒット率が95%のとき、実効メモリアクセス時間は、主記憶のアクセス時間の約何倍になるか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "0.03"
+      },
+      {
+        "label_official": "イ",
+        "text": "0.08"
+      },
+      {
+        "label_official": "ウ",
+        "text": "0.37"
+      },
+      {
+        "label_official": "エ",
+        "text": "0.95"
+      }
+    ],
+    "answer_official_label": "イ",
+    "question_official_label": "4"
+  },
+  "ask": {
+    "text": "ヒット率95％でキャッシュの時間が主記憶の30分の1なら、実効時間は主記憶の約何倍か。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q4.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。実効メモリアクセス時間。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "キャッシュメモリのアクセス時間が主記憶のアクセス時間の1割る30で、ヒット率が95パーセントのとき、実効メモリアクセス時間は、主記憶のアクセス時間の約何倍になるか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.choice1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。0.03。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q4.choice2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。0.08。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q4.choice3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。0.37。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q4.choice4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。0.95。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q4.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ヒット率95パーセントでキャッシュの時間が主記憶の30分の1なら、実効時間は主記憶の約何倍か。1つ選んでください。",
+      "transform_codes": [
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解は、イ。約0.08倍。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q4.axis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "ヒット時とミス時の時間を、それぞれの確率で重み付けする。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q4.reason2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。要点は、約0.08倍。重み付きの和は約0.0817となる。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q4.reason1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。要点は、約0.03倍。キャッシュだけの時間1割る30に近く、ミスの分が抜ける。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q4.reason3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。要点は、約0.37倍。ミスは5パーセントなので加算する主記憶の寄与は0.05。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q4.reason4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ。要点は、約0.95倍。0.95はヒットする確率で、平均時間の比ではない。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q4.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "主記憶を1にそろえ、0.95割る30足す0.05掛ける1を計算する。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "0.03",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q4.reason1"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "0.08",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q4.reason2"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "0.37",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q4.reason3"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "0.95",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q4.reason4"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "パーセントの単位",
+      "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "主記憶を1とした平均時間",
+      "rows": [
+        [
+          "ヒット分",
+          "0.95×（1÷30）"
+        ],
+        [
+          "ミス分",
+          "0.05×1"
+        ],
+        [
+          "合計",
+          "約0.0817"
+        ]
+      ],
+      "caption": "2つの寄与を足して約0.08倍。",
+      "pinned_numbers": [
+        [
+          "ヒット率",
+          "95％"
+        ],
+        [
+          "キャッシュ時間",
+          "主記憶の1/30"
+        ],
+        [
+          "ミス率",
+          "5％"
+        ]
+      ],
+      "after_segment": [
+        "q4.axis",
+        "q4.reason2",
+        "q4.reason1",
+        "q4.reason3",
+        "q4.reason4",
+        "q4.summary"
+      ],
+      "progressive": false
+    }
+  ]
+}

@@ -1,0 +1,375 @@
+{
+  "question_id": "pm-2024a-am2-q5",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_pm_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_pm_am2_ans.pdf"
+  },
+  "title": "問5。作業の最遅開始。",
+  "original": {
+    "prompt": "あるプロジェクトの作業が図のとおり計画されているとき、最短日数で終了するためには、作業Hはプロジェクトの開始から遅くとも何日経過した後に開始しなければならないか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "12"
+      },
+      {
+        "label_official": "イ",
+        "text": "14"
+      },
+      {
+        "label_official": "ウ",
+        "text": "18"
+      },
+      {
+        "label_official": "エ",
+        "text": "21"
+      }
+    ],
+    "answer_official_label": "エ",
+    "question_official_label": "5"
+  },
+  "ask": {
+    "text": "最短工期を守るには、作業Hを開始から遅くとも何日後に始める必要があるか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q5.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。作業の最遅開始。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.fig-notice",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q5.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "あるプロジェクトの作業が、これから読む図の条件で計画されています。最短日数で終えるには、作業エイチはプロジェクトの開始から遅くとも何日経過した後に開始しなければならないのですか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.fig-overview",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "開始からエーの8日、ビーの5日、シーの12日に分岐します。エーからエフの8日で終了する経路があります。エーの後のディーは10日、ビーの後のイーは9日で、ディーとイーの合流後、ジーの12日で終了します。この合流点から所要ゼロ日のダミー作業がシーの終点につながり、その後エイチの5日、アイの4日で終了します。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.choice1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。12。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q5.choice2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。14。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q5.choice3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。18。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q5.choice4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。21。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q5.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "最短工期を守るには、作業エイチを開始から遅くとも何日後に始める必要があるか。1つ選んでください。",
+      "transform_codes": [
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.reveal",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解は、エ。21日後。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q5.axis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "最遅開始は終了期限から後続作業と自分の所要時間を引く。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q5.reason4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ。要点は、21日後。エー、ディー、ジーで30日。30から4から5は21日後までエイチの開始を待てる。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q5.reason1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。要点は、12日後。シーだけが終わった時点で、エイチの先行条件がそろっていない。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q5.reason2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。要点は、14日後。ビーとイーが終わってもエーとディーの完了を待つ。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q5.reason3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。要点は、18日後。18日はエイチを最も早く始められる時刻。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q5.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "まず最長経路で全体の工期を決め、その終点から逆算する。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "12",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q5.reason1"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "14",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q5.reason2"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "18",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q5.reason3"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "21",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q5.reason4"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "設問に登場するラベルまたは変数",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "設問に登場するラベルまたは変数",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "設問に登場するラベルまたは変数",
+      "reading": "シー"
+    },
+    {
+      "literal": "F",
+      "meaning": "設問に登場するラベルまたは変数",
+      "reading": "エフ"
+    },
+    {
+      "literal": "D",
+      "meaning": "設問に登場するラベルまたは変数",
+      "reading": "ディー"
+    },
+    {
+      "literal": "E",
+      "meaning": "設問に登場するラベルまたは変数",
+      "reading": "イー"
+    },
+    {
+      "literal": "G",
+      "meaning": "設問に登場するラベルまたは変数",
+      "reading": "ジー"
+    },
+    {
+      "literal": "H",
+      "meaning": "設問に登場するラベルまたは変数",
+      "reading": "エイチ"
+    },
+    {
+      "literal": "I",
+      "meaning": "設問に登場するラベルまたは変数",
+      "reading": "アイ"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "imageUrls": [
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/cx/old32-20261201/video-scripts/pm-2024a-all-full/figures/pm-2024a-am2-q5.png"
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/pm-2024a-am2-q5.png",
+      "imageUrls": [
+        "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/cx/old32-20261201/video-scripts/pm-2024a-all-full/figures/pm-2024a-am2-q5.png"
+      ],
+      "source_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_pm_am2_qs.pdf#page=5"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "終点からの逆算",
+      "rows": [
+        [
+          "最長経路A・D・G",
+          "8＋10＋12で30日"
+        ],
+        [
+          "Hから終了まで",
+          "5＋4で9日"
+        ],
+        [
+          "Hの最遅開始",
+          "30－9で21日後"
+        ]
+      ],
+      "caption": "Hの開始可能範囲は18日後から21日後。",
+      "pinned_numbers": [
+        [
+          "A",
+          "8日"
+        ],
+        [
+          "D",
+          "10日"
+        ],
+        [
+          "G",
+          "12日"
+        ],
+        [
+          "H",
+          "5日"
+        ],
+        [
+          "I",
+          "4日"
+        ]
+      ],
+      "after_segment": [
+        "q5.axis",
+        "q5.reason4",
+        "q5.reason1",
+        "q5.reason2",
+        "q5.reason3",
+        "q5.summary"
+      ],
+      "progressive": false
+    }
+  ]
+}

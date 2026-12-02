@@ -1,0 +1,276 @@
+{
+  "question_id": "pm-2024a-am2-q9",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_pm_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_pm_am2_ans.pdf"
+  },
+  "title": "問9。開発規模と生産性。",
+  "original": {
+    "prompt": "あるソフトウェア開発部門では、開発工数E（人月）と開発規模L（kステップ）との関係を、E＝5.2L^0.98としている。L＝10としたときの生産性（kステップ/人月）は、およそ幾らか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "0.2"
+      },
+      {
+        "label_official": "イ",
+        "text": "0.5"
+      },
+      {
+        "label_official": "ウ",
+        "text": "1.9"
+      },
+      {
+        "label_official": "エ",
+        "text": "5.2"
+      }
+    ],
+    "answer_official_label": "ア",
+    "question_official_label": "9"
+  },
+  "ask": {
+    "text": "開発規模が10キロステップのとき、1人月当たりの生産性はおよそ何キロステップか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q9.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。開発規模と生産性。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "あるソフトウェア開発部門では、開発工数イーを人月、開発規模エルをキロステップで表し、工数イーは、5.2掛ける、エルの0.98乗としています。エルが10のとき、生産性は1人月当たりおよそ何キロステップですか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.choice1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。0.2。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q9.choice2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。0.5。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q9.choice3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。1.9。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q9.choice4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。5.2。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q9.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "開発規模が10キロステップのとき、1人月当たりの生産性はおよそ何キロステップか。1つ選んでください。",
+      "transform_codes": [
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.reveal",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解は、ア。0.2。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q9.axis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "生産性は成果量を工数で割った値。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q9.reason1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。要点は、0.2。10割る、5.2掛ける10の0.98乗、は約0.20キロステップ毎人月。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q9.reason2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。要点は、0.5。0.5なら10キロステップに20人月となり、式の約49.7人月に合わない。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q9.reason3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。要点は、1.9。1.9なら工数は約5.3人月で、計算結果より小さい。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q9.reason4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ。要点は、5.2。5.2は工数式の係数であり、生産性そのものではない。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q9.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "指数を含む工数式に規模を代入してから、規模割る工数を計算する。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "0.2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q9.reason1"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "0.5",
+      "error_span": "0.5",
+      "reason_mode": "brief",
+      "covered_by": [
+        "q9.reason2"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "1.9",
+      "error_span": "1.9",
+      "reason_mode": "brief",
+      "covered_by": [
+        "q9.reason3"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "5.2",
+      "error_span": "5.2",
+      "reason_mode": "brief",
+      "covered_by": [
+        "q9.reason4"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "規模を工数で割る",
+      "rows": [
+        [
+          "開発工数",
+          "5.2×10の0.98乗で約49.66人月"
+        ],
+        [
+          "生産性",
+          "10÷49.66で約0.20キロステップ毎人月"
+        ]
+      ],
+      "caption": "工数と生産性は単位が違う。",
+      "pinned_numbers": [
+        [
+          "開発規模L",
+          "10キロステップ"
+        ],
+        [
+          "係数",
+          "5.2"
+        ],
+        [
+          "指数",
+          "0.98"
+        ]
+      ],
+      "after_segment": [
+        "q9.axis",
+        "q9.reason1",
+        "q9.reason2",
+        "q9.reason3",
+        "q9.reason4",
+        "q9.summary"
+      ],
+      "progressive": false
+    }
+  ]
+}

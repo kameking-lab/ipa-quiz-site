@@ -1,0 +1,277 @@
+{
+  "question_id": "pm-2024a-am1-q17",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf"
+  },
+  "title": "問17。使用性の評価。",
+  "original": {
+    "prompt": "ソフトウェアの使用性を評価する指標の目標設定の例として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "ソフトウェアに障害が発生してから1時間以内に、利用者が使用できること"
+      },
+      {
+        "label_official": "イ",
+        "text": "ソフトウェアの使用方法を、利用者が1時間以内に習得できること"
+      },
+      {
+        "label_official": "ウ",
+        "text": "利用者から要望のある機能の改善を、1週間以内に完了すること"
+      },
+      {
+        "label_official": "エ",
+        "text": "利用者の使用したい機能が、100%提供できていること"
+      }
+    ],
+    "answer_official_label": "イ",
+    "question_official_label": "17"
+  },
+  "ask": {
+    "text": "ソフトウェアの使用性を測る目標として適切なものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q17.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。使用性の評価。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ソフトウェアの使用性を評価する指標の目標設定の例として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.choice1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。ソフトウェアに障害が発生してから1時間以内に、利用者が使用できること。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q17.choice2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ソフトウェアの使用方法を、利用者が1時間以内に習得できること。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q17.choice3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。利用者から要望のある機能の改善を、1週間以内に完了すること。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q17.choice4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。利用者の使用したい機能が、100パーセント提供できていること。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q17.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ソフトウェアの使用性を測る目標として適切なものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解は、イ。操作を習得。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q17.axis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "使用性には利用者の操作の覚えやすさが含まれる。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q17.reason2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。要点は、操作を習得。利用者が操作を覚えるまでの時間は学習しやすさを測る。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q17.reason1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。要点は、障害から復旧。復旧に要する時間は信頼性に関係する。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q17.reason3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。要点は、機能改善を完了。変更に要する期間は主に保守性の指標。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q17.reason4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ。要点は、機能の充足。要望した機能がそろう割合は機能適合性に関係する。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q17.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "時間を測るときは、誰が何をする時間かを区別する。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "ソフトウェアに障害が発生してから1時間以内に、利用者が使用できること",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q17.reason1"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "ソフトウェアの使用方法を、利用者が1時間以内に習得できること",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q17.reason2"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "利用者から要望のある機能の改善を、1週間以内に完了すること",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q17.reason3"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "利用者の使用したい機能が、100%提供できていること",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q17.reason4"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "パーセントの単位",
+      "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "目標が測る品質",
+      "rows": [
+        [
+          "使い方を覚える時間",
+          "使用性"
+        ],
+        [
+          "障害から戻る時間",
+          "信頼性"
+        ],
+        [
+          "改修に要する時間",
+          "保守性"
+        ],
+        [
+          "要求機能の充足",
+          "機能適合性"
+        ]
+      ],
+      "caption": "「1時間以内」が何の時間かを読む。",
+      "after_segment": [
+        "q17.axis",
+        "q17.reason2",
+        "q17.reason1",
+        "q17.reason3",
+        "q17.reason4",
+        "q17.summary"
+      ],
+      "progressive": false
+    }
+  ]
+}

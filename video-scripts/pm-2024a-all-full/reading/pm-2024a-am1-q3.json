@@ -1,0 +1,308 @@
+{
+  "question_id": "pm-2024a-am1-q3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf"
+  },
+  "title": "問3。ハッシュ値の衝突。",
+  "original": {
+    "prompt": "自然数をキーとするデータを、ハッシュ表を用いて管理する。キーxのハッシュ関数h(x)を h(x) = x mod n とすると、任意のキーaとbが衝突する条件はどれか。ここで、nはハッシュ表の大きさであり、x mod nはxをnで割った余りを表す。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "a+bがnの倍数"
+      },
+      {
+        "label_official": "イ",
+        "text": "a-bがnの倍数"
+      },
+      {
+        "label_official": "ウ",
+        "text": "nがa+bの倍数"
+      },
+      {
+        "label_official": "エ",
+        "text": "nがa-bの倍数"
+      }
+    ],
+    "answer_official_label": "イ",
+    "question_official_label": "3"
+  },
+  "ask": {
+    "text": "nで割った余りを使うハッシュ表で、異なるキーaとbが衝突する条件はどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q3.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。ハッシュ値の衝突。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "自然数をキーとするデータを、ハッシュ表を用いて管理する。キーエックスのハッシュ関数エイチ、エックス、をエイチ、エックス、はエックスもっどエヌとすると、任意のキーエーとビーが衝突する条件はどれか。ここで、エヌはハッシュ表の大きさであり、エックスもっどエヌはエックスをエヌで割った余りを表す。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.choice1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。エーとビーの和がエヌの倍数。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q3.choice2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。エーからビーを引いた差がエヌの倍数。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q3.choice3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。エヌがエーとビーの和の倍数。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q3.choice4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。エヌが、エーからビーを引いた差の倍数。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q3.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エヌで割った余りを使うハッシュ表で、異なるキーエーとビーが衝突する条件はどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解は、イ。差がエヌの倍数。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q3.axis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "衝突とは異なるキーから同じ格納位置が得られること。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q3.reason2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。要点は、差がエヌの倍数。エーとビーから同じ余りを除くと、差はエヌの整数倍になる。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q3.reason1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。要点は、和がエヌの倍数。和が割り切れても個々の余りは異なり得る。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q3.reason3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。要点は、エヌが和の倍数。割られる側が逆で、余りの一致を表さない。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q3.reason4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ。要点は、エヌが差の倍数。差がエヌを割り切ることは、差をエヌで割り切れる条件ではない。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q3.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "二つの数の余りが等しいとき、その差は除数で割り切れる。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "a+bがnの倍数",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q3.reason1"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "a-bがnの倍数",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q3.reason2"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "nがa+bの倍数",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q3.reason3"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "nがa-bの倍数",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q3.reason4"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mod",
+      "meaning": "左側の値を右側の値で割った余り",
+      "reading": "もっど"
+    },
+    {
+      "literal": "x",
+      "meaning": "設問に登場するラベルまたは変数",
+      "reading": "エックス"
+    },
+    {
+      "literal": "h",
+      "meaning": "設問に登場するラベルまたは変数",
+      "reading": "エイチ"
+    },
+    {
+      "literal": "n",
+      "meaning": "設問に登場するラベルまたは変数",
+      "reading": "エヌ"
+    },
+    {
+      "literal": "a",
+      "meaning": "設問に登場するラベルまたは変数",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "設問に登場するラベルまたは変数",
+      "reading": "ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "5で割った余りの例",
+      "rows": [
+        [
+          "キー7",
+          "余り2"
+        ],
+        [
+          "キー12",
+          "余り2"
+        ],
+        [
+          "差",
+          "12－7は5"
+        ]
+      ],
+      "caption": "同じ余りになるキーの差は5の倍数。",
+      "pinned_numbers": [
+        [
+          "除数",
+          "5"
+        ],
+        [
+          "余り",
+          "2"
+        ]
+      ],
+      "after_segment": [
+        "q3.axis",
+        "q3.reason2",
+        "q3.reason1",
+        "q3.reason3",
+        "q3.reason4",
+        "q3.summary"
+      ],
+      "progressive": false
+    }
+  ]
+}

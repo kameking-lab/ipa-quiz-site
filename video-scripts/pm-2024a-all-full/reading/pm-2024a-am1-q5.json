@@ -1,0 +1,282 @@
+{
+  "question_id": "pm-2024a-am1-q5",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf"
+  },
+  "title": "問5。サーバ障害時の継続性。",
+  "original": {
+    "prompt": "Webアプリケーションサーバの信頼性に関する記述のうち、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "コールドスタンバイ構成で稼働しているサーバに障害が発生した場合、サービスは中断しないが、トランザクションは継続できない。"
+      },
+      {
+        "label_official": "イ",
+        "text": "コールドスタンバイ構成で稼働しているサーバに障害が発生した場合、サービスは中断するが、トランザクションは継続できる。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "セッションを共有しないクラスタ構成で1台のサーバに障害が発生した場合、サービスは継続できないが、トランザクションは継続できる。"
+      },
+      {
+        "label_official": "エ",
+        "text": "セッションを共有するクラスタ構成で1台のサーバに障害が発生した場合、サービス及びトランザクションは継続できる。"
+      }
+    ],
+    "answer_official_label": "エ",
+    "question_official_label": "5"
+  },
+  "ask": {
+    "text": "Webアプリケーションサーバの障害後のサービスと処理の継続性を正しく述べたものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q5.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。サーバ障害時の継続性。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ダブリューイービーアプリケーションサーバの信頼性に関する記述のうち、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.choice1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。コールドスタンバイ構成で稼働しているサーバに障害が発生した場合、サービスは中断しないが、トランザクションは継続できない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q5.choice2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。コールドスタンバイ構成で稼働しているサーバに障害が発生した場合、サービスは中断するが、トランザクションは継続できる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q5.choice3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。セッションを共有しないクラスタ構成で1台のサーバに障害が発生した場合、サービスは継続できないが、トランザクションは継続できる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q5.choice4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。セッションを共有するクラスタ構成で1台のサーバに障害が発生した場合、サービス及びトランザクションは継続できる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q5.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ダブリューイービーアプリケーションサーバの障害後のサービスと処理の継続性を正しく述べたものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.reveal",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解は、エ。状態共有で引継ぎ。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q5.axis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "セッションには利用者が続けて行う処理の状態が入る。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q5.reason4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ。要点は、状態共有で引継ぎ。設問の構成では残存サーバがサービスとセッション状態を引き継げる。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q5.reason1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。要点は、待機機で中断なし。コールドスタンバイは待機機の起動、切替えに時間を要する。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q5.reason2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。要点は、待機機で取引継続。停止したサーバの処理状態まで引き継げる構成ではない。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q5.reason3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。要点は、状態非共有で取引継続。他機でサービスを続けられても、共有していない状態は引き継げない。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q5.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "待機機の起動時間と、処理状態を引き継げるかを別々に見る。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "コールドスタンバイ構成で稼働しているサーバに障害が発生した場合、サービスは中断しないが、トランザクションは継続できない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q5.reason1"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "コールドスタンバイ構成で稼働しているサーバに障害が発生した場合、サービスは中断するが、トランザクションは継続できる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q5.reason2"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "セッションを共有しないクラスタ構成で1台のサーバに障害が発生した場合、サービスは継続できないが、トランザクションは継続できる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q5.reason3"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "セッションを共有するクラスタ構成で1台のサーバに障害が発生した場合、サービス及びトランザクションは継続できる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q5.reason4"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Web",
+      "meaning": "本文または選択肢に記載された用語の表記",
+      "reading": "ダブリューイービー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "サーバ障害時の継続性",
+      "rows": [
+        [
+          "ア",
+          "待機機で中断なし"
+        ],
+        [
+          "イ",
+          "待機機で取引継続"
+        ],
+        [
+          "ウ",
+          "状態非共有で取引継続"
+        ],
+        [
+          "エ",
+          "状態共有で引継ぎ"
+        ]
+      ],
+      "caption": "待機機の起動時間と、処理状態を引き継げるかを別々に見る。",
+      "after_segment": [
+        "q5.axis",
+        "q5.reason4",
+        "q5.reason1",
+        "q5.reason2",
+        "q5.reason3",
+        "q5.summary"
+      ],
+      "active": {
+        "q5.reason1": 0,
+        "q5.reason2": 1,
+        "q5.reason3": 2,
+        "q5.reason4": 3
+      }
+    }
+  ]
+}

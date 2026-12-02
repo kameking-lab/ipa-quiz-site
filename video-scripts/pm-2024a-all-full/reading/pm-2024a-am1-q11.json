@@ -1,0 +1,297 @@
+{
+  "question_id": "pm-2024a-am1-q11",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf"
+  },
+  "title": "問11。DNSの名前解決。",
+  "original": {
+    "prompt": "DNSに関する記述のうち、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "DNSサーバのホスト名を登録するレコードをMXレコードという。"
+      },
+      {
+        "label_official": "イ",
+        "text": "DNSサーバに問い合わせを行うソフトウェアをレゾリューションという。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "IPアドレスに対応するホスト名を調べることを逆引きという。"
+      },
+      {
+        "label_official": "エ",
+        "text": "ホスト名に対し別名を登録するレコードをNSレコードという。"
+      }
+    ],
+    "answer_official_label": "ウ",
+    "question_official_label": "11"
+  },
+  "ask": {
+    "text": "DNSの名前解決やレコードを正しく説明したものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q11.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。ディーエヌエスの名前解決。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ディーエヌエスに関する記述のうち、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.choice1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。ディーエヌエスサーバのホスト名を登録するレコードをエムエックスレコードという。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q11.choice2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ディーエヌエスサーバに問い合わせを行うソフトウェアをレゾリューションという。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q11.choice3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。アイピーアドレスに対応するホスト名を調べることを逆引きという。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q11.choice4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ホスト名に対し別名を登録するレコードをエヌエスレコードという。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q11.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ディーエヌエスの名前解決やレコードを正しく説明したものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解は、ウ。アイピーアドレスから名前。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q11.axis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "ディーエヌエスはホスト名やアイピーアドレスに関するレコードを扱う。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q11.reason3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。要点は、アイピーアドレスから名前。アイピーアドレスからホスト名を調べる操作を逆引きという。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q11.reason1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。要点は、エムエックスでディーエヌエスサーバを指定。エムエックスはメール配送先を示す。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q11.reason2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。要点は、照会ソフトの名称。ディーエヌエスを照会するソフトはリゾルバという。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q11.reason4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ。要点は、エヌエスで別名を指定。別名にはシーエヌエーエムイーを使い、エヌエスはネームサーバを示す。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q11.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "逆引きはアドレスから名前を求める向き。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "DNSサーバのホスト名を登録するレコードをMXレコードという。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q11.reason1"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "DNSサーバに問い合わせを行うソフトウェアをレゾリューションという。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q11.reason2"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "IPアドレスに対応するホスト名を調べることを逆引きという。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q11.reason3"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "ホスト名に対し別名を登録するレコードをNSレコードという。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q11.reason4"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "DNS",
+      "meaning": "名前から接続先の情報を調べる仕組み",
+      "reading": "ディーエヌエス"
+    },
+    {
+      "literal": "MX",
+      "meaning": "本文または選択肢に記載された用語の表記",
+      "reading": "エムエックス"
+    },
+    {
+      "literal": "IP",
+      "meaning": "ネットワーク上の宛先を指定する方式",
+      "reading": "アイピー"
+    },
+    {
+      "literal": "NS",
+      "meaning": "本文または選択肢に記載された用語の表記",
+      "reading": "エヌエス"
+    },
+    {
+      "literal": "CNAME",
+      "meaning": "本文または選択肢に記載された用語の表記",
+      "reading": "シーエヌエーエムイー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "DNSで扱う対応",
+      "rows": [
+        [
+          "NS",
+          "ゾーンのネームサーバ"
+        ],
+        [
+          "MX",
+          "メールの配送先"
+        ],
+        [
+          "CNAME",
+          "別名から正式名"
+        ],
+        [
+          "逆引き",
+          "IPアドレスからホスト名"
+        ]
+      ],
+      "caption": "レコードの用途と検索の向きを分ける。",
+      "after_segment": [
+        "q11.axis",
+        "q11.reason3",
+        "q11.reason1",
+        "q11.reason2",
+        "q11.reason4",
+        "q11.summary"
+      ],
+      "progressive": false
+    }
+  ]
+}

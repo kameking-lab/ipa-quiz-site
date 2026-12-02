@@ -1,0 +1,266 @@
+{
+  "question_id": "pm-2024a-am1-q8",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf"
+  },
+  "title": "問8。制御装置の役割。",
+  "original": {
+    "prompt": "アクチュエーターの説明として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "与えられた目標値と、センサーから得られた制御量を比較し、制御量を目標値に一致させるように操作量を出力する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "位置,角度,速度,加速度,力,温度などを検出し、電気的な情報に変換する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "エネルギー源からのパワーを、回転、直進などの動きに変換する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "マイクロフォン,センサーなどが出力する微小な電気信号を増幅する。"
+      }
+    ],
+    "answer_official_label": "ウ",
+    "question_official_label": "8"
+  },
+  "ask": {
+    "text": "アクチュエーターの役割を説明したものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q8.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。制御装置の役割。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アクチュエーターの説明として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.choice1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。与えられた目標値と、センサーから得られた制御量を比較し、制御量を目標値に一致させるように操作量を出力する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q8.choice2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。位置、角度、速度、加速度、力、温度などを検出し、電気的な情報に変換する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q8.choice3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。エネルギー源からのパワーを、回転、直進などの動きに変換する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q8.choice4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。マイクロフォン、センサーなどが出力する微小な電気信号を増幅する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q8.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "アクチュエーターの役割を説明したものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解は、ウ。動力から運動へ。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q8.axis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "制御系では検出、判断、駆動を別の装置が受け持つ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q8.reason3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。要点は、動力から運動へ。モーターやシリンダーがエネルギーを回転や直進に変える。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q8.reason1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。要点は、目標との比較。目標値との差を基に指令するのは制御器。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q8.reason2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。要点は、物理量の検出。測定値を電気信号にするのはセンサー。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q8.reason4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ。要点は、微小信号の増幅。信号を大きくするのは増幅器。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q8.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "出力が機械的な動きになる装置を探す。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "与えられた目標値と、センサーから得られた制御量を比較し、制御量を目標値に一致させるように操作量を出力する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q8.reason1"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "位置,角度,速度,加速度,力,温度などを検出し、電気的な情報に変換する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q8.reason2"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "エネルギー源からのパワーを、回転、直進などの動きに変換する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q8.reason3"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "マイクロフォン,センサーなどが出力する微小な電気信号を増幅する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q8.reason4"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "制御の信号の流れ",
+      "rows": [
+        [
+          "センサー",
+          "物理量を測る"
+        ],
+        [
+          "制御器",
+          "測定値と目標から指令を決める"
+        ],
+        [
+          "アクチュエーター",
+          "指令に従って動く"
+        ]
+      ],
+      "caption": "出力が回転や直進となるのは駆動部。",
+      "after_segment": [
+        "q8.axis",
+        "q8.reason3",
+        "q8.reason1",
+        "q8.reason2",
+        "q8.reason4",
+        "q8.summary"
+      ],
+      "progressive": false
+    }
+  ]
+}
