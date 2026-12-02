@@ -35,7 +35,7 @@
     "question_official_label": "50"
   },
   "ask": {
-    "text": "腹水について、当てはまるものを1つ選んでください。",
+    "text": "腹水のPapanicolaou 染色標本。矢印で示す細胞を1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -64,7 +64,7 @@
       "id": "q50.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "腹水のピーapanicolaou 染色標本、別冊エヌオー。 10、を別に示す。矢印で示す細胞はどれか。",
+      "say": "腹水のパパニコロウ 染色標本、別冊10番を別に示す。矢印で示す細胞はどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -76,7 +76,7 @@
       "id": "q50.figure_overview1",
       "role": "figure_overview",
       "source_ref": "figure-1",
-      "say": "腹水のピーapanicolaou染色像。識別する細胞を矢印で示す。",
+      "say": "腹水のパパニコロウ染色像。識別する細胞を矢印で示す。",
       "transform_codes": [
         "figure"
       ],
@@ -141,7 +141,7 @@
       "id": "q50.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "腹水について、当てはまるものを1つ選んでください。",
+      "say": "腹水のパパニコロウ 染色標本。矢印で示す細胞を1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -310,7 +310,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q50.reason1": 0,
+        "q50.reason2": 1,
+        "q50.reason3": 2,
+        "q50.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -325,8 +330,7 @@
           "悪性リンパ腫では核所見を主体に評価します"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -339,6 +343,11 @@
       "literal": "N",
       "meaning": "英字・識別記号",
       "reading": "エヌ"
+    },
+    {
+      "literal": "Papanicolaou",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "パパニコロウ"
     }
   ],
   "figures": [

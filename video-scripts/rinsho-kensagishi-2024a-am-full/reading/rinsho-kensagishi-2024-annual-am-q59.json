@@ -35,7 +35,7 @@
     "question_official_label": "59"
   },
   "ask": {
-    "text": "播種性血管内凝固、ディー、アイ、シー、で上昇するについて、当てはまるものを1つ選んでください。",
+    "text": "播種性血管内凝固、DIC、で上昇するものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -54,7 +54,7 @@
       "id": "q59.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "播種性血管内凝固、ディー、アイ、シー、で上昇するのはどれか。",
+      "say": "播種性血管内凝固、ディーアイシー、で上昇するのはどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -66,7 +66,7 @@
       "id": "q59.choice1",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。ピー、アイ、ブイ、ケー、エー、2。",
+      "say": "1番。ピブカ、2。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q59.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "播種性血管内凝固、ディー、アイ、シー、で上昇するについて、当てはまるものを1つ選んでください。",
+      "say": "播種性血管内凝固、ディーアイシー、で上昇するものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -154,7 +154,7 @@
       "id": "q59.reason2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ピー、アイ、ブイ、ケー、エー、2という内容でした。ピー、アイ、ブイ、ケー、エー、2はビタミンケー欠乏などに伴って生じる異常プロトロンビンで、架橋フィブリンの分解産物ではありません。",
+      "say": "1番は、ピブカ、2という内容でした。ピブカ、2はビタミンケー欠乏などに伴って生じる異常プロトロンビンで、架橋フィブリンの分解産物ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -166,7 +166,7 @@
       "id": "q59.reason3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、プロテインシーという内容でした。プロテインシーは凝固を抑える因子で、ディー、アイ、シーで増加する指標ではなく低下し得ます。",
+      "say": "3番は、プロテインシーという内容でした。プロテインシーは凝固を抑える因子で、ディーアイシーで増加する指標ではなく低下し得ます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q59.reason1": 0,
+        "q59.reason2": 1,
+        "q59.reason3": 2,
+        "q59.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,20 +310,19 @@
           "プラスミンインヒビターはプラスミンの阻害に伴って消費され得ます"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "DIC",
-      "meaning": "英字・識別記号",
-      "reading": "ディー、アイ、シー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ディーアイシー"
     },
     {
       "literal": "PIVKA",
       "meaning": "英字・識別記号",
-      "reading": "ピー、アイ、ブイ、ケー、エー"
+      "reading": "ピブカ"
     },
     {
       "literal": "D",

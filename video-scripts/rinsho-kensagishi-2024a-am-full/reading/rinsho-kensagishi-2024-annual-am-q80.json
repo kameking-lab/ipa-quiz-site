@@ -35,7 +35,7 @@
     "question_official_label": "80"
   },
   "ask": {
-    "text": "エム、エイチ、シークラスアイ、アイについて、当てはまるものを1つ選んでください。",
+    "text": "主要組織適合性遺伝子複合体、MHC、でクラス2抗原を発現するものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -44,7 +44,7 @@
       "id": "q80.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問80。エム、エイチ、シークラスアイ、アイ。",
+      "say": "問80。エムエイチシークラスアイ、アイ。",
       "transform_codes": [
         "label"
       ],
@@ -54,7 +54,7 @@
       "id": "q80.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "主要組織適合性遺伝子複合体、エム、エイチ、シー、でクラス2抗原を発現するのはどれか。",
+      "say": "主要組織適合性遺伝子複合体、エムエイチシー、でクラス2抗原を発現するのはどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -88,7 +88,7 @@
       "id": "q80.choice3",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。エヌ、ケー 細胞。",
+      "say": "3番。エヌケー 細胞。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q80.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "エム、エイチ、シークラスアイ、アイについて、当てはまるものを1つ選んでください。",
+      "say": "主要組織適合性遺伝子複合体、エムエイチシー、でクラス2抗原を発現するものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -142,7 +142,7 @@
       "id": "q80.reason1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、マクロファージという内容でした。マクロファージはエム、エイチ、シークラス2を介して取り込んだ抗原を提示します。",
+      "say": "5番は、マクロファージという内容でした。マクロファージはエムエイチシークラス2を介して取り込んだ抗原を提示します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "q80.reason2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、血小板という内容でした。血小板には主にエム、エイチ、シークラス1がみられ、クラス2で提示する代表的な細胞ではありません。",
+      "say": "1番は、血小板という内容でした。血小板には主にエムエイチシークラス1がみられ、クラス2で提示する代表的な細胞ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -178,7 +178,7 @@
       "id": "q80.reason4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、エヌ、ケー 細胞という内容でした。エヌ、ケー細胞は細胞傷害を担うリンパ球で、通常のクラス2抗原提示を担う細胞ではありません。",
+      "say": "3番は、エヌケー 細胞という内容でした。エヌケー細胞は細胞傷害を担うリンパ球で、通常のクラス2抗原提示を担う細胞ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q80.reason1": 0,
+        "q80.reason2": 1,
+        "q80.reason3": 2,
+        "q80.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,25 +310,24 @@
           "神経細胞は通常の状態では、クラスIIを発現する代表的な細胞に当たりません"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "MHC",
-      "meaning": "英字・識別記号",
-      "reading": "エム、エイチ、シー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エムエイチシー"
     },
     {
       "literal": "II",
       "meaning": "英字・識別記号",
-      "reading": "アイ、アイ"
+      "reading": "アイアイ"
     },
     {
       "literal": "NK",
-      "meaning": "英字・識別記号",
-      "reading": "エヌ、ケー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エヌケー"
     }
   ],
   "evidence": [

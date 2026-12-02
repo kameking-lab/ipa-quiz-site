@@ -35,7 +35,7 @@
     "question_official_label": "18"
   },
   "ask": {
-    "text": "ホルター心電図について、当てはまるものを1つ選んでください。",
+    "text": "NASA 誘導の陽極はどれですか。1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -64,7 +64,7 @@
       "id": "q18.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "ホルター心電図の誘導部位、別冊エヌオー。 3、を別に示す。エヌ、エー、エス、エー 誘導の陽極はどれか。",
+      "say": "ホルター心電図の誘導部位、別冊3番を別に示す。ナサ 誘導の陽極はどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -141,7 +141,7 @@
       "id": "q18.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "ホルター心電図について、当てはまるものを1つ選んでください。",
+      "say": "ナサ 誘導の陽極はどれですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -162,7 +162,7 @@
       "id": "q18.reason1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、4という内容でした。4は胸骨下端の剣状突起付近にあり、エヌ、エー、エス、エー誘導の陽極に当たります。",
+      "say": "4番は、4という内容でした。4は胸骨下端の剣状突起付近にあり、ナサ誘導の陽極に当たります。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -174,7 +174,7 @@
       "id": "q18.reason2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、1という内容でした。1は右鎖骨付近にあり、剣状突起に置くエヌ、エー、エス、エー誘導の陽極とは位置が違います。",
+      "say": "1番は、1という内容でした。1は右鎖骨付近にあり、剣状突起に置くナサ誘導の陽極とは位置が違います。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -210,7 +210,7 @@
       "id": "q18.reason5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、5という内容でした。5は左側胸部で、エヌ、エー、エス、エー誘導の陽極を置く正中部ではありません。",
+      "say": "5番は、5という内容でした。5は左側胸部で、ナサ誘導の陽極を置く正中部ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -310,7 +310,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q18.reason1": 0,
+        "q18.reason2": 1,
+        "q18.reason3": 2,
+        "q18.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -325,8 +330,7 @@
           "5は左側胸部で、NASA誘導の陽極を置く正中部ではありません"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -337,8 +341,8 @@
     },
     {
       "literal": "NASA",
-      "meaning": "英字・識別記号",
-      "reading": "エヌ、エー、エス、エー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ナサ"
     }
   ],
   "figures": [

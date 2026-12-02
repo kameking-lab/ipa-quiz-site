@@ -57,7 +57,7 @@
       "id": "q1.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "オーバー、ザ、カウンター、オー、ティー、シー、検査で実施されるのはどれか。2つ選べ。",
+      "say": "オーバー、ザ、カウンター、オーティーシー、検査で実施されるのはどれか。2つ選べ。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -102,7 +102,7 @@
       "id": "q1.choice4",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。エイチ、アイ、ブイ抗体。",
+      "say": "4番。エイチアイブイ抗体。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -172,7 +172,7 @@
       "id": "q1.reason3",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、血糖という内容でした。血糖の自己測定と、一般用検査薬としてのオー、ティー、シー検査は別です。オー、ティー、シーの尿糖検査を血糖検査と取り違えないようにします。",
+      "say": "1番は、血糖という内容でした。血糖の自己測定と、一般用検査薬としてのオーティーシー検査は別です。オーティーシーの尿糖検査を血糖検査と取り違えないようにします。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -196,7 +196,7 @@
       "id": "q1.reason5",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、エイチ、アイ、ブイ抗体という内容でした。エイチ、アイ、ブイ抗体はこの設問のオー、ティー、シー検査に該当しません。一般用検査薬としての尿蛋白、妊娠検査と区別します。",
+      "say": "4番は、エイチアイブイ抗体という内容でした。エイチアイブイ抗体はこの設問のオーティーシー検査に該当しません。一般用検査薬としての尿蛋白、妊娠検査と区別します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -296,7 +296,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q1.reason1": 0,
+        "q1.reason2": 1,
+        "q1.reason3": 2,
+        "q1.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -311,8 +316,7 @@
           "HIV抗体はこの設問のOTC検査に該当しません"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -323,8 +327,8 @@
     },
     {
       "literal": "OTC",
-      "meaning": "英字・識別記号",
-      "reading": "オー、ティー、シー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "オーティーシー"
     },
     {
       "literal": "・",
@@ -333,13 +337,13 @@
     },
     {
       "literal": "HIV",
-      "meaning": "英字・識別記号",
-      "reading": "エイチ、アイ、ブイ"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エイチアイブイ"
     },
     {
       "literal": "CG",
       "meaning": "英字・識別記号",
-      "reading": "シー、ジー"
+      "reading": "シージー"
     }
   ],
   "evidence": [

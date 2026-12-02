@@ -35,7 +35,7 @@
     "question_official_label": "61"
   },
   "ask": {
-    "text": "アミノ基転移酵素活性について、当てはまるものを1つ選んでください。",
+    "text": "アミノ基転移酵素活性を有するものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -99,7 +99,7 @@
       "id": "q61.choice4",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。活性化第エックス、アイ、アイ、アイ因子。",
+      "say": "4番。活性化第エックスアイアイアイ因子。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q61.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "アミノ基転移酵素活性について、当てはまるものを1つ選んでください。",
+      "say": "アミノ基転移酵素活性を有するものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q61.reveal1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は、4番、活性化第エックス、アイ、アイ、アイ因子。",
+      "say": "正解は、4番、活性化第エックスアイアイアイ因子。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "q61.reason1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、活性化第エックス、アイ、アイ、アイ因子という内容でした。活性化第エックス、アイ、アイ、アイ因子はグルタミン残基とリジン残基の間に結合を作り、フィブリンを安定化します。",
+      "say": "4番は、活性化第エックスアイアイアイ因子という内容でした。活性化第エックスアイアイアイ因子はグルタミン残基とリジン残基の間に結合を作り、フィブリンを安定化します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q61.reason1": 0,
+        "q61.reason2": 1,
+        "q61.reason3": 2,
+        "q61.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,15 +310,14 @@
           "活性化プロテインCは活性化第V・VIII因子を切断し、凝固を抑制します"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "XIII",
-      "meaning": "英字・識別記号",
-      "reading": "エックス、アイ、アイ、アイ"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エックスアイアイアイ"
     },
     {
       "literal": "C",

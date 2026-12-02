@@ -35,7 +35,7 @@
     "question_official_label": "76"
   },
   "ask": {
-    "text": "ウイルスと親和性について、当てはまるものを1つ選んでください。",
+    "text": "ウイルスと親和性の高い組織、細胞の組合せで正しいものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -66,7 +66,7 @@
       "id": "q76.choice1",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。イー、ビー ウイルス 、 単球。",
+      "say": "1番。イービー ウイルス 、 単球。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q76.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "ウイルスと親和性について、当てはまるものを1つ選んでください。",
+      "say": "ウイルスと親和性の高い組織、細胞の組合せで正しいものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -154,7 +154,7 @@
       "id": "q76.reason2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、イー、ビー ウイルス 、 単球という内容でした。イー、ビーウイルスの代表的な標的はビー細胞で、単球との組合せではありません。",
+      "say": "1番は、イービー ウイルス 、 単球という内容でした。イービーウイルスの代表的な標的はビー細胞で、単球との組合せではありません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q76.reason1": 0,
+        "q76.reason2": 1,
+        "q76.reason3": 2,
+        "q76.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "単純ヘルペスウイルスでは皮膚・粘膜や感覚神経節との関連を考えます"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -317,8 +321,8 @@
     },
     {
       "literal": "EB",
-      "meaning": "英字・識別記号",
-      "reading": "イー、ビー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "イービー"
     },
     {
       "literal": "B",

@@ -35,7 +35,7 @@
     "question_official_label": "3"
   },
   "ask": {
-    "text": "管理図について、当てはまるものを1つ選んでください。",
+    "text": "精度管理法で正しいものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -110,7 +110,7 @@
       "id": "q3.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。エックス、bar、アール管理図法のアールは日内の管理試料の測定値の最大値と最小値の差である。",
+      "say": "5番。エックスバーアール管理図法のアールは日内の管理試料の測定値の最大値と最小値の差である。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q3.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "管理図について、当てはまるものを1つ選んでください。",
+      "say": "精度管理法で正しいものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q3.reveal1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は、5番、エックス、bar、アール管理図法のアールは日内の管理試料の測定値の最大値と最小値の差である。",
+      "say": "正解は、5番、エックスバーアール管理図法のアールは日内の管理試料の測定値の最大値と最小値の差である。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "q3.reason1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、エックス、bar、アール管理図法のアールは日内の管理試料の測定値の最大値と最小値の差であるという内容でした。アールはrange、すなわち同日の最大測定値と最小測定値の差です。",
+      "say": "5番は、エックスバーアール管理図法のアールは日内の管理試料の測定値の最大値と最小値の差であるという内容でした。アールは範囲、つまり同日の最大測定値と最小測定値の差です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q3.reason1": 0,
+        "q3.reason2": 1,
+        "q3.reason3": 2,
+        "q3.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "一方向へ上昇・下降する傾向はトレンドです"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -323,7 +327,7 @@
     {
       "literal": "SD",
       "meaning": "英字・識別記号",
-      "reading": "エス、ディー"
+      "reading": "エスディー"
     },
     {
       "literal": "±",
@@ -339,6 +343,11 @@
       "literal": "・",
       "meaning": "式・約物・記号の読み",
       "reading": "、"
+    },
+    {
+      "literal": "X bar-R",
+      "meaning": "公式の用語と読みの対応",
+      "reading": "エックスバーアール"
     }
   ],
   "evidence": [

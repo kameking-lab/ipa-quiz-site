@@ -35,7 +35,7 @@
     "question_official_label": "17"
   },
   "ask": {
-    "text": "標準12 誘導心電図、別冊エヌオー。 2について、当てはまるものを1つ選んでください。",
+    "text": "標準12 誘導心電図。所見を1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -64,7 +64,7 @@
       "id": "q17.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "標準12 誘導心電図、別冊エヌオー。 2、を別に示す。所見はどれか。",
+      "say": "標準12 誘導心電図、別冊2番を別に示す。所見はどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -119,7 +119,7 @@
       "id": "q17.choice4",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。エムobitz2型房室ブロック。",
+      "say": "4番。モビッツ2型房室ブロック。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -130,7 +130,7 @@
       "id": "q17.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。ダブリューenckebach 型房室ブロック。",
+      "say": "5番。ウェンケバッハ 型房室ブロック。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -141,7 +141,7 @@
       "id": "q17.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "標準12 誘導心電図、別冊エヌオー。 2について、当てはまるものを1つ選んでください。",
+      "say": "標準12 誘導心電図。所見を1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -151,7 +151,7 @@
       "id": "q17.reveal1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は、5番、ダブリューenckebach 型房室ブロック。",
+      "say": "正解は、5番、ウェンケバッハ 型房室ブロック。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -162,7 +162,7 @@
       "id": "q17.reason1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、ダブリューenckebach 型房室ブロックという内容でした。ピー、アール間隔の段階的延長に続くキュー、アール、エスの脱落が、ダブリューenckebach型を示します。",
+      "say": "5番は、ウェンケバッハ 型房室ブロックという内容でした。ピー、アール間隔の段階的延長に続くキュー、アール、エスの脱落が、ウェンケバッハ型を示します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -210,7 +210,7 @@
       "id": "q17.reason5",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、エムobitz2型房室ブロックという内容でした。エムobitz2型では伝導した拍のピー、アール間隔が目立って延びることなくキュー、アール、エスが脱落します。",
+      "say": "4番は、モビッツ2型房室ブロックという内容でした。モビッツ2型では伝導した拍のピー、アール間隔が目立って延びることなくキュー、アール、エスが脱落します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -222,7 +222,7 @@
       "id": "q17.summary1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "この周期性はダブリューenckebach型の特徴です。",
+      "say": "この周期性はウェンケバッハ型の特徴です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -310,7 +310,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q17.reason1": 0,
+        "q17.reason2": 1,
+        "q17.reason3": 2,
+        "q17.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -325,8 +330,7 @@
           "MobitzII型では伝導した拍のPR間隔が目立って延びることなくQRSが脱落します"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -348,17 +352,27 @@
     {
       "literal": "PR",
       "meaning": "英字・識別記号",
-      "reading": "ピー、アール"
+      "reading": "ピーアール"
     },
     {
       "literal": "QRS",
       "meaning": "英字・識別記号",
-      "reading": "キュー、アール、エス"
+      "reading": "キューアールエス"
     },
     {
       "literal": "P",
       "meaning": "英字・識別記号",
       "reading": "ピー"
+    },
+    {
+      "literal": "Wenckebach",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "ウェンケバッハ"
+    },
+    {
+      "literal": "Mobitz",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "モビッツ"
     }
   ],
   "figures": [

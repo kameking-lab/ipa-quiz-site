@@ -35,7 +35,7 @@
     "question_official_label": "13"
   },
   "ask": {
-    "text": "リンパ腫について、当てはまるものを1つ選んでください。",
+    "text": "リンパ腫の原因となるものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -121,7 +121,7 @@
       "id": "q13.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "リンパ腫について、当てはまるものを1つ選んでください。",
+      "say": "リンパ腫の原因となるものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q13.reason1": 0,
+        "q13.reason2": 1,
+        "q13.reason3": 2,
+        "q13.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "ヒトパルボウイルスB19は伝染性紅斑などの原因で、本問が問うリンパ腫との組合せではありません"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -323,7 +327,7 @@
     {
       "literal": "HTLV",
       "meaning": "英字・識別記号",
-      "reading": "エイチ、ティー、エル、ブイ"
+      "reading": "エイチティーエルブイ"
     },
     {
       "literal": "・",

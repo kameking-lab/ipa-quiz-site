@@ -47,7 +47,7 @@
       "id": "q11.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問11。エーddison 病で高値。",
+      "say": "問11。アジソン 病で高値。",
       "transform_codes": [
         "label"
       ],
@@ -57,7 +57,7 @@
       "id": "q11.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "エーddison 病で高値を示すのはどれか。2つ選べ。",
+      "say": "アジソン 病で高値を示すのはどれか。2つ選べ。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -69,7 +69,7 @@
       "id": "q11.choice1",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。血中エー、シー、ティー、エイチ。",
+      "say": "1番。血中エーシーティーエイチ。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -113,7 +113,7 @@
       "id": "q11.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。尿中17、ケー、エス、17、ケトステロイド。",
+      "say": "5番。尿中17、ケーエス、17、ケトステロイド。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -124,7 +124,7 @@
       "id": "q11.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "エーddison 病で高値について、当てはまるものを2つ選んでください。",
+      "say": "アジソン 病で高値について、当てはまるものを2つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -134,7 +134,7 @@
       "id": "q11.reveal1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は、1番、血中エー、シー、ティー、エイチ。2番、血清カリウム。",
+      "say": "正解は、1番、血中エーシーティーエイチ。2番、血清カリウム。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -148,7 +148,7 @@
       "id": "q11.reason1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、血中エー、シー、ティー、エイチという内容でした。副腎からのコルチゾール分泌低下に対する代償として、血中エー、シー、ティー、エイチは高値を示します。",
+      "say": "1番は、血中エーシーティーエイチという内容でした。副腎からのコルチゾール分泌低下に対する代償として、血中エーシーティーエイチは高値を示します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -196,7 +196,7 @@
       "id": "q11.reason5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、尿中17、ケー、エス、17、ケトステロイドという内容でした。尿中17、ケー、エスは副腎アンドロゲンなどの代謝産物です。副腎皮質機能低下では増加する項目として選びません。",
+      "say": "5番は、尿中17、ケーエス、17、ケトステロイドという内容でした。尿中17、ケーエスは副腎アンドロゲンなどの代謝産物です。副腎皮質機能低下では増加する項目として選びません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -296,7 +296,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q11.reason1": 0,
+        "q11.reason2": 1,
+        "q11.reason3": 2,
+        "q11.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -311,8 +316,7 @@
           "尿中17-KSは副腎アンドロゲンなどの代謝産物です"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -323,18 +327,23 @@
     },
     {
       "literal": "ACTH",
-      "meaning": "英字・識別記号",
-      "reading": "エー、シー、ティー、エイチ"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エーシーティーエイチ"
     },
     {
       "literal": "KS",
-      "meaning": "英字・識別記号",
-      "reading": "ケー、エス"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ケーエス"
     },
     {
       "literal": "・",
       "meaning": "式・約物・記号の読み",
       "reading": "、"
+    },
+    {
+      "literal": "Addison",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "アジソン"
     }
   ],
   "evidence": [

@@ -35,7 +35,7 @@
     "question_official_label": "83"
   },
   "ask": {
-    "text": "冷蔵保存した全血検体で検査可能なについて、当てはまるものを1つ選んでください。",
+    "text": "冷蔵保存した全血検体で検査可能なものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -110,7 +110,7 @@
       "id": "q83.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。ディーonath、エルandsteiner 反応。",
+      "say": "5番。ドナートランドシュタイナー 反応。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q83.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "冷蔵保存した全血検体で検査可能なについて、当てはまるものを1つ選んでください。",
+      "say": "冷蔵保存した全血検体で検査可能なものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -190,7 +190,7 @@
       "id": "q83.reason5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、ディーonath、エルandsteiner 反応という内容でした。血清分離前に低温にすると抗体が赤血球に吸着し、ディーonath、エルandsteiner抗体の検出に影響することがあります。",
+      "say": "5番は、ドナートランドシュタイナー 反応という内容でした。血清分離前に低温にすると抗体が赤血球に吸着し、ドナートランドシュタイナー抗体の検出に影響することがあります。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q83.reason1": 0,
+        "q83.reason2": 1,
+        "q83.reason3": 2,
+        "q83.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,15 +310,14 @@
           "血清分離前に低温にすると抗体が赤血球に吸着し、Donath-Landsteiner抗体の検出に影響することがあります"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "HB",
       "meaning": "英字・識別記号",
-      "reading": "エイチ、ビー"
+      "reading": "エイチビー"
     },
     {
       "literal": "D",
@@ -328,7 +332,22 @@
     {
       "literal": "EDTA",
       "meaning": "英字・識別記号",
-      "reading": "イー、ディー、ティー、エー"
+      "reading": "イーディーティーエー"
+    },
+    {
+      "literal": "Donath-Landsteiner",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ドナート、ランドシュタイナー"
+    },
+    {
+      "literal": "Landsteiner",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "ランドシュタイナー"
+    },
+    {
+      "literal": "Donath",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "ドナート"
     }
   ],
   "evidence": [

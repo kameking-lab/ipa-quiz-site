@@ -38,7 +38,7 @@
     "question_official_label": "100"
   },
   "ask": {
-    "text": "コンピュータに接続した複数について、当てはまるものを2つ選んでください。",
+    "text": "コンピュータに接続した複数の端末を用いて処理を行うシステムはどれですか。2つ選んでください。",
     "direction": "correct",
     "selection": "all"
   },
@@ -113,7 +113,7 @@
       "id": "q100.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。タイムシェアリングシステム、ティー、エス、エス。",
+      "say": "5番。タイムシェアリングシステム、ティーエスエス。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -124,7 +124,7 @@
       "id": "q100.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "コンピュータに接続した複数について、当てはまるものを2つ選んでください。",
+      "say": "コンピュータに接続した複数の端末を用いて処理を行うシステムはどれですか。2つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -134,7 +134,7 @@
       "id": "q100.reveal1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は、1番、分散処理。5番、タイムシェアリングシステム、ティー、エス、エス。",
+      "say": "正解は、1番、分散処理。5番、タイムシェアリングシステム、ティーエスエス。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -160,7 +160,7 @@
       "id": "q100.reason2",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、タイムシェアリングシステム、ティー、エス、エスという内容でした。タイムシェアリングでは計算機の時間を細かく割り当て、複数端末からの対話的な処理を進めます。",
+      "say": "5番は、タイムシェアリングシステム、ティーエスエスという内容でした。タイムシェアリングでは計算機の時間を細かく割り当て、複数端末からの対話的な処理を進めます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -296,7 +296,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q100.reason1": 0,
+        "q100.reason2": 1,
+        "q100.reason3": 2,
+        "q100.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -311,15 +316,14 @@
           "リアルタイムは所定の時間内に応答することに着目した分類です"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "TSS",
-      "meaning": "英字・識別記号",
-      "reading": "ティー、エス、エス"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ティーエスエス"
     }
   ],
   "evidence": [

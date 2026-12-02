@@ -35,7 +35,7 @@
     "question_official_label": "52"
   },
   "ask": {
-    "text": "グリアについて、当てはまるものを1つ選んでください。",
+    "text": "神経組織で正しいものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -110,7 +110,7 @@
       "id": "q52.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。ランヴィエ、アールanvier、の絞輪はシナプス間隙に存在する。",
+      "say": "5番。ランヴィエ、ランビエの絞輪はシナプス間隙に存在する。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q52.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "グリアについて、当てはまるものを1つ選んでください。",
+      "say": "神経組織で正しいものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -190,7 +190,7 @@
       "id": "q52.reason5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、ランヴィエ、アールanvier、の絞輪はシナプス間隙に存在するという内容でした。ランヴィエの絞輪は軸索を覆う髄鞘の切れ目にあり、シナプス間隙にはありません。",
+      "say": "5番は、ランヴィエ、ランビエの絞輪はシナプス間隙に存在するという内容でした。ランヴィエの絞輪は軸索を覆う髄鞘の切れ目にあり、シナプス間隙にはありません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q52.reason1": 0,
+        "q52.reason2": 1,
+        "q52.reason3": 2,
+        "q52.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "ランヴィエの絞輪は軸索を覆う髄鞘の切れ目にあり、シナプス間隙にはありません"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -319,6 +323,11 @@
       "literal": "・",
       "meaning": "式・約物・記号の読み",
       "reading": "、"
+    },
+    {
+      "literal": "Ranvier",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "ランビエ"
     }
   ],
   "evidence": [

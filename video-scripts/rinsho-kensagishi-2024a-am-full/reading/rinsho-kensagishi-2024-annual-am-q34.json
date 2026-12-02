@@ -35,7 +35,7 @@
     "question_official_label": "34"
   },
   "ask": {
-    "text": "敗血症マーカーについて、当てはまるものを1つ選んでください。",
+    "text": "敗血症マーカーはどれですか。1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -66,7 +66,7 @@
       "id": "q34.choice1",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。ケー、エル、6。",
+      "say": "1番。ケーエル、6。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -99,7 +99,7 @@
       "id": "q34.choice4",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。アンジオテンシン変換酵素、エー、シー、イー。",
+      "say": "4番。アンジオテンシン変換酵素、エーシーイー。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -110,7 +110,7 @@
       "id": "q34.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。エヌ、アセチルグルコサミニダーゼ、エヌ、エー、ジー。",
+      "say": "5番。エヌ、アセチルグルコサミニダーゼ、エヌエージー。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q34.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "敗血症マーカーについて、当てはまるものを1つ選んでください。",
+      "say": "敗血症マーカーはどれですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -154,7 +154,7 @@
       "id": "q34.reason2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ケー、エル、6という内容でした。ケー、エル、6は主に間質性肺疾患における肺胞上皮の障害などを反映します。",
+      "say": "1番は、ケーエル、6という内容でした。ケーエル、6は主に間質性肺疾患における肺胞上皮の障害などを反映します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -178,7 +178,7 @@
       "id": "q34.reason4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、アンジオテンシン変換酵素、エー、シー、イーという内容でした。エー、シー、イー活性はサルコイドーシスの評価などで参考にされます。",
+      "say": "4番は、アンジオテンシン変換酵素、エーシーイーという内容でした。エーシーイー活性はサルコイドーシスの評価などで参考にされます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -190,7 +190,7 @@
       "id": "q34.reason5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、エヌ、アセチルグルコサミニダーゼ、エヌ、エー、ジーという内容でした。尿中エヌ、エー、ジーは主に近位尿細管の障害をみる指標です。",
+      "say": "5番は、エヌ、アセチルグルコサミニダーゼ、エヌエージーという内容でした。尿中エヌエージーは主に近位尿細管の障害をみる指標です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q34.reason1": 0,
+        "q34.reason2": 1,
+        "q34.reason3": 2,
+        "q34.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,15 +310,14 @@
           "尿中NAGは主に近位尿細管の障害をみる指標です"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "KL",
-      "meaning": "英字・識別記号",
-      "reading": "ケー、エル"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ケーエル"
     },
     {
       "literal": "C",
@@ -322,8 +326,8 @@
     },
     {
       "literal": "ACE",
-      "meaning": "英字・識別記号",
-      "reading": "エー、シー、イー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エーシーイー"
     },
     {
       "literal": "N",
@@ -332,13 +336,13 @@
     },
     {
       "literal": "NAG",
-      "meaning": "英字・識別記号",
-      "reading": "エヌ、エー、ジー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エヌエージー"
     },
     {
       "literal": "CD",
       "meaning": "英字・識別記号",
-      "reading": "シー、ディー"
+      "reading": "シーディー"
     }
   ],
   "evidence": [

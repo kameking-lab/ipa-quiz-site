@@ -35,7 +35,7 @@
     "question_official_label": "79"
   },
   "ask": {
-    "text": "ビー 細胞で誤っているについて、誤っているものを1つ選んでください。",
+    "text": "ビー 細胞で誤っているものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -110,7 +110,7 @@
       "id": "q79.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。コンカナバリンエー、シーon エー、で幼若化が起こる。",
+      "say": "5番。コンカナバリンエー、コンエー、で幼若化が起こる。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q79.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "ビー 細胞で誤っているについて、誤っているものを1つ選んでください。",
+      "say": "ビー 細胞で誤っているものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q79.reveal1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は、5番、コンカナバリンエー、シーon エー、で幼若化が起こる。",
+      "say": "選ぶ答えは、5番。この記述が、設問で問われている誤りです。誤っているものを選ぶ問題です。該当する記述は、「コンカナバリンエー、コンエー、で幼若化が起こる」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "q79.reason1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、コンカナバリンエー、シーon エー、で幼若化が起こるという内容でした。シーon エーは代表的なティー細胞のマイトジェンです。ビー細胞の幼若化を説明する組合せとしては誤りです。",
+      "say": "5番は、コンカナバリンエー、コンエー、で幼若化が起こるという内容でした。この記述は誤りです。コンエーは代表的なティー細胞のマイトジェンです。ビー細胞の幼若化を説明する組合せとしては誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q79.reason1": 0,
+        "q79.reason2": 1,
+        "q79.reason3": 2,
+        "q79.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "通常の末梢血では、B細胞はT細胞より少ない集団です"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -333,7 +337,12 @@
     {
       "literal": "MHC",
       "meaning": "英字・識別記号",
-      "reading": "エム、エイチ、シー"
+      "reading": "エムエイチシー"
+    },
+    {
+      "literal": "Con A",
+      "meaning": "公式の用語と読みの対応",
+      "reading": "コンエー"
     }
   ],
   "evidence": [

@@ -38,7 +38,7 @@
     "question_official_label": "38"
   },
   "ask": {
-    "text": "ペプチドホルモンについて、当てはまるものを2つ選んでください。",
+    "text": "ペプチドホルモンはどれですか。2つ選んでください。",
     "direction": "correct",
     "selection": "all"
   },
@@ -113,7 +113,7 @@
       "id": "q38.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。副甲状腺ホルモン、ピー、ティー、エイチ。",
+      "say": "5番。副甲状腺ホルモン、ピーティーエイチ。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -124,7 +124,7 @@
       "id": "q38.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "ペプチドホルモンについて、当てはまるものを2つ選んでください。",
+      "say": "ペプチドホルモンはどれですか。2つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -134,7 +134,7 @@
       "id": "q38.reveal1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は、3番、カルシトニン。5番、副甲状腺ホルモン、ピー、ティー、エイチ。",
+      "say": "正解は、3番、カルシトニン。5番、副甲状腺ホルモン、ピーティーエイチ。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -160,7 +160,7 @@
       "id": "q38.reason2",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、副甲状腺ホルモン、ピー、ティー、エイチという内容でした。ピー、ティー、エイチは副甲状腺から分泌されるペプチドホルモンです。",
+      "say": "5番は、副甲状腺ホルモン、ピーティーエイチという内容でした。ピーティーエイチは副甲状腺から分泌されるペプチドホルモンです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -296,7 +296,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q38.reason1": 0,
+        "q38.reason2": 1,
+        "q38.reason3": 2,
+        "q38.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -311,15 +316,14 @@
           "サイロキシンはヨウ素を含む甲状腺ホルモンで、化学分類ではアミン型に含まれます"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "PTH",
-      "meaning": "英字・識別記号",
-      "reading": "ピー、ティー、エイチ"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ピーティーエイチ"
     }
   ],
   "evidence": [

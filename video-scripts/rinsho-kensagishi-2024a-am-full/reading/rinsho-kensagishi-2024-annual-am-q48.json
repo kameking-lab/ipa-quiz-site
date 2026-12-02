@@ -35,7 +35,7 @@
     "question_official_label": "48"
   },
   "ask": {
-    "text": "弾性線維と膠原線維について、当てはまるものを1つ選んでください。",
+    "text": "弾性線維と膠原線維を染め分けるものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -66,7 +66,7 @@
       "id": "q48.choice1",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。ピー、エー、エム染色。",
+      "say": "1番。パム染色。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -88,7 +88,7 @@
       "id": "q48.choice3",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。ブイictoria blue 染色。",
+      "say": "3番。ビクトリア ブルー 染色。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -99,7 +99,7 @@
       "id": "q48.choice4",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。エムasson trichrome 染色。",
+      "say": "4番。マッソントリクローム 染色。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -110,7 +110,7 @@
       "id": "q48.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。elastica van ジーieson 染色。",
+      "say": "5番。エラスチカワンギーソン 染色。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q48.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "弾性線維と膠原線維について、当てはまるものを1つ選んでください。",
+      "say": "弾性線維と膠原線維を染め分けるものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q48.reveal1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は、5番、elastica van ジーieson 染色。",
+      "say": "正解は、5番、エラスチカワンギーソン 染色。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "q48.reason1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、elastica van ジーieson 染色という内容でした。イー、ブイ、ジーでは弾性線維と膠原線維が異なる色に染まります。",
+      "say": "5番は、エラスチカワンギーソン 染色という内容でした。イー、ブイ、ジーでは弾性線維と膠原線維が異なる色に染まります。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "q48.reason2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ピー、エー、エム染色という内容でした。ピー、エー、エム染色は基底膜などの糖質を含む構造の描出に使われます。",
+      "say": "1番は、パム染色という内容でした。パム染色は基底膜などの糖質を含む構造の描出に使われます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -178,7 +178,7 @@
       "id": "q48.reason4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ブイictoria blue 染色という内容でした。ブイictoria blueは弾性線維の描出に使われますが、設問の両線維を対比する組合せはイー、ブイ、ジーです。",
+      "say": "3番は、ビクトリア ブルー 染色という内容でした。ビクトリア ブルーは弾性線維の描出に使われますが、設問の両線維を対比する組合せはイー、ブイ、ジーです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -190,7 +190,7 @@
       "id": "q48.reason5",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、エムasson trichrome 染色という内容でした。エムasson trichromeは膠原線維を筋などと区別して描出する染色です。",
+      "say": "4番は、マッソントリクローム 染色という内容でした。マッソントリクロームは膠原線維を筋などと区別して描出する染色です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q48.reason1": 0,
+        "q48.reason2": 1,
+        "q48.reason3": 2,
+        "q48.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,15 +310,14 @@
           "Masson trichromeは膠原線維を筋などと区別して描出する染色です"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "PAM",
-      "meaning": "英字・識別記号",
-      "reading": "ピー、エー、エム"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "パム"
     },
     {
       "literal": "V",
@@ -333,7 +337,37 @@
     {
       "literal": "EVG",
       "meaning": "英字・識別記号",
-      "reading": "イー、ブイ、ジー"
+      "reading": "イーブイジー"
+    },
+    {
+      "literal": "trichrome",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "トリクローム"
+    },
+    {
+      "literal": "Masson",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "マッソン"
+    },
+    {
+      "literal": "blue",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ブルー"
+    },
+    {
+      "literal": "Victoria",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "ビクトリア"
+    },
+    {
+      "literal": "Gieson",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "ギーソン"
+    },
+    {
+      "literal": "elastica van Gieson",
+      "meaning": "公式の用語と読みの対応",
+      "reading": "エラスチカワンギーソン"
     }
   ],
   "evidence": [

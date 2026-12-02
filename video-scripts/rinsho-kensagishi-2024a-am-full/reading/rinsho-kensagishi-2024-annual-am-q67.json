@@ -35,7 +35,7 @@
     "question_official_label": "67"
   },
   "ask": {
-    "text": "造血器腫瘍患者について、当てはまるものを1つ選んでください。",
+    "text": "想定される遺伝子異常はどれですか。1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -64,7 +64,7 @@
       "id": "q67.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "造血器腫瘍患者の骨髄血を用いた染色体核型、ジー 分染法、の結果、別冊エヌオー。 13、を別に示す。異常が認められた染色体を矢印で示す。想定される遺伝子異常はどれか。",
+      "say": "造血器腫瘍患者の骨髄血を用いた染色体核型、ジー 分染法の結果、別冊13番を別に示す。異常が認められた染色体を矢印で示す。想定される遺伝子異常はどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -141,7 +141,7 @@
       "id": "q67.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "造血器腫瘍患者について、当てはまるものを1つ選んでください。",
+      "say": "想定される遺伝子異常はどれですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -310,7 +310,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q67.reason1": 0,
+        "q67.reason2": 1,
+        "q67.reason3": 2,
+        "q67.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -325,8 +330,7 @@
           "RUNX1-RUNX1T1は典型的には8番と21番染色体の転座に対応します"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -343,42 +347,42 @@
     {
       "literal": "BCR",
       "meaning": "英字・識別記号",
-      "reading": "ビー、シー、アール"
+      "reading": "ビーシーアール"
     },
     {
       "literal": "ABL",
       "meaning": "英字・識別記号",
-      "reading": "エー、ビー、エル"
+      "reading": "エービーエル"
     },
     {
       "literal": "CBFB",
       "meaning": "英字・識別記号",
-      "reading": "シー、ビー、エフ、ビー"
+      "reading": "シービーエフビー"
     },
     {
       "literal": "MYH",
       "meaning": "英字・識別記号",
-      "reading": "エム、ワイ、エイチ"
+      "reading": "エムワイエイチ"
     },
     {
       "literal": "ETV",
       "meaning": "英字・識別記号",
-      "reading": "イー、ティー、ブイ"
+      "reading": "イーティーブイ"
     },
     {
       "literal": "RUNX",
       "meaning": "英字・識別記号",
-      "reading": "アール、ユー、エヌ、エックス"
+      "reading": "アールユーエヌエックス"
     },
     {
       "literal": "PML",
       "meaning": "英字・識別記号",
-      "reading": "ピー、エム、エル"
+      "reading": "ピーエムエル"
     },
     {
       "literal": "RARA",
       "meaning": "英字・識別記号",
-      "reading": "アール、エー、アール、エー"
+      "reading": "アールエーアールエー"
     },
     {
       "literal": "T",

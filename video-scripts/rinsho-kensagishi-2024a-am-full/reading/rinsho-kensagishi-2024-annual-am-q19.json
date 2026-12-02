@@ -38,7 +38,7 @@
     "question_official_label": "19"
   },
   "ask": {
-    "text": "残気量について、当てはまるものを2つ選んでください。",
+    "text": "残気量を求めるために行う検査を2つ選んでください。",
     "direction": "correct",
     "selection": "all"
   },
@@ -124,7 +124,7 @@
       "id": "q19.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "残気量について、当てはまるものを2つ選んでください。",
+      "say": "残気量を求めるために行う検査を2つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -148,7 +148,7 @@
       "id": "q19.reason1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、肺活量測定という内容でした。条件の値を確認します。2です。肺活量測定のスパイログラムから予備呼気量を求め、機能的残気量との差を計算します。単独で残気量を直接測るという意味ではありません。",
+      "say": "1番は、肺活量測定という内容でした。肺活量測定のスパイログラムから予備呼気量を求め、機能的残気量との差を計算します。単独で残気量を直接測るという意味ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -273,13 +273,9 @@
         "q19.reason1",
         "q19.summary1"
       ],
-      "kind": "calc",
+      "kind": "compare",
       "title": "残気量",
       "rows": [
-        [
-          "条件",
-          "2"
-        ],
         [
           "手順1",
           "残気量〈RV〉は最大限に息を吐いた後も肺に残る気量で、スパイロメトリーだけでは直接測れません"
@@ -294,10 +290,7 @@
         ]
       ],
       "progressive": true,
-      "caption": "条件と計算結果",
-      "pinned_numbers": [
-        "2"
-      ]
+      "caption": "条件と計算結果"
     }
   ],
   "evidence": [

@@ -35,7 +35,7 @@
     "question_official_label": "66"
   },
   "ask": {
-    "text": "血清に含まれないについて、含まれないものを1つ選んでください。",
+    "text": "血清に含まれないものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -121,7 +121,7 @@
       "id": "q66.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "血清に含まれないについて、含まれないものを1つ選んでください。",
+      "say": "血清に含まれないものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q66.reveal1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は、4番、フィブリノゲン。",
+      "say": "選ぶ答えは、4番。対象に含まれないものを選ぶ問題です。該当する記述は、「フィブリノゲン」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q66.reason1": 0,
+        "q66.reason2": 1,
+        "q66.reason3": 2,
+        "q66.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "トランスフェリンは鉄を運搬する蛋白で、血清にも存在します"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [

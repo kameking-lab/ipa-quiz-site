@@ -35,7 +35,7 @@
     "question_official_label": "28"
   },
   "ask": {
-    "text": "聴覚伝導路でないについて、でないものを1つ選んでください。",
+    "text": "聴覚伝導路でないものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -121,7 +121,7 @@
       "id": "q28.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "聴覚伝導路でないについて、でないものを1つ選んでください。",
+      "say": "聴覚伝導路でないものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q28.reveal1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は、5番、外側膝状体。",
+      "say": "選ぶ答えは、5番。条件に当てはまらないものを選ぶ問題です。該当する記述は、「外側膝状体」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q28.reason1": 0,
+        "q28.reason2": 1,
+        "q28.reason3": 2,
+        "q28.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "下丘は中脳にある聴覚情報の中継部位です"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "evidence": [

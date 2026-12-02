@@ -35,7 +35,7 @@
     "question_official_label": "87"
   },
   "ask": {
-    "text": "タイプアイ、アイについて、当てはまるものを1つ選んでください。",
+    "text": "タイプ2のクリオグロブリンが高頻度に認められる疾患を1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -66,7 +66,7 @@
       "id": "q87.choice1",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。エイチ、アイ、ブイ感染症。",
+      "say": "1番。エイチアイブイ感染症。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -77,7 +77,7 @@
       "id": "q87.choice2",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。エイチ、シー、ブイ感染症。",
+      "say": "2番。エイチシーブイ感染症。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q87.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "タイプアイ、アイについて、当てはまるものを1つ選んでください。",
+      "say": "タイプ2のクリオグロブリンが高頻度に認められる疾患を1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q87.reveal1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は、2番、エイチ、シー、ブイ感染症。",
+      "say": "正解は、2番、エイチシーブイ感染症。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "q87.reason1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、エイチ、シー、ブイ感染症という内容でした。エイチ、シー、ブイ感染症はタイプ2を含む混合型クリオグロブリン血症と強く関連します。",
+      "say": "2番は、エイチシーブイ感染症という内容でした。エイチシーブイ感染症はタイプ2を含む混合型クリオグロブリン血症と強く関連します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "q87.reason2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、エイチ、アイ、ブイ感染症という内容でした。エイチ、アイ、ブイ感染症でも免疫異常は起こりますが、設問のタイプ2との代表的な組合せはエイチ、シー、ブイ感染症です。",
+      "say": "1番は、エイチアイブイ感染症という内容でした。エイチアイブイ感染症でも免疫異常は起こりますが、設問のタイプ2との代表的な組合せはエイチシーブイ感染症です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q87.reason1": 0,
+        "q87.reason2": 1,
+        "q87.reason3": 2,
+        "q87.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,25 +310,24 @@
           "抗リン脂質抗体症候群では血栓症などが中心で、タイプIIのクリオグロブリンが代表所見ではありません"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "II",
       "meaning": "英字・識別記号",
-      "reading": "アイ、アイ"
+      "reading": "アイアイ"
     },
     {
       "literal": "HIV",
-      "meaning": "英字・識別記号",
-      "reading": "エイチ、アイ、ブイ"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エイチアイブイ"
     },
     {
       "literal": "HCV",
-      "meaning": "英字・識別記号",
-      "reading": "エイチ、シー、ブイ"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エイチシーブイ"
     }
   ],
   "evidence": [
