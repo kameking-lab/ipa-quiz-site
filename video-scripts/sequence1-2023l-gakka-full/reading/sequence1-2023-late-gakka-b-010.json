@@ -29,7 +29,7 @@
     "answer_official_label": "イ"
   },
   "ask": {
-    "text": "FB、Function Block、に関する説明として、誤っているものはどれか。1つ選んでください。",
+    "text": "FB、Function Block、に関する説明として、誤っているものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -102,7 +102,7 @@
       "id": "q10.07",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "FB、Function Block、に関する説明として、誤っているものはどれか。1つ選んでください。",
+      "say": "FB、Function Block、に関する説明として、誤っているものを1つ選んでください。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -112,9 +112,10 @@
       "id": "q10.08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は選択肢イ、FBは、内部状態の情報は持たないです。",
+      "say": "正解は選択肢イ。選ぶのは誤っている記述です。FBは、内部状態の情報は持たないです。",
       "transform_codes": [
-        "label"
+        "label",
+        "oral_syntax"
       ],
       "choice_label": "イ"
     },
@@ -152,7 +153,7 @@
       "id": "q10.12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "選択肢ニは、FBは、ラダー図言語で使用することができるという内容でした。LDからFBを使用することもできます。",
+      "say": "選択肢ニは、FBは、ラダー図言語で使用することができるという内容でした。エルディーからFBを使用することもできます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -238,6 +239,13 @@
         "q10.11": 2,
         "q10.12": 3
       }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "LD",
+      "meaning": "スイッチやコイルのつながりを図で表す言語",
+      "reading": "エルディー"
     }
   ]
 }
