@@ -33,7 +33,7 @@
     "answer_official_label": "4"
   },
   "ask": {
-    "text": "最も近いものを次の中から選べ。",
+    "text": "距離120 mの観測で水平角に1分40秒の誤差があるとき、水平位置の誤差に最も近い値を1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -207,7 +207,7 @@
       "id": "q15.12",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "最も近いものを次の中から選べ。",
+      "say": "距離120メートルの観測で水平角に1分40秒の誤差があるとき、水平位置の誤差に最も近い値を1つ選んでください。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -229,7 +229,7 @@
       "id": "q15.14",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "条件を整理します。距離120メートル、角度誤差1分40分分、1ラジアンイコール200,000分分。",
+      "say": "条件は、水平距離120メートル、角度の誤差1分40秒です。角度の1ラジアンは20万秒とします。",
       "transform_codes": [
         "number_unit"
       ],
@@ -247,10 +247,54 @@
       "choice_label": "4"
     },
     {
+      "id": "q15.a401",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「24ミリメートル」でした。同じ計算で得た60ミリメートルより小さい値です。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q15.a402",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「36ミリメートル」でした。同じ計算で得た60ミリメートルより小さい値です。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q15.a403",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「48ミリメートル」でした。同じ計算で得た60ミリメートルより小さい値です。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q15.a404",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「72ミリメートル」でした。同じ計算で得た60ミリメートルより大きい値です。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
       "id": "q15.16",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "角度がごく小さいとき、位置の横向きのずれは、距離と角度のラジアン値を掛けると求められます。",
+      "say": "小さな角度のずれはラジアンに直し、観測距離を掛けると、位置のずれに換算できます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -263,24 +307,24 @@
       "verdict": "incorrect",
       "judgement_span": "24 mm",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q15.15"
+      "reason_mode": "brief",
+      "covered_by": "q15.a401"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "36 mm",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q15.15"
+      "reason_mode": "brief",
+      "covered_by": "q15.a402"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "48 mm",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q15.15"
+      "reason_mode": "brief",
+      "covered_by": "q15.a403"
     },
     {
       "choice_label": "4",
@@ -295,8 +339,8 @@
       "verdict": "incorrect",
       "judgement_span": "72 mm",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q15.15"
+      "reason_mode": "brief",
+      "covered_by": "q15.a404"
     }
   ],
   "visuals": [
@@ -344,6 +388,11 @@
       "literal": "″",
       "meaning": "秒",
       "reading": "秒"
+    },
+    {
+      "literal": "m",
+      "meaning": "設問の単位",
+      "reading": "メートル"
     }
   ]
 }

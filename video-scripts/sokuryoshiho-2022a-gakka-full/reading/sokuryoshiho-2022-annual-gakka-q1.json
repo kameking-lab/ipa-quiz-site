@@ -39,7 +39,7 @@
     "answer_official_label": "1"
   },
   "ask": {
-    "text": "明らかに間違っているものだけの組合せはどれか。",
+    "text": "測量法の規定について、明らかに間違っている記述だけを含む組合せを1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -282,7 +282,7 @@
       "id": "q1.18",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "明らかに間違っているものだけの組合せはどれか。",
+      "say": "測量法の規定について、明らかに間違っている記述だけを含む組合せを1つ選んでください。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -312,6 +312,50 @@
       "choice_label": "1"
     },
     {
+      "id": "q1.a401",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「エーとディー」の組合せでした。同じ記述の判定で各組合せを比べます。記述ディーを含める点が合いません。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q1.a402",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「ビーとディー」の組合せでした。記述ビーとディーを含める点が合いません。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q1.a403",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「ビーとイー」の組合せでした。記述ビーとイーを含める点が合いません。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q1.a404",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「シーとイー」の組合せでした。記述イーを含める点が合いません。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
       "id": "q1.21",
       "role": "summary",
       "source_ref": "prompt",
@@ -336,32 +380,44 @@
       "verdict": "incorrect",
       "judgement_span": "ａ，ｄ",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q1.20"
+      "reason_mode": "brief",
+      "covered_by": [
+        "q1.20",
+        "q1.a401"
+      ]
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ｂ，ｄ",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q1.20"
+      "reason_mode": "brief",
+      "covered_by": [
+        "q1.20",
+        "q1.a402"
+      ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ｂ，ｅ",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q1.20"
+      "reason_mode": "brief",
+      "covered_by": [
+        "q1.20",
+        "q1.a403"
+      ]
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ｃ，ｅ",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q1.20"
+      "reason_mode": "brief",
+      "covered_by": [
+        "q1.20",
+        "q1.a404"
+      ]
     }
   ],
   "visuals": [

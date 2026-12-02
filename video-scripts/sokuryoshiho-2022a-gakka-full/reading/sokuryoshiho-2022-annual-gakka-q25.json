@@ -33,7 +33,7 @@
     "answer_official_label": "5"
   },
   "ask": {
-    "text": "中から選べ。",
+    "text": "元の道路は半径420 mで交角90度です。新道路の交角が60度のとき、路線長に最も近い値を1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -453,7 +453,7 @@
       "id": "q25.31",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "中から選べ。",
+      "say": "元の道路は半径420メートルで交角90度です。新道路の交角が60度のとき、路線長に最も近い値を1つ選んでください。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -483,6 +483,50 @@
       "choice_label": "5"
     },
     {
+      "id": "q25.a401",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「440メートル」でした。同じ計算で得た761メートルより小さい値です。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q25.a402",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「659メートル」でした。同じ計算で得た761メートルより小さい値です。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q25.a403",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「727メートル」でした。同じ計算で得た761メートルより小さい値です。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q25.a404",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「743メートル」でした。同じ計算で得た761メートルより小さい値です。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
       "id": "q25.34",
       "role": "summary",
       "source_ref": "prompt",
@@ -499,32 +543,32 @@
       "verdict": "incorrect",
       "judgement_span": "440 m",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q25.33"
+      "reason_mode": "brief",
+      "covered_by": "q25.a401"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "659 m",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q25.33"
+      "reason_mode": "brief",
+      "covered_by": "q25.a402"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "727 m",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q25.33"
+      "reason_mode": "brief",
+      "covered_by": "q25.a403"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "743 m",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q25.33"
+      "reason_mode": "brief",
+      "covered_by": "q25.a404"
     },
     {
       "choice_label": "5",
@@ -563,6 +607,11 @@
       "literal": "°",
       "meaning": "度",
       "reading": "度"
+    },
+    {
+      "literal": "m",
+      "meaning": "設問の単位",
+      "reading": "メートル"
     }
   ],
   "figures": [

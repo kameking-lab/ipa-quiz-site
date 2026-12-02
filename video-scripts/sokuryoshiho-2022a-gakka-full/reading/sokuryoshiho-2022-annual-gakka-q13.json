@@ -36,7 +36,7 @@
     "answer_official_label": "3"
   },
   "ask": {
-    "text": "最も近いものを次の中から選べ。",
+    "text": "レベルを地点Bに置いて視準線を調整します。標尺Ⅱの読定値として最も近い値を1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -402,7 +402,7 @@
       "id": "q13.27",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "最も近いものを次の中から選べ。",
+      "say": "レベルを地点ビーに置いて視準線を調整します。標尺2の読定値として最も近い値を1つ選んでください。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -442,6 +442,50 @@
       "choice_label": "3"
     },
     {
+      "id": "q13.a401",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「1.5579メートル」でした。同じ計算で得た1.7002メートルより小さい値です。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q13.a402",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「1.6250メートル」でした。同じ計算で得た1.7002メートルより小さい値です。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q13.a403",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「1.7021メートル」でした。同じ計算で得た1.7002メートルより大きい値です。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q13.a404",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「1.7044メートル」でした。同じ計算で得た1.7002メートルより大きい値です。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
       "id": "q13.31",
       "role": "summary",
       "source_ref": "prompt",
@@ -458,16 +502,16 @@
       "verdict": "incorrect",
       "judgement_span": "1.5579 m",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q13.30"
+      "reason_mode": "brief",
+      "covered_by": "q13.a401"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "1.6250 m",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q13.30"
+      "reason_mode": "brief",
+      "covered_by": "q13.a402"
     },
     {
       "choice_label": "3",
@@ -482,16 +526,16 @@
       "verdict": "incorrect",
       "judgement_span": "1.7021 m",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q13.30"
+      "reason_mode": "brief",
+      "covered_by": "q13.a403"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "1.7044 m",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q13.30"
+      "reason_mode": "brief",
+      "covered_by": "q13.a404"
     }
   ],
   "visuals": [
@@ -532,6 +576,13 @@
       "imageUrls": [
         "https://kakomon-ai.jp/questions/sokuryoshiho/2022-annual-q13-p13.webp"
       ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "B",
+      "meaning": "設問中の人物、地点または方向の記号",
+      "reading": "ビー"
     }
   ]
 }

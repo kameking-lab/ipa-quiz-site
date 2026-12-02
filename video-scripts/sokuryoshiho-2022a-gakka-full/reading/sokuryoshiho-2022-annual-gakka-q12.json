@@ -37,7 +37,7 @@
     "answer_official_label": "3"
   },
   "ask": {
-    "text": "のを次の中から選べ。",
+    "text": "既知点A・B・Cから2級水準測量をしました。新点Pの標高の最確値に最も近い値を1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -502,7 +502,7 @@
       "id": "q12.32",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "のを次の中から選べ。",
+      "say": "既知点エー・ビー・シーから2級水準測量をしました。新点ピーの標高の最確値に最も近い値を1つ選んでください。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -542,6 +542,50 @@
       "choice_label": "3"
     },
     {
+      "id": "q12.a401",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「30.769メートル」でした。同じ計算で得た30.771メートルより小さい値です。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q12.a402",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「30.770メートル」でした。同じ計算で得た30.771メートルより小さい値です。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q12.a403",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「30.772メートル」でした。同じ計算で得た30.771メートルより大きい値です。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q12.a404",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「31.392メートル」でした。同じ計算で得た30.771メートルより大きい値です。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
       "id": "q12.36",
       "role": "summary",
       "source_ref": "prompt",
@@ -558,16 +602,16 @@
       "verdict": "incorrect",
       "judgement_span": "30.769 m",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q12.35"
+      "reason_mode": "brief",
+      "covered_by": "q12.a401"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "30.770 m",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q12.35"
+      "reason_mode": "brief",
+      "covered_by": "q12.a402"
     },
     {
       "choice_label": "3",
@@ -582,16 +626,16 @@
       "verdict": "incorrect",
       "judgement_span": "30.772 m",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q12.35"
+      "reason_mode": "brief",
+      "covered_by": "q12.a403"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "31.392 m",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q12.35"
+      "reason_mode": "brief",
+      "covered_by": "q12.a404"
     }
   ],
   "visuals": [
@@ -627,6 +671,26 @@
       "literal": "→",
       "meaning": "から",
       "reading": "から"
+    },
+    {
+      "literal": "A",
+      "meaning": "設問中の人物、地点または方向の記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "設問中の人物、地点または方向の記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "設問中の人物、地点または方向の記号",
+      "reading": "シー"
+    },
+    {
+      "literal": "P",
+      "meaning": "設問中の人物、地点または方向の記号",
+      "reading": "ピー"
     }
   ],
   "figures": [

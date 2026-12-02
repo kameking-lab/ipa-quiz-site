@@ -39,7 +39,7 @@
     "answer_official_label": "5"
   },
   "ask": {
-    "text": "の文の組合せとして最も適当なものはどれか。",
+    "text": "地形と自然災害の発生リスクについて、最も適当な記述の組合せを1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -380,7 +380,7 @@
       "id": "q24.25",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "の文の組合せとして最も適当なものはどれか。",
+      "say": "地形と自然災害の発生リスクについて、最も適当な記述の組合せを1つ選んでください。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -410,6 +410,50 @@
       "choice_label": "5"
     },
     {
+      "id": "q24.a401",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「エー、ビー、シーとディー」の組合せでした。同じ記述の判定で各組合せを比べます。選ぶべき記述はこの4つです。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q24.a402",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「ビー、エー、ディーとシー」の組合せでした。選ぶべき記述はこの4つです。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q24.a403",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「ディー、ビー、シーとエー」の組合せでした。選ぶべき記述はこの4つです。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q24.a404",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「ビー、エー、シーとディー」の組合せでした。選ぶべき記述はこの4つです。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
       "id": "q24.28",
       "role": "summary",
       "source_ref": "prompt",
@@ -426,32 +470,44 @@
       "verdict": "incorrect",
       "judgement_span": "ａ   ｂ    ｃ   ｄ",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q24.27"
+      "reason_mode": "brief",
+      "covered_by": [
+        "q24.27",
+        "q24.a401"
+      ]
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ｂ   ａ    ｄ   ｃ",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q24.27"
+      "reason_mode": "brief",
+      "covered_by": [
+        "q24.27",
+        "q24.a402"
+      ]
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ｄ   ｂ    ｃ   ａ",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q24.27"
+      "reason_mode": "brief",
+      "covered_by": [
+        "q24.27",
+        "q24.a403"
+      ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ｂ   ａ    ｃ   ｄ",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q24.27"
+      "reason_mode": "brief",
+      "covered_by": [
+        "q24.27",
+        "q24.a404"
+      ]
     },
     {
       "choice_label": "5",
