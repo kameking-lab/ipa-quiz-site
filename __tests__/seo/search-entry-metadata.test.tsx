@@ -63,8 +63,9 @@ describe("search entry metadata", () => {
     expect(metadata.description).toContain("無料");
   });
 
-  it("keeps distinct indexable question titles and limits description length", () => {
+  it("keeps titles and snippets distinct on canonical question pages", () => {
     const titles = new Map<string, string>();
+    const snippets = new Map<string, string>();
     const collisions: string[] = [];
     const outliers: string[] = [];
     for (const q of getSitemapQuestions()) {
@@ -74,6 +75,9 @@ describe("search entry metadata", () => {
       const previous = titles.get(title);
       if (previous && previous !== path) collisions.push(previous + " / " + path);
       titles.set(title, path);
+      const previousSnippet = snippets.get(description);
+      if (previousSnippet && previousSnippet !== path) collisions.push(previousSnippet + " / " + path);
+      snippets.set(description, path);
       if (description.length < 80 || description.length > 110 || title.length > 63) {
         outliers.push(path + " (" + title.length + " title, " + description.length + " description)");
       }

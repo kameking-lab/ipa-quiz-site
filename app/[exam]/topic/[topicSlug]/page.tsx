@@ -63,8 +63,8 @@ export async function generateMetadata({
   const examName = examLabel(exam as ExamCode);
   const topic = topicHeading(examName, categoryLabel);
   const title = `${topic} 過去問・解説`;
-  const subject = examName === categoryLabel ? examName : `${examName}試験の「${categoryLabel}」分野`;
-  const description = `${subject}の過去問をまとめて確認できます。AI解説付きで理解を深められます。`;
+  const subject = examName === categoryLabel ? examName : `${examName}の「${categoryLabel}」`;
+  const description = `${subject}の過去問${questionCount.toLocaleString("ja-JP")}問を掲載。出題年度と問題文から選び、答えと解説を確認できます。`;
   const ogImageUrl = `${SITE_BASE_URL}/api/og?${new URLSearchParams({
     type: "topic",
     title: categoryLabel,
@@ -203,6 +203,7 @@ export default async function ExamTopicPage({
               <li key={q.id}>
                 <Link
                   href={questionPagePath(q)}
+                  prefetch={false}
                   className="group flex items-start gap-3 rounded-2xl border border-border bg-card p-4 transition-colors hover:border-primary/40 hover:bg-muted/30"
                 >
                   <span className="flex h-8 shrink-0 items-center justify-center rounded-lg bg-primary-soft px-2.5 text-xs font-bold text-primary-soft-foreground">

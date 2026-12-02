@@ -9,7 +9,6 @@ import { ChevronRight } from "lucide-react";
 import type { ExamCode } from "@/lib/questions/types";
 import { examLabelAt, publicExamLabel as examLabel } from "@/lib/exam-naming/history";
 import { questionSourceEdition } from "@/lib/questions/source-label";
-import { formatYearSeason } from "@/lib/utils";
 import { SITE_BASE_URL, SITE_NAME } from "@/lib/seo/config";
 import {
   getAvailableExams,
@@ -97,11 +96,14 @@ export async function generateMetadata({
   const parsed = parseQuestionYearSeason(yearSeason);
   if (!parsed) return { title: "年度が見つかりません", robots: { index: false } };
   const pool = getQuestionsByExamStrict(exam as ExamCode).filter(q => q.year === parsed.year && q.season === parsed.season);
-  const commonOnly = pool.length > 0 && pool.every(q => q.session === "am1");
-  const label = pool[0] ? questionSourceEdition(pool[0]) : formatYearSeason(parsed.year, parsed.season);
+  if (!pool.length) return { title: "年度が見つかりません", robots: { index: false } };
+  const commonOnly = pool.every(q => q.session === "am1");
+  const label = questionSourceEdition(pool[0]!);
   const histLabel = commonOnly ? `${examLabel(exam as ExamCode)}向け 高度試験共通 午前I` : examLabelAt(exam as ExamCode, parsed.year, parsed.season);
-  const title = `${label} ${histLabel} 過去問一覧`;
-  const description = `${label}の${histLabel}の収録問題を一覧で確認できます。解説付きで効率的に学習を進められます。`;
+  const title = parsed.season === "published"
+    ? `${histLabel} 過去問${pool.length.toLocaleString("ja-JP")}問｜${label}`
+    : `${label} ${histLabel} 過去問一覧`;
+  const description = `${histLabel}の過去問から、${label}の${pool.length.toLocaleString("ja-JP")}問を収録。問題番号から演習や解説を選べます。`;
   const ogImageUrl = `${SITE_BASE_URL}/api/og?${new URLSearchParams({
     type: "exam",
     title: `${label} ${histLabel}`,
