@@ -2,9 +2,11 @@ import { questionSitemapChunks } from "@/lib/seo/question-sitemap-chunks";
 import { describe, expect, it } from "vitest";
 
 import { ALL_QUESTIONS } from "@/data/questions";
+import { generateMetadata as questionMetadata } from "@/app/q/[exam]/[yearSeason]/[section]/[qnum]/page";
 import { loadExamPaper } from "@/lib/exam-library-papers";
 import { getAllBlogSummaries } from "@/data/blog";
 import { getQuestionsByExamStrict } from "@/lib/seo/exam-meta";
+import { ipaArchiveDestination } from "@/lib/seo/ipa-archive";
 import { legacyExamPath } from "@/lib/seo/legacy-exam-path";
 import { findQuestionByRoute, parseQuestionYearSeason } from "@/lib/seo/question-url";
 import { findTopicByAnySlug } from "@/lib/seo/topics";
@@ -110,13 +112,36 @@ describe("sitemap data-driven URLs all resolve (no 404s emitted)", () => {
     expect(paths.length).toBeGreaterThan(0);
     expect(paths.filter((path) => !isResolvable(path))).toEqual([]);
   });
-  it("every question URL resolves to an answerable, non-needsReview question", () => {
+  it("every question URL resolves to a unique, indexable canonical page", async () => {
     const bad: string[] = [];
+    const titles = new Map<string, string>();
+    const descriptions = new Map<string, string>();
+    const paths = new Set<string>();
     for (const { id } of questionSitemapChunks()) {
       for (const p of locs(renderQuestionsSitemapChunkXml(id))) {
-        if (!isResolvable(p)) bad.push(p);
+        if (!isResolvable(p) || ipaArchiveDestination(p) || paths.has(p)) {
+          bad.push(p);
+          continue;
+        }
+        paths.add(p);
+        const [, , exam, yearSeason, section, qnum] = p.split("/");
+        const metadata = await questionMetadata({ params: Promise.resolve({ exam, yearSeason, section, qnum }) });
+        if (metadata.alternates?.canonical !== p ||
+            typeof metadata.robots !== "object" || metadata.robots?.index !== true) bad.push(p);
+        const title = typeof metadata.title === "string" ? metadata.title
+          : metadata.title && "absolute" in metadata.title ? metadata.title.absolute : undefined;
+        for (const [values, value] of [[titles, title], [descriptions, metadata.description]] as const) {
+          if (!value) {
+            bad.push(p);
+            continue;
+          }
+          const previous = values.get(value);
+          if (previous) bad.push(`${previous} = ${p}`);
+          values.set(value, p);
+        }
       }
     }
+    expect(paths.size).toBeGreaterThan(100_000);
     expect(bad).toEqual([]);
   });
 

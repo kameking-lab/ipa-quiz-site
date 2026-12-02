@@ -5,7 +5,7 @@ import { test, expect } from "./helpers/fixtures";
  *
  * The /q/* pages are the search-entry surface. Previously a visitor could only
  * read them and had to hop to /quiz to actually answer. This verifies:
- *   1. SEO assets are intact — the question choices and LearningResource JSON-LD ship
+ *   1. SEO assets are intact — the question choices and breadcrumb JSON-LD ship
  *      in the server-rendered HTML (crawlable / readable with JS off).
  *   2. After hydration the visitor can answer in place: clicking a choice
  *      reveals correct/incorrect and surfaces the explanation, no navigation.
@@ -32,8 +32,7 @@ test.describe("/q inline answer", () => {
     expect(res.status()).toBe(200);
     const html = await res.text();
 
-    expect(html).toContain('"@type":"LearningResource"');
-    expect(html).toContain('"@type":"Question"');
+    expect(html).toContain('"@type":"BreadcrumbList"');
     expect(html).not.toContain('"@type":"QAPage"');
     // Choices ship in SSR HTML as a radiogroup of radio buttons with text.
     expect(html).toMatch(/role="radiogroup"/);
@@ -91,7 +90,7 @@ test.describe("/q inline answer", () => {
     const response = await request.get(path);
     expect(response.status()).toBe(200);
     const html = await response.text();
-    expect(html).toContain('"@type":"LearningResource"');
+    expect(html).toContain('"@type":"BreadcrumbList"');
     expect(html).toContain('role="group"');
     expect((html.match(/role="checkbox"/g) ?? []).length).toBe(4);
     expect(html).toContain("/images/questions/unko-kanrisha-ryokaku/2024-page-01.png");
