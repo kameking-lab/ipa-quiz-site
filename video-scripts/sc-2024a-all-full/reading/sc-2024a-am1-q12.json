@@ -29,7 +29,7 @@
     "answer_official_label": "ア"
   },
   "ask": {
-    "text": "IPv4のLANについて、条件に合うものを1つ選んでください。",
+    "text": "同じIPv4 LANで、直前に使ったプリンターの既知のIPからMACアドレスを調べるコマンドを1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -38,10 +38,11 @@
       "id": "q12.01",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問12。IPv4のLAN。",
+      "say": "問12。アイピーバージョン4のラン。",
       "transform_codes": [
         "format",
-        "label"
+        "label",
+        "oral_syntax"
       ],
       "choice_label": null
     },
@@ -49,9 +50,10 @@
       "id": "q12.02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "IPv 4のLANに接続されているプリンターのMACアドレスを、同一LAN上のPCから調べるときに使用するコマンドはどれか。ここで、PCはこのプリンターを直前に使用しており、プリンターのIPアドレスは分かっているものとする。",
+      "say": "IPv 4のランに接続されているプリンターのマックアドレスを、同一ラン上のピーシーから調べるときに使用するコマンドはどれか。ここで、ピーシーはこのプリンターを直前に使用しており、プリンターのアイピーアドレスは分かっているものとする。",
       "transform_codes": [
-        "format"
+        "format",
+        "oral_syntax"
       ],
       "choice_label": null
     },
@@ -103,7 +105,7 @@
       "id": "q12.07",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "IPv 4のLANについて、条件に合うものを1つ選んでください。",
+      "say": "同じアイピーバージョン4のランで、直前に使ったプリンターのアイピーからマックアドレスを調べるコマンドを1つ選べ。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -124,7 +126,7 @@
       "id": "q12.09",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "選択肢アは、arpという内容でした。arpコマンド、arp -aなど、は、PCが持つARPキャッシュを表示します。ARPキャッシュはIPアドレスとMACアドレスの対応表です。PCは直前にプリンターと通信しているので対応が残っており、プリンターのIPアドレスからMACアドレスが分かります。",
+      "say": "選択肢アは、arpという内容でした。arpコマンド、arp -aなど、は、ピーシーが持つアープキャッシュを表示します。アープキャッシュはアイピーアドレスとマックアドレスの対応表です。ピーシーは直前にプリンターと通信しているので対応が残っており、プリンターのアイピーアドレスからマックアドレスが分かります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -135,7 +137,7 @@
       "id": "q12.10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "選択肢イは、ipconfig 又は ifconfigという内容でした。ipconfig、Windows、やifconfig、UNIX系、が表示するのは、自分のPCのネットワークインタフェースの設定です。IPアドレス、サブネットマスク、自分のMACアドレスなどは分かりますが、プリンターなど相手機器のMACアドレスは表示されません。",
+      "say": "選択肢イは、ipconfig 又は ifconfigという内容でした。ipconfig、Windows、やifconfig、UNIX系、が表示するのは、自分のピーシーのネットワークインタフェースの設定です。アイピーアドレス、サブネットマスク、自分のマックアドレスなどは分かりますが、プリンターなど相手機器のマックアドレスは表示されません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -146,7 +148,7 @@
       "id": "q12.11",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "選択肢ウは、netstatという内容でした。netstatは、TCPやUDPの接続状態、待ち受けポート、ルーティングテーブル、プロトコルごとの統計を表示するコマンドです。IPアドレスとMACアドレスの対応は表示されないので、プリンターのMACアドレスは調べられません。",
+      "say": "選択肢ウは、netstatという内容でした。netstatは、ティーシーピーやユーディーピーの接続状態、待ち受けポート、ルーティングテーブル、プロトコルごとの統計を表示するコマンドです。アイピーアドレスとマックアドレスの対応は表示されないので、プリンターのマックアドレスは調べられません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +158,7 @@
       "id": "q12.12",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "選択肢エは、pingという内容でした。pingはICMPエコー要求と応答で、相手に届くかどうかと応答時間を確かめるコマンドです。送信の途中でARPによるアドレス解決は起こりますが、ping自体は相手のMACアドレスを表示しません。",
+      "say": "選択肢エは、pingという内容でした。pingはアイシーエムピーエコー要求と応答で、相手に届くかどうかと応答時間を確かめるコマンドです。送信の途中でアープによるアドレス解決は起こりますが、ping自体は相手のマックアドレスを表示しません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,7 +168,7 @@
       "id": "q12.13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "arpコマンドは、IPアドレスとMACアドレスの対応関係を管理するARPキャッシュを表示・操作するために使用されます。",
+      "say": "arpコマンドは、アイピーアドレスとマックアドレスの対応関係を管理するアープキャッシュを表示・操作するために使用されます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -230,6 +232,53 @@
         "q12.09": 0,
         "q12.12": 1
       }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "IPv4",
+      "meaning": "32ビットのアドレスを使うインターネット通信の規約",
+      "reading": "アイピーバージョン4"
+    },
+    {
+      "literal": "LAN",
+      "meaning": "建物などの限られた範囲をつなぐネットワーク",
+      "reading": "ラン"
+    },
+    {
+      "literal": "MAC",
+      "meaning": "ネットワーク機器のアドレスを指すときの略称",
+      "reading": "マック"
+    },
+    {
+      "literal": "IP",
+      "meaning": "ネットワークでデータを届けるための通信規約",
+      "reading": "アイピー"
+    },
+    {
+      "literal": "PC",
+      "meaning": "パソコン",
+      "reading": "ピーシー"
+    },
+    {
+      "literal": "ARP",
+      "meaning": "同一ネットワークでIPアドレスに対応する機器のアドレスを調べる規約",
+      "reading": "アープ"
+    },
+    {
+      "literal": "TCP",
+      "meaning": "順序や欠落を確認しながらデータを届ける規約",
+      "reading": "ティーシーピー"
+    },
+    {
+      "literal": "UDP",
+      "meaning": "配送確認を省いてデータを送る規約",
+      "reading": "ユーディーピー"
+    },
+    {
+      "literal": "ICMP",
+      "meaning": "ネットワークのエラーなどを知らせる規約",
+      "reading": "アイシーエムピー"
     }
   ]
 }

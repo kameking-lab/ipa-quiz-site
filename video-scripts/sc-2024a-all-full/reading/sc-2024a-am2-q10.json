@@ -29,7 +29,7 @@
     "answer_official_label": "イ"
   },
   "ask": {
-    "text": "ネットワークセキュリティについて、条件に合うものを1つ選んでください。",
+    "text": "メールの送信ドメイン認証が失敗した場合の受信側の処理を、送信側が指定できる仕組みを1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -56,9 +56,10 @@
       "id": "q10.03",
       "role": "choice",
       "source_ref": "choices[ア]",
-      "say": "選択肢ア。DKIM。",
+      "say": "選択肢ア。ディーキム。",
       "transform_codes": [
-        "label"
+        "label",
+        "oral_syntax"
       ],
       "choice_label": "ア",
       "pause_after_sec": 0.8
@@ -67,9 +68,10 @@
       "id": "q10.04",
       "role": "choice",
       "source_ref": "choices[イ]",
-      "say": "選択肢イ。DMARC。",
+      "say": "選択肢イ。ディーマーク。",
       "transform_codes": [
-        "label"
+        "label",
+        "oral_syntax"
       ],
       "choice_label": "イ",
       "pause_after_sec": 0.8
@@ -78,10 +80,11 @@
       "id": "q10.05",
       "role": "choice",
       "source_ref": "choices[ウ]",
-      "say": "選択肢ウ。SMTP ハイフン AUTH。",
+      "say": "選択肢ウ。エスエムティーピー ハイフン AUTH。",
       "transform_codes": [
         "label",
-        "format"
+        "format",
+        "oral_syntax"
       ],
       "choice_label": "ウ",
       "pause_after_sec": 0.8
@@ -90,9 +93,10 @@
       "id": "q10.06",
       "role": "choice",
       "source_ref": "choices[エ]",
-      "say": "選択肢エ。SPF。",
+      "say": "選択肢エ。エスピーエフ。",
       "transform_codes": [
-        "label"
+        "label",
+        "oral_syntax"
       ],
       "choice_label": "エ",
       "pause_after_sec": 0.8
@@ -101,7 +105,7 @@
       "id": "q10.07",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "ネットワークセキュリティについて、条件に合うものを1つ選んでください。",
+      "say": "メールの送信ドメイン認証が失敗した場合の受信側の処理を、送信側が指定できる仕組みを1つ選んでください。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -111,9 +115,10 @@
       "id": "q10.08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は選択肢イ、DMARCです。",
+      "say": "正解は選択肢イ、ディーマークです。",
       "transform_codes": [
-        "label"
+        "label",
+        "oral_syntax"
       ],
       "choice_label": "イ"
     },
@@ -121,7 +126,7 @@
       "id": "q10.09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "選択肢イは、DMARCという内容でした。認証。相手が本当に本人かを確かめることです。DMARCは、SPFやDKIMの認証結果とヘッダーFromのドメインとの整合、アライメント、を評価する仕組みです。失敗時に受信側が行う処理をnone、何もしない、quarantine、隔離、reject、拒否、から選び、送信側がDNSのTXTレコード、アンダースコア dmarc、でポリシーとして公開します。レポートの送付先も指定できます。",
+      "say": "選択肢イは、ディーマークという内容でした。認証。相手が本当に本人かを確かめることです。ディーマークは、エスピーエフやディーキムの認証結果とヘッダーFromのドメインとの整合、アライメント、を評価する仕組みです。失敗時に受信側が行う処理をnone、何もしない、quarantine、隔離、reject、拒否、から選び、送信側がディーエヌエスのTXTレコード、アンダースコア dmarc、でポリシーとして公開します。レポートの送付先も指定できます。",
       "transform_codes": [
         "label",
         "format",
@@ -133,7 +138,7 @@
       "id": "q10.10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "選択肢アは、DKIMという内容でした。認証。相手が本当に本人かを確かめることです。DKIMは、送信側が秘密鍵でメールのヘッダーや本文に電子署名を付け、受信側がDNSで公開された公開鍵で署名を検証する技術です。改ざんの有無と署名ドメインを確認できますが、認証に失敗したときの処理方針を送信側が指定する仕組みではありません。",
+      "say": "選択肢アは、ディーキムという内容でした。認証。相手が本当に本人かを確かめることです。ディーキムは、送信側が秘密鍵でメールのヘッダーや本文に電子署名を付け、受信側がディーエヌエスで公開された公開鍵で署名を検証する技術です。改ざんの有無と署名ドメインを確認できますが、認証に失敗したときの処理方針を送信側が指定する仕組みではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -143,7 +148,7 @@
       "id": "q10.11",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "選択肢ウは、SMTP ハイフン AUTHという内容でした。SMTP ハイフン AUTHは、メールを送るときにクライアントが送信用メールサーバへ利用者IDとパスワードなどで認証する、SMTPの拡張機能です。受信側サーバでの送信ドメイン認証とも、認証失敗時の処理方針の指定とも関係しません。",
+      "say": "選択肢ウは、エスエムティーピー ハイフン AUTHという内容でした。エスエムティーピー ハイフン AUTHは、メールを送るときにクライアントが送信用メールサーバへ利用者アイディーとパスワードなどで認証する、エスエムティーピーの拡張機能です。受信側サーバでの送信ドメイン認証とも、認証失敗時の処理方針の指定とも関係しません。",
       "transform_codes": [
         "label",
         "format",
@@ -155,7 +160,7 @@
       "id": "q10.12",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "選択肢エは、SPFという内容でした。SPFは、自ドメインのメールを送信してよいサーバのIPアドレスを送信側がDNSのTXTレコードで公開し、受信側が接続元IPアドレスと照合する送信ドメイン認証技術です。-allなどの限定子は判定結果を示すだけで、拒否・隔離といった失敗時の処理方針を指定する仕組みはDMARCです。",
+      "say": "選択肢エは、エスピーエフという内容でした。エスピーエフは、自ドメインのメールを送信してよいサーバのアイピーアドレスを送信側がディーエヌエスのTXTレコードで公開し、受信側が接続元アイピーアドレスと照合する送信ドメイン認証技術です。-allなどの限定子は判定結果を示すだけで、拒否・隔離といった失敗時の処理方針を指定する仕組みはディーマークです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,7 +170,7 @@
       "id": "q10.13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "DMARC、Domain ハイフン based Message Authentication、Reporting、and Conformance、は、SPFとDKIMによる送信ドメイン認証の結果に基づいて、受信者側のメールサーバがどのような処理、拒否、隔離、何もしないなど、を行うべきかを、送信側ドメイン管理者が指定するための仕組みです。",
+      "say": "ディーマーク、Domain ハイフン based Message Authentication、Reporting、and Conformance、は、エスピーエフとディーキムによる送信ドメイン認証の結果に基づいて、受信者側のメールサーバがどのような処理、拒否、隔離、何もしないなど、を行うべきかを、送信側ドメイン管理者が指定するための仕組みです。",
       "transform_codes": [
         "label",
         "format",
@@ -218,6 +223,41 @@
       "literal": "_",
       "meaning": "式の演算・関係",
       "reading": "アンダースコア"
+    },
+    {
+      "literal": "DKIM",
+      "meaning": "メールの署名から送信ドメインと改変の有無を確かめる仕組み",
+      "reading": "ディーキム"
+    },
+    {
+      "literal": "DMARC",
+      "meaning": "送信ドメインの認証に失敗したメールの扱いを送信側が指定する仕組み",
+      "reading": "ディーマーク"
+    },
+    {
+      "literal": "SMTP",
+      "meaning": "電子メールを送るための規約",
+      "reading": "エスエムティーピー"
+    },
+    {
+      "literal": "SPF",
+      "meaning": "送信元のサーバがドメインから許可されているかを調べる仕組み",
+      "reading": "エスピーエフ"
+    },
+    {
+      "literal": "DNS",
+      "meaning": "名前からIPアドレスなどを調べる仕組み",
+      "reading": "ディーエヌエス"
+    },
+    {
+      "literal": "ID",
+      "meaning": "人やものを識別する番号や記号",
+      "reading": "アイディー"
+    },
+    {
+      "literal": "IP",
+      "meaning": "ネットワークでデータを届けるための通信規約",
+      "reading": "アイピー"
     }
   ],
   "visuals": [

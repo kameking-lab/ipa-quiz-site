@@ -29,7 +29,7 @@
     "answer_official_label": "ア"
   },
   "ask": {
-    "text": "RADIUS や Diameterについて、条件に合うものを1つ選んでください。",
+    "text": "RADIUSやDiameterが提供するAAAを構成する、認証と認可以外の要素を1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -38,9 +38,10 @@
       "id": "q1.01",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問1。RADIUS や Diameter。",
+      "say": "問1。ラディウス や ダイアメター。",
       "transform_codes": [
-        "label"
+        "label",
+        "oral_syntax"
       ],
       "choice_label": null
     },
@@ -48,9 +49,10 @@
       "id": "q1.02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "RADIUS や Diameter が提供する AAA フレームワークの構成要素は、認証、Authentication、認可、Authorization、と、もう一つはどれか。",
+      "say": "ラディウス や ダイアメター が提供する トリプルエー フレームワークの構成要素は、認証、Authentication、認可、Authorization、と、もう一つはどれか。",
       "transform_codes": [
-        "format"
+        "format",
+        "oral_syntax"
       ],
       "choice_label": null
     },
@@ -102,7 +104,7 @@
       "id": "q1.07",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "RADIUS や Diameterについて、条件に合うものを1つ選んでください。",
+      "say": "ラディウスやダイアメターが提供するトリプルエーを構成する、認証と認可以外の要素を1つ選んでください。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -122,7 +124,7 @@
       "id": "q1.09",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "選択肢アは、Accountingという内容でした。認証。相手が本当に本人かを確かめることです。AAAは、認証、Authentication、認可、Authorization、アカウンティング、Accounting、の3要素で構成されます。アカウンティングは、利用者の接続時間や転送量などの利用状況を記録する機能で、課金や監査の証跡に使われます。RADIUSやDiameterは、これら3つの機能を提供するプロトコルです。",
+      "say": "選択肢アは、Accountingという内容でした。認証。相手が本当に本人かを確かめることです。トリプルエーは、認証、Authentication、認可、Authorization、アカウンティング、Accounting、の3要素で構成されます。アカウンティングは、利用者の接続時間や転送量などの利用状況を記録する機能で、課金や監査の証跡に使われます。ラディウスやダイアメターは、これら3つの機能を提供するプロトコルです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -133,7 +135,7 @@
       "id": "q1.10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "選択肢イは、Activationという内容でした。認証。相手が本当に本人かを確かめることです。Activationは、ソフトウェアのライセンス認証や機能の有効化を指す用語で、AAAの構成要素ではありません。RADIUSやDiameterが提供するAAAの三つ目の要素は、利用状況を記録するAccounting、アカウンティング、です。",
+      "say": "選択肢イは、Activationという内容でした。認証。相手が本当に本人かを確かめることです。Activationは、ソフトウェアのライセンス認証や機能の有効化を指す用語で、トリプルエーの構成要素ではありません。ラディウスやダイアメターが提供するトリプルエーの三つ目の要素は、利用状況を記録するAccounting、アカウンティング、です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -144,7 +146,7 @@
       "id": "q1.11",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "選択肢ウは、Auditという内容でした。Audit、監査、は、記録を事後に点検・評価する活動を指し、AAAの構成要素ではありません。Accountingで収集した利用記録が監査に使われることはありますが、AAAフレームワーク自体が定義する三つ目の要素はAccountingです。",
+      "say": "選択肢ウは、Auditという内容でした。Audit、監査、は、記録を事後に点検・評価する活動を指し、トリプルエーの構成要素ではありません。Accountingで収集した利用記録が監査に使われることはありますが、トリプルエーフレームワーク自体が定義する三つ目の要素はAccountingです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -155,7 +157,7 @@
       "id": "q1.12",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "選択肢エは、Augmented Realityという内容でした。Augmented Reality、拡張現実、は、現実の映像にデジタル情報を重ねて表示する技術で、アクセス制御のフレームワークとは関係がありません。AAAの三つ目の要素は、利用状況を記録するAccountingです。",
+      "say": "選択肢エは、Augmented Realityという内容でした。Augmented Reality、拡張現実、は、現実の映像にデジタル情報を重ねて表示する技術で、アクセス制御のフレームワークとは関係がありません。トリプルエーの三つ目の要素は、利用状況を記録するAccountingです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -166,7 +168,7 @@
       "id": "q1.13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "AAAフレームワークは、認証、Authentication、認可、Authorization、およびアカウンティング、Accounting、の3つの要素で構成されます。",
+      "say": "トリプルエーフレームワークは、認証、Authentication、認可、Authorization、およびアカウンティング、Accounting、の3つの要素で構成されます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -206,6 +208,23 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "q1.12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Diameter",
+      "meaning": "通信サービスなどで利用者の認証や利用記録を扱う規約",
+      "reading": "ダイアメター"
+    },
+    {
+      "literal": "RADIUS",
+      "meaning": "利用者の認証などを一か所で扱う規約",
+      "reading": "ラディウス"
+    },
+    {
+      "literal": "AAA",
+      "meaning": "通信サービスへのアクセス管理の枠組み",
+      "reading": "トリプルエー"
     }
   ]
 }
