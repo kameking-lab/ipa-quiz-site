@@ -3125,33 +3125,38 @@
     ]
   },
   "pol10": {
-    "checked_at": "2026-12-02T16:12:49+09:00",
+    "checked_at": "2026-12-02T16:17:42+09:00",
     "baseline": "4cc0bb98f0ddd3907d0405919a360535a2b98365",
     "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
     "brief_revision": "3753a63d66e8482d3261a6119d2c5125d49aecb4",
     "checked_questions": 98,
-    "changed_questions": 4,
+    "changed_questions": 5,
     "held_questions": 0,
     "mechanical_status": "PASS",
     "checks": [
       "manifestの問IDと台本の対応、本文と選択肢の発話参照、発話IDと必須ロール",
-      "公式本文・公式正答、正解発表、スライド、変更対象外の発話をaud10と照合",
-      "説明対象の肢とcovered_byの発話参照、問い直しの字数と文頭の断片"
+      "公式本文・公式正答、表示用の問い、正解発表、スライドと全セグメントのID・参照・変更対象外の発話をaud10と照合",
+      "説明対象の肢とcovered_byの発話参照、読み上げの問いの字数と文頭の断片、変更した発話に残る英字と演算記号"
     ],
     "limitations": [
-      "正答の出典はaud10の記録を参照。",
+      "正答の根拠はaud10の照合記録を参照した。",
+      "問いと解説の読み合わせは、修正箇所と機械検査で抽出した候補を対象とした。",
       "音声合成・ASR・描画検査は未実施。"
     ],
     "results": [
       {
         "question_id": "shinryo-hoshasengishi-2026-annual-am-q1",
         "status": "PASS",
-        "sha256": "1e461697e460af0b02b1ed40ff77b131a4e9288b84aa1677a56db1ef6466397f"
+        "sha256": "a5269c63e682724de7f44436e4bdd9b2f8126f6a2e2462a9a676fe45ec909c0b",
+        "changes": [
+          "choice_recap",
+          "letter_reading"
+        ]
       },
       {
         "question_id": "shinryo-hoshasengishi-2026-annual-am-q2",
         "status": "PASS",
-        "sha256": "584caeb2b6674666bdd021bedf139a64036f158ec8a8793aae397a585ca6da37",
+        "sha256": "f8e0781479a9d1ee3fa16cbed415dfe4a19a7de3cfa7cdd21d8385d513fee5b0",
         "changes": [
           "ask"
         ]
@@ -3164,7 +3169,7 @@
       {
         "question_id": "shinryo-hoshasengishi-2026-annual-am-q4",
         "status": "PASS",
-        "sha256": "9606568b2fb77c4c0ef9916d01c9ae003132aa04c4d693c2f9c7c9e9ca3ce0ef",
+        "sha256": "455eff166d7be227ed9301b11db17ad7c51f92c8882b608754be0cbede7083ad",
         "changes": [
           "ask"
         ]
@@ -3417,7 +3422,7 @@
       {
         "question_id": "shinryo-hoshasengishi-2026-annual-am-q56",
         "status": "PASS",
-        "sha256": "c4d2ec9d2f9504da4216bc045b631bdf603f8eed71e3401274a6c521bdb603f5",
+        "sha256": "c57c59808f71a9655dab56b10c271b4fc7a3cdee63003435c22063d24be6b705",
         "changes": [
           "ask"
         ]
@@ -3500,7 +3505,7 @@
       {
         "question_id": "shinryo-hoshasengishi-2026-annual-am-q72",
         "status": "PASS",
-        "sha256": "aafaae187b5cd34c22d023fbb33a39a9a9c77efb2387e2ffc04880bd5f692a63",
+        "sha256": "1184215ed79e814aec67844d263f8fdefc13972c95ed917e3aa2e124639bfe5e",
         "changes": [
           "ask"
         ]
@@ -3645,6 +3650,13 @@
         "status": "PASS",
         "sha256": "60b872f2604ef67cb1a462d8c90d39b348d1fdd9c7414baa08e644abe06ae457"
       }
-    ]
+    ],
+    "brief_revision_rechecked": "569d9bf9da99777de062a086f2dcea8f5417c4d6",
+    "legacy_unit_checker": {
+      "available": true,
+      "as_written": "PASS",
+      "comparison_copy": "PASS",
+      "comparison_copy_matches": "askのsayとsymbolsだけをaud10の値に戻した一時コピー"
+    }
   }
 }
