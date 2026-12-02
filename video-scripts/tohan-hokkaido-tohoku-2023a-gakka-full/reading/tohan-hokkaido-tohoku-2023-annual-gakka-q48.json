@@ -171,7 +171,7 @@
       "id": "q48.13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ビー、シーの組合せでした。記述ごとに確認します。",
+      "say": "3番は、ビー、シーの組合せでした。同じ記述の判定を、ほかの組合せにも使います。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -223,10 +223,43 @@
       "choice_label": null
     },
     {
+      "id": "q48.a417",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、エーを含む組合せです。エーの記述は誤りなので、この組合せは外れます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q48.a418",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、エーを含む組合せです。エーの記述は誤りなので、この組合せは外れます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q48.a419",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、ビーを含まない組合せです。ビーの記述は正しいので、必要な記述が抜けています。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
       "id": "q48.18",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "アラントインは、炎症などで傷ついた眼粘膜の組織の修復を助ける成分です。",
+      "say": "組合せは、条件に合う記述を先に拾い、余計な記述や抜けがないかを確かめます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -243,9 +276,7 @@
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "q48.14",
-        "q48.15",
-        "q48.16",
-        "q48.17"
+        "q48.a417"
       ]
     },
     {
@@ -256,9 +287,7 @@
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "q48.14",
-        "q48.15",
-        "q48.16",
-        "q48.17"
+        "q48.a418"
       ]
     },
     {
@@ -267,7 +296,13 @@
       "judgement_span": "ｂ、ｃ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "q48.13"
+      "covered_by": [
+        "q48.13",
+        "q48.14",
+        "q48.15",
+        "q48.16",
+        "q48.17"
+      ]
     },
     {
       "choice_label": "4",
@@ -276,23 +311,21 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "q48.14",
         "q48.15",
-        "q48.16",
-        "q48.17"
+        "q48.a419"
       ]
     }
   ],
   "symbols": [
     {
-      "literal": "a ",
+      "literal": "a",
       "meaning": "記述のラベル",
-      "reading": "エー。"
+      "reading": "エー"
     },
     {
-      "literal": "b ",
+      "literal": "b",
       "meaning": "記述のラベル",
-      "reading": "ビー。"
+      "reading": "ビー"
     },
     {
       "literal": "(",
@@ -305,14 +338,14 @@
       "reading": "、"
     },
     {
-      "literal": "c ",
+      "literal": "c",
       "meaning": "記述のラベル",
-      "reading": "シー。"
+      "reading": "シー"
     },
     {
-      "literal": "d ",
+      "literal": "d",
       "meaning": "記述のラベル",
-      "reading": "ディー。"
+      "reading": "ディー"
     },
     {
       "literal": "a",
@@ -348,19 +381,19 @@
       "title": "眼科用薬に含まれる成分とその主な配合目的",
       "rows": [
         [
-          "エー",
+          "a",
           "コンドロイチン硫酸ナトリウムは角膜などの保護に用い"
         ],
         [
-          "ビー",
+          "b",
           "ホウ酸は抗菌作用を利用し、点眼薬の薬液に雑菌が繁殖するのを抑える目的で加えられることがある"
         ],
         [
-          "シー",
+          "c",
           "アラントインは、炎症などで傷ついた眼粘膜の組織の修復を助ける成分である"
         ],
         [
-          "ディー",
+          "d",
           "水溶性アズレンは眼粘膜の組織修復などに用い、角膜の乾燥を防ぐ目的ではヒアルロン酸などが使われる"
         ]
       ],
