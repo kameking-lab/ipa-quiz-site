@@ -1,0 +1,171 @@
+{
+  "question_id": "katei-shoku-chori-2025-second-gakka-q19",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.katei-ed.or.jp/custom_contents/cms_rwd/linkfile/R7shoku2_mondai.pdf#page=1",
+    "answer_url": "https://www.katei-ed.or.jp/custom_contents/cms_rwd/linkfile/R7shoku2_kaito.pdf#page=1"
+  },
+  "original": {
+    "prompt": "1人分150 g、塩分濃度0.8%の汁物を2人分作る。塩としょうゆの塩分割合を1：1とする時，塩は何g使用したらよいか。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "1.2"
+  },
+  "ask": {
+    "text": "1人150グラム、2人分で塩分0.8パーセントの汁物を作ります。塩としょうゆの塩分比が1対1なら、塩は何グラムですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q19.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。汁物の塩分。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "枝1。1人分150グラム、塩分濃度0.8パーセントの汁物を2人分作る。塩としょうゆの塩分割合を1対1とする時、塩は何グラム使用したらよいか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.c03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "1人150グラム、2人分で塩分0.8パーセントの汁物を作ります。塩としょうゆの塩分比が1対1なら、塩は何グラムですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.c04",
+      "role": "reveal",
+      "source_ref": "answer",
+      "say": "正解は、1.2グラム。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1.2"
+    },
+    {
+      "id": "q19.c05",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は1人分150グラム、人数は2人です。塩分濃度は0.8パーセントです。塩としょうゆで、その塩分を1対1に分けます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.c06",
+      "role": "reason",
+      "source_ref": "answer",
+      "say": "汁の重さは、150に2をかけて300グラム。0.8パーセントを小数にすると0.008です。300に0.008をかけると、全体の塩分は2.4グラム。塩としょうゆで半分ずつなので、2.4を2で割り、塩は1.2グラムです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1.2"
+    },
+    {
+      "id": "q19.c07",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "汁物全体の塩分を出してから、調味料ごとの塩分に分けます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1.2",
+      "verdict": "correct",
+      "judgement_span": "1人分150 g、塩分濃度0.8%の汁物を2人分作る。塩としょうゆの塩分割合を1：1とする時，塩は何g使用したらよいか。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.c06"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "g",
+      "meaning": "質量の単位",
+      "reading": "グラム"
+    },
+    {
+      "literal": "%",
+      "meaning": "100分のいくつかを表す単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "：",
+      "meaning": "割合を表す区切り",
+      "reading": "対"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q19.c05",
+        "q19.c06"
+      ],
+      "kind": "calc",
+      "title": "計算の手順",
+      "rows": [
+        [
+          "汁全体",
+          "150 g × 2 = 300 g"
+        ],
+        [
+          "塩分全体",
+          "300 g × 0.008 = 2.4 g"
+        ],
+        [
+          "塩が受け持つ分",
+          "2.4 g ÷ 2 = 1.2 g"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "1人分",
+          "150 g"
+        ],
+        [
+          "人数",
+          "2人"
+        ],
+        [
+          "塩分濃度",
+          "0.8%"
+        ],
+        [
+          "塩としょうゆの塩分比",
+          "1 : 1"
+        ]
+      ]
+    }
+  ]
+}

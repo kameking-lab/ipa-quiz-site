@@ -1,0 +1,231 @@
+{
+  "question_id": "katei-shoku-chori-2025-second-gakka-q16",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.katei-ed.or.jp/custom_contents/cms_rwd/linkfile/R7shoku2_mondai.pdf#page=1",
+    "answer_url": "https://www.katei-ed.or.jp/custom_contents/cms_rwd/linkfile/R7shoku2_kaito.pdf#page=1"
+  },
+  "original": {
+    "prompt": "さつま汁を作る場合，みそはいつ入れたらよいか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "材料を煮る時"
+      },
+      {
+        "label_official": "イ",
+        "text": "途中と仕上げの2回に分けて"
+      },
+      {
+        "label_official": "ウ",
+        "text": "火を止めてから"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "さつま汁を作るとき、みそを入れる時期を一つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q16.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。さつま汁のみそ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "枝2。さつま汁を作る場合、みそはいつ入れたらよいか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.c03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。材料を煮る時。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q16.c04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。途中と仕上げの2回に分けて。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q16.c05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。火を止めてから。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q16.c06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "さつま汁を作るとき、みそを入れる時期を一つ選びなさい。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.c07",
+      "role": "reveal",
+      "source_ref": "answer",
+      "say": "正解はイ。途中と仕上げの2回に分けて。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q16.c08",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "みそには、具に味を付ける働きと、香りを付ける働きがあります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.c09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。途中と仕上げの2回に分けて。途中の分で具に味を含ませます。仕上げの分でみその香りを残します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q16.c10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。材料を煮る時。材料を煮る最初の段階だけで入れると、長く煮る間に香りが弱まります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q16.c11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。火を止めてから。火を止めてからだけだと香りは残りますが、煮ている具への味付けはできません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q16.c12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "煮る途中の味付けと、仕上げの香りを別に考えます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "材料を煮る時",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q16.c10"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "途中と仕上げの2回に分けて",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q16.c09"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "火を止めてから",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q16.c11"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q16.c08",
+        "q16.c09",
+        "q16.c10",
+        "q16.c11"
+      ],
+      "kind": "steps",
+      "title": "判断の手順",
+      "rows": [
+        [
+          "煮ている途中",
+          "具に味を含ませる"
+        ],
+        [
+          "仕上げ",
+          "香りを残す"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

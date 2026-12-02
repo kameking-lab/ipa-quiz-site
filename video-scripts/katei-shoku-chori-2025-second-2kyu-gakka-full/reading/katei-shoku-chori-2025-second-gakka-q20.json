@@ -1,0 +1,162 @@
+{
+  "question_id": "katei-shoku-chori-2025-second-gakka-q20",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.katei-ed.or.jp/custom_contents/cms_rwd/linkfile/R7shoku2_mondai.pdf#page=1",
+    "answer_url": "https://www.katei-ed.or.jp/custom_contents/cms_rwd/linkfile/R7shoku2_kaito.pdf#page=1"
+  },
+  "original": {
+    "prompt": "2人分の汁物に使う塩が1.2 gの場合、塩は小さじで何杯か。整数又は分数で答えなさい。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "小さじ1/5杯"
+  },
+  "ask": {
+    "text": "2人分の汁物に使う塩1.2グラムは、小さじ何杯ですか。整数又は分数で答えなさい。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q20.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。塩と小さじ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "枝2。2人分の汁物に使う塩が1.2グラムの場合、塩は小さじで何杯か。整数又は分数で答えなさい。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.c03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "2人分の汁物に使う塩1.2グラムは、小さじ何杯ですか。整数又は分数で答えなさい。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.c04",
+      "role": "reveal",
+      "source_ref": "answer",
+      "say": "正解は、小さじ5分の1杯。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "小さじ1/5杯"
+    },
+    {
+      "id": "q20.c05",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、2人分に使う塩が1.2グラムです。この計算では、塩は小さじ1杯で6グラムとします。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.c06",
+      "role": "reason",
+      "source_ref": "answer",
+      "say": "全部で1.2グラムです。1杯の6グラムで割ると、小さじ0.2杯になります。指定に合わせて分数に直すと、小さじ5分の1杯です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "小さじ1/5杯"
+    },
+    {
+      "id": "q20.c07",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "重さをさじの杯数に変えるときは、1杯の重さで割ります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "小さじ1/5杯",
+      "verdict": "correct",
+      "judgement_span": "2人分の汁物に使う塩が1.2 gの場合、塩は小さじで何杯か。整数又は分数で答えなさい。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q20.c06"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1/5",
+      "meaning": "5等分の1",
+      "reading": "5分の1"
+    },
+    {
+      "literal": "g",
+      "meaning": "質量の単位",
+      "reading": "グラム"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q20.c05",
+        "q20.c06"
+      ],
+      "kind": "calc",
+      "title": "計算の手順",
+      "rows": [
+        [
+          "使う塩",
+          "1.2 g"
+        ],
+        [
+          "杯数",
+          "1.2 ÷ 6 = 0.2杯"
+        ],
+        [
+          "分数",
+          "1/5杯"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "使う塩",
+          "1.2 g"
+        ],
+        [
+          "塩の小さじ1杯",
+          "6 g"
+        ],
+        [
+          "答えの形式",
+          "整数または分数"
+        ]
+      ]
+    }
+  ]
+}
