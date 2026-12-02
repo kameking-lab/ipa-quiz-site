@@ -1,0 +1,272 @@
+{
+  "question_id": "gas-otsu-2025-basic-q7",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jia-page.or.jp/files/user/doc/exam/q_otsu_R7.pdf",
+    "answer_url": "https://www.jia-page.or.jp/files/user/doc/exam/a_otsu_R7.pdf",
+    "question_data_path": "data/questions/gas/otsu/ready.json",
+    "official_pdf_page": 20
+  },
+  "original": {
+    "prompt": "一次反応において、反応物質の濃度が、初期濃度a₀から(1/2)a₀になるまでに要した時間(半減期)が10分であった。初期濃度a₀から(1/64)a₀になるまでに要する時間(分)として最も近い値はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "20"
+      },
+      {
+        "label_official": "2",
+        "text": "30"
+      },
+      {
+        "label_official": "3",
+        "text": "40"
+      },
+      {
+        "label_official": "4",
+        "text": "50"
+      },
+      {
+        "label_official": "5",
+        "text": "60"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "一次反応の半減期について、最も近い値はどれか。一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "basic7.s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問7。一次反応の半減期。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "basic7.s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "一次反応において、反応物質の濃度が、初期濃度エー下付きの0からエー下付きの0の2分の1になるまでに要した時間、半減期、が10分であった。初期濃度エー下付きの0からエー下付きの0の64分の1になるまでに要する時間、分、として最も近い値はどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "basic7.s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。20分。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "basic7.s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。30分。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "basic7.s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。40分。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "basic7.s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。50分。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "basic7.s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。60分。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "basic7.s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "一次反応の半減期について、最も近い値はどれか。一つ選べ。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "basic7.s09",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は、5番。選択肢は「60分」です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "basic7.s10",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "半減期は、濃度が半分になるまでの時間です。この問題の一次反応では、半分になる時間が毎回同じです。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "basic7.s11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件を確認します。半減期は10分で、初めの濃度の64分の1になるまでを考えます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "basic7.s12",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の選択肢は「60分」でした。2を6回掛けると64です。よって濃度が半分になることが6回起こります。1回が10分なので、6回では60分です。",
+      "transform_codes": [
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "basic7.s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "最初の濃度の何分の1かを、半分を繰り返す数に置き換えます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "20",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "basic7.s12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "30",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "basic7.s12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "40",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "basic7.s12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "50",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "basic7.s12"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "60",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "basic7.s12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "basic7.s11",
+        "basic7.s12"
+      ],
+      "kind": "calc",
+      "title": "一次反応の半減期",
+      "rows": [
+        [
+          "必要な回数",
+          "2⁶ = 64 → 6回"
+        ],
+        [
+          "時間",
+          "10 × 6 = 60分"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "半減期",
+          "10分"
+        ],
+        [
+          "目標濃度",
+          "初期濃度の1/64"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

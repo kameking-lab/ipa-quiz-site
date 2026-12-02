@@ -1,0 +1,307 @@
+{
+  "question_id": "gas-hei-2025-basic-q9",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jia-page.or.jp/files/user/doc/exam/q_hei_R7.pdf",
+    "answer_url": "https://www.jia-page.or.jp/files/user/doc/exam/a_hei_R7.pdf",
+    "question_data_path": "data/questions/gas/hei/ready.json",
+    "official_pdf_page": 21
+  },
+  "original": {
+    "prompt": "LPガス2 kgを燃焼させて、10 ℃の水を温めたところ40 ℃になった。このときの水の質量（kg）として最も近い値はどれか。ただし、LPガスの発熱量を50400 kJ/kg、水の比熱を4.2 kJ/(kg・℃)とし、燃焼により発生した熱は全て水の温度上昇に使われたものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "360"
+      },
+      {
+        "label_official": "2",
+        "text": "400"
+      },
+      {
+        "label_official": "3",
+        "text": "480"
+      },
+      {
+        "label_official": "4",
+        "text": "600"
+      },
+      {
+        "label_official": "5",
+        "text": "800"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "ガスで温める水について、最も近い値はどれか。一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "basic9.s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問9。ガスで温める水。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "basic9.s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エルピーガス2 キログラムを燃焼させて、10 度の水を温めたところ40 度になった。このときの水の質量、キログラム、として最も近い値はどれか。ただし、エルピーガスの発熱量を50400 キロジュール毎キログラム、水の比熱を4.2 キロジュール毎キログラム毎度とし、燃焼により発生した熱は全て水の温度上昇に使われたものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "basic9.s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。360キログラム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "basic9.s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。400キログラム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "basic9.s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。480キログラム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "basic9.s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。600キログラム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "basic9.s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。800キログラム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "basic9.s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ガスで温める水について、最も近い値はどれか。一つ選べ。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "basic9.s09",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は、5番。選択肢は「800キログラム」です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "basic9.s10",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "比熱は、1キログラムの温度を1度上げるのに必要な熱の量です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "basic9.s11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件を確認します。ガスは2キログラム、発熱量は1キログラムあたり50400キロジュールです。水温は10度から40度になり、水の比熱は4.2キロジュール毎キログラム毎度です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "basic9.s12",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の選択肢は「800キログラム」でした。ガスから出た熱は2かける50400で、100800キロジュールです。水は30度上がるので、1キログラムに4.2かける30、126キロジュールが必要です。100800を126で割ると、800キログラムです。",
+      "transform_codes": [
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "basic9.s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ガスから出る熱を、水1キログラムを同じ温度差だけ温める熱で割ります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "360",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "basic9.s12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "400",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "basic9.s12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "480",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "basic9.s12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "600",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "basic9.s12"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "800",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "basic9.s12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "kJ/(kg・℃)",
+      "meaning": "出典中の略号・単位・演算",
+      "reading": "キロジュール毎キログラム毎度"
+    },
+    {
+      "literal": "kJ/kg",
+      "meaning": "出典中の略号・単位・演算",
+      "reading": "キロジュール毎キログラム"
+    },
+    {
+      "literal": "LPガス",
+      "meaning": "出典中の略号・単位・演算",
+      "reading": "エルピーガス"
+    },
+    {
+      "literal": "kg",
+      "meaning": "出典中の略号・単位・演算",
+      "reading": "キログラム"
+    },
+    {
+      "literal": "℃",
+      "meaning": "出典中の略号・単位・演算",
+      "reading": "度"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "basic9.s11",
+        "basic9.s12"
+      ],
+      "kind": "calc",
+      "title": "ガスで温める水",
+      "rows": [
+        [
+          "ガスの熱",
+          "2 × 50,400 = 100,800 kJ"
+        ],
+        [
+          "水1 kgに必要な熱",
+          "4.2 × (40 − 10) = 126 kJ"
+        ],
+        [
+          "水の質量",
+          "100,800 ÷ 126 = 800 kg"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "LPガス",
+          "2 kg、50,400 kJ/kg"
+        ],
+        [
+          "水温",
+          "10 ℃から40 ℃"
+        ],
+        [
+          "水の比熱",
+          "4.2 kJ/(kg·℃)"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

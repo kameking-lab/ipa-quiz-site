@@ -1,0 +1,374 @@
+{
+  "question_id": "gas-hei-2025-basic-q13",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jia-page.or.jp/files/user/doc/exam/q_hei_R7.pdf",
+    "answer_url": "https://www.jia-page.or.jp/files/user/doc/exam/a_hei_R7.pdf",
+    "question_data_path": "data/questions/gas/hei/ready.json",
+    "official_pdf_page": 23
+  },
+  "original": {
+    "prompt": "次に示す可燃性ガス1 m³を完全燃焼させた時に、生成する水の質量の大小関係として正しいものはどれか。ただし、可燃性ガスは標準状態（0 ℃、0.1 MPa）にあるものとする。",
+    "conditions": [
+      "A　水素　B　メタン　C　プロパン"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "A＜B＜C"
+      },
+      {
+        "label_official": "2",
+        "text": "A＜C＜B"
+      },
+      {
+        "label_official": "3",
+        "text": "B＜A＜C"
+      },
+      {
+        "label_official": "4",
+        "text": "C＜A＜B"
+      },
+      {
+        "label_official": "5",
+        "text": "C＜B＜A"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "燃焼で生じる水について、正しいものはどれか。一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "basic13.s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問13。燃焼で生じる水。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "basic13.s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次に示す可燃性ガス1 立方メートルを完全燃焼させた時に、生成する水の質量の大小関係として正しいものはどれか。ただし、可燃性ガスは標準状態、0 度、0.1 メガパスカル、にあるものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "basic13.s03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エー 水素 ビー メタン シー プロパン。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "basic13.s04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーより小さい、次はビーより小さい、次はシー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "basic13.s05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エーより小さい、次はシーより小さい、次はビー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "basic13.s06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ビーより小さい、次はエーより小さい、次はシー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "basic13.s07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。シーより小さい、次はエーより小さい、次はビー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "basic13.s08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。シーより小さい、次はビーより小さい、次はエー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "basic13.s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "燃焼で生じる水について、正しいものはどれか。一つ選べ。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "basic13.s10",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は、1番。選択肢は「エーより小さい、次はビーより小さい、次はシー」です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "basic13.s11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "気体は温度、圧力、体積が同じなら、分子の数が同じと考えられます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "basic13.s12",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件を確認します。水素、メタン、プロパンは、いずれも0度、0.1メガパスカルで、1立方メートルずつです。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "basic13.s13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の選択肢は「エーより小さい、次はビーより小さい、次はシー」でした。燃える前の1モルあたり、できる水の量を比べます。水素なら水も1モル。メタンは水2モル、プロパンは水4モルです。水分子はどの場合も同じなので、分子が多いほど水の質量も大きくなります。",
+      "transform_codes": [
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "basic13.s14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の選択肢は「エーより小さい、次はシーより小さい、次はビー」でした。シーはビーより水を多く生むのでビーとシーが逆。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "basic13.s15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の選択肢は「ビーより小さい、次はエーより小さい、次はシー」でした。エーはビーより水を少なく生む。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "basic13.s16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の選択肢は「シーより小さい、次はエーより小さい、次はビー」でした。シーは3種中で最も水を多く生む。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "basic13.s17",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の選択肢は「シーより小さい、次はビーより小さい、次はエー」でした。シーは最大、エーは最小であり順序が逆。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "basic13.s18",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "同じ量の気体を燃やす場合は、1分子からできる水の分子数を比べます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "A＜B＜C",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "basic13.s13"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "A＜C＜B",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "basic13.s14"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "B＜A＜C",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "basic13.s15"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "C＜A＜B",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "basic13.s16"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "C＜B＜A",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "basic13.s17"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "MPa",
+      "meaning": "出典中の略号・単位・演算",
+      "reading": "メガパスカル"
+    },
+    {
+      "literal": "m³",
+      "meaning": "出典中の略号・単位・演算",
+      "reading": "立方メートル"
+    },
+    {
+      "literal": "℃",
+      "meaning": "出典中の略号・単位・演算",
+      "reading": "度"
+    },
+    {
+      "literal": "A",
+      "meaning": "出典中の略号・単位・演算",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "出典中の略号・単位・演算",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "出典中の略号・単位・演算",
+      "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "basic13.s12",
+        "basic13.s13"
+      ],
+      "kind": "calc",
+      "title": "燃焼で生じる水",
+      "rows": [
+        [
+          "水素1 mol",
+          "水1 mol"
+        ],
+        [
+          "メタン1 mol",
+          "水2 mol"
+        ],
+        [
+          "プロパン1 mol",
+          "水4 mol"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "3種類の気体",
+          "それぞれ1 m³"
+        ],
+        [
+          "標準状態",
+          "0 ℃、0.1 MPa"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

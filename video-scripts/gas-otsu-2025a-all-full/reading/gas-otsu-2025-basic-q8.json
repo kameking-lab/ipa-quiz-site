@@ -1,0 +1,283 @@
+{
+  "question_id": "gas-otsu-2025-basic-q8",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jia-page.or.jp/files/user/doc/exam/q_otsu_R7.pdf",
+    "answer_url": "https://www.jia-page.or.jp/files/user/doc/exam/a_otsu_R7.pdf",
+    "question_data_path": "data/questions/gas/otsu/ready.json",
+    "official_pdf_page": 21
+  },
+  "original": {
+    "prompt": "メタンを空気比1.2で完全燃焼させた。このとき発生する湿り燃焼ガス中の水蒸気濃度(vol%)として、最も近い値はどれか。ただし、空気中の窒素と酸素の体積比は4：1とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "12.5"
+      },
+      {
+        "label_official": "2",
+        "text": "14.1"
+      },
+      {
+        "label_official": "3",
+        "text": "15.4"
+      },
+      {
+        "label_official": "4",
+        "text": "16.7"
+      },
+      {
+        "label_official": "5",
+        "text": "18.2"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "燃焼ガスの水蒸気について、最も近い値はどれか。一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "basic8.s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問8。燃焼ガスの水蒸気。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "basic8.s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "メタンを空気比1.2で完全燃焼させた。このとき発生する湿り燃焼ガス中の水蒸気濃度、体積パーセント、として、最も近い値はどれか。ただし、空気中の窒素と酸素の体積比は4対1とする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "basic8.s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。12.5体積パーセント。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "basic8.s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。14.1体積パーセント。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "basic8.s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。15.4体積パーセント。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "basic8.s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。16.7体積パーセント。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "basic8.s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。18.2体積パーセント。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "basic8.s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "燃焼ガスの水蒸気について、最も近い値はどれか。一つ選べ。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "basic8.s09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は、3番。選択肢は「15.4体積パーセント」です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "basic8.s10",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "湿り燃焼ガスとは、燃焼で生じた水蒸気を含めた燃焼ガスです。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "basic8.s11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件を確認します。空気比は1.2です。空気中の窒素と酸素の体積比は4対1です。メタン1モルを基準に考えます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "basic8.s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の選択肢は「15.4体積パーセント」でした。メタン1モルに必要な酸素は2モルです。1.2倍の酸素2.4モルが入り、0.4モルが残ります。窒素はその4倍の9.6モルです。二酸化炭素1、水蒸気2、残った酸素0.4、窒素9.6を足すと13モルです。水蒸気の2を13で割り、100を掛けると約15.4体積パーセントです。",
+      "transform_codes": [
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "basic8.s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "水蒸気を含めた燃焼ガスの総量を分母にします。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "12.5",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "basic8.s12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "14.1",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "basic8.s12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "15.4",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "basic8.s12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "16.7",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "basic8.s12"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "18.2",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "basic8.s12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "vol%",
+      "meaning": "出典中の略号・単位・演算",
+      "reading": "体積パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "basic8.s11",
+        "basic8.s12"
+      ],
+      "kind": "calc",
+      "title": "燃焼ガスの水蒸気",
+      "rows": [
+        [
+          "供給した酸素",
+          "2 × 1.2 = 2.4 mol"
+        ],
+        [
+          "湿り燃焼ガスの合計",
+          "1 + 2 + 0.4 + 9.6 = 13 mol"
+        ],
+        [
+          "水蒸気の体積割合",
+          "2 ÷ 13 × 100 ≈ 15.4 vol%"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "空気比",
+          "1.2"
+        ],
+        [
+          "窒素と酸素の体積比",
+          "4：1"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}
