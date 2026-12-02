@@ -27,7 +27,7 @@
     "answer_official_label": "イ"
   },
   "ask": {
-    "text": "問題4の解答欄4に当てはまる選択肢を一つ選べ。",
+    "text": "数値積分で分割数を1ずつ増やすとき、変数nを更新する式を一つ選べ。",
     "direction": "correct",
     "selection": "one"
   },
@@ -131,7 +131,7 @@
       "id": "ask",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "問題4の解答欄4に当てはまる選択肢を一つ選べ。",
+      "say": "数値積分で分割数を1ずつ増やすとき、変数エヌを更新する式を一つ選べ。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -153,7 +153,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、nに入れるnプラス1、という内容でした。分割数を1ずつ増やす仕様なのでnに入れるnプラス1になります。",
+      "say": "イは、エヌに、今のエヌに1を足した値を入れる式です。エヌは区間の分割数です。今より1区間多くするので、足した結果を同じ変数へ戻します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "reason-ア",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、nに入れるn、1、という内容でした。nへn、1を代入する処理。",
+      "say": "アは、エヌから1を引いた値をエヌに入れる式です。分割数が1減るので、更新の向きが逆です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "reason-ウ",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、nに入れるn割る2、という内容でした。nへn割る2を代入する処理。",
+      "say": "ウは、エヌを2で割った値をエヌに入れる式です。分割数を半分にしてしまいます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "分割数を1ずつ増やす仕様なのでnに入れるnプラス1になります。",
+      "say": "繰り返しで値を更新するときは、今の値への計算と、その結果を戻す変数を区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -278,7 +278,7 @@
     },
     {
       "literal": "←",
-      "meaning": "代入または進行方向",
+      "meaning": "右側の計算結果を左の変数に入れる",
       "reading": "に入れる"
     },
     {
@@ -400,6 +400,11 @@
       "literal": "F",
       "meaning": "英字または略語",
       "reading": "エフ"
+    },
+    {
+      "literal": "n",
+      "meaning": "区間の分割数",
+      "reading": "エヌ"
     }
   ],
   "figures": [
