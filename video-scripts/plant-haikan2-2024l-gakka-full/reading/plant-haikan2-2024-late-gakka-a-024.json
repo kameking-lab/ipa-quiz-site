@@ -1,0 +1,172 @@
+{
+  "question_id": "plant-haikan2-2024-late-gakka-a-024",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B45-%E9%85%8D%E7%AE%A1%EF%BC%88%E3%83%97%E3%83%A9%E3%83%B3%E3%83%88%E9%85%8D%E7%AE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B45-%E9%85%8D%E7%AE%A1%EF%BC%88%E3%83%97%E3%83%A9%E3%83%B3%E3%83%88%E9%85%8D%E7%AE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "title": "問24。ポンプの運動方式。",
+  "original": {
+    "prompt": "プランジャポンプとピストンポンプは、いずれも回転式ポンプである。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×",
+    "question_official_label": "A群 24"
+  },
+  "ask": {
+    "text": "プランジャポンプとピストンポンプはいずれも回転式であるという記述は正しいですか。まるかばつで答えてください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q24.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。ポンプの運動方式。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "プランジャポンプとピストンポンプは、いずれも回転式ポンプである。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.choice1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。記述は正しいです。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q24.choice2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。記述は誤りです。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q24.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "プランジャポンプとピストンポンプはいずれも回転式であるという記述は正しいですか。まるかばつで答えてください。",
+      "transform_codes": [
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.reveal",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解は、ばつ。記述は誤りです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q24.axis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "往復式では、注射器の押し棒のような部品が行ったり来たりします。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q24.reason1",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "ばつ。記述を誤りとする選択です。記述の要点は、プランジャポンプとピストンポンプはいずれも回転式である。両方とも、押す部品が往復します。液を吸い込む行程と押し出す行程を繰り返します。この理由は、まるを選べない理由でもあります。実際は記述と合いません。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q24.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "モーターが回るかどうかより、液を直接押す部品の動きで分類します。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "プランジャポンプとピストンポンプは、いずれも回転式ポンプである。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q24.reason1"
+      ]
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "プランジャポンプとピストンポンプは、いずれも回転式ポンプである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q24.reason1"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "ポンプの運動方式",
+      "rows": [
+        [
+          "プランジャポンプ",
+          "棒状の部品が往復"
+        ],
+        [
+          "ピストンポンプ",
+          "筒内の押し子が往復"
+        ]
+      ],
+      "caption": "モーターが回るかどうかより、液を直接押す部品の動きで分類します。",
+      "after_segment": [
+        "q24.axis",
+        "q24.reason1",
+        "q24.reason1",
+        "q24.summary"
+      ],
+      "progressive": false
+    }
+  ]
+}

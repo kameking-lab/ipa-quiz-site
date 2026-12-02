@@ -1,0 +1,276 @@
+{
+  "question_id": "plant-haikan2-2024-late-gakka-b-010",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B45-%E9%85%8D%E7%AE%A1%EF%BC%88%E3%83%97%E3%83%A9%E3%83%B3%E3%83%88%E9%85%8D%E7%AE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=5",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B45-%E9%85%8D%E7%AE%A1%EF%BC%88%E3%83%97%E3%83%A9%E3%83%B3%E3%83%88%E9%85%8D%E7%AE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "title": "問35。長手継手の中心間距離。",
+  "original": {
+    "prompt": "文中の（　）内に当てはまる数値として、正しいものはどれか。\nガス事業法関係法令によれば、周継手の溶接線上における隣接する長手継手の中心間の距離は、母材の厚い方の呼び厚さの（　）倍以上としなければならない。ただし、長手継手を周継手の交差部分から100mmの長さの範囲で放射線透過試験を行い、判定基準を満足する場合には、この制限を受けない。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "1.5"
+      },
+      {
+        "label_official": "ロ",
+        "text": "2"
+      },
+      {
+        "label_official": "ハ",
+        "text": "3"
+      },
+      {
+        "label_official": "ニ",
+        "text": "5"
+      }
+    ],
+    "answer_official_label": "ニ",
+    "question_official_label": "B群 10"
+  },
+  "ask": {
+    "text": "ガス事業法関係法令で、周継手の溶接線上の隣接する長手継手の中心間距離は厚い方の呼び厚さの何倍以上か。正しい値を1つ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q35.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問35。長手継手の中心間距離。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q35.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "文中の空欄に当てはまる正しい数値を選んでください。ガス事業法関係法令によれば、周継手の溶接線上における隣接する長手継手の中心間の距離は、母材の厚い方の呼び厚さの、空欄の数値、倍以上としなければならない。ただし、長手継手を周継手の交差部分から100ミリメートルの長さの範囲で放射線透過試験を行い、判定基準を満足する場合には、この制限を受けない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q35.choice1",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。1.5。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q35.choice2",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。2。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q35.choice3",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。3。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q35.choice4",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。5。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q35.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ガス事業法関係法令で、周継手の溶接線上の隣接する長手継手の中心間距離は厚い方の呼び厚さの何倍以上か。正しい値を1つ。",
+      "transform_codes": [
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q35.reveal",
+      "role": "reveal",
+      "source_ref": "choices[ニ]",
+      "say": "正解は、ニ。5倍。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q35.axis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "長手継手は管の軸に沿う溶接部です。周継手は管をぐるっと一周する溶接部です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q35.reason4",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。要点は、5倍。厚い方の呼び厚さの5倍以上です。例外は、交差部から100ミリメートルの範囲を放射線透過試験し、判定基準を満たす場合です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q35.reason1",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。要点は、1.5倍。1.5倍では、定められた5倍の間隔を取れません。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q35.reason2",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。要点は、2倍。2倍は、厚い方の呼び厚さを5倍した基準に足りません。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q35.reason3",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。要点は、3倍。3倍離しても、この設問で定められた間隔に届きません。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q35.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "法令の数値は、何を何倍にするのか、例外があるかと一緒に読みます。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "1.5",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q35.reason1"
+      ]
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "2",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q35.reason2"
+      ]
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "3",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q35.reason3"
+      ]
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "correct",
+      "judgement_span": "5",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q35.reason4"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "ガス事業法関係法令に関する判定。設問と公式正答表で出題条件を確認。",
+      "source": "https://laws.e-gov.go.jp/law/412M50000400111"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "長手継手の間隔の条件",
+      "rows": [
+        [
+          "基準にする厚さ",
+          "厚い方の母材の呼び厚さ"
+        ],
+        [
+          "最低の間隔",
+          "呼び厚さの5倍"
+        ],
+        [
+          "例外の検査範囲",
+          "交差部から100 mm"
+        ],
+        [
+          "例外が成立する条件",
+          "放射線透過試験で判定基準を満たす"
+        ]
+      ],
+      "caption": "厚い方を基準にして間隔を決める",
+      "after_segment": [
+        "q35.axis",
+        "q35.reason4",
+        "q35.reason1",
+        "q35.reason2",
+        "q35.reason3",
+        "q35.summary"
+      ],
+      "progressive": false
+    }
+  ]
+}

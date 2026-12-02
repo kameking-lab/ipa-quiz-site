@@ -1,0 +1,172 @@
+{
+  "question_id": "plant-haikan2-2024-late-gakka-a-002",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B45-%E9%85%8D%E7%AE%A1%EF%BC%88%E3%83%97%E3%83%A9%E3%83%B3%E3%83%88%E9%85%8D%E7%AE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B45-%E9%85%8D%E7%AE%A1%EF%BC%88%E3%83%97%E3%83%A9%E3%83%B3%E3%83%88%E9%85%8D%E7%AE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "title": "問2。フランジの締付け順。",
+  "original": {
+    "prompt": "フランジボルトをトルクレンチで締付けする場合、全てのボルトを時計回りに締め付ける。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×",
+    "question_official_label": "A群 2"
+  },
+  "ask": {
+    "text": "トルクレンチを使うとき、フランジボルトを全て時計回りの順に締め付けるという記述は正しいですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q2.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。フランジの締付け順。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "フランジボルトをトルクレンチで締付けする場合、全てのボルトを時計回りに締め付ける。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.choice1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。記述は正しいです。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q2.choice2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。記述は誤りです。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q2.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "トルクレンチを使うとき、フランジボルトを全て時計回りの順に締め付けるという記述は正しいですか。",
+      "transform_codes": [
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.reveal",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解は、ばつ。記述は誤りです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q2.axis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "フランジは管の端にある板状のつなぎ目です。ボルトで2枚を押し合わせます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q2.reason1",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "ばつ。記述を誤りとする選択です。記述の要点は、トルクレンチを使うとき、フランジボルトを全て時計回りの順に締め付ける。円周に沿って締めると、先に締めた側だけが強く押されます。向かい合うボルトを交互に締め、力を段階的にそろえます。この理由は、まるを選べない理由でもあります。実際は記述と合いません。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q2.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ボルトを回す向きと、どのボルトから締めるかを分けて考えます。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "フランジボルトをトルクレンチで締付けする場合、全てのボルトを時計回りに締め付ける。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q2.reason1"
+      ]
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "フランジボルトをトルクレンチで締付けする場合、全てのボルトを時計回りに締め付ける。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q2.reason1"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "フランジの締付け順",
+      "rows": [
+        [
+          "円周に沿う順",
+          "押さえる力が偏りやすい"
+        ],
+        [
+          "対角を交互",
+          "合わせ面を均等に押さえる"
+        ]
+      ],
+      "caption": "ボルトを回す向きと、どのボルトから締めるかを分けて考えます。",
+      "after_segment": [
+        "q2.axis",
+        "q2.reason1",
+        "q2.reason1",
+        "q2.summary"
+      ],
+      "progressive": false
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "question_id": "plant-haikan2-2024-late-gakka-a-005",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B45-%E9%85%8D%E7%AE%A1%EF%BC%88%E3%83%97%E3%83%A9%E3%83%B3%E3%83%88%E9%85%8D%E7%AE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B45-%E9%85%8D%E7%AE%A1%EF%BC%88%E3%83%97%E3%83%A9%E3%83%B3%E3%83%88%E9%85%8D%E7%AE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "title": "問5。溶接電流と溝。",
+  "original": {
+    "prompt": "溶接電流が低すぎると、アンダカットが発生しやすい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×",
+    "question_official_label": "A群 5"
+  },
+  "ask": {
+    "text": "溶接電流が低すぎるとアンダカットが発生しやすいという記述は正しいですか。まるかばつで答えてください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q5.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。溶接電流と溝。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "溶接電流が低すぎると、アンダカットが発生しやすい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.choice1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。記述は正しいです。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q5.choice2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。記述は誤りです。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q5.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "溶接電流が低すぎるとアンダカットが発生しやすいという記述は正しいですか。まるかばつで答えてください。",
+      "transform_codes": [
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.reveal",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解は、ばつ。記述は誤りです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q5.axis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "アンダカットは、溶接した線のふちに残る溝です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q5.reason1",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "ばつ。記述を誤りとする選択です。記述の要点は、溶接電流が低すぎるとアンダカットが発生しやすい。電流が大きすぎると、ふちの金属が余計に溶けます。そこが溶けた金属で埋まらないと溝になります。この理由は、まるを選べない理由でもあります。実際は記述と合いません。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q5.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "溝の形を思い浮かべ、ふちを削りすぎる条件を選びます。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "溶接電流が低すぎると、アンダカットが発生しやすい。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q5.reason1"
+      ]
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "溶接電流が低すぎると、アンダカットが発生しやすい。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q5.reason1"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "溶接電流と溝",
+      "rows": [
+        [
+          "位置",
+          "溶接線のふち"
+        ],
+        [
+          "状態",
+          "母材に溝が残る"
+        ],
+        [
+          "原因の例",
+          "電流が大きすぎる"
+        ]
+      ],
+      "caption": "溝の形を思い浮かべ、ふちを削りすぎる条件を選びます。",
+      "after_segment": [
+        "q5.axis",
+        "q5.reason1",
+        "q5.reason1",
+        "q5.summary"
+      ],
+      "progressive": false
+    }
+  ]
+}
