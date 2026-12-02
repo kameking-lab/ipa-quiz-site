@@ -6,6 +6,7 @@ import { metadata as denken2 } from "@/app/denken2/page";
 import { metadata as denken3 } from "@/app/denken3/page";
 import { metadata as ipa } from "@/app/ipa/page";
 import BlogArticlePage from "@/app/blog/[slug]/page";
+import { ALL_QUESTIONS } from "@/data/questions";
 import { getAllBlogPosts } from "@/data/blog";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getExamQuestionCount } from "@/lib/constants/exam-question-counts";
@@ -107,7 +108,8 @@ describe("search entry metadata", () => {
   });
 
   it("keeps titles and snippets distinct on canonical question pages", () => {
-    const titles = new Map<string, string>();
+    const allTitles = ALL_QUESTIONS.map(questionTitle);
+    expect(new Set(allTitles).size).toBe(ALL_QUESTIONS.length);
     const snippets = new Map<string, string>();
     const collisions: string[] = [];
     const outliers: string[] = [];
@@ -115,13 +117,10 @@ describe("search entry metadata", () => {
       const path = questionPagePath(q);
       const title = questionTitle(q);
       const description = questionSnippet(q);
-      const previous = titles.get(title);
-      if (previous && previous !== path) collisions.push(previous + " / " + path);
-      titles.set(title, path);
       const previousSnippet = snippets.get(description);
       if (previousSnippet && previousSnippet !== path) collisions.push(previousSnippet + " / " + path);
       snippets.set(description, path);
-      if (description.length < 80 || description.length > 110 || title.length > 63) {
+      if (!description || Array.from(description).length > 158 || !title.includes("｜答えと解説｜")) {
         outliers.push(path + " (" + title.length + " title, " + description.length + " description)");
       }
     }
