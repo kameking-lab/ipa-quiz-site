@@ -1,0 +1,169 @@
+{
+  "question_id": "pan-seizo1-2024-late-gakka-a-012",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B37-%E3%83%91%E3%83%B3%E8%A3%BD%E9%80%A0%EF%BC%88%E3%83%91%E3%83%B3%E8%A3%BD%E9%80%A0%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B37-%E3%83%91%E3%83%B3%E8%A3%BD%E9%80%A0%EF%BC%88%E3%83%91%E3%83%B3%E8%A3%BD%E9%80%A0%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "過発酵の生地は、モルダーでのガス抜きを通常よりも強くした方がよい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "過発酵の生地はモルダーで通常より強くガス抜きするという記述は、正しいですか。誤りですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q12.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。過発酵生地の成形。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "過発酵の生地は、モルダーでのガス抜きを通常よりも強くした方がよい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q12.03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。記述は正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "○",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q12.04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。記述は誤り。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "×",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q12.05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "過発酵の生地はモルダーで通常より強くガス抜きするという記述は、正しいですか。誤りですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.06",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。記述は誤り。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q12.07",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "モルダーは生地を伸ばして形を整え、圧力でガスを抜く機械です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.08",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "ばつ。記述は誤りとする答えです。記述のポイントは、過発酵の生地はモルダーで通常より強くガス抜きするという記述です。過発酵の生地に、さらに強いガス抜きを行う記述は不適切です。生地の状態を見て、傷めるような過度の機械処理を避けます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q12.09",
+      "role": "reason",
+      "source_ref": "choices[○]",
+      "say": "まる。記述は正しいとする答えです。同じ記述については、ばつの理由が当てはまります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q12.10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "過発酵の生地では、強く押すことで生地を傷めないようにします。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "正しい（○）",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q12.09"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "誤り（×）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q12.08"
+    }
+  ]
+}
