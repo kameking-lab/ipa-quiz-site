@@ -1,0 +1,161 @@
+{
+  "question_id": "zenkou-joho-2025-late-joho-level3-q02-12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/75joho_kekka.pdf#page=51",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/75joho_kekka.pdf#page=63"
+  },
+  "original": {
+    "prompt": "次の2進数の計算を行い、2進数で答えなさい。\n\n(1) 1011＋101　(2) 1001－110　(3) 1001×10",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "(1) 1 0000\n(2) 11\n(3) 1 0010"
+  },
+  "ask": {
+    "text": "2進数で示された足し算、引き算、掛け算の答えをすべて2進数で求めなさい。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q12.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。2進数の加減乗算。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の2進数の計算を行い、2進数で答えなさい。1はイチゼロイチイチ足すイチゼロイチ。2はイチゼロゼロイチ引くイチイチゼロ。3はイチゼロゼロイチかけるイチゼロです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_seconds": 0.6
+    },
+    {
+      "id": "q12.03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "2進数で示された足し算、引き算、掛け算の答えをすべて2進数で求めなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.04",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "公式の解答です。1はイチゼロゼロゼロゼロ。2はイチイチ。3はイチゼロゼロイチゼロです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.05",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "2進数では右端が1の位です。左へ進むと2、4、8と重みが倍になります。1は11と5を足して16です。16の位だけが1なので、イチゼロゼロゼロゼロです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.06",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "2は、イチゼロゼロイチが8足す1で9、イチイチゼロが4足す2で6です。9引く6は3です。2と1の位が1なのでイチイチです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.07",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "3のイチゼロは2です。2をかけると、各位の重みが倍になるので、数字を左へ1桁ずらします。イチゼロゼロイチの右にゼロを付け、イチゼロゼロイチゼロです。10進数では9の2倍で18です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "2進数で2をかけると各桁の重みが倍になり、右端に0が1つ増えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "symbols": [
+    {
+      "literal": "＋",
+      "meaning": "加算",
+      "reading": "足す"
+    },
+    {
+      "literal": "－",
+      "meaning": "減算",
+      "reading": "引く"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "かける"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q12.05",
+        "q12.06",
+        "q12.07"
+      ],
+      "kind": "calc",
+      "title": "2進数の加減乗算",
+      "rows": [
+        [
+          "足す",
+          "11 + 5 = 16 → 1 0000"
+        ],
+        [
+          "引く",
+          "9 − 6 = 3 → 11"
+        ],
+        [
+          "かける",
+          "9 × 2 = 18 → 1 0010"
+        ]
+      ],
+      "progressive": true,
+      "caption": "答えは2進数に戻す",
+      "pinned_numbers": [
+        [
+          "1 足し算",
+          "1011 + 101"
+        ],
+        [
+          "2 引き算",
+          "1001 − 110"
+        ],
+        [
+          "3 掛け算",
+          "1001 × 10"
+        ]
+      ]
+    }
+  ]
+}

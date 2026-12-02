@@ -1,0 +1,172 @@
+{
+  "question_id": "zenkou-joho-2025-late-joho-level3-q02-11",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/75joho_kekka.pdf#page=51",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/75joho_kekka.pdf#page=63"
+  },
+  "original": {
+    "prompt": "次の表中の空欄①〜⑥に当てはまる数値を答えなさい。\n\n| 2進数 | 10進数 | 16進数 |\n|---|---|---|\n|10 1100|①|②|\n|③|④|3E|\n|⑤|100|⑥|",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "① 44\n② 2C\n③ 11 1110\n④ 62\n⑤ 110 0100\n⑥ 64"
+  },
+  "ask": {
+    "text": "10 1100（2進）、3E（16進）、100（10進）を、それぞれ残りの2種類の表記に直しなさい。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q11.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。3種類の基数による表記。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "表の空欄1から6に当てはまる数値を答えなさい。列は左から2進数、10進数、16進数です。1行目は2進数がイチゼロイチイチゼロゼロ、10進数が空欄1、16進数が空欄2です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_seconds": 0.6
+    },
+    {
+      "id": "q11.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "2行目は2進数が空欄3、10進数が空欄4、16進数がサンイーです。3行目は2進数が空欄5、10進数が100、16進数が空欄6です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_seconds": 0.6
+    },
+    {
+      "id": "q11.04",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "2進数のイチゼロイチイチゼロゼロ、16進数のサンイー、10進数の100を、残りの2種類の表記に直しなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.05",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "公式の解答です。空欄1は44、空欄2はニシー。空欄3はイチイチイチイチイチゼロ、空欄4は62。空欄5はイチイチゼロゼロイチゼロゼロ、空欄6はロクヨンです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.06",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "1行目は、2進数で1の位の重みを足します。32足す8足す4で44です。右から4桁ずつ分けると、上が値の2、下が12です。16進数で12はシーなので、ニシーです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.07",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "2行目のサンイーは、16が3個と14で62です。上の桁はゼロゼロイチイチ、下の桁はイチイチイチゼロです。先頭のゼロを省くとイチイチイチイチイチゼロです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.08",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "3行目の100は、64足す32足す4です。2進数ではその位だけ1にします。16が6個で96、余りが4なので、16進数ではロクヨンです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.09",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "位の重みで10進数に直し、2進数と16進数の間では右から4桁ずつ対応させます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "symbols": [
+    {
+      "literal": "C",
+      "meaning": "16進数で12を表す桁",
+      "reading": "シー"
+    },
+    {
+      "literal": "E",
+      "meaning": "16進数で14を表す桁",
+      "reading": "イー"
+    },
+    {
+      "literal": "①〜⑥",
+      "meaning": "表の空欄番号",
+      "reading": "空欄1から6"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q11.06",
+        "q11.07",
+        "q11.08"
+      ],
+      "kind": "calc",
+      "title": "3種類の基数による表記",
+      "rows": [
+        [
+          "2進数の10 1100",
+          "32 + 8 + 4 = 44 → 2C"
+        ],
+        [
+          "16進数の3E",
+          "3 × 16 + 14 = 62 → 11 1110"
+        ],
+        [
+          "10進数の100",
+          "64 + 32 + 4 = 100 → 110 0100、64（16進）"
+        ]
+      ],
+      "progressive": true,
+      "caption": "16進数の1桁は2進数の4桁",
+      "pinned_numbers": [
+        [
+          "1行目",
+          "10 1100（2進）"
+        ],
+        [
+          "2行目",
+          "3E（16進）"
+        ],
+        [
+          "3行目",
+          "100（10進）"
+        ]
+      ]
+    }
+  ]
+}
