@@ -21,8 +21,8 @@
     "answer_official_label": "1"
   },
   "ask": {
-    "text": "抗告訴訟について、誤っているものを1つ選んでください。",
-    "direction": "incorrect",
+    "text": "法令または最高裁判所の判例に照らして、イの記述が正しい場合は1番、誤っている場合は2番を選んでください。",
+    "direction": "other",
     "selection": "one"
   },
   "segments": [
@@ -80,7 +80,7 @@
       "id": "q20.c05",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "抗告訴訟について、誤っているものを1つ選んでください。",
+      "say": "法令または最高裁判所の判例に照らして、イの記述が正しい場合は1番、誤っている場合は2番を選んでください。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -91,7 +91,7 @@
       "id": "q20.c06",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番、正しいです。",
+      "say": "正解は1番です。記述は正しいと判断します。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -103,7 +103,7 @@
       "id": "q20.c07",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "この記述の論点は、正しい。行政事件訴訟法33条の拘束力は、主文だけでなく、その結論を導くのに必要な事実認定及び法律判断にも及ぶ。",
+      "say": "1番は「正しい」です。イの記述は正しいと判断します。行政事件訴訟法33条の拘束力は、主文だけでなく、その結論を導くのに必要な事実認定及び法律判断にも及ぶ。",
       "transform_codes": [
         "label",
         "format",
@@ -116,7 +116,7 @@
       "id": "q20.c08",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番の内容は、誤っている。正しいと判断します。行政事件訴訟法33条の拘束力は、主文だけでなく、その結論を導くのに必要な事実認定及び法律判断にも及ぶ。",
+      "say": "2番は「誤っている」です。同じ根拠から、イの記述は正しいと判断するので、2番は選びません。",
       "transform_codes": [
         "label",
         "format",
@@ -145,7 +145,7 @@
       "judgement_span": "正しい",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "q20.c07"
     },
     {
       "choice_label": "2",
@@ -153,7 +153,7 @@
       "judgement_span": "誤っている",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "q20.c08"
     }
   ]
 }

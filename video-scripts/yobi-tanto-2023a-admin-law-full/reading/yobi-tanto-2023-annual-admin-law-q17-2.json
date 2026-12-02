@@ -21,8 +21,8 @@
     "answer_official_label": "2"
   },
   "ask": {
-    "text": "行政上の義務の履行確保について、正しいものを1つ選んでください。",
-    "direction": "correct",
+    "text": "法令または最高裁判所の判例に照らして、記述が正しい場合は1番、誤っている場合は2番を選んでください。",
+    "direction": "other",
     "selection": "one"
   },
   "segments": [
@@ -80,7 +80,7 @@
       "id": "q17.c05",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "行政上の義務の履行確保について、正しいものを1つ選んでください。",
+      "say": "法令または最高裁判所の判例に照らして、記述が正しい場合は1番、誤っている場合は2番を選んでください。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -91,7 +91,7 @@
       "id": "q17.c06",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、誤っているです。",
+      "say": "正解は2番です。記述は誤っていると判断します。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -103,7 +103,7 @@
       "id": "q17.c07",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番の内容は、誤っている。行政主体が専ら行政権限の実現を求める工事続行禁止訴訟は、自己の権利利益の保護を求める法律上の争訟に当たらず、条例上の強制手段がなくても当然に提起できるわけではありません。",
+      "say": "2番は「誤っている」です。記述は誤っていると判断します。行政主体が専ら行政権限の実現を求める工事続行禁止訴訟は、自己の権利利益の保護を求める法律上の争訟に当たらず、条例上の強制手段がなくても当然に提起できるわけではありません。",
       "transform_codes": [
         "label",
         "format",
@@ -116,7 +116,7 @@
       "id": "q17.c08",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "この記述の論点は、正しい。誤っていると判断します。行政主体が専ら行政権限の実現を求める工事続行禁止訴訟は、自己の権利利益の保護を求める法律上の争訟に当たらず、条例上の強制手段がなくても当然に提起できるわけではありません。",
+      "say": "1番は「正しい」です。同じ根拠から、記述は誤っていると判断するので、1番は選びません。",
       "transform_codes": [
         "label",
         "format",
@@ -145,7 +145,7 @@
       "judgement_span": "正しい",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "q17.c08"
     },
     {
       "choice_label": "2",
@@ -153,7 +153,7 @@
       "judgement_span": "誤っている",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "q17.c07"
     }
   ],
   "visuals": [
