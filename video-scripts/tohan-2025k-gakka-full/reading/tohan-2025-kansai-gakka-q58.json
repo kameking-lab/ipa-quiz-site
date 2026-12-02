@@ -185,7 +185,7 @@
       "id": "q58.14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、エーは正しい、ビーは正しい、シーは誤り、ディーは正しいの組合せでした。記述ごとに確認します。",
+      "say": "2番は、エーは正しい、ビーは正しい、シーは誤り、ディーは正しいの組合せでした。同じ記述の判定を、ほかの組合せにも使います。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -249,10 +249,54 @@
       "choice_label": null
     },
     {
+      "id": "q58.a419",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、シーを正しいとする組合せです。シーの記述は誤りなので、この組合せは外れます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q58.a420",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、ディーを誤りとする組合せです。ディーの記述は正しいので、この組合せは外れます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q58.a421",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、エーを誤りとする組合せです。エーの記述は正しいので、この組合せは外れます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q58.a422",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、エーを誤りとする組合せです。エーの記述は正しいので、この組合せは外れます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
       "id": "q58.20",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ディー、正、通常は石けんでの手洗いや煮沸消毒で食中毒を防げる。",
+      "say": "組合せは、記述ごとに正誤を決めてから、判定の一致する行を選びます。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -269,10 +313,8 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "q58.15",
-        "q58.16",
         "q58.17",
-        "q58.18"
+        "q58.a419"
       ]
     },
     {
@@ -281,7 +323,13 @@
       "judgement_span": "ａ正　ｂ正　ｃ誤　ｄ正",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "q58.14"
+      "covered_by": [
+        "q58.14",
+        "q58.15",
+        "q58.16",
+        "q58.17",
+        "q58.18"
+      ]
     },
     {
       "choice_label": "3",
@@ -290,10 +338,8 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "q58.15",
-        "q58.16",
-        "q58.17",
-        "q58.18"
+        "q58.18",
+        "q58.a420"
       ]
     },
     {
@@ -304,9 +350,7 @@
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "q58.15",
-        "q58.16",
-        "q58.17",
-        "q58.18"
+        "q58.a421"
       ]
     },
     {
@@ -317,32 +361,30 @@
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "q58.15",
-        "q58.16",
-        "q58.17",
-        "q58.18"
+        "q58.a422"
       ]
     }
   ],
   "symbols": [
     {
-      "literal": "a ",
+      "literal": "a",
       "meaning": "記述のラベル",
-      "reading": "エー。"
+      "reading": "エー"
     },
     {
-      "literal": "b ",
+      "literal": "b",
       "meaning": "記述のラベル",
-      "reading": "ビー。"
+      "reading": "ビー"
     },
     {
-      "literal": "c ",
+      "literal": "c",
       "meaning": "記述のラベル",
-      "reading": "シー。"
+      "reading": "シー"
     },
     {
-      "literal": "d ",
+      "literal": "d",
       "meaning": "記述のラベル",
-      "reading": "ディー。"
+      "reading": "ディー"
     },
     {
       "literal": "(",
@@ -443,19 +485,19 @@
       "title": "感染症及び食中毒",
       "rows": [
         [
-          "エー",
+          "a",
           "○ 感染症は、病原性のある細菌"
         ],
         [
-          "ビー",
+          "b",
           "○ 日常生活で問題となる感染症は、飛沫感染するものや経口感染するものが多い"
         ],
         [
-          "シー",
+          "c",
           "× 一般に、夏はウイルスによる食中毒が"
         ],
         [
-          "ディー",
+          "d",
           "○ 食中毒の集団感染を防止するためには"
         ]
       ],
